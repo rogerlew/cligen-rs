@@ -19,11 +19,17 @@ temperature proxy, and test the proposed annual-dispersion/coherence tradeoff.
 - The 20 development targets are 16-year Daymet V4 R1 single-pixel histories
   at station locations, so their correlation matrices are proxies with both
   product and finite-history uncertainty.
+- The initial exact-source pass ranked 16-year development correlations against
+  30-year fit correlations. Their near-universal distance outliers mainly
+  reflected record-length mismatch, so the frozen descriptive comparison was
+  corrected to use both 15-year halves of every fit history.
 
 ## Decision Log
 
 - Characterize all 1,440 fit-period objects, retaining candidate-fit and
   fit-validation roles separately.
+- Use 2,400 candidate-fit and 480 fit-validation half histories for the primary
+  record-length-matched comparison with 16-year development histories.
 - Use deterministic early/late splits plus a five-year circular moving-block
   sensitivity analysis for the development histories.
 - Reconstruct A11E15 and A11E16 from frozen replay inputs; do not generate new
@@ -79,3 +85,5 @@ over pinned A11E predecessor artifacts and the local authenticated corpus.
 
 2026-12-08: initial diagnostic plan frozen from the operator's request to
 understand observed monthly-coherence distributions and proxy uncertainty.
+After the first exact-source pass, added a record-length-matched descriptive
+reference; no disposition boundary or resampling rule changed.

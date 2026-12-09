@@ -17,9 +17,10 @@ cross-month coherence.
 
 ## Scope
 
-Included: 1,440 fit-period Daymet objects, 20 development objects,
-early/late-history comparisons, deterministic moving-block target resampling,
-frozen A11E15/A11E16 reconstruction, and paired tradeoff diagnostics.
+Included: 1,440 fit-period Daymet objects, their 2,880 15-year half histories,
+20 development objects, early/late-history comparisons, deterministic
+moving-block target resampling, frozen A11E15/A11E16 reconstruction, and paired
+tradeoff diagnostics.
 Excluded: new CLIGEN generation, new loading estimators, changed scientific
 gates, confirmation, public integration, production, and defaults.
 
@@ -48,7 +49,8 @@ confirmation=false.
 
 - exact published source and dependency hashes;
 - calendar preflight before coherence or resampling analysis;
-- finite 66-pair correlation vectors and complete role/regime counts;
+- finite 66-pair correlation vectors, complete role/regime counts, and a
+  record-length-matched 15-year-half reference for 16-year development data;
 - complete 640-row A11E15/A11E16 reconstruction matching frozen metrics;
 - deterministic 1,000-replicate resampling and station tradeoff diagnostics;
 - byte-identical replay, review, repository gates, links, and diff check.

@@ -4,7 +4,9 @@
   "coherence_id": "off_diagonal_monthly_temperature_pearson_v1",
   "expected": {
     "candidate_fit_objects": 1200,
+    "candidate_fit_half_histories": 2400,
     "fit_validation_objects": 240,
+    "fit_validation_half_histories": 480,
     "development_objects": 20,
     "fit_years": 30,
     "development_years": 16,

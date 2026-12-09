@@ -48,6 +48,10 @@ The distribution report includes:
 Fit objects use 1980--1994 versus 1995--2009 for the split. Development
 objects use 2010--2017 versus 2018--2025. Split disagreement combines sampling
 uncertainty and real historical nonstationarity; it is not labeled pure noise.
+Development percentiles and regime distances use the 2,400 candidate-fit
+15-year half histories as the primary record-length-matched reference. The
+30-year fit distribution remains separately reported and is not used to call a
+16-year development history an outlier.
 
 ## Development-proxy sensitivity
 

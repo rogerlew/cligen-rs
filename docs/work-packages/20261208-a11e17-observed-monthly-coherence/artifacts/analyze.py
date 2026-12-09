@@ -207,7 +207,9 @@ def validate(manifest: dict[str, Any]) -> None:
         or expected
         != {
             "candidate_fit_objects": 1200,
+            "candidate_fit_half_histories": 2400,
             "fit_validation_objects": 240,
+            "fit_validation_half_histories": 480,
             "development_objects": 20,
             "fit_years": 30,
             "development_years": 16,
@@ -317,6 +319,27 @@ def group_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def history_evidence(point_id: str, role: str, regime: str, values: Any) -> dict[str, Any]:
+    summary = coherence(values)
+    return {
+        "point_id": point_id,
+        "role": role,
+        "regime": regime,
+        "years": int(np.asarray(values).shape[0]),
+        "mean_off_diagonal": summary["mean_off_diagonal"],
+        "median_off_diagonal": summary["median_off_diagonal"],
+        "leading_correlation_eigen_fraction": summary["leading_correlation_eigen_fraction"],
+        "circular_lag_mean": summary["circular_lag_mean"],
+        "correlation_vector": summary["correlation_vector"],
+    }
+
+
+def history_group_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    output = group_summary([{**row, "split_half_correlation_rmse": 0.0} for row in rows])
+    del output["split_half_correlation_rmse"]
+    return output
+
+
 def percentile(value: float, reference: Any) -> float:
     array = np.asarray(reference, dtype=np.float64)
     return float(100.0 * (np.sum(array < value) + 0.5 * np.sum(array == value)) / array.size)
@@ -332,7 +355,31 @@ def observed_distribution(fit: list[dict[str, Any]], development: list[dict[str,
         }
         for role in sorted({row["role"] for row in rows})
     }
-    candidate = [row for row in rows if row["role"] == "candidate_fit"]
+    halves = []
+    for record in fit:
+        values = np.asarray(record["tmean"], dtype=np.float64)
+        for half, subset in (("early", values[:15]), ("late", values[15:])):
+            halves.append(
+                history_evidence(
+                    f"{record['point_id']}/{half}", record["role"], record["regime"], subset
+                )
+            )
+    expected_halves = {"candidate_fit": 2400, "fit_validation": 480}
+    if Counter(row["role"] for row in halves) != expected_halves:
+        raise Error("record-length-matched history count differs")
+    half_by_role = {
+        role: history_group_summary([row for row in halves if row["role"] == role]) for role in sorted(expected_halves)
+    }
+    half_by_role_regime = {
+        role: {
+            regime: history_group_summary(
+                [row for row in halves if row["role"] == role and row["regime"] == regime]
+            )
+            for regime in sorted({row["regime"] for row in halves if row["role"] == role})
+        }
+        for role in sorted(expected_halves)
+    }
+    candidate = [row for row in halves if row["role"] == "candidate_fit"]
     station_context = []
     for row in [value for value in rows if value["role"] == "development"]:
         regime = [value for value in candidate if value["regime"] == row["regime"]]
@@ -353,7 +400,7 @@ def observed_distribution(fit: list[dict[str, Any]], development: list[dict[str,
                     [value["leading_correlation_eigen_fraction"] for value in regime],
                 ),
                 "correlation_rmse_to_candidate_regime_median": distance,
-                "regime_distance_percentile": percentile(distance, distances),
+                "record_length_matched_regime_distance_percentile": percentile(distance, distances),
                 "split_half_correlation_rmse": row["split_half_correlation_rmse"],
             }
         )
@@ -363,6 +410,12 @@ def observed_distribution(fit: list[dict[str, Any]], development: list[dict[str,
         "object_count": len(rows),
         "roles": by_role,
         "role_regimes": by_role_regime,
+        "record_length_matched_15_year_halves": {
+            "roles": half_by_role,
+            "role_regimes": half_by_role_regime,
+            "history_count": len(halves),
+            "history_evidence_sha256": canon(halves),
+        },
         "development_station_context": station_context,
         "object_evidence_sha256": canon(rows),
         "confirmation_target_series_accessed": False,
