@@ -1,6 +1,6 @@
 # A13M0 — Cyclic State Predictability
 
-Status: `SCAFFOLDED`
+Status: `EXECUTED-COMPLETE — CYCLIC_STATE_PREDICTABILITY_NOT_SUPPORTED`
 
 Date: 2026-12-09
 
@@ -72,3 +72,25 @@ the supported disposition authorizes a separate fresh-generation package.
 - `artifacts/feature-target-v1.json`, `predictability-evidence-v1.json`, and
   `predictability-decision-v1.json`.
 - `artifacts/execution-receipt-v1.json`, `review.md`, and `test-results.md`.
+
+## Outcome
+
+Exact-source execution and byte-identical replay completed from published
+commit `c4d2b9dec89eb3d2562910f7bf20951e8faf9bf1`. Calendar preflight
+authenticated 1,200 candidate-fit and 240 fit-validation objects; development
+and confirmation series remained unopened.
+
+The covariate ridge was highly stable between candidate-fit hash halves
+(`0.06320` disagreement/error), and improved four of six held-out regimes, but
+its gain over the regime median was too small. Median and mean covariance-RMSE
+ratios were `0.98384` and `0.98539`, above the frozen `0.95` and `0.98` gates.
+More fundamentally, even the held-out oracle rank-two Fourier representation
+had median RMSE `0.85978` of zero, above the `0.80` representation gate. It
+reduced diagonal error but imposed off-diagonal covariance that was worse than
+zero, reproducing the structural coherence problem behind A11E16.
+
+Disposition: `CYCLIC_STATE_PREDICTABILITY_NOT_SUPPORTED`. No fresh generation,
+station schema revision, coefficient publication, confirmation, production,
+or default change is authorized. The simplest bounded successor tests
+independent persistent monthly states, which can correct monthly interannual
+variance without imposing a common cross-month factor.

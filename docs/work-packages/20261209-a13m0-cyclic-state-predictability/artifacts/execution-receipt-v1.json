@@ -1,0 +1,26 @@
+{
+  "confirmation_target_series_accessed": false,
+  "development_target_series_accessed": false,
+  "inputs": {
+    "a11e16_decision": "b9c8b2e33e503dbae368d658add856b49408bf4a397f0c6690603b82254bbbef",
+    "a11e17_analyzer": "24e0eedc60d6cf5ffd9a9b20fc9298b10b846f5349528559bb4904db4d417512",
+    "a11e17_decision": "f26c9990b92841d6bfb0c0174f2b96e3af9c26f2e3e9ff4a944ede343424697d",
+    "a11e17_manifest": "79a9e7a458b36c2beeb7062988fc6a737a9d134734ea36f18dab54e8ad39359a"
+  },
+  "mode": "replay",
+  "outputs": {
+    "calendar-missingness-preflight-v1.json": "27d7d416c70320e30ba8820561b8ba62684df4d30b4295ecea11ef1d47d1c6df",
+    "feature-target-v1.json": "50f9a1fe63b0e8d528694a03c4927fd5a3375d99b7ca06890249d068e8035ded",
+    "predictability-decision-v1.json": "7a95fcf8ab0b820f22261b651ed8cc77a0ddf666822ad4c448e08e9c750deb5f",
+    "predictability-evidence-v1.json": "745eab14e6b7a291a5f30fffcc3934b89576197baf964ca0dd44fe3b8c12be1e"
+  },
+  "runtime": {
+    "machine": "arm64",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "system": "Darwin"
+  },
+  "schema_version": "a13m0-execution-receipt-1",
+  "source_commit": "c4d2b9dec89eb3d2562910f7bf20951e8faf9bf1",
+  "source_tree": "e7ce34e00944ed87167a0e5d4e50be67f57dc653"
+}

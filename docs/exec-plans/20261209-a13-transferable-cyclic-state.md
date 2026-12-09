@@ -17,7 +17,10 @@ Faithful CLIGEN remains byte-identical and unchanged.
   station-schema/database rollout.
 - [x] 2026-12-09: freeze A13M0 cyclic representation, station-compatible
   predictors, held-out roles, estimators, and gates.
-- [ ] Publish and execute A13M0 from exact `origin/main` source.
+- [x] 2026-12-09: publish, execute, byte-replay, and negatively close A13M0 as
+  `CYCLIC_STATE_PREDICTABILITY_NOT_SUPPORTED`.
+- [x] 2026-12-09: freeze the bounded A13M1 independent-month corrective.
+- [ ] Publish and execute A13M1 from exact `origin/main` source.
 - [ ] If supported, freeze and execute fresh-generation validation.
 - [ ] If generation passes, specify and implement the station-schema revision,
   conversion compatibility, coefficient builder, and full U.S. collection.
@@ -31,6 +34,9 @@ Faithful CLIGEN remains byte-identical and unchanged.
 - A11E17 showed that the coherence penalty survives target-history resampling;
   development stations differ mainly in month-pair arrangement, not aggregate
   coherence strength.
+- A13M0 showed that a fixed two-harmonic rank-two surface is itself too
+  restrictive: even its oracle missed the representation gate, while ridge
+  transfer was stable but only marginally better than the regime median.
 
 ## Decision Log
 
@@ -40,17 +46,21 @@ Faithful CLIGEN remains byte-identical and unchanged.
 - Restrict predictors to information representable by the typed station model.
 - Reserve `.par`/station-schema work until predictability and generation pass;
   legacy 83-record `.par` bytes remain a faithful compatibility input.
+- Test independent monthly persistent states next. This removes the shared
+  cross-month covariance that failed both A11E16 and A13M0 while retaining the
+  smallest mechanism capable of repairing interannual variance.
 
 ## Outcomes & Retrospective
 
-Pending A13M0 execution.
+A13M0 closed negatively without runtime changes. A13M1 is scaffolded.
 
 ## Context and Orientation
 
-The first package is
+The first package was
 `docs/work-packages/20261209-a13m0-cyclic-state-predictability/`. It consumes
 the authenticated A10 corpus through A11E17's loader. A11E16 and A11E17 are
-immutable predecessor evidence. The modern station surface is governed by
+immutable predecessor evidence. Its corrective successor is
+`docs/work-packages/20261209-a13m1-independent-monthly-state/`. The modern station surface is governed by
 `docs/specifications/SPEC-STATION-DOCUMENT.md`; the legacy fixed-width input is
 governed by `docs/specifications/SPEC-PAR.md`.
 
@@ -108,3 +118,6 @@ faithful-mode arithmetic or silently reinterpret legacy `.par` inputs.
 2026-12-09: initial plan created from the operator's instruction to proceed and,
 if the strategy is functional, revise the station parameter schema and generate
 coefficients for all U.S. climate stations.
+
+2026-12-09: recorded A13M0's negative result and opened the simplest corrective,
+independent monthly interannual states with no imposed cross-month covariance.

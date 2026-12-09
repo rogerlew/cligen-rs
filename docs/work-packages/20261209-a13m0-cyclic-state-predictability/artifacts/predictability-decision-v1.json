@@ -1,0 +1,22 @@
+{
+  "confirmation_authorized": false,
+  "disposition": "CYCLIC_STATE_PREDICTABILITY_NOT_SUPPORTED",
+  "fresh_generation_authorized": false,
+  "gates": {
+    "hash_half_stability": true,
+    "rank2_representation": false,
+    "regime_improvement_count": true,
+    "ridge_mean_vs_regime": false,
+    "ridge_median_vs_regime": false
+  },
+  "hash_half_disagreement_over_error": 0.06319815119997514,
+  "production_authorized": false,
+  "regimes_improved": 4,
+  "representation_median_rmse_ratio": 0.859778683622327,
+  "ridge_vs_regime_mean_rmse_ratio": 0.9853868573869647,
+  "ridge_vs_regime_median_rmse_ratio": 0.9838385898280922,
+  "schema_version": "a13m0-decision-1",
+  "selected_ridge_alpha": 1.0,
+  "station_schema_revision_authorized": false,
+  "terminal": "EXECUTED-COMPLETE"
+}

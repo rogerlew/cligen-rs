@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "execution_id": "a13m1-independent-monthly-state-v1",
+  "coefficient_id": "log_monthly_residual_variance_plus_0p01_v1",
+  "variance_floor_c2": 0.01,
+  "expected": {
+    "candidate_fit_objects": 1200,
+    "fit_validation_objects": 240,
+    "objects_per_candidate_regime": 200,
+    "objects_per_validation_regime": 40,
+    "regimes": 6,
+    "months": 12
+  },
+  "ridge": {
+    "alphas": [0.1, 1.0, 10.0, 100.0],
+    "folds": 5
+  },
+  "gate": {
+    "representation_median_rmse_ratio_max": 0.8,
+    "ridge_vs_regime_median_variance_rmse_ratio_max": 0.95,
+    "ridge_vs_regime_mean_variance_rmse_ratio_max": 0.98,
+    "regime_improvement_min": 4,
+    "hash_half_disagreement_over_error_max": 0.75
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "dependencies": {
+    "a13m0_analyzer": "1d5a6b3774fcc0164dd8c572ba82fdbd9c3d1d750155cb59e5f5b8c9c92d1f76",
+    "a13m0_manifest": "8da0c104e781c82676693bc9ae1efd0160801490cdab4a85bd16495652a3a812",
+    "a13m0_decision": "7a95fcf8ab0b820f22261b651ed8cc77a0ddf666822ad4c448e08e9c750deb5f",
+    "a13m0_feature_target": "50f9a1fe63b0e8d528694a03c4927fd5a3375d99b7ca06890249d068e8035ded"
+  },
+  "development_target_access": false,
+  "confirmation_target_access": false
+}

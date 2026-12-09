@@ -925,6 +925,16 @@ follow-through is a versioned station schema and deterministic coefficients for
 all U.S. climate stations. No schema, station collection, confirmation access,
 production profile, or default change is authorized by the scaffold.
 
+**A13M0 cyclic-state predictability complete (2026-12-09):** the rank-two
+Fourier representation failed its held-out representation gate, and the stable
+covariate ridge improved the regime median by only 1.6% rather than the frozen
+5%. [A13M0](work-packages/20261209-a13m0-cyclic-state-predictability/package.md)
+closed `CYCLIC_STATE_PREDICTABILITY_NOT_SUPPORTED`; no generation or station
+schema work follows from it. The bounded
+[A13M1 independent-month state](work-packages/20261209-a13m1-independent-monthly-state/package.md)
+removes the unsupported common cross-month factor and tests whether monthly
+interannual variances alone are predictably transferable.
+
 **Public comparator follow-through complete (2026-07-18):** the independent
 [PRISM mode bundle and pedigree package](work-packages/20260718-prism-mode-bundle-pedigree/package.md)
 closed with `PRISM-MODE-BUNDLE-PEDIGREE-READY`. The Cargo mode now emits a
