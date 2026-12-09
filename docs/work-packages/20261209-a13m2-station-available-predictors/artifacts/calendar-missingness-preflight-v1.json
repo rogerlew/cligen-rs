@@ -1,0 +1,50 @@
+{
+  "calendar_profile": "daymet_official_365_v1",
+  "confirmation_target_series_accessed": false,
+  "development_target_series_accessed": false,
+  "eligibility": "required-field mask then complete month/year aggregation",
+  "fit": {
+    "axis_rows_per_object": 10958,
+    "calendar_objects": 1440,
+    "masked_dates": [
+      "1980-12-31",
+      "1984-12-31",
+      "1988-12-31",
+      "1992-12-31",
+      "1996-12-31",
+      "2000-12-31",
+      "2004-12-31",
+      "2008-12-31"
+    ],
+    "object_receipts_sha256": "3fb1ed58bbbc49ce96e370dfec89eba8530a8c8eacad49dfbe2e9a7e89f0bd68",
+    "observed_rows_per_object": 10950,
+    "role_counts": {
+      "candidate_fit": 1200,
+      "fit_validation": 240
+    }
+  },
+  "fit_period": {
+    "end_inclusive": "2009-12-31",
+    "start": "1980-01-01"
+  },
+  "regime_counts": {
+    "candidate_fit:arid_boundary": 200,
+    "candidate_fit:cold": 200,
+    "candidate_fit:hot_arid": 200,
+    "candidate_fit:humid": 200,
+    "candidate_fit:monsoonal_transition": 200,
+    "candidate_fit:non_monsoonal_semi_arid": 200,
+    "fit_validation:arid_boundary": 40,
+    "fit_validation:cold": 40,
+    "fit_validation:hot_arid": 40,
+    "fit_validation:humid": 40,
+    "fit_validation:monsoonal_transition": 40,
+    "fit_validation:non_monsoonal_semi_arid": 40
+  },
+  "roles": {
+    "candidate_fit": 1200,
+    "fit_validation": 240
+  },
+  "schema_version": "a13m2-calendar-preflight-1",
+  "selected_feature_id": "station_location_regime_temperature_normals_v1"
+}

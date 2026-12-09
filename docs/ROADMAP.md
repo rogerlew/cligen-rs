@@ -944,6 +944,13 @@ therefore repeats the exact decision with only station location, regime, and
 monthly temperature normals. Fresh generation and schema work remain closed
 until that correction passes.
 
+**A13M2 station-available transfer supported (2026-12-09):** the reduced
+location/regime/monthly-normal model passed all held-out gates, improving five
+of six regimes with strong hash-half stability. Cold validation remained the
+weak regime. [A13M3](work-packages/20261209-a13m3-independent-monthly-fresh-generation/package.md)
+therefore performs a fresh 20-station × 32-burn CLIGEN comparison with overall,
+station, cohort, and regime guards before any schema revision.
+
 **Public comparator follow-through complete (2026-07-18):** the independent
 [PRISM mode bundle and pedigree package](work-packages/20260718-prism-mode-bundle-pedigree/package.md)
 closed with `PRISM-MODE-BUNDLE-PEDIGREE-READY`. The Cargo mode now emits a

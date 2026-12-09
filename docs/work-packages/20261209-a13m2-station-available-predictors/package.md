@@ -1,6 +1,6 @@
 # A13M2 — Station-Available Predictor Transfer
 
-Status: `SCAFFOLDED`
+Status: `EXECUTED-COMPLETE — STATION_AVAILABLE_PREDICTABILITY_SUPPORTED`
 
 Date: 2026-12-09
 
@@ -55,3 +55,17 @@ fresh-generation validation.
 
 Manifest, source/tests, preflight, feature/target, evidence, decision, receipt,
 review, and test results.
+
+## Outcome
+
+Exact-source execution and byte-identical replay completed from published
+commit `9efa618abab8894e5369459b65c390ddf6f12bf3`. The reduced model passed
+all gates using only location, regime, and monthly temperature normals. Median
+and mean monthly-variance error ratios versus the regime median were `0.88964`
+and `0.80630`; five of six regimes improved, and hash-half disagreement was
+`0.20276` of held-out error. The cold regime was worse than its regime median,
+so fresh generation retains explicit station, cohort, and regime guards.
+
+Disposition: `STATION_AVAILABLE_PREDICTABILITY_SUPPORTED`. A separate fresh
+generation package is authorized. Station schema revision, coefficient
+publication, confirmation, production, and defaults remain unauthorized.

@@ -25,8 +25,14 @@ Faithful CLIGEN remains byte-identical and unchanged.
   diagnostic predictor surface.
 - [x] 2026-12-09: identify unavailable `.par` predictors and freeze A13M2 using
   only location, regime, and monthly temperature normals.
-- [ ] Publish and execute A13M2 from exact `origin/main` source.
-- [ ] If supported, freeze and execute fresh-generation validation.
+- [x] 2026-12-09: publish and execute A13M2 from exact `origin/main` source.
+- [x] 2026-12-09: publish, execute, replay, and support A13M2 on the
+  station-available predictor surface.
+- [x] 2026-12-09: freeze A13M3 fresh CLIGEN generation with new burns,
+  independent month seeds, transferred regime persistence, and regime guards.
+- [ ] Publish and execute A13M3 from exact `origin/main` source.
+- [ ] Publish and execute A13M3 fresh-generation validation from exact
+  `origin/main` source.
 - [ ] If generation passes, specify and implement the station-schema revision,
   conversion compatibility, coefficient builder, and full U.S. collection.
 - [ ] Validate installation, provenance, faithful compatibility, and rollout.
@@ -45,6 +51,8 @@ Faithful CLIGEN remains byte-identical and unchanged.
 - A13M1's independent monthly variances passed all scientific gates, but its
   Daymet dispersion and persistence predictors do not exist in legacy station
   records. A reduced station-available surface is required before generation.
+- A13M2 retained a material held-out advantage without unavailable predictors;
+  cold stations require explicit downstream guards.
 
 ## Decision Log
 
@@ -61,7 +69,8 @@ Faithful CLIGEN remains byte-identical and unchanged.
 ## Outcomes & Retrospective
 
 A13M0 closed negatively. A13M1 established a supported independent-month
-representation. A13M2 is the required station-availability correction.
+representation. A13M2 established station-available transfer. A13M3 is the
+fresh generation gate before schema work.
 
 ## Context and Orientation
 
@@ -134,3 +143,6 @@ independent monthly interannual states with no imposed cross-month covariance.
 2026-12-09: recorded A13M1's supported result and added A13M2 after verifying
 that the original diagnostic predictor vector could not be populated from all
 legacy station files.
+
+2026-12-09: recorded A13M2's supported reduced predictor and opened fresh
+generation with explicit cold-regime protection.
