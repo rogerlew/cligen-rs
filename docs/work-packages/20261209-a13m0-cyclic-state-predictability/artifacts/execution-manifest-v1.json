@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "execution_id": "a13m0-cyclic-state-predictability-v1",
+  "basis_id": "day_weighted_centered_fourier_harmonics_1_2_rank2_v1",
+  "feature_id": "station_par_compatible_climatology_v1",
+  "expected": {
+    "candidate_fit_objects": 1200,
+    "fit_validation_objects": 240,
+    "objects_per_candidate_regime": 200,
+    "objects_per_validation_regime": 40,
+    "regimes": 6,
+    "months": 12,
+    "basis_dimensions": 4,
+    "latent_rank": 2
+  },
+  "ridge": {
+    "alphas": [0.1, 1.0, 10.0, 100.0],
+    "folds": 5
+  },
+  "gate": {
+    "representation_median_rmse_ratio_max": 0.8,
+    "ridge_vs_regime_median_rmse_ratio_max": 0.95,
+    "ridge_vs_regime_mean_rmse_ratio_max": 0.98,
+    "regime_improvement_min": 4,
+    "hash_half_disagreement_over_error_max": 0.75
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "system": "Darwin",
+    "machine": "arm64"
+  },
+  "dependencies": {
+    "a11e17_analyzer": "24e0eedc60d6cf5ffd9a9b20fc9298b10b846f5349528559bb4904db4d417512",
+    "a11e17_manifest": "79a9e7a458b36c2beeb7062988fc6a737a9d134734ea36f18dab54e8ad39359a",
+    "a11e16_decision": "b9c8b2e33e503dbae368d658add856b49408bf4a397f0c6690603b82254bbbef",
+    "a11e17_decision": "f26c9990b92841d6bfb0c0174f2b96e3af9c26f2e3e9ff4a944ede343424697d"
+  },
+  "confirmation_target_access": false
+}

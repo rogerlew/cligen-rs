@@ -915,6 +915,16 @@ represent. No positive annual-dispersion/coherence tradeoff was resolved.
 Disposition: `COHERENCE_PENALTY_RESAMPLING_ROBUST`; A11E16 remains terminal and
 no successor, confirmation, or production change is authorized.
 
+**Operator direction 2026-12-09: open a new A13 transferable cyclic-state
+lineage.** [A13M0](work-packages/20261209-a13m0-cyclic-state-predictability/package.md)
+tests whether a rank-two cyclic monthly-temperature covariance is predictable
+on the 240 held-out fit-validation objects from fields compatible with the
+typed station model. This does not reopen A11's retired rank-one loading. If
+predictability and a later fresh-generation stage pass, the intended product
+follow-through is a versioned station schema and deterministic coefficients for
+all U.S. climate stations. No schema, station collection, confirmation access,
+production profile, or default change is authorized by the scaffold.
+
 **Public comparator follow-through complete (2026-07-18):** the independent
 [PRISM mode bundle and pedigree package](work-packages/20260718-prism-mode-bundle-pedigree/package.md)
 closed with `PRISM-MODE-BUNDLE-PEDIGREE-READY`. The Cargo mode now emits a
