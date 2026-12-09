@@ -1,6 +1,6 @@
 # A11E15 — Transferred AR(1) Fresh-Burn Validation
 
-Status: `SCAFFOLDED`
+Status: `EXECUTED-COMPLETE — TRANSFERRED_AR1_FRESH_BURN_VALIDATED`
 
 Date: 2026-12-08
 
@@ -60,4 +60,29 @@ authorizes confirmation or production.
 ## Artifacts
 
 - `artifacts/execution-manifest-v1.json`, `execute.py`, `test_execute.py`.
-- `artifacts/review.md` — pending exact-source execution.
+- `artifacts/replay-input-bundle-v1.json` and
+  `calendar-missingness-preflight-v1.json`.
+- `artifacts/thermal-loading-bundle-v1.json`, `development-evidence-v1.json`,
+  `development-decision-v1.json`, and `execution-receipt-v1.json`.
+- `artifacts/review.md` and `test-results.md`.
+
+## Outcome
+
+Exact-source execution and byte-identical replay completed from published
+commit `083ac0bdf4e4e1302fbdaec1e0ff20fa0018832e`. The run generated all 640
+fresh pairs from 32 burn identities disjoint from A11E8 and A11E10. Calendar
+and missingness preflight authenticated all 20 development objects, and
+confirmation remained sealed.
+
+The transferred regime-median AR(1) law passed overall and in every cohort.
+Overall annual-dispersion, lag-one, and low-frequency median error ratios were
+`0.12157`, `0.46659`, and `0.57175`; all other registered ratios were
+noninferior, monthly means were exactly preserved, and 639/640 pairs improved
+annual dispersion. Every station remained below the frozen `1.25` annual
+error-ratio bound.
+
+Disposition: `TRANSFERRED_AR1_FRESH_BURN_VALIDATED`. This validates the
+candidate-fit regime persistence transfer on fresh identities and authorizes
+only a separate loading-parameterization decision. The loading used here
+remains development-fitted. Confirmation, public integration, production, and
+defaults remain unauthorized.

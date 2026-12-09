@@ -1,0 +1,98 @@
+{
+  "cohort_stability_passes": true,
+  "cohorts": {
+    "0": {
+      "annual_improved": 159,
+      "annual_improvement_fraction": 0.99375,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.12569924533981622,
+        "annual_temperature_lag1_error": 0.5251648117815328,
+        "annual_temperature_low_frequency_error": 0.6963631877958871,
+        "monthly_temperature_dispersion_error": 0.5985647444804286,
+        "monthly_temperature_mean_absolute_error_c": 1.0,
+        "temperature_cross_month_correlation_rmse": 0.9717352531664262
+      },
+      "passes": true
+    },
+    "1": {
+      "annual_improved": 160,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.12152934325395143,
+        "annual_temperature_lag1_error": 0.41405823099258726,
+        "annual_temperature_low_frequency_error": 0.5847280499562599,
+        "monthly_temperature_dispersion_error": 0.5961616049005004,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999983,
+        "temperature_cross_month_correlation_rmse": 0.9882128171555692
+      },
+      "passes": true
+    },
+    "2": {
+      "annual_improved": 160,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.11086246752288526,
+        "annual_temperature_lag1_error": 0.48371487117887635,
+        "annual_temperature_low_frequency_error": 0.5586888476806915,
+        "monthly_temperature_dispersion_error": 0.6017402923990682,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999993,
+        "temperature_cross_month_correlation_rmse": 0.9714003102567763
+      },
+      "passes": true
+    },
+    "3": {
+      "annual_improved": 160,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.12299330486835394,
+        "annual_temperature_lag1_error": 0.4576954665508701,
+        "annual_temperature_low_frequency_error": 0.46133608950281535,
+        "monthly_temperature_dispersion_error": 0.603182353798765,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999993,
+        "temperature_cross_month_correlation_rmse": 0.9661879152030103
+      },
+      "passes": true
+    }
+  },
+  "confirmation_authorized": false,
+  "disposition": "TRANSFERRED_AR1_FRESH_BURN_VALIDATED",
+  "loading_parameterization_decision_authorized": true,
+  "overall": {
+    "annual_improved": 639,
+    "annual_improvement_fraction": 0.9984375,
+    "metric_median_ratios_candidate_over_faithful": {
+      "annual_temperature_dispersion_error": 0.12157108016341356,
+      "annual_temperature_lag1_error": 0.4665931609985144,
+      "annual_temperature_low_frequency_error": 0.5717468241632672,
+      "monthly_temperature_dispersion_error": 0.6003080810295434,
+      "monthly_temperature_mean_absolute_error_c": 0.9999999999999988,
+      "temperature_cross_month_correlation_rmse": 0.9722090637066434
+    },
+    "passes": true,
+    "station_annual_error_ratios": {
+      "az026481": 0.06845351481179887,
+      "az028820": 0.16578516960863413,
+      "ca040442": 0.047696740264228835,
+      "ca042713": 0.029004309942077908,
+      "co050130": 0.06160849466631167,
+      "id101022": 0.4505482726019065,
+      "la160549": 0.10617618684616188,
+      "me171175": 0.2765578741472631,
+      "mn212248": 0.0451070279218886,
+      "mt243996": 0.2326394657157401,
+      "ne257665": 0.11120663713592815,
+      "nm290234": 0.1357630067437119,
+      "nv262631": 0.09219510722995376,
+      "nv264436": 0.060276647138656984,
+      "nv269171": 0.6335885266402843,
+      "or350412": 0.1738686391613309,
+      "sc381544": 0.2104088620671726,
+      "tx413280": 0.11506488174598115,
+      "tx417262": 0.16576346215097784,
+      "wy487845": 0.061418807244929624
+    }
+  },
+  "production_authorized": false,
+  "schema_version": "a11e15-decision-1",
+  "terminal": "EXECUTED-COMPLETE"
+}

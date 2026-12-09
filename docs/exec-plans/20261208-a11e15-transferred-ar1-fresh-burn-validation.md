@@ -1,6 +1,6 @@
 # A11E15 Transferred AR(1) Fresh-Burn Validation ExecPlan
 
-Status: active
+Status: complete — `TRANSFERRED_AR1_FRESH_BURN_VALIDATED`
 
 ## Purpose / Big Picture
 
@@ -10,7 +10,7 @@ remains useful on entirely new stochastic identities.
 ## Progress
 
 - [x] 2026-12-08: recover A11E13/A11E14 authority and freeze the package.
-- [ ] Publish exact source, execute, replay, review, and close.
+- [x] 2026-12-08: publish exact source, execute, byte-replay, review, and close.
 
 ## Surprises & Discoveries
 
@@ -25,7 +25,12 @@ remains useful on entirely new stochastic identities.
 
 ## Outcomes & Retrospective
 
-Pending execution.
+The transferred regime persistence passed the unchanged overall, station, and
+four-cohort gates on 640 fresh pairs. Annual dispersion improved in 639 pairs,
+and exact replay closed the evidence chain. The result is deliberately not a
+deployable parameterization because station loading remains fitted from target
+development observations. The next scientific choice is a prospective loading
+parameterization hypothesis, not an automatic implementation successor.
 
 ## Context and Orientation
 
@@ -69,4 +74,5 @@ NumPy, Cargo, the station cache, and authenticated predecessor artifacts.
 
 ## Revision Note
 
-2026-12-08: initial exact-source execution plan.
+2026-12-08: initial plan; exact-source execution, replay, gates, review, and
+closure completed without contract revision.

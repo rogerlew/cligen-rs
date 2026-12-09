@@ -1,0 +1,36 @@
+{
+  "bundle_sha256": "de46831fc27530b2ed2f587bf815ffeb4bc54c366caf0b696f6aca73785401db",
+  "confirmation_target_series_accessed": false,
+  "inputs": {
+    "a11e10_manifest": "3ca41c141ba08b1937c1d8debd9931ba0257ddc7b8de938fca231296949cc754",
+    "a11e13_analyzer": "29555587354b757ebfd894ccc74c2e2ff9884148faa5799400c73f044f7af223",
+    "a11e14_decision": "35d5e6975f56e28d785af5d7ddd6aee42b7118b0452b0a9bb58c456e85c0efde",
+    "a11e14_phi_fit": "071727f31dd780005ed4f14b170e7c42dfe8cf2baa9ca77017e6ce7861f61636",
+    "a11e2_executor": "c047eb20f1132c73045a1aaae91878e786bd200c08c82cdc0bab988a686b252f",
+    "a11e2_manifest": "1dc78ed31f695ccb64e8072cc7c52893b4ba44271704f9b2eca4118d54f1aa6e",
+    "a11e8_contract": "c21907de35d1dae9bcb5a543a354342ca00e722db7170fecc2b2f754cee3c01a",
+    "a11e8_executor": "8cc57fefb21ff03e566c82c5ed028b452fdaf5e7a9e144d34257cb99ef1a4a33",
+    "a11e8_manifest": "ffb743f9843498c19196313fa422d1a080025461ee3c28c1289898d4583f833a",
+    "a11e9_executor": "2db309d4c49d7f4407d8ba56f5922c4708abe2945cdcf8fd7cf5adae7b99d04a",
+    "metrics": "9bf3cab2752bc84235886deabe2f8b759de2cc320259999c5ccaccce15751ffc",
+    "panel": "1c60bed0dc1fe955c8ad0d72cb10d63f9753684ff1c5dcff370459980ad22e7d"
+  },
+  "mode": "replay",
+  "outputs": {
+    "calendar-missingness-preflight-v1.json": "6fbdcd17c5582054967e5ee8b7e9a715fce89e9e8fb9baacc5eb66960c08cba0",
+    "development-decision-v1.json": "be57751e57dba5286c2725122a00d6533701bac0b019ca8db108f6a6dc6c16dd",
+    "development-evidence-v1.json": "3394f3020124bed8eede92e671c250686296e97b9576d6edc8ebca18a67a9888",
+    "thermal-loading-bundle-v1.json": "9a37a77485e8a6f69cf8b90eb97e0b7ef02e6ccca528d7911ff3ddccb2de7027"
+  },
+  "runtime": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "machine": "arm64",
+    "numpy": "2.3.5",
+    "python": "3.11.18",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "system": "Darwin"
+  },
+  "schema_version": "a11e15-execution-receipt-1",
+  "source_commit": "083ac0bdf4e4e1302fbdaec1e0ff20fa0018832e",
+  "source_tree": "ad49dbda263a4a272bbf4236b9958cbc4cd250e5"
+}
