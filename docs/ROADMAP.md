@@ -895,11 +895,14 @@ dispersion. The disposition is `TRANSFERRED_AR1_FRESH_BURN_VALIDATED`. The
 development-fitted station loading remains explicit, so the result validates
 persistence transfer only and authorizes no confirmation or production.
 
-**A11E16 regime loading transfer active (2026-12-08):**
+**A11E16 regime loading transfer complete (2026-12-08):**
 [A11E16](work-packages/20261208-a11e16-regime-loading-transfer/package.md)
-tests one candidate-fit-only residual-covariance loading per regime against
-the A11E15 fresh grid. It adds no regression, nearest-neighbor routing, or
-selector and keeps confirmation sealed.
+tested one candidate-fit-only residual-covariance loading per regime against
+the A11E15 fresh grid. Loading stability failed in two regimes, and all four
+cohorts worsened cross-month correlation beyond the frozen bound. The terminal
+disposition is `LOADING_NONDEPLOYABLE_RETIRE_THERMAL_CAMPAIGN`: transferred
+persistence remains supported research evidence, but the thermal overlay is
+not deployable and no confirmation or production stage is authorized.
 
 **Public comparator follow-through complete (2026-07-18):** the independent
 [PRISM mode bundle and pedigree package](work-packages/20260718-prism-mode-bundle-pedigree/package.md)

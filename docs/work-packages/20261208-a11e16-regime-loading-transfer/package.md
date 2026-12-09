@@ -1,6 +1,6 @@
 # A11E16 — Regime Loading Transfer
 
-Status: `SCAFFOLDED`
+Status: `EXECUTED-COMPLETE — LOADING_NONDEPLOYABLE_RETIRE_THERMAL_CAMPAIGN`
 
 Date: 2026-12-08
 
@@ -56,4 +56,28 @@ Close supported, retire the thermal campaign, or exact integrity HOLD.
 ## Artifacts
 
 - `artifacts/execution-manifest-v1.json`, `analyze.py`, `test_analyze.py`.
-- `artifacts/review.md` — pending exact-source execution.
+- `artifacts/calendar-missingness-preflight-v1.json`, `loading-fit-v1.json`.
+- `artifacts/transfer-evidence-v1.json`, `transfer-decision-v1.json`, and
+  `execution-receipt-v1.json`.
+- `artifacts/review.md` and `test-results.md`.
+
+## Outcome
+
+Exact-source execution and byte-identical replay completed from published
+commit `72d1e4e218d01c413ee24c1d90d53b4b039ae6f1`. Fitting used exactly 1,200
+candidate-fit objects, 200 in each authenticated regime; development records
+were evaluation-only and confirmation remained sealed.
+
+The loading MAE improved only narrowly over zero (`0.67782 °C` versus
+`0.69965 °C`). Stability failed: hot-arid and humid deterministic-half maximum
+component differences were `0.38479 °C` and `0.27734 °C`, above the frozen
+`0.25 °C` bound. Downstream annual-dispersion, lag-one, and low-frequency
+ratios improved strongly, but cross-month correlation RMSE was `1.20161` of
+faithful overall and ranged from `1.17406` to `1.22048` across the four
+cohorts. Therefore the overall and every cohort gate failed.
+
+Disposition: `LOADING_NONDEPLOYABLE_RETIRE_THERMAL_CAMPAIGN`. A11E15 remains
+valid evidence that transferred persistence works when target-fitted loadings
+are available, but no role-correct loading law passed. The thermal overlay is
+not deployable; no fresh-burn successor, confirmation, public integration,
+production, or default change is authorized.

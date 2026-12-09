@@ -1,6 +1,6 @@
 # A11E16 Regime Loading Transfer ExecPlan
 
-Status: active
+Status: complete — `LOADING_NONDEPLOYABLE_RETIRE_THERMAL_CAMPAIGN`
 
 ## Purpose / Big Picture
 
@@ -10,7 +10,7 @@ law with the simplest candidate-fit-only estimator.
 ## Progress
 
 - [x] 2026-12-08: freeze the role firewall, estimator, and gates.
-- [ ] Publish exact source, execute, byte-replay, review, and close.
+- [x] 2026-12-08: publish exact source, execute, byte-replay, review, and close.
 
 ## Surprises & Discoveries
 
@@ -28,7 +28,11 @@ law with the simplest candidate-fit-only estimator.
 
 ## Outcomes & Retrospective
 
-Pending execution.
+The candidate-fit loading improved zero-loading MAE only slightly and failed
+the frozen stability bound in two regimes. More importantly, the complete
+A11E15 fresh grid worsened cross-month correlation in every cohort. The
+terminal result retires this thermal overlay campaign: transferred persistence
+is supported, but no role-correct loading parameterization is supported.
 
 ## Context and Orientation
 
@@ -70,4 +74,5 @@ predecessor artifacts and the local authenticated observed corpus.
 
 ## Revision Note
 
-2026-12-08: initial exact-source execution plan.
+2026-12-08: initial plan; exact-source execution, replay, gates, review, and
+terminal campaign closure completed without contract revision.

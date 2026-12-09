@@ -1,0 +1,102 @@
+{
+  "cohort_stability_passes": false,
+  "cohorts": {
+    "0": {
+      "annual_improved": 151,
+      "annual_improvement_fraction": 0.94375,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.23132733542082912,
+        "annual_temperature_lag1_error": 0.5761370126263987,
+        "annual_temperature_low_frequency_error": 0.7202006899947302,
+        "monthly_temperature_dispersion_error": 0.6790437053168773,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999994,
+        "temperature_cross_month_correlation_rmse": 1.1740638672976111
+      },
+      "passes": false
+    },
+    "1": {
+      "annual_improved": 153,
+      "annual_improvement_fraction": 0.95625,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.22350022158983965,
+        "annual_temperature_lag1_error": 0.5421403629825228,
+        "annual_temperature_low_frequency_error": 0.6387156773359983,
+        "monthly_temperature_dispersion_error": 0.6906951812715283,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999997,
+        "temperature_cross_month_correlation_rmse": 1.2204827919370604
+      },
+      "passes": false
+    },
+    "2": {
+      "annual_improved": 153,
+      "annual_improvement_fraction": 0.95625,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.23549870885597457,
+        "annual_temperature_lag1_error": 0.5106264503771172,
+        "annual_temperature_low_frequency_error": 0.6216534439540709,
+        "monthly_temperature_dispersion_error": 0.6862148420743206,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999994,
+        "temperature_cross_month_correlation_rmse": 1.2029382564141646
+      },
+      "passes": false
+    },
+    "3": {
+      "annual_improved": 150,
+      "annual_improvement_fraction": 0.9375,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.23082821032356224,
+        "annual_temperature_lag1_error": 0.48928181906431084,
+        "annual_temperature_low_frequency_error": 0.4897335933807157,
+        "monthly_temperature_dispersion_error": 0.6747629032501754,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999993,
+        "temperature_cross_month_correlation_rmse": 1.1942806295139745
+      },
+      "passes": false
+    }
+  },
+  "confirmation_authorized": false,
+  "disposition": "LOADING_NONDEPLOYABLE_RETIRE_THERMAL_CAMPAIGN",
+  "fresh_burn_fully_transferred_validation_authorized": false,
+  "loading_mae_c": 0.6778204220063971,
+  "loading_mae_improves_zero": true,
+  "overall": {
+    "annual_improved": 607,
+    "annual_improvement_fraction": 0.9484375,
+    "metric_median_ratios_candidate_over_faithful": {
+      "annual_temperature_dispersion_error": 0.22943532498155456,
+      "annual_temperature_lag1_error": 0.5312938096701001,
+      "annual_temperature_low_frequency_error": 0.614172308662532,
+      "monthly_temperature_dispersion_error": 0.6842152407858693,
+      "monthly_temperature_mean_absolute_error_c": 0.9999999999999988,
+      "temperature_cross_month_correlation_rmse": 1.2016130731745829
+    },
+    "passes": false,
+    "station_annual_error_ratios": {
+      "az026481": 0.14330126828865417,
+      "az028820": 0.09548391479669568,
+      "ca040442": 0.2736191209540307,
+      "ca042713": 0.21846440214426702,
+      "co050130": 0.2081774402712982,
+      "id101022": 0.5622832520570931,
+      "la160549": 1.0051918309936125,
+      "me171175": 0.05605435434588441,
+      "mn212248": 0.17613706069141374,
+      "mt243996": 0.7138986757244447,
+      "ne257665": 0.6317472126193985,
+      "nm290234": 0.08057081337265613,
+      "nv262631": 0.05113731065916404,
+      "nv264436": 0.2827966682957688,
+      "nv269171": 0.041411842869258496,
+      "or350412": 0.5898193568814268,
+      "sc381544": 0.9942988033287776,
+      "tx413280": 0.27800295756859417,
+      "tx417262": 0.17589184310894337,
+      "wy487845": 0.03468257117922937
+    }
+  },
+  "production_authorized": false,
+  "schema_version": "a11e16-decision-1",
+  "stability_passes": false,
+  "terminal": "EXECUTED-COMPLETE",
+  "zero_loading_mae_c": 0.699653452862235
+}

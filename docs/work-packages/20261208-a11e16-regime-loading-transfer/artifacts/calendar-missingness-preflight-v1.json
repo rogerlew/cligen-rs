@@ -1,0 +1,34 @@
+{
+  "candidate_fit": {
+    "axis_rows_per_object": 10958,
+    "calendar_objects": 1440,
+    "masked_dates": [
+      "1980-12-31",
+      "1984-12-31",
+      "1988-12-31",
+      "1992-12-31",
+      "1996-12-31",
+      "2000-12-31",
+      "2004-12-31",
+      "2008-12-31"
+    ],
+    "object_receipts_sha256": "3fb1ed58bbbc49ce96e370dfec89eba8530a8c8eacad49dfbe2e9a7e89f0bd68",
+    "observed_rows_per_object": 10950,
+    "role_counts": {
+      "candidate_fit": 1200,
+      "fit_validation": 240
+    }
+  },
+  "confirmation_target_series_accessed": false,
+  "fitting_object_count": 1200,
+  "fitting_role": "candidate_fit",
+  "regime_counts": {
+    "arid_boundary": 200,
+    "cold": 200,
+    "hot_arid": 200,
+    "humid": 200,
+    "monsoonal_transition": 200,
+    "non_monsoonal_semi_arid": 200
+  },
+  "schema_version": "a11e16-preflight-1"
+}
