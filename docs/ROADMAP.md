@@ -951,6 +951,12 @@ weak regime. [A13M3](work-packages/20261209-a13m3-independent-monthly-fresh-gene
 therefore performs a fresh 20-station × 32-burn CLIGEN comparison with overall,
 station, cohort, and regime guards before any schema revision.
 
+**A13M3 fresh generation rejected (2026-12-09):** the independent-month
+candidate improved annual dispersion in 639 of 640 pairs and passed aggregate,
+station, and cohort guards, but arid-boundary and cold low-frequency errors
+were `1.36015` and `1.08773` of faithful against a `1.05` limit. Station-schema
+revision and all-U.S.-station coefficient materialization remain blocked.
+
 **Public comparator follow-through complete (2026-07-18):** the independent
 [PRISM mode bundle and pedigree package](work-packages/20260718-prism-mode-bundle-pedigree/package.md)
 closed with `PRISM-MODE-BUNDLE-PEDIGREE-READY`. The Cargo mode now emits a

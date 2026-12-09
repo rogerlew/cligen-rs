@@ -155,7 +155,7 @@ Start from [templates/package.md](templates/package.md).
 | [20261209-a13m0-cyclic-state-predictability](20261209-a13m0-cyclic-state-predictability/package.md) | EXECUTED-COMPLETE — CYCLIC_STATE_PREDICTABILITY_NOT_SUPPORTED |
 | [20261209-a13m1-independent-monthly-state](20261209-a13m1-independent-monthly-state/package.md) | EXECUTED-COMPLETE — INDEPENDENT_MONTHLY_STATE_PREDICTABILITY_SUPPORTED |
 | [20261209-a13m2-station-available-predictors](20261209-a13m2-station-available-predictors/package.md) | EXECUTED-COMPLETE — STATION_AVAILABLE_PREDICTABILITY_SUPPORTED |
-| [20261209-a13m3-independent-monthly-fresh-generation](20261209-a13m3-independent-monthly-fresh-generation/package.md) | SCAFFOLDED |
+| [20261209-a13m3-independent-monthly-fresh-generation](20261209-a13m3-independent-monthly-fresh-generation/package.md) | EXECUTED-COMPLETE — INDEPENDENT_MONTHLY_FRESH_GENERATION_REJECTED |
 | [20260722-lemhi-gpu-capacity-policy](20260722-lemhi-gpu-capacity-policy/package.md) | EXECUTED-COMPLETE |
 | [20260718-prism-mode-bundle-pedigree](20260718-prism-mode-bundle-pedigree/package.md) | EXECUTED-COMPLETE |
 | [20260718-prism-residual-attribution](20260718-prism-residual-attribution/package.md) | SCAFFOLDED |

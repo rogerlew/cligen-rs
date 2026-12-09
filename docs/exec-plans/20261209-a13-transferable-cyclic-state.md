@@ -20,7 +20,7 @@ Faithful CLIGEN remains byte-identical and unchanged.
 - [x] 2026-12-09: publish, execute, byte-replay, and negatively close A13M0 as
   `CYCLIC_STATE_PREDICTABILITY_NOT_SUPPORTED`.
 - [x] 2026-12-09: freeze the bounded A13M1 independent-month corrective.
-- [ ] Publish and execute A13M1 from exact `origin/main` source.
+- [x] 2026-12-09: publish and execute A13M1 from exact `origin/main` source.
 - [x] 2026-12-09: publish, execute, replay, and support A13M1 on its full
   diagnostic predictor surface.
 - [x] 2026-12-09: identify unavailable `.par` predictors and freeze A13M2 using
@@ -30,8 +30,7 @@ Faithful CLIGEN remains byte-identical and unchanged.
   station-available predictor surface.
 - [x] 2026-12-09: freeze A13M3 fresh CLIGEN generation with new burns,
   independent month seeds, transferred regime persistence, and regime guards.
-- [ ] Publish and execute A13M3 from exact `origin/main` source.
-- [ ] Publish and execute A13M3 fresh-generation validation from exact
+- [x] 2026-12-09: publish, execute, and byte-replay A13M3 from exact
   `origin/main` source.
 - [ ] If generation passes, specify and implement the station-schema revision,
   conversion compatibility, coefficient builder, and full U.S. collection.
@@ -53,6 +52,9 @@ Faithful CLIGEN remains byte-identical and unchanged.
   records. A reduced station-available surface is required before generation.
 - A13M2 retained a material held-out advantage without unavailable predictors;
   cold stations require explicit downstream guards.
+- A13M3 improved annual dispersion in 639 of 640 pairs and passed aggregate,
+  station, and cohort gates, but arid-boundary and cold low-frequency regime
+  guards failed. Schema revision and coefficient rollout remain blocked.
 
 ## Decision Log
 
@@ -69,8 +71,9 @@ Faithful CLIGEN remains byte-identical and unchanged.
 ## Outcomes & Retrospective
 
 A13M0 closed negatively. A13M1 established a supported independent-month
-representation. A13M2 established station-available transfer. A13M3 is the
-fresh generation gate before schema work.
+representation, and A13M2 established station-available transfer. A13M3
+rejected the fresh candidate on two regime low-frequency guards, so schema
+work remains unauthorized.
 
 ## Context and Orientation
 
@@ -146,3 +149,6 @@ legacy station files.
 
 2026-12-09: recorded A13M2's supported reduced predictor and opened fresh
 generation with explicit cold-regime protection.
+
+2026-12-09: executed A13M3. Strong aggregate gains did not override failed
+arid-boundary and cold low-frequency guards; schema and rollout remain blocked.

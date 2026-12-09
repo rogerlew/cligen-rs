@@ -1,6 +1,6 @@
 # A13M3 — Independent Monthly Fresh Generation
 
-Status: `SCAFFOLDED`
+Status: `EXECUTED-COMPLETE — INDEPENDENT_MONTHLY_FRESH_GENERATION_REJECTED`
 
 Date: 2026-12-09
 
@@ -56,3 +56,22 @@ station schema and coefficient materialization.
 
 Manifest, executor/tests, replay-input bundle, coefficient bundle, preflight,
 development evidence and decision, receipt, review, and tests.
+
+## Outcome
+
+Exact-source execution and byte-identical replay completed from published
+commit `632cca70405fb191f9e703a54fd75722a12da909`. The candidate improved
+annual-dispersion error to `0.29917` of faithful overall, and 639 of 640 pairs
+improved. All stations and all four cohorts passed. Monthly means remained
+exactly preserved.
+
+The prospectively frozen regime guards rejected the candidate. Arid-boundary
+annual low-frequency error was `1.36015` of faithful and cold was `1.08773`,
+both above the `1.05` noninferiority limit. Four other regimes passed. The
+result is not an integrity failure: all 640 pairs were present, every monthly
+delta summed to exactly zero tenths, and the four scientific outputs replayed
+byte-identically.
+
+Disposition: `INDEPENDENT_MONTHLY_FRESH_GENERATION_REJECTED`. Station-schema
+revision, all-station coefficient materialization, confirmation, production,
+and defaults remain unauthorized.

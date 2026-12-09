@@ -1,0 +1,179 @@
+{
+  "cohort_stability_passes": true,
+  "cohorts": {
+    "0": {
+      "annual_improved": 160,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.3174080878118929,
+        "annual_temperature_lag1_error": 0.7299391545867981,
+        "annual_temperature_low_frequency_error": 0.8512105229818506,
+        "monthly_temperature_dispersion_error": 0.3021404720781464,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999997,
+        "temperature_cross_month_correlation_rmse": 1.0081535456694535
+      },
+      "passes": true
+    },
+    "1": {
+      "annual_improved": 159,
+      "annual_improvement_fraction": 0.99375,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.30122909311448226,
+        "annual_temperature_lag1_error": 0.6663498053700835,
+        "annual_temperature_low_frequency_error": 0.8044018160209228,
+        "monthly_temperature_dispersion_error": 0.30719109794436816,
+        "monthly_temperature_mean_absolute_error_c": 1.0000000000000002,
+        "temperature_cross_month_correlation_rmse": 1.00896643402203
+      },
+      "passes": true
+    },
+    "2": {
+      "annual_improved": 160,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.2992539858014869,
+        "annual_temperature_lag1_error": 0.7610329907124502,
+        "annual_temperature_low_frequency_error": 0.8904630299901659,
+        "monthly_temperature_dispersion_error": 0.30564423503502464,
+        "monthly_temperature_mean_absolute_error_c": 1.000000000000001,
+        "temperature_cross_month_correlation_rmse": 0.9952485882622923
+      },
+      "passes": true
+    },
+    "3": {
+      "annual_improved": 160,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.2729728998469936,
+        "annual_temperature_lag1_error": 0.7663933691215554,
+        "annual_temperature_low_frequency_error": 0.8519552574982558,
+        "monthly_temperature_dispersion_error": 0.31106134956452325,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999988,
+        "temperature_cross_month_correlation_rmse": 1.038382190675576
+      },
+      "passes": true
+    }
+  },
+  "confirmation_authorized": false,
+  "disposition": "INDEPENDENT_MONTHLY_FRESH_GENERATION_REJECTED",
+  "overall": {
+    "annual_improved": 639,
+    "annual_improvement_fraction": 0.9984375,
+    "metric_median_ratios_candidate_over_faithful": {
+      "annual_temperature_dispersion_error": 0.2991699184749785,
+      "annual_temperature_lag1_error": 0.7188197660198427,
+      "annual_temperature_low_frequency_error": 0.852253938292784,
+      "monthly_temperature_dispersion_error": 0.3056446508191733,
+      "monthly_temperature_mean_absolute_error_c": 1.0000000000000004,
+      "temperature_cross_month_correlation_rmse": 1.010798759051132
+    },
+    "passes": true,
+    "station_annual_error_ratios": {
+      "az026481": 0.22898881108940222,
+      "az028820": 0.26146881398821714,
+      "ca040442": 0.34487400342617613,
+      "ca042713": 0.34398206593788866,
+      "co050130": 0.17594883114853804,
+      "id101022": 0.14661330801049136,
+      "la160549": 0.4974386493057796,
+      "me171175": 0.3162722503439259,
+      "mn212248": 0.334191357849838,
+      "mt243996": 0.11248335986545994,
+      "ne257665": 0.24581357443684512,
+      "nm290234": 0.30361546155809654,
+      "nv262631": 0.3285269238797609,
+      "nv264436": 0.3144330303224712,
+      "nv269171": 0.2754765546423025,
+      "or350412": 0.1329748558236794,
+      "sc381544": 0.34623451974726693,
+      "tx413280": 0.6349679816037805,
+      "tx417262": 0.5868423003213539,
+      "wy487845": 0.23014935378254386
+    }
+  },
+  "production_authorized": false,
+  "regime_stability_passes": false,
+  "regimes": {
+    "arid_boundary": {
+      "annual_improved": 64,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.28954227784751185,
+        "annual_temperature_lag1_error": 0.81271362328185,
+        "annual_temperature_low_frequency_error": 1.3601507495831198,
+        "monthly_temperature_dispersion_error": 0.25396126301617467,
+        "monthly_temperature_mean_absolute_error_c": 1.0000000000000004,
+        "temperature_cross_month_correlation_rmse": 1.0131640816367071
+      },
+      "passes": false
+    },
+    "cold": {
+      "annual_improved": 128,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.2666875621932475,
+        "annual_temperature_lag1_error": 1.0247166105884633,
+        "annual_temperature_low_frequency_error": 1.0877289466737896,
+        "monthly_temperature_dispersion_error": 0.3313430530848605,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999997,
+        "temperature_cross_month_correlation_rmse": 0.9875067506619566
+      },
+      "passes": false
+    },
+    "hot_arid": {
+      "annual_improved": 128,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.3153787259729637,
+        "annual_temperature_lag1_error": 0.5047702516472463,
+        "annual_temperature_low_frequency_error": 0.6663699099486574,
+        "monthly_temperature_dispersion_error": 0.22126773693965687,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999986,
+        "temperature_cross_month_correlation_rmse": 1.0318560326317336
+      },
+      "passes": true
+    },
+    "humid": {
+      "annual_improved": 64,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.473626479908517,
+        "annual_temperature_lag1_error": 0.5265681909330884,
+        "annual_temperature_low_frequency_error": 0.6283842999464294,
+        "monthly_temperature_dispersion_error": 0.28615604070696793,
+        "monthly_temperature_mean_absolute_error_c": 1.0000000000000004,
+        "temperature_cross_month_correlation_rmse": 0.9994046448248092
+      },
+      "passes": true
+    },
+    "monsoonal_transition": {
+      "annual_improved": 127,
+      "annual_improvement_fraction": 0.9921875,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.40502128481409844,
+        "annual_temperature_lag1_error": 0.6631395542458332,
+        "annual_temperature_low_frequency_error": 0.6670560855651758,
+        "monthly_temperature_dispersion_error": 0.342602098746455,
+        "monthly_temperature_mean_absolute_error_c": 1.000000000000002,
+        "temperature_cross_month_correlation_rmse": 1.0427609522343642
+      },
+      "passes": true
+    },
+    "non_monsoonal_semi_arid": {
+      "annual_improved": 128,
+      "annual_improvement_fraction": 1.0,
+      "metric_median_ratios_candidate_over_faithful": {
+        "annual_temperature_dispersion_error": 0.1539890259954506,
+        "annual_temperature_lag1_error": 0.9616720952221982,
+        "annual_temperature_low_frequency_error": 0.8984012217947677,
+        "monthly_temperature_dispersion_error": 0.40250591739408875,
+        "monthly_temperature_mean_absolute_error_c": 0.9999999999999993,
+        "temperature_cross_month_correlation_rmse": 1.0119320972551769
+      },
+      "passes": true
+    }
+  },
+  "schema_version": "a13m3-decision-1",
+  "station_schema_revision_authorized": false,
+  "terminal": "EXECUTED-COMPLETE"
+}

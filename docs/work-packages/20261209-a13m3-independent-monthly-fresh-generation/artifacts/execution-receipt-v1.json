@@ -1,0 +1,39 @@
+{
+  "bundle_sha256": "847edc5e8fc18d0fe6ede10d51f0cfa5c9d4991dc46418d98c48761e34336369",
+  "confirmation_target_series_accessed": false,
+  "inputs": {
+    "a11e14_phi_fit": "071727f31dd780005ed4f14b170e7c42dfe8cf2baa9ca77017e6ce7861f61636",
+    "a11e15_executor": "d1ac24148364fd84a1303b8335c3292c88868fa400372a633edd1bf381b4fdc9",
+    "a11e15_manifest": "e121f040c05383ac38633ee4e0e904498b2ea71afd9fad56e6f524961ba926d1",
+    "a11e2_executor": "c047eb20f1132c73045a1aaae91878e786bd200c08c82cdc0bab988a686b252f",
+    "a11e2_manifest": "1dc78ed31f695ccb64e8072cc7c52893b4ba44271704f9b2eca4118d54f1aa6e",
+    "a11e8_contract": "c21907de35d1dae9bcb5a543a354342ca00e722db7170fecc2b2f754cee3c01a",
+    "a11e8_executor": "8cc57fefb21ff03e566c82c5ed028b452fdaf5e7a9e144d34257cb99ef1a4a33",
+    "a11e9_executor": "2db309d4c49d7f4407d8ba56f5922c4708abe2945cdcf8fd7cf5adae7b99d04a",
+    "a13m0_analyzer": "1d5a6b3774fcc0164dd8c572ba82fdbd9c3d1d750155cb59e5f5b8c9c92d1f76",
+    "a13m2_analyzer": "1e74d686fa16c4e534918794542dfd6dbf626f9f9dd60075544f64b19e6b3b1c",
+    "a13m2_decision": "3cdfc774282d1ab1d09d71351d649c8744429555afe8bc23f0eb0fea35189484",
+    "a13m2_feature_target": "e55284e9e13876743a9bc7da1b29fb5b70951bd37ccacfc6c0afe5f0d329d400",
+    "a13m2_manifest": "dc7679587641a2b5c806146d324c3bc13944b675f47803d762575f198d974821",
+    "metrics": "9bf3cab2752bc84235886deabe2f8b759de2cc320259999c5ccaccce15751ffc",
+    "panel": "1c60bed0dc1fe955c8ad0d72cb10d63f9753684ff1c5dcff370459980ad22e7d"
+  },
+  "mode": "replay",
+  "outputs": {
+    "calendar-missingness-preflight-v1.json": "e632bb7413b9ef2530110021c804a478d414217e83e18daeef387ebbc54ea836",
+    "development-decision-v1.json": "56df8ea9f17aa459a31ba3e3de20a113f49d0241ad48cb33426461f24d652d63",
+    "development-evidence-v1.json": "0b96d95203c5852840dd66a4a5010f5225d4837accff92d64e60f7efbdf555ae",
+    "station-coefficient-bundle-v1.json": "8ba49248b474583eda26786f668bd6cbeed4c57c16a379a186ad4ffa2826b097"
+  },
+  "runtime": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "machine": "arm64",
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "system": "Darwin"
+  },
+  "schema_version": "a13m3-execution-receipt-1",
+  "source_commit": "632cca70405fb191f9e703a54fd75722a12da909",
+  "source_tree": "4d719767548b4ee310fbff0e604cd027b7af6aed"
+}
