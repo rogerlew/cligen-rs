@@ -146,6 +146,7 @@ Start from [templates/package.md](templates/package.md).
 | [20260910-a11e14-ar1-parameter-transfer](20260910-a11e14-ar1-parameter-transfer/package.md) | EXECUTED-COMPLETE — REGIME_PHI_TRANSFER_SUPPORTED |
 | [20261208-a11e15-transferred-ar1-fresh-burn-validation](20261208-a11e15-transferred-ar1-fresh-burn-validation/package.md) | EXECUTED-COMPLETE — TRANSFERRED_AR1_FRESH_BURN_VALIDATED |
 | [20261208-a11e16-regime-loading-transfer](20261208-a11e16-regime-loading-transfer/package.md) | EXECUTED-COMPLETE — LOADING_NONDEPLOYABLE_RETIRE_THERMAL_CAMPAIGN |
+| [20261208-a11e17-observed-monthly-coherence](20261208-a11e17-observed-monthly-coherence/package.md) | SCAFFOLDED |
 | [20260826-a12-station-selection-heuristic-evaluation](20260826-a12-station-selection-heuristic-evaluation/package.md) | EXECUTED-HOLD-UNLOCALIZABLE-DONOR |
 | [20260826-a12r1-localizability-aware-selection](20260826-a12r1-localizability-aware-selection/package.md) | EXECUTED-COMPLETE |
 | [20260826-a12r2-localizability-repair-comparison](20260826-a12r2-localizability-repair-comparison/package.md) | EXECUTED-HOLD-REPAIR-INELIGIBLE |
