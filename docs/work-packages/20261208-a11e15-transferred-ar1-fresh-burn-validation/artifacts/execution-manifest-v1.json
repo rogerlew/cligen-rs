@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "execution_id": "a11e15-transferred-ar1-fresh-burn-validation-v1",
+  "control_model_id": "faithful_5_32_3",
+  "candidate_model_id": "a11_transferred_regime_ar1_thermal_v1",
+  "seed_domain": "cligen-rs/a11e15/transferred-ar1-state-v1\\0",
+  "station_count": 20,
+  "years": 16,
+  "cohorts": [
+    {"cohort_id": 0, "root_seed_hex": "0x16bb8c4e6a9182d3", "burns": [20000003, 20000023, 20000033, 20000047, 20000059, 20000063, 20000069, 20000077]},
+    {"cohort_id": 1, "root_seed_hex": "0x8d3075f2c941be6a", "burns": [20000081, 20000093, 20000107, 20000147, 20000153, 20000159, 20000161, 20000171]},
+    {"cohort_id": 2, "root_seed_hex": "0xe4a91c738b2605fd", "burns": [20000213, 20000221, 20000243, 20000269, 20000287, 20000297, 20000303, 20000311]},
+    {"cohort_id": 3, "root_seed_hex": "0x529fc0e17d34ab86", "burns": [20000327, 20000329, 20000339, 20000353, 20000359, 20000377, 20000389, 20000429]}
+  ],
+  "gate": {"annual_max": 0.90, "noninferiority_max": 1.05, "improvement_fraction_min": 0.3333333333333333, "station_annual_max": 1.25, "every_cohort_must_pass": true},
+  "runtime": {"python": "3.11.18", "numpy": "2.3.5", "system": "Darwin", "machine": "arm64", "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)", "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)"},
+  "dependencies": {
+    "a11e8_executor": "8cc57fefb21ff03e566c82c5ed028b452fdaf5e7a9e144d34257cb99ef1a4a33",
+    "a11e8_contract": "c21907de35d1dae9bcb5a543a354342ca00e722db7170fecc2b2f754cee3c01a",
+    "a11e8_manifest": "ffb743f9843498c19196313fa422d1a080025461ee3c28c1289898d4583f833a",
+    "a11e2_executor": "c047eb20f1132c73045a1aaae91878e786bd200c08c82cdc0bab988a686b252f",
+    "a11e2_manifest": "1dc78ed31f695ccb64e8072cc7c52893b4ba44271704f9b2eca4118d54f1aa6e",
+    "a11e9_executor": "2db309d4c49d7f4407d8ba56f5922c4708abe2945cdcf8fd7cf5adae7b99d04a",
+    "a11e10_manifest": "3ca41c141ba08b1937c1d8debd9931ba0257ddc7b8de938fca231296949cc754",
+    "a11e13_analyzer": "29555587354b757ebfd894ccc74c2e2ff9884148faa5799400c73f044f7af223",
+    "a11e14_phi_fit": "071727f31dd780005ed4f14b170e7c42dfe8cf2baa9ca77017e6ce7861f61636",
+    "a11e14_decision": "35d5e6975f56e28d785af5d7ddd6aee42b7118b0452b0a9bb58c456e85c0efde",
+    "metrics": "9bf3cab2752bc84235886deabe2f8b759de2cc320259999c5ccaccce15751ffc",
+    "panel": "1c60bed0dc1fe955c8ad0d72cb10d63f9753684ff1c5dcff370459980ad22e7d"
+  },
+  "confirmation_target_access": false
+}

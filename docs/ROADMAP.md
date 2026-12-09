@@ -887,6 +887,12 @@ cohort; global failed exclusion stability while regime medians passed their
 hash-half gate. The disposition is `REGIME_PHI_TRANSFER_SUPPORTED`, authorizing
 only a fresh-burn transferred-law validation with confirmation still sealed.
 
+**A11E15 transferred AR(1) fresh-burn validation active (2026-12-08):**
+[A11E15](work-packages/20261208-a11e15-transferred-ar1-fresh-burn-validation/package.md)
+freezes 32 identities disjoint from A11E8/A11E10 and tests A11E14's fixed
+regime medians across four cohorts. The development-fitted station loading is
+retained explicitly, so this stage validates persistence transfer only.
+
 **Public comparator follow-through complete (2026-07-18):** the independent
 [PRISM mode bundle and pedigree package](work-packages/20260718-prism-mode-bundle-pedigree/package.md)
 closed with `PRISM-MODE-BUNDLE-PEDIGREE-READY`. The Cargo mode now emits a
