@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "execution_id": "a13m2-station-available-predictors-v1",
+  "feature_id": "station_location_regime_temperature_normals_v1",
+  "selected_feature_names": [
+    "latitude_degrees_north",
+    "longitude_degrees_east",
+    "tmean_c_annual",
+    "tmean_c_cyclic_1",
+    "tmean_c_cyclic_2",
+    "tmean_c_cyclic_3",
+    "tmean_c_cyclic_4",
+    "regime_arid_boundary",
+    "regime_cold",
+    "regime_hot_arid",
+    "regime_humid",
+    "regime_monsoonal_transition",
+    "regime_non_monsoonal_semi_arid"
+  ],
+  "ridge": {"alphas": [0.1, 1.0, 10.0, 100.0], "folds": 5},
+  "gate": {
+    "representation_median_rmse_ratio_max": 0.8,
+    "ridge_vs_regime_median_variance_rmse_ratio_max": 0.95,
+    "ridge_vs_regime_mean_variance_rmse_ratio_max": 0.98,
+    "regime_improvement_min": 4,
+    "hash_half_disagreement_over_error_max": 0.75
+  },
+  "runtime": {"python": "3.12.14", "numpy": "2.3.5", "system": "Darwin", "machine": "arm64"},
+  "dependencies": {
+    "a13m1_analyzer": "41e309edbc83933590b524edeb4d8b5ae0586608725e4973cd1261c5883c2153",
+    "a13m1_manifest": "149259033702b0e035badaeac15c1e0285755c0073ed290083349e2f69e2360e",
+    "a13m1_decision": "8be690c54b9f81b96903a17e96f6fa011aaac8a646f63b04d467038d9a3e22ba",
+    "a13m1_feature_target": "ab7a3254f6047eb3a91d847e97b99b26dcbb597ccdef66b03f15ca524a141e59"
+  },
+  "development_target_access": false,
+  "confirmation_target_access": false
+}

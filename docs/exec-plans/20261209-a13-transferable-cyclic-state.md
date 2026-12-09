@@ -21,6 +21,11 @@ Faithful CLIGEN remains byte-identical and unchanged.
   `CYCLIC_STATE_PREDICTABILITY_NOT_SUPPORTED`.
 - [x] 2026-12-09: freeze the bounded A13M1 independent-month corrective.
 - [ ] Publish and execute A13M1 from exact `origin/main` source.
+- [x] 2026-12-09: publish, execute, replay, and support A13M1 on its full
+  diagnostic predictor surface.
+- [x] 2026-12-09: identify unavailable `.par` predictors and freeze A13M2 using
+  only location, regime, and monthly temperature normals.
+- [ ] Publish and execute A13M2 from exact `origin/main` source.
 - [ ] If supported, freeze and execute fresh-generation validation.
 - [ ] If generation passes, specify and implement the station-schema revision,
   conversion compatibility, coefficient builder, and full U.S. collection.
@@ -37,6 +42,9 @@ Faithful CLIGEN remains byte-identical and unchanged.
 - A13M0 showed that a fixed two-harmonic rank-two surface is itself too
   restrictive: even its oracle missed the representation gate, while ridge
   transfer was stable but only marginally better than the regime median.
+- A13M1's independent monthly variances passed all scientific gates, but its
+  Daymet dispersion and persistence predictors do not exist in legacy station
+  records. A reduced station-available surface is required before generation.
 
 ## Decision Log
 
@@ -52,7 +60,8 @@ Faithful CLIGEN remains byte-identical and unchanged.
 
 ## Outcomes & Retrospective
 
-A13M0 closed negatively without runtime changes. A13M1 is scaffolded.
+A13M0 closed negatively. A13M1 established a supported independent-month
+representation. A13M2 is the required station-availability correction.
 
 ## Context and Orientation
 
@@ -121,3 +130,7 @@ coefficients for all U.S. climate stations.
 
 2026-12-09: recorded A13M0's negative result and opened the simplest corrective,
 independent monthly interannual states with no imposed cross-month covariance.
+
+2026-12-09: recorded A13M1's supported result and added A13M2 after verifying
+that the original diagnostic predictor vector could not be populated from all
+legacy station files.

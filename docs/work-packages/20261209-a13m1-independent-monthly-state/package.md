@@ -1,6 +1,6 @@
 # A13M1 — Independent Monthly State Predictability
 
-Status: `SCAFFOLDED`
+Status: `EXECUTED-COMPLETE — INDEPENDENT_MONTHLY_STATE_PREDICTABILITY_SUPPORTED`
 
 Date: 2026-12-09
 
@@ -62,3 +62,22 @@ decision authorizes fresh-generation validation.
 
 - `artifacts/execution-manifest-v1.json`, `analyze.py`, `test_analyze.py`.
 - preflight, feature/target, evidence, decision, receipt, review, and tests.
+
+## Outcome
+
+Exact-source execution and byte-identical replay completed from published
+commit `410e4b85a333d0c31e359c6d519ee694ec9c5cdc`. All scientific gates
+passed. The independent-month oracle reduced median full-covariance RMSE to
+`0.54859` of zero. Covariate ridge reduced held-out monthly-variance RMSE to
+`0.66127` of the regime median at the median and `0.62538` at the mean,
+improved all six regimes, and passed hash-half stability at `0.34766` of its
+held-out error.
+
+Disposition: `INDEPENDENT_MONTHLY_STATE_PREDICTABILITY_SUPPORTED`. The result
+supports the independent-month representation and transferability on the
+frozen predictor surface. Deployment review found that two predictors on that
+surface—Daymet daily-mean temperature dispersion and persistence—are not
+present in legacy station `.par` files. A13M2 therefore must repeat the
+decision using only location, regime, and monthly temperature normals before
+fresh generation. No schema, coefficients, confirmation, production, or
+default change is authorized here.

@@ -935,6 +935,15 @@ schema work follows from it. The bounded
 removes the unsupported common cross-month factor and tests whether monthly
 interannual variances alone are predictably transferable.
 
+**A13M1 independent-month predictability supported (2026-12-09):** the
+independent diagonal representation and covariate transfer passed all held-out
+gates and improved all six regimes. Deployment review found that the diagnostic
+surface included two Daymet texture predictors unavailable in legacy `.par`
+files. [A13M2](work-packages/20261209-a13m2-station-available-predictors/package.md)
+therefore repeats the exact decision with only station location, regime, and
+monthly temperature normals. Fresh generation and schema work remain closed
+until that correction passes.
+
 **Public comparator follow-through complete (2026-07-18):** the independent
 [PRISM mode bundle and pedigree package](work-packages/20260718-prism-mode-bundle-pedigree/package.md)
 closed with `PRISM-MODE-BUNDLE-PEDIGREE-READY`. The Cargo mode now emits a

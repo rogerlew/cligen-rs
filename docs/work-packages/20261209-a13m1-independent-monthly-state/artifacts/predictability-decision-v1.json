@@ -1,0 +1,22 @@
+{
+  "confirmation_authorized": false,
+  "disposition": "INDEPENDENT_MONTHLY_STATE_PREDICTABILITY_SUPPORTED",
+  "fresh_generation_authorized": true,
+  "gates": {
+    "hash_half_stability": true,
+    "independent_month_representation": true,
+    "regime_improvement_count": true,
+    "ridge_mean_vs_regime": true,
+    "ridge_median_vs_regime": true
+  },
+  "hash_half_disagreement_over_error": 0.34765534266553355,
+  "production_authorized": false,
+  "regimes_improved": 6,
+  "representation_median_rmse_ratio": 0.5485922925927138,
+  "ridge_vs_regime_mean_variance_rmse_ratio": 0.6253823141589522,
+  "ridge_vs_regime_median_variance_rmse_ratio": 0.6612687743247008,
+  "schema_version": "a13m1-decision-1",
+  "selected_ridge_alpha": 0.1,
+  "station_schema_revision_authorized": false,
+  "terminal": "EXECUTED-COMPLETE"
+}
