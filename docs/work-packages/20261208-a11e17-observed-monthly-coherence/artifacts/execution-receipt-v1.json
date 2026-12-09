@@ -1,0 +1,34 @@
+{
+  "confirmation_target_series_accessed": false,
+  "inputs": {
+    "a11e14_analyzer": "c43c9a570743b7d6c218a5a6859020151d925c7c19fb0242656f24bd7a44b0bc",
+    "a11e14_manifest": "72f23465692bde3a505b46971cbb5535b48522025f8e263e368067066038fa28",
+    "a11e15_bundle": "de46831fc27530b2ed2f587bf815ffeb4bc54c366caf0b696f6aca73785401db",
+    "a11e15_decision": "be57751e57dba5286c2725122a00d6533701bac0b019ca8db108f6a6dc6c16dd",
+    "a11e15_evidence": "3394f3020124bed8eede92e671c250686296e97b9576d6edc8ebca18a67a9888",
+    "a11e15_executor": "d1ac24148364fd84a1303b8335c3292c88868fa400372a633edd1bf381b4fdc9",
+    "a11e16_decision": "b9c8b2e33e503dbae368d658add856b49408bf4a397f0c6690603b82254bbbef",
+    "a11e16_evidence": "bbf9bbb19edc43e9608f5705d8a12cfa62bd3ba35253ca57e2a605d6ba70fd48",
+    "a11e16_loading_fit": "e2282a52cb39633fc59fa881ef6c44aff19bd8ce4d626baf66c3dad32102ce16",
+    "a11e1_executor": "8a41acf4521abb53a49c7a295a30643084e32650632dfe8f84178c55fd722dd7",
+    "a11e2_executor": "c047eb20f1132c73045a1aaae91878e786bd200c08c82cdc0bab988a686b252f",
+    "a11e2_manifest": "1dc78ed31f695ccb64e8072cc7c52893b4ba44271704f9b2eca4118d54f1aa6e",
+    "a11e9_executor": "2db309d4c49d7f4407d8ba56f5922c4708abe2945cdcf8fd7cf5adae7b99d04a"
+  },
+  "mode": "replay",
+  "outputs": {
+    "calendar-missingness-preflight-v1.json": "43c9c09d08d305b38eee3204535da87c2edabbf86352b2fd3133ae70901c3c1b",
+    "coherence-decision-v1.json": "f26c9990b92841d6bfb0c0174f2b96e3af9c26f2e3e9ff4a944ede343424697d",
+    "coherence-distribution-v1.json": "6cb070182a734dd6849710e63340e9029e396118375e2924918dfd65df6aa6b9",
+    "proxy-sensitivity-v1.json": "bd935511c80a09c32921b8437cf126d1978e463c1bd7da6b3b665374673cc37c"
+  },
+  "runtime": {
+    "machine": "arm64",
+    "numpy": "2.3.5",
+    "python": "3.11.18",
+    "system": "Darwin"
+  },
+  "schema_version": "a11e17-execution-receipt-1",
+  "source_commit": "905ada1f1ea34f623ab35ec0e229b8fcf77e7beb",
+  "source_tree": "5b64079482e026a7cb26187704befa21c21e0c31"
+}

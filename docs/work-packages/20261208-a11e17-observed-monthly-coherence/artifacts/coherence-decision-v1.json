@@ -1,0 +1,17 @@
+{
+  "a11e15_reference_classification": "COHERENCE_RANKING_PROXY_SENSITIVE",
+  "a11e16_proxy_classification": "COHERENCE_PENALTY_RESAMPLING_ROBUST",
+  "changes_a11e16_terminal_disposition": false,
+  "confirmation_authorized": false,
+  "development_target_is_proxy": true,
+  "disposition": "COHERENCE_PENALTY_RESAMPLING_ROBUST",
+  "production_authorized": false,
+  "proxy_components": [
+    "Daymet V4 R1 single-pixel product",
+    "finite 16-year history"
+  ],
+  "schema_version": "a11e17-decision-1",
+  "successor_model_authorized": false,
+  "terminal": "EXECUTED-COMPLETE",
+  "tradeoff_association": "TRADEOFF_ASSOCIATION_UNRESOLVED"
+}

@@ -1,6 +1,6 @@
 # A11E17 — Observed Monthly Coherence Distribution
 
-Status: `SCAFFOLDED`
+Status: `EXECUTED-COMPLETE — COHERENCE_PENALTY_RESAMPLING_ROBUST`
 
 Date: 2026-12-08
 
@@ -71,3 +71,34 @@ alone authorizes a campaign successor.
 - `artifacts/coherence-distribution-v1.json`.
 - `artifacts/proxy-sensitivity-v1.json` and `coherence-decision-v1.json`.
 - `artifacts/execution-receipt-v1.json`, `review.md`, and `test-results.md`.
+
+## Outcome
+
+Exact-source execution and byte-identical replay completed from published
+commit `905ada1f1ea34f623ab35ec0e229b8fcf77e7beb`. Candidate-fit and held-out
+fit-validation distributions were nearly identical. For record-length-matched
+15-year histories, their median off-diagonal correlations were `0.06647` and
+`0.06883`, and their median leading-eigenvalue fractions were `0.25631` and
+`0.25896`. The 16-year development leading fraction was similarly `0.25896`,
+but its seasonal arrangement differed: correlations at three- and four-month
+separation were materially more positive, and 17 of 20 development matrices
+were at or above the 99th percentile of distance from their regime median.
+
+The station target is demonstrably a noisy proxy: a five-year moving-block
+resample differs from its full 16-year correlation vector by median RMSE
+`0.19668`. That uncertainty does not erase the paired A11E16 result. Across
+1,000 shared-target resamples, the transferred-to-faithful error ratio had a
+central 95% range of `1.12322`--`1.20048`; the unresampled ratio was `1.20161`.
+The A11E15 target-fitted reference ranged `0.92698`--`1.01993`, so its small
+apparent coherence gain is proxy-sensitive and not an out-of-sample result.
+
+There is no resolved positive annual-dispersion/coherence tradeoff. The
+all-stream Spearman association was `-0.22944`, the station-median value was
+`-0.29474`, and the station-bootstrap central 95% range was
+`-0.64010`--`0.12177`. A11E16 instead over-strengthened several longer
+calendar-separation correlations: for six-month-separated months the median
+correlation was `0.18436` versus `0.01993` observed and `-0.00507` faithful.
+
+Disposition: `COHERENCE_PENALTY_RESAMPLING_ROBUST`. The result refines the
+interpretation of A11E16 but does not change its terminal disposition or
+authorize a successor, confirmation, production, or a default change.

@@ -904,12 +904,16 @@ disposition is `LOADING_NONDEPLOYABLE_RETIRE_THERMAL_CAMPAIGN`: transferred
 persistence remains supported research evidence, but the thermal overlay is
 not deployable and no confirmation or production stage is authorized.
 
-**A11E17 observed monthly-coherence diagnostic scaffolded (2026-12-08):**
+**A11E17 observed monthly-coherence diagnostic complete (2026-12-08):**
 [A11E17](work-packages/20261208-a11e17-observed-monthly-coherence/package.md)
-will characterize coherence across candidate-fit, fit-validation, and
-development histories, quantify sensitivity to the 16-year Daymet station
-proxy, and test the proposed annual-dispersion/coherence tradeoff. It does not
-reopen the A11E16 campaign or confirmation.
+found that the 16-year Daymet station target is a noisy proxy but that A11E16's
+coherence penalty remains robust under 1,000 shared-target moving-block
+resamples. The candidate-fit and held-out observed distributions agree closely;
+development histories have comparable aggregate coherence strength but a
+different seasonal month-pair arrangement that a regime median does not
+represent. No positive annual-dispersion/coherence tradeoff was resolved.
+Disposition: `COHERENCE_PENALTY_RESAMPLING_ROBUST`; A11E16 remains terminal and
+no successor, confirmation, or production change is authorized.
 
 **Public comparator follow-through complete (2026-07-18):** the independent
 [PRISM mode bundle and pedigree package](work-packages/20260718-prism-mode-bundle-pedigree/package.md)

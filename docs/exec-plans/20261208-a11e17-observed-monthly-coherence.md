@@ -1,6 +1,6 @@
 # A11E17 Observed Monthly Coherence ExecPlan
 
-Status: active
+Status: complete — `COHERENCE_PENALTY_RESAMPLING_ROBUST`
 
 ## Purpose / Big Picture
 
@@ -12,7 +12,8 @@ temperature proxy, and test the proposed annual-dispersion/coherence tradeoff.
 
 - [x] 2026-12-08: freeze estimands, role firewall, resampling law, and
   interpretation limits.
-- [ ] Publish exact source, execute, byte-replay, review, and close.
+- [x] 2026-12-08: publish corrected exact source, execute, byte-replay, review,
+  and close.
 
 ## Surprises & Discoveries
 
@@ -37,7 +38,13 @@ temperature proxy, and test the proposed annual-dispersion/coherence tradeoff.
 
 ## Outcomes & Retrospective
 
-Pending execution.
+The observed target is a noisy finite-history Daymet proxy, but paired target
+resampling did not overturn the A11E16 coherence ranking. The transferred
+loading over-strengthens longer-separation month correlations. No positive
+annual-gain/coherence-penalty association was resolved, so the evidence does
+not support an unavoidable tradeoff. A11E16 remains terminal because its
+role-correct loading law is unstable and its coherence penalty is robust; this
+diagnostic authorizes no successor.
 
 ## Context and Orientation
 
