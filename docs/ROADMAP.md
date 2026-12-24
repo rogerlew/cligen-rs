@@ -16,16 +16,9 @@ axes. A revision of one does not imply a revision of another.
 
 ## Active queue
 
-**2026-12-23 · A3 observed weather interchange, scaffolded.** Freeze
-offline fixtures for [one mapped Parquet input per series and humidity-aware output](work-packages/20261223-a3-observed-parquet/package.md)
-under the [proposed contract](specifications/SPEC-OBSERVED-PARQUET.md)
-and [ExecPlan](exec-plans/20261223-a3-observed-parquet.md). This bounded
-cligen-rs work reopens file I/O for observed climates only. Keep wepppy
-and WEPP Forest integration deferred.
-
 **Operator direction 2026-07-15: continue stochastic climate-generator
 development, retire the stopped A8c runtime first, and replace incremental
-candidate rescue with a calibration-first successor family.** Outside A3, file I/O,
+candidate rescue with a calibration-first successor family.** Further file I/O,
 openWEPP, WEPPcloud, PyO3, and other consumer integration remain deferred;
 it is not a prerequisite for this research sequence.
 

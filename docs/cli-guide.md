@@ -51,6 +51,45 @@ Relative paths resolve from the runspec's directory. Existing destinations
 fail closed unless `overwrite: true` is explicit. Successful generation emits
 the `.cli`, provenance JSON, and—by default—a quality-report JSON companion.
 
+## Run a mapped observed series
+
+Start with a complete Gregorian series for one site and an explicit donor
+station. This offline example runs from the repository root with synthetic
+weather and a test donor.
+
+```sh
+a=docs/work-packages/20261223-a3-observed-parquet/artifacts
+out=$(mktemp -d)
+cp fixtures/mt-wilson-ca/ca046006.par "$out/station.par"
+cp "$a/inputs/site.prn.parquet" "$out/"
+cp "$a/site.yaml" "$out/inp.yaml"
+cargo run --bin cligen -- validate "$out/inp.yaml"
+cargo run --bin cligen -- run "$out/inp.yaml"
+```
+
+For your own series, edit the [example YAML](work-packages/20261223-a3-observed-parquet/artifacts/site.yaml).
+Keep `mode: observed`, select `generation_profile: observed_parquet_v1`
+and replace the legacy `observed.prn` block with the complete mapping.
+Set `observed.parquet` to a single literal file. Bind exact column
+names and declare conversions in YAML. The [flow guide](observed-weather-flow.md)
+covers RH, daily TD, daily VP and VPD choices. Explicit years must agree
+with the file. Omit years to use the whole span. Join any supplemental
+wind before writing the input or omit both wind roles for generated wind.
+Every date needs complete forcing, even when a Boolean observation mask
+marks it as padded.
+
+Keep both output paths. Use `site.cli.parquet` for full precision,
+humidity pairs, source masks and the standalone header. The 13-column
+`site.cli` retains a single daily dew point. A 0.02 mm storm can appear
+as 0.0 mm there. The text provenance and default quality sidecars use
+provenance 2 and quality envelope 3 respectively. Match the run ID before
+reusing a sidecar. Disabling quality leaves any prior report untouched.
+
+The profile leaves legacy PRN selection, v1 files, stochastic PRISM and
+the default generator unchanged. Downstream integration remains deferred.
+See [publication recovery](specifications/SPEC-OBSERVED-PARQUET.md#publication-and-recovery)
+before retrying after a crash.
+
 ## Find and cache station parameter files
 
 ```console

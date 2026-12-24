@@ -1,0 +1,38 @@
+site 366 366 melodist_h4_v1
+a4f2368996678f64deb56994983e754acdbe375e61bea8c1821e2965e97bfda8 site.cli
+dbff9d63074e49ad57150648b4a3f3f2c8b2ed8f673cd5611c02de4533b6f586 site.cli.parquet
+43ace67e067eaea9e0ab8721a6bd599022cff933ba296c7575953c37c561c684 site.cli.provenance.json
+66150f03c532a0a4ef1e04c2e21b96491c963c3779dd170203f6eca60c2227bf site.cli.quality.json
+gridmet 366 366 melodist_h4_v1
+7a029d4d4b2ff027f5228051699acdce7cea38691ac383511e06c6efa3ba9187 gridmet.cli
+6726bf4fa9af8450d51f0f8387681d5b73f19422d93fde37aee2a57a3ee8d959 gridmet.cli.parquet
+0a354f25537c1803e5600990ce0623bb763791ba30366c69d29c51fb625fb457 gridmet.cli.provenance.json
+909c0a5b14d60fa736de41a30a7942bcd430e5b12cc1501ebad31d8240376218 gridmet.cli.quality.json
+daymet 365 365 melodist_h4_v1
+de73e804cff10f7ae3c4af664851c0fb69fc227a4369ff06447a466f3ffdfe0a daymet.cli
+d4a77e0cabf6a9a5b500f1f20ad2fd337edf25188b8ec0f531a422b23aeb614e daymet.cli.parquet
+49ce6b01e19faf3619972ea6c908ea6428bd3335666de8f9267d799855191385 daymet.cli.provenance.json
+8eb4da79a6de62b6108a88a22f947291fdc762fbba0518c45519410780981143 daymet.cli.quality.json
+prism 365 365 melodist_h4_v1
+04cbc642dc2686fae5a69320e2b217c5cb813a25ad1460cabc22ef206f1cc52b prism.cli
+25fa8e090151d831f6e481f37fc76d933904ec3c6b285a547c6d91fe48dcc40a prism.cli.parquet
+89df4cc719d2a7b4b7812bbf7237d3db985e6e9d48f51f923302bc6cc1d5b697 prism.cli.provenance.json
+e619acfe19af77d1813e3f2c410baba6d08d1299c1ca71ac7712b08d885902a8 prism.cli.quality.json
+prism-vpd 365 365 linear_vpd_v1
+3457400999cfe7619a5c7faa903537baacbdef47b241a40a7426936fc065be79 prism-vpd.cli
+3c03ff3b559a8f618710769b20ae5027611be0c2766bb7e00e565fd70ddff919 prism-vpd.cli.parquet
+70759df8ce5995f58985a9da2371cccc414998f797de46c9e2ccb9f1c7bc7480 prism-vpd.cli.provenance.json
+672cc8fe75a4083fe051def4bbe744557fba9179b1d0b907058634e22245acda prism-vpd.cli.quality.json
+vp 366 365 melodist_h4_v1
+02f9b2ae63d16b3e72c4bd98725936675d7163099c313e023744fe8937e271e6 vp.cli
+cc4ea5236f92c638da55070084f61a43d94aa3c65fa6d66d508fb1ff114d3366 vp.cli.parquet
+a88b62b08a4650c7df3cf3fe56afa444db19cb085a90a97e5e3ba5584d34b53a vp.cli.provenance.json
+132169042bcb317f2e6a0b3339afafa62ca669de4813a83fe191a1d1896650f8 vp.cli.quality.json
+First trace projection 2020-01-01 0.02 mm -> 0.0 mm, duration 21.797470092773438
+All mapped values and matched storms identical. At 5 C H4 and VPD actual Pa 523.8821715488 598.1369525813
+Independent liquid/ice vectors, scalar isolation, saturation 2/1, dry midpoint and equal T passed
+Uncompressed UTF8 dates, fraction, J/m2/day, Float32 wind, inline wind identity and QC off passed
+Nine invalid data replacements preserved existing artifacts
+Gregorian [1900,2080) 65744/65744/0, output groups 65536 + 208, no PRN year cap
+Envelope 3 metrics match post-hoc envelope 2 after removing run-only observations
+Local Draft 2020-12 schema graph passed

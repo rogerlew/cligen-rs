@@ -22,9 +22,10 @@ The implementation dispatch starts at ab15fe1 on main. Commit locally and stop f
   PRISM mapping and file-based design evidence.
 - [x] 2026-12-23 17:30 PST — specified one producer-prepared file per
   series and verified renamed roles, inline wind and a Boolean mask.
-- [x] 2026-12-23 17:40 PST — Freeze implementation fixtures and machine schemas.
-- [ ] Implement input resolution and the observed generation seam.
-- [ ] Publish v2, verify readback, record review and disposition.
+- [x] 2026-12-23 17:37 PST — Freeze implementation fixtures and machine schemas.
+- [x] 2026-12-23 17:47 PST — Implement input resolution and the observed generation seam.
+- [x] 2026-12-23 17:47 PST — Exercise six CLI examples and independent input and output reviews.
+- [x] 2026-12-23 17:57 PST — Verified v2, both reviews and all gates. Recorded EXECUTED-COMPLETE.
 
 ## Surprises & Discoveries
 
@@ -49,8 +50,12 @@ PRN input, text column count and v1 writer. A3 covers cligen-rs only.
 
 ## Outcomes & Retrospective
 
-Scaffold only. At close compare actual input coverage, weather fidelity,
-failure behavior and remaining consumer work with the purpose above.
+[Execution evidence](../work-packages/20261223-a3-observed-parquet/artifacts/results.md)
+records all six examples, calendar masks, the 180-year boundary check
+and rollback. Supplied values survived canonical conversion. The trace
+storm shows why full-precision consumers need v2. Both readers verified
+the standalone file. Hourly reconstruction was audited offline and
+remains future consumer work. No adoption or production default changed.
 
 ## Context and Orientation
 
@@ -94,7 +99,8 @@ diff -u "$a/preflight.txt" "$scratch/receipt"
 cargo test --test cli_parity --test runspec_cli --test parquet_output
 ```
 
-After implementation, exercise the single-file examples. The donor
+Exercise the producer examples below. For the full six-example run,
+including the VP fixture, follow the [reproduction commands](../work-packages/20261223-a3-observed-parquet/artifacts/results.md#reproduction). The donor
 is for software testing only.
 
 ```sh
@@ -177,3 +183,12 @@ Replaced the dataset-specific calendar with a mapped observation mask.
 Revision 6, 2026-12-23 — froze direct Snappy frames and offline rejection
 vectors in artifacts/inputs. Run freeze.py on the preflight output and
 compare freeze.txt before generation. Added the masked VP example.
+
+Revision 7, 2026-12-23 — added A3 dispatch and review results. Preserve
+the donor and the text path, reject positional locations and impossible
+I5 burn values before RNG, and check v2 header and mask diagnostics.
+The mapped engine consumes the same existing observed storm calls.
+
+Revision 8, 2026-12-23 — closed the implementation after the corrected
+numeric coverage gate, duplicate independent readback and review
+verification. Local commits only. Stop for operator review.

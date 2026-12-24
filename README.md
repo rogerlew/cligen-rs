@@ -77,6 +77,13 @@ cold-start days, 57.3M adjudicated formatted fields). The forward
 queue is the augmentation series (provenance/parquet first) —
 see [docs/ROADMAP.md](docs/ROADMAP.md).
 
+## Observed daily weather
+
+Use the explicit `observed_parquet_v1` profile to map a single daily
+Parquet series, retain supplied weather and generate storm fields. The
+[CLI guide](docs/cli-guide.md#run-a-mapped-observed-series) includes a
+runnable example. Legacy PRN and production defaults remain available.
+
 ## Stochastic PRISM mode
 
 For installation, runspec, station-cache, PRISM, output, and provenance

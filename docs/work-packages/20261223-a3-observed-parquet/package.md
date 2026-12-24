@@ -1,7 +1,16 @@
 # A3 — Observed Parquet input and humidity-aware climate output
 
-Status: `SCAFFOLDED` · Date: 2026-12-23 · Evidence mode: Mixed
-(design review and offline fixture preflight only)
+Status: `EXECUTED-COMPLETE` · Date: 2026-12-23 · Evidence mode: Ran (offline)
+
+[Execution and gates](artifacts/results.md) · [Independent review](artifacts/implementation-review.md) · [Input hashes](artifacts/freeze.txt) · [Output hashes](artifacts/verification.txt)
+
+A3 implemented the explicit cligen-rs profile on main from `ab15fe1`.
+The six offline examples passed standalone readback and the required
+gates. See the [CLI guide](../../cli-guide.md#run-a-mapped-observed-series)
+and [masked VP example](artifacts/vp.yaml). Existing production defaults
+remain unchanged. The working assumption is one writer per output set.
+Handled errors roll back. Crash recovery requires reconciliation.
+Downstream integrations remain deferred pending operator direction.
 
 [Flow contract](../../observed-weather-flow.md) · [Specification](../../specifications/SPEC-OBSERVED-PARQUET.md) · [Living ExecPlan](../../exec-plans/20261223-a3-observed-parquet.md) · [Design evidence](artifacts/review.md) · [Interface review](artifacts/interfaces.md)
 
@@ -164,5 +173,5 @@ example for each method. Record fixture and artifact hashes, preflight,
 commands, tool versions, first divergences, reader comparison and
 disposition under `artifacts/`. For `EXECUTED-HOLD-<reason>` retain the
 smallest failing input, exact observation, violated contract and first
-corrective action. The current scaffold establishes design evidence
-only. Next action is implementation fixture freeze.
+corrective action. The [evidence record](artifacts/results.md) meets
+the completion criteria. The dispatch ends at local operator review.
