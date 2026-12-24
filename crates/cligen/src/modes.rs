@@ -809,7 +809,8 @@ impl GeneratedRun {
     pub(crate) fn render_cli(&self) -> String {
         use crate::output::{write_daily_row, write_legacy_cli_header, write_run_end};
 
-        let mut cli = String::new();
+        // Format 2000 emits 70 ASCII columns plus a newline per day.
+        let mut cli = String::with_capacity(1024 + self.rows.len() * 71);
         if let Some(header) = &self.header {
             write_legacy_cli_header(&mut cli, header);
         }

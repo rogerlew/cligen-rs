@@ -236,10 +236,10 @@ fn generate_ranset_parameter(
             attempt.chisum[ichi - 1] += 1;
         }
         if is_normal_parameter(j) && (j != 4 || state.ell == 1) {
-            // The source calls dstn1 twice (cligen.f:4196-4197), once for
-            // each accumulation; retain that evaluation shape.
-            attempt.ransum += dstn1(state.last_r[j], value);
+            // cligen.f:4196-4197 uses the same pure REAL*4 transform
+            // twice before updating last_r. Reuse that exact f32 result.
             let deviate = dstn1(state.last_r[j], value);
+            attempt.ransum += deviate;
             attempt.x2sum += deviate * deviate;
             state.last_r[j] = value;
         }

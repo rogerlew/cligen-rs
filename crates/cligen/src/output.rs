@@ -21,7 +21,7 @@
 //! | `arg_v` | `arg_v(:av_len)` | the command echo (SPEC-RUNSPEC §Header echo) | — |
 
 use crate::cbk7::Cbk7State;
-use crate::fortran_format::{f_edit, i_edit};
+use crate::fortran_format::{append_f, append_i, f_edit, i_edit};
 use crate::modes::DailyRow;
 
 /// Everything the wxr_gen header emission needs beyond station state.
@@ -197,30 +197,30 @@ pub(crate) fn write_legacy_cli_header(out: &mut String, h: &LegacyCliHeader) {
 /// `2i3,1x,i5,1x,f5.1,1x,f5.2,1x,f4.2,1x,f6.2,2(1x,f5.1),1x,f4.0,
 /// 1x,f4.1,2x,f4.0,1x,f5.1`.
 pub fn write_daily_row(out: &mut String, r: &DailyRow) {
-    out.push_str(&i_edit(r.jd as i64, 3));
-    out.push_str(&i_edit(r.mo as i64, 3));
+    append_i(out, r.jd as i64, 3);
+    append_i(out, r.mo as i64, 3);
     out.push(' ');
-    out.push_str(&i_edit(r.iyear as i64, 5));
+    append_i(out, r.iyear as i64, 5);
     out.push(' ');
-    out.push_str(&f_edit(r.xr, 5, 1));
+    append_f(out, r.xr, 5, 1);
     out.push(' ');
-    out.push_str(&f_edit(r.dur, 5, 2));
+    append_f(out, r.dur, 5, 2);
     out.push(' ');
-    out.push_str(&f_edit(r.tpr, 4, 2));
+    append_f(out, r.tpr, 4, 2);
     out.push(' ');
-    out.push_str(&f_edit(r.xmav, 6, 2));
+    append_f(out, r.xmav, 6, 2);
     out.push(' ');
-    out.push_str(&f_edit(r.tmxg, 5, 1));
+    append_f(out, r.tmxg, 5, 1);
     out.push(' ');
-    out.push_str(&f_edit(r.tmng, 5, 1));
+    append_f(out, r.tmng, 5, 1);
     out.push(' ');
-    out.push_str(&f_edit(r.radg, 4, 0));
+    append_f(out, r.radg, 4, 0);
     out.push(' ');
-    out.push_str(&f_edit(r.wv, 4, 1));
+    append_f(out, r.wv, 4, 1);
     out.push_str("  ");
-    out.push_str(&f_edit(r.th, 4, 0));
+    append_f(out, r.th, 4, 0);
     out.push(' ');
-    out.push_str(&f_edit(r.tdp, 5, 1));
+    append_f(out, r.tdp, 5, 1);
     out.push('\n');
 }
 
