@@ -1,6 +1,14 @@
 # A4c-STOCH — Joint daily weather at New Meadows
 
-**SCAFFOLDED · 2026-12-24 · Offline development**
+**EXECUTED-COMPLETE · 2026-12-24 · Offline development**
+
+[Results and limitations](artifacts/results.md) ·
+[Reproduction and archive](artifacts/replay.md) ·
+[Quality report](artifacts/quality.json)
+
+The joint sampler preserved all 13,514 protected daily records and
+improved the primary comparison against PRISM. Monthly station
+fidelity declined. Advance to evaluation only. No promotion.
 
 [Living plan](../../exec-plans/20261224-stochastic-parquet.md) ·
 [Experiment](../../specifications/SPEC-STOCHASTIC-JOINT.md) ·

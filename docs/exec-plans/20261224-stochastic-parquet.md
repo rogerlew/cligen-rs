@@ -21,7 +21,9 @@ moisture variables together with precipitation produces better weather.
 - [x] 2026-12-24 15:20 UTC — Seal development fits before validation and freeze comparison before replication.
 - [x] 2026-12-24 15:23 UTC — Repeat at Fish Springs and audit the six companions.
 - [x] 2026-12-24 15:25 UTC — Reproduce both phases from private source snapshots and verify local gates.
-- [ ] 2026-12-24 — A4c-STOCH experimental joint generator.
+- [x] 2026-12-24 15:36 UTC — Freeze [A4c-STOCH](../work-packages/20261224-a4c-stochastic-joint/package.md) and check calendar, fitted companion and A4a inputs.
+- [x] 2026-12-24 15:38 UTC — Seal original and K10 runs before scoring and verify the donor stream.
+- [x] 2026-12-24 15:43 UTC — Independently check diagnostics and reproduce A4c on the campaign worktree.
 - [ ] 2026-12-24 — A4d-STOCH evaluation and disposition.
 
 Unchecked dates record planning, with no scheduled execution.
@@ -48,7 +50,20 @@ grids resolved the sample at printed precision. The solar grid carries
 an91/r2112 and the remaining fields carry an81 identifiers. The pilot
 also exposed 14 reversed VPD days and one reversed temperature day.
 
+Reconstructing tied donor temperatures from residuals can change
+last-bit temperature equality. A3 pressure rounding can also collapse
+distinct values. Keep pressure comparisons and the original donor
+ordering separate.
+
 ## Decision Log
+
+- 2026-12-24 — The operator specified a single campaign worktree
+  and PR at the end. Continue locally on research/a4b-stoch-calibration
+  from 6357c9f. Leave PR #10 unchanged pending operator review.
+- 2026-12-24 — Preserve trajectories by consuming only completed A4a
+  parent files. Use one independent PCG64 word per day for the New
+  Meadows PRISM experiment. No generation changes to production.
+
 
 - 2026-12-24 — Preserve S0 partition holds. The operator authorized
   X1 to reject reversed days with both adjacent lags. Apply this rule
@@ -95,6 +110,15 @@ was 85.1% in fit and 70.3% later. The historical Tmin floor moves
 below-Tmin days to equality. Keep native extrema and explicit scalar
 dew point. Start A4c with New Meadows PRISM and retain A4a controls.
 No release, downstream qualification or skill decision.
+
+The [A4c results](../work-packages/20261224-a4c-stochastic-joint/artifacts/results.md)
+show a 17.23% zero minimum deficit frequency compared with PRISM's
+17.30% and A4a's 86.42% implied by scalar TD. The primary comparison
+improved all seven monthly mean errors against validation. The
+station Tmin target error grew from 0.087 to 1.422 °C. Out-of-range
+wet depths were 7.26% of simulated wet days versus 0.32% in validation.
+Freeze independent roles and criteria for both objectives in A4d.
+No results here authorize a production selector or a physical skill claim.
 
 ## Context and Orientation
 
@@ -205,6 +229,11 @@ measurements before claiming physical skill.
 
 ## Concrete Steps
 
+For A4c use the [sealed replay](../work-packages/20261224-a4c-stochastic-joint/artifacts/replay.md)
+with the private A4b-X1 snapshot. Use unique output directories.
+Compare the source, process, candidate, selection and quality digests
+before using an experimental case. Keep outputs private.
+
 For A4b replay use the [snapshot protocol](../work-packages/20261224-a4b-stochastic-calibration/artifacts/replay.md).
 The research branch started at 329953b. Reproduce the [synthetic checks](../work-packages/20261224-a4b-stochastic-calibration/package.md#execution),
 then follow the [source audit](../work-packages/20261224-a4b-stochastic-calibration/artifacts/sources.md)
@@ -222,7 +251,9 @@ its experiment. The A4a dispatch ends with the interoperability baseline.
 ## Validation and Acceptance
 
 A4b requires the [calibration gates](../specifications/SPEC-STOCHASTIC-CALIBRATION.md#acceptance).
-Restrict any A4c handoff to the documented sampling support.
+A4c requires the [frozen experiment gates](../specifications/SPEC-STOCHASTIC-JOINT.md)
+and explicit reporting of out-of-range depths. A4d must keep all A4b
+and A4c pilot data outside independent confirmation.
 
 The [A4a verification matrix](../work-packages/20261224-a4a-stochastic-parquet/artifacts/verification.md#required-tests-for-implementation)
 covers both streams, humidity boundaries, precipitation, identity and
@@ -242,6 +273,7 @@ data.
 
 ## Artifacts and Notes
 
+[A4c comparison](../work-packages/20261224-a4c-stochastic-joint/artifacts/quality.json) ·
 [A4b pilot](../work-packages/20261224-a4b-stochastic-calibration/artifacts/pilot.json) ·
 [Synthetic receipt](../work-packages/20261224-a4b-stochastic-calibration/artifacts/synthetic.json) ·
 [A4a package](../work-packages/20261224-a4a-stochastic-parquet/package.md) ·
@@ -271,3 +303,7 @@ Real source qualification and calibration remain open.
 Revision 2026-12-24 — Executed A4b. Recorded the operator-approved
 X1 handling, preserved strict holds, validated the replication and
 bounded the A4c handoff. All pilot weather is exposed development data.
+
+Revision 2026-12-24 — Executed A4c locally in the campaign worktree.
+Recorded the PRISM and station-target tradeoff, frozen generator
+controls and pending independent evaluation.
