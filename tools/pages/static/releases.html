@@ -1,4 +1,4 @@
-<main class="wrap notebook" id="main" tabindex="-1">
+<main class="wrap notebook measures" id="main" tabindex="-1">
   <div class="eyebrow">US 2027 &nbsp; / &nbsp; Research snapshots</div>
   <h1>Versions and replay</h1>
   <p class="lead">
@@ -10,6 +10,98 @@
     Choose a snapshot explicitly. Keep the archive and its SHA-256 digest with
     your project. Each archive contains a SQLite catalog, fixed-width .par
     files, version 1 station documents, a manifest and source credits.
+  </p>
+  <h2 id="weights">How much does each grid contribute?</h2>
+  <p>
+    Only the precipitation weights changed between releases. These are the
+    starting shares when all three grids are available. The first row shows the
+    earlier method called <strong>First</strong> in the explorer.
+  </p>
+  <div
+    class="scroll"
+    tabindex="0"
+    role="region"
+    aria-label="Starting source weights by model"
+  >
+    <table id="masses">
+      <thead>
+        <tr>
+          <th scope="col">Model and measure</th>
+          <th scope="col">PRISM</th>
+          <th scope="col">gridMET</th>
+          <th scope="col">Daymet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">B3a · First, precipitation</th>
+          <td>25%</td>
+          <td>25%</td>
+          <td>50%</td>
+        </tr>
+        <tr>
+          <th scope="row">B3.1 · 2027.b4.1, precipitation</th>
+          <td>37.5%</td>
+          <td>12.5%</td>
+          <td>50%</td>
+        </tr>
+        <tr>
+          <th scope="row">B3.2 · 2027.b6.1, precipitation</th>
+          <td>75%</td>
+          <td>25%</td>
+          <td>0%</td>
+        </tr>
+        <tr>
+          <th scope="row">Both releases · Temperature and solar energy</th>
+          <td>25%</td>
+          <td>25%</td>
+          <td>50%</td>
+        </tr>
+        <tr>
+          <th scope="row">Both releases · Dew point</th>
+          <td>100%</td>
+          <td>0%</td>
+          <td>0%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    PRISM and gridMET share inputs, so the first two precipitation models give
+    them half the weight together. B3.2 drops Daymet precipitation and keeps the
+    3-to-1 ratio between PRISM and gridMET. Where coverage is incomplete, we
+    redistribute weight within the available groups. We retain historical values
+    when support is insufficient.
+  </p>
+  <details>
+    <summary>Why can the effective weights differ?</summary>
+    <p>
+      For wet-day amounts we multiply each starting share by the number of wet
+      days that grid recorded, then pool the observations. For example, two
+      grids with equal starting weights and 60 and 40 wet days contribute 60%
+      and 40% of the wet-day sample. We calculate the mean, standard deviation
+      and skew from that pooled sample.
+    </p>
+    <p>
+      For the chance of rain after a wet day we count pairs starting wet. For
+      rain after a dry day we count pairs starting dry. Each comparison can give
+      the same grid a different share.
+    </p>
+  </details>
+  <p>
+    The <a href="balance.html">B3.3 investigation</a> used B3.1 for rain
+    occurrence and B3.2 for precipitation depth, spread and skew. We calculated
+    its wet-day mean from depth and frequency. It has no release.
+  </p>
+  <p>
+    <a href="persistence.html">B3.4</a> compared the grids one at a time.
+    <a href="continuation.html">B3.5</a> kept B3.1’s weights except for
+    the chance of rain after a wet day. For that calculation it used
+    PRISM and Daymet in a 3-to-4 ratio and left out gridMET. Neither
+    investigation changed the releases.
+  </p>
+  <p>
+    <a href="observations.html">How we checked the estimates</a>
   </p>
   @DOWNLOADS@
   <p>

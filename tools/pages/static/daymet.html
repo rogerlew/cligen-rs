@@ -51,10 +51,21 @@
   <section>
     <h2>Annual precipitation gaps</h2>
     <p>
-      <span class="neg">Orange marks gaps below −20%.</span>
-      <span class="key">Green marks gaps above +20%.</span> Gray marks stations
-      in between. This map always shows annual gaps. Use the region and 5%
-      filters to narrow it. Select a point to find its filename in the table.
+      Orange means Daymet is lower than the PRISM and gridMET midpoint. Green
+      means it is higher. The map and counts always use annual percentages, even
+      when the chart shows a monthly measure. The region and 5% filters apply to
+      both. Select a point to find it in the table.
+    </p>
+    <ul id="bands" aria-label="Annual gap and number of stations">
+      <li class="glow">Below −20% <strong></strong></li>
+      <li class="glower">−20% to −5% <strong></strong></li>
+      <li class="gmid">Less than 5% either way <strong></strong></li>
+      <li class="ghigher">+5% to +20% <strong></strong></li>
+      <li class="ghigh">Above +20% <strong></strong></li>
+    </ul>
+    <p class="minor">
+      Colors use unrounded gaps. Exactly 5% and 20% fall in the lighter orange
+      or green bands.
     </p>
     <div class="map">
       <svg
@@ -211,7 +222,10 @@
       <p>
         Agreement grades rose, but the error against development stations grew
         at the primary threshold.
-        <a href="decisions.html#d07">Read the experiment and decision</a>. Then <a href="balance.html">see how we tested a monthly precipitation constraint</a>.
+        <a href="decisions.html#d07">Read the experiment and decision</a>. Then
+        <a href="balance.html"
+          >see how we tested a monthly precipitation constraint</a
+        >.
       </p>
       <p class="minor">
         Snapshot 2027.b4.1 ·

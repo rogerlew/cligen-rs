@@ -256,8 +256,11 @@ function guide() {
     <p>Suppose you see <strong>Agreement D → C</strong>. The differences were larger than usual in the first calculation (D) and typical in the second (C). The comparison is always with the same measure and month at other stations. Both calculations cover the same years.</p>
     <p><strong>B3 screen</strong> is the original check for problems such as a large elevation mismatch or too little evidence. The station warning rate counts D flags here. A D in the heatmap alone doesn’t count.</p>
 
+    <h2>How well do estimates match observations?</h2>
+    <p>We could compare precipitation with gauges at 249 stations using the primary wet-day rule. <a href="observations.html">See which observations we used and how we calculated fit errors</a>, including a worked example.</p>
+
     <h2>What changed between estimates?</h2>
-    <p><strong>First</strong> and <strong>Selected</strong> use the same 1991–2020 period. Selected gives PRISM more influence and gridMET less when estimating precipitation. Both use the same grading scale, even when you filter the map.</p>
+    <p><strong>First</strong> and <strong>Selected</strong> use the same 1991–2020 period. Selected gives PRISM more influence and gridMET less when estimating precipitation. Both use the same grading scale, even when you filter the map. <a href="releases.html#weights">Compare source weights by version</a>.</p>
     <p>On <a href="./#changes">National changes</a>, a promotion means a move toward A and a demotion means a move toward F. Changes involving E or U appear separately because they describe which estimates are available.</p>
 
     <details><summary>What do the weather measures mean?</summary>

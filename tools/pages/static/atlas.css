@@ -1167,3 +1167,14 @@ nav a {
     display: none;
   }
 }
+
+.measures th,
+.measures td {
+  white-space: normal;
+}
+@media (max-width: 560px) {
+  .measures th,
+  .measures td {
+    padding: 8px 4px;
+  }
+}
