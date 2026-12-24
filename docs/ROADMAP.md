@@ -32,12 +32,12 @@ outcomes for B5. Do not infer independence from product agreement.
 [B3a and B3b](work-packages/20261224-us-2027-b3a-b3b/package.md) supply
 a complete provisional inventory and [two sets of flags](work-packages/20261224-us-2027-b3a-b3b/artifacts/flags.csv).
 The selected rain correction improved fit-block averages but worsened
-1,156 monthly grades. B4 must expose both passes, 92 unresolved stations,
+1,156 monthly B3 flags. B4 must expose both passes, 92 unresolved stations,
 retentions and missing diagnostics. Follow the [B4 handoff](work-packages/20261224-us-2027-b3a-b3b/artifacts/replay.md).
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B4 · Provisional database and explorer** | Build one versioned DuckDB with sources, diagnostics, parameters and [station documents](specifications/SPEC-STATION-DOCUMENT.md). Generate a static map, search and versioned station views from it. | Verify deep links and data parity. Plot monthly 2015, PRISM, gridMET, Daymet and 2027 values, raw and adjusted estimates, elevations, effective weights, quality flags and exclusions. |
+| **B4 · Provisional database and explorer** | Build one versioned DuckDB with sources, diagnostics, parameters and [station documents](specifications/SPEC-STATION-DOCUMENT.md). Generate a static map, search and versioned station views from it. Apply the [fixed B3.1 grading reference](specifications/SPEC-US-2027-AGREEMENT.md) to both passes. | Verify deep links, database and site parity, all grade boundaries and revision comparisons. Plot monthly 2015, PRISM, gridMET, Daymet and 2027 values, elevations, effective weights and exclusions. |
 | **B5 · Validation** | Test geographic transfer on the reserved evaluation set. Separate it from any independently qualified comparison. Run replicated 30- and 100-year simulations with the existing generator against both collections. | Report station estimation error, generator error and simulation variability separately. Assess extremes and report which claims remain unsupported by field and region. |
 | **B6 · Publication and replay** | Package immutable releases with redistribution review, hashes and deterministic SQLite, `.par` and `.station.json` exports. Verify CLIGEN and WEPPpy readback, precision and project replay. Adapt Forest's Pages pipeline for trusted self-hosted builds and deployment from main. | Reopen an old project after an upgrade, regenerate with its original inputs and follow its original diagnostics link. Verify downloads and site-only builds without rebuilding climate. Keep selection opt-in. |
 
@@ -57,18 +57,18 @@ corroboration before excluding plausible extremes. Reconcile wet-day
 transitions and conditional depth together, including sensitivity to the
 wet threshold. Retain historical storm and wind fields where necessary.
 
-Preserve the [frozen field criteria](specifications/SPEC-US-2027-B3.md) for these provisional flags.
-Report grade counts and the weakest fields for each station. Keep poor
-fits visible through every revision.
+Use [agreement v1](specifications/SPEC-US-2027-AGREEMENT.md) for the map
+and the 12-parameter by 12-month station heatmap. C is typical for B3.1.
+Keep its exact station boundaries and all 144 field-month boundaries fixed
+throughout the 2027 series. Never refit the curve to a new version, region
+or map selection. Show E (historical only) and U (unresolved) separately.
+Retain the [original B3 flags](specifications/SPEC-US-2027-B3.md#descriptive-flags),
+reasons, raw and adjusted values and discrepancy measurements for inspection.
 
-| Flag | Meaning for a station, parameter and month |
-|---|---|
-| A | Strong agreement with adequate observational support |
-| B | Reasonable agreement with minor discrepancies |
-| C | Limited support or material disagreement |
-| D | Poor fit or severe unresolved source discrepancies in a usable estimate |
-| E | Traceable historical value retained because a new estimate lacks support |
-| U | Unresolved identity, location or value. Preserve the original record and reason without inventing an estimate. |
+Report grade distributions and paired promotions and demotions alongside
+changes in coverage, absolute discrepancies and the responsible algorithm
+revision. Distinguish gains on common evidence from a change in available
+inputs. An improved method can raise the share of A and B stations.
 
 Track independence separately from grade. Report product spread, terrain
 sensitivity, record variability and location uncertainty separately where
