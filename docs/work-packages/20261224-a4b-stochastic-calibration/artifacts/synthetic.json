@@ -1,0 +1,90 @@
+{
+  "scope": "synthetic_only",
+  "pilot_sha256": "0ef55e16e2744a58e7ad29b9c4799819682ac9d4b92dc5b99f82d8f7d87f63fa",
+  "count_order": [
+    "axis",
+    "valid",
+    "pairs",
+    "complete_months",
+    "complete_years"
+  ],
+  "complete_windows": {
+    "fit": [
+      10957,
+      10957,
+      10956,
+      360,
+      30
+    ],
+    "temporal_validation": [
+      3653,
+      3653,
+      3652,
+      120,
+      10
+    ]
+  },
+  "masked_leap": [
+    366,
+    365,
+    363,
+    11,
+    0
+  ],
+  "masked_edges_and_leap": [
+    366,
+    363,
+    361,
+    9,
+    0
+  ],
+  "dry_gridmet": [
+    0,
+    3.729,
+    12.89,
+    8.64,
+    0.652288,
+    30.13,
+    86.9
+  ],
+  "fixtures": {
+    "prism": {
+      "counts": [
+        365,
+        365,
+        364,
+        12,
+        1
+      ],
+      "first": [
+        25.4,
+        0,
+        10,
+        8.368,
+        -3,
+        150,
+        400
+      ],
+      "sha256": "210394bde1f87febc16f9ae576966ac484fa170bf18f0e712e77262a6a40d849"
+    },
+    "gridmet": {
+      "counts": [
+        366,
+        366,
+        365,
+        12,
+        1
+      ],
+      "first": [
+        25.4,
+        0,
+        10,
+        8.64,
+        0,
+        30,
+        90
+      ],
+      "sha256": "bd58d9e72a78091cbd2a8d61911be2062a50fe0c3ac1472924d13370e2582685"
+    }
+  }
+}
