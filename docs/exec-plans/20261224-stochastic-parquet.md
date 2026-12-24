@@ -16,7 +16,9 @@ moisture variables together with precipitation produces better weather.
 - [x] 2026-12-24 11:20 UTC — Rebuild the v1 controls and reproduce the frozen receipt.
 - [x] 2026-12-24 11:30 UTC — Implement A4a-STOCH, verify both readers and compare all seven runs.
 - [x] 2026-12-24 11:33 UTC — Complete the local gates and record the supplemental 200-year row-group check.
-- [ ] 2026-12-24 — A4b-STOCH calibration study.
+- [x] 2026-12-24 14:50 UTC — Scaffold [A4b-STOCH](../work-packages/20261224-a4b-stochastic-calibration/package.md) and verify synthetic calendar and unit controls.
+- [ ] 2026-12-24 — Qualify real PRISM Daily and gridMET inventories.
+- [ ] 2026-12-24 — Fit and reproduce station companions, then evaluate withheld dates and repeat at Fish Springs.
 - [ ] 2026-12-24 — A4c-STOCH experimental joint generator.
 - [ ] 2026-12-24 — A4d-STOCH evaluation and disposition.
 
@@ -58,6 +60,12 @@ type-consistent. The frozen control file remains unchanged.
   RH extrema as a separate comparator. VPD measures a deficit. Actual
   vapor pressure extrema would require another output contract.
 
+- 2026-12-24 — Use 1981–2010 for the pilot fit and 2011–2020 for
+  temporal validation within the AN81d period. Start with New Meadows
+  and Mt Wilson. After the procedure is frozen, repeat it at Fish
+  Springs. All three sites are development evidence. Jeogla is outside
+  the CONUS products.
+
 ## Outcomes & Retrospective
 
 A4a established [continuous v2 interoperability](../specifications/SPEC-STOCHASTIC-PARQUET.md).
@@ -66,6 +74,13 @@ covers 47,480 days with unchanged weather, process counts and 17 existing
 QC diagnostics. The generated RHmax cap applied on 20,561 days. This
 describes the seven synthetic runs only. A4b starts with PRISM Daily
 source qualification. Humidity skill and downstream adoption remain open.
+
+A4b preparation exercised A3 synthetic inputs, including rejection of
+the five-field PRISM file. No real weather inventory has passed the
+study preflight. Older WEPPpy point and interpolated gridMET data can
+contain a Tmin floor. Require fresh, unfloored data. The separate WEPPpy
+package `20261224_gridmet_dewpoint` owns the legacy text adjustment.
+Quantify its effect only in a sensitivity diagnostic.
 
 ## Context and Orientation
 
@@ -89,8 +104,9 @@ staged file set. Read the Parquet file alone. Require complete generated
 coverage, unchanged precipitation, daily fields and process counters,
 accurate saturation counts and continued A3 rejection of forged inputs.
 
-**A4b-STOCH — calibration.** Prepare a separate package to fit an
-offline, versioned station companion. Follow the
+**A4b-STOCH — calibration.** Execute the
+[offline study](../specifications/SPEC-STOCHASTIC-CALIBRATION.md) to
+fit a versioned station companion. Follow the
 [daily source plan](#a4b-daily-calibration-sources) for PRISM and gridMET.
 Freeze site and year splits, units, the source-to-Gregorian calendar
 transform, expected axis and valid observation counts, leap-year and
@@ -144,7 +160,7 @@ station localization cannot supply these daily relationships.
 | Temperature | `tmin`, `tmax` in °C | Daily Tmin, Tmax in °C |
 | Solar radiation | Horizontal `soltotal` in MJ/m²/day | Daily horizontal radiation in the declared units |
 | Moisture endpoints | `vpdmin`, `vpdmax` in hPa, multiply by 100 for Pa | RHmin, RHmax in percent |
-| Scalar dew point | Preserve raw `tdmean` in °C | Retain the supplied daily dew point and its lineage |
+| Scalar dew point | Preserve raw `tdmean` in °C | Retain the unfloored derived value and its lineage |
 
 Use [the A3 VPD mapping](../work-packages/20261223-a3-observed-parquet/artifacts/prism-vpd.yaml)
 for PRISM and [the RH mapping](../work-packages/20261223-a3-observed-parquet/artifacts/gridmet.yaml)
@@ -162,8 +178,11 @@ the input inventory before fitting. A five-field cache entry cannot
 satisfy the seven-field request. Never fill the pair from `tdmean`.
 
 Preserve the [PRISM day](https://prism.oregonstate.edu/documents/PRISM_datasets.pdf#page=13)
-ending at 12:00 UTC on the labeled date. Document each product's time
-window and spatial support before matching sites and periods. Where
+ending at 12:00 UTC on the labeled date.
+[gridMET](https://www.climatologylab.org/gridmet.html) nominally uses
+a 07:00 UTC boundary and incorporates PRISM anomalies for some
+variables. Treat it as a separate comparator. Document both products'
+time windows and spatial support before matching sites and periods. Where
 windows differ, compare distributions within each product and restrict
 event matching to compatible windows. Never shift dates by assumption.
 PRISM can use minimum RH to guide solar interpolation. Check the
@@ -171,6 +190,13 @@ estimated solar–moisture relationship against independent station
 measurements before claiming physical skill.
 
 ## Concrete Steps
+
+For A4b execution use `research/a4b-stoch-calibration` from current
+`origin/main`. Reproduce the [synthetic checks](../work-packages/20261224-a4b-stochastic-calibration/package.md#execution),
+then follow the [source audit](../work-packages/20261224-a4b-stochastic-calibration/artifacts/sources.md)
+for a seven-field New Meadows sample. Record actual source identities,
+counts and gaps before any fit. Preserve the fit hashes before evaluating
+the later years. Apply the frozen procedure separately at Fish Springs.
 
 For A4a replay use the
 [control and candidate commands](../work-packages/20261224-a4a-stochastic-parquet/artifacts/verification.md#reproduce-from-the-repository-root).
@@ -180,6 +206,9 @@ gets a package, specification, frozen tests and recorded commands before
 its experiment. The A4a dispatch ends with the interoperability baseline.
 
 ## Validation and Acceptance
+
+A4b requires the [calibration gates](../specifications/SPEC-STOCHASTIC-CALIBRATION.md#acceptance).
+Restrict any A4c handoff to the documented sampling support.
 
 The [A4a verification matrix](../work-packages/20261224-a4a-stochastic-parquet/artifacts/verification.md#required-tests-for-implementation)
 covers both streams, humidity boundaries, precipitation, identity and
@@ -199,7 +228,9 @@ data.
 
 ## Artifacts and Notes
 
-[Package](../work-packages/20261224-a4a-stochastic-parquet/package.md) ·
+[A4b pilot](../work-packages/20261224-a4b-stochastic-calibration/artifacts/pilot.json) ·
+[Synthetic receipt](../work-packages/20261224-a4b-stochastic-calibration/artifacts/synthetic.json) ·
+[A4a package](../work-packages/20261224-a4a-stochastic-parquet/package.md) ·
 [Control receipt](../work-packages/20261224-a4a-stochastic-parquet/artifacts/baseline.json) ·
 [Comparison script](../work-packages/20261224-a4a-stochastic-parquet/artifacts/check.py)
 
@@ -219,3 +250,7 @@ PRISM Daily as the first A4b candidate. Recorded acquisition, timing and
 independent evaluation requirements. A4a stays unchanged.
 
 Revision 2026-12-24 — Executed A4a and retained the PRISM-first A4b plan.
+
+Revision 2026-12-24 — Scaffolded A4b with separate product roles, a
+bounded date and site design, and executable synthetic preflight tests.
+Real source qualification and calibration remain open.

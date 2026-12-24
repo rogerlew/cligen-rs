@@ -22,7 +22,7 @@ station document and the queued A4b station utilities.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| A4b-STOCH | Fit precipitation, temperature, solar and moisture jointly using [PRISM Daily VPD extrema first](exec-plans/20261224-stochastic-parquet.md#a4b-daily-calibration-sources), with gridMET RH extrema as the comparator. | Reproducible station parameters, documented day windows, wet/dry and amount dependence, persistence and an independent validation split. |
+| [A4b-STOCH](work-packages/20261224-a4b-stochastic-calibration/package.md) · scaffolded | Qualify seven PRISM Daily fields at New Meadows first. Fit joint weather residuals by wet state, retaining precipitation amount and lagged weather. Compare gridMET separately. | Repeatable station companions, calendar and support receipts, temporal validation and a frozen site replication. |
 | A4c-STOCH | Test a declared joint generator conditioned on precipitation occurrence and amount, season and preceding weather. | Consistent thermal, solar and humidity vectors with retained storm synthesis and reproducible runs. |
 | A4d-STOCH | Evaluate against A4a and held-out weather at 30 and 100 years. | Quantify precipitation, persistence, compound events and downstream effects before considering promotion. |
 

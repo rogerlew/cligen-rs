@@ -1,0 +1,53 @@
+{
+  "study": "A4b-STOCH",
+  "status": "proposed_development_design",
+  "base": "c98a42d",
+  "sites": [
+    {
+      "id": "new-meadows-id",
+      "station": "fixtures/new-meadows-id/id106388.par",
+      "sha256": "63d7d5185480279d7160d1b7301c54cc2ab2396e6aac8218a5c28c89bd9f7b65",
+      "lat": 44.97, "lon": -116.28,
+      "role": "development"
+    },
+    {
+      "id": "mt-wilson-ca",
+      "station": "fixtures/mt-wilson-ca/ca046006.par",
+      "sha256": "ca38c64beae76a87aab3a3b2c66c1ecc165a34c6a79b76b3d20b45180b255351",
+      "lat": 34.23, "lon": -118.07,
+      "role": "development"
+    },
+    {
+      "id": "fish-springs-ut",
+      "station": "fixtures/fish-springs-ut/ut422852.par",
+      "sha256": "2698ca16f3a765d82c8c04e96e1926d857d208617ede2247c6752e2f4ca1f198",
+      "lat": 39.83, "lon": -113.40,
+      "role": "replication_after_freeze"
+    }
+  ],
+  "windows": [
+    {"role": "fit", "start": "1981-01-01", "end_exclusive": "2011-01-01", "axis": 10957, "expected_complete": 10957, "pairs_if_complete": 10956},
+    {"role": "temporal_validation", "start": "2011-01-01", "end_exclusive": "2021-01-01", "axis": 3653, "expected_complete": 3653, "pairs_if_complete": 3652}
+  ],
+  "sources": {
+    "prism": {
+      "role": "primary",
+      "day": "ending_12_utc",
+      "method": "linear_vpd_v1",
+      "fixture": "prism-vpd.prn.parquet",
+      "date": "date",
+      "columns": ["ppt", "tmin", "tmax", "soltotal", "tdmean", "vpdmin", "vpdmax"],
+      "units": ["mm", "degC", "degC", "MJ/m2/day", "degC", "hPa", "hPa"]
+    },
+    "gridmet": {
+      "role": "comparator",
+      "calibration_dewpoint": "metpy_from_mean_temperature_and_mean_rh_unfloored",
+      "day": "nominal_midnight_mst",
+      "method": "melodist_h4_v1",
+      "fixture": "gridmet_2020-2020.parquet",
+      "date": "__index_level_0__",
+      "columns": ["pr(mm/day)", "tmmn(degc)", "tmmx(degc)", "srad(Wm-2)", "tdew(degc)", "rmin(%)", "rmax(%)"],
+      "units": ["mm", "degC", "degC", "W/m2", "degC", "percent", "percent"]
+    }
+  }
+}

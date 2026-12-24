@@ -78,6 +78,13 @@ dates and all mapped weather values.
 | Observed and ObservedPRISM | Daymet daily dew point in °C, precipitation, temperatures and solar | [Daymet](work-packages/20261223-a3-observed-parquet/artifacts/daymet.yaml) trusts supplied TD. Derive RH extrema at constant daily vapor pressure. |
 | Prism800m, observed PRISM | `ppt` in mm, `tmin`, `tmax`, `tdmean` in °C and `soltotal` in MJ/m²/day, plus separate watershed gridMET wind | [Current PRISM fields](work-packages/20261223-a3-observed-parquet/artifacts/prism.yaml) explicitly selects the daily TD approximation for H4. |
 
+**gridMET dew point.** The mapped route takes the supplied RH extrema
+and the scalar dew point separately. WEPPpy derives the scalar from
+the mean temperature and mean RH. Earlier point and spatial acquisitions
+can contain a Tmin floor. For [A4b](work-packages/20261224-a4b-stochastic-calibration/artifacts/sources.md)
+verify fresh unfloored inputs. The legacy text adjustment belongs in
+WEPPpy after generation.
+
 **PRISM Daily and the 800 m bulk client.** The
 [PRISM daily product](https://prism.oregonstate.edu/documents/PRISM_datasets.pdf#page=12)
 includes `vpdmin` and `vpdmax` in hPa. The
