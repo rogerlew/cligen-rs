@@ -67,7 +67,10 @@ def notebook(catalog, packages=None):
     study37 = WORK / "20261224-us-2027-b37/artifacts"
     files["frequency.json"] = (study37 / "frequency.json").read_bytes()
     files["onset.json"] = (study37 / "diagnosis.json").read_bytes()
+    for asset in ("joint.json", "contrast.json"):
+        files[asset] = (WORK / "20261224-us-2027-b38/artifacts" / asset).read_bytes()
     investigations = {
+        "joint": "balance",
         "balance": "balance",
         "persistence": "persistence",
         "continuation": "balance",
@@ -100,6 +103,7 @@ def notebook(catalog, packages=None):
         ("continuation", "Changing rain after a wet day"),
         ("monthly", "Monthly precipitation and wet days"),
         ("frequency", "Wet-day frequency and persistence"),
+        ("joint", "Wet-day frequency and persistence together"),
         ("observations", "Observations and fit errors"),
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
@@ -135,6 +139,10 @@ def notebook(catalog, packages=None):
             .replace(
                 "@B37@",
                 "https://github.com/rogerlew/cligen-rs/blob/56ace2480decffb64b092ab2290c25fb292d5c3e/docs/work-packages/20261224-us-2027-b37/artifacts",
+            )
+            .replace(
+                "@B38@",
+                "https://github.com/rogerlew/cligen-rs/blob/fe237a271641425734dff908db0eb8d631a0b9be/docs/work-packages/20261224-us-2027-b38/artifacts",
             )
             .replace("@DOWNLOADS@", downloads)
             .replace("@ERRORS@", error_rows(json.loads(files["errors.json"])))
