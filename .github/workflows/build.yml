@@ -103,7 +103,7 @@ jobs:
           cargo -V
           case "$RUNNER_OS" in
             Linux) cc --version; ld --version ;;
-            macOS) clang --version; xcrun ld -v ;;
+            macOS) clang --version; xcrun ld -version_details ;;
             Windows) powershell -NoProfile -Command 'Get-ChildItem "C:\Program Files\Microsoft Visual Studio\2022\*\VC\Tools\MSVC\*\bin\Hostx64\x64\link.exe" | Select-Object -ExpandProperty VersionInfo' ;;
           esac
           cargo test --workspace "$flag" --no-fail-fast

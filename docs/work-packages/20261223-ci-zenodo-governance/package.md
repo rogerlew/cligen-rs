@@ -38,8 +38,8 @@ migration, deployment or blanket adoption of Forest workflows.
 - [Baseline and sources](artifacts/inventory.md) pin both repositories.
   Forest supplies the release process. CLIGEN's specifications and tests
   govern every advertised capability.
-- [Consumer analysis](artifacts/sidecars.md) defines the proposed boundary.
-  The future registered specification must precede implementation.
+- [Consumer analysis](artifacts/sidecars.md) informs the
+  [implemented contract](../../specifications/SPEC-EXECUTABLE-METADATA.md).
 
 ## Operator decisions
 
@@ -53,16 +53,14 @@ migration, deployment or blanket adoption of Forest workflows.
   VMs. Keep Forest's groups, credentials, caches and workspaces separate.
   No ownership transfer or change to repository URLs.
 
-## Remaining decisions for the operator
-
-| Decision | Recommendation and condition for changing it |
-| --- | --- |
-| Branch policy | Require PRs for everyone, including admins, zero approvals while there is a single maintainer, resolved conversations, one current required GitHub Actions check and no force pushes or deletion. Move to one independent approval when a second active reviewer has merge access. |
-| Runner access | Confirm the private, administrator-controlled location for runner registration and available capacity with the host owner. Keep public workflows hosted. |
-| Release contents | Reserve new GitHub Releases here for software. Publish source first. Qualify only `cligen` for optional binaries on the three Forest targets. Decide future data hosting separately before another data release. |
-| Executable discovery | Adopt `<executable>.json` and a matching read-only capability query. Approve the [minimum claims and exclusions](artifacts/sidecars.md) before freezing the interface. Keep the current wepppy generator selection unchanged. |
-| Attribution and access | Propose Roger Lew, University of Idaho as initial software author and maintainer. Confirm author order, identities, private reporting contact and alternate. Confirm any GitHub handles and need for write access individually. Default to public PRs and no invitations. |
-| Award scope | Ask the PI and university to establish whether NASA or I-CREWS covers this work, which enhancements, and required wording and reporting. Adopt Forest's review process now. Withhold unverified funding statements. |
+- **Use Roger Lew, University of Idaho, as sole software author.** No
+  invitations. Preserve [Forest's funding scope](../../software-management.md).
+- **Protect main for all contributors.** Require PRs, resolved threads and
+  current GitHub Actions results with zero approvals for the sole maintainer.
+- **Separate scheduling.** The operator authorized a private runner repository
+  and gated activation. Verify disposable machines before registration.
+- **Source first.** Only the generator qualifies for optional binary assets.
+  Verify the archive and approved release identity before distribution.
 
 ## Plan
 

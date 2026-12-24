@@ -23,7 +23,14 @@ Execution began with the bootstrap dispatch on 2026-12-23 Pacific.
 - [x] 2026-12-24 02:31 UTC — Dispatched `/workdir/cligen-rs` from
   `origin/main` at `3d0980e` with both scaffold commits to `origin/ci/bootstrap`.
   Use the hosted matrix and one always-run summary job for protection.
-- [ ] Bootstrap CI and merge the contributor and agent guidance.
+- [x] 2026-12-24 02:37 UTC — Merged bootstrap PR #1 at `3b01edf` and
+  enforced strict app-bound checks on main. Dispatched `/workdir/cligen-rs`
+  from this origin/main to `origin/release/6.0.0` via PR #2.
+- [x] 2026-12-24 02:41 UTC — Observed blocked contract-only commit
+  `3829fda` and verified the correction at `9662b6b` in run 51493634808.
+- [x] 2026-12-24 02:46 UTC — Recorded both Windows alias failures,
+  corrected the fixture and added NTFS file identity checks. Prepared
+  independent candidate mode, source and final artifact verification.
 - [ ] Enforce protection, inspect a real PR and reconcile runner access.
 - [ ] Qualify capabilities, release metadata, source and native candidates.
 - [ ] Obtain publication authority, verify the deposited version and close
@@ -44,8 +51,9 @@ next release. The current wepppy strict CLIGEN verifier recognizes only
   distribution and production defaults. Reuse Forest's verification steps.
   Use CLIGEN-specific metadata, thresholds and a single packaged role.
 - Start with hosted CI so protection never depends on unavailable hardware.
-  The approval count, author list, grant applicability and public assets
-  await the decisions in the package.
+  Zero approvals applies while the owner is the only maintainer.
+  Roger Lew is the software author. Use the Forest funding scope and
+  separate the I-CREWS acknowledgment from proposed NASA coverage.
 - 2026-12-23 Pacific — Keep `rogerlew/cligen-rs` and its URLs. Share the
   physical hosts with Forest using separate disposable CLIGEN runners.
   Target `v6.0.0` for the first software release based on faithful-mode
@@ -302,3 +310,8 @@ offline evidence to the final metadata-complete release commit.
 Revision 2026-12-23 — Recorded the 6.0.0 software release target and scoped
 parity claim. Replaced the proposed organization transfer and group routing
 with separate registrations on the same physical machines.
+
+Revision 2026-12-23 — Recorded PR enforcement, hosted qualification and
+review corrections. The first Windows builds exposed an absent hard-link
+guard and premature normalization of test paths. The host owner approved
+private scheduling with activation gated on disposable VM isolation.
