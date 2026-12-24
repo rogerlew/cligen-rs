@@ -77,6 +77,28 @@ each set had implied frequencies below 10%. A correction confined to rare
 wet days would miss most of these cases. Counts use station-months, so
 repeated stations can contribute more than once.
 
+## Which transition explains the excess wet days?
+
+We examined this after scoring. The chance of rain after a wet day
+was too high in 40 of 42 blocks above 0 mm and all 42 at ≥1 mm. Each
+entry below is an equal-block average in percentage points. The first
+two columns measure errors in conditional probabilities. The last three
+add up to the wet frequency bias above, up to rounding.
+
+| Threshold | Wet after wet bias | Wet after dry bias | From wet after wet | From wet after dry | Gauge residual |
+|---|---:|---:|---:|---:|---:|
+| >0 mm | +3.480 | −0.458 | +1.308 | −0.444 | +0.012 |
+| ≥1 mm | +6.700 | +0.580 | +2.053 | +0.530 | +0.010 |
+
+Starting from gauge transitions, substitute each estimated probability
+in turn in the stationary wet fraction. Average each change across both
+orders of substitution to share their interaction equally. The residual
+is the gauge stationary fraction minus the counted gauge fraction.
+The three contributions reconstruct each station-month's excess wet
+frequency to within 1e−14. The repeated wet days are the main issue
+in this blend. This diagnostic identifies no single source as the cause
+and gives no independent evidence for changing a parameter.
+
 ## Precision and month boundaries
 
 At full precision the stationary equation reproduces the targeted monthly
