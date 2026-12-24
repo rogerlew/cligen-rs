@@ -10,7 +10,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 AUDIT = HERE.parents[1] / "20261224-us-2027-b1-b2/artifacts"
 sys.path.insert(0, str(AUDIT))
-import calendar_check as calendar  # noqa: E402
+import calendar_check as calendar
 
 AXIS = np.asarray(calendar.DATES, dtype="datetime64[D]")
 DAYS = np.array(calendar.DAYMET)
