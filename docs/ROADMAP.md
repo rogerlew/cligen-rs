@@ -63,8 +63,15 @@ gridMET out improved rain after wet days at both thresholds but worsened
 rain after dry days above zero. [B3.5](work-packages/20261224-us-2027-b35/artifacts/results.md)
 then omitted gridMET only from P(W/W). Combined error fell 4.88% above
 zero and 1.92% at ≥1 mm. The second gain missed the required 2%.
-Preserve B3.1 and the frozen safeguards. Repeated development comparisons
-cannot establish independent accuracy. Prioritize qualified independent
+The [operator decision](work-packages/20261224-us-2027-b36/package.md)
+promoted B3.5 for development with the original failure on record.
+Retain B3.1 for release comparisons and agreement cutoffs.
+
+[B3.6](work-packages/20261224-us-2027-b36/artifacts/results.md) divided
+monthly PRISM and gridMET depth by the B3.5 wet-day count. Total errors
+fell at both thresholds. At ≥1 mm the count still exceeded observations
+and wet-day mean error rose 14.99%. Retain the B3.5 baseline. Distinguish
+remaining depth bias from excess wet days. Prioritize qualified independent
 point evidence before making an accuracy claim.
 
 | Stage | Work | Exit evidence |

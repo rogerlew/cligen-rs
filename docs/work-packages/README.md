@@ -23,6 +23,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261224-us-2027-b36](20261224-us-2027-b36/package.md) | EXECUTED-COMPLETE — B3.5 promoted for development. Separate monthly depth improved total error but missed the wet-day mean safeguard at ≥1 mm. |
 | [20261224-us-2027-notebook](20261224-us-2027-notebook/package.md) | EXECUTED-COMPLETE — Integrated the observations guide, source weights and five Daymet bands with the four investigations. |
 | [20261224-us-2027-b35](20261224-us-2027-b35/package.md) | EXECUTED-COMPLETE — Excluding gridMET only from P(W/W) improved persistence but missed the 2% gain at ≥1 mm. Retain B3.1. |
 | [20261224-us-2027-b34](20261224-us-2027-b34/package.md) | EXECUTED-COMPLETE — Source comparison found a threshold-dependent Daymet effect on wet-day persistence. Retain B3.1. |
