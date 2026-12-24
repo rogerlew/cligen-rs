@@ -7,7 +7,7 @@ A user should be able to cite the exact source, rebuild offline and identify
 which executable can produce a requested climate file. The
 [work package](../work-packages/20261223-ci-zenodo-governance/package.md)
 records operator decisions and scope. This is the implementation plan.
-The current dispatch stops after scaffolding and review.
+Execution began with the bootstrap dispatch on 2026-12-23 Pacific.
 
 ## Progress
 
@@ -20,6 +20,9 @@ The current dispatch stops after scaffolding and review.
   runner and release decisions and corrected bootstrap and tag sequencing.
 - [x] 2026-12-24 02:26 UTC — Recorded the operator's 6.0.0 release target
   and choice of separate runners on shared machines under unchanged ownership.
+- [x] 2026-12-24 02:31 UTC — Dispatched `/workdir/cligen-rs` from
+  `origin/main` at `3d0980e` with both scaffold commits to `origin/ci/bootstrap`.
+  Use the hosted matrix and one always-run summary job for protection.
 - [ ] Bootstrap CI and merge the contributor and agent guidance.
 - [ ] Enforce protection, inspect a real PR and reconcile runner access.
 - [ ] Qualify capabilities, release metadata, source and native candidates.

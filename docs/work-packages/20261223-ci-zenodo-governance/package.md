@@ -1,6 +1,6 @@
 # Protect main and qualify citable CLIGEN releases
 
-Status: `SCAFFOLDED`
+Status: `IN PROGRESS`
 
 Date: 2026-12-23
 
@@ -15,9 +15,9 @@ Adapt the WEPP-Forest process while keeping CLIGEN's licenses and behavior.
 
 ## Scope
 
-This dispatch covers the scaffold, read-only inventory, independent reviews
-and recommendations. Implementation, changing GitHub settings, registering
-runners, inviting people, filing reports and publishing a release are pending.
+The execution dispatch covers implementation, PRs, protection and release
+qualification. Retain Roger Lew as sole software author. Follow Forest's
+I-CREWS acknowledgment and proposed NASA scope. No invitations or filings.
 The [ExecPlan](../../exec-plans/20261223-ci-zenodo-governance.md) separates
 these operations so a hosted CI rollout can proceed independently of a DOI,
 a runner allocation or an award determination.

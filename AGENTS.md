@@ -42,12 +42,13 @@ read it before writing port code. Summary:
   implementation where either applies.
 - Specs for any new interface surface go in `docs/specifications/`
   (registry in its README) with or before the implementing code.
-- **Branch discipline**: execute a dispatched stage from the branch the
-  kickoff prompt names and push only to its stated target (default:
-  start from current `origin/main`, push `main`). If the kickoff is
-  silent on branches, ask or use `main` — do not create or adopt a side
-  branch for package work; that forks the package record and forces a
-  reconciliation merge at review time.
+- **Branch discipline**: start from current `origin/main` in cligen-rs.
+  Dispatches name the repository, base and topic push target. Use a focused
+  topic branch, push only to that branch and integrate by pull request to
+  `main`. If no target is supplied, use a descriptive topic branch for the
+  package and state its name. Never push directly to main. Resolve review
+  threads and require the current GitHub Actions `cligen-required` check.
+  Historical direct-main instructions describe earlier packages only.
 - Completed roadmap items move from `docs/ROADMAP.md` to the work-package
   catalog.
 - Multi-package, multi-hour, or operationally stateful changes use one living
