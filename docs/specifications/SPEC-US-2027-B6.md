@@ -121,3 +121,13 @@ and separate diagnostic. Show the relationship between wet frequency,
 rain persistence, rain after a dry day and mean amount per wet day.
 Flag infeasible examples without clipping. Preserve the B3.5 development
 baseline, the two release identities and B3.1 grade reference.
+
+### Investigation 07 · B3.8
+
+Serve joint.html with joint.json and contrast.json from the
+[joint occurrence test](../work-packages/20261224-us-2027-b38/artifacts/design.md).
+Show both wet-day definitions before and after station rounding. Distinguish
+the decision against B3.5 from the later comparison with B3.6 holding
+monthly depth fixed. Report annual signed bias alongside absolute error,
+explain how geographic blocks separate fitting from scoring, and retain
+B3.5 as the provisional baseline pending independent qualification.

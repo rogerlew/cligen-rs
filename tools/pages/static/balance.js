@@ -62,7 +62,7 @@ function annual(study, basis) {
 function monthlyAverages(values) {
   const body = elem("averages");
   body.replaceChildren();
-  for (const name of ["Gauges", "B3.5", "B3.6", "B3.7"]) {
+  for (const name of ["Gauges", ...Object.keys(values)]) {
     const row = body.insertRow();
     const title = document.createElement("th");
     title.scope = "row";
