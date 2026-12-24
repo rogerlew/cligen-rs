@@ -157,6 +157,7 @@ Start from [templates/package.md](templates/package.md).
 | [20261209-a13m2-station-available-predictors](20261209-a13m2-station-available-predictors/package.md) | EXECUTED-COMPLETE — STATION_AVAILABLE_PREDICTABILITY_SUPPORTED |
 | [20261209-a13m3-independent-monthly-fresh-generation](20261209-a13m3-independent-monthly-fresh-generation/package.md) | EXECUTED-COMPLETE — INDEPENDENT_MONTHLY_FRESH_GENERATION_REJECTED |
 | [20261223-a3-observed-parquet](20261223-a3-observed-parquet/package.md) | EXECUTED-COMPLETE — one mapped daily Parquet input per series, RH or VPD extrema and standalone v2 output. [Evidence](20261223-a3-observed-parquet/artifacts/results.md) |
+| [20261223-ci-zenodo-governance](20261223-ci-zenodo-governance/package.md) | SCAFFOLDED — main protection, CI, Zenodo source release for cligen-rs 6.0.0, project governance and [executable metadata](20261223-ci-zenodo-governance/artifacts/sidecars.md) |
 | [20260722-lemhi-gpu-capacity-policy](20260722-lemhi-gpu-capacity-policy/package.md) | EXECUTED-COMPLETE |
 | [20260718-prism-mode-bundle-pedigree](20260718-prism-mode-bundle-pedigree/package.md) | EXECUTED-COMPLETE |
 | [20260718-prism-residual-attribution](20260718-prism-residual-attribution/package.md) | SCAFFOLDED |

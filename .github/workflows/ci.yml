@@ -1,0 +1,56 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUSTUP_TOOLCHAIN: 1.92.0
+  CARGO_PROFILE_TEST_DEBUG: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_INCREMENTAL: '0'
+
+jobs:
+  gates:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [tests, coverage]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt,clippy,llvm-tools-preview
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: cligen-${{ github.event_name }}-${{ matrix.suite }}
+          save-if: ${{ github.event_name == 'push' }}
+      - if: matrix.suite == 'tests'
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --workspace --locked --no-fail-fast
+      - if: matrix.suite == 'coverage'
+        run: |
+          cargo install --locked cargo-llvm-cov@0.8.7 cargo-crap@0.2.2
+          cargo llvm-cov --workspace --locked --lcov --output-path target/lcov.info
+          cargo crap --workspace --lcov target/lcov.info --exclude 'tests/**' --fail-above
+
+  required:
+    name: cligen-required
+    runs-on: ubuntu-24.04
+    needs: gates
+    if: always()
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.gates.result }}" = success
