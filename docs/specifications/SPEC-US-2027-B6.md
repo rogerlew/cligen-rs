@@ -76,3 +76,12 @@ Expose only the aggregate balance.json and diagnosis.json alongside the
 existing assets. Report original and consistently transition-implied
 diagnostics separately. This does not introduce a station version or
 modify the earlier station links, archives or agreement scale.
+
+### Investigation 03 · B3.4
+
+Serve persistence.html and aggregate persistence.json from the
+[frozen source diagnostic](../work-packages/20261224-us-2027-b34/artifacts/design.md).
+Compare both thresholds for wet after wet and wet after dry. Distinguish
+single-grid errors, signed contributions and omissions on fixed dates.
+Indicate bounded contributions where shares cannot be recovered.
+Preserve decision anchors, station versions and agreement rules.

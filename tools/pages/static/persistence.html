@@ -1,0 +1,107 @@
+<main class="wrap notebook balance persistence" id="main" tabindex="-1">
+  <div class="eyebrow">Investigation 03 · 24 December 2026</div>
+  <h1>Which grids make rain last too long?</h1>
+  <p class="lead">
+    All three grids overestimated how often a wet day followed another wet day.
+    When any rain counted, keeping Daymet in the blend brought the estimate
+    closer to the gauges. At 1 mm or more, it pushed the estimate further away.
+  </p>
+  <p>
+    <a href="balance.html">02 · Monthly totals</a> &nbsp; / &nbsp;
+    <a href="decisions.html#d10">Decision 10 · Keep B3.1 provisional</a>
+  </p>
+  <section class="panel padded" aria-labelledby="compare-title">
+    <h2 id="compare-title">Compare three grids with gauges</h2>
+    <div class="controls">
+      <label
+        >Measure<select id="measure">
+          <option value="delta">Change in error if omitted</option>
+          <option value="wins">Blocks improved if omitted</option>
+          <option value="without">Error without this grid</option>
+          <option value="term">Contribution to blend bias</option>
+          <option value="share">Share of the blend</option>
+          <option value="bias">Bias of each grid alone</option>
+          <option value="alone">Error of each grid alone</option>
+        </select></label
+      >
+    </div>
+    <p id="reading" role="status">Loading results…</p>
+    <div id="transitions"></div>
+    <p class="minor">
+      Errors are mean absolute differences between estimated and observed
+      probabilities. A change from 30% to 32% is two percentage points.
+    </p>
+  </section>
+  <article>
+    <h2>Does the rain continue?</h2>
+    <p>
+      We start with a wet day and ask how often the next day was wet too. The
+      original blend, B3.1, overestimated this chance by 3.48 percentage points
+      above zero and 6.70 points at the 1 mm threshold.
+    </p>
+    <p>
+      Above zero, Daymet had the smallest average error on its own. Removing it
+      from the blend made the estimate worse in 39 of 42 geographic blocks. At 1
+      mm the pattern reversed. Removing Daymet improved the estimate in 39
+      blocks. At that threshold Daymet accounted for about 61% of the blend’s
+      excess probability, compared with 22% above zero.
+    </p>
+    <div class="notice">
+      <strong
+        >Why can removing a grid with a positive bias make the estimate
+        worse?</strong
+      >
+      <p>
+        All three grids overestimated how often rain continued on average. Above
+        zero, Daymet came closest to the gauges. Removing it gave more influence
+        to the two grids that overestimated this probability by more.
+      </p>
+    </div>
+    <h2>Does a new wet spell start?</h2>
+    <p>
+      gridMET had the largest bias for rain after rain at both thresholds.
+      Leaving it out improved this estimate in 40 blocks above zero and 34 at 1
+      mm. But above zero it also made rain after a dry day harder to predict in
+      36 blocks. Dropping a grid from both calculations could trade one error
+      for another.
+    </p>
+    <h2>How much influence does each grid have?</h2>
+    <p>
+      B3.1 starts with 50% Daymet, 37.5% PRISM and 12.5% gridMET. Each grid
+      counts pairs of consecutive days. For rain after rain, a grid with more
+      wet first days gets a larger share of the calculation. For rain after a
+      dry day, dry first days determine that share.
+    </p>
+    <p>
+      We multiplied each grid’s share by its signed error for each station and
+      month. The three contributions add up to the blend’s bias. To test an
+      omission we kept the same dates and split the omitted share between the
+      remaining grids in proportion to their shares. In one case all three
+      estimates were equal. The omission result is exact, but we show ranges for
+      the shares and contributions because the individual shares cannot be
+      recovered.
+    </p>
+    <h2>What can we conclude?</h2>
+    <p>
+      Daymet met our
+      <a href="@B34@/design.md">test for a disproportionate contribution</a>
+      only at 1 mm. We have no basis here for excluding it from both rain
+      probabilities. This study did not test the amount of rain on wet days or
+      change the station files.
+    </p>
+    <p>
+      We used 1991–2020 data. Each comparison used the same dates across all
+      three grids and the gauge. Above zero, 249 stations contributed 2,581
+      station-months. At 1 mm, 248 contributed 2,535. The threshold changes
+      which days and months qualify. We averaged errors within each of 42
+      geographic blocks, then gave each block the same weight. These development
+      data have already informed the model. Gauges may also have informed the
+      grids, so the comparisons cannot establish independent accuracy.
+    </p>
+    <p>
+      <a href="persistence.json" download>Download results</a> ·
+      <a href="@B34@/results.md">Methods and results</a> ·
+      <a href="@B34@/replay.md">Reproduce the analysis</a>
+    </p>
+  </article>
+</main>

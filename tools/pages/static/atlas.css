@@ -1143,3 +1143,27 @@ nav a {
     max-width: 100%;
   }
 }
+.persistence caption {
+  text-align: left;
+  font-weight: 650;
+  font-size: 1.08rem;
+}
+.persistence table {
+  width: 100%;
+  margin: 0 0 20px;
+  table-layout: fixed;
+}
+.persistence th:first-child {
+  width: 21%;
+}
+.persistence .track.unsigned::before {
+  left: 0;
+}
+.persistence select {
+  max-width: 100%;
+}
+@media (max-width: 800px) {
+  .persistence .track {
+    display: none;
+  }
+}
