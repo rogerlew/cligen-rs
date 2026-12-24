@@ -91,18 +91,45 @@ def bench(engines, count, workers, rounds):
                           median_ms={k: median(v) for k, v in samples.items()})), flush=True)
 
 
+def counters(engines):
+    # Separate untimed replay of every case to expose skew in generation work.
+    with TemporaryDirectory(dir="target") as tmp:
+        for case in range(12):
+            expected = {}
+            for engine, binary in engines.items():
+                job = stage(Path(tmp) / f"{case}-{engine}", case, engine, binary)
+                execute(job)
+                verify(job, case, engine, expected)
+            report = (job[0] / "weather.cli.quality.json").read_bytes()
+            process = json.loads(report)["process"]
+            retries = [sum(cell["rejected_attempts"].values()) for cell in process["retries"]]
+            print(json.dumps(dict(case=case, donor=DONORS[case % 4],
+                                  burn=[None, 17, 12345][case // 4],
+                                  rejected=sum(retries), caps=len(process["cap_give_ups"]),
+                                  draws=sum(process["randn_draws"]),
+                                  report_bytes=len(report), report_sha256=digest(report),
+                                  daily_sha256=expected[("weather", case)])))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("fortran", type=Path)
     parser.add_argument("base", type=Path)
     parser.add_argument("candidate", type=Path, nargs="?")
     parser.add_argument("--spatial", action="store_true")
+    parser.add_argument("--diagnose", action="store_true")
+    parser.add_argument("--counters", action="store_true")
     args = parser.parse_args()
     assert digest(args.fortran.read_bytes()) == "119ba1de5bc48757901224c8d6e91022a91bf255a45043a98579199e681aaddc"
     engines = dict(fortran=args.fortran.resolve(), base=args.base.resolve())
     if args.candidate:
         engines["candidate"] = args.candidate.resolve()
-    if args.spatial:
+    if args.counters:
+        counters(engines)
+    elif args.diagnose:
+        bench(dict(fortran=engines["fortran"], candidate=engines["candidate"],
+                   diagnostic=engines["candidate"]), 1, 1, 11)
+    elif args.spatial:
         for workers in [1, 4]:
             bench(engines, 12, workers, 5)
     else:
