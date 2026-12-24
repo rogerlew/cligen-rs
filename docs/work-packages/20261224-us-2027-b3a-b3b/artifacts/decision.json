@@ -1,0 +1,43 @@
+{
+  "rain": true,
+  "shifts": {
+    "DJF": 0.0,
+    "JJA": 0.0,
+    "MAM": 0.0,
+    "SON": 0.0
+  },
+  "temperature": false,
+  "trials": {
+    "mm1": {
+      "blocks": 42,
+      "mae_regressions": [],
+      "pass_gate": true,
+      "relative_gain": 0.0864349225339941,
+      "scaled_after": 0.6380144652778237,
+      "scaled_before": 0.6983787811236298,
+      "tail_regressions": [],
+      "won": 40
+    },
+    "native": {
+      "blocks": 42,
+      "mae_regressions": [],
+      "pass_gate": false,
+      "relative_gain": 0.007051193768267572,
+      "scaled_after": 0.37629138738819157,
+      "scaled_before": 0.37896353268828387,
+      "tail_regressions": [],
+      "won": 29
+    },
+    "positive": {
+      "blocks": 42,
+      "mae_regressions": [],
+      "pass_gate": true,
+      "relative_gain": 0.10610165897816959,
+      "scaled_after": 0.5048413228744042,
+      "scaled_before": 0.5647636869952253,
+      "tail_regressions": [],
+      "won": 40
+    }
+  },
+  "version": "B3.1"
+}
