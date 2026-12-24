@@ -4,7 +4,7 @@ Verify the downloaded archive against the release SHA256SUMS before
 extracting to a new directory. Use a short path on Windows. The archive
 contains the exported Git revision, Cargo.lock, a source manifest, vendor
 tree and Cargo configuration. The automatic GitHub and Zenodo snapshots
-contain the exported tree alone. Their archive hashes differ.
+contain the exported tree alone. Verify each download against its own recorded hash.
 
 Install Rust 1.92.0 for the host, Cargo and the native build tools in
 advance. Use a GNU C toolchain and glibc on Linux x64, Apple Command Line

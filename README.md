@@ -142,8 +142,13 @@ it — is recorded in [CREDITS.md](CREDITS.md).
 
 ## Citation and releases
 
-Cite Roger Lew, *cligen-rs*, with the [version DOI](release/DOIS.md) or
-the full commit used. See [CITATION.cff](CITATION.cff) and [model credits](CREDITS.md).
+Download [cligen-rs 6.0.0](https://github.com/rogerlew/cligen-rs/releases/tag/v6.0.0)
+for Linux x64, Windows x64 or Apple Silicon, or build from the offline source.
+Cite Roger Lew, *cligen-rs* 6.0.0, [doi:10.5281/zenodo.25587163](https://doi.org/10.5281/zenodo.25587163).
+Use the [project DOI](https://doi.org/10.5281/zenodo.25587162) for all versions.
+See the [release records](release/DOIS.md), [CITATION.cff](CITATION.cff)
+and [model credits](CREDITS.md).
+
 The 6.0.0 release line preserves the CLIGEN 5.32.3 reference for faithful
 mode. On a verified installation, run `cligen capabilities --json` to
 compare the supported interfaces with the [executable sidecar](docs/specifications/SPEC-EXECUTABLE-METADATA.md).

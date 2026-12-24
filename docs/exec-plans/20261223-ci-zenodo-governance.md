@@ -31,19 +31,34 @@ Execution began with the bootstrap dispatch on 2026-12-23 Pacific.
 - [x] 2026-12-24 02:46 UTC — Recorded both Windows alias failures,
   corrected the fixture and added NTFS file identity checks. Prepared
   independent candidate mode, source and final artifact verification.
-- [ ] Enforce protection, inspect a real PR and reconcile runner access.
-- [ ] Qualify capabilities, release metadata, source and native candidates.
-- [ ] Obtain publication authority, verify the deposited version and close
-  the package with retained evidence.
+- [x] 2026-12-24 02:48 UTC — Verified private dispatch authorization on
+  a hosted job. The disabled route skipped machine allocation.
+- [x] 2026-12-24 03:00 UTC — Merged qualified PR #2 at `92f7df1`.
+  Dispatched a fresh main build with the operator's chosen release scope.
+- [x] 2026-12-24 03:11 UTC — Verified the merged revision on all three
+  native platforms and a clean offline extraction for each.
+- [x] 2026-12-24 03:13 UTC — Published source on the approved commit
+  and verified the Zenodo record, both DOIs and 619 exported files.
+- [x] 2026-12-24 03:14 UTC — Published the binaries, verified all eight
+  downloads and checked capabilities on each hosted platform.
+- [x] 2026-12-24 03:16 UTC — Prepared the public record and index in
+  `/workdir/cligen-rs` from `origin/main` at `92f7df1` for the protected
+  documentation PR from `origin/docs/6.0.0-record`.
 
 ## Surprises & Discoveries
 
 Forest's main branch has PR protection without required checks. Its runner
 switch is off. CLIGEN is personally owned. Forest groups cannot directly
 route this repository today. Three earlier GitHub Releases carry data or
-research evidence. The active Zenodo hook changes the consequence of the
-next release. The current wepppy strict CLIGEN verifier recognizes only
+research evidence. The Zenodo hook received two release events for the same
+version and deduplicated the second. The current wepppy strict CLIGEN verifier recognizes only
 `cligen532` and its random stream contract differs from this port.
+
+The Windows run exposed a hard-link alias that Unix preflight already
+caught. File identity checks now protect mapped inputs on both platforms.
+Native and offline executable hashes differed. The optimized outputs and
+capability probes agreed across source paths. The GitHub and Zenodo
+snapshot downloads were byte-identical for this release.
 
 ## Decision Log
 
@@ -59,12 +74,19 @@ next release. The current wepppy strict CLIGEN verifier recognizes only
   Target `v6.0.0` for the first software release based on faithful-mode
   parity with the pinned CLIGEN 5.32.3 reference.
 
+- 2026-12-23 Pacific — Operator approved a private repository with
+  activation gated, and publication of source and all three verified
+  binary packages from the final merge of PR #2. Keep the release on
+  hosted infrastructure. Treat hardware activation as a separate task.
+
 ## Outcomes & Retrospective
 
-The settings audit and local gates establish a baseline. Enforcement,
-hardware allocation, release and downstream compatibility remain unproven.
-At closeout compare the observed checks, archived source, sidecar and
-rebuild results against the user-visible outcomes above.
+[Execution evidence](../work-packages/20261223-ci-zenodo-governance/artifacts/execution.md)
+records effective protection, the blocked PR revision, corrections, clean
+offline reconstructions, [publication](../../release/DOIS.md) and native
+download tests. The approved release scope is complete. Maintain the
+private route in its disabled state until disposable VM isolation and
+cleanup are proven. Legacy launcher integration stays deferred.
 
 ## Context and Orientation
 
@@ -127,10 +149,9 @@ registrations. Leave both Forest groups and their policies unchanged.
 explains the risk of untrusted workflows on public repositories. A label
 or condition inside a PR-editable workflow cannot enforce host access.
 
-Pending host approval, use a dedicated private Actions
-repository controlled by trusted administrators, with no public workflow
-able to schedule jobs there. Verify the private repository and access list
-before registration. Do not create a repository during scaffolding.
+The approved private Actions repository is administrator-controlled.
+Public workflows have no scheduling access. Recheck the access list and
+demonstrate isolation before registration.
 Use a fresh, single-job registration and VM per build. Isolate workspaces,
 Cargo caches, credentials and network access from Forest and the host.
 No host mounts, private network services, signing keys or deployment tokens.
@@ -269,8 +290,8 @@ target/release/cligen capabilities --json
 ## Validation and Acceptance
 
 Observe a docs-only PR check, blocking failure and successful correction,
-administrator enforcement, no untrusted self-hosted allocation, verified
-trusted routing, three clean offline reconstructions, truthful sidecars,
+administrator enforcement, no untrusted self-hosted allocation, a disabled private
+route pending VM isolation, three clean offline reconstructions, truthful sidecars,
 anonymous verified downloads, reconciled citation and per-version evidence.
 An ignored local replay stays identified as ignored. No release or change
 to defaults follows from a passing build.
@@ -315,3 +336,7 @@ Revision 2026-12-23 — Recorded PR enforcement, hosted qualification and
 review corrections. The first Windows builds exposed an absent hard-link
 guard and premature normalization of test paths. The host owner approved
 private scheduling with activation gated on disposable VM isolation.
+
+Revision 2026-12-24 UTC — Recorded the approved publication scope, verified
+archive, executable receipts and explicit deferral of runner activation.
+The documentation follow-up preserves the release commit and tag.

@@ -1,0 +1,109 @@
+{
+  "version": "6.0.0",
+  "release_url": "https://github.com/rogerlew/cligen-rs/releases/tag/v6.0.0",
+  "published_at": "2026-12-24T03:12:30Z",
+  "license": "Apache-2.0",
+  "qualification_url": "https://github.com/rogerlew/cligen-rs/actions/runs/51496488448",
+  "version_doi": "10.5281/zenodo.25587163",
+  "concept_doi": "10.5281/zenodo.25587162",
+  "zenodo_url": "https://zenodo.org/records/25587163",
+  "zenodo_archive": "rogerlew/cligen-rs-v6.0.0.zip",
+  "zenodo_sha256": "5e8e59e8e603e84a9e9a5c1d7b7e04a72f41b432e760d60533876a0769cc466a",
+  "exported_files": 619,
+  "assets": {
+    "cligen-rs-6.0.0-aarch64-apple-darwin.zip": {
+      "url": "https://github.com/rogerlew/cligen-rs/releases/download/v6.0.0/cligen-rs-6.0.0-aarch64-apple-darwin.zip",
+      "sha256": "7da05922abe787e388717075ace2772b27558675658eebd3ca56108a2b6d482a",
+      "size_bytes": 7396929
+    },
+    "cligen-rs-6.0.0-source.tar.gz": {
+      "url": "https://github.com/rogerlew/cligen-rs/releases/download/v6.0.0/cligen-rs-6.0.0-source.tar.gz",
+      "sha256": "0ac58b1bd4894cfc81b6847a622ac57e582dad518e738f944a96a43bca4cef58",
+      "size_bytes": 43016480
+    },
+    "cligen-rs-6.0.0-source.tar.gz.sha256": {
+      "url": "https://github.com/rogerlew/cligen-rs/releases/download/v6.0.0/cligen-rs-6.0.0-source.tar.gz.sha256",
+      "sha256": "dd3abff4163ca069d2f57754d41109a22521fddd925171d20520618b3c8fc2db",
+      "size_bytes": 96
+    },
+    "cligen-rs-6.0.0-x86_64-pc-windows-msvc.zip": {
+      "url": "https://github.com/rogerlew/cligen-rs/releases/download/v6.0.0/cligen-rs-6.0.0-x86_64-pc-windows-msvc.zip",
+      "sha256": "507d5a57145decf14159eecd970efb9a294044c4acfdf71d86e87bc641a3530b",
+      "size_bytes": 7021140
+    },
+    "cligen-rs-6.0.0-x86_64-unknown-linux-gnu.zip": {
+      "url": "https://github.com/rogerlew/cligen-rs/releases/download/v6.0.0/cligen-rs-6.0.0-x86_64-unknown-linux-gnu.zip",
+      "sha256": "d0f8d41619364d5cd92c374f26f5b561d27eda1d8110416bcc05fa596d612a31",
+      "size_bytes": 8306447
+    },
+    "inventory.json": {
+      "url": "https://github.com/rogerlew/cligen-rs/releases/download/v6.0.0/inventory.json",
+      "sha256": "bcfb57306ee6216db18e15d7a80585eeaaebb6bb0be3240f3dadb22cd4ee81a5",
+      "size_bytes": 2480
+    },
+    "qualification.json": {
+      "url": "https://github.com/rogerlew/cligen-rs/releases/download/v6.0.0/qualification.json",
+      "sha256": "b5e7717ffeee60c002270cb7eaea0ed182c1ef925e1366015b740dcc5fd7f2ec",
+      "size_bytes": 1255
+    },
+    "SHA256SUMS": {
+      "url": "https://github.com/rogerlew/cligen-rs/releases/download/v6.0.0/SHA256SUMS",
+      "sha256": "f5aac20345a014d025691716858b7a7f70671e4f0d56a213122e224230485681",
+      "size_bytes": 589
+    }
+  },
+  "inventory": {
+    "qualification": {
+      "release_tag": "v6.0.0",
+      "run_id": "51496488448",
+      "source_commit": "92f7df115ce51232965d32b979edc354c723a3b5",
+      "source_sha256": "0ac58b1bd4894cfc81b6847a622ac57e582dad518e738f944a96a43bca4cef58",
+      "targets": {
+        "aarch64-apple-darwin": {
+          "native": "d05da6672f8c3444e007d368ef6d143546f8b10574571d778dabb43e1b94f231",
+          "native_metadata": "359325745f25ab7b95a05d23c47a416176bbd89e51732d0f855df6e5f80892b3",
+          "offline": "4f9d5dfc402e24c80074539224216bc51e21e41480a6b8aa3ee9e9c165893159",
+          "offline_metadata": "ec81a388719a8e81f56e6123d4c57f2bc35005aff1b6a333aca206025260a8ac"
+        },
+        "x86_64-pc-windows-msvc": {
+          "native": "263d1f58e48bc3e8a50e022f6ef82ca9e3e532889356efb912956ef2cf7663a1",
+          "native_metadata": "c279b8a4c9ce23b2e8a75b80ed828fca74c98e87c55ea97c69ffe071fffcf9bd",
+          "offline": "289a00b93eb2394755fa12cc55c680b428d85ce83672418342432a9b7eb41047",
+          "offline_metadata": "ae09ff7c79af2b97ef08dee972fe54ed3354941b4184d645f5e6ac68ca59653c"
+        },
+        "x86_64-unknown-linux-gnu": {
+          "native": "6a23dbf0d25227974520c42a7022e02998d1858066215592b31db2e9f4d4e7d9",
+          "native_metadata": "1b7e03e7cedb7f9934f34bd91a30e31172003a0ab1ed07f80be57fe7e8a5ce4a",
+          "offline": "b187cc410b51aeac49c6a88d8d4aff92c2e8bb059281f5cad74ea202e3114308",
+          "offline_metadata": "49f311271a211bd03a53afbba620f8dd7af06e74a8055f42510f452a3f45a3ef"
+        }
+      }
+    },
+    "targets": {
+      "aarch64-apple-darwin": {
+        "archive": "cligen-rs-6.0.0-aarch64-apple-darwin.zip",
+        "archive_sha256": "7da05922abe787e388717075ace2772b27558675658eebd3ca56108a2b6d482a",
+        "executable_sha256": "d05da6672f8c3444e007d368ef6d143546f8b10574571d778dabb43e1b94f231",
+        "sidecar_sha256": "3439342aadd84a466b63573b71b07b57cbca2b97369ef28c1072405bdb4294be"
+      },
+      "x86_64-pc-windows-msvc": {
+        "archive": "cligen-rs-6.0.0-x86_64-pc-windows-msvc.zip",
+        "archive_sha256": "507d5a57145decf14159eecd970efb9a294044c4acfdf71d86e87bc641a3530b",
+        "executable_sha256": "263d1f58e48bc3e8a50e022f6ef82ca9e3e532889356efb912956ef2cf7663a1",
+        "sidecar_sha256": "612dcf2492dd37b4e3a2a8b43bb7b01daa6941f66a13fff6eac0b3c43b6f6757"
+      },
+      "x86_64-unknown-linux-gnu": {
+        "archive": "cligen-rs-6.0.0-x86_64-unknown-linux-gnu.zip",
+        "archive_sha256": "d0f8d41619364d5cd92c374f26f5b561d27eda1d8110416bcc05fa596d612a31",
+        "executable_sha256": "6a23dbf0d25227974520c42a7022e02998d1858066215592b31db2e9f4d4e7d9",
+        "sidecar_sha256": "3a0aff12483f3bd3ead70a802e205f61b59901b87ee2adc4d0bd10d780333812"
+      }
+    },
+    "validation": {
+      "notes": "RELEASE_NOTES.md",
+      "status": "release",
+      "version_doi": "10.5281/zenodo.25587163",
+      "zenodo_sha256": "5e8e59e8e603e84a9e9a5c1d7b7e04a72f41b432e760d60533876a0769cc466a"
+    }
+  }
+}
