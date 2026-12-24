@@ -221,7 +221,7 @@ AGDC wrappers supply 12345 when appropriate. Pass that value explicitly to
 replay such a run. Neither profile changes station data or selects a launcher.
 
 Run the [continuous](work-packages/20261224-k10-release/artifacts/continuous.yaml),
-[PRN](work-packages/20261224-k10-release/artifacts/prn.yaml) and
+[PRN](work-packages/20261224-k10-release/artifacts/observed-prn.yaml) and
 [mapped](work-packages/20261224-k10-release/artifacts/mapped.yaml) examples
 from the repository root after building the release binary.
 
@@ -230,7 +230,7 @@ out=$(mktemp -d)
 cp fixtures/new-meadows-id/id106388.par fixtures/mt-wilson-ca/{ca046006.par,ws.prn} "$out/"
 cp docs/work-packages/20261223-a3-observed-parquet/artifacts/inputs/site.prn.parquet "$out/"
 cp docs/work-packages/20261224-k10-release/artifacts/*.yaml "$out/"
-for example in continuous prn mapped
+for example in continuous observed-prn mapped
 do
   target/release/cligen validate "$out/$example.yaml" &&
   target/release/cligen run "$out/$example.yaml" || exit 1

@@ -19,3 +19,8 @@ Reproduced the one-record EOF failure on d43569a. Envelope 4 now reuses the
 original nullable group properties. Both K10 schemas bind the QC suffix,
 and the mapped schema checks policy and interpolation agreement. Revised
 the alias and mapped selector documentation. Added targeted regressions.
+
+Hosted rehearsal 51560285899 caught a Windows checkout error before
+compilation. The basename PRN is reserved even with a YAML extension.
+Renamed the example to observed-prn.yaml and updated the guide. Scanned
+tracked paths for remaining DOS device names and found none.
