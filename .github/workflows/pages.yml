@@ -1,0 +1,65 @@
+name: US station notebook
+on:
+  pull_request:
+    branches: [main]
+    paths: ['tools/pages/**', 'tools/us2027_b6/**', 'docs/**', '.github/workflows/pages.yml']
+  push:
+    branches: [main]
+    paths: ['tools/pages/**', 'tools/us2027_b6/**', 'docs/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the public build without climate inputs
+        run: |
+          python3 -B tools/pages/build.py _site
+          python3 -B tools/pages/check.py _site
+          python3 -B tools/pages/build.py _repeat
+          diff -qr _site _repeat
+
+  build:
+    needs: check
+    if: >-
+      github.repository == 'rogerlew/cligen-rs' &&
+      github.event_name != 'pull_request' && github.ref == 'refs/heads/main' &&
+      vars.CLIGEN_PAGES_READY == 'true'
+    runs-on: [self-hosted, linux, x64, cligen-pages-isolated]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Attach verified snapshots from read-only staging
+        run: |
+          python3 -B tools/pages/build.py _site --packages /srv/cligen/approved
+          python3 -B tools/pages/check.py _site --packages /srv/cligen/approved
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

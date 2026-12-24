@@ -30,7 +30,15 @@ function denominator(info) {
   const [d, n, e, u] = info.counts;
   return `${d}/${n} D · ${e} E · ${u} U`;
 }
-const passName = (p) => (p === "first" ? "B3a · First" : "B3.1 · Selected");
+let revised = false;
+const passName = (p) =>
+  revised
+    ? p === "first"
+      ? "B3.1 · Reference"
+      : "B3.2 · Experiment"
+    : p === "first"
+      ? "B3a · First"
+      : "B3.1 · Selected";
 const toggle = () =>
   `<div class="tabs" role="group" aria-label="Estimate pass">${["first", "final"].map((k) => `<button data-pass="${k}" aria-pressed="${k === pass}">${passName(k)}</button>`).join("")}</div>`;
 function switchPass(render) {
@@ -81,14 +89,26 @@ function heading(label, title, note, tools = "") {
 const active = (id) => $(id).setAttribute("aria-current", "page");
 const options = (entries) =>
   entries.map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+function experiment(s) {
+  return {
+    ...s,
+    url: s.url.replace(data.version, "2027.b6.1"),
+    first: s.final,
+    final: s.revision,
+    change: s.revision.change,
+  };
+}
 function explore() {
+  const stations = revised ? data.stations.map(experiment) : data.stations;
   active("explore");
   const states = [...new Set(data.stations.map((s) => s.state))].sort();
   $("main").innerHTML =
     heading(
       "Climate normals &nbsp; / &nbsp; 1991–2020",
       "Station explorer",
-      "Explore agreement across 2,765 US station records.",
+      revised
+        ? 'B3.2 excludes Daymet precipitation. <a href="decisions.html#d07">Read the failed tests</a> · <a href="./">Original comparison</a>'
+        : 'Explore agreement across 2,765 US station records. <a href="./#experiment">Compare B3.2 without Daymet precipitation</a>',
       toggle(),
     ) +
     `<form id="filters" class="filters">
@@ -130,7 +150,7 @@ function explore() {
   }
   function filter() {
     const q = $("search").value.trim().toLowerCase();
-    items = data.stations.filter(
+    items = stations.filter(
       (s) =>
         (!$("state").value || s.state === $("state").value) &&
         (!$("grade").value || s[pass].grade === $("grade").value) &&
@@ -195,7 +215,7 @@ function changes() {
     ) +
     `<div class="two">${card(n.stations, "Stations")}${card(n.slots, "Parameter-months")}</div>
     <p class="note">Shared evidence across both passes. ${n.changed_denominators} station denominators changed. Promotions and demotions exclude E and U. Map filters never affect this report.</p>
-    <div class="pickers"><label>Parameter<select id="field">${fieldOptions()}</select></label><label>Month<select id="month">${options(months.map((m, i) => [i, m]))}</select></label></div><div id="pair" class="two"></div>`;
+    <div class="pickers"><label>Parameter<select id="field">${fieldOptions()}</select></label><label>Month<select id="month">${options(months.map((m, i) => [i, m]))}</select></label></div><div id="pair" class="two"></div><p class="note"><a href="decisions.html#d07">Next comparison · B3.1 to B3.2 without Daymet precipitation</a></p>`;
   function pair() {
     const r = n.months.find(
       (r) =>
@@ -259,6 +279,8 @@ function guide() {
     <p>In the local view, <strong>Mass</strong> is the starting weight. The <strong>Effective</strong> share also accounts for how often each grid recorded the relevant event, such as a wet day or a day following a dry one.</p>
     <p>Elevation adjustments change average highs and lows by at most 0.6 °C per grid. Dew point comes from PRISM alone. To match Daymet’s calendar in leap years, we keep February 29 and omit December 31.</p></details>
 
+    <h2>Follow the research</h2>
+    <p>The <a href="daymet.html">Daymet investigation</a> shows why we tested another precipitation estimate. The <a href="decisions.html">decision log</a> explains what worked, what failed and why both releases remain provisional.</p>
     <h2>About this version</h2>
     <p>These estimates are provisional. Two sources can agree because they use the same observations. We still need independent checks to say how far an estimate might be from actual conditions. Those checks and the weather generator review (A4d) remain on hold.</p>
     <p class="minor">US 2027 · ${data.version} · ${data.policy}. Station links identify the exact collection, version and filename. Island maps use separate scales. Boundaries come from US Atlas 3.0.1, based on US Census geography. <a href="US-Atlas-LICENSE.txt">Map license</a>.</p></article>`;
@@ -329,7 +351,7 @@ async function stationView(s) {
     adjusted = false,
     doc = null,
     rows = [];
-  if (data.full) {
+  if (data.full && !revised) {
     doc = await resource("private/" + s.id + ".json", s.sha);
     if (
       doc.par !== s.key ||
@@ -347,7 +369,9 @@ async function stationView(s) {
       ? "No B1 location warning"
       : s.warning.replaceAll("|", " · ").replaceAll("_", " ");
   $("main").innerHTML =
-    `<a class="back" href="./">← All stations</a>` +
+    `<a class="back" href="${revised ? "./#experiment" : "./"}">← All stations</a>
+    <p class="note">${revised ? '2027.b6.1 · B3.2 experiment without Daymet precipitation. <a href="decisions.html#d07">Both tests failed</a>.' : "2027.b4.1 · Provisional reference."}
+    <a id="otherVersion" href="${revised ? s.url.replace("2027.b6.1", data.version) : s.url.replace(data.version, "2027.b6.1")}">${revised ? "View original station" : "Compare B3.2"}</a></p>` +
     heading(
       '<span class="filename">' + s.key + "</span>",
       esc(s.name) + ", " + s.state,
@@ -355,7 +379,7 @@ async function stationView(s) {
       toggle(),
     ) +
     `<div class="facts panel"><div id="ratio"></div><div><span class="minor">Location review</span><strong>${esc(warning)}</strong><small>${s.warning.split("|").includes("elevation") ? "Original elevation override · difference ≥100 m" : "No elevation override"}${s.reason === "preserved_metadata" ? "" : " · Unresolved · " + esc(s.reason)}</small></div>
-    <div><span class="minor">First → selected</span><strong>${esc(s.change)}</strong><small>Same support · independence unproven</small></div>
+    <div><span class="minor">${revised ? "Reference → experiment" : "First → selected"}</span><strong>${esc(s.change)}</strong><small>${revised ? "Rain inputs changed" : "Same support"} · independence unproven</small></div>
     <button id="copy">Copy station link</button><span class="sr" id="copyStatus" role="status"></span></div>
     <div class="stationgrid"><section class="panel padded"><div class="panelhead"><h2>Monthly agreement</h2><span class="minor">12 fields × 12 months</span></div>
     <p class="minor">Select a cell or move with the arrow keys.</p>
@@ -363,11 +387,11 @@ async function stationView(s) {
     <div><div class="panel padded"><div class="panelhead"><h2 id="selected"></h2><span id="cellGrade"></span></div>
       <p id="cellNote" aria-live="polite" class="minor"></p>
       <div class="pickers"><label>Parameter<select id="field">${fieldOptions()}</select></label><label>Month<select id="month">${options(months.map((name, i) => [i, name]))}</select></label></div>
-      <div id="chart"></div>${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : '<p class="note">Summary view · Monthly weather, scores and weights are available only in the private local build.</p>'}</div></div></div>
+      <div id="chart"></div>${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : '<p class="note">Summary view · See Versions for snapshot availability. Detailed source charts are available for the reference in the local archive.</p>'}</div></div></div>
     <div id="details"></div>
-    <details class="panel padded versions"><summary>Station grade evidence · first and selected</summary>
+    <details class="panel padded versions"><summary>Station grade evidence · both passes</summary>
     ${wrapTable(["Pass", "Grade", "Original D", "Estimates", "History", "Unresolved"], ["first", "final"].map((v) => `<tr><th>${passName(v)}</th><td>${badge(s[v].grade)}</td>${s[v].counts.map((n) => "<td>" + n + "</td>").join("")}</tr>`).join(""))}
-    <p>Station grade uses the share of D flags in original estimated slots. E and U are outside the ratio. Version ${data.version} · ${data.policy}.</p>
+    <p>Station grade uses the share of D flags in original estimated slots. E and U are outside the ratio. Version ${revised ? "2027.b6.1" : data.version} · ${data.policy}.</p>
     ${doc ? '<p class="digests">Parameter SHA-256 · ' + s.sha + "<br>Database SHA-256 · " + data.identity.database_sha256 + "</p>" : ""}</details>
     <p class="note">Agreement is relative to B3.1. Original B3 screening warnings use a different scale. <a href="./#guide">Review the method</a>.</p>`;
   $("copy").onclick = async () => {
@@ -390,7 +414,11 @@ async function stationView(s) {
       info = s[pass],
       code = info.cells[i];
     const limits = data.limits[i];
-    const sources = s.grids.filter((g) => field !== 11 || g === "prism");
+    const sources = s.grids.filter(
+      (g) =>
+        (field !== 11 || g === "prism") &&
+        !(revised && pass === "final" && field < 5 && g === "daymet"),
+    );
     $("field").value = field;
     $("month").value = m;
     $("selected").textContent = fieldTitle(field, m);
@@ -495,17 +523,21 @@ async function route() {
       .querySelectorAll("nav a")
       .forEach((el) => el.removeAttribute("aria-current"));
     const q = new URLSearchParams(location.search);
+    revised = q.get("version") === "2027.b6.1";
     if (/\/stations\/(index\.html)?$/.test(location.pathname)) {
       pass = location.hash === "#first" ? "first" : "final";
       if (
         q.size !== 3 ||
         q.get("collection") !== data.collection ||
-        q.get("version") !== data.version
+        (!revised && q.get("version") !== data.version)
       )
         throw Error("Invalid route");
       const s = data.stations.find((s) => s.key === q.get("station"));
       if (!s) throw Error("Unknown filename");
-      await stationView(s);
+      if (revised) {
+        $("mode").textContent = "Experimental summary · 2027.b6.1";
+        await stationView(experiment(s));
+      } else await stationView(s);
     } else if (q.size) throw Error("Unknown route");
     else if (location.hash === "#changes") {
       document.title = "National changes · CLIGEN";
@@ -515,6 +547,9 @@ async function route() {
       guide();
     } else {
       document.title = "Station explorer · CLIGEN";
+      revised = location.hash === "#experiment";
+      if (revised) $("mode").textContent = "Experimental summary · 2027.b6.1";
+      pass = location.hash === "#first" ? "first" : "final";
       if (!mapData) mapData = await resource("states.json");
       explore();
     }

@@ -1,0 +1,33 @@
+<main class="wrap notebook" id="main" tabindex="-1">
+  <div class="eyebrow">US 2027 &nbsp; / &nbsp; Research snapshots</div>
+  <h1>Versions and replay</h1>
+  <p class="lead">
+    Both versions are provisional. Neither changes the default database. Each
+    includes 2,673 usable stations. The explorer also shows 92 unresolved
+    stations that have no export.
+  </p>
+  <p>
+    Choose a snapshot explicitly. Keep the archive and its SHA-256 digest with
+    your project. Each archive contains a SQLite catalog, fixed-width .par
+    files, version 1 station documents, a manifest and source credits.
+  </p>
+  @DOWNLOADS@
+  <p>
+    <a href="releases.json">All archive and catalog digests</a> ·
+    <a href="SOURCES.md">Source credits and terms</a>
+  </p>
+  <h2>Replaying a project</h2>
+  <p>
+    Verify the archive before extracting it into a folder named for its version.
+    Create a project with the exact filename, run length and burn. Store the
+    returned project digest separately. Replay verifies the record and its
+    inputs before running the retained executable. Only run files from a trusted
+    source.
+  </p>
+  <p>
+    <a href="@REPO@/20261224-us-2027-b5a-b6/artifacts/replay.md"
+      >Reproduction instructions</a
+    >
+    · <a href="decisions.html#d07">Why B3.2 remains experimental</a>
+  </p>
+</main>

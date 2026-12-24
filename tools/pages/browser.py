@@ -26,6 +26,49 @@ def audit(page, name):
         raise ValueError((name, problems))
 
 
+def notebook(page, base, path):
+    page.goto(base + "#experiment")
+    page.wait_for_selector("#dots circle")
+    page.select_option("#change", "promoted")
+    assert page.locator("#results").inner_text() == "1,393 results"
+    audit(page, "revision explorer")
+    page.goto(base + "daymet.html")
+    page.wait_for_selector("#body a")
+    assert "2,617" in page.locator("#stats").inner_text()
+    assert page.locator("#dots circle").count() == 2617
+    audit(page, "daymet")
+    page.select_option("#metric", "2")
+    assert "30,672" in page.locator("#stats").inner_text()
+    page.select_option("#month", "11")
+    page.select_option("#region", "west")
+    page.check("#tight")
+    page.locator("#plot button:enabled").first.click()
+    assert page.locator("#body tr").count() > 0
+    page.click("#reset")
+    page.fill("#filter", "id106388.par")
+    page.click("#body a")
+    page.click("#otherVersion")
+    page.wait_for_selector("#heat button")
+    assert "2027.b6.1" in page.url and page.locator("#heat button").count() == 144
+    audit(page, "revision")
+    page.click("#otherVersion")
+    page.wait_for_selector("#heat button")
+    assert "2027.b4.1" in page.url
+    page.goto(base + "decisions.html#d07")
+    assert page.locator("article").count() == 8
+    audit(page, "decisions")
+    page.goto(base + "releases.html")
+    audit(page, "versions")
+    for link in page.locator("a[download]").all():
+        with page.expect_download() as download:
+            link.click()
+        item = download.value
+        assert (
+            item.path().read_bytes()
+            == (Path(path) / item.suggested_filename).read_bytes()
+        )
+
+
 def exercise(page, base, mobile, full):
     page.goto(base)
     page.wait_for_selector("#dots circle")
@@ -167,6 +210,7 @@ def run(path, full):
                 ),
             )
             exercise(page, base, mobile, full)
+            notebook(page, base, path)
             print("passed", width, "pixels")
         good = "collection=us-2027&version=2027.b4.1&station=id106388.par"
         for bad in [

@@ -1,0 +1,188 @@
+<main class="wrap notebook" id="main" tabindex="-1">
+  <div class="eyebrow">US 2027 &nbsp; / &nbsp; Open science notebook</div>
+  <h1>Decision log</h1>
+  <p class="lead">
+    Follow the station database from the first inventory to the current
+    experiment. Entries run from oldest to newest. Each links to the evidence
+    available when we made the choice.
+  </p>
+  <div class="notice">
+    <strong>24 December 2026 · Current position</strong>
+    <p>
+      B3.1 remains the provisional reference. Removing Daymet made the remaining
+      grids agree more closely, but at the primary wet-day threshold the
+      estimates moved farther from station observations.
+      <a href="#d07">See the test</a>.
+    </p>
+  </div>
+  <p>
+    All eight decisions below were made on 24 December 2026. The first five
+    entries reconstruct the sequence from the linked project records.
+  </p>
+  <article id="d01">
+    <a href="#d01">01 · B1 · Retained</a>
+    <h2>Keep every historical station visible</h2>
+    <p>
+      People need to find stations from earlier projects. We kept all 2,765
+      exact filenames from the 2015 collection, including stations with
+      conflicting locations. A warning stays attached to the station. An
+      unresolved location prevents an updated file.
+    </p>
+    <a href="@REPO@/20261224-us-2027-b1-b2/artifacts/results.md"
+      >Location and terrain audit</a
+    >
+  </article>
+  <article id="d02">
+    <a href="#d02">02 · B2 · Retained</a>
+    <h2>Compare the same days across sources</h2>
+    <p>
+      We chose 1991–2020 for the new estimates. A complete row of dates can
+      still hide missing weather. We require complete months in each source
+      before matching dates, keep February 29 and skip days absent from a
+      contributing grid. We never join a wet spell across a missing day.
+    </p>
+    <p>
+      All 111 reserved station identifiers also appear in PRISM normal inputs.
+      Independent uncertainty calibration remains on hold.
+    </p>
+    <a href="@REPO@/20261224-us-2027-b1-b2/artifacts/sources.md"
+      >Input records and dependencies</a
+    >
+  </article>
+  <article id="d03">
+    <a href="#d03">03 · B3a → B3.1 · Provisional reference</a>
+    <h2>Account for shared information</h2>
+    <p>
+      PRISM supplies spatial information to gridMET. We gave that pair half the
+      starting precipitation weight and Daymet the other half. Tiny amounts
+      affected gridMET wet-day counts. Shifting the pair’s split from 1:1 to 3:1
+      in favor of PRISM improved average development errors. It also made 1,156
+      monthly screening flags worse. We kept both passes.
+    </p>
+    <a href="./#changes">Compare the two passes</a> ·
+    <a href="@REPO@/20261224-us-2027-b3a-b3b/artifacts/results.md"
+      >Development tests</a
+    >
+  </article>
+  <article id="d04">
+    <a href="#d04">04 · B4 · Retained</a>
+    <h2>Keep the grading scale fixed</h2>
+    <p>
+      We froze the station and monthly grade boundaries against B3.1. A C
+      describes a typical discrepancy in that reference. A closer match between
+      products can improve a grade even when the estimate gets worse.
+    </p>
+    <a href="./#guide">How grades work</a> ·
+    <a href="@REPO@/20261224-us-2027-b4/artifacts/results.md">Archive checks</a>
+  </article>
+  <article id="d05">
+    <a href="#d05">05 · B5 · Safeguard failed</a>
+    <h2>Keep the first correction provisional</h2>
+    <p>
+      B3.1 lowered average error in all five contributing evaluation regions.
+      Errors in wet-day skew, a measure of how strongly unusually heavy days
+      shape the distribution, grew too much. Both versions gave Daymet the same
+      starting share. This test could not isolate Daymet’s effect.
+    </p>
+    <a href="@REPO@/20261224-us-2027-b5/artifacts/transfer.md"
+      >Geographic comparison</a
+    >
+    ·
+    <a href="@REPO@/20261224-us-2027-b5/artifacts/results.md"
+      >Generator tests</a
+    >
+  </article>
+  <article id="d06">
+    <a href="#d06">06 · B5a · Investigated</a>
+    <h2>Test whether Daymet should contribute to wet-day estimates</h2>
+    <p>
+      Readers noticed large gaps in the explorer. We compared all three grids
+      and reviewed the literature. That gave us a reason to test an exclusion.
+      Shared inputs and differences in terrain made it difficult to tell which
+      grid was closer to an individual gauge.
+    </p>
+    <a href="daymet.html">Inspect the distribution, map and sources</a>
+  </article>
+  <article id="d07">
+    <a href="#d07">07 · B5b · Implemented for comparison only</a>
+    <h2>Excluding Daymet gave different answers at different thresholds</h2>
+    <p>
+      B3.2 removes Daymet from wet-day mean, standard deviation, skew and the
+      probabilities of rain after wet and dry days. It keeps the PRISM and
+      gridMET split at 3:1 where both are available. Other weather estimates
+      stay unchanged.
+    </p>
+    <p>
+      We compared both versions against the same observations on the same dates.
+      Each of 42 geographic blocks counted equally. Of 298 development stations,
+      249 contributed at the primary threshold and 248 at the higher one. We did
+      not reuse the B5 evaluation stations.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Results by threshold"
+      tabindex="0"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th>Wet day</th>
+            <th>Station-months</th>
+            <th>Blocks improved</th>
+            <th>Change in average scaled error</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Above 0 mm</th>
+            <td>2,581</td>
+            <td>10 of 42</td>
+            <td>15.6% worse</td>
+          </tr>
+          <tr>
+            <th>At least 1 mm</th>
+            <td>2,535</td>
+            <td>34 of 42</td>
+            <td>12.0% better</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      We required improvement at both thresholds and limited how much each
+      measure could get worse. Even at 1 mm, errors increased beyond the limits
+      for wet-day mean, skew and rain after a dry day. B3.2 failed both tests.
+      It remains available as an experiment.
+    </p>
+    <h2>Daily totals improved while wet-day amounts got worse</h2>
+    <p>These are average absolute errors with each geographic block weighted equally. The arrows go from B3.1 to B3.2. Lower values are better. For the combined score above we divided each error by its fixed scale so that all seven measures contribute.</p>
+    <div class="scroll" role="region" aria-label="Average errors on common dates" tabindex="0">
+      <table><thead><tr><th>Measure</th><th>Above 0 mm</th><th>At least 1 mm</th></tr></thead>
+      <tbody>@ERRORS@</tbody></table>
+    </div>
+    <p>
+      Across the catalog, 1,393 station grades rose and 20 fell. The set of
+      contributing grids changed for 153,850 monthly estimates. We gained 925
+      estimates and lost 3,060. Historical values now fill 6,141 slots instead
+      of 4,006. See why
+      <a href="daymet.html#interpretation">agreement can be misleading</a>.
+    </p>
+    <a href="./#experiment">Compare the stations</a> · <a href="errors.json">Errors by field</a> ·
+    <a href="comparison.json">Monthly changes</a> ·
+    <a href="@REPO@/20261224-us-2027-b5a-b6/artifacts/results.md"
+      >Methods and limitations</a
+    >
+  </article>
+  <article id="d08">
+    <a href="#d08">08 · B6 · Opt-in snapshots</a>
+    <h2>Keep old projects reproducible</h2>
+    <p>
+      Each snapshot identifies its station files, catalog and calculation
+      method. The project record also pins the executable, inputs and random
+      sequence. Choosing an upgrade creates a separate record. The original link
+      still opens the version used for the project.
+    </p>
+    <a href="releases.html">Versions and replay</a>
+  </article>
+</main>
