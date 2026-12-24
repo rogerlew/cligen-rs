@@ -57,7 +57,12 @@ def notebook(catalog, packages=None):
     }
     for asset in ("balance.json", "diagnosis.json"):
         files[asset] = (WORK / "20261224-us-2027-b33/artifacts" / asset).read_bytes()
-    files["balance.js"] = (STATIC / "balance.js").read_bytes()
+    files["persistence.json"] = (
+        WORK / "20261224-us-2027-b34/artifacts/persistence.json"
+    ).read_bytes()
+    investigations = {"balance", "persistence"}
+    for page in sorted(investigations):
+        files[page + ".js"] = (STATIC / (page + ".js")).read_bytes()
     files["SOURCES.md"] = (A / "rights.md").read_bytes()
     releases = json.loads(files["releases.json"])
     downloads = ""
@@ -78,12 +83,13 @@ def notebook(catalog, packages=None):
     for page, title in [
         ("daymet", "Daymet precipitation"),
         ("balance", "Monthly precipitation constraint"),
+        ("persistence", "Rain after wet and dry days"),
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
     ]:
         name = page + ".html"
-        active = "daymet.html" if page == "balance" else name
-        current = "location" if page == "balance" else "page"
+        active = "daymet.html" if page in investigations else name
+        current = "location" if page in investigations else "page"
         nav = header.replace(
             f'href="{active}"', f'aria-current="{current}" href="{active}"'
         )
@@ -95,6 +101,10 @@ def notebook(catalog, packages=None):
                 "@B33@",
                 "https://github.com/rogerlew/cligen-rs/blob/80b38871f5c0c8a6018a7a3b5d52769cd5645752/docs/work-packages/20261224-us-2027-b33/artifacts",
             )
+            .replace(
+                "@B34@",
+                "https://github.com/rogerlew/cligen-rs/blob/511671903a3bc6452baee6bc12828a9be77b51c5/docs/work-packages/20261224-us-2027-b34/artifacts",
+            )
             .replace("@DOWNLOADS@", downloads)
             .replace("@ERRORS@", error_rows(json.loads(files["errors.json"])))
         )
@@ -103,8 +113,8 @@ def notebook(catalog, packages=None):
             if page == "daymet"
             else ""
         )
-        if page == "balance":
-            extra = '<script defer src="balance.js"></script>'
+        if page in investigations:
+            extra = f'<script defer src="{page}.js"></script>'
         files[name] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · CLIGEN</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="atlas.css">{extra}</head>

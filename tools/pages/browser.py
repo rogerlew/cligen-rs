@@ -55,7 +55,7 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 9
+    assert page.locator("article").count() == 10
     audit(page, "decisions")
     page.click("#d09 a[href='balance.html']")
     page.wait_for_selector("#fields tr")
@@ -74,6 +74,27 @@ def notebook(page, base, path):
     page.select_option("#arm", "mean_only")
     assert "0.58% lower" in page.inner_text("#verdict")
     audit(page, "monthly constraint")
+    page.click("a[href='persistence.html']")
+    page.wait_for_selector("#ww tbody tr")
+    assert "+1.18" in page.inner_text("#ww") and "-1.36" in page.inner_text("#ww")
+    assert "+0.13" in page.inner_text("#wd")
+    audit(page, "wet-day persistence")
+    for key, expected in [
+        ("wins", "40 / 42"),
+        ("without", "5.59"),
+        ("share", "50.36 to 50.38%"),
+        ("bias", "+9.77"),
+        ("alone", "3.93"),
+        ("term", "+4.10 to +4.11"),
+    ]:
+        page.select_option("#measure", key)
+        assert expected in page.inner_text("#ww")
+        if key in ("alone", "without"):
+            assert "4.41" in page.inner_text("#ww tfoot")
+    audit(page, "source contributions")
+    page.click("a[href='decisions.html#d10']")
+    page.click("#d10 a[href='persistence.html']")
+    page.wait_for_selector("#wd tbody tr")
     page.goto(base + "daymet.html")
     page.locator("a[href='balance.html']").first.click()
     page.wait_for_selector("#fields tr")

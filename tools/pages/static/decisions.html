@@ -9,14 +9,13 @@
   <div class="notice">
     <strong>24 December 2026 · Current position</strong>
     <p>
-      B3.1 remains the provisional reference. The monthly depth constraint
-      improved average results at both thresholds, but too many wet days made
-      the estimated amount per wet day too small.
-      <a href="#d09">See the latest decision</a>.
+      B3.1 remains the provisional reference. Removing Daymet helped predict
+      rain after a wet day at 1 mm, but hurt at the primary threshold.
+      <a href="#d10">See the latest decision</a>.
     </p>
   </div>
   <p>
-    All nine decisions below were made on 24 December 2026. The first five
+    All ten decisions below were made on 24 December 2026. The first five
     entries reconstruct the sequence from the linked project records.
   </p>
   <article id="d01">
@@ -223,5 +222,22 @@
       nor changing the mean alone passed. Both earlier snapshots stay unchanged.
     </p>
     <a href="balance.html">Explore the B3.3 results by threshold and field</a>
+  </article>
+  <article id="d10">
+    <a href="#d10">10 · B3.4 · Source comparison</a>
+    <h2>Keep Daymet in the provisional rain probabilities</h2>
+    <p>
+      We tested how often rain continued after a wet day. When any rain counted,
+      excluding Daymet increased error in 39 of 42 geographic blocks. At 1 mm,
+      excluding it reduced error in 39 blocks. Daymet’s contribution was
+      disproportionately large only at the higher threshold.
+    </p>
+    <p>
+      Leaving gridMET out improved the average estimate of rain continuing at
+      both thresholds. Above zero it also worsened the estimate of rain starting
+      after a dry day. Neither station snapshot changes. The comparison used
+      development gauges and did not test wet-day amounts.
+    </p>
+    <a href="persistence.html">Compare the three grids on the same dates</a>
   </article>
 </main>
