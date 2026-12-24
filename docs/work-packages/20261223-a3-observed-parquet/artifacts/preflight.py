@@ -1,104 +1,138 @@
-"""Offline A3 design checks. No generator or station database access."""
+"""Exercise active wepppy source clients with synthetic offline responses."""
 
-import calendar
-import datetime as dt
-import hashlib
 import math
 import sys
+from datetime import date
 from decimal import Decimal as D
 from decimal import getcontext
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
 
-import pyarrow as pa
+import pandas as pd
 import pyarrow.parquet as pq
 import yaml
 
+# NoDb probes its services during import. Keep this producer check offline.
+with patch("redis.Redis.ping", return_value=True):
+    from wepppy.climates.daymet import daymet_singlelocation_client as daymet
+    from wepppy.climates.gridmet import gridmet_singlelocation_client as gridmet
+    from wepppy.climates.prism import _bulk_protocol as prism
+
 HERE = Path(__file__).resolve().parent
+WIND = "th(DegreesClockwisefromnorth)"
 
 
 def example(name):
     return yaml.safe_load((HERE / f"{name}.yaml").read_text())["observed"]
 
 
-def check(path, spec, digest, first, last, expected, reversed_count=0):
-    assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
-    file = pq.ParquetFile(path)
-    metadata = file.metadata
-    codecs = {
-        metadata.row_group(i).column(j).compression
-        for i in range(metadata.num_row_groups)
-        for j in range(metadata.num_columns)
+def grid_response(year):
+    dates = pd.date_range(f"{year}-01-01", f"{year}-12-31")
+    fields = {
+        "pr(mm)": 25.4,
+        "srad(Wm-2)": 100.0,
+        "tmmx(K)": 283.15,
+        "tmmn(K)": 273.15,
+        "vs(m/s)": 1.2,
+        WIND: 195.0,
+        "rmin(%)": 30.0,
+        "rmax(%)": 90.0,
     }
-    assert codecs == {"SNAPPY"}
+    return {
+        "yyyy-mm-dd": dates.strftime("%Y-%m-%d").tolist(),
+        **{k: [x] * len(dates) for k, x in fields.items()},
+    }
+
+
+def bulk_frame():
+    start, end = date(2021, 1, 1), date(2021, 12, 31)
+    cell = SimpleNamespace(id="synthetic", center=(-120.0, 39.0))
+    lines = [
+        "Spatial resolution: 800m",
+        "Grid Cell Interpolation: Off",
+        f"Period: {start} - {end}",
+        "Name,Longitude,Latitude,Elevation (m),Date,ppt (mm),tmin (degrees C),tmax (degrees C),tdmean (degrees C),soltotal (MJ/m^2/day)",
+    ]
+    lines.extend(
+        f"synthetic,-120,39,2000,{d.date()},25.4,0.0,10.0,-3.0,8.368"
+        for d in pd.date_range(start, end)
+    )
+    return prism.parse_bulk("\n".join(lines).encode(), [cell], start, end)[cell.id]
+
+
+def check(root, spec, frame, year):
+    path = root / spec["parquet"]
+    frame.to_parquet(path)
+    file = pq.ParquetFile(path)
     table = file.read()
-    bindings = spec["columns"]
-    assert len(set(bindings.values())) == len(bindings)
-    dates = table[bindings["date"]]
-    assert dates.type == pa.timestamp("ns")
-    start = dt.datetime(first, 1, 1)
-    end = dt.datetime(last + 1, 1, 1)
-    assert len(dates) == (end - start).days == expected[0]
-    masked = []
-    for i, stamp in enumerate(dates.to_pylist()):
-        assert stamp == start + dt.timedelta(days=i)
-        if (
-            spec["calendar"] == "wepppy_daymet_padded_v1"
-            and calendar.isleap(stamp.year)
-            and stamp.month == 12
-            and stamp.day == 31
-        ):
-            masked.append(stamp.year)
-    assert (len(dates) - len(masked), len(masked)) == expected[1:]
-    for role, name in bindings.items():
-        if role != "date":
-            field = table[name]
-            assert field.type == pa.float64() and not field.null_count
-            assert all(math.isfinite(x) for x in field.to_pylist())
-    small = sum(0 < x < 0.05 for x in table[bindings["precip_mm"]].to_pylist())
+    fields = {
+        role: (binding if isinstance(binding, str) else binding["column"])
+        for role, binding in spec["columns"].items()
+    }
+    assert set(fields.values()) <= set(table.column_names)
+    assert len(fields) == len(set(fields.values()))
+    dates = pd.DatetimeIndex(table[fields.pop("date")].to_pylist())
+    assert dates.equals(pd.date_range(f"{year}-01-01", f"{year}-12-31"))
+    for name in fields.values():
+        assert all(D(str(value)).is_finite() for value in table[name].to_pylist())
+    codecs = {
+        file.metadata.row_group(i).column(j).compression
+        for i in range(file.num_row_groups)
+        for j in range(file.metadata.num_columns)
+    }
     print(
         path.name,
-        "Snappy, axis / observed / masked",
-        *expected,
-        "sub-0.05 mm wet days",
-        small,
+        len(dates),
+        ",".join(sorted(codecs)),
+        ",".join(fields.values()),
     )
-    if masked:
-        print("Excluded December 31 from observed counts", *masked)
+    return dates
 
-    lo, hi = (table[bindings[key]].to_pylist() for key in ("tmin_c", "tmax_c"))
-    bad = [i for i in range(len(lo)) if lo[i] > hi[i]]
-    assert len(bad) == reversed_count
-    for i in bad:
-        print("Reject", dates[i].as_py().date(), "Tmin > Tmax", lo[i], hi[i])
-    if spec["humidity"] == "daily_tdew_v1":
-        dew = table[bindings["tdew_c"]].to_pylist()
-        valid = [(a, b, t) for a, b, t in zip(lo, hi, dew, strict=True) if a <= b]
-        print(
-            "Ordered days / TD above Tmin / TD above Tmax",
-            len(valid),
-            sum(t > a for a, b, t in valid),
-            sum(t > b for a, b, t in valid),
+
+def examples(root):
+    grid = example("gridmet")
+    day = example("daymet")
+    source = example("prism")
+    assert grid["humidity"] == "melodist_h4_v1"
+    assert day["humidity"] == source["humidity"] == "daily_tdew_v1"
+    with patch.object(gridmet, "_request_point", return_value=grid_response(2020)):
+        frame = gridmet.retrieve_historical_timeseries(-120, 39, 2020, 2020)
+    assert frame["pr(mm/day)"].eq(25.4).all()
+    assert frame["rmin(%)"].eq(30).all() and frame["rmax(%)"].eq(90).all()
+    check(root, grid, frame, 2020)
+    raw = "year,yday,dayl(s),prcp(mm/day),srad(W/m^2),swe(kg/m^2),tmax(degc),tmin(degc),vp(Pa)\n"
+    raw += "".join(
+        f"2021,{i},36000.0,25.4,100.0,0.0,10.0,0.0,500.0\n" for i in range(1, 366)
+    )
+    with (
+        patch.object(gridmet, "_request_point", return_value=grid_response(2021)),
+        patch.object(daymet, "_download_daymet", return_value=raw),
+    ):
+        wind = gridmet.retrieve_historical_wind(-120, 39, 2021, 2021)
+        frame = daymet.retrieve_historical_timeseries(
+            -120, 39, 2021, 2021, gridmet_wind=True
         )
-    else:
-        assert spec["humidity"] == "melodist_h4_v1"
-        low, high = (
-            table[bindings[key]].to_pylist() for key in ("rhmin_pct", "rhmax_pct")
-        )
-        assert all(0 < x <= y <= 100 for x, y in zip(low, high, strict=True))
-        # Would the unmapped scalar estimate change forcing for melt and ET?
-        supplied = table[bindings["tdew_c"]].to_pylist()
-        precip = table[bindings["precip_mm"]].to_pylist()
-        changes = []
-        for a, b, x, y, d, p in zip(lo, hi, low, high, supplied, precip, strict=True):
-            mid = (a + b) / 2
-            z = 17.3 * mid / (237.3 + mid) + math.log((x + y) / 200)
-            if abs(d - 237.3 * z / (17.3 - z)) >= 0.1:
-                changes.append(p)
-        print(
-            "Scalar estimate differs by >= 0.1 C, all / wet",
-            len(changes),
-            sum(p > 0 for p in changes),
-        )
+    assert frame["prcp(mm/day)"].eq(25.4).all()
+    check(root, day, frame, 2021)
+    frame = bulk_frame()
+    assert frame.ppt.eq(25.4).all() and frame.tdmean.eq(-3).all()
+    assert source["columns"]["solar_langley_day"] == {
+        "column": "soltotal",
+        "unit": "MJ/m2/day",
+    }
+    assert all(abs(x - 200) <= math.ulp(200.0) for x in frame.soltotal * (1e6 / 41840))
+    dates = check(root, source, frame, 2021)
+    assert dates.equals(check(root, source["wind"], wind, 2021))
+    vpd = example("prism-vpd")
+    assert vpd["humidity"] == "linear_vpd_v1"
+    for k in ["min", "max"]:
+        assert vpd["columns"][f"vpd{k}_pa"] == {"column": f"vpd{k}", "unit": "hPa"}
+        assert f"vpd{k}" not in frame
+    print(
+        "Prism800m ppt 25.4 mm, tdmean -3 C, soltotal 200 langley/day. VPD extension requires both missing columns."
+    )
 
 
 def es(t):
@@ -175,50 +209,11 @@ def vectors():
 
 
 if __name__ == "__main__":
-    work = Path(sys.argv[1]) / "docs/work-packages"
-    grid = example("gridmet")
-    day = example("daymet")
-    check(
-        work / "20261208_gridmet_thredds_fallback/artifacts" / grid["parquet"],
-        grid,
-        "8b696320db9f27623e79575997aaf859e5637b4154ddc05e7b40ff35f3374333",
-        2020,
-        2020,
-        (366, 366, 0),
-    )
-    check(
-        work / "20260917_daymet_source_preservation/artifacts/after" / day["parquet"],
-        day,
-        "d0bd1806b5cd92e52d3dbf514c1849b9eb7a1c1fd1f465608c0fc083a81312d8",
-        2021,
-        2021,
-        (365, 365, 0),
-    )
-    if len(sys.argv) == 3:
-        for role in ["wind_velocity_m_s", "wind_direction_deg"]:
-            del day["columns"][role]
-        check(
-            Path(sys.argv[2]),
-            day,
-            "d7ed0e418b85e12ba3f5581abafa83fd6aa2df8fd271720cf7dcc3932b05f173",
-            1980,
-            2025,
-            (16802, 16790, 12),
-            reversed_count=7,
-        )
-    prism = example("prism")
-    assert prism["humidity"] == "linear_vpd_v1"
-    for k in ["min", "max"]:
-        assert prism["columns"][f"vpd{k}_pa"] == {
-            "column": f"vpd{k}(hPa)",
-            "unit": "hPa",
-        }
-    legacy = example("prism-wepppy")["columns"]
-    assert legacy["tdew_c"] == "tdmean(degc)"
-    for key, unit in (
-        ("precip_mm", "hundredth_inch"),
-        ("tmin_c", "degF"),
-        ("tmax_c", "degF"),
-    ):
-        assert legacy[key] == {"column": prism["columns"][key], "unit": unit}
+    if len(sys.argv) == 1:
+        with TemporaryDirectory() as temp:
+            examples(Path(temp))
+    else:
+        root = Path(sys.argv[1])
+        root.mkdir()
+        examples(root)
     vectors()

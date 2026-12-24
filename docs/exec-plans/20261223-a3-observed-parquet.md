@@ -17,28 +17,31 @@ The present dispatch covers design and scaffolding only.
   or VPD pairs and verified the two interpolation paths independently.
 - [x] 2026-12-23 17:13 PST — reviewed cross-repository interfaces,
   preserved scalar TD and required self-contained forcing metadata.
+- [x] 2026-12-23 17:24 PST — traced active wepppy dispatch and verified
+  fresh producer frames with synthetic responses. Superseded the earlier
+  PRISM mapping and file-based design evidence.
 - [ ] Freeze implementation fixtures and machine schemas.
 - [ ] Implement input resolution and the observed generation seam.
 - [ ] Publish v2, verify readback, record review and disposition.
 
 ## Surprises & Discoveries
 
-The A1 Parquet surface is output only. Existing inputs use ordinary
-filenames and pandas physical index columns. Some Daymet files have
-no VP. The archived Blackwood series contains seven reversed air
-temperature ranges. PRISM must interpolate VPD before recovering
-actual pressure. See the
-[review and transcripts](../work-packages/20261223-a3-observed-parquet/artifacts/review.md).
+The A1 Parquet surface is output only. The active Prism800m route
+persists metric sources, including daily TD and solar energy, with a
+separate watershed wind file. It omits VPD extrema. The similarly named
+ObservedPRISM route selects Daymet. See the
+[producer checks](../work-packages/20261223-a3-observed-parquet/artifacts/review.md).
 
 ## Decision Log
 
-Use typed YAML bindings and accept existing Parquet names alongside
-`.prn.parquet`. Trust supplied Daymet dew point. Keep VP conversion
-explicit. Derive Daymet RH extrema at constant daily VP in cligen-rs.
-Preserve gridMET RH and PRISM VPD extrema. WEPP owns the hourly H4
-or VPD interpolation at its own temperature. Keep the frozen PRN input,
-text column count and v1 writer intact.
-A3 has no authority to ship code in either adjacent application.
+Use typed YAML bindings and accept ordinary Parquet names alongside
+`.prn.parquet`. Join separate wind on identical calendar labels.
+Preserve gridMET RH. Trust supplied Daymet TD and keep VP selection
+explicit. Use constant daily VP for TD-derived RH extrema, including
+the proposed current-field PRISM example. The separate PRISM VPD
+extension requires both deficit fields. WEPP owns hourly interpolation.
+Melt response is expected. ET work is deferred. Preserve the frozen
+PRN input, text column count and v1 writer. A3 covers cligen-rs only.
 
 ## Outcomes & Retrospective
 
@@ -73,33 +76,46 @@ the v1 artifact. Do not teach a PRN parser to guess Parquet.
 
 ## Concrete Steps
 
-From the cligen-rs repository root on main, run the baseline commands
-below. The first two use only tracked wepppy fixtures and a Python
-environment with PyArrow and PyYAML. The optional archive command is
-in the design review. Use offline miniature fixtures for routine tests.
+From the cligen-rs repository root, use the pinned wepppy checkout
+and its Python environment for the design check. Preserve the fresh
+inputs for the future CLI checks.
 
 ```sh
 a=docs/work-packages/20261223-a3-observed-parquet/artifacts
-/workdir/wepppy/.venv/bin/python -B "$a/preflight.py" /workdir/wepppy
+scratch=$(mktemp -d)
+out="$scratch/inputs"
+PYTHONPATH=/workdir/wepppy /workdir/wepppy/.venv/bin/python -B \
+  "$a/preflight.py" "$out" > "$scratch/receipt"
+diff -u "$a/preflight.txt" "$scratch/receipt"
 cargo test --test cli_parity --test runspec_cli --test parquet_output
 ```
 
-After implementation, exercise the archived layout in a fresh directory.
-The bundled station is a software test donor only.
+After implementation, exercise the three current layouts. The donor
+is for software testing only.
 
 ```sh
-out=$(mktemp -d)
 cp fixtures/mt-wilson-ca/ca046006.par "$out/station.par"
-cp "$a/gridmet.yaml" "$out/inp.yaml"
-cp /workdir/wepppy/docs/work-packages/20261208_gridmet_thredds_fallback/artifacts/gridmet_2020-2020.parquet "$out/"
-cargo run --bin cligen -- run "$out/inp.yaml"
-/workdir/wepppy/.venv/bin/python -B -c 'import sys, pyarrow.parquet as pq
-t = pq.read_table(sys.argv[1])
-assert t.num_rows == 366
-assert set(t["humidity_method"].to_pylist()) == {"melodist_h4_v1"}
-assert all(t[k].null_count == 0 for k in ("rhmin_pct", "rhmax_pct"))
-assert all(t[k].null_count == t.num_rows for k in ("vpdmin_pa", "vpdmax_pa"))' "$out/gridmet.cli.parquet"
+for name in gridmet daymet prism
+do
+  cp "$a/$name.yaml" "$out/$name.yaml"
+  cargo run --bin cligen -- run "$out/$name.yaml" || exit 1
+done
+/workdir/wepppy/.venv/bin/python -B - "$out" <<'PY'
+import sys
+from pathlib import Path
+import pyarrow.parquet as pq
+for name, days in [("gridmet", 366), ("daymet", 365), ("prism", 365)]:
+    t = pq.read_table(Path(sys.argv[1]) / f"{name}.cli.parquet")
+    assert t.num_rows == days
+    assert set(t["humidity_method"].to_pylist()) == {"melodist_h4_v1"}
+    assert all(t[k].null_count == 0 for k in ("rhmin_pct", "rhmax_pct"))
+    assert all(t[k].null_count == days for k in ("vpdmin_pa", "vpdmax_pa"))
+PY
 ```
+
+Bind the VPD example to the current PRISM source and require failure
+on missing deficit columns. Exercise its positive case with a separate
+synthetic file containing both extrema.
 
 ## Validation and Acceptance
 
@@ -125,7 +141,7 @@ outputs after preserving evidence.
 
 Record design and implementation evidence separately under
 `docs/work-packages/20261223-a3-observed-parquet/artifacts/`.
-Keep external archives outside the repository and pin fixture hashes.
+Pin hashes for the offline implementation fixtures.
 
 ## Interfaces and Dependencies
 
@@ -143,3 +159,7 @@ daily dew point for scalar consumers only.
 Revision 3, 2026-12-23 — [interface review](../work-packages/20261223-a3-observed-parquet/artifacts/interfaces.md)
 added the standalone header, independent scalar TD binding, converted
 PRISM example and compatibility checks.
+
+Revision 4, 2026-12-23 — replaced the converted PRISM example with
+the active metric source and separate wind mapping. Isolated the future
+VPD path and replaced the design preflight with fresh producer checks.

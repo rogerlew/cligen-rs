@@ -1,6 +1,6 @@
 # SPEC-OBSERVED-PARQUET — Mapped daily weather and humidity
 
-**Proposed revision 3 · A3 · 2026-12-23** · [Flow and examples](../observed-weather-flow.md) · [Work package](../work-packages/20261223-a3-observed-parquet/package.md)
+**Proposed revision 4 · A3 · 2026-12-23** · [Flow and examples](../observed-weather-flow.md) · [Work package](../work-packages/20261223-a3-observed-parquet/package.md)
 
 This is the prospective extension contract. No new identifier is accepted
 by the current runtime. [ADR-0001](../decisions/0001-source-code-authority-port.md)
@@ -11,9 +11,18 @@ governs the split from faithful 5.32.3. The existing
 remain authoritative for shipped paths. A3 must publish coordinated
 revisions and machine schemas before accepting the new profile.
 
+## Producer authority
+
+Follow the [active route and source fields](../observed-weather-flow.md#what-the-active-producers-supply)
+at the [checked wepppy revision](../work-packages/20261223-a3-observed-parquet/artifacts/review.md).
+Producer contracts and call paths govern units, data availability and
+day labels. No historical output or inactive helper defines the mapping.
+wepppy owns spatial preparation. A3 accepts the selected whole-year
+series before PRN quantization or legacy text replacement.
+
 ## Selection
 
-wepppy or another producer supplies one daily series and its interpretation.
+The producer supplies one daily series and optionally separate daily wind.
 cligen-rs validates and converts it once. WEPP Forest will consume the
 resulting climate explicitly. No file discovery, product-specific rename
 pass, implicit source priority or weather download belongs in the reader.
@@ -37,7 +46,7 @@ pass, implicit source priority or weather download belongs in the reader.
   Read uncompressed, Snappy and Zstd columns directly. Report unsupported
   codecs with the affected column. Keep the existing Zstd output policy.
   `source` is a nonempty product identifier for provenance, e.g.
-  `gridmet`, `daymet`, `prism_observed`. The selected method and mappings
+  `gridmet`, `daymet`, `observed_prism_800m`. The selected method and mappings
   determine computation, independently of that label.
 - Declare `observed.location: station` to use the selected station
   geometry, or provide the complete target
@@ -47,7 +56,7 @@ pass, implicit source priority or weather download belongs in the reader.
   The selected station still supplies generator parameters, station ID,
   record length and monthly normals. A target never mutates the donor or
   changes storm draws. Record both locations and the choice in provenance.
-  Do not infer a site from an archive filename.
+  Do not infer a site from a filename.
 
 ## Column bindings
 
@@ -62,11 +71,11 @@ unmapped columns including alternate humidity values and auxiliary dates.
 | Role | Canonical unit or representation | Other accepted units |
 |---|---|---|
 | `date` | Date32 or timezone-free midnight Timestamp (s, ms, µs, ns), or exact UTF8 YYYY-MM-DD | string binding only |
-| `precip_mm` | mm of water per day | `hundredth_inch` × 0.254 |
+| `precip_mm` | mm of water per day | — |
 | `tmin_c`, `tmax_c`, `tdew_c` | degC | `K` − 273.15 or `degF` with (x − 32) × 5 / 9 |
 | `rhmin_pct`, `rhmax_pct` | percent | `fraction` × 100 |
 | `vp_pa`, `vpdmin_pa`, `vpdmax_pa` | Pa | `hPa` × 100 or `kPa` × 1000 |
-| `solar_langley_day` | langley/day | `J/m2/day` divided by 41840 |
+| `solar_langley_day` | langley/day | `MJ/m2/day` × (1 000 000 / 41840) or `J/m2/day` divided by 41840 |
 | `wind_velocity_m_s` | m/s | — |
 | `wind_direction_deg` | degree clockwise from north | — |
 
@@ -81,6 +90,21 @@ extrema and invalid humidity domains. No PRN sentinel semantics apply.
 Errors name path, role, physical column, row and date where available.
 Producer owns product suitability, unit truth, missing-value cleanup,
 pixel choice and any adjustment. Never estimate or correct a supplied TD.
+
+### Shared wind
+
+The active Prism800m producer writes one `gridmet-wind.parquet` at the
+watershed centroid alongside daily files for the selected cells.
+[Bind it once per runspec](../work-packages/20261223-a3-observed-parquet/artifacts/prism.yaml)
+with optional `observed.wind`, containing exactly `parquet` and `columns`.
+Require exactly `date`, `wind_velocity_m_s` and `wind_direction_deg`
+in this mapping. It replaces both inline wind bindings. Reject duplicate
+sources. Apply the same path, unit and validity rules to both files.
+Match the complete ordered date axes exactly by civil label. Reject any
+gap, duplicate, shift or extra date. Do not perform subdaily realignment.
+Bind both lexical paths, mappings and file hashes into run identity.
+Omitting both wind sources selects CLIGEN wind, which does not reproduce
+the Prism800m product.
 
 ## Dates and missingness
 
@@ -137,7 +161,7 @@ TD(e) = 237.3 L(e) / (17.3 - L(e))
 Use pinned libm. Require T > −237.3 °C for E, positive pressure for TD,
 L < 17.3 and finite intermediates and results. Define a = Tmin,
 b = Tmax and m = (a + b)/2. The scalar `tdew_c` in the v1 prefix remains
-available for text projection, melt and evapotranspiration (ET).
+available for text projection and existing daily consumers.
 
 With RH or VPD pairs, an **optional** `tdew_c` mapping supplies that
 scalar independently. Preserve it exactly after unit conversion. It
@@ -145,13 +169,13 @@ never enters either hourly interpolation. If omitted, derive the scalar
 as specified below. A mapped null is an error. With the single-variable
 methods bind exactly one of TD or VP. Record scalar origin in provenance
 as `mapped_td`, `daily_vp`, `rh_midpoint` or `vpd_endpoint_mean`.
-Compare phase rules on the same climate with identical scalar inputs.
+Melt response is expected. Evapotranspiration changes and evaluation are deferred.
 
 **[gridMET](https://www.climatologylab.org/gridmet.html).** Preserve
 0 < RHmin ≤ RHmax ≤ 100 after unit conversion. Without a mapped
 scalar use TD(E(m) × (RHmin + RHmax)/200).
 
-**[Daymet](https://daymet.ornl.gov/single-pixel-tool-guide).** Prefer
+**Daily TD or VP.** For [Daymet](https://daymet.ornl.gov/single-pixel-tool-guide) prefer
 wepppy's supplied daily dew point. Preserve it exactly in `tdew_c`
 after declared unit conversion and set vp = E(tdew_c). With an explicit
 VP mapping instead, use the positive supplied VP and set the scalar
@@ -172,8 +196,17 @@ Require positive results. For a = b the two results coincide. Constant
 vp is an assumption for deriving endpoints. H4 between those endpoints
 generally gives varying hourly vapor pressure.
 
-**[PRISM observed](https://prism.nacse.org/documents/PRISM_datasets.pdf).**
-Preserve 0 ≤ VPDmin ≤ VPDmax, converting hPa to Pa once. Do not
+**Current PRISM 800 m.** The metric source uses `date`, `ppt`, `tmin`,
+`tmax`, `tdmean` and `soltotal`. Convert solar MJ/m²/day to langleys/day.
+The explicit `daily_tdew_v1` example treats raw `tdmean` as daily TD
+and derives RH for H4 using the assumption above. That is a proposed
+use of current fields. It does not reproduce the legacy PRN and CLI
+transformations or provide observed deficit extrema.
+
+**[PRISM deficit extension](https://prism.nacse.org/documents/PRISM_datasets.pdf).**
+The current bulk protocol supplies neither deficit column. Selecting
+`linear_vpd_v1` without both must fail at binding. For an explicitly
+extended source preserve 0 ≤ VPDmin ≤ VPDmax, converting hPa to Pa once. Do not
 convert the pair to RH. Prefer mapping the supplied daily mean
 dew point for the scalar. When omitted, estimate a representative
 scalar from endpoint pressures, TD(((E(a) − VPDmin) + (E(b) − VPDmax))/2).
@@ -306,7 +339,7 @@ Never substitute a different humidity method or invented dry-air floor.
 Pass TD(e_h) to the existing phase solver. Its liquid-water RH
 ratio, saturation cap and use of ice saturation at T_h ≤ 0 °C stay
 intact. Direct substitution of e_h into vapor density would change
-cold-weather physics. Keep the scalar TD for melt and ET. RST never
-evaluates hourly humidity. No calibration,
+cold-weather physics. A melt response is expected. ET work is deferred.
+RST never evaluates hourly humidity. No calibration,
 precipitation multiplier or snow setting belongs to this profile.
 WEPP support requires its own explicit selection and paired verification.

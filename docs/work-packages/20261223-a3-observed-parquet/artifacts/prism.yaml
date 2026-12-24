@@ -1,4 +1,4 @@
-# Synthetic metric series, before PRN conversion.
+# Current wepppy Prism800m source fields. Use raw tdmean explicitly.
 cligen_runspec: 1
 station: {par: station.par}
 mode: observed
@@ -6,15 +6,21 @@ generation_profile: observed_parquet_v1
 simulation: {begin_year: 2021, years: 1, interpolation: fourier}
 observed:
   location: station
-  parquet: prism.prn.parquet
-  source: prism_observed
+  parquet: prism800m-source-ws.parquet
+  source: observed_prism_800m
   calendar: gregorian_v1
-  humidity: linear_vpd_v1
+  humidity: daily_tdew_v1
   columns:
     date: date
-    precip_mm: "ppt(mm)"
-    tmin_c: "tmin(degc)"
-    tmax_c: "tmax(degc)"
-    vpdmin_pa: {column: "vpdmin(hPa)", unit: hPa}
-    vpdmax_pa: {column: "vpdmax(hPa)", unit: hPa}
+    precip_mm: ppt
+    tmin_c: tmin
+    tmax_c: tmax
+    tdew_c: tdmean
+    solar_langley_day: {column: soltotal, unit: MJ/m2/day}
+  wind:
+    parquet: gridmet-wind.parquet
+    columns:
+      date: "__index_level_0__"
+      wind_velocity_m_s: "vs(m/s)"
+      wind_direction_deg: "th(DegreesClockwisefromnorth)"
 output: {cli: prism.cli, parquet: prism.cli.parquet}

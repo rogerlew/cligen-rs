@@ -11,7 +11,9 @@ Let `cligen run inp.yaml` produce an observed climate directly from
 a mapped daily Parquet series. Preserve the supplied weather at source
 precision, synthesize the storm once and deliver RHmin/RHmax for MELODIST H4
 or VPDmin/VPDmax for hourly vapor pressure on WEPP Forest's clock.
-Make archived wepppy files usable without a mandatory rewrite.
+Use current wepppy source contracts. The active Prism800m bulk product
+provides daily TD and separate wind. Its VPD extension is prospective.
+Melt response is expected. ET work is deferred.
 
 ## Scope and authority
 
@@ -35,16 +37,16 @@ reporting. No scientific promotion follows from file interoperability.
 
 1. **Freeze fixtures before code.** Use [gridMET](artifacts/gridmet.yaml),
    [Daymet](artifacts/daymet.yaml) and both PRISM layouts
-   ([metric](artifacts/prism.yaml), [converted](artifacts/prism-wepppy.yaml))
+   ([current fields](artifacts/prism.yaml), [future VPD](artifacts/prism-vpd.yaml))
    as proposed runspecs. Create small offline Parquet fixtures, hashes,
    expected normalized rows, humidity reference vectors and rejection
-   fixtures. Include a real archived schema and an independent reader.
+   fixtures. Exercise current producer schemas and an independent reader.
    Freeze updated runspec, profile, provenance, mapped-input and v2
    output contracts and field manifest. Keep v1 artifacts immutable.
 2. **Resolve input.** Add typed role bindings, explicit units and a
    date-aware observed cursor. Enable the pinned parquet crate's `snap`
    feature and update the lockfile. Exercise Rust readback on the
-   original Snappy layouts without a Python re-encoding step. Check
+   freshly generated Snappy inputs without re-encoding. Check
    agreement between schema and semantic resolver.
    Reject mixed sources, unknown mappings and invalid data before RNG
    initialization or output creation.
@@ -74,7 +76,6 @@ months or years. Count padded dates separately from usable forcing.
 | Ordinary Daymet and synthetic PRISM | 2021-01-01 to 2022-01-01 | 365 / 365 / 0 | No leap day or year-end loss |
 | Producer-padded Daymet | 2020-01-01 to 2021-01-01 | 366 / 365 / 1 | Keep supplied Dec 31 forcing, exclude it from observed counts |
 | Raw official Daymet leap year | same leap window | 366 expected / 365 / 1 | Reject incomplete forcing without shifting Feb 29 |
-| Optional archival Daymet layout | 1980-01-01 to 2026-01-01 | 16802 / 16790 / 12 under padded convention | Validate mappings, reject seven reversed temperature ranges |
 
 Use `gregorian_v1` or `wepppy_daymet_padded_v1` as specified.
 [Official Daymet](../../specifications/SPEC-A10-CORPUS.md#daymet-calendar-contract)
@@ -112,6 +113,11 @@ cargo crap --workspace --lcov target/lcov.info --exclude 'tests/**' --fail-above
   `generate_climate_v1`. Use a distinct resolved input variant and v2
   typed output. Verify the Parquet echo, exact span and default-enabled
   quality report with a v2 provenance payload.
+- Verify PRISM 800 m metric values and MJ/m²/day radiation conversion.
+  Join centroid wind by date, reject mismatched axes or dual bindings,
+  and verify a changed wind file changes run identity. Current fields
+  must reject the VPD method. Use a separate synthetic extension for
+  the positive VPD test.
 - Test `.prn.parquet` and ordinary `.parquet`, renamed/reordered
   physical columns, pandas timestamps, supplemental columns and
   explicit unit conversions. Equivalent inputs produce equal normalized

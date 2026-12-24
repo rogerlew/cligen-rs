@@ -2,95 +2,86 @@
 
 **Proposed handoff · 23 December 2026** · [A3 implementation package](work-packages/20261223-a3-observed-parquet/package.md) · [Normative specification](specifications/SPEC-OBSERVED-PARQUET.md)
 
-Today `cligen run` reads observed `.prn` and can write `.cli.parquet` v1.
-That output carries one daily dew point. A3 proposes a mapped daily
-Parquet reader and humidity-aware v2 climate. The examples below are
-design fixtures. Current binaries must reject the new profile.
+Use the active wepppy producer code and its declared units as the input
+authority. The [producer checks](work-packages/20261223-a3-observed-parquet/artifacts/review.md)
+pin the inspected revision and exercise its clients on synthetic days.
+No historical run directory is required.
 
-| Owner | Receives | Delivers |
+## Responsibilities
+
+1. **wepppy** selects the dataset, location, spatial mode, dates, station
+   and preparation steps. It owns data suitability, units and adjustments.
+   Future integration supplies the daily file and an `inp.yaml` mapping.
+2. **cligen-rs** reads the mapped columns, generates storm timing and
+   writes daily humidity extrema to `.cli.parquet` v2. The effective
+   location, flags and monthly normals travel with the daily weather.
+3. **wepp-forest-rs** uses its hourly air temperature to reconstruct
+   humidity. Changes in snow accumulation and melt are expected.
+   Evapotranspiration work is deferred.
+
+Today `cligen run` reads observed `.prn` and writes a single daily dew
+point in text and optional Parquet v1. A3 is a specification and work
+package. The following examples require future implementation.
+
+## What the active producers supply
+
+| wepppy route | Delivered values | Proposed mapping |
 |---|---|---|
-| wepppy, future integration | Product, pixel or interpolation weights, dates, station selection and any explicit upstream adjustments | One location per daily Parquet file plus `inp.yaml` binding actual columns to their meanings. Supply physically meaningful values and declare their units. Record source revision, location, day convention, transforms and file digest with the run. |
-| cligen-rs, A3 | The mapped file and a separate CLIGEN station parameter set for storm generation | Validated daily series with storm timing and derived humidity in `.cli.parquet` v2, a legacy-shaped text projection and provenance. No intermediate `.prn`, text editing or second weather pass. |
-| wepp-forest-rs, future integration | Explicitly selected v2 climate and its profile, dates and location context | Hourly humidity at the model's air temperature and storm clock, then the selected phase rule. WEPP owns phase parameters, winter activation, melt and water balance. |
+| GridMetPRISM, point or interpolated | RH extrema in %, temperatures in °C, precipitation in mm, solar and wind | [gridMET point](work-packages/20261223-a3-observed-parquet/artifacts/gridmet.yaml) uses `pr(mm/day)`. Interpolated output uses `pr(mm)`. Both use H4. |
+| Observed and ObservedPRISM | Daymet daily dew point in °C, precipitation, temperatures and solar | [Daymet](work-packages/20261223-a3-observed-parquet/artifacts/daymet.yaml) trusts supplied TD. Derive RH extrema at constant daily vapor pressure. |
+| Prism800m, observed PRISM | `ppt` in mm, `tmin`, `tmax`, `tdmean` in °C and `soltotal` in MJ/m²/day, plus separate watershed gridMET wind | [Current PRISM fields](work-packages/20261223-a3-observed-parquet/artifacts/prism.yaml) explicitly selects the daily TD approximation for H4. |
 
-Use `site.prn.parquet` for a new daily input. Existing `*.parquet` names
-are valid too. The input is a data table, so no renaming, column order,
-CLIGEN footer or new wepppy writer is required. Set `observed.parquet`
-and `observed.columns` in the YAML. The left side gives the physical
-quantity and target unit. The right side names the actual column.
+**PRISM VPD is a proposed extension.** The active 800 m bulk client
+does not request VPDmin or VPDmax. The [VPD example](work-packages/20261223-a3-observed-parquet/artifacts/prism-vpd.yaml)
+requires both additional fields with declared units. WEPP interpolates
+the deficit and subtracts it from hourly saturation pressure. Never infer
+a deficit pair from daily mean TD or switch methods on missing columns.
+Adding the two variables to wepppy acquisition and its cache contract
+is deferred. The current `ObservedPRISM` label routes to Daymet, and
+`PRISM` alone selects stochastic climate.
+
+## Binding a daily file
+
+Use `site.prn.parquet` for a new input or the producer's existing
+`.parquet` path. Bind canonical roles to exact physical column names.
+This example uses the interpolated gridMET layout at an illustrative
+forcing location. The station still supplies generator parameters.
 
 ```yaml
-# Inside observed, in place of the legacy prn key
-parquet: ward.prn.parquet
-source: gridmet
-location: {latitude_deg: 39.13545, longitude_deg: -120.21865, elevation_m: 2057.4}
-calendar: gregorian_v1
-humidity: melodist_h4_v1
-columns:
-  date: "__index_level_0__"
-  precip_mm: "pr(mm)"
-  tmin_c: "tmmn(degc)"
-  tmax_c: "tmmx(degc)"
-  rhmin_pct: "rmin(%)"
-  rhmax_pct: "rmax(%)"
+observed:
+  parquet: site.prn.parquet
+  location: {latitude_deg: 39.13545, longitude_deg: -120.21865, elevation_m: 2057.4}
+  source: gridmet
+  calendar: gregorian_v1
+  humidity: melodist_h4_v1
+  columns:
+    date: "__index_level_0__"
+    precip_mm: "pr(mm)"
+    tmin_c: "tmmn(degc)"
+    tmax_c: "tmmx(degc)"
+    rhmin_pct: "rmin(%)"
+    rhmax_pct: "rmax(%)"
+    solar_langley_day: "srad(l/day)"
+    wind_velocity_m_s: "vs(m/s)"
+    wind_direction_deg: "th(DegreesClockwisefromnorth)"
 ```
 
-This example chooses Ward Creek as the forcing site and lets CLIGEN
-supply solar and wind. Use `location: station` only when donor geometry
-is intended. One v2 file carries the effective header and daily weather.
-WEPP can read it without locating the donor or parsing text. Select by
-schema. The wepppy report `climate/wepp_cli.parquet` is a separate
-export reconstructed from rounded text.
+Use `location: station` when donor geometry is intended. Map `tdew_c`
+if the producer supplies the desired scalar. For Daymet the supplied
+dew point is authoritative, including when VP is present. To explicitly
+choose VP instead, replace `tdew_c` with `vp_pa: "vp(Pa)"` and select
+`daily_vp_v1`. No A3 conversion floors dew point at Tmin.
 
-| Input and complete example | Humidity authority | Interpretation |
-|---|---|---|
-| [gridMET](work-packages/20261223-a3-observed-parquet/artifacts/gridmet.yaml) | RHmin and RHmax, % | Preferred MELODIST H4 candidate. One gridMET archive uses `pr(mm/day)`, another uses `pr(mm)`. Change only the mapping for that field. |
-| [Daymet](work-packages/20261223-a3-observed-parquet/artifacts/daymet.yaml) | Supplied daily dew point in °C | Preserve daily TD. Derive RH extrema from constant daily vapor pressure for H4. A VP mapping is also available. |
-| [PRISM metric input](work-packages/20261223-a3-observed-parquet/artifacts/prism.yaml) | VPDmin and VPDmax, hPa mapped to Pa | WEPP interpolates VPD with hourly air temperature and subtracts it from saturation vapor pressure. This is separate from station localization using PRISM normals. |
+**Source versus prepared weather.** The current PRISM adapter converts
+a working copy to PRN and floors TD in the legacy text. The stored
+source remains metric and retains raw TD. A3 reads the source directly.
+Daymet preparation can also bound solar radiation and supply shared wind
+after source serialization. Specify prepared values upstream when those
+transforms are intended. Source mapping alone makes no claim of identity
+to the prepared legacy climate.
 
-**Separate phase from other water-balance inputs.** In RH and VPD
-runs, map the daily scalar separately with `tdew_c` to preserve the
-producer's melt and ET inputs. The phase solver uses only the pair.
-Omit the scalar binding to request the documented estimate. Use the
-same scalar and weather for both arms of a phase comparison.
-
-**Daymet is producer-authoritative.** Map `tdew_c: "tdew(degc)"` even
-when VP is present. The Blackwood layout needs only this humidity field.
-The inspected archive also has seven reversed Tmin/Tmax rows that
-require producer attention before use. Omit both wind bindings for
-that file to generate wind. To use daily vapor pressure instead,
-select `humidity: daily_vp_v1`
-and **replace** the dew-point binding with `vp_pa: "vp(Pa)"`. Neither
-method clips to Tmin or attempts to undo upstream processing. The
-proposed contract caps derived RH at 100% and records saturation counts.
-
-**Acquisition and prepared weather can differ.** Direct Daymet input
-preserves the mapped solar column. Historical wepppy preparation may
-also limit radiation to the daily potential or join shared gridMET wind.
-For a replay requiring those steps, have the producer supply one prepared
-table and record those transforms. Preserve acquisition files unchanged.
-
-**PRISM units depend on when the file was saved.** Use the
-[wepppy archive example](work-packages/20261223-a3-observed-parquet/artifacts/prism-wepppy.yaml)
-for verified post-`df_to_prn` files with gridMET wind. The inspected
-builder keeps metric column names after converting three values.
-The metric example above is synthetic. Select bindings from producer
-lineage. Omit both wind columns if wind was absent.
-
-```yaml
-precip_mm: {column: "ppt(mm)", unit: hundredth_inch}
-tmin_c: {column: "tmin(degc)", unit: degF}
-tmax_c: {column: "tmax(degc)", unit: degF}
-```
-
-**What WEPP reads.** Each daily row carries one complete pair.
-For `melodist_h4_v1`, interpolate from `rhmax_pct` at Tmin to
-`rhmin_pct` at Tmax. For `linear_vpd_v1`, interpolate from
-`vpdmin_pa` at Tmin to `vpdmax_pa` at Tmax. WEPP uses its own hourly
-temperature for both. The scalar dew point remains available for melt
-and the text projection. Text alone cannot reproduce either method.
-See the [hourly equations](specifications/SPEC-OBSERVED-PARQUET.md#hourly-reconstruction-in-wepp-forest-rs).
-
-A3 ends at the cligen-rs file boundary and an independent reader test.
-Both application integrations, site fitting and any change to production
-snow or precipitation settings are separate decisions.
+**Physical storage.** Snappy is lossless compression used by the current
+pandas Parquet writer. Rust should read it directly. It requires no
+scientific option, filename change or user conversion. The wepppy
+reporting export `climate/wepp_cli.parquet` is a separate product built
+from text. Select v2 by schema for [hourly forcing](specifications/SPEC-OBSERVED-PARQUET.md#hourly-reconstruction-in-wepp-forest-rs).

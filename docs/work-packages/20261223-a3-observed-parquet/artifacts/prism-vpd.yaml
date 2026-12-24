@@ -1,0 +1,28 @@
+# Proposed VPD extension. Current wepppy Prism800m cannot supply these fields.
+cligen_runspec: 1
+station: {par: station.par}
+mode: observed
+generation_profile: observed_parquet_v1
+simulation: {begin_year: 2021, years: 1, interpolation: fourier}
+observed:
+  location: station
+  parquet: prism-vpd.prn.parquet
+  source: observed_prism_800m
+  calendar: gregorian_v1
+  humidity: linear_vpd_v1
+  columns:
+    date: date
+    precip_mm: ppt
+    tmin_c: tmin
+    tmax_c: tmax
+    tdew_c: tdmean
+    vpdmin_pa: {column: vpdmin, unit: hPa}
+    vpdmax_pa: {column: vpdmax, unit: hPa}
+    solar_langley_day: {column: soltotal, unit: MJ/m2/day}
+  wind:
+    parquet: gridmet-wind.parquet
+    columns:
+      date: "__index_level_0__"
+      wind_velocity_m_s: "vs(m/s)"
+      wind_direction_deg: "th(DegreesClockwisefromnorth)"
+output: {cli: prism-vpd.cli, parquet: prism-vpd.cli.parquet}
