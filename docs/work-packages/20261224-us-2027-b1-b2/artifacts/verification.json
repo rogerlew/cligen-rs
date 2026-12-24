@@ -1,0 +1,47 @@
+{
+  "intersections": 24889,
+  "min_km": {
+    "calibration_evaluation": 104.370397,
+    "fit_calibration": 81.906758,
+    "fit_evaluation": 79.575491
+  },
+  "products": {
+    "daymet": {
+      "masks": 16590,
+      "status": {
+        "location_conflict": 8,
+        "no_tile": 5,
+        "sampled": 2752
+      }
+    },
+    "ghcn": {
+      "masks": 30426,
+      "status": {
+        "sampled": 2766
+      }
+    },
+    "gridmet": {
+      "masks": 19355,
+      "status": {
+        "outside": 64,
+        "sampled": 2701
+      }
+    },
+    "prism": {
+      "masks": 22120,
+      "status": {
+        "outside": 63,
+        "sampled": 2702
+      }
+    }
+  },
+  "roles": {
+    "buffer": 324,
+    "calibration": 76,
+    "evaluation": 35,
+    "fit": 298,
+    "outside": 63,
+    "quarantine": 1969
+  },
+  "stations": 2765
+}
