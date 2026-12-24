@@ -78,14 +78,25 @@ dates and all mapped weather values.
 | Observed and ObservedPRISM | Daymet daily dew point in °C, precipitation, temperatures and solar | [Daymet](work-packages/20261223-a3-observed-parquet/artifacts/daymet.yaml) trusts supplied TD. Derive RH extrema at constant daily vapor pressure. |
 | Prism800m, observed PRISM | `ppt` in mm, `tmin`, `tmax`, `tdmean` in °C and `soltotal` in MJ/m²/day, plus separate watershed gridMET wind | [Current PRISM fields](work-packages/20261223-a3-observed-parquet/artifacts/prism.yaml) explicitly selects the daily TD approximation for H4. |
 
-**PRISM VPD is a proposed extension.** The active 800 m bulk client
-does not request VPDmin or VPDmax. The [VPD example](work-packages/20261223-a3-observed-parquet/artifacts/prism-vpd.yaml)
-requires both additional fields with declared units. The proposed WEPP reader interpolates
-the deficit and subtracts it from hourly saturation pressure. Never infer
-a deficit pair from daily mean TD or switch methods on missing columns.
-Adding the two variables to wepppy acquisition and its cache contract
-is deferred. The current `ObservedPRISM` label routes to Daymet, and
-`PRISM` alone selects stochastic climate.
+**PRISM Daily and the 800 m bulk client.** The
+[PRISM daily product](https://prism.oregonstate.edu/documents/PRISM_datasets.pdf#page=12)
+includes `vpdmin` and `vpdmax` in hPa. The
+[WEPPpy bulk request](https://github.com/rogerlew/wepppy/blob/ef5fa09bcb5f9050331274dc59f9f7b14ed88259/wepppy/climates/prism/_bulk_protocol.py#L15-L17)
+selects only the five PRISM fields listed above. The separate
+[point client](https://github.com/rogerlew/wepppy/blob/ef5fa09bcb5f9050331274dc59f9f7b14ed88259/wepppy/climates/prism/daily_client.py#L31-L59)
+requests VPD but applies a Tmin floor to daily dew point and omits
+`soltotal`. Keep that processed point series separate from the seven
+raw fields needed for calibration.
+
+The [VPD example](work-packages/20261223-a3-observed-parquet/artifacts/prism-vpd.yaml)
+uses synthetic data to exercise the supported cligen-rs mapping. With
+both deficits available, declare hPa, convert once to Pa and use
+`linear_vpd_v1`. Keep raw `tdmean` for the scalar dew point. Never infer
+a deficit pair from that scalar or change methods on missing columns.
+Bulk acquisition and cache support for both fields remain deferred.
+The [A4b calibration plan](exec-plans/20261224-stochastic-parquet.md#a4b-daily-calibration-sources)
+prioritizes PRISM Daily for research. Existing route names are unchanged.
+`ObservedPRISM` routes to Daymet, and `PRISM` alone selects stochastic climate.
 
 The [producer checks](work-packages/20261223-a3-observed-parquet/artifacts/review.md)
 trace these examples to current wepppy code. The PRISM source and wind
