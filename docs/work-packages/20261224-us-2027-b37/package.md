@@ -1,6 +1,6 @@
 # B3.7 · Estimate wet-day frequency separately from persistence
 
-Status: SCAFFOLDED · 2026-12-24
+Status: EXECUTED-COMPLETE · 2026-12-24
 
 The operator requested an independent estimate of wet-day frequency
 with B3.6 monthly totals and B3.5 persistence. Use the [design](artifacts/design.md)
@@ -27,3 +27,38 @@ dates. Assign consecutive pairs to the second day. Require ≥10 eligible
 instances per calendar month, ≥30 wet days, ≥30 pairs per prior state
 and positive wet variance per series. Retain every B3 mask. Only sites
 with all twelve estimates enter annual diagnostics.
+
+## Disposition
+
+**Keep B3.5 for development.** The [B3.7 comparison](artifacts/results.md)
+increased combined error by 2.61% above zero and decreased it by 7.33%
+at ≥1 mm. Both failed the wet-after-dry safeguards. No station-month
+required clipping or exclusion. The [post hoc check](artifacts/diagnosis.json)
+shows why fixing the count alone leaves error in the starts of wet
+spells. It informed no parameter or decision. Further occurrence work
+should test persistence and frequency jointly under a separate design.
+
+## Verification
+
+Ran the [replay checks](artifacts/replay.md) on forest. Design 0a36470
+preceded results 56ace24 and notebook ff8c174.
+
+* Sixteen tests passed across the related packages. Both aggregate
+  reports reproduced exactly. The reference and earlier trial matched
+  B3.6. Direct daily iteration reproduced annual expectations and
+  separate scaled error calculations reproduced block wins and gains.
+* Both public builds matched. Checks passed on 38 public, 40 staged
+  and 2,805 private-view assets, each with 2,765 station routes.
+  Both archives, catalog, earlier comparisons and monthly data matched
+  B3.6. See [asset hashes](artifacts/staged.sha256) and the
+  [complete staged digest](artifacts/staged-tree.sha256).
+* Staged and full tests passed in Chromium 147.0.7727.15 at widths
+  1,366 and 390, including all investigations, the worked example,
+  both thresholds, precision controls and automated axe checks. Verified
+  static links and inspected the mobile tables and controls.
+* Formatting and Ruff passed on 15 Python files. Rust formatting and
+  Clippy with warnings denied passed. Cargo test passed with 256 tests
+  and 10 ignored. No production Rust function changed.
+
+Static review found main still lacks the dependency stack. Keep the
+topic unmerged pending integration. No change to B6 hosting prerequisites.
