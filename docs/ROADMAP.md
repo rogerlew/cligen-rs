@@ -70,9 +70,12 @@ Retain B3.1 for release comparisons and agreement cutoffs.
 [B3.6](work-packages/20261224-us-2027-b36/artifacts/results.md) divided
 monthly PRISM and gridMET depth by the B3.5 wet-day count. Total errors
 fell at both thresholds. At ≥1 mm the count still exceeded observations
-and wet-day mean error rose 14.99%. Retain the B3.5 baseline. Distinguish
-remaining depth bias from excess wet days. Prioritize qualified independent
-point evidence before making an accuracy claim.
+and wet-day mean error rose 14.99%. [B3.7](work-packages/20261224-us-2027-b37/artifacts/results.md)
+then used PRISM wet frequency with B3.5 persistence. Error in rain after
+dry days increased at both thresholds. Retain B3.5 for development.
+Any new occurrence hypothesis should address persistence and frequency
+together. Prioritize qualified independent point evidence before making
+an accuracy claim.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
