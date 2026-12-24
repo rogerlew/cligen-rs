@@ -1,6 +1,6 @@
 # SPEC-GENERATION-PROFILES — Declared Generator Behavior Profiles
 
-Status: active (rev 5 adds observed Parquet, rev 4; A1 distinguishes canonical structured profile IDs from
+Status: active (rev 6 adds WEPPpy K10, rev 5 adds observed Parquet, rev 4; A1 distinguishes canonical structured profile IDs from
 legacy command-marker spelling; rev 3 adds the `qc_filter` policy knob under
 ADR-0002; v1 design draft linked below)
 Surface: the `generation_profile` and `qc_filter` selectors in a rev-1
@@ -24,12 +24,39 @@ values are:
 | `faithful_5_32_3` | Default source-authority port. | Existing legacy-compatible header behavior is preserved for golden byte identity. |
 | `fast_batch_v0` | Experimental, non-faithful four-lane monthly uniform-batch producer. | The writer appends `--generation-profile fast-batch-v0` to the CLI header command line. |
 | `observed_parquet_v1` | [One mapped observed file](SPEC-OBSERVED-PARQUET.md), source RANDN storm engine and selectable QC. | Always append `--generation-profile observed-parquet-v1` and emit climate v2. |
+| `wepppy_k10_v1` | Continuous or PRN with K10 burn | See matrix below. |
+| `observed_parquet_wepppy_k10_v1` | Mapped weather with K10 burn | See matrix below. |
+
+## WEPPpy K10 (revision 6, cligen-rs 6.0.1)
+
+The [fork at f7f337b](https://github.com/rogerlew/jimf-cligen532/blob/f7f337b026dc2eee18e098a3c5de72cd0c601a2e/cligen532/cligen.f#L723-L739)
+adds one returned RANDN from K10 immediately after K9 in each burn iteration.
+Count that draw on stream 10. Preserve initial states, warmup, QC, precision,
+interpolation and every downstream operation. Only these two explicit
+selectors use RNG scheme `cligen_randn_wepppy_k10_v1` even at zero burn.
+
+| YAML profile | Valid input | Inclusive burn range | Climate Parquet | Provenance | Quality / metrics |
+|---|---|---|---|---|---|
+| `wepppy_k10_v1` | continuous or observed PRN | 0–2147483647 | optional 1 | 3 | 4 / 3 |
+| `observed_parquet_wepppy_k10_v1` | observed mapped only | 0–99999 | required 2 | 4 | 5 / 3 |
+
+Runspec 1 adds both selectors. Reject other combinations including storms.
+Both allow default `qc_filter: faithful` or explicit `off`. Only faithful QC
+targets fork parity. Omission burns zero. No automatic wrapper defaults.
+Always append `--generation-profile wepppy-k10-v1` or
+`--generation-profile observed-parquet-wepppy-k10-v1` to the base echo,
+including custom echoes, before any QC suffix. This terminal declaration takes precedence over the base text. Use the YAML spelling in
+effective hashes, provenance, footer and rows. Retain text 1, climate layouts,
+mapped processing and quality metrics. The new envelopes restrict profile,
+RNG, version and mode together. Existing profile versions remain unchanged.
+Post-hoc text measurement has no run provenance. Capabilities and executable
+sidecar advance to v2. Verify the entire probe before requesting either profile.
 
 Unknown values fail closed at YAML parsing. A profile can never be selected
 implicitly by host, build target, or environment variable.
 
 SPEC-PROVENANCE uses the runspec enum values exactly
-(`faithful_5_32_3`, `fast_batch_v0`, `observed_parquet_v1`) as canonical structured identifiers. The
+as canonical structured identifiers. The
 hyphenated `fast-batch-v0` text in `--generation-profile fast-batch-v0` is a
 legacy-compatible command marker only; it is not a second profile identity.
 

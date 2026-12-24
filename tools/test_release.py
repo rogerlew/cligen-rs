@@ -22,15 +22,15 @@ class Qualification(unittest.TestCase):
         self.binary = self.root / "cligen"
         self.binary.write_bytes(b"fixture")
         self.sidecar = self.root / "cligen.json"
-        self.features = release.read(Path("crates/cligen/schemas/capabilities-v1.json"))
+        self.features = release.read(Path("crates/cligen/schemas/capabilities-v2.json"))
         files = [dict(path="Cargo.lock", sha256=digest(Path("Cargo.lock")),
                       size_bytes=Path("Cargo.lock").stat().st_size)]
         self.source = dict(repository="https://github.com/rogerlew/cligen-rs", dirty=False,
                            commit="a" * 40, git_tree="b" * 40, files=files,
                            manifest_sha256=hashlib.sha256(canonical(files)).hexdigest(),
                            archive_sha256="d" * 64)
-        self.data = dict(schema="cligen-rs-binary-release-v1", release_tag="v6.0.0",
-                         package_version="6.0.0", source=self.source, features=self.features,
+        self.data = dict(schema="cligen-rs-binary-release-v2", release_tag="v6.0.1",
+                         package_version="6.0.1", source=self.source, features=self.features,
                          binary=dict(name="cligen", role="generator", sha256=digest(self.binary),
                                      size_bytes=7),
                          build=dict(target=self.target, mode="native",
@@ -56,7 +56,7 @@ class Qualification(unittest.TestCase):
             ("build", "mode", "offline"), ("build", "rustc", "rustc 1.91.0"),
             ("build", "run_id", "124"), ("build", "target", release.TARGETS[1]),
             ("features", "run_file_version", True), ("features", "cli_text_version", 1.0),
-            ("features", "k10_burn_supported", True), ("features", "cli_parquet_versions", [1]),
+            ("features", "k10_burn_supported", False), ("features", "cli_parquet_versions", [1]),
             ("binary", "sha256", "0" * 64), ("binary", "name", "cligen.exe"),
             ("binary", "size_bytes", 8), ("validation", "status", "release"),
         ):
@@ -87,7 +87,7 @@ class Qualification(unittest.TestCase):
     def test_snapshot_and_verified_record(self):
         receipt = dict(head_sha="a" * 40, head_branch="main", path=".github/workflows/build.yml",
                        event="workflow_dispatch", conclusion="success")
-        result = dict(run_id="123", release_tag="v6.0.0", source_commit="a" * 40)
+        result = dict(run_id="123", release_tag="v6.0.1", source_commit="a" * 40)
         snapshot = self.root / "zenodo.zip"
         with zipfile.ZipFile(snapshot, "w") as archive:
             archive.write("Cargo.lock", "wrapper/Cargo.lock")

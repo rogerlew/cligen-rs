@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/rogerlew/cligen-rs/main/docs/specifications/runspec.schema.json",
   "title": "CLIGEN runspec",
-  "description": "SPEC-RUNSPEC revision 8. A3 requires observed mode and both output paths. Rust resolves file identities, dates and unique physical column names.",
+  "description": "SPEC-RUNSPEC revision 9. A3 requires observed mode and both output paths. Rust resolves file identities, dates and unique physical column names.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -333,7 +333,10 @@
       "if": {
         "properties": {
           "generation_profile": {
-            "const": "observed_parquet_v1"
+            "enum": [
+              "observed_parquet_v1",
+              "observed_parquet_wepppy_k10_v1"
+            ]
           }
         },
         "required": [
@@ -378,6 +381,28 @@
                 "$ref": "#/$defs/nonEmptyPath"
               }
             }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "generation_profile"
+        ],
+        "properties": {
+          "generation_profile": {
+            "const": "wepppy_k10_v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "continuous",
+              "observed"
+            ]
           }
         }
       }
@@ -434,7 +459,9 @@
       "enum": [
         "faithful_5_32_3",
         "fast_batch_v0",
-        "observed_parquet_v1"
+        "observed_parquet_v1",
+        "wepppy_k10_v1",
+        "observed_parquet_wepppy_k10_v1"
       ],
       "default": "faithful_5_32_3"
     },

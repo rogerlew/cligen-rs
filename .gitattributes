@@ -28,3 +28,4 @@ docs/work-packages/20260709-rng-deviates-port -export-ignore
 docs/work-packages/20260709-par-monthlies-port -export-ignore
 docs/work-packages/20261223-a3-observed-parquet -export-ignore
 docs/work-packages/20261223-ci-zenodo-governance -export-ignore
+docs/work-packages/20261224-k10-release -export-ignore

@@ -1,6 +1,6 @@
 # SPEC-RUNSPEC — The `inp.yaml` Run Specification and `cligen` CLI Surface
 
-Status: active (rev 8 adds opt-in mapped weather, rev 7 — A1 adds optional `output.parquet`, mandatory text
+Status: active (rev 9 adds K10, rev 8 adds opt-in mapped weather, rev 7 — A1 adds optional `output.parquet`, mandatory text
 provenance, and the portable canonical-effective-runspec contract; rev 6 — A4a adds exactly-one `station.par` or
 `station.document`, with the station-document version independent of this
 runspec revision; rev 5 — `qc_filter: faithful | off` accepted
@@ -164,7 +164,7 @@ output:
 
 ## Mapped observed selection
 
-For `observed_parquet_v1` apply [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md)
+For `observed_parquet_v1` and `observed_parquet_wepppy_k10_v1` apply [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md)
 to the entire observed block, year resolution, echo, quality and publication.
 The input must be exactly one prepared daily file. Both climate destinations
 are required. Validation checks the complete mapped source before generation.
@@ -182,7 +182,7 @@ The PRN year defaults and stop conditions below apply only to `observed.prn`.
 | `simulation.begin_year` | integer 1–99,999 where accepted |
 | `simulation.years` | integer ≥ 1 whose final year is ≤ 99,999 |
 | `rng.burn` | integer 0–99,999 for mapped weather, otherwise 0–2,147,483,647 |
-| `generation_profile` | closed enum: `faithful_5_32_3` (default), `fast_batch_v0` or `observed_parquet_v1` (SPEC-GENERATION-PROFILES) |
+| `generation_profile` | closed enum: `faithful_5_32_3` (default), `fast_batch_v0`, `observed_parquet_v1`, `wepppy_k10_v1` or `observed_parquet_wepppy_k10_v1` per the [WEPPpy K10 matrix](SPEC-GENERATION-PROFILES.md#wepppy-k10-revision-6-cligen-rs-601) |
 | `qc_filter` | closed enum: `faithful` (default) or `off` (rev 5); rejected under `generation_profile: fast_batch_v0` |
 | `*.date` | month 1..12, day valid for the month under the **source's** calendar rules for the mode; storm year −9,999..99,999 (legacy `i5`) |
 | `amount_in`, `duration_h`, `max_intensity_in_per_h` | finite f32-convertible input, > 0 |
@@ -249,7 +249,7 @@ resolved values are provenance surface).
 
 | Legacy | Trap | Schema |
 |---|---|---|
-| `-rN` "random seed" | a **burn count**: N draws from each of `k1..k9` (9N total), `k10` excluded (`cligen.f:723-737`); base seeds are fixed block-data constants | `rng.burn` |
+| `-rN` "random seed" | a **burn count**: N draws from each of `k1..k9` (9N total), `k10` excluded (`cligen.f:723-737`); both explicit K10 profiles add K10 for 10N total. Base seeds are fixed block-data constants | `rng.burn` |
 | `-b`/`iyear` | a year **index** in continuous mode, leap rule applied to the index; storm modes take the year from the storm date and ignore `-b` | `simulation.begin_year` / `date.year` per the year-plan table |
 | `-H`/`dohedr` | **behaviorally dead**: written (`cligen.f:765,962,1088`) but never read; the header is written unconditionally | no field; ratified inert (a future header-suppression option would be a labeled extension, not `-H` semantics) |
 | `itype` | station data (the `.par` `TYPE=` field, record 2) feeding `tymax`/`dtp` — never a CLI concern | absent |

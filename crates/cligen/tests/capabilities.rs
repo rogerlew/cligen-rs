@@ -3,10 +3,10 @@ use std::process::Command;
 #[test]
 fn probe_is_deterministic_and_matches_the_release_contract() {
     let schema: serde_json::Value = serde_json::from_str(include_str!(
-        "../../../docs/specifications/executable-metadata-v1.schema.json"
+        "../../../docs/specifications/executable-metadata-v2.schema.json"
     ))
     .unwrap();
-    let expected = include_bytes!("../schemas/capabilities-v1.json");
+    let expected = include_bytes!("../schemas/capabilities-v2.json");
     for _ in 0..2 {
         let output = Command::new(env!("CARGO_BIN_EXE_cligen"))
             .args(["capabilities", "--json"])

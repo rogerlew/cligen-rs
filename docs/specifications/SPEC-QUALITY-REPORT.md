@@ -1,6 +1,6 @@
 # SPEC-QUALITY-REPORT — Machine-Readable Climate Quality Report
 
-Status: active (rev 9 adds envelope 3 for mapped weather, rev 8 — A5a advances only `metrics_version = 3`, adding
+Status: active (rev 10 adds K10 envelopes, rev 9 adds envelope 3 for mapped weather, rev 8 — A5a advances only `metrics_version = 3`, adding
 complete-period monthly/annual dispersion and dependence, R1mm
 precipitation structure, corrected event-descriptor semantics, and explicit
 winter air-temperature proxies; the report envelope remains version 2. Rev 7 — A1 adds independent `quality_report_schema_version =
@@ -29,6 +29,14 @@ estimator pins)
 Surface: the `<output>.quality.json` sidecar emitted with every
 generated `.cli`, the `cligen quality <file.cli> --par <file.par>`
 standalone subcommand, and the metric definitions both share.
+
+## WEPPpy K10 extension in 6.0.1
+
+The [WEPPpy K10 matrix](SPEC-GENERATION-PROFILES.md#wepppy-k10-revision-6-cligen-rs-601) adds [envelope 4](quality-report-s4-m3.schema.json)
+for provenance 3 and [envelope 5](quality-report-s5-m3.schema.json) for
+provenance 4. Metrics remain version 3. Stream 10 includes returned burn
+draws. Continuous retries can affect subsequent draw totals. Stripping
+run-only fields yields post-hoc envelope 2. Never infer RNG from text.
 
 ## Mapped weather exception
 
@@ -266,7 +274,7 @@ The implementation package publishes the full combination JSON Schema
 unknown fields are rejected. `quality-report-v2.schema.json` remains the
 immutable envelope-2/metrics-2 resource.
 The pre-A1 envelope remains immutable at `quality-report-v1.schema.json`;
-`quality-report.schema.json` is only a latest-version convenience alias.
+`quality-report.schema.json` is a union of supported metrics-3 envelopes.
 
 ## Modes
 

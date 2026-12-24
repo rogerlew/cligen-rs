@@ -1,0 +1,8 @@
+cligen_runspec: 1
+station: {par: ca046006.par}
+mode: observed
+simulation: {interpolation: fourier}
+observed: {prn: ws.prn}
+generation_profile: wepppy_k10_v1
+rng: {burn: 17}
+output: {cli: observed.cli}

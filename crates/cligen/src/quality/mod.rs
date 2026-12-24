@@ -33,9 +33,7 @@ use crate::provenance::{
 };
 use crate::station::{parameter_set_sha256, FixedMonthly5323, StationDocumentError};
 use intake::QualityIntakeError;
-use report::{
-    Identity, IdentityContent, ProcessMetrics, METRICS_VERSION, QUALITY_REPORT_SCHEMA_VERSION,
-};
+use report::{Identity, IdentityContent, ProcessMetrics, METRICS_VERSION};
 
 pub use report::QualityReport;
 /// Migration alias for the shared SPEC-PROVENANCE object.
@@ -210,7 +208,7 @@ pub(crate) fn compute_report_from_table(
     };
 
     let report = QualityReport {
-        quality_report_schema_version: QUALITY_REPORT_SCHEMA_VERSION,
+        quality_report_schema_version: report::report_version(provenance.as_ref()),
         metrics_version: METRICS_VERSION,
         identity: Identity {
             content,

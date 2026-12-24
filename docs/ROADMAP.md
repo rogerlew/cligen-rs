@@ -16,6 +16,8 @@ axes. A revision of one does not imply a revision of another.
 
 ## Active queue
 
+[WEPPpy K10 and release 6.0.1](work-packages/20261224-k10-release/package.md) — qualify, publish and verify.
+
 **Dedicated CLIGEN runners.** Keep activation off until the host owner
 demonstrates disposable VM isolation and single-job cleanup on the shared
 machines. Follow the [routing plan](exec-plans/20261223-ci-zenodo-governance.md#2-protect-main-and-qualify-trusted-execution).

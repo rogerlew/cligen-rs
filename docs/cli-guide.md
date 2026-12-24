@@ -202,3 +202,41 @@ the preprocessing and output boundaries.
 - [PRISM station-source CLI](specifications/SPEC-A12R4-STATION-SOURCE-CLI.md)
 - [output provenance](specifications/SPEC-PROVENANCE.md)
 - [quality report](specifications/SPEC-QUALITY-REPORT.md)
+
+## Replay a WEPPpy burn
+
+Verify the installation against the release inventory and compare the full
+`cligen capabilities --json` response with the adjacent v2 JSON features.
+Require `capabilities_version: 2`, `k10_burn_supported: true` and the
+requested selector in `generation_profiles`. Fail if any check fails.
+
+For WEPPpy 5.323-k10.1 continuous or PRN use `wepppy_k10_v1`.
+For mapped input use `observed_parquet_wepppy_k10_v1`. Retain faithful QC,
+the original station bytes including any modifications, dates, interpolation,
+input weather and effective burn. A burn discards draws on each of ten streams.
+The default faithful profile burns only K1–K9. Omission and zero give equal
+weather. Preserve the original command echo when its spelling matters.
+The generator always adds its profile marker. The modified PRISM, E-OBS and
+AGDC wrappers supply 12345 when appropriate. Pass that value explicitly to
+replay such a run. Neither profile changes station data or selects a launcher.
+
+Run the [continuous](work-packages/20261224-k10-release/artifacts/continuous.yaml),
+[PRN](work-packages/20261224-k10-release/artifacts/observed-prn.yaml) and
+[mapped](work-packages/20261224-k10-release/artifacts/mapped.yaml) examples
+from the repository root after building the release binary.
+
+```sh
+out=$(mktemp -d)
+cp fixtures/new-meadows-id/id106388.par fixtures/mt-wilson-ca/{ca046006.par,ws.prn} "$out/"
+cp docs/work-packages/20261223-a3-observed-parquet/artifacts/inputs/site.prn.parquet "$out/"
+cp docs/work-packages/20261224-k10-release/artifacts/*.yaml "$out/"
+for example in continuous observed-prn mapped
+do
+  target/release/cligen validate "$out/$example.yaml" &&
+  target/release/cligen run "$out/$example.yaml" || exit 1
+done
+```
+
+The mapped case tests native precision and storm timing. The fork cannot
+read Parquet. See the [profile matrix](specifications/SPEC-GENERATION-PROFILES.md#wepppy-k10-revision-6-cligen-rs-601)
+for report versions, limits and QC choices.

@@ -10,7 +10,7 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-/// The only provenance envelope revision accepted by this module.
+/// Original continuous, PRN and storm envelope revision.
 pub const PROVENANCE_SCHEMA_VERSION: u32 = 1;
 /// Source-authority identity independently pinned from the producer version.
 pub const REFERENCE_TREE_SHA256: &str =
@@ -192,6 +192,17 @@ pub enum GenerationProfileV1 {
     Faithful5323,
     #[serde(rename = "fast_batch_v0")]
     FastBatchV0,
+    #[serde(rename = "wepppy_k10_v1")]
+    WepppyK10V1,
+}
+
+impl GenerationProfileV1 {
+    fn envelope(self) -> u32 {
+        match self {
+            Self::WepppyK10V1 => 3,
+            Self::Faithful5323 | Self::FastBatchV0 => PROVENANCE_SCHEMA_VERSION,
+        }
+    }
 }
 
 /// QC conditioning policy, absent when the selected profile has no knob.
@@ -230,6 +241,8 @@ pub enum RngSchemeV1 {
     CligenRandn5323,
     #[serde(rename = "splitmix64_monthly_v0")]
     SplitMix64MonthlyV0,
+    #[serde(rename = "cligen_randn_wepppy_k10_v1")]
+    WepppyK10V1,
 }
 
 /// Generation choices duplicated from the canonical effective runspec.
@@ -476,7 +489,7 @@ pub struct ArtifactProvenanceV1 {
 }
 
 impl ArtifactProvenanceV1 {
-    /// Construct the revision-1 envelope and bind it to the canonical
+    /// Construct the profile-specific envelope and bind it to the canonical
     /// effective-runspec hash.
     ///
     /// # Errors
@@ -492,7 +505,7 @@ impl ArtifactProvenanceV1 {
     ) -> Result<Self, ProvenanceError> {
         let effective_runspec_sha256 = effective_runspec.sha256()?;
         let provenance = Self {
-            provenance_schema_version: PROVENANCE_SCHEMA_VERSION,
+            provenance_schema_version: generation.profile.envelope(),
             producer: ProducerV1::cligen_rs(None),
             origin: ArtifactOriginV1::Generated,
             source_authority: SourceAuthorityV1::cligen_5_32_3(),
@@ -650,7 +663,7 @@ fn validate_constants(value: &ArtifactProvenanceV1) -> Result<(), ProvenanceErro
     require_equal_u32(
         "provenance_schema_version",
         value.provenance_schema_version,
-        PROVENANCE_SCHEMA_VERSION,
+        value.generation.profile.envelope(),
     )?;
     if value.producer.name != "cligen-rs" || value.producer.repository != PRODUCER_REPOSITORY {
         return Err(invalid(
@@ -755,6 +768,18 @@ fn validate_generation(
     }
     let expected_rng = match generation.profile {
         GenerationProfileV1::Faithful5323 => RngSchemeV1::CligenRandn5323,
+        GenerationProfileV1::WepppyK10V1 => {
+            if !crate::profile::GenerationProfile::WepppyK10V1.matches_marker(
+                &runspec.output.command_echo,
+                generation.qc_policy == Some(QcPolicyV1::Off),
+            ) {
+                return Err(invalid(
+                    "effective_runspec.output.command_echo",
+                    "missing WEPPpy K10 declaration",
+                ));
+            }
+            RngSchemeV1::WepppyK10V1
+        }
         GenerationProfileV1::FastBatchV0 => RngSchemeV1::SplitMix64MonthlyV0,
     };
     if generation.rng_scheme != expected_rng {
@@ -791,6 +816,17 @@ fn validate_effective_runspec(value: &EffectiveRunspecV1) -> Result<(), Provenan
         return Err(invalid(
             "effective_runspec.burn",
             "must fit the faithful signed 32-bit header/control field",
+        ));
+    }
+    if value.generation_profile == GenerationProfileV1::WepppyK10V1
+        && !matches!(
+            value.mode,
+            GenerationModeV1::Continuous | GenerationModeV1::Observed
+        )
+    {
+        return Err(invalid(
+            "effective_runspec.mode",
+            "K10 is unavailable for storm modes",
         ));
     }
     validate_profile_qc(value.generation_profile, value.qc_filter)?;
@@ -835,10 +871,12 @@ fn validate_profile_qc(
     qc: Option<QcPolicyV1>,
 ) -> Result<(), ProvenanceError> {
     match (profile, qc) {
-        (GenerationProfileV1::Faithful5323, None) => Err(invalid(
-            "effective_runspec.qc_filter",
-            "faithful_5_32_3 requires a materialized QC policy",
-        )),
+        (GenerationProfileV1::Faithful5323 | GenerationProfileV1::WepppyK10V1, None) => {
+            Err(invalid(
+                "effective_runspec.qc_filter",
+                "RANDN requires a materialized QC policy",
+            ))
+        }
         (GenerationProfileV1::FastBatchV0, Some(_)) => Err(invalid(
             "effective_runspec.qc_filter",
             "fast_batch_v0 has no QC policy knob",

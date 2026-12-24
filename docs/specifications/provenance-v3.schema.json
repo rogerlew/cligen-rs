@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rogerlew/cligen-rs/main/docs/specifications/provenance-v3.schema.json",
+  "title": "WEPPpy K10 continuous or PRN provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provenance_schema_version",
+    "producer",
+    "origin",
+    "source_authority",
+    "station",
+    "generation",
+    "effective_runspec",
+    "effective_runspec_sha256",
+    "observed_input",
+    "actual",
+    "artifact"
+  ],
+  "properties": {
+    "provenance_schema_version": {
+      "const": 3
+    },
+    "producer": {
+      "$ref": "provenance-v1.schema.json#/$defs/producer"
+    },
+    "origin": {
+      "const": "generated"
+    },
+    "source_authority": {
+      "$ref": "provenance-v1.schema.json#/$defs/source_authority"
+    },
+    "station": {
+      "$ref": "provenance-v1.schema.json#/$defs/station"
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "qc_policy",
+        "mode",
+        "interpolation",
+        "rng_scheme",
+        "burn_per_stream"
+      ],
+      "properties": {
+        "profile": {
+          "const": "wepppy_k10_v1"
+        },
+        "qc_policy": {
+          "enum": [
+            "faithful",
+            "off"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "continuous",
+            "observed"
+          ]
+        },
+        "interpolation": {
+          "enum": [
+            "none",
+            "linear",
+            "fourier",
+            "monthly_mean_preserving"
+          ]
+        },
+        "rng_scheme": {
+          "const": "cligen_randn_wepppy_k10_v1"
+        },
+        "burn_per_stream": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "effective_runspec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cligen_runspec",
+        "station",
+        "mode",
+        "begin_year",
+        "years",
+        "interpolation",
+        "burn",
+        "generation_profile",
+        "qc_filter",
+        "observed",
+        "storm",
+        "output"
+      ],
+      "properties": {
+        "cligen_runspec": {
+          "const": 1
+        },
+        "station": {
+          "$ref": "provenance-v1.schema.json#/$defs/effective_station"
+        },
+        "mode": {
+          "enum": [
+            "continuous",
+            "observed"
+          ]
+        },
+        "begin_year": {
+          "$ref": "provenance-v1.schema.json#/$defs/nullable_integer"
+        },
+        "years": {
+          "$ref": "provenance-v1.schema.json#/$defs/nullable_integer"
+        },
+        "interpolation": {
+          "enum": [
+            "none",
+            "linear",
+            "fourier",
+            "monthly_mean_preserving"
+          ]
+        },
+        "burn": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "generation_profile": {
+          "const": "wepppy_k10_v1"
+        },
+        "qc_filter": {
+          "enum": [
+            "faithful",
+            "off"
+          ]
+        },
+        "observed": {
+          "oneOf": [
+            {
+              "$ref": "provenance-v1.schema.json#/$defs/effective_observed"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "storm": {
+          "oneOf": [
+            {
+              "$ref": "provenance-v1.schema.json#/$defs/effective_storm"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output": {
+          "$ref": "provenance-v1.schema.json#/$defs/effective_output"
+        }
+      },
+      "if": {
+        "properties": {
+          "qc_filter": {
+            "const": "off"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "output": {
+            "properties": {
+              "command_echo": {
+                "pattern": "(^| )--generation-profile wepppy-k10-v1 --qc-filter off$"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "output": {
+            "properties": {
+              "command_echo": {
+                "pattern": "(^| )--generation-profile wepppy-k10-v1$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_runspec_sha256": {
+      "$ref": "provenance-v1.schema.json#/$defs/sha256"
+    },
+    "observed_input": {
+      "oneOf": [
+        {
+          "$ref": "provenance-v1.schema.json#/$defs/observed_input"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "actual": {
+      "$ref": "provenance-v1.schema.json#/$defs/actual"
+    },
+    "artifact": {
+      "$ref": "provenance-v1.schema.json#/$defs/artifact"
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "provenance-v1.schema.json#/$defs/mode_contract"
+    },
+    {
+      "$ref": "provenance-v1.schema.json#/$defs/artifact_contract"
+    },
+    {
+      "$ref": "provenance-v1.schema.json#/$defs/station_selector_contract"
+    },
+    {
+      "$ref": "provenance-v1.schema.json#/$defs/qc_contract"
+    },
+    {
+      "$ref": "provenance-v1.schema.json#/$defs/interpolation_contract"
+    }
+  ]
+}

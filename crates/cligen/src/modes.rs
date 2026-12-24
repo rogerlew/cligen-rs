@@ -535,7 +535,15 @@ pub(crate) enum ObservedSource<'a> {
 /// (`cligen.f:965-966`). Returns the `.cli` bytes and run-only process
 /// observations.
 pub fn run_to_cli(inp: &RunInputs<'_>) -> Result<RunOutput, RunError> {
-    if inp.generation_profile == GenerationProfile::ObservedParquetV1 {
+    if inp.generation_profile == GenerationProfile::WepppyK10V1
+        && (inp.storm.is_some() || !matches!((inp.iopt, inp.prn_bytes), (5, None) | (6, Some(_))))
+    {
+        return Err(RunError::InvalidInput {
+            field: "generation_profile",
+            message: "wepppy_k10_v1 requires continuous or observed PRN input",
+        });
+    }
+    if inp.generation_profile.is_mapped() {
         return Err(RunError::InvalidInput {
             field: "generation_profile",
             message: "mapped input requires a resolved runspec",
@@ -594,7 +602,7 @@ pub(crate) fn run_to_cli_resolved(inp: &ResolvedRunInputs<'_>) -> Result<Generat
     // Seeds + burn (cligen.f:723-737).
     let mut bk7 = Cbk7State::default();
     let mut process = ProcessCounters::default();
-    bk7.burn_observed(inp.burn, &mut process);
+    bk7.burn_observed(inp.burn, inp.generation_profile.burns_k10(), &mut process);
     // Station intake: both declared syntaxes converge before RNG/state setup.
     let station = inp.station;
     let mut bk1 = Cbk1State::default();
@@ -759,9 +767,10 @@ pub(crate) fn run_to_cli_resolved(inp: &ResolvedRunInputs<'_>) -> Result<Generat
 
 fn process_qc_filter(profile: GenerationProfile, qc: QcFilter) -> Option<String> {
     match profile {
-        GenerationProfile::ObservedParquetV1 | GenerationProfile::Faithful5323 => {
-            Some(qc.provenance_name().to_owned())
-        }
+        GenerationProfile::ObservedParquetV1
+        | GenerationProfile::Faithful5323
+        | GenerationProfile::WepppyK10V1
+        | GenerationProfile::ObservedParquetWepppyK10V1 => Some(qc.provenance_name().to_owned()),
         GenerationProfile::FastBatchV0 => None,
     }
 }

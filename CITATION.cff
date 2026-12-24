@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "Cite cligen-rs with the archived version DOI or the exact commit used. Credit the original CLIGEN model separately."
 type: software
 title: "cligen-rs"
-version: "6.0.0"
+version: "6.0.1"
+date-released: 2026-12-24
 authors:
   - family-names: Lew
     given-names: Roger

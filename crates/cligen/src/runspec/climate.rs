@@ -120,7 +120,13 @@ impl EffectiveRunspecV2 {
             qc_policy: self.qc_filter,
             mode: self.mode,
             interpolation: self.interpolation,
-            rng_scheme: RngSchemeV1::CligenRandn5323,
+            rng_scheme: if self.generation_profile
+                == GenerationProfile::ObservedParquetWepppyK10V1.id()
+            {
+                RngSchemeV1::WepppyK10V1
+            } else {
+                RngSchemeV1::CligenRandn5323
+            },
             burn_per_stream: self.burn,
         }
     }
@@ -217,6 +223,7 @@ fn assemble(
     r: &mut DailyRow,
     index: usize,
     run_id: &str,
+    profile: &str,
     station_id: &str,
 ) -> Result<ClimateRowV2, RunspecError> {
     if (r.iyear, r.mo, r.jd)
@@ -232,7 +239,7 @@ fn assemble(
     let solar = day.solar.unwrap_or(r.radg.into());
     let fields = ClimateRowV1 {
         run_id: run_id.to_owned(),
-        generation_profile: GenerationProfile::ObservedParquetV1.id().into(),
+        generation_profile: profile.into(),
         station_parameter_set_sha256: station_id.to_owned(),
         sim_day_index: index as i32 + 1,
         year: r.iyear,
@@ -331,6 +338,7 @@ impl PreparedRun {
                     r,
                     i,
                     &id,
+                    &effective_runspec.generation_profile,
                     &self.station_provenance.parameter_set_sha256,
                 )
             })
@@ -360,7 +368,11 @@ impl PreparedRun {
             climate_header_sha256: sha256_hex(&json_bytes(&header)?),
         };
         let provenance = ArtifactProvenanceV2 {
-            provenance_schema_version: 2,
+            provenance_schema_version: if self.generation_profile.burns_k10() {
+                4
+            } else {
+                2
+            },
             producer: ProducerV1::cligen_rs(None),
             origin: ArtifactOriginV1::Generated,
             source_authority: SourceAuthorityV1::cligen_5_32_3(),
