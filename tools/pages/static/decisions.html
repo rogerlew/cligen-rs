@@ -9,14 +9,14 @@
   <div class="notice">
     <strong>24 December 2026 · Current position</strong>
     <p>
-      B3.1 remains the provisional reference. Changing the chance of rain after
-      a wet day improved the estimates, but the gain at 1 mm fell short of our
-      2% minimum.
-      <a href="#d11">See the latest decision</a>.
+      B3.5 is the new development baseline. We tested estimating monthly totals
+      separately from wet days. Totals improved, but at 1 mm the mean amount on
+      wet days was too low. The downloadable versions are unchanged.
+      <a href="#d13">See the latest decision</a>.
     </p>
   </div>
   <p>
-    All eleven decisions below were made on 24 December 2026. The first five
+    All thirteen decisions below were made on 24 December 2026. The first five
     entries reconstruct the sequence from the linked project records.
   </p>
   <article id="d01">
@@ -259,6 +259,42 @@
     </p>
     <a href="continuation.html"
       >Inspect the field errors and annual estimates</a
+    >
+  </article>
+  <article id="d12">
+    <a href="#d12">12 · B3.5 · Operator decision</a>
+    <h2>Adopt B3.5 for further development</h2>
+    <p>
+      The operator promoted B3.5 after reviewing the results in decision 11. Its
+      improvement at 1 mm was 1.916%, below our 2% minimum. The original test
+      result stands. The operator’s decision changes which model we build on and
+      supersedes decision 11 for development.
+    </p>
+    <p>
+      B3.5 uses PRISM and Daymet for rain after a wet day. Rain after a dry day
+      and all three wet-day amount statistics still use the B3.1 blend. B3.1
+      remains the reference for station grades. Neither release changes.
+    </p>
+    <a href="continuation.html">Review the B3.5 test</a>
+  </article>
+  <article id="d13">
+    <a href="#d13">13 · B3.6 · Development test failed</a>
+    <h2>Keep B3.5 while we investigate excess wet days</h2>
+    <p>
+      We divided monthly precipitation from PRISM and gridMET by the wet days
+      expected under B3.5. Monthly total error fell by about 30% above zero and
+      34% at 1 mm. At the higher threshold, however, the error in mean rain per
+      wet day rose by about 15%. That exceeded the 5% limit. The combined gain
+      of 1.12% also fell short of 2%.
+    </p>
+    <p>
+      Estimating standard deviation and skew without Daymet did not fix the
+      wet-day mean. The annual estimates also show why we report both absolute
+      error and bias. Above zero the estimates came closer to the gauges on
+      average in absolute terms, but the average overestimate grew slightly.
+    </p>
+    <a href="monthly.html"
+      >Compare monthly amounts, wet days and gauge measurements</a
     >
   </article>
 </main>
