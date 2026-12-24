@@ -104,8 +104,12 @@ jobs:
           mkdir -p target
           echo 'fn main() {}' > target/verify_link.rs
           rustc --print link-args --out-dir target target/verify_link.rs > target/linkage.txt
-          head -c 320 target/linkage.txt
-          echo
+          python - <<'PYTHON'
+          import re
+          from pathlib import Path
+          line = Path("target/linkage.txt").read_text()
+          print("Native linker", re.search(r'(?<!\S)"([^"]+)"', line).group(1))
+          PYTHON
           cargo test --workspace "$flag" --no-fail-fast
           cargo build --release "$flag" --bin cligen
           cargo test --release "$flag" --test runspec_cli
