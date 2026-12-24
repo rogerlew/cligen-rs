@@ -63,12 +63,12 @@ git ls-tree -rl HEAD | awk '{total+=$4}END{print total}'
   Read `build.yml`, `trusted-native.yml`, `docs/dev-infrastructure.md`,
   `docs/requirements/release-framework.md`, `release/source-distribution.md`,
   `tools/release_sidecars.py` and `release/README.md` at that same revision.
-- Moving CLIGEN affects `Cargo.toml`, `crates/cligen/src/provenance.rs` and
+- Retaining `rogerlew/cligen-rs` preserves the URLs in `Cargo.toml`,
+  `crates/cligen/src/provenance.rs` and
   `crates/cligen/schemas/provenance-v1.schema.json` (constant repository),
   `crates/cligen/src/stations/manifests.json` and
-  `crates/cligen/src/prism/distribution.json` (asset URLs). Require migration
-  tests for old provenance, downloads and hashes, existing citations, webhook
-  delivery and DOI continuity. Do not assume redirects preserve all clients.
+  `crates/cligen/src/prism/distribution.json` (asset URLs). Runner provisioning
+  on shared hardware leaves these identities and the Zenodo webhook intact.
 - The tree at `3d0980e` totals 375,482,983 Git blob bytes when counted by
   path. 141 LFS pointers refer to 351,480,588 bytes. [GitHub defaults to
   pointers in source archives](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-git-lfs-objects-in-archives-of-your-repository).

@@ -18,6 +18,8 @@ The current dispatch stops after scaffolding and review.
   release and governance reviews.
 - [x] 2026-12-24 02:21 UTC — Documented the feature inventory, reviewed
   runner and release decisions and corrected bootstrap and tag sequencing.
+- [x] 2026-12-24 02:26 UTC — Recorded the operator's 6.0.0 release target
+  and choice of separate runners on shared machines under unchanged ownership.
 - [ ] Bootstrap CI and merge the contributor and agent guidance.
 - [ ] Enforce protection, inspect a real PR and reconcile runner access.
 - [ ] Qualify capabilities, release metadata, source and native candidates.
@@ -39,8 +41,12 @@ next release. The current wepppy strict CLIGEN verifier recognizes only
   distribution and production defaults. Reuse Forest's verification steps.
   Use CLIGEN-specific metadata, thresholds and a single packaged role.
 - Start with hosted CI so protection never depends on unavailable hardware.
-  The approval count, ownership, author list, grant applicability, first tag
-  and public assets await the decisions in the package.
+  The approval count, author list, grant applicability and public assets
+  await the decisions in the package.
+- 2026-12-23 Pacific — Keep `rogerlew/cligen-rs` and its URLs. Share the
+  physical hosts with Forest using separate disposable CLIGEN runners.
+  Target `v6.0.0` for the first software release based on faithful-mode
+  parity with the pinned CLIGEN 5.32.3 reference.
 
 ## Outcomes & Retrospective
 
@@ -103,32 +109,46 @@ strategy or extra reviewer gates. Confirm [effective protection](https://docs.gi
 by readback and a PR that fails, is corrected, passes and merges. Never
 test deletion or force pushing against `main`.
 
-Keep both self-hosted routes off during bootstrap. For direct group sharing,
-first reconcile the ownership migration in the inventory with the operator.
-The organization owner must verify plan support and restrict selected
-repositories and exact workflow refs, retaining Forest's own allowlist.
-Allow only the approved organization repository's
-`.github/workflows/ci.yml@refs/heads/main` in `wepp-forest-main` and
-`.github/workflows/trusted-native.yml@refs/heads/main` in
-`wepp-forest-native` for CLIGEN. Do not register persistent repository
-runners. Use fresh single-job VMs without host mounts, shared caches,
-private network, signing or deployment credentials. Verify destruction on
-success, cancellation and failure.
+Keep public CI, PRs and release qualification on GitHub-hosted runners.
+Share the physical machines with Forest through separate CLIGEN runner
+registrations. Leave both Forest groups and their policies unchanged.
+[GitHub's security guidance](https://docs.github.com/en/actions/reference/security/secure-use)
+explains the risk of untrusted workflows on public repositories. A label
+or condition inside a PR-editable workflow cannot enforce host access.
 
-For routine Linux post-merge CI only, check the exact repository, push,
-protected `refs/heads/main` and repo variable `CLIGEN_MAIN_RUNNERS_READY`
-equal to `true` before selecting group `wepp-forest-main` and label
-`x86_64-unknown-linux-gnu`. Otherwise use hosted Linux. For optional
-native smoke tests require separate `CLIGEN_SELF_HOSTED_ENABLED=true`,
-fresh manual dispatch, current protected main SHA and a hosted authorization
-job verifying admin permission, actor equality and target allowlist.
-Recheck attempt one and actor equality before assignment. Fail closed
-on API failure, stale SHA, rerun, fork or unknown target. No credentials
-or publication in native jobs. Test denied decisions offline and inspect
-job routing and VM disposal on authorized runs. PRs and release qualification
-always stay hosted.
+Pending host approval, use a dedicated private Actions
+repository controlled by trusted administrators, with no public workflow
+able to schedule jobs there. Verify the private repository and access list
+before registration. Do not create a repository during scaffolding.
+Use a fresh, single-job registration and VM per build. Isolate workspaces,
+Cargo caches, credentials and network access from Forest and the host.
+No host mounts, private network services, signing keys or deployment tokens.
+Destroy the VM and reconcile registration on success, cancellation or failure.
+
+Start with an administrator dispatch in the private repository. A hosted
+job resolves the current protected `rogerlew/cligen-rs` main SHA, verifies
+a successful `cligen-required` run on that push and selects an allowed
+native target. Accept no user-supplied refs, commands or artifacts. Check
+out that SHA with read-only access and verify it before running locked
+tests and a release build. Reject API errors, unexpected actors, reruns,
+forks and stale revisions. Exercise those denials before enabling access.
+Record the source SHA, job ID, target and VM disposal. For routine Linux
+checks, poll protected main from the same trusted repository after the
+manual path passes. Keep this supplemental work independent of PR checks.
+If private scheduling or isolation is unavailable, retain hosted builds
+and record the outstanding runner condition.
 
 ### 3. Specify and rehearse a software release
+
+Set the workspace package version to `6.0.0` in `Cargo.toml` and update
+the local package entry in `Cargo.lock` without dependency upgrades before
+building release candidates. Match Cargo metadata, producer provenance,
+Parquet writer metadata, quality tool identity, sidecars, citation and
+Zenodo version to `6.0.0` and the release tag to `v6.0.0`. Preserve the
+5.32.3 model reference, all independent schema versions and defaults.
+Require all twelve faithful CLI goldens to pass unchanged. Limit the
+parity statement to the tested pinned reference. The separate wepppy
+K10 behavior remains outside that claim.
 
 Register `docs/specifications/SPEC-EXECUTABLE-METADATA.md` and schemas
 in `docs/specifications/README.md` before implementing the query or packager.
@@ -249,8 +269,9 @@ to defaults follows from a passing build.
 Compare current policy and check names to the saved readback before retry.
 Repair a broken check via PR. If locked out, an authorized administrator
 restores only the affected setting from the snapshot and records recovery.
-For unavailable hardware clear readiness, cancel queued jobs and start fresh
-hosted runs. Revoke group access and isolate compromised machines. Clean
+For unavailable hardware suspend private dispatch and polling, cancel jobs
+and remove outstanding CLIGEN registrations. Verify VM disposal and keep
+hosted checks running. Isolate compromised machines. Clean
 only disposable directories created by the job. Before retrying publication,
 reconcile the existing tag, release ID, asset hashes, webhook delivery and
 Zenodo record. Resume the same identity where possible. Never move a tag,
@@ -265,7 +286,7 @@ review findings, rights decisions and gate summaries in the package's
 
 ## Interfaces and Dependencies
 
-GitHub Actions and branch protection, organization group controls, Zenodo
+GitHub Actions and branch protection, isolated runner provisioning, Zenodo
 release ingestion, Git LFS, Cargo.lock and platform toolchains are external
 dependencies. Keep the executable contract independent of the runspec,
 climate provenance and downstream launcher. No new generation profile.
@@ -274,3 +295,7 @@ Revision 2026-12-23 — Created from operator direction, Forest main and
 the GitHub audit. Added executable discovery and wepppy validation scope.
 Review clarified how the scaffold reaches main and tied fresh native and
 offline evidence to the final metadata-complete release commit.
+
+Revision 2026-12-23 — Recorded the 6.0.0 software release target and scoped
+parity claim. Replaced the proposed organization transfer and group routing
+with separate registrations on the same physical machines.
