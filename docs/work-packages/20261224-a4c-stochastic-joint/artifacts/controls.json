@@ -1,0 +1,70 @@
+{
+  "binary_sha256": "9dbe725b74f69000608e58f602e034673af1acd9c99e95097d27f0d79599b719",
+  "cases": {
+    "original31": {
+      "parent": "294d3c6993f48511b9fe7954150b853f100a6ab5b3713cb618ce45a08c36c1f1",
+      "parent_sha256": "7e34bf1977241f5e33a1bd0c574b9a8e452dc9adfb21173aeb66d983f62a6b50",
+      "process_sha256": "e152cb4a8ec5fbfeb284f662e7616188d55750d2b429edce42f7f7abd54a22a6",
+      "protected_sha256": "2ec828ed513d0b527772f455f70fbaacc12e87d38f2572a25423f311d6bb84f6",
+      "case": [
+        "continuous",
+        1,
+        31,
+        null,
+        11322
+      ],
+      "warnings": [
+        "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 17).",
+        "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 18).",
+        "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+        "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 25).",
+        "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 26).",
+        "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 27)."
+      ]
+    },
+    "k10burn17": {
+      "parent": "86770ac80410dcd853a685fe6a2252cdf5626639a194d32dadae69da8b268766",
+      "parent_sha256": "b5d741eb97d2d172f15c0512ed85f823a03c6eb71d909aaedd4e974d7889ca9f",
+      "process_sha256": "c56dca5c178ee739392ea60050f0c64b1c1122b38c7e24b24f87fca8ac1663b9",
+      "protected_sha256": "dd3aef0ad098b9f74aea63f5025ab4e06dc220e54f3dcb47d6ec17b8033eecd1",
+      "case": [
+        "k10",
+        1,
+        4,
+        17,
+        1461
+      ],
+      "warnings": [
+        "*** ERROR *** Could not produce desired level of quality in parameter 7 random deviates (year 4)."
+      ]
+    },
+    "k10century": {
+      "parent": "9c33ac1d4b90ea3831ae0170ed7b89bfc944ecda473e05c9bcf90b72e179e0aa",
+      "parent_sha256": "fc06aa037ce3992346d673d53c929b87e0f78f94f111897ae6bc0767e5a718c1",
+      "process_sha256": "308c3573d6326f131e6cb70e886e2877a62228b9a7b2d18191b2a3b54095675c",
+      "protected_sha256": "fcf765503822e676168ae8adf044f47dba50d2e81a7f84f067186d39f7ecf7b4",
+      "case": [
+        "k10",
+        100,
+        1,
+        0,
+        365
+      ],
+      "warnings": []
+    },
+    "original400": {
+      "parent": "56678da3b39ca316ec786d2412c255aca72af60a87e9fbf51288c97d8ee2964a",
+      "parent_sha256": "f2af4c8a6ca12e3b5c11c7d1347a9d1002290ac40e8f133e7e392f693e97d20e",
+      "process_sha256": "0307939647b0e92acdac2998fcabdd380b162fb7a98ad5e3e938d6ee86252f25",
+      "protected_sha256": "bc059b2a3cbbfb492e990d9c4ad273b97603682d040a550b0dedaeeb9df07b48",
+      "case": [
+        "continuous",
+        400,
+        1,
+        null,
+        366
+      ],
+      "warnings": []
+    }
+  }
+}
