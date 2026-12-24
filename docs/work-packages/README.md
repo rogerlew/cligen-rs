@@ -30,6 +30,7 @@ Start from [templates/package.md](templates/package.md).
 | [20260709-par-monthlies-port](20260709-par-monthlies-port/package.md) | SCAFFOLDED |
 | [20260710-q1-quality-report](20260710-q1-quality-report/package.md) | EXECUTED-COMPLETE |
 | [20260710-q2-station-db](20260710-q2-station-db/package.md) | EXECUTED-COMPLETE |
+| [20261224-ghcn-headers](20261224-ghcn-headers/package.md) | EXECUTED-HOLD-PUBLICATION — 43 GHCN names corrected and verified offline. |
 | [20260710-q3-qc-filter-dissection](20260710-q3-qc-filter-dissection/package.md) | EXECUTED-COMPLETE |
 | [20260710-q4-fast-batch-adjudication](20260710-q4-fast-batch-adjudication/package.md) | EXECUTED-COMPLETE |
 | [20260710-changelog-history-doc](20260710-changelog-history-doc/package.md) | EXECUTED-COMPLETE |

@@ -41,7 +41,7 @@ intake, exactly as everywhere else. FSWEPP's `climNearest` is the
 historical role model for the location query, not behavioral
 authority.
 
-## Collections (manifest set, version 2026.07)
+## Collections (independently versioned)
 
 | Name | Catalog rows | Lineage |
 |---|---|---|
@@ -62,6 +62,12 @@ undisturbed and undeduplicated: distinct GHCN stations share rounded
 coordinates (63 exact latitude/longitude collisions) and names (158
 duplicate `desc` values); the deterministic tie-break below makes
 query results stable in their presence.
+
+The GHCN 2026.12 candidate restores 43 Australian labels to columns
+1–41 and leaves columns 42–49 blank, as in the rest of this export.
+One label ends in a digit, so a successful integer read cannot by itself
+establish header validity. Check this convention at collection build time.
+Other collections can have real numeric codes in these columns.
 
 ## Manifest (embedded, schema_version 1)
 

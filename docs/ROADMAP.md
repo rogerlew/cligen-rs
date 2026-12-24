@@ -16,6 +16,10 @@ axes. A revision of one does not imply a revision of another.
 
 ## Active queue
 
+**GHCN 2026.12 publication is on hold.** The [offline candidate](work-packages/20261224-ghcn-headers/package.md)
+corrects 43 international station labels. Confirm the data release path,
+then verify public sync before integrating its manifest.
+
 **Dedicated CLIGEN runners.** Keep activation off until the host owner
 demonstrates disposable VM isolation and single-job cleanup on the shared
 machines. Follow the [routing plan](exec-plans/20261223-ci-zenodo-governance.md#2-protect-main-and-qualify-trusted-execution).
