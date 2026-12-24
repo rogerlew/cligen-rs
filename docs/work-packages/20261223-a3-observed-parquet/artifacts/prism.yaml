@@ -7,7 +7,7 @@ observed:
   parquet: prism.prn.parquet
   source: prism_observed
   calendar: gregorian_v1
-  humidity: paired_vpd_v1
+  humidity: linear_vpd_v1
   columns:
     date: date
     precip_mm: "ppt(mm)"

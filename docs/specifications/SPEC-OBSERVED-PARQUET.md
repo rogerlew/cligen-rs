@@ -1,6 +1,6 @@
 # SPEC-OBSERVED-PARQUET — Mapped daily weather and humidity
 
-**Proposed revision 1 · A3 · 2026-12-23** · [Flow and examples](../observed-weather-flow.md) · [Work package](../work-packages/20261223-a3-observed-parquet/package.md)
+**Proposed revision 2 · A3 · 2026-12-23** · [Flow and examples](../observed-weather-flow.md) · [Work package](../work-packages/20261223-a3-observed-parquet/package.md)
 
 This is the prospective extension contract. No new identifier is accepted
 by the current runtime. [ADR-0001](../decisions/0001-source-code-authority-port.md)
@@ -99,11 +99,23 @@ values. Observational eligibility also requires the source mask. Only
 months and years with every date eligible count as complete observations.
 Generated weather diagnostics may use the full forcing axis with its mask.
 
-## Humidity methods
+## Daily humidity in cligen-rs
 
-Use binary64 and the liquid-water relation used for RH by
-[WEPP Forest phase.rs at 60885499](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/608854993029a02686af38d1c833045be8575bef/src/continuous/phase.rs).
-For Celsius T and Pa e define
+The v2 climate carries **one daily pair** for all hours of a day.
+The binding `observed.humidity` selects the input conversion. The
+output `humidity_method` tells WEPP Forest how to interpolate the pair.
+Record both independently. A reader needs no product-specific branches.
+
+| Input method | Required mapped roles | Output pair | Output method |
+|---|---|---|---|
+| `melodist_h4_v1` | `rhmin_pct`, `rhmax_pct` | Supplied RH extrema, % | `melodist_h4_v1` |
+| `daily_tdew_v1` | `tdew_c` | Derived RH extrema, % | `melodist_h4_v1` |
+| `daily_vp_v1` | `vp_pa` | Derived RH extrema, % | `melodist_h4_v1` |
+| `linear_vpd_v1` | `vpdmin_pa`, `vpdmax_pa` | Supplied VPD extrema, Pa | `linear_vpd_v1` |
+
+Use binary64 and the liquid-water saturation pressure relation used
+for RH by [WEPP Forest phase.rs at 60885499](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/608854993029a02686af38d1c833045be8575bef/src/continuous/phase.rs).
+For Celsius T and pressure e in Pa define
 
 ```text
 E(T)  = 611 exp(17.3 T / (237.3 + T))
@@ -111,42 +123,41 @@ L(e)  = ln(e / 611)
 TD(e) = 237.3 L(e) / (17.3 - L(e))
 ```
 
-Use pinned libm. Require T > −237.3 °C for this relation, positive e,
-L < 17.3 and finite intermediates and results. The daily TD has no
-Tmin floor. Let a = Tmin, b = Tmax and m = (a + b)/2.
+Use pinned libm. Require T > −237.3 °C for E, positive pressure for TD,
+L < 17.3 and finite intermediates and results. Define a = Tmin,
+b = Tmax and m = (a + b)/2. The scalar `tdew_c` in the v1 prefix remains
+available for text projection and existing melt physics.
 
-| `humidity` | Required roles | Derivation |
-|---|---|---|
-| `daily_tdew_v1` | `tdew_c` | Preferred for wepppy Daymet. Copy the supplied value exactly after declared unit conversion to TD, TDmin and TDmax. No VP round trip, clipping, comparison or repair. |
-| `daily_vp_v1` | `vp_pa` | Explicit alternative for Daymet VP. Set all three values to TD(VP). |
-| `melodist_h4_v1` | `rhmin_pct`, `rhmax_pct` | Preferred for [gridMET](https://www.climatologylab.org/gridmet.html). Require 0 < RHmin ≤ RHmax ≤ 100. Set cold and warm RH fractions c = RHmax / 100 and w = RHmin / 100. |
-| `paired_vpd_v1` | `vpdmin_pa`, `vpdmax_pa` | For [PRISM daily observations](https://prism.nacse.org/documents/PRISM_datasets.pdf), require 0 ≤ VPDmin ≤ VPDmax. Set c = 1 − VPDmin/E(a), w = 1 − VPDmax/E(b). Require both in (0,1]. Pairing deficit extrema with temperature extrema is an explicit approximation. Keep the orientation even when c < w. |
+**[gridMET](https://www.climatologylab.org/gridmet.html).** Preserve
+0 < RHmin ≤ RHmax ≤ 100 after unit conversion. Use
+TD(E(m) × (RHmin + RHmax)/200) for the scalar.
 
-For the last two methods, use the [MELODIST H4 relationship,
-Förster et al. 2016, §3.3.2, equation 9](https://gmd.copernicus.org/articles/9/2315/2016/gmd-9-2315-2016.pdf).
-The PRISM endpoint construction, midpoint summary and degenerate
-case below are contract choices. They are not additional observations.
-
-```text
-r(T) = c + (w - c) (T - a) / (b - a)
-e(T) = r(T) E(T)
-D(T) = TD(e(T))
-```
-
-For b = a use constant r = (c + w)/2. Otherwise evaluate over [a,b].
-Set daily `tdew_c` to D(m), a representative value for scalar consumers.
-TDmin and TDmax are the **modeled bounds** of D over that interval.
-Test both endpoints. When w < c also test the unique interior maximum
-if the derivative of log e changes from positive to negative.
+**[Daymet](https://daymet.ornl.gov/single-pixel-tool-guide).** Prefer
+wepppy's supplied daily dew point. Preserve it exactly in `tdew_c`
+after declared unit conversion and set vp = E(tdew_c). With an explicit
+VP mapping instead, use the positive supplied VP and set the scalar
+to TD(vp). Do not compare the two sources or apply a Tmin floor.
+Assume constant daily vapor pressure to estimate the two RH extrema.
 
 ```text
-d ln e / dT = (w - c) / ((b - a) r(T)) + 17.3 × 237.3 / (237.3 + T)²
+RHmax_raw = 100 × vp / E(a)
+RHmin_raw = 100 × vp / E(b)
+RHmax     = min(100, RHmax_raw)
+RHmin     = min(100, RHmin_raw)
 ```
 
-For b > a this derivative is strictly decreasing. A bracketed root can
-be bisected until no representable midpoint remains. No interior minimum
-exists. Bounds describe the continuous model, independent of the particular
-24 hourly temperatures. Never substitute sorted bounds for c and w.
+The saturation limit is a proposed physical bound on **derived RH**
+only. A daily mean vapor pressure can exceed saturation at the coldest
+hour. Count rows where vp exceeds E(a) and E(b) separately in provenance.
+Require positive results. For a = b the two results coincide. Constant
+vp is an assumption for deriving endpoints. H4 between those endpoints
+generally gives varying hourly vapor pressure.
+
+**[PRISM observed](https://prism.nacse.org/documents/PRISM_datasets.pdf).**
+Preserve 0 ≤ VPDmin ≤ VPDmax, converting hPa to Pa once. Do not
+convert the pair to RH. For the scalar use TD(E(m) − (VPDmin + VPDmax)/2).
+Reject nonpositive pressure at the scalar conversion. The hourly
+consumer independently checks the actual temperatures it uses.
 
 ## Generation and artifact contract
 
@@ -167,18 +178,18 @@ precision and TD semantics above, then append in order
 
 | Field | Arrow type | Units and meaning |
 |---|---|---|
-| `tdew_min_c` | Float64 required | degree_Celsius, TDmin |
-| `tdew_max_c` | Float64 required | degree_Celsius, TDmax |
-| `humidity_method` | UTF8 required | 1, selected method ID |
-| `rh_at_tmin_fraction` | Float64 nullable | 1, c |
-| `rh_at_tmax_fraction` | Float64 nullable | 1, w |
+| `humidity_method` | UTF8 required | 1, hourly method ID |
+| `rhmin_pct` | Float64 nullable | %, minimum daily relative humidity |
+| `rhmax_pct` | Float64 nullable | %, maximum daily relative humidity |
+| `vpdmin_pa` | Float64 nullable | Pa, minimum daily vapor pressure deficit |
+| `vpdmax_pa` | Float64 nullable | Pa, maximum daily vapor pressure deficit |
 | `source_observed` | Boolean required | 1, calendar mask |
 
-RH fields are both present for H4 and paired VPD, both null for constant
-TD. Method and profile are constant per file. Require TDmin ≤ TD ≤ TDmax
-within declared numerical roundoff. Keep v1 date, identity, Arrow metadata,
-row group and staging rules. Declare version 2 in footer and Arrow schema.
-Readers must reject unknown versions and contradictory fields.
+The selected pair must be complete and ordered on every row. Both
+columns of the inactive pair must be null. Reject mixed, missing or
+contradictory representations. Method and profile are constant per file.
+Keep v1 date, identity, Arrow metadata, row group and staging rules.
+Declare version 2 in footer and Arrow schema. Reject unknown versions.
 
 The text companion uses the frozen 13 columns, projecting the assembled
 values through the existing f32 formatting boundary. Use scalar `tdew_c`.
@@ -187,7 +198,7 @@ Never silently substitute text or v1 for humidity-aware output.
 
 Extend [provenance](SPEC-PROVENANCE.md) to version 2 for this profile
 only. Bind the exact input hash and schema, lexical path, source,
-calendar, humidity method, normalized role/name/unit triples in the table
+calendar, input conversion, output method, normalized role/name/unit triples in the table
 order and generated-field choices into effective runspec identity. Retain
 station and generator lineage, RNG scheme and burn, QC, actual dates,
 mask counts, mixed numeric origin and artifact versions. Keep text
@@ -196,15 +207,39 @@ into enabled quality reports and identify text rounding in diagnostics.
 Stage and validate before publication. On handled failure remove staging
 files and preserve prior destinations.
 
-## Downstream acceptance boundary
+## Hourly reconstruction in wepp-forest-rs
 
-For a future WEPP reader, compute hourly RH at the existing model air
-temperature by bounding the fractional position in [a,b] to [0,1] and
-evaluating r. Use the actual hourly temperature in E for conversion to
-hourly TD. For constant methods pass through daily TD. Preserve the
-phase solver's saturation cap independently of any daily input convention.
-The first phase experiment uses hourly humidity only for Harder–Pomeroy.
-Keep the scalar TD for melt and the existing RST threshold logic.
-No calibration, precipitation multiplier or snow setting belongs to this
-profile. Later WEPP support requires its own explicit input selection,
-version checks and paired verification.
+Use WEPP's existing hourly air temperature T_h in °C. Define a common
+position f = (T_h − a)/(b − a) bounded to [0,1]. If a = b use f = 0.5
+as an explicit midpoint convention. If the hourly clock smooths T_h
+outside the daily range, bound only f and use the actual T_h in E.
+
+**RH pair.** Use [MELODIST H4, Förster et al. 2016, §3.3.2,
+equation 9](https://gmd.copernicus.org/articles/9/2315/2016/gmd-9-2315-2016.pdf).
+The cold endpoint receives maximum RH.
+
+```text
+RH_h = RHmax + f × (RHmin − RHmax)
+e_h  = E(T_h) × RH_h / 100
+```
+
+**VPD pair.** The cold endpoint receives minimum deficit. Interpolate
+deficit in Pa first, then subtract it from hourly saturation pressure.
+
+```text
+VPD_h = VPDmin + f × (VPDmax − VPDmin)
+e_h   = E(T_h) − VPD_h
+RH_h  = 100 × e_h / E(T_h)
+```
+
+This PRISM assumption pairs extrema with temperature, without observed
+times of occurrence. Interpolating endpoint RH yields a different e_h.
+Reject nonfinite or nonpositive e_h with date, hour and forcing values.
+Never substitute a different humidity method or invented dry-air floor.
+
+For either method, feed RH_h to the phase psychrometrics or supply
+TD(e_h) to its dew-point interface. Preserve saturation handling. The
+first experiment changes only humidity for hourly Harder–Pomeroy.
+Keep scalar TD for melt and the existing RST logic. No calibration,
+precipitation multiplier or snow setting belongs to this profile.
+WEPP support requires its own explicit selection and paired verification.

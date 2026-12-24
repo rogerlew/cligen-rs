@@ -41,15 +41,17 @@ including an unused gridMET `tdew(degc)`, have no influence on weather.
 | Input and complete example | Humidity authority | Interpretation |
 |---|---|---|
 | [gridMET](work-packages/20261223-a3-observed-parquet/artifacts/gridmet.yaml) | RHmin and RHmax, % | Preferred MELODIST H4 candidate. One gridMET archive uses `pr(mm/day)`, another uses `pr(mm)`. Change only the mapping for that field. |
-| [Daymet](work-packages/20261223-a3-observed-parquet/artifacts/daymet.yaml) | Supplied daily dew point in °C | Pass through unchanged to daily TD, TDmin and TDmax. A file with vapor pressure can explicitly select conversion from Pa. |
-| [PRISM observed](work-packages/20261223-a3-observed-parquet/artifacts/prism.yaml) | VPDmin and VPDmax, hPa mapped to Pa | A declared pairing assumption estimates humidity at the two temperature extremes. This is separate from station localization using PRISM normals. |
+| [Daymet](work-packages/20261223-a3-observed-parquet/artifacts/daymet.yaml) | Supplied daily dew point in °C | Preserve daily TD. Derive RH extrema from constant daily vapor pressure for H4. A VP mapping is also available. |
+| [PRISM observed](work-packages/20261223-a3-observed-parquet/artifacts/prism.yaml) | VPDmin and VPDmax, hPa mapped to Pa | WEPP interpolates VPD with hourly air temperature and subtracts it from saturation vapor pressure. This is separate from station localization using PRISM normals. |
 
 **Daymet is producer-authoritative.** Map `tdew_c: "tdew(degc)"` even
-when VP is present. The Blackwood interpolated file needs only this
-humidity field. Omit both wind bindings for that file so CLIGEN generates
-wind. To use daily vapor pressure instead, select `humidity: daily_vp_v1`
+when VP is present. The Blackwood layout needs only this humidity field.
+The inspected archive also has seven reversed Tmin/Tmax rows that
+require producer attention before use. Omit both wind bindings for
+that file so CLIGEN generates wind. To use daily vapor pressure instead, select `humidity: daily_vp_v1`
 and **replace** the dew-point binding with `vp_pa: "vp(Pa)"`. Neither
-method clips to Tmin or attempts to undo upstream processing.
+method clips to Tmin or attempts to undo upstream processing. The
+proposed contract caps derived RH at 100% and records saturation counts.
 
 **Units are a producer declaration.** For example, if an archive holds
 already converted PRN units under older headings, the producer can use
@@ -62,12 +64,13 @@ tmin_c: {column: "tmin(degc)", unit: degF}
 tmax_c: {column: "tmax(degc)", unit: degF}
 ```
 
-**Why retain more than two temperatures?** H4 varies RH with air
-temperature. A warm afternoon can have a lower dew point than a cold
-morning, and peak dew point can occur between them. The v2 climate
-retains the humidity drivers as well as TDmin and TDmax. Interpolating
-the sorted temperatures would lose that information. Text-only consumers
-receive a single daily estimate and cannot claim an H4 run.
+**What WEPP reads.** Each daily row carries one complete pair.
+For `melodist_h4_v1`, interpolate from `rhmax_pct` at Tmin to
+`rhmin_pct` at Tmax. For `linear_vpd_v1`, interpolate from
+`vpdmin_pa` at Tmin to `vpdmax_pa` at Tmax. WEPP uses its own hourly
+temperature for both. The scalar dew point remains available for melt
+and the text projection. Text alone cannot reproduce either method.
+See the [hourly equations](specifications/SPEC-OBSERVED-PARQUET.md#hourly-reconstruction-in-wepp-forest-rs).
 
 A3 ends at the cligen-rs file boundary and an independent reader test.
 Both application integrations, site fitting and any change to production

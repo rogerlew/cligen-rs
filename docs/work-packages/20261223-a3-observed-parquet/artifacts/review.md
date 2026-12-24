@@ -39,11 +39,22 @@ The script pins hashes and validates example bindings, dates and finite
 mapped columns against two tracked wepppy files and optionally a third
 local file. Calendar mask counts apply the stated padding assumption.
 They do not establish the history of individual values. PRISM was checked
-for mapping syntax and units only. Synthetic Decimal vectors use direct
-maximization independent of the proposed derivative algorithm. For the
-first H4 row the endpoint dew points are −5.6723 and −6.7230 °C while
-the maximum is −3.9024 °C. This is why the v2 contract retains RH as
-well as extrema.
+for mapping syntax and units only. The Blackwood file verifies column compatibility only.
+Seven rows fail the required Tmin ≤ Tmax preflight, beginning on
+1980-01-17 with −3.9300566321 °C and −4.1272721930 °C respectively.
+The reader must reject the file and leave correction to its producer.
+The receipt lists all seven rows. Among the other 16,795 rows,
+722 supplied daily dew points exceed Tmin. This motivates the
+proposed 100% bound on derived RH while preserving the supplied TD.
+The tracked Daymet file has 12 such rows among 365.
+
+**Revision 2 numerical check.** Synthetic Decimal vectors exercise the
+daily pairs and the two hourly paths independently of generator code.
+Daymet examples use Tmin 0 °C and Tmax 10 °C. At 5 °C between those
+bounds a PRISM VPD pair of 150 and 400 Pa gives 275 Pa deficit and
+598.1369525813 Pa actual pressure. Interpolating the two endpoint RH
+values instead would yield 623.9696072008 Pa. The example also
+rejects zero pressure and checks the equal-temperature convention.
 
 Baseline `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`
 and `cargo test` passed (226 passed, 10 ignored, zero failed). There

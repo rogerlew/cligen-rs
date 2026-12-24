@@ -13,6 +13,8 @@ The present dispatch covers design and scaffolding only.
 - [x] 2026-12-23 16:40 PST — inspected both producer and consumer seams.
 - [x] 2026-12-23 16:49 PST — recorded proposed contract, examples,
   archive preflight, independent numerical vectors and baseline gates.
+- [x] 2026-12-23 17:06 PST — corrected the v2 contract to daily RH
+  or VPD pairs and verified the two interpolation paths independently.
 - [ ] Freeze implementation fixtures and machine schemas.
 - [ ] Implement input resolution and the observed generation seam.
 - [ ] Publish v2, verify readback, record review and disposition.
@@ -21,15 +23,19 @@ The present dispatch covers design and scaffolding only.
 
 The A1 Parquet surface is output only. Existing inputs use ordinary
 filenames and pandas physical index columns. Some Daymet files have
-no VP. H4 can produce an interior dew-point maximum. See the
+no VP. The archived Blackwood series contains seven reversed air
+temperature ranges. PRISM must interpolate VPD before recovering
+actual pressure. See the
 [review and transcripts](../work-packages/20261223-a3-observed-parquet/artifacts/review.md).
 
 ## Decision Log
 
 Use typed YAML bindings and accept existing Parquet names alongside
 `.prn.parquet`. Trust supplied Daymet dew point. Keep VP conversion
-explicit. Put humidity conversion in cligen-rs and hourly timing in
-WEPP. Keep the frozen PRN input, text column count and v1 writer intact.
+explicit. Derive Daymet RH extrema at constant daily VP in cligen-rs.
+Preserve gridMET RH and PRISM VPD extrema. WEPP owns the hourly H4
+or VPD interpolation at its own temperature. Keep the frozen PRN input,
+text column count and v1 writer intact.
 A3 has no authority to ship code in either adjacent application.
 
 ## Outcomes & Retrospective
@@ -88,7 +94,9 @@ cargo run --bin cligen -- run "$out/inp.yaml"
 /workdir/wepppy/.venv/bin/python -B -c 'import sys, pyarrow.parquet as pq
 t = pq.read_table(sys.argv[1])
 assert t.num_rows == 366
-assert {"tdew_min_c", "tdew_max_c", "rh_at_tmin_fraction", "rh_at_tmax_fraction"} <= set(t.column_names)' "$out/gridmet.cli.parquet"
+assert set(t["humidity_method"].to_pylist()) == {"melodist_h4_v1"}
+assert all(t[k].null_count == 0 for k in ("rhmin_pct", "rhmax_pct"))
+assert all(t[k].null_count == t.num_rows for k in ("vpdmin_pa", "vpdmax_pa"))' "$out/gridmet.cli.parquet"
 ```
 
 ## Validation and Acceptance
@@ -120,3 +128,7 @@ climate schema revisions are independent of the station model.
 
 Revision 2026-12-23 — initial plan with explicit column mapping,
 producer-authoritative Daymet TD and the observed input boundary.
+
+Revision 2, 2026-12-23 — operator clarified the output quantities.
+Use RH extrema for H4 and VPD extrema for the deficit path. Keep
+daily dew point for scalar consumers only.

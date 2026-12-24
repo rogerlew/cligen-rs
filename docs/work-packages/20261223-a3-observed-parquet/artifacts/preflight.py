@@ -20,7 +20,7 @@ def example(name):
     return yaml.safe_load((HERE / f"{name}.yaml").read_text())["observed"]
 
 
-def check(path, spec, digest, first, last, expected):
+def check(path, spec, digest, first, last, expected, reversed_count=0):
     assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
     table = pq.ParquetFile(path).read()
     bindings = spec["columns"]
@@ -50,53 +50,77 @@ def check(path, spec, digest, first, last, expected):
     if masked:
         print("Excluded December 31 from observed counts", *masked)
 
+    lo, hi = (table[bindings[key]].to_pylist() for key in ("tmin_c", "tmax_c"))
+    bad = [i for i in range(len(lo)) if lo[i] > hi[i]]
+    assert len(bad) == reversed_count
+    for i in bad:
+        print("Reject", dates[i].as_py().date(), "Tmin > Tmax", lo[i], hi[i])
+    if spec["humidity"] == "daily_tdew_v1":
+        dew = table[bindings["tdew_c"]].to_pylist()
+        valid = [(a, b, t) for a, b, t in zip(lo, hi, dew, strict=True) if a <= b]
+        print(
+            "Ordered days / TD above Tmin / TD above Tmax",
+            len(valid),
+            sum(t > a for a, b, t in valid),
+            sum(t > b for a, b, t in valid),
+        )
+    else:
+        assert spec["humidity"] == "melodist_h4_v1"
+        low, high = (
+            table[bindings[key]].to_pylist() for key in ("rhmin_pct", "rhmax_pct")
+        )
+        assert all(0 < x <= y <= 100 for x, y in zip(low, high, strict=True))
+
+
+def es(t):
+    return 611 * (D("17.3") * t / (D("237.3") + t)).exp()
+
+
+def at_hour(kind, a, b, low, high, t):
+    f = D("0.5") if a == b else min(D(1), max(D(0), (t - a) / (b - a)))
+    if kind == "RH":
+        rh = (1 - f) * high + f * low
+        return rh, es(t) * rh / 100
+    assert kind == "VPD"
+    deficit = (1 - f) * low + f * high
+    actual = es(t) - deficit
+    if actual <= 0:
+        raise ValueError("nonpositive vapor pressure")
+    return deficit, actual
+
 
 def vectors():
-    # Independent high precision extrema by direct maximization, no derivative.
     getcontext().prec = 50
-    A, B = D("17.3"), D("237.3")
-
-    def es(t):
-        return 611 * (A * t / (B + t)).exp()
-
-    def td(e):
-        z = (e / 611).ln()
-        return B * z / (A - z)
-
-    print("method TD(a) TD(b) scalar TDmin TDmax in degrees C")
-    for method, a, b, x, y in [
-        ("H4", -5, 10, 30, 95),
-        ("H4", -4, -4, 50, 90),
-        ("H4", 0, 8, 100, 100),
-        ("VPD_Pa", 0, 10, 150, 200),
+    for name, a, b, vp in [
+        ("TD -5 C", 0, 10, es(D(-5))),
+        ("TD +2 C", 0, 10, es(D(2))),
+        ("VP 500 Pa", 0, 10, D(500)),
     ]:
-        a, b, x, y = map(D, (a, b, x, y))
-        if method == "H4":
-            c, w = y / 100, x / 100
-        else:
-            c, w = 1 - x / es(a), 1 - y / es(b)
-
-        def dew(t, a=a, b=b, c=c, w=w):
-            rh = (c + w) / 2 if a == b else c + (w - c) * (t - a) / (b - a)
-            return td(es(t) * rh)
-
-        left, right = a, b
-        for _ in range(150):
-            l = (2 * left + right) / 3
-            r = (left + 2 * right) / 3
-            if dew(l) < dew(r):
-                left = l
-            else:
-                right = r
-        extremes = dew(a), dew(b)
-        values = (
-            *extremes,
-            dew((a + b) / 2),
-            min(extremes),
-            max(*extremes, dew((left + right) / 2)),
-        )
-        print(method, *(f"{v:.10f}" for v in values))
-    print("VP_500_Pa", f"{td(D(500)):.10f}")
+        rhmin, rhmax = [min(D(100), 100 * vp / es(D(t))) for t in (b, a)]
+        assert 0 < rhmin <= rhmax <= 100
+        print("Daymet", name, "RHmin / RHmax (%)", f"{rhmin:.10f}", f"{rhmax:.10f}")
+    print("pair Tmin Tmax min max T_hour -> RH (%) or VPD (Pa), actual pressure (Pa)")
+    for kind, a, b, x, y, temps in [
+        ("RH", 0, 10, 30, 90, [-1, 0, 5, 10, 11]),
+        ("RH", -4, -4, 50, 90, [-4]),
+        ("VPD", 0, 10, 150, 400, [0, 5, 10]),
+        ("VPD", 0, 0, 150, 400, [0]),
+    ]:
+        for t in temps:
+            local, pressure = at_hour(kind, *map(D, (a, b, x, y, t)))
+            print(kind, a, b, x, y, t, "->", f"{local:.10f}", f"{pressure:.10f}")
+    # Guard against accidentally interpolating endpoint RH for PRISM.
+    _, p = at_hour("VPD", *map(D, (0, 10, 150, 400, 5)))
+    assert p == es(D(5)) - 275
+    other = es(D(5)) * (2 - 150 / es(D(0)) - 400 / es(D(10))) / 2
+    assert p != other
+    print("Endpoint RH interpolation would give", f"{other:.10f}", "Pa")
+    try:
+        at_hour("VPD", *map(D, (0, 10, 611, 700, 0)))
+    except ValueError as exc:
+        print("Reject VPD 611 Pa at 0 C", exc)
+    else:
+        raise AssertionError("zero vapor pressure accepted")
 
 
 if __name__ == "__main__":
@@ -129,8 +153,10 @@ if __name__ == "__main__":
             1980,
             2025,
             (16802, 16790, 12),
+            reversed_count=7,
         )
     prism = example("prism")
+    assert prism["humidity"] == "linear_vpd_v1"
     for k in ["min", "max"]:
         assert prism["columns"][f"vpd{k}_pa"] == {
             "column": f"vpd{k}(hPa)",

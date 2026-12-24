@@ -9,8 +9,8 @@ Status: `SCAFFOLDED` · Date: 2026-12-23 · Evidence mode: Mixed
 
 Let `cligen run inp.yaml` produce an observed climate directly from
 a mapped daily Parquet series. Preserve the supplied weather at source
-precision, synthesize the storm once and deliver TDmin, TDmax and enough
-information to reconstruct hourly humidity on WEPP Forest's clock.
+precision, synthesize the storm once and deliver RHmin/RHmax for MELODIST H4
+or VPDmin/VPDmax for hourly vapor pressure on WEPP Forest's clock.
 Make archived wepppy files usable without a mandatory rewrite.
 
 ## Scope and authority
@@ -50,8 +50,8 @@ reporting. No scientific promotion follows from file interoperability.
    staging, overwrite and failure cleanup. Keep unmapped generation
    and the legacy route unchanged.
 4. **Verify the boundary.** Run the CLI and independent readback.
-   Reconstruct H4 at hourly test temperatures using only v2. Report
-   first differences, source retention and text rounding, masks,
+   Reconstruct H4 and linear VPD at hourly test temperatures using only v2.
+   Report first differences, source retention and text rounding, masks,
    quality and reproducibility. Publish usage and migration notes.
    Update the registry, catalog and roadmap at disposition.
 
@@ -70,7 +70,7 @@ months or years. Count padded dates separately from usable forcing.
 | Ordinary Daymet and synthetic PRISM | 2021-01-01 to 2022-01-01 | 365 / 365 / 0 | No leap day or year-end loss |
 | Producer-padded Daymet | 2020-01-01 to 2021-01-01 | 366 / 365 / 1 | Keep supplied Dec 31 forcing, exclude it from observed counts |
 | Raw official Daymet leap year | same leap window | 366 expected / 365 / 1 | Reject incomplete forcing without shifting Feb 29 |
-| Optional archival Daymet layout | 1980-01-01 to 2026-01-01 | 16802 / 16790 / 12 under padded convention | No VP or wind columns required for direct TD |
+| Optional archival Daymet layout | 1980-01-01 to 2026-01-01 | 16802 / 16790 / 12 under padded convention | Validate mappings, reject seven reversed temperature ranges |
 
 Use `gregorian_v1` or `wepppy_daymet_padded_v1` as specified.
 [Official Daymet](../../specifications/SPEC-A10-CORPUS.md#daymet-calendar-contract)
@@ -110,10 +110,11 @@ cargo crap --workspace --lcov target/lcov.info --exclude 'tests/**' --fail-above
   weather. Distinct mappings and bytes retain distinct lineage.
 - Prove exact canonical source retention, including sub-PRN wet amounts,
   dry days and unchanged supplied Daymet TD with conflicting unused VP.
-  Test equal temperatures, saturation, cold dry air, reversed dew-point
-  endpoints, an interior maximum, nonpositive vapor pressure, VPD
-  conversion and impossible pairs. Require agreement to the published
-  precision of the independent [vectors](artifacts/preflight.txt).
+  Test derived Daymet RH against constant VP, saturation counts, cold
+  dry air, equal temperatures and exact gridMET RH retention. Verify
+  PRISM hPa conversion, midpoint VPD subtraction and rejection of
+  nonpositive hourly vapor pressure. Reject incomplete or mixed pairs.
+  Require agreement to the published precision of the independent [vectors](artifacts/preflight.txt).
 - Read output with arrow-rs and a second implementation. Check schema,
   dates, masks, projection, conditioning, humidity reconstruction and
   lineage. Changing humidity alone must leave generated storm fields
