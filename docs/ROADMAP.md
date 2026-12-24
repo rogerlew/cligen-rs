@@ -60,11 +60,12 @@ found that matching monthly depth still left excessive wet-day mean errors.
 [B3.4](work-packages/20261224-us-2027-b34/artifacts/results.md)
 found opposite effects of removing Daymet at the two thresholds. Leaving
 gridMET out improved rain after wet days at both thresholds but worsened
-rain after dry days above zero. Keep B3.1 provisional. The next bounded
-precipitation test would omit gridMET only from P(W/W), holding dates
-and other station fields fixed. Check implied wet frequency and daily
-depth under the existing safeguards before considering a change. These
-development results cannot establish independent accuracy.
+rain after dry days above zero. [B3.5](work-packages/20261224-us-2027-b35/artifacts/results.md)
+then omitted gridMET only from P(W/W). Combined error fell 4.88% above
+zero and 1.92% at ≥1 mm. The second gain missed the required 2%.
+Preserve B3.1 and the frozen safeguards. Repeated development comparisons
+cannot establish independent accuracy. Prioritize qualified independent
+point evidence before making an accuracy claim.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
