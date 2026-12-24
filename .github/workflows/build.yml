@@ -1,0 +1,138 @@
+name: Native qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: ['build/**', 'release/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUSTUP_TOOLCHAIN: 1.92.0
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      digest: ${{ steps.pack.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - run: |
+          python -m venv target/cff
+          target/cff/bin/pip install cffconvert==2.0.0
+          target/cff/bin/cffconvert --validate
+          python -m pip install jsonschema==4.25.1
+          python -m unittest discover -s tools
+          cargo package --locked --list
+      - id: pack
+        run: |
+          python tools/source_bundle.py target/source
+          echo "digest=$(sha256sum target/source/*.tar.gz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: source
+          path: target/source/
+          if-no-files-found: error
+
+  qualify:
+    needs: source
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2025, macos-26]
+        mode: [native, offline]
+        include:
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+          - os: windows-2025
+            target: x86_64-pc-windows-msvc
+          - os: macos-26
+            target: aarch64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      TARGET: ${{ matrix.target }}
+      MODE: ${{ matrix.mode }}
+      SOURCE_SHA: ${{ needs.source.outputs.digest }}
+    steps:
+      - if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: source
+          path: target/source
+      - run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          python -m pip install jsonschema==4.25.1
+          python -c 'import hashlib,os,pathlib,sys; sys.exit(hashlib.file_digest(next(pathlib.Path("target/source").glob("*.tar.gz")).open("rb"), "sha256").hexdigest() != os.environ["SOURCE_SHA"])'
+      - name: Test and build the selected source
+        run: |
+          root="$PWD"
+          flag=--locked
+          if [[ "$MODE" == offline ]]; then
+            tar -xzf target/source/*.tar.gz
+            cd source
+            export CARGO_HOME="$RUNNER_TEMP/empty-cargo"
+            mkdir "$CARGO_HOME"
+            flag=--frozen
+          fi
+          cargo test --workspace "$flag" --no-fail-fast
+          cargo build --release "$flag" --bin cligen
+          binary=target/release/cligen
+          if [[ "$RUNNER_OS" == Windows ]]; then binary+=.exe; fi
+          if [[ "$MODE" == offline ]]; then binary="source/$binary"; fi
+          cd "$root"
+          python tools/release.py target/source candidate --run-id "$GITHUB_RUN_ID" candidate "$binary" "$TARGET"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.mode }}-${{ matrix.target }}
+          path: candidate/
+          if-no-files-found: error
+
+  rehearse:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: target/inputs
+      - run: |
+          python -m pip install jsonschema==4.25.1
+          python tools/release.py target/inputs/source target/rehearsal --run-id "$GITHUB_RUN_ID" distribute target/inputs
+          cd target/rehearsal
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rehearsal
+          path: target/rehearsal/
+          if-no-files-found: error
