@@ -36,12 +36,36 @@ def notebook(page, base, path):
     page.wait_for_selector("#body a")
     assert "2,617" in page.locator("#stats").inner_text()
     assert page.locator("#dots circle").count() == 2617
+    assert page.evaluate("[-21,-20,-5,0,5,20,21].map(annualBand)") == [
+        "low",
+        "lower",
+        "lower",
+        "mid",
+        "higher",
+        "higher",
+        "high",
+    ]
+    counts = page.locator("#bands strong")
+    assert counts.all_text_contents() == ["2", "96", "1,560", "838", "121"]
+    assert page.locator("#bands li").evaluate_all(
+        """items => {
+          const colors = items.map(item => getComputedStyle(item, "::before").backgroundColor);
+          return new Set(colors).size === 5 && items.every((item, i) =>
+            getComputedStyle(document.querySelector("#dots ." + item.className)).fill === colors[i]);
+        }"""
+    )
+    page.check("#tight")
+    assert counts.all_text_contents() == ["2", "66", "1,454", "739", "96"]
+    page.uncheck("#tight")
     audit(page, "daymet")
     page.select_option("#metric", "2")
     assert "30,672" in page.locator("#stats").inner_text()
     page.select_option("#month", "11")
+    assert counts.all_text_contents() == ["2", "96", "1,560", "838", "121"]
     page.select_option("#region", "west")
+    assert counts.all_text_contents() == ["1", "47", "151", "265", "106"]
     page.check("#tight")
+    assert counts.all_text_contents() == ["1", "23", "113", "206", "87"]
     page.locator("#plot button:enabled").first.click()
     assert page.locator("#body tr").count() > 0
     page.click("#reset")
@@ -122,7 +146,20 @@ def notebook(page, base, path):
     page.goto(base + "daymet.html")
     page.locator("a[href='balance.html']").first.click()
     page.wait_for_selector("#fields tr")
-    page.goto(base + "releases.html")
+    page.goto(base + "#guide")
+    page.click('.article a[href="observations.html"]')
+    assert (
+        page.locator('nav [aria-current="location"]').get_attribute("href")
+        == "./#guide"
+    )
+    assert page.locator("main table").first.locator("tbody tr").evaluate_all(
+        "rows => rows.map(row => [...row.cells].slice(1).map(cell => cell.textContent))"
+    ) == [["249", "2,581"], ["248", "2,535"], ["288", "3,073"], ["41", "485"]]
+    audit(page, "observations")
+    page.click('a[href="releases.html#weights"]')
+    assert page.locator("#masses tbody tr").evaluate_all(
+        "rows => rows.map(row => Array.from(row.querySelectorAll('td'), td => parseFloat(td.textContent)))"
+    ) == [[25, 25, 50], [37.5, 12.5, 50], [75, 25, 0], [25, 25, 50], [100, 0, 0]]
     audit(page, "versions")
     for link in page.locator("a[download]").all():
         with page.expect_download() as download:

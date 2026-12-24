@@ -18,6 +18,14 @@ PRISM/gridMET midpoint, equal station weight, strict absolute relative gap
 over 20% and pair difference at most 5% of midpoint. For monthly sensitivity
 pair eligible months at both thresholds. Never use the midpoint as truth.
 
+Link observations.html from the guide. Describe matched point coverage,
+error scales and geographic aggregation, distinguishing the local fit
+diagnostic from the agreement grade. Show the source masses by release
+and field on releases.html. In the Daymet annual map use five bands.
+The two intermediate bands include both endpoints at 5% and 20% in
+absolute value. Display counts for the active region and pair filter.
+Preserve the original histogram bins and the strict >20% investigation rule.
+
 ## Prospective B5b experiment
 
 B3.2 removes Daymet before precipitation eligibility and calculation for

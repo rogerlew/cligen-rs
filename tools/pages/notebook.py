@@ -91,12 +91,15 @@ def notebook(catalog, packages=None):
         ("balance", "Monthly precipitation constraint"),
         ("persistence", "Rain after wet and dry days"),
         ("continuation", "Changing rain after a wet day"),
+        ("observations", "Observations and fit errors"),
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
     ]:
         name = page + ".html"
         active = "daymet.html" if page in investigations else name
-        current = "location" if page in investigations else "page"
+        if page == "observations":
+            active = "./#guide"
+        current = "page" if active == name else "location"
         nav = header.replace(
             f'href="{active}"', f'aria-current="{current}" href="{active}"'
         )

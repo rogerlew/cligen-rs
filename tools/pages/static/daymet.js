@@ -1,3 +1,11 @@
+function annualBand(gap) {
+  if (gap < -20) return "low";
+  if (gap <= -5) return "lower";
+  if (gap < 5) return "mid";
+  if (gap <= 20) return "higher";
+  return "high";
+}
+
 async function loadStudy() {
   const [keys, sets] = await read("daymet.json", document.body.dataset.study);
   const catalog = await read("catalog.json", document.body.dataset.catalog);
@@ -47,12 +55,18 @@ async function loadStudy() {
       shown.push({
         ...index.get(key),
         annual: {
-          grade: gap > 20 ? "high" : gap < -20 ? "low" : "mid",
+          grade: annualBand(gap),
           label: name + " · " + state + " · " + sign(gap, 1) + "%",
         },
       });
     });
     drawMap(shown, "annual");
+    for (const band of $("bands").children) {
+      const count = document.querySelectorAll(
+        "#dots ." + band.className,
+      ).length;
+      band.querySelector("strong").textContent = fmt(count, 0);
+    }
     const k = +$("metric").value,
       annual = k === 0;
     raw = $("units").value === "raw";

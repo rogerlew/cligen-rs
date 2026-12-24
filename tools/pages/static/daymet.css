@@ -210,14 +210,43 @@ aside {
 .reading {
   max-width: 78ch;
 }
-#dots .glow {
-  --color: #a94513;
+.inquiry .glow {
+  --color: #963700;
 }
-#dots .ghigh {
-  --color: #036756;
+.inquiry .glower {
+  --color: #e98a3e;
 }
-#dots .gmid {
-  --color: #9caeae;
+.inquiry .gmid {
+  --color: #b5c2c5;
+}
+.inquiry .ghigher {
+  --color: #46ac90;
+}
+.inquiry .ghigh {
+  --color: #005440;
+}
+#bands {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  gap: 8px 18px;
+  font-size: 0.9rem;
+}
+#bands li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#bands li::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background: var(--color);
+  border-radius: 50%;
+}
+#bands strong {
+  font-variant-numeric: tabular-nums;
 }
 #plot button {
   overflow: visible;
