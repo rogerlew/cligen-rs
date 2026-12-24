@@ -55,6 +55,12 @@ by 12.0% at ≥1 mm. [Both tests failed](work-packages/20261224-us-2027-b5a-b6/a
 Keep the threshold and safeguards fixed. Update the chronological decision
 log with evidence and limitations for every future station revision.
 
+The [B3.3 investigation](work-packages/20261224-us-2027-b33/artifacts/results.md)
+found that matching monthly depth still left excessive wet-day mean errors.
+Keep B3.1 provisional. If precipitation development resumes, examine why
+rain persists too often after wet days before adjusting amounts. The
+development sample cannot establish independent accuracy.
+
 | Stage | Work | Exit evidence |
 |---|---|---|
 | **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage the two verified bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, both station links and old project replay. Keep the provisional snapshots opt-in. |
