@@ -1,0 +1,14 @@
+{
+  "mm1": {
+    "B36_gain_points": 1.1228420971787445,
+    "additional_gain_points": 26.925266708716514,
+    "better_than_B36_blocks": 41,
+    "vs_B36_gain": 0.2723102815635061
+  },
+  "positive": {
+    "B36_gain_points": 3.789170288818655,
+    "additional_gain_points": 2.0072765230383465,
+    "better_than_B36_blocks": 28,
+    "vs_B36_gain": 0.020863311636164616
+  }
+}
