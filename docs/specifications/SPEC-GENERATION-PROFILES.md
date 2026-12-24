@@ -1,6 +1,6 @@
 # SPEC-GENERATION-PROFILES — Declared Generator Behavior Profiles
 
-Status: active (rev 4; A1 distinguishes canonical structured profile IDs from
+Status: active (rev 5 adds observed Parquet, rev 4; A1 distinguishes canonical structured profile IDs from
 legacy command-marker spelling; rev 3 adds the `qc_filter` policy knob under
 ADR-0002; v1 design draft linked below)
 Surface: the `generation_profile` and `qc_filter` selectors in a rev-1
@@ -23,12 +23,13 @@ values are:
 |---|---|---|
 | `faithful_5_32_3` | Default source-authority port. | Existing legacy-compatible header behavior is preserved for golden byte identity. |
 | `fast_batch_v0` | Experimental, non-faithful four-lane monthly uniform-batch producer. | The writer appends `--generation-profile fast-batch-v0` to the CLI header command line. |
+| `observed_parquet_v1` | [One mapped observed file](SPEC-OBSERVED-PARQUET.md), source RANDN storm engine and selectable QC. | Always append `--generation-profile observed-parquet-v1` and emit climate v2. |
 
 Unknown values fail closed at YAML parsing. A profile can never be selected
 implicitly by host, build target, or environment variable.
 
 SPEC-PROVENANCE uses the runspec enum values exactly
-(`faithful_5_32_3`, `fast_batch_v0`) as canonical structured identifiers. The
+(`faithful_5_32_3`, `fast_batch_v0`, `observed_parquet_v1`) as canonical structured identifiers. The
 hyphenated `fast-batch-v0` text in `--generation-profile fast-batch-v0` is a
 legacy-compatible command marker only; it is not a second profile identity.
 

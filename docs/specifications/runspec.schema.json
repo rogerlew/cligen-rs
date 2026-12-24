@@ -355,6 +355,13 @@
             "required": [
               "parquet"
             ]
+          },
+          "rng": {
+            "properties": {
+              "burn": {
+                "maximum": 99999
+              }
+            }
           }
         }
       },

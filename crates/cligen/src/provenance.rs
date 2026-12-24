@@ -625,7 +625,7 @@ impl Error for ProvenanceError {
 
 fn validate_envelope(value: &ArtifactProvenanceV1) -> Result<(), ProvenanceError> {
     validate_constants(value)?;
-    validate_station(&value.station, &value.effective_runspec)?;
+    validate_station(&value.station, &value.effective_runspec.station)?;
     validate_generation(&value.generation, &value.effective_runspec)?;
     value.effective_runspec.validate()?;
     validate_observed(value)?;
@@ -680,11 +680,11 @@ fn validate_constants(value: &ArtifactProvenanceV1) -> Result<(), ProvenanceErro
     )
 }
 
-fn validate_station(
+pub(crate) fn validate_station(
     station: &StationProvenanceV1,
-    runspec: &EffectiveRunspecV1,
+    runspec: &EffectiveStationV1,
 ) -> Result<(), ProvenanceError> {
-    validate_station_schema(&station.input_schema, runspec.station.selector)?;
+    validate_station_schema(&station.input_schema, runspec.selector)?;
     validate_hash("station.input_sha256", &station.input_sha256)?;
     validate_hash(
         "station.parameter_set_sha256",
@@ -706,7 +706,7 @@ fn validate_station(
             "revision 1 path-only intake requires explicit unreported status",
         ));
     }
-    if runspec.station.selector == StationSelectorV1::LegacyPar
+    if runspec.selector == StationSelectorV1::LegacyPar
         && station.legacy_source_sha256 != station.input_sha256
     {
         return Err(invalid(
@@ -717,7 +717,7 @@ fn validate_station(
     require_hash_value(
         "station.input_sha256",
         &station.input_sha256,
-        &runspec.station.input_sha256,
+        &runspec.input_sha256,
     )
 }
 
@@ -797,7 +797,7 @@ fn validate_effective_runspec(value: &EffectiveRunspecV1) -> Result<(), Provenan
     validate_mode_fields(value)
 }
 
-fn validate_output(value: &EffectiveOutputV1) -> Result<(), ProvenanceError> {
+pub(crate) fn validate_output(value: &EffectiveOutputV1) -> Result<(), ProvenanceError> {
     validate_lexical_path(
         "effective_runspec.output.cli_lexical_path",
         &value.cli_lexical_path,
@@ -1346,7 +1346,7 @@ fn validate_positive_f64(path: &str, value: f64) -> Result<(), ProvenanceError> 
     Ok(())
 }
 
-fn validate_lexical_path(path: &str, value: &str) -> Result<(), ProvenanceError> {
+pub(crate) fn validate_lexical_path(path: &str, value: &str) -> Result<(), ProvenanceError> {
     if value.is_empty()
         || value
             .chars()
@@ -1360,7 +1360,7 @@ fn validate_lexical_path(path: &str, value: &str) -> Result<(), ProvenanceError>
     Ok(())
 }
 
-fn validate_hash(path: &str, value: &str) -> Result<(), ProvenanceError> {
+pub(crate) fn validate_hash(path: &str, value: &str) -> Result<(), ProvenanceError> {
     if value.len() != 64
         || !value
             .bytes()

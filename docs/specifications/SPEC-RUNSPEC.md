@@ -1,6 +1,6 @@
 # SPEC-RUNSPEC — The `inp.yaml` Run Specification and `cligen` CLI Surface
 
-Status: active (rev 7 — A1 adds optional `output.parquet`, mandatory text
+Status: active (rev 8 adds opt-in mapped weather, rev 7 — A1 adds optional `output.parquet`, mandatory text
 provenance, and the portable canonical-effective-runspec contract; rev 6 — A4a adds exactly-one `station.par` or
 `station.document`, with the station-document version independent of this
 runspec revision; rev 5 — `qc_filter: faithful | off` accepted
@@ -91,7 +91,7 @@ simulation:                     # block optional for observed and the
                                 # storm modes: REJECTED (the storm date
                                 #   carries the year)
   years: 31                     # continuous: required (legacy -y)
-                                # observed: optional, default 100 — a
+                                # PRN only: optional, default 100 — a
                                 #   CAP on year loops; the run ends at
                                 #   the earlier of the cap or the stop
                                 #   protocol (§Year plan)
@@ -162,6 +162,14 @@ output:
                                 # .cli.parquet climate destinations.
 ```
 
+## Mapped observed selection
+
+For `observed_parquet_v1` apply [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md)
+to the entire observed block, year resolution, echo, quality and publication.
+The input must be exactly one prepared daily file. Both climate destinations
+are required. Validation checks the complete mapped source before generation.
+The PRN year defaults and stop conditions below apply only to `observed.prn`.
+
 ## Field invariants (normative; JSON Schema plus semantic validation)
 
 | Field | Type / domain |
@@ -169,12 +177,12 @@ output:
 | `cligen_runspec` | integer, exactly 1 in this revision |
 | `station.par`, `station.document` | exactly one non-empty string path; syntax selected explicitly, never by extension |
 | `observed.prn`, `output.cli` | non-empty string paths |
-| `output.parquet` | optional non-empty string path ending in `.cli.parquet`; distinct/non-aliasing from text, companions, and reserved staging paths (semantic filesystem check); rejected in storm modes |
+| `output.parquet` | required for mapped weather, otherwise optional non-empty string path ending in `.cli.parquet`; distinct/non-aliasing from text, companions, and reserved staging paths (semantic filesystem check); rejected in storm modes |
 | `mode`, `simulation.interpolation` | closed enums as listed |
 | `simulation.begin_year` | integer 1–99,999 where accepted |
 | `simulation.years` | integer ≥ 1 whose final year is ≤ 99,999 |
-| `rng.burn` | integer 0–2,147,483,647 (faithful signed-32-bit control/header domain) |
-| `generation_profile` | closed enum: `faithful_5_32_3` (default) or the explicitly labeled extension `fast_batch_v0` (SPEC-GENERATION-PROFILES) |
+| `rng.burn` | integer 0–99,999 for mapped weather, otherwise 0–2,147,483,647 |
+| `generation_profile` | closed enum: `faithful_5_32_3` (default), `fast_batch_v0` or `observed_parquet_v1` (SPEC-GENERATION-PROFILES) |
 | `qc_filter` | closed enum: `faithful` (default) or `off` (rev 5); rejected under `generation_profile: fast_batch_v0` |
 | `*.date` | month 1..12, day valid for the month under the **source's** calendar rules for the mode; storm year −9,999..99,999 (legacy `i5`) |
 | `amount_in`, `duration_h`, `max_intensity_in_per_h` | finite f32-convertible input, > 0 |
@@ -203,7 +211,8 @@ and the `output.quality` opt-out (SPEC-QUALITY-REPORT) **as of rev 4**
 | Mode | `iyear` source | Year count | Leap rule |
 |---|---|---|---|
 | continuous | `simulation.begin_year` — a **year index**, not a calendar year | `simulation.years`, exact | Gregorian test applied to the index (`wxr_gen:3770-3772`): index 4 is leap |
-| observed | `simulation.begin_year`, defaulting to the observed record's first year (`initial_year`, columns 11-15 of the first record — SPEC-OBSERVED-INPUT rev 2; the read does not consume the record) | `simulation.years` (default 100) as a **cap**; the run ends at the earlier of the cap or the stop protocol — mid-year on hard EOF, after the completed year on the sentinel-triggered `q_gen_started` stop | Gregorian on the (calendar) year |
+| observed Parquet | First date in the input | All complete years, explicit choices must agree | Gregorian with declared source mask |
+| observed PRN | `simulation.begin_year`, defaulting to the observed record's first year (`initial_year`, columns 11-15 of the first record — SPEC-OBSERVED-INPUT rev 2; the read does not consume the record) | `simulation.years` (default 100) as a **cap**; the run ends at the earlier of the cap or the stop protocol — mid-year on hard EOF, after the completed year on the sentinel-triggered `q_gen_started` stop | Gregorian on the (calendar) year |
 | single_storm / design_storm | `single_storm.date.year` / `design_storm.date.year` — the date's year **is** `ibyear`/`iyear` (`cligen.f:3384-3419`); `simulation.begin_year`/`years` are rejected | exactly one generation pass | the source's **distinct iopt-4/7 `nt` test** (`wxr_gen:3758-3763` — note its `.and.` where the daily rule has `.and..not.`), transcribed, not the Gregorian rule |
 
 ## Header echo (`.cli` byte surface)
@@ -215,7 +224,8 @@ order, lexical path spellings, omissions, and trailing whitespace.
 This is **output surface, not input emulation**:
 
 - `output.command_echo` (optional string) is emitted verbatim in that
-  header field.
+  header field before profile and QC markers. For A3 the canonical echo
+  substitutes `--observed-parquet=<path>` for `-O<prn>`.
 - When omitted, the implementation renders a canonical echo from the
   lexical runspec fields (order: `-rN`, the station selector, `-O<prn>`,
   `-o<cli>`, `-t<mode>`, `-I<n>`, each only when non-default). The
@@ -231,7 +241,7 @@ This is **output surface, not input emulation**:
   its legacy-compatible bytes.
 
 The legacy header also echoes `numyr` as `-1` for storm modes and
-`100` for defaulted observed runs — the faithful writer reproduces
+`100` for defaulted PRN runs — the faithful writer reproduces
 the *legacy-visible* values, not the schema's resolved ones (the
 resolved values are provenance surface).
 
@@ -254,7 +264,7 @@ rules, resolve paths against the base directory, **open and parse the
 declared inputs** (`.par` via SPEC-PAR or modern JSON via
 SPEC-STATION-DOCUMENT, `.prn` via
 SPEC-OBSERVED-INPUT — including the observed `initial_year`
-derivation), and resolve effective defaults. `validate` performs no
+derivation, or the mapped Parquet series via SPEC-OBSERVED-PARQUET), and resolve effective defaults. `validate` performs no
 generation and never creates, truncates, or stats the output path —
 output-collision checking is deliberately excluded so validation is
 deterministic across workspaces. `run` additionally enforces the

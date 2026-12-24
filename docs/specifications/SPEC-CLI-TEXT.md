@@ -9,7 +9,10 @@ generator state.
 `reference/cligen532/cligen.f:3055-3056,3175-3176,3722-3754,965-966`
 defines the faithful bytes. `crate::output` implements its formats through the
 pinned Fortran formatter. The 12 golden files remain the acceptance authority.
-A1 does not add bytes to this format.
+A1 does not add bytes to this format. The [A3 projection](SPEC-OBSERVED-PARQUET.md#text-and-quality)
+retains these 13 fields, projects assembled weather to f32, and uses the
+effective geometry, exact span and explicit profile echo. A3 rejects
+format overflow even with quality disabled.
 
 The header is an owned typed projection of the values used by the faithful
 writer: version/mode flags, exact padded station identity, location,

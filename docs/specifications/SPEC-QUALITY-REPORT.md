@@ -1,6 +1,6 @@
 # SPEC-QUALITY-REPORT — Machine-Readable Climate Quality Report
 
-Status: active (rev 8 — A5a advances only `metrics_version = 3`, adding
+Status: active (rev 9 adds envelope 3 for mapped weather, rev 8 — A5a advances only `metrics_version = 3`, adding
 complete-period monthly/annual dispersion and dependence, R1mm
 precipitation structure, corrected event-descriptor semantics, and explicit
 winter air-temperature proxies; the report envelope remains version 2. Rev 7 — A1 adds independent `quality_report_schema_version =
@@ -29,6 +29,16 @@ estimator pins)
 Surface: the `<output>.quality.json` sidecar emitted with every
 generated `.cli`, the `cligen quality <file.cli> --par <file.par>`
 standalone subcommand, and the metric definitions both share.
+
+## Mapped weather exception
+
+[Envelope 3, metrics 3](quality-report-s3-m3.schema.json) applies only to
+`observed_parquet_v1`. It embeds text [provenance 2](provenance-v2.schema.json),
+retains observed passthrough and run counters, and uses the same metrics on
+all printed forcing days. Masked dates remain in forcing diagnostics.
+Only fully observed periods qualify for observational analyses.
+Post-hoc reports retain envelope 2. Compare shared metrics after removing
+run-only surfaces and accounting for the different envelope version.
 
 ## Purpose
 

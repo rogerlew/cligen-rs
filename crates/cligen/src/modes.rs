@@ -257,38 +257,92 @@ pub fn day_gen(
     st: &mut GenState,
     rows: &mut Vec<DailyRow>,
 ) -> Result<DayGenExit, PrnError> {
+    day_gen_from(
+        nbt,
+        iyear,
+        timpkd,
+        ss,
+        itype,
+        ntd1,
+        ntd_in,
+        &mut ObservedCursor::Prn(prn),
+        st,
+        rows,
+    )
+}
+
+enum ObservedCursor<'a> {
+    Prn(Option<&'a mut PrnReader>),
+    Mapped(std::slice::Iter<'a, crate::observed_parquet::Weather>),
+}
+
+impl ObservedCursor<'_> {
+    fn assign(&mut self, st: &mut GenState) -> Result<bool, PrnError> {
+        let prn = match self {
+            Self::Prn(prn) => prn,
+            Self::Mapped(days) => {
+                // Complete, contiguous years were validated before initialization.
+                let weather = days.next().ok_or(PrnError::MissingStream)?;
+                let [rain, high, low] = weather.storm;
+                st.bk5.r[(st.bk3.ida - 1) as usize] = rain;
+                st.bk7.tmxg = high;
+                st.bk7.tmng = low;
+                return Ok(true);
+            }
+        };
+        // moveto = 225 armed before the read; EOF keeps it
+        // (cligen.f:3070-3074, the 5.323 fix).
+        let reader = prn.as_deref_mut().ok_or(PrnError::MissingStream)?;
+        match reader.next()? {
+            None => {
+                return Ok(false);
+            }
+            Some(day) => {
+                if day.irida == 9999 || day.itmxg == 9999 {
+                    st.daygen.q_gen_started = true;
+                }
+                if day.irida == 9999 {
+                    st.bk7.nsim = 1;
+                }
+                if day.itmxg == 9999 || day.itmng == 9999 {
+                    st.bk7.msim = 1;
+                }
+                st.bk5.r[(st.bk3.ida - 1) as usize] = (day.irida as f32) * 0.01;
+                st.bk7.tmxg = day.itmxg as f32;
+                st.bk7.tmng = day.itmng as f32;
+            }
+        }
+
+        Ok(true)
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn day_gen_from(
+    nbt: i32,
+    iyear: i32,
+    timpkd: &[f32; 13],
+    ss: &SingleStormParams,
+    itype: i32,
+    ntd1: i32,
+    ntd_in: i32,
+    source: &mut ObservedCursor<'_>,
+    st: &mut GenState,
+    rows: &mut Vec<DailyRow>,
+) -> Result<DayGenExit, PrnError> {
     let mut ntd = ntd_in;
     // cligen.f:3064
     if st.bk4.iopt == 4 || st.bk4.iopt == 7 {
         ntd = ntd1;
     }
-    let mut prn = prn;
+
     st.bk3.ida = nbt; // cligen.f:3065
     loop {
         if st.bk4.iopt == 6 {
             st.bk7.msim = 0;
             st.bk7.nsim = 0;
-            // moveto = 225 armed before the read; EOF keeps it
-            // (cligen.f:3070-3074, the 5.323 fix).
-            let reader = prn.as_deref_mut().ok_or(PrnError::MissingStream)?;
-            match reader.next()? {
-                None => {
-                    return Ok(DayGenExit::Stop);
-                }
-                Some(day) => {
-                    if day.irida == 9999 || day.itmxg == 9999 {
-                        st.daygen.q_gen_started = true;
-                    }
-                    if day.irida == 9999 {
-                        st.bk7.nsim = 1;
-                    }
-                    if day.itmxg == 9999 || day.itmng == 9999 {
-                        st.bk7.msim = 1;
-                    }
-                    st.bk5.r[(st.bk3.ida - 1) as usize] = (day.irida as f32) * 0.01;
-                    st.bk7.tmxg = day.itmxg as f32;
-                    st.bk7.tmng = day.itmng as f32;
-                }
+            if !source.assign(st)? {
+                return Ok(DayGenExit::Stop);
             }
         }
         // L1 IF (cligen.f:3086) — the EOF path returned above, so
@@ -464,10 +518,15 @@ pub(crate) struct ResolvedRunInputs<'a> {
     pub(crate) begin_year: Option<i32>,
     pub(crate) years: Option<i32>,
     pub(crate) station: &'a crate::station::FixedMonthly5323,
-    pub(crate) prn_bytes: Option<&'a [u8]>,
+    pub(crate) observed: ObservedSource<'a>,
     pub(crate) storm: Option<crate::storm::SingleStormParams>,
     pub(crate) version: f32,
     pub(crate) command_echo: &'a str,
+}
+
+pub(crate) enum ObservedSource<'a> {
+    Prn(Option<&'a [u8]>),
+    Mapped(&'a [crate::observed_parquet::Weather]),
 }
 
 /// Run the declared profile: main-program assembly (burn → station → option
@@ -476,6 +535,12 @@ pub(crate) struct ResolvedRunInputs<'a> {
 /// (`cligen.f:965-966`). Returns the `.cli` bytes and run-only process
 /// observations.
 pub fn run_to_cli(inp: &RunInputs<'_>) -> Result<RunOutput, RunError> {
+    if inp.generation_profile == GenerationProfile::ObservedParquetV1 {
+        return Err(RunError::InvalidInput {
+            field: "generation_profile",
+            message: "mapped input requires a resolved runspec",
+        });
+    }
     if inp.generation_profile == GenerationProfile::FastBatchV0 && inp.qc_filter == QcFilter::Off {
         return Err(RunError::InvalidInput {
             field: "qc_filter",
@@ -513,7 +578,7 @@ pub fn run_to_cli(inp: &RunInputs<'_>) -> Result<RunOutput, RunError> {
         begin_year: inp.begin_year,
         years: inp.years,
         station: par.fixed_monthly(),
-        prn_bytes: inp.prn_bytes,
+        observed: ObservedSource::Prn(inp.prn_bytes),
         storm: inp.storm,
         version: inp.version,
         command_echo: &command_echo,
@@ -545,13 +610,17 @@ pub(crate) fn run_to_cli_resolved(inp: &ResolvedRunInputs<'_>) -> Result<Generat
     };
     // usr_opt's observed pieces: open the stream, read ioyr
     // (cligen.f:3557-3574).
-    let mut prn = match inp.prn_bytes {
-        Some(bytes) => Some(PrnReader::new(bytes).map_err(RunError::Prn)?),
-        None => None,
+    let mut prn = match inp.observed {
+        ObservedSource::Prn(Some(bytes)) => Some(PrnReader::new(bytes).map_err(RunError::Prn)?),
+        _ => None,
     };
     let ioyr = match &prn {
         Some(reader) => reader.initial_year().map_err(RunError::Prn)?,
         None => 0,
+    };
+    let mut cursor = match inp.observed {
+        ObservedSource::Prn(_) => ObservedCursor::Prn(prn.as_mut()),
+        ObservedSource::Mapped(days) => ObservedCursor::Mapped(days.iter()),
     };
     // sing_stm option resolution (typed intake; legacy -1 sentinels).
     let ss_out = crate::storm::sing_stm(
@@ -637,7 +706,7 @@ pub(crate) fn run_to_cli_resolved(inp: &ResolvedRunInputs<'_>) -> Result<Generat
             ntd = 366;
         }
         st.ccl1.zero_year();
-        let exit = day_gen(
+        let exit = day_gen_from(
             nbt,
             iyear,
             &out.timpkd,
@@ -645,7 +714,7 @@ pub(crate) fn run_to_cli_resolved(inp: &ResolvedRunInputs<'_>) -> Result<Generat
             out.itype,
             ntd1,
             ntd,
-            prn.as_mut(),
+            &mut cursor,
             &mut st,
             &mut rows,
         )
@@ -666,6 +735,19 @@ pub(crate) fn run_to_cli_resolved(inp: &ResolvedRunInputs<'_>) -> Result<Generat
         iyear += 1;
     }
     Ok(GeneratedRun {
+        #[cfg(test)]
+        final_seeds: [
+            st.bk7.k1.0,
+            st.bk7.k2.0,
+            st.bk7.k3.0,
+            st.bk7.k4.0,
+            st.bk7.k5.0,
+            st.bk7.k6.0,
+            st.bk7.k7.0,
+            st.bk7.k8.0,
+            st.bk7.k9.0,
+            st.bk7.k10.0,
+        ],
         header,
         rows,
         termination,
@@ -677,7 +759,9 @@ pub(crate) fn run_to_cli_resolved(inp: &ResolvedRunInputs<'_>) -> Result<Generat
 
 fn process_qc_filter(profile: GenerationProfile, qc: QcFilter) -> Option<String> {
     match profile {
-        GenerationProfile::Faithful5323 => Some(qc.provenance_name().to_owned()),
+        GenerationProfile::ObservedParquetV1 | GenerationProfile::Faithful5323 => {
+            Some(qc.provenance_name().to_owned())
+        }
         GenerationProfile::FastBatchV0 => None,
     }
 }
@@ -703,6 +787,8 @@ pub(crate) enum RunTermination {
 /// second generation pass.
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct GeneratedRun {
+    #[cfg(test)]
+    pub(crate) final_seeds: [[i32; 4]; 10],
     pub(crate) header: Option<crate::output::LegacyCliHeader>,
     pub(crate) rows: Vec<DailyRow>,
     pub(crate) termination: RunTermination,
@@ -766,7 +852,7 @@ mod generated_run_tests {
             begin_year: (iopt == 5).then_some(1),
             years: (iopt == 5).then_some(1),
             station: par.fixed_monthly(),
-            prn_bytes: prn_bytes.as_deref(),
+            observed: ObservedSource::Prn(prn_bytes.as_deref()),
             storm: None,
             version: 5.3230,
             command_echo: "typed-stream-test",

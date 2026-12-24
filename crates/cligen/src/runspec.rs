@@ -4,6 +4,9 @@
 //! runspec paths at the `(document, base_dir)` boundary and passes complete,
 //! already-open bytes to the faithful `RunInputs` seam.
 
+mod climate;
+mod publication;
+pub use climate::*;
 use std::fmt;
 use std::fs::{self, File, OpenOptions};
 use std::io::Write;
@@ -13,10 +16,12 @@ use serde::Deserialize;
 use unicode_casefold::UnicodeCaseFold as _;
 use unicode_normalization::UnicodeNormalization as _;
 
+use crate::modes::ObservedSource;
 use crate::modes::{
     run_to_cli_resolved, GeneratedRun, ResolvedRunInputs, RunError, RunTermination,
 };
 use crate::observed::{PrnError, PrnReader};
+use crate::observed_parquet::{self, Mapping, Selection, Series};
 use crate::par::{ParError, ParFile};
 use crate::parquet_output::{self, ParquetArtifactV1, ParquetOutputError};
 use crate::profile::{GenerationProfile, QcFilter};
@@ -211,11 +216,60 @@ pub struct RngSpec {
 }
 
 /// Observed-series input selection.
-#[derive(Debug, Clone, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Clone)]
 pub struct ObservedSpec {
-    #[serde(default, deserialize_with = "deserialize_present_string")]
     pub prn: Option<String>,
+    pub mapping: Option<Mapping>,
+}
+impl<'de> Deserialize<'de> for ObservedSpec {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        // Value retains scalar types and rejects duplicate keys before the role map.
+        let value = serde_yaml::Value::deserialize(d)?;
+        if !value.is_mapping() {
+            return Err(serde::de::Error::custom("expected an observed mapping"));
+        }
+        if value.get("prn").is_some() {
+            #[derive(Deserialize)]
+            #[serde(deny_unknown_fields)]
+            struct Legacy {
+                prn: String,
+            }
+            let legacy: Legacy = serde_yaml::from_value(value).map_err(serde::de::Error::custom)?;
+            Ok(Self {
+                prn: Some(legacy.prn),
+                mapping: None,
+            })
+        } else {
+            // Untagged Serde structs otherwise also accept positional sequences.
+            let location = &value["location"];
+            if !((location.is_mapping() && location.get("latitude_deg").is_some())
+                || location.as_str() == Some("station"))
+            {
+                return Err(serde::de::Error::custom(
+                    "expected station or named target coordinates",
+                ));
+            }
+            let columns = value["columns"]
+                .as_mapping()
+                .ok_or_else(|| serde::de::Error::custom("expected a role mapping"))?;
+            if columns.iter().any(|(role, binding)| {
+                !matches!(role, serde_yaml::Value::String(_))
+                    || !matches!(
+                        binding,
+                        serde_yaml::Value::Mapping(_) | serde_yaml::Value::String(_)
+                    )
+            }) {
+                return Err(serde::de::Error::custom(
+                    "expected a named role and column string or mapping",
+                ));
+            }
+            let mapping = serde_yaml::from_value(value).map_err(serde::de::Error::custom)?;
+            Ok(Self {
+                prn: None,
+                mapping: Some(mapping),
+            })
+        }
+    }
 }
 
 /// A source-calendar date used by a storm mode.
@@ -262,8 +316,7 @@ pub struct DesignStormSpec {
 pub struct OutputSpec {
     #[serde(default, deserialize_with = "deserialize_present_string")]
     pub cli: Option<String>,
-    /// Optional SPEC-CLI-PARQUET revision-1 companion. A1 retains the
-    /// required legacy text destination during migration.
+    /// Optional v1 companion, required v2 destination for mapped weather.
     #[serde(default, deserialize_with = "deserialize_present_string")]
     pub parquet: Option<String>,
     #[serde(default)]
@@ -349,7 +402,7 @@ impl std::error::Error for RunspecError {}
 #[derive(Debug)]
 pub struct PreparedRun {
     pub output_path: PathBuf,
-    /// Optional SPEC-CLI-PARQUET companion destination.
+    /// Typed companion destination, required for mapped weather.
     pub parquet_path: Option<PathBuf>,
     pub overwrite: bool,
     pub iopt: i32,
@@ -368,7 +421,8 @@ pub struct PreparedRun {
     station_provenance: StationProvenanceV1,
     effective_runspec: EffectiveRunspecV1,
     observed_input: Option<ObservedInputV1>,
-    prn_bytes: Option<Vec<u8>>,
+    observed: Input,
+    input_paths: Vec<PathBuf>,
     resolved_output_path: PathBuf,
     resolved_parquet_path: Option<PathBuf>,
 }
@@ -387,6 +441,9 @@ pub struct GeneratedClimateV1 {
 impl PreparedRun {
     /// Generate the `.cli` text without touching the output path.
     pub fn generate(&self) -> Result<String, RunspecError> {
+        if matches!(self.observed, Input::Mapped(_)) {
+            return Ok(self.generate_climate_v2()?.legacy_cli);
+        }
         Ok(self.generate_output()?.render_cli())
     }
 
@@ -396,10 +453,20 @@ impl PreparedRun {
     /// # Errors
     /// Returns generation, provenance, or typed-row validation failures.
     pub fn generate_climate_v1(&self) -> Result<GeneratedClimateV1, RunspecError> {
+        self.require_legacy()?;
         let generated = self.generate_output()?;
         self.build_climate_v1(&generated)
     }
 
+    fn require_legacy(&self) -> Result<(), RunspecError> {
+        if matches!(self.observed, Input::Mapped(_)) {
+            return Err(invalid(
+                "generation_profile",
+                "mapped weather requires climate v2",
+            ));
+        }
+        Ok(())
+    }
     fn generate_output(&self) -> Result<GeneratedRun, RunspecError> {
         self.validate_prepared_snapshot()?;
         run_to_cli_resolved(&ResolvedRunInputs {
@@ -411,7 +478,10 @@ impl PreparedRun {
             begin_year: self.begin_year,
             years: self.years,
             station: &self.station,
-            prn_bytes: self.prn_bytes.as_deref(),
+            observed: match &self.observed {
+                Input::Prn(bytes) => ObservedSource::Prn(bytes.as_deref()),
+                Input::Mapped(series) => ObservedSource::Mapped(&series.days),
+            },
             storm: self.storm,
             version: 5.3230,
             command_echo: &self.command_echo,
@@ -424,9 +494,13 @@ impl PreparedRun {
     /// quality report. `output.overwrite` governs both declared climate
     /// destinations; derived companions are rewritten to match the text.
     pub fn generate_and_write(&self) -> Result<(), RunspecError> {
+        if matches!(self.observed, Input::Mapped(_)) {
+            return self.publish_v2();
+        }
         self.validate_prepared_snapshot()?;
         let _lock = OutputLock::acquire(&self.output_path)?;
         self.preflight_outputs()?;
+        self.require_legacy()?;
         let generated = self.generate_output()?;
         let provenance =
             self.artifact_provenance(&generated, self.text_artifact_identity(&generated))?;
@@ -469,6 +543,7 @@ impl PreparedRun {
     /// # Errors
     /// Returns generation or provenance validation failures.
     pub fn quality_provenance(&self) -> Result<ArtifactProvenanceV1, RunspecError> {
+        self.require_legacy()?;
         let generated = self.generate_output()?;
         self.artifact_provenance(&generated, self.text_artifact_identity(&generated))
     }
@@ -479,6 +554,7 @@ impl PreparedRun {
     /// # Errors
     /// Returns generation, provenance, intake, or report failures.
     pub fn generate_quality_report(&self) -> Result<quality::QualityReport, RunspecError> {
+        self.require_legacy()?;
         let generated = self.generate_output()?;
         let provenance =
             self.artifact_provenance(&generated, self.text_artifact_identity(&generated))?;
@@ -610,6 +686,9 @@ impl PreparedRun {
     fn preflight_outputs(&self) -> Result<(), RunspecError> {
         self.validate_prepared_snapshot()?;
         self.validate_distinct_destinations()?;
+        self.check_overwrite()
+    }
+    fn check_overwrite(&self) -> Result<(), RunspecError> {
         if self.overwrite {
             return Ok(());
         }
@@ -648,8 +727,10 @@ impl PreparedRun {
             "burn changed after runspec resolution",
         )?;
         ensure_snapshot(
-            provenance_profile(self.generation_profile)
-                == self.effective_runspec.generation_profile
+            (self.generation_profile == GenerationProfile::ObservedParquetV1)
+                == matches!(self.observed, Input::Mapped(_))
+                && provenance_profile(self.generation_profile)
+                    == self.effective_runspec.generation_profile
                 && provenance_qc(self.generation_profile, self.qc_filter)
                     == self.effective_runspec.qc_filter,
             "prepared_run.generation_profile",
@@ -839,16 +920,22 @@ fn ensure_snapshot(condition: bool, field_path: &str, message: &str) -> Result<(
     }
 }
 
+// The legacy snapshot records the storm backend only. A3 binds the full
+// selection and public profile separately in effective runspec v2.
 fn provenance_profile(profile: GenerationProfile) -> GenerationProfileV1 {
     match profile {
-        GenerationProfile::Faithful5323 => GenerationProfileV1::Faithful5323,
+        GenerationProfile::ObservedParquetV1 | GenerationProfile::Faithful5323 => {
+            GenerationProfileV1::Faithful5323
+        }
         GenerationProfile::FastBatchV0 => GenerationProfileV1::FastBatchV0,
     }
 }
 
 fn provenance_rng(profile: GenerationProfile) -> RngSchemeV1 {
     match profile {
-        GenerationProfile::Faithful5323 => RngSchemeV1::CligenRandn5323,
+        GenerationProfile::ObservedParquetV1 | GenerationProfile::Faithful5323 => {
+            RngSchemeV1::CligenRandn5323
+        }
         GenerationProfile::FastBatchV0 => RngSchemeV1::SplitMix64MonthlyV0,
     }
 }
@@ -856,7 +943,7 @@ fn provenance_rng(profile: GenerationProfile) -> RngSchemeV1 {
 fn provenance_qc(profile: GenerationProfile, qc: QcFilter) -> Option<QcPolicyV1> {
     match profile {
         GenerationProfile::FastBatchV0 => None,
-        GenerationProfile::Faithful5323 => Some(match qc {
+        GenerationProfile::ObservedParquetV1 | GenerationProfile::Faithful5323 => Some(match qc {
             QcFilter::Faithful => QcPolicyV1::Faithful,
             QcFilter::Off => QcPolicyV1::Off,
         }),
@@ -924,8 +1011,14 @@ struct ResolvedStation {
 struct ResolvedObserved {
     lexical: String,
     initial_year: i32,
-    bytes: Vec<u8>,
+    input: Input,
     input_sha256: String,
+}
+
+#[derive(Debug, Clone)]
+enum Input {
+    Prn(Option<Vec<u8>>),
+    Mapped(Box<Series>),
 }
 
 impl RunspecDocument {
@@ -954,15 +1047,31 @@ impl RunspecDocument {
 
     /// Check every SPEC-RUNSPEC field and mode-conditional invariant.
     pub fn validate(&self) -> Result<(), RunspecError> {
+        self.validate_selection().map(|_| ())
+    }
+    fn validate_selection(&self) -> Result<Option<Selection>, RunspecError> {
         self.validate_required_fields()?;
         self.validate_scalar_domains()?;
-        self.validate_mode_blocks()
+        if self.generation_profile == GenerationProfile::ObservedParquetV1
+            && self.mode != Some(RunMode::Observed)
+        {
+            return Err(invalid("generation_profile", "requires observed mode"));
+        }
+        self.validate_mode_blocks()?;
+        self.observed
+            .as_ref()
+            .and_then(|o| o.mapping.as_ref())
+            .map(|m| {
+                m.resolve(String::new())
+                    .map_err(|e| invalid("observed", &e))
+            })
+            .transpose()
     }
 
     /// Resolve lexical paths against `base_dir`, open and parse declared
     /// inputs, then materialize defaults for the faithful run seam.
     pub fn resolve(&self, base_dir: &Path) -> Result<PreparedRun, RunspecError> {
-        self.validate()?;
+        let selection = self.validate_selection()?;
         let station_selection = self.station_selection()?;
         let output = self.output_ref()?;
         let mode = self.mode_value()?;
@@ -979,15 +1088,48 @@ impl RunspecDocument {
             ));
         }
         let station = read_station(base_dir, station_selection)?;
-        let prn = self.read_observed_input(base_dir, mode)?;
-        let fields =
-            self.resolve_mode_fields(mode, prn.as_ref().map(|value| value.initial_year))?;
+        if selection.is_some() {
+            let donor = &station.model;
+            if donor.years < 0
+                || !matches!(donor.igcode, 0 | 1)
+                || donor.stidd.is_empty()
+                || !(-90.0..=90.0).contains(&donor.ylt)
+                || !(-180.0..=180.0).contains(&donor.yll)
+            {
+                return Err(invalid(
+                    "station",
+                    "invalid A3 donor geometry, station ID, years or wind/ET flag",
+                ));
+            }
+        }
+        let observed = self.read_observed_input(base_dir, mode, selection)?;
+        let mut input_paths = vec![resolve_path(base_dir, station_selection.lexical)];
+        let mut fields =
+            self.resolve_mode_fields(mode, observed.as_ref().map(|value| value.initial_year))?;
+        if let Some(ResolvedObserved {
+            input: Input::Mapped(series),
+            lexical,
+            ..
+        }) = &observed
+        {
+            input_paths.push(resolve_path(base_dir, lexical));
+            if fields.begin_year != Some(series.begin_year)
+                || self
+                    .simulation
+                    .as_ref()
+                    .and_then(|s| s.years)
+                    .is_some_and(|y| y != series.years)
+            {
+                return Err(invalid("simulation", "must match complete Parquet years"));
+            }
+            fields.years = Some(series.years);
+        }
         let burn = self.burn_value()?;
         let command_echo = output.command_echo.clone().unwrap_or_else(|| {
             self.canonical_echo(
                 mode,
                 station_selection,
-                prn.as_ref().map(|value| value.lexical.as_str()),
+                observed.as_ref().map(|value| value.lexical.as_str()),
                 output_lexical,
                 fields.interpolation,
                 burn,
@@ -1013,12 +1155,15 @@ impl RunspecDocument {
             collection: StationCollectionIdentityV1::unreported(),
             legacy_source_sha256: station.legacy_par_sha256.clone(),
         };
-        let effective_observed = prn.as_ref().map(|value| EffectiveObservedV1 {
+        let effective_observed = observed.as_ref().map(|value| EffectiveObservedV1 {
             lexical_path: value.lexical.clone(),
             input_sha256: value.input_sha256.clone(),
         });
-        let observed_input = prn.as_ref().map(|value| ObservedInputV1 {
-            schema: SchemaIdentityV1::legacy_observed(),
+        let observed_input = observed.as_ref().map(|value| ObservedInputV1 {
+            schema: match &value.input {
+                Input::Prn(_) => SchemaIdentityV1::legacy_observed(),
+                Input::Mapped(series) => series.selection.schema.clone(),
+            },
             input_sha256: value.input_sha256.clone(),
         });
         let effective_runspec = EffectiveRunspecV1 {
@@ -1066,7 +1211,8 @@ impl RunspecDocument {
             station_provenance,
             effective_runspec,
             observed_input,
-            prn_bytes: prn.map(|value| value.bytes),
+            observed: observed.map_or(Input::Prn(None), |value| value.input),
+            input_paths,
             resolved_output_path: output_path,
             resolved_parquet_path: parquet_path,
         })
@@ -1160,7 +1306,23 @@ impl RunspecDocument {
 
     fn validate_observed_blocks(&self) -> Result<(), RunspecError> {
         let observed = self.observed.as_ref().ok_or_else(|| missing("observed"))?;
-        required_text(observed.prn.as_deref(), "observed.prn")?;
+        match (&observed.mapping, self.generation_profile) {
+            (Some(_), GenerationProfile::ObservedParquetV1) if observed.prn.is_none() => {
+                if self.burn_value()? > 99999 {
+                    return Err(invalid("rng.burn", "overflows A3 I5 header"));
+                }
+                required_text(self.output_ref()?.parquet.as_deref(), "output.parquet")?;
+            }
+            (_, GenerationProfile::ObservedParquetV1) | (Some(_), _) => {
+                return Err(invalid(
+                    "observed",
+                    "observed.parquet requires exactly observed_parquet_v1",
+                ))
+            }
+            (None, _) => {
+                required_text(observed.prn.as_deref(), "observed.prn")?;
+            }
+        }
         reject_present(self.single_storm.is_some(), "single_storm", "observed mode")?;
         reject_present(self.design_storm.is_some(), "design_storm", "observed mode")
     }
@@ -1205,11 +1367,28 @@ impl RunspecDocument {
         &self,
         base_dir: &Path,
         mode: RunMode,
+        selection: Option<Selection>,
     ) -> Result<Option<ResolvedObserved>, RunspecError> {
         if mode != RunMode::Observed {
             return Ok(None);
         }
         let observed = self.observed.as_ref().ok_or_else(|| missing("observed"))?;
+        if let Some(selection) = selection {
+            let lexical = selection.lexical_path.clone();
+            let path = resolve_path(base_dir, &lexical);
+            let series =
+                observed_parquet::read(&path, selection).map_err(|e| RunspecError::Input {
+                    field_path: "observed.parquet".into(),
+                    path,
+                    message: e,
+                })?;
+            return Ok(Some(ResolvedObserved {
+                lexical,
+                initial_year: series.begin_year,
+                input_sha256: series.selection.input_sha256.clone(),
+                input: Input::Mapped(Box::new(series)),
+            }));
+        }
         let lexical = required_text(observed.prn.as_deref(), "observed.prn")?.to_owned();
         let path = resolve_path(base_dir, &lexical);
         let bytes = fs::read(&path).map_err(|error| input_error("observed.prn", &path, error))?;
@@ -1228,7 +1407,7 @@ impl RunspecDocument {
         Ok(Some(ResolvedObserved {
             lexical,
             initial_year,
-            bytes,
+            input: Input::Prn(Some(bytes)),
             input_sha256,
         }))
     }
@@ -1337,7 +1516,13 @@ impl RunspecDocument {
             }
         });
         if let Some(prn) = prn {
-            fields.push(format!("-O{prn}"));
+            fields.push(
+                if self.generation_profile == GenerationProfile::ObservedParquetV1 {
+                    format!("--observed-parquet={prn}")
+                } else {
+                    format!("-O{prn}")
+                },
+            );
         }
         if output != "wepp.cli" {
             fields.push(format!("-o{output}"));
@@ -1418,7 +1603,9 @@ pub fn load_runspec_file(path: &Path) -> Result<PreparedRun, RunspecError> {
     let base_dir = document_path
         .parent()
         .ok_or_else(|| invalid("document", "has no parent directory"))?;
-    RunspecDocument::parse(&document)?.resolve(base_dir)
+    let mut run = RunspecDocument::parse(&document)?.resolve(base_dir)?;
+    run.input_paths.push(document_path);
+    Ok(run)
 }
 
 fn validate_single_storm(storm: &SingleStormSpec) -> Result<(), RunspecError> {

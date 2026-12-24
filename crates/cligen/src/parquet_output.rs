@@ -4,12 +4,15 @@
 //! already generated [`crate::typed_output::ClimateRowV1`] values and has no
 //! storm-generation responsibilities.
 
+mod v2;
 use std::collections::HashMap;
 use std::error::Error;
 use std::fmt;
 use std::fs::{self, File, OpenOptions};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+pub(crate) use v2::write_v2;
+pub use v2::{cli_parquet_schema_v2, read_cli_parquet_v2, ParquetReadbackV2};
 
 use arrow_array::{Array, ArrayRef, Float64Array, Int32Array, Int8Array, RecordBatch, StringArray};
 use arrow_schema::{DataType, Field, Schema, SchemaRef};
@@ -290,7 +293,7 @@ pub fn read_cli_parquet_v1(path: &Path) -> Result<ParquetReadbackV1, ParquetOutp
     }
     let writer = validate_footer(&footer_metadata, &provenance, &canonical_json)?;
     if writer == PARQUET_WRITER_ID {
-        validate_physical_policy(builder.metadata())?;
+        validate_physical_policy(builder.metadata(), 17)?;
     }
     let row_group_rows = builder
         .metadata()
@@ -514,7 +517,10 @@ fn validate_footer(
     Ok(writer)
 }
 
-fn validate_physical_policy(metadata: &ParquetMetaData) -> Result<(), ParquetOutputError> {
+fn validate_physical_policy(
+    metadata: &ParquetMetaData,
+    column_count: usize,
+) -> Result<(), ParquetOutputError> {
     let file = metadata.file_metadata();
     if file.version() != 2 || file.created_by() != Some(PARQUET_CREATED_BY) {
         return Err(ParquetOutputError::Schema(
@@ -528,7 +534,7 @@ fn validate_physical_policy(metadata: &ParquetMetaData) -> Result<(), ParquetOut
     }
     for (group_index, group) in metadata.row_groups().iter().enumerate() {
         let is_last = group_index + 1 == metadata.num_row_groups();
-        validate_row_group_policy(group, is_last)?;
+        validate_row_group_policy(group, is_last, column_count)?;
     }
     Ok(())
 }
@@ -536,6 +542,7 @@ fn validate_physical_policy(metadata: &ParquetMetaData) -> Result<(), ParquetOut
 fn validate_row_group_policy(
     group: &RowGroupMetaData,
     is_last: bool,
+    column_count: usize,
 ) -> Result<(), ParquetOutputError> {
     let rows = usize::try_from(group.num_rows()).map_err(|_| {
         ParquetOutputError::Schema("negative or overflowing row-group size".to_owned())
@@ -548,9 +555,9 @@ fn validate_row_group_policy(
             "row groups do not follow the fixed 65,536-row policy".to_owned(),
         ));
     }
-    if group.num_columns() != 17 {
+    if group.num_columns() != column_count {
         return Err(ParquetOutputError::Schema(
-            "row group does not contain the 17 revision-1 columns".to_owned(),
+            "incorrect row group column count".to_owned(),
         ));
     }
     for (column_index, column) in group.columns().iter().enumerate() {
@@ -624,7 +631,7 @@ pub(crate) fn staging_path(path: &Path) -> Result<PathBuf, ParquetOutputError> {
     Ok(path.with_file_name(format!(".{name}.cligen-stage")))
 }
 
-fn publish_staging(
+pub(crate) fn publish_staging(
     staging: &Path,
     destination: &Path,
     overwrite: bool,
@@ -687,9 +694,6 @@ fn writer_properties(
     artifact: ParquetArtifactV1<'_>,
     provenance_json: &str,
 ) -> Result<WriterProperties, ParquetOutputError> {
-    let zstd = ZstdLevel::try_new(3).map_err(|source| {
-        ParquetOutputError::InvalidArtifact(format!("invalid pinned ZSTD level: {source}"))
-    })?;
     let metadata = vec![
         key_value("cligen.output_schema", CLI_PARQUET_SCHEMA_ID),
         key_value("cligen.output_schema_version", CLI_PARQUET_SCHEMA_VERSION),
@@ -711,6 +715,12 @@ fn writer_properties(
         key_value("cligen.writer.parquet", PARQUET_WRITER_ID),
         key_value("cligen.provenance", provenance_json),
     ];
+    physical_properties(metadata)
+}
+fn physical_properties(metadata: Vec<KeyValue>) -> Result<WriterProperties, ParquetOutputError> {
+    let zstd = ZstdLevel::try_new(3).map_err(|source| {
+        ParquetOutputError::InvalidArtifact(format!("invalid pinned ZSTD level: {source}"))
+    })?;
     Ok(WriterProperties::builder()
         .set_writer_version(WriterVersion::PARQUET_2_0)
         .set_compression(Compression::ZSTD(zstd))
@@ -736,61 +746,64 @@ fn record_batch(
     schema: SchemaRef,
     rows: &[ClimateRowV1],
 ) -> Result<RecordBatch, ParquetOutputError> {
-    let columns: Vec<ArrayRef> = vec![
+    Ok(RecordBatch::try_new(schema, prefix_columns(rows.iter()))?)
+}
+
+fn prefix_columns<'a>(rows: impl Iterator<Item = &'a ClimateRowV1> + Clone) -> Vec<ArrayRef> {
+    vec![
         Arc::new(StringArray::from_iter_values(
-            rows.iter().map(|row| row.run_id.as_str()),
+            rows.clone().map(|row| row.run_id.as_str()),
         )),
         Arc::new(StringArray::from_iter_values(
-            rows.iter().map(|row| row.generation_profile.as_str()),
+            rows.clone().map(|row| row.generation_profile.as_str()),
         )),
         Arc::new(StringArray::from_iter_values(
-            rows.iter()
+            rows.clone()
                 .map(|row| row.station_parameter_set_sha256.as_str()),
         )),
         Arc::new(Int32Array::from_iter_values(
-            rows.iter().map(|row| row.sim_day_index),
+            rows.clone().map(|row| row.sim_day_index),
         )),
         Arc::new(Int32Array::from_iter_values(
-            rows.iter().map(|row| row.year),
+            rows.clone().map(|row| row.year),
         )),
         Arc::new(Int8Array::from_iter_values(
-            rows.iter().map(|row| row.month),
+            rows.clone().map(|row| row.month),
         )),
         Arc::new(Int8Array::from_iter_values(
-            rows.iter().map(|row| row.day_of_month),
+            rows.clone().map(|row| row.day_of_month),
         )),
         Arc::new(Float64Array::from_iter_values(
-            rows.iter().map(|row| row.precip_mm),
+            rows.clone().map(|row| row.precip_mm),
         )),
         Arc::new(Float64Array::from_iter_values(
-            rows.iter().map(|row| row.duration_h),
+            rows.clone().map(|row| row.duration_h),
         )),
         Arc::new(Float64Array::from_iter_values(
-            rows.iter().map(|row| row.time_to_peak_fraction),
+            rows.clone().map(|row| row.time_to_peak_fraction),
         )),
         Arc::new(Float64Array::from_iter_values(
-            rows.iter().map(|row| row.peak_intensity_ratio),
+            rows.clone().map(|row| row.peak_intensity_ratio),
         )),
         Arc::new(Float64Array::from_iter_values(
-            rows.iter().map(|row| row.tmax_c),
+            rows.clone().map(|row| row.tmax_c),
         )),
         Arc::new(Float64Array::from_iter_values(
-            rows.iter().map(|row| row.tmin_c),
+            rows.clone().map(|row| row.tmin_c),
         )),
         Arc::new(Float64Array::from_iter_values(
-            rows.iter().map(|row| row.solar_langley_day),
+            rows.clone().map(|row| row.solar_langley_day),
         )),
         Arc::new(Float64Array::from_iter_values(
-            rows.iter().map(|row| row.wind_velocity_m_s),
+            rows.clone().map(|row| row.wind_velocity_m_s),
         )),
         Arc::new(Float64Array::from_iter_values(
-            rows.iter().map(|row| row.wind_direction_deg),
+            rows.clone().map(|row| row.wind_direction_deg),
         )),
         Arc::new(Float64Array::from_iter_values(
-            rows.iter().map(|row| row.tdew_c),
+            rows.clone().map(|row| row.tdew_c),
         )),
-    ];
-    Ok(RecordBatch::try_new(schema, columns)?)
+    ]
 }
 
 fn rows_from_batch(batch: &RecordBatch) -> Result<Vec<ClimateRowV1>, ParquetOutputError> {

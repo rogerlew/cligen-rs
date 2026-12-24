@@ -3,8 +3,8 @@
 Status: active (rev 2 — adds the `initial_year` seam required by
 SPEC-RUNSPEC's observed `begin_year` derivation)
 Surface: the faithful CLIGEN 5.32.3 `.prn` compatibility reader and its
-consumption by `day_gen`. The A3 f64 parquet input, substitution, and
-leap-day policies remain a future revision and generation-profile surface.
+consumption by `day_gen`. The opt-in mapped source has a separate
+[SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md) contract.
 
 ## Producers / consumers
 
@@ -79,10 +79,9 @@ assignment sites. Precipitation uses the source literal `0.01`; temperatures
 remain Fahrenheit until the later `day_gen` F-to-C seam. Parsing and stop
 logic add no transcendental operation and do not widen faithful values.
 
-This revision does not define parquet input, f64 substitution, leap-day
-imputation, or mixed observed/generated provenance. Those are A3 behavior
-and must arrive behind a declared generation profile in a later spec
-revision; they may not silently change this compatibility path.
+The mapped cursor supplies full-year weather at the same assignment
+boundary with both generation flags clear. It has no sentinel conversion,
+EOF generation or leap-day imputation.
 
 ## Provenance obligations
 

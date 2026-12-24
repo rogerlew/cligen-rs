@@ -148,7 +148,7 @@ impl ClimateRowV1 {
         Ok(())
     }
 
-    fn numeric_values(&self) -> [(&'static str, f64); 10] {
+    pub(crate) fn numeric_values(&self) -> [(&'static str, f64); 10] {
         [
             ("precip_mm", self.precip_mm),
             ("duration_h", self.duration_h),

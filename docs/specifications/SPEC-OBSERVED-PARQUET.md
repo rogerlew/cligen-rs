@@ -1,15 +1,17 @@
 # SPEC-OBSERVED-PARQUET — Mapped daily weather and humidity
 
-**Proposed revision 5 · A3 · 2026-12-23** · [Flow and examples](../observed-weather-flow.md) · [Work package](../work-packages/20261223-a3-observed-parquet/package.md)
+**Active revision 6 · A3 · 2026-12-23** · [Flow and examples](../observed-weather-flow.md) · [Work package](../work-packages/20261223-a3-observed-parquet/package.md)
 
-This is the prospective extension contract. No new identifier is accepted
-by the current runtime. [ADR-0001](../decisions/0001-source-code-authority-port.md)
+The cligen-rs input and output contract is implemented. Hourly reconstruction
+defines the downstream handoff and remains deferred. [ADR-0001](../decisions/0001-source-code-authority-port.md)
 governs the split from faithful 5.32.3. The existing
 [observed input](SPEC-OBSERVED-INPUT.md), [runspec](SPEC-RUNSPEC.md),
 [profiles](SPEC-GENERATION-PROFILES.md), [text](SPEC-CLI-TEXT.md),
 [Parquet v1](SPEC-CLI-PARQUET.md) and [provenance](SPEC-PROVENANCE.md)
-remain authoritative for shipped paths. A3 must publish coordinated
-revisions and machine schemas before accepting the new profile.
+remain authoritative for legacy paths. See the [runspec schema](runspec.schema.json),
+[normalized mapping](observed-parquet-v1.schema.json), [v2 fields](cli-parquet-v2.fields.json),
+[header](climate-header-v2.schema.json), [provenance](provenance-v2.schema.json)
+and [quality envelope](quality-report-s3-m3.schema.json).
 
 ## Producer authority
 
@@ -74,13 +76,13 @@ unmapped columns including alternate humidity values and auxiliary dates.
 |---|---|---|
 | `date` | Date32 or timezone-free midnight Timestamp (s, ms, µs, ns), or exact UTF8 YYYY-MM-DD | string binding only |
 | `source_observed` | Boolean, required only for a masked calendar | string binding only |
-| `precip_mm` | mm of water per day | — |
-| `tmin_c`, `tmax_c`, `tdew_c` | degC | `K` − 273.15 or `degF` with (x − 32) × 5 / 9 |
-| `rhmin_pct`, `rhmax_pct` | percent | `fraction` × 100 |
+| `precip_mm` | `mm` of water per day | — |
+| `tmin_c`, `tmax_c`, `tdew_c` | `degC` | `K` − 273.15 or `degF` with (x − 32) × 5 / 9 |
+| `rhmin_pct`, `rhmax_pct` | `percent` | `fraction` × 100 |
 | `vp_pa`, `vpdmin_pa`, `vpdmax_pa` | Pa | `hPa` × 100 or `kPa` × 1000 |
 | `solar_langley_day` | langley/day | `MJ/m2/day` × (1 000 000 / 41840) or `J/m2/day` divided by 41840 |
 | `wind_velocity_m_s` | m/s | — |
-| `wind_direction_deg` | degree clockwise from north | — |
+| `wind_direction_deg` | `degree` clockwise from north | — |
 
 Require date, precipitation, Tmin, Tmax and the selected humidity roles
 on **every** day, dry days included. Solar is optional. Wind
@@ -174,7 +176,7 @@ RHmax     = min(100, RHmax_raw)
 RHmin     = min(100, RHmin_raw)
 ```
 
-The saturation limit is a proposed physical bound on **derived RH**
+The saturation limit is a physical bound on **derived RH**
 only. A daily mean vapor pressure can exceed saturation at the coldest
 hour. Count rows where vp exceeds E(a) and E(b) separately in provenance.
 Require positive results. For a = b the two results coincide. Constant
@@ -277,6 +279,31 @@ on the text projection. Preserve older envelopes and post-hoc behavior.
 Stage and validate the complete requested set before publication.
 On handled failure remove staging files and restore prior destinations.
 Multiple renames do not guarantee crash atomicity.
+
+## Publication and recovery
+
+`cligen validate` resolves the entire file and span. A3 requires a donor with
+valid coordinates, a nonnegative observed record length and flag 0 or 1.
+The text header limits burn to 99,999 and rounded target elevation to i32.
+`cligen run` checks aliases including the runspec, station, input, lock,
+destinations, staging and backup names. Use regular files and existing
+parent directories. Serialize writers sharing any output. The text lock
+does not coordinate unrelated text paths targeting a common companion.
+
+The writer stages each requested file beside its destination as
+`.<name>.cligen-stage`, validates the projection and reads back the staged
+v2 file. It moves replaced files to `.<name>.cligen-stage.backup` before
+installing each staged member. Handled install failures unwind in reverse
+order. The last successful install commits the set. Backup cleanup errors
+after commit warn and leave the named backup for inspection.
+
+Multiple renames cannot ensure crash atomicity. After interruption, stop
+other writers and preserve all finals, stages, backups and the
+`.<folded-text-name>.cligen-lock` file. Compare embedded and sidecar run
+IDs, text digest, header digest and requested quality identity. Recover a
+known prior set from its backups or regenerate in a clean directory from
+the same immutable inputs. Remove only identified stale transaction files
+after reconciling the set. Quality opt-out leaves older reports untouched.
 
 ## Hourly reconstruction in wepp-forest-rs
 

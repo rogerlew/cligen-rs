@@ -1,6 +1,6 @@
 # SPEC-PROVENANCE — Generated Climate Artifact Provenance
 
-Status: active (revision 1; A1)
+Status: active (revision 2 for A3, preserving A1 revision 1)
 Surface: deterministic provenance shared by text companions, Parquet metadata,
 and run-emitted quality reports.
 
@@ -12,7 +12,26 @@ reproduction still requires their bytes. Producers are `cligen run` and the
 library output API; consumers are operators, quality tooling, Parquet readers,
 and future openWEPP/WEPPpy adapters.
 
-## Canonical envelope
+## Revision 2 for mapped input
+
+The [v2 envelope](provenance-v2.schema.json) retains producer, authority,
+station and actual span fields. It binds the [normalized mapping](observed-parquet-v1.schema.json)
+including the exact input digest, ordered role triples, location choice,
+generated variables and scalar origin under `effective_runspec.observed`.
+Canonical unit strings follow the [role table](SPEC-OBSERVED-PARQUET.md#column-bindings),
+with `date` and `boolean` for the date and mask. The effective object
+uses the v1 field order with the new profile and selection and omits
+`storm`. Hash the compact declaration-order UTF-8 JSON without a newline.
+Field order follows the Rust types in `runspec/climate.rs` and the
+schema properties. Alternate YAML key orders normalize identically.
+
+`diagnostics` records donor identity and geometry, mask and derived
+saturation counts, positive typed and printed precipitation counts and
+the SHA-256 of the compact effective header. The artifact uses numeric
+origin `observed_f64_generated_f32`. Text retains schema 1 and a digest.
+Embedded Parquet uses schema 2 and a null content digest.
+
+## Canonical envelope for revision 1
 
 Revision 1 is a declaration-ordered JSON object with:
 

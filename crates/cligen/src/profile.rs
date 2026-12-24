@@ -16,6 +16,9 @@ pub enum GenerationProfile {
     /// Experimental four-lane monthly batch producer with no `ranset` QC.
     #[serde(rename = "fast_batch_v0")]
     FastBatchV0,
+    /// Explicit mapped daily weather with the source storm engine.
+    #[serde(rename = "observed_parquet_v1")]
+    ObservedParquetV1,
 }
 
 impl GenerationProfile {
@@ -26,6 +29,7 @@ impl GenerationProfile {
         match self {
             Self::Faithful5323 => "faithful_5_32_3",
             Self::FastBatchV0 => "fast_batch_v0",
+            Self::ObservedParquetV1 => "observed_parquet_v1",
         }
     }
 
@@ -35,6 +39,7 @@ impl GenerationProfile {
         match self {
             Self::Faithful5323 => "faithful-5.32.3",
             Self::FastBatchV0 => "fast-batch-v0",
+            Self::ObservedParquetV1 => "observed-parquet-v1",
         }
     }
 
@@ -43,10 +48,10 @@ impl GenerationProfile {
     pub fn command_echo(self, echo: String) -> String {
         match self {
             Self::Faithful5323 => echo,
-            Self::FastBatchV0 if echo.is_empty() => {
+            _ if echo.is_empty() => {
                 format!("--generation-profile {}", self.provenance_name())
             }
-            Self::FastBatchV0 => {
+            _ => {
                 format!("{echo} --generation-profile {}", self.provenance_name())
             }
         }

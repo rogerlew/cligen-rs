@@ -144,6 +144,26 @@ pub(crate) fn compute_report_with_station(
     process: Option<ProcessMetrics>,
 ) -> Result<QualityReport, QualityError> {
     let table = intake::parse_cli_table(cli_text).map_err(QualityError::Cli)?;
+    compute_report_from_table(
+        cli_text,
+        &table,
+        station,
+        station_source_sha256,
+        provenance,
+        process,
+    )
+}
+
+// The mapped writer already parsed its text projection for overflow and
+// wet-day diagnostics. Use those same rows for the quality metrics.
+pub(crate) fn compute_report_from_table(
+    cli_text: &str,
+    table: &intake::CliTable,
+    station: &FixedMonthly5323,
+    station_source_sha256: &str,
+    provenance: Option<Provenance>,
+    process: Option<ProcessMetrics>,
+) -> Result<QualityReport, QualityError> {
     let rows = &table.rows;
     let parameter_set_sha256 = parameter_set_sha256(station).map_err(QualityError::Station)?;
     let cli_sha256 = sha256_hex(cli_text.as_bytes());

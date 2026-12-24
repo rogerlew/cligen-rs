@@ -28,6 +28,7 @@ pub mod libm_pinned;
 pub mod modes;
 pub mod monthlies;
 pub mod observed;
+pub mod observed_parquet;
 pub mod output;
 pub mod par;
 pub mod parquet_output;

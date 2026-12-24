@@ -64,10 +64,10 @@ impl<T> Months<T> {
 /// The complete report.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct QualityReport {
+pub struct QualityReport<P = crate::provenance::ArtifactProvenanceV1> {
     pub quality_report_schema_version: u32,
     pub metrics_version: u32,
-    pub identity: Identity,
+    pub identity: Identity<P>,
     pub par_convergence: Option<ParConvergence>,
     pub interannual: Option<Interannual>,
     pub covariation: Option<Covariation>,
@@ -321,9 +321,9 @@ fn checked_count_add(left: u64, right: u64, path: &str) -> Result<u64, QualityEr
 
 /// Report identity: recoverable content vs run-only provenance.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-pub struct Identity {
+pub struct Identity<P = crate::provenance::ArtifactProvenanceV1> {
     pub content: IdentityContent,
-    pub provenance: Option<crate::provenance::ArtifactProvenanceV1>,
+    pub provenance: Option<P>,
 }
 
 /// Recoverable from the inputs alone; present in every report.
@@ -2275,6 +2275,13 @@ fn validate_freezing_fraction(
 
 fn validate_process(process: &ProcessMetrics, report: &QualityReport) -> Result<(), QualityError> {
     let unconditioned = validate_process_profile(process, report)?;
+    validate_process_counts(process, report, unconditioned)
+}
+pub(crate) fn validate_process_counts(
+    process: &ProcessMetrics,
+    report: &QualityReport,
+    unconditioned: bool,
+) -> Result<(), QualityError> {
     let (expected_acceptances, accepted_total, retry_activity) = validate_retry_counters(process)?;
     let (actual_acceptances, recorded_total) =
         validate_acceptance_statistics(&process.acceptance_statistics, report)?;

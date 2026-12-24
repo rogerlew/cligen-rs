@@ -1,7 +1,21 @@
 # SPEC-CLI-PARQUET — Parametric Typed Climate Output
 
-Status: active (revision 1; A1)
-Surface: optional `.cli.parquet` output and public `ClimateRowV1` values.
+Status: active (revision 2, preserving A1 revision 1)
+
+## Revision 2
+
+[Mapped observed weather](SPEC-OBSERVED-PARQUET.md) requires the
+[v2 fields](cli-parquet-v2.fields.json) and [standalone header](climate-header-v2.schema.json).
+Use `PreparedRun::generate_climate_v2` for typed `ClimateRowV2` values
+and `parquet_output::read_cli_parquet_v2` for standalone readback.
+The first 17 fields share the v1 layout with mapped f64 precision.
+The `Pair` enum selects the active pair and its hourly method.
+The writer retains the physical policy below. The ordered footer uses
+schema and provenance version 2, complete coverage and the explicit
+mapped profile, then appends `cligen.climate_header` after provenance.
+The v2 conformance reader checks this pinned writer policy.
+
+The following sections specify the optional revision-1 companion.
 
 ## Scope and authority
 
