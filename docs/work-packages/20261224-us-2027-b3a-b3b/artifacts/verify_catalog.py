@@ -11,7 +11,7 @@ import pandas as pd
 from catalog import GRADES, TRIALS, unresolved
 from climate import GROUPS, RECORD, SEASON, P, T, convert
 from develop import save_json
-from inputs import MANIFEST, SELECTORS, SOURCES, Snapshot, digest, point_name
+from inputs import MANIFEST, SELECTORS, SOURCES, Snapshot, digest, point_name, selector
 
 
 def verify_reads(fit, app, snap):
@@ -106,7 +106,32 @@ def verify_detail(df, old, meta, snap):
     np.testing.assert_array_equal(df.loc[other, "first"], df.loc[other, "final"])
 
 
+def sensitivity(df, out):
+    """Compare paired station-months only. Both thresholds must pass."""
+    rain = df[df.field.isin(P)]
+    rows = []
+    for v in ("first", "final"):
+        paired = rain.pivot(
+            index=["par", "month", "field"], columns="threshold", values=v
+        )
+        for k, s in paired.groupby(level="field"):
+            diff = (s.mm1 - s.positive).dropna()
+            rows.append(
+                {
+                    "pass": v,
+                    "field": k,
+                    "positive": s.positive.count(),
+                    "mm1": s.mm1.count(),
+                    "paired": len(diff),
+                    "median_change": diff.median(),
+                    "p95_abs_change": diff.abs().quantile(0.95),
+                }
+            )
+    pd.DataFrame(rows).to_csv(out / "sensitivity.csv", index=False)
+
+
 def summaries(df, meta, snap, out):
+    sensitivity(df, out)
     primary = df[(df.record > 0) & (df.threshold != "mm1")].copy()
     assert len(primary) == len(meta) * 144
     # Every field record carries 12 flags. Historical records inherit E/U.
@@ -219,17 +244,36 @@ def summaries(df, meta, snap, out):
 
 
 def verify_public(out):
-    stations = {r["par"]: r for r in csv.DictReader((out / "stations.csv").open())}
+    original = selector("stations.csv")
+    rows = list(csv.DictReader((out / "stations.csv").open()))
+    stations = {r["par"]: r for r in rows}
+    assert len(rows) == len(stations) and stations.keys() == original.keys()
     summary = json.loads((out / "coverage.json").read_bytes())
+    assert summary["audit"] == SELECTORS and summary["manifest"] == MANIFEST
+    assert summary["fields"] == sorted(RECORD, key=RECORD.get)
     counts = {v: Counter() for v in ("first", "final")}
     seen = set()
     for row in csv.DictReader((out / "flags.csv").open()):
         key = row["par"]
         assert key not in seen
         seen.add(key)
+        station = stations[key]
+        assert (
+            station["role"] == original[key]["role"]
+            and station["independent"] == "unproven"
+        )
+        assert (
+            row["other_records"]
+            == station["header"]
+            == ("U" if unresolved(original[key]) else "E")
+        )
         for v, total in counts.items():
             values = "".join(row[v + "_" + k] for k in summary["fields"])
             assert len(values) == 144 and set(values) <= set(GRADES)
+            if original[key]["role"] != "fit":
+                assert "A" not in values
+            if row["other_records"] == "U":
+                assert values == "U" * 144
             total.update(values)
             values += row["other_records"] * 804
             assert all(
@@ -238,6 +282,9 @@ def verify_public(out):
     assert seen == stations.keys() and len(seen) == 2765
     for v, total in counts.items():
         assert total == summary[v]["candidate"]
+        assert summary[v]["all"] == {
+            c: sum(int(s[v + "_" + c]) for s in rows) for c in GRADES
+        }
         assert sum(summary[v]["all"].values()) == 2765 * 948
 
 

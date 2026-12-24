@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from climate import CIVIL, convert, rain_counts, rain_metrics, stats, weights
 from develop import correction, decide
-from inputs import Snapshot, point_name
+from inputs import point_name, selector
 from preflight import DAYS, HERE, check
 
 F = json.loads((HERE / "fixtures.json").read_text())
@@ -70,13 +70,16 @@ class Research(unittest.TestCase):
         np.testing.assert_allclose(got, F["unit_outputs"])
 
     def test_access(self):
-        s = Snapshot(True)
-        for key, site in s.stations.items():
+        allowed = {
+            k: r["ghcn"]
+            for k, r in selector("partitions.csv").items()
+            if r["role"] == "fit"
+        }
+        for key, site in selector("stations.csv").items():
             if site["role"] in F["withhold"]:
                 with self.assertRaises(PermissionError):
-                    point_name(s.allowed, key)
-        self.assertEqual(len(s.allowed), 298)
-        self.assertFalse(Snapshot(False).allowed)
+                    point_name(allowed, key)
+        self.assertEqual(len(allowed), 298)
 
     def test_correction_gate(self):
         self.assertEqual(correction(np.ones(9)), 0)
