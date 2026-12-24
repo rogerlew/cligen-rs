@@ -16,7 +16,8 @@ axes. A revision of one does not imply a revision of another.
 
 ## First priority — 2027 US station database
 
-**B3–B6 precede further stochastic v2 generator development and promotion.**
+**B3a and B3b form one work package. Complete B3a through B6 before
+further stochastic v2 generator development and promotion.**
 Estimate contemporary station climate and quantify how well each monthly
 target is known. Keep the 2015 collection, production defaults and existing
 Parquet v2 interfaces unchanged. The 2027 designation identifies the release.
@@ -30,26 +31,70 @@ outcomes for B5. Do not infer independence from product agreement.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B3 · Reconciliation and uncertainty** | Fit residual terrain corrections and nonnegative weights summing to one by field, season and terrain, pooling sparse groups. Account for shared PRISM and gridMET information. Compare with 2015, single products and a simple median. | For each station, month and field, retain raw and adjusted estimates, weights, uncertainty bounds, support and reasons for exclusions. Freeze the method and discrepancy rules before B5. |
-| **B4 · Provisional database and explorer** | Build one versioned DuckDB file with sources, diagnostics, parameters and [station documents](specifications/SPEC-STATION-DOCUMENT.md). Generate a static map and search index with per-station views and optional DuckDB-Wasm queries over Parquet exports. | Trace any 2027 estimate to its inputs. Plot monthly normals, weights, uncertainty and differences from 2015 alongside elevations and quality flags. Check site exports against the database. |
-| **B5 · Independent validation** | Score withheld observations by region, terrain, month and field. Check bias, interval coverage and width, extreme events and unresolved sites. Run replicated 30- and 100-year simulations with the existing generator against both collections. | Report station estimation error separately from generator error and simulation variability. Record which fields and stations qualify, retain historical values with provenance where justified, and flag unsupported cases. |
-| **B6 · Publication and compatibility** | Package the qualified collection with hashes, provenance and deterministic SQLite, `.par` and `.station.json` exports. Verify CLIGEN and WEPPpy readback, units and export precision. Adapt Forest's build, check and deploy workflow for GitHub Pages using trusted self-hosted runners on main. | Reproducible release, reviewed redistribution rights, verified downloads and a static explorer tied to the same release. Site-only changes require no climate rebuild. Keep selection opt-in. |
+| **B3a · Complete first pass** | Specify version identities and reconcile 1991–2020 fields across the catalog. Compare single products, a median, equal weights, terrain correction and conservative weights accounting for shared PRISM and gridMET inputs. Keep 2015 as the historical baseline. | Every one of the 2,765 case-sensitive filenames has a result or explicit disposition for every parameter and month. Preserve the first pass for comparison. |
+| **B3b · Quality and corrections** | Classify each result, quantify disagreement and identify recurring failures by field, season, terrain and support. Test targeted corrections against B3a on fit blocks. | Show before and after errors, regressions, grade counts, retained values and unresolved cases. Freeze the selected method and flag rules before validation. |
+| **B4 · Provisional database and explorer** | Build one versioned DuckDB with sources, diagnostics, parameters and [station documents](specifications/SPEC-STATION-DOCUMENT.md). Generate a static map, search and versioned station views from it. | Verify deep links and data parity. Plot monthly 2015, PRISM, gridMET, Daymet and 2027 values, raw and adjusted estimates, elevations, effective weights, quality flags and exclusions. |
+| **B5 · Validation** | Test geographic transfer on the reserved evaluation set. Separate it from any independently qualified comparison. Run replicated 30- and 100-year simulations with the existing generator against both collections. | Report station estimation error, generator error and simulation variability separately. Assess extremes and report which claims remain unsupported by field and region. |
+| **B6 · Publication and replay** | Package immutable releases with redistribution review, hashes and deterministic SQLite, `.par` and `.station.json` exports. Verify CLIGEN and WEPPpy readback, precision and project replay. Adapt Forest's Pages pipeline for trusted self-hosted builds and deployment from main. | Reopen an old project after an upgrade, regenerate with its original inputs and follow its original diagnostics link. Verify downloads and site-only builds without rebuilding climate. Keep selection opt-in. |
 
-### How uncertainty affects acceptance
+### Complete coverage and visible quality
 
-Reject demonstrably corrupt inputs. Use residuals from calibration stations
-to flag or downweight anomalous estimates. Require corroboration before
-discarding plausible extremes. Reconcile wet-day transitions and conditional
-amounts together. Retain historical storm and wind parameters where the new
-sources cannot support an update.
+Use only the 298 fit candidates for development, including comparisons
+across held-out blocks within fit. Freeze each method before applying it
+catalog-wide. Use eligible grid predictors and metadata for that application.
+Keep the 76 calibration and 35 evaluation point records sealed. Never tune
+from their results. Preserve [B1/B2 masks and roles](specifications/SPEC-US-2027-EVIDENCE.md).
+Catalog coverage confers no permission to fill missing observations.
 
-Allow wider discrepancies where independently calibrated uncertainty is
-larger. In B3, specify the interval coverage target, maximum useful width
-and absolute error limits by field. Test all three in B5. If independent
-evidence is insufficient or intervals are too wide, report the result as
-unresolved. Publish errors in physical units alongside interval scores.
+Record source support, raw and adjusted values, terrain offsets, exclusions
+and effective weights. For weighted estimates require nonnegative weights
+summing to one over eligible inputs. Flag suspect outliers and require
+corroboration before excluding plausible extremes. Reconcile wet-day
+transitions and conditional depth together, including sensitivity to the
+wet threshold. Retain historical storm and wind fields where necessary.
 
-**Return to stochastic v2 after B6.** Freeze the qualified targets and
+Freeze reproducible, field-specific criteria for these provisional flags.
+Report grade counts and the weakest fields for each station. Keep poor
+fits visible through every revision.
+
+| Flag | Meaning for a station, parameter and month |
+|---|---|
+| A | Strong agreement with adequate observational support |
+| B | Reasonable agreement with minor discrepancies |
+| C | Limited support or material disagreement |
+| D | Poor fit or severe unresolved source discrepancies in a usable estimate |
+| E | Traceable historical value retained because a new estimate lacks support |
+| U | Unresolved identity, location or value. Preserve the original record and reason without inventing an estimate. |
+
+Track independence separately from grade. Report product spread, terrain
+sensitivity, record variability and location uncertainty separately where
+estimable. Show missing diagnostics explicitly. Allow large discrepancies
+to remain visible with flags. These diagnostics cannot establish confidence
+intervals or justify relaxing a generator acceptance limit. Before any
+independent calibration, freeze coverage, maximum interval width and
+absolute error criteria by field. Test them only on qualified evidence.
+
+### Versioned replay and station links
+
+Define the identity contract in B3a. Implement the explorer in B4 and
+project pinning in B6. Each release binds the collection, database revision
+and digest, exact station filename, parameter digest, reconciliation revision
+and source manifest. Preserve old releases. WEPPcloud links must resolve
+the project's original station view even after a newer revision ships.
+For example, a static route could use
+`stations/?collection=us-2027&version=2027.1&station=id106388.par`.
+Offer comparison with a newer revision as an explicit action.
+
+At project creation, resolve Config Builder selections once and persist the
+executable release, platform and digest, generation profile and algorithm
+revision, station identity, exact effective station bytes after localization,
+RNG scheme and burn, [effective runspec](specifications/SPEC-RUNSPEC.md),
+auxiliary input identities and output schema. Retain the referenced artifacts.
+Verify hashes on replay and fail clearly on missing or mismatched inputs.
+An explicit upgrade creates a new record and preserves the old one.
+Test replay after defaults change, including missing and mismatched artifacts.
+
+**A4e-STOCH · Return to stochastic v2 after B6.** Freeze the qualified targets and
 uncertainty rules for a new prospective comparison. Preserve the original
 A4d-STOCH thresholds and HOLD. A revised station target cannot resolve
 wind-direction readback failures or establish physical humidity consistency.
