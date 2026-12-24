@@ -99,13 +99,21 @@ jobs:
             mkdir "$CARGO_HOME"
             flag=--frozen
           fi
+          rustc -vV
+          cargo -V
+          case "$RUNNER_OS" in
+            Linux) cc --version; ld --version ;;
+            macOS) clang --version; xcrun ld -v ;;
+            Windows) powershell -NoProfile -Command 'Get-ChildItem "C:\Program Files\Microsoft Visual Studio\2022\*\VC\Tools\MSVC\*\bin\Hostx64\x64\link.exe" | Select-Object -ExpandProperty VersionInfo' ;;
+          esac
           cargo test --workspace "$flag" --no-fail-fast
           cargo build --release "$flag" --bin cligen
+          cargo test --release "$flag" --test runspec_cli
           binary=target/release/cligen
           if [[ "$RUNNER_OS" == Windows ]]; then binary+=.exe; fi
           if [[ "$MODE" == offline ]]; then binary="source/$binary"; fi
           cd "$root"
-          python tools/release.py target/source candidate --run-id "$GITHUB_RUN_ID" candidate "$binary" "$TARGET"
+          python tools/release.py target/source candidate --run-id "$GITHUB_RUN_ID" candidate "$binary" "$TARGET" "$MODE"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.mode }}-${{ matrix.target }}

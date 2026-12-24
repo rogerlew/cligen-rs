@@ -7,13 +7,15 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import tarfile
 import tempfile
 import tomllib
 import zipfile
 
 from jsonschema import Draft202012Validator
 
-from source_bundle import canonical, digest, git
+from check_snapshot import verify_zip
+from source_bundle import canonical, digest, export_tree, git
 
 TARGETS = ("x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin")
 SCHEMA = Path("docs/specifications/executable-metadata-v1.schema.json")
@@ -61,7 +63,7 @@ def probe(binary):
     return json.loads(output, object_pairs_hook=unique)
 
 
-def verify(directory, target, source, run_id, status, *, native=False):
+def verify(directory, target, source, run_id, status, *, mode="native", native=False):
     binary = directory / executable(target)
     adjacent = binary.with_name(binary.name + ".json")
     require(all(p.is_file() and not p.is_symlink() for p in (binary, adjacent)),
@@ -72,7 +74,7 @@ def verify(directory, target, source, run_id, status, *, native=False):
     require(data["validation"]["status"] == status, "wrong qualification stage")
     require(data["package_version"] == version() and data["release_tag"] == "v" + version(),
             "wrong package version")
-    require(data["build"]["target"] == target and data["build"]["run_id"] == run_id
+    require(data["build"]["mode"] == mode and data["build"]["target"] == target and data["build"]["run_id"] == run_id
             and data["build"]["lockfile_sha256"] == digest(Path("Cargo.lock")),
             "candidate from different build")
     require(canonical(data["source"]) == canonical(source), "source identity mismatch")
@@ -85,7 +87,7 @@ def verify(directory, target, source, run_id, status, *, native=False):
     return data
 
 
-def candidate(binary, target, source_dir, output, run_id):
+def candidate(binary, target, source_dir, output, run_id, mode):
     source = read(source_dir / "source.json")
     verify_source(source, source_dir / ARCHIVE)
     rustc = subprocess.check_output(["rustc", "-vV"], text=True).splitlines()
@@ -100,23 +102,48 @@ def candidate(binary, target, source_dir, output, run_id):
                 package_version=version(), source=source, features=probe(staged),
                 binary=dict(name=staged.name, role="generator", sha256=digest(staged),
                             size_bytes=staged.stat().st_size),
-                build=dict(target=target, rustc=rustc[0], run_id=run_id,
+                build=dict(target=target, mode=mode, rustc=rustc[0], run_id=run_id,
                            built_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                            lockfile_sha256=digest(Path("Cargo.lock"))),
                 validation=dict(status="candidate"))
     (output / (staged.name + ".json")).write_bytes(canonical(data) + b"\n")
-    verify(output, target, source, run_id, "candidate", native=True)
+    verify(output, target, source, run_id, "candidate", mode=mode, native=True)
+
+
+def check_export(source, source_dir):
+    """At packaging, bind the manifest, exported bytes and notices to this commit."""
+    require(not git("status", "--porcelain", "--untracked-files=no"), "dirty release tree")
+    with tempfile.TemporaryDirectory() as tmp:
+        expected = export_tree(Path(tmp) / "source")
+    require(canonical(expected) == canonical({k: v for k, v in source.items()
+                                             if k != "archive_sha256"}), "wrong Git export")
+    hashes = {entry["path"]: entry["sha256"] for entry in expected["files"]}
+    hashes["SOURCE.json"] = hashlib.sha256(canonical(expected) + b"\n").hexdigest()
+    hashes["THIRD_PARTY.txt"] = digest(source_dir / "THIRD_PARTY.txt")
+    with tarfile.open(source_dir / ARCHIVE, "r|gz") as tar:
+        for member in tar:
+            if member.isdir():
+                continue
+            name = member.name.removeprefix("source/")
+            require(member.isfile() and name != member.name and ".." not in name.split("/"),
+                    "unexpected archive member")
+            if name.startswith("vendor/") or name == ".cargo/config.toml":
+                continue
+            require(name in hashes and hashlib.file_digest(tar.extractfile(member), "sha256")
+                    .hexdigest() == hashes.pop(name), f"incorrect archived file: {name}")
+    require(not hashes, "missing archive inputs")
 
 
 def qualify(inputs, source_dir, run_id):
     source = read(source_dir / "source.json")
     verify_source(source, source_dir / ARCHIVE)
+    check_export(source, source_dir)
     results = {}
     for target in TARGETS:
         hashes = {}
         for mode in ("native", "offline"):
             job = inputs / f"{mode}-{target}"
-            data = verify(job, target, source, run_id, "candidate")
+            data = verify(job, target, source, run_id, "candidate", mode=mode)
             hashes[mode] = data["binary"]["sha256"]
             hashes[mode + "_metadata"] = digest(job / (executable(target) + ".json"))
         results[target] = hashes
@@ -124,23 +151,41 @@ def qualify(inputs, source_dir, run_id):
                 run_id=run_id, release_tag="v" + version(), targets=results)
 
 
+def verified_release(record, result, source):
+    """Consume an operator-reviewed deposit and an independent GitHub run receipt."""
+    evidence = read(record)
+    run_id = result["run_id"]
+    tag = result["release_tag"]
+    commit = result["source_commit"]
+    require(run_id != "local" and canonical(result) == canonical(evidence["qualification"]),
+            "unverified release candidates")
+    require(git("rev-parse", "refs/tags/" + tag + "^{commit}") == commit,
+            "tag and qualification disagree")
+    receipt = json.loads(subprocess.check_output(
+        ["gh", "api", f"repos/rogerlew/cligen-rs/actions/runs/{run_id}"]))
+    require(receipt["head_sha"] == commit and receipt["head_branch"] == "main"
+            and receipt["path"] == ".github/workflows/build.yml"
+            and receipt["event"] == "workflow_dispatch" and receipt["conclusion"] == "success",
+            "not a qualified main workflow")
+    require(all(re.fullmatch(r"10\.5281/zenodo\.[1-9][0-9]*", evidence[key])
+                for key in ("version_doi", "concept_doi"))
+            and evidence["version_doi"] != evidence["concept_doi"], "invalid DOI pair")
+    archive = record.parent / "zenodo.zip"
+    require(verify_zip(archive, source) == evidence["zenodo_sha256"], "wrong deposit archive")
+    return dict(status="release", notes=NOTES, version_doi=evidence["version_doi"],
+                zenodo_sha256=evidence["zenodo_sha256"])
+
+
 def distribute(inputs, source_dir, output, run_id, record=None):
     result = qualify(inputs, source_dir, run_id)
     source = read(source_dir / "source.json")
     validation = dict(status="rehearsal", notes=NOTES)
     if record:
-        evidence = read(record)
-        require(run_id != "local" and canonical(result) == canonical(evidence["qualification"]),
-                "unverified release candidates")
-        require(git("rev-parse", result["release_tag"] + "^{commit}") == result["source_commit"],
-                "tag and qualification disagree")
-        require(re.fullmatch(r"10\.5281/zenodo\.[1-9][0-9]*", evidence["concept_doi"])
-                and evidence["version_doi"] != evidence["concept_doi"], "invalid DOI pair")
-        validation.update(status="release", version_doi=evidence["version_doi"],
-                          zenodo_sha256=evidence["zenodo_sha256"])
+        validation = verified_release(record, result, source)
     output.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(source_dir / ARCHIVE, output / ARCHIVE)
     (output / "qualification.json").write_bytes(canonical(result) + b"\n")
+    final_hashes = {}
     for target in TARGETS:
         src = inputs / f"native-{target}"
         name = executable(target)
@@ -160,6 +205,11 @@ def distribute(inputs, source_dir, output, run_id, record=None):
             with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED) as bundle:
                 for path in sorted(stage.iterdir()):
                     bundle.write(path, path.name)
+            final_hashes[target] = dict(executable_sha256=digest(stage / name),
+                                        sidecar_sha256=digest(stage / (name + ".json")),
+                                        archive=archive.name, archive_sha256=digest(archive))
+    (output / "inventory.json").write_bytes(canonical(dict(
+        validation=validation, targets=final_hashes, qualification=result)) + b"\n")
     sums = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(output.iterdir()))
     (output / "SHA256SUMS").write_text(sums, encoding="utf-8")
 
@@ -173,12 +223,13 @@ def main():
     probe_cli = commands.add_parser("candidate")
     probe_cli.add_argument("binary", type=Path)
     probe_cli.add_argument("target", choices=TARGETS)
+    probe_cli.add_argument("mode", choices=("native", "offline"))
     dist = commands.add_parser("distribute")
     dist.add_argument("inputs", type=Path)
     dist.add_argument("--verified-record", type=Path)
     args = cli.parse_args()
     if args.command == "candidate":
-        candidate(args.binary, args.target, args.source_dir, args.output, args.run_id)
+        candidate(args.binary, args.target, args.source_dir, args.output, args.run_id, args.mode)
     else:
         distribute(args.inputs, args.source_dir, args.output, args.run_id, args.verified_record)
 

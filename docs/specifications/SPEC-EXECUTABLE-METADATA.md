@@ -36,7 +36,7 @@ are producer claims. Check downstream support independently.
 
 Validate the [JSON Schema](executable-metadata-v1.schema.json) and reject
 duplicate keys. Compare the binary's exact basename, size and SHA-256,
-target, Rust version, package version and source identity to qualification.
+target, build mode (native checkout or offline rebuild), Rust version, package version and source identity to qualification.
 The clean source manifest covers the tracked files selected for the offline
 bundle, sorted by relative POSIX path. Reject absolute paths, traversal,
 duplicates and links. Hash its array as compact UTF-8 JSON, object keys
