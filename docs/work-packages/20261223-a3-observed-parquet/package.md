@@ -11,8 +11,9 @@ Let `cligen run inp.yaml` produce an observed climate directly from
 a mapped daily Parquet series. Preserve the supplied weather at source
 precision, synthesize the storm once and deliver RHmin/RHmax for MELODIST H4
 or VPDmin/VPDmax for hourly vapor pressure on WEPP Forest's clock.
-Use current wepppy source contracts. The active Prism800m bulk product
-provides daily TD and separate wind. Its VPD extension is prospective.
+Accept exactly one prepared file per series from any producer. wepppy
+owns all joins and site preparation. Keep the reader independent of
+dataset names and route all choices through explicit roles and units.
 Melt response is expected. ET work is deferred.
 
 ## Scope and authority
@@ -35,12 +36,13 @@ reporting. No scientific promotion follows from file interoperability.
 
 ## Plan
 
-1. **Freeze fixtures before code.** Use [gridMET](artifacts/gridmet.yaml),
+1. **Freeze fixtures before code.** Start with the [generic site](artifacts/site.yaml).
+   Test [gridMET](artifacts/gridmet.yaml),
    [Daymet](artifacts/daymet.yaml) and both PRISM layouts
    ([current fields](artifacts/prism.yaml), [future VPD](artifacts/prism-vpd.yaml))
    as proposed runspecs. Create small offline Parquet fixtures, hashes,
    expected normalized rows, humidity reference vectors and rejection
-   fixtures. Exercise current producer schemas and an independent reader.
+   fixtures. Exercise single-file mappings and an independent reader.
    Freeze updated runspec, profile, provenance, mapped-input and v2
    output contracts and field manifest. Keep v1 artifacts immutable.
 2. **Resolve input.** Add typed role bindings, explicit units and a
@@ -77,7 +79,10 @@ months or years. Count padded dates separately from usable forcing.
 | Producer-padded Daymet | 2020-01-01 to 2021-01-01 | 366 / 365 / 1 | Keep supplied Dec 31 forcing, exclude it from observed counts |
 | Raw official Daymet leap year | same leap window | 366 expected / 365 / 1 | Reject incomplete forcing without shifting Feb 29 |
 
-Use `gregorian_v1` or `wepppy_daymet_padded_v1` as specified.
+Use `gregorian_v1` for all-observed input or `masked_gregorian_v1`
+with a mapped Boolean `source_observed` for producer-supplied padding.
+Also test an interior masked day unrelated to any source convention.
+Reject missing, null or non-Boolean masks for the masked calendar.
 [Official Daymet](../../specifications/SPEC-A10-CORPUS.md#daymet-calendar-contract)
 retains February 29 and omits December 31 in leap years. Test boundary
 duplicates across row groups, missing interior and last rows, and a
@@ -114,14 +119,18 @@ cargo crap --workspace --lcov target/lcov.info --exclude 'tests/**' --fail-above
   typed output. Verify the Parquet echo, exact span and default-enabled
   quality report with a v2 provenance payload.
 - Verify PRISM 800 m metric values and MJ/m²/day radiation conversion.
-  Join centroid wind by date, reject mismatched axes or dual bindings,
-  and verify a changed wind file changes run identity. Current fields
+  Read inline wind only. Reject `observed.wind`, path lists, globs and
+  missing mapped columns even if a matching file is nearby. Changing
+  inline wind must change input identity. Current PRISM fields
   must reject the VPD method. Use a separate synthetic extension for
   the positive VPD test.
 - Test `.prn.parquet` and ordinary `.parquet`, renamed/reordered
   physical columns, pandas timestamps, supplemental columns and
   explicit unit conversions. Equivalent inputs produce equal normalized
-  weather. Distinct mappings and bytes retain distinct lineage.
+  weather. Change only the free-form source label and require identical
+  weather, masks, storm draws and RNG state. Distinct mappings, labels
+  and bytes retain distinct lineage. Test every humidity method with
+  arbitrary labels and no dataset registry.
 - Prove exact canonical source retention, including sub-PRN wet amounts,
   dry days and unchanged supplied Daymet TD with conflicting unused VP.
   Exercise a separately mapped scalar with RH and VPD. Vary the scalar

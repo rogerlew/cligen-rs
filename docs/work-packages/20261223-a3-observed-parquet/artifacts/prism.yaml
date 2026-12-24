@@ -1,4 +1,4 @@
-# Current wepppy Prism800m source fields. Use raw tdmean explicitly.
+# Proposed producer assembly with current PRISM fields and centroid wind.
 cligen_runspec: 1
 station: {par: station.par}
 mode: observed
@@ -6,7 +6,7 @@ generation_profile: observed_parquet_v1
 simulation: {begin_year: 2021, years: 1, interpolation: fourier}
 observed:
   location: station
-  parquet: prism800m-source-ws.parquet
+  parquet: prism.prn.parquet
   source: observed_prism_800m
   calendar: gregorian_v1
   humidity: daily_tdew_v1
@@ -17,10 +17,6 @@ observed:
     tmax_c: tmax
     tdew_c: tdmean
     solar_langley_day: {column: soltotal, unit: MJ/m2/day}
-  wind:
-    parquet: gridmet-wind.parquet
-    columns:
-      date: "__index_level_0__"
-      wind_velocity_m_s: "vs(m/s)"
-      wind_direction_deg: "th(DegreesClockwisefromnorth)"
+    wind_velocity_m_s: "vs(m/s)"
+    wind_direction_deg: "th(DegreesClockwisefromnorth)"
 output: {cli: prism.cli, parquet: prism.cli.parquet}

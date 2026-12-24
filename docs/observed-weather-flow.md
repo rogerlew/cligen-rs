@@ -2,16 +2,17 @@
 
 **Proposed handoff · 23 December 2026** · [A3 implementation package](work-packages/20261223-a3-observed-parquet/package.md) · [Normative specification](specifications/SPEC-OBSERVED-PARQUET.md)
 
-Use the active wepppy producer code and its declared units as the input
-authority. The [producer checks](work-packages/20261223-a3-observed-parquet/artifacts/review.md)
-pin the inspected revision and exercise its clients on synthetic days.
-No historical run directory is required.
+**One daily Parquet file per observed series.** Any producer can use
+this interface. The runspec names the file and maps its columns to
+weather variables. The `source` label records provenance only.
 
 ## Responsibilities
 
 1. **wepppy** selects the dataset, location, spatial mode, dates, station
    and preparation steps. It owns data suitability, units and adjustments.
-   Future integration supplies the daily file and an `inp.yaml` mapping.
+   It aligns all contributing datasets by date, including shared wind,
+   and supplies one prepared file plus the mapping in `inp.yaml`. An
+   existing file with all selected variables can pass through unchanged.
 2. **cligen-rs** reads the mapped columns, generates storm timing and
    writes daily humidity extrema to `.cli.parquet` v2. The effective
    location, flags and monthly normals travel with the daily weather.
@@ -22,6 +23,51 @@ No historical run directory is required.
 Today `cligen run` reads observed `.prn` and writes a single daily dew
 point in text and optional Parquet v1. A3 is a specification and work
 package. The following examples require future implementation.
+
+## Binding a daily file
+
+Use `site.prn.parquet` for a new input or an existing `.parquet` path.
+In this [complete example](work-packages/20261223-a3-observed-parquet/artifacts/site.yaml),
+the names on the right can change with the input. The roles on the
+left define their meaning. All fields come from the same file.
+
+```yaml
+observed:
+  location: station
+  parquet: site.prn.parquet
+  source: site-42
+  calendar: gregorian_v1
+  humidity: melodist_h4_v1
+  columns:
+    date: day
+    precip_mm: rain_and_snow
+    tmin_c: low
+    tmax_c: high
+    tdew_c: dew
+    rhmin_pct: humidity_low
+    rhmax_pct: humidity_high
+    solar_langley_day: radiation
+    wind_velocity_m_s: speed
+    wind_direction_deg: bearing
+```
+
+Declare other units explicitly, for example
+`solar_langley_day: {column: radiation, unit: MJ/m2/day}`.
+Select the method by supplied quantities. The same product can use
+different bindings when its delivered fields change.
+
+| Available humidity | Input method | Daily output for WEPP |
+|---|---|---|
+| RH extrema | `melodist_h4_v1` | Preserve RH extrema for H4 |
+| Daily dew point | `daily_tdew_v1` | Estimate RH extrema assuming constant daily vapor pressure |
+| Daily vapor pressure | `daily_vp_v1` | Estimate RH extrema under the same assumption |
+| VPD extrema | `linear_vpd_v1` | Preserve deficits in Pa for hourly interpolation |
+
+Use `gregorian_v1` for complete observed years. When the producer
+supplies padded days, select `masked_gregorian_v1` and bind a Boolean
+column such as `source_observed: measured`. False marks a supplied
+forcing day excluded from observation counts. Both modes require all
+dates and all mapped weather values.
 
 ## What the active producers supply
 
@@ -40,41 +86,17 @@ Adding the two variables to wepppy acquisition and its cache contract
 is deferred. The current `ObservedPRISM` label routes to Daymet, and
 `PRISM` alone selects stochastic climate.
 
-## Binding a daily file
-
-Use `site.prn.parquet` for a new input or the producer's existing
-`.parquet` path. Bind canonical roles to exact physical column names.
-This example uses the interpolated gridMET layout at an illustrative
-forcing location. The station still supplies generator parameters.
-
-```yaml
-observed:
-  parquet: site.prn.parquet
-  location: {latitude_deg: 39.13545, longitude_deg: -120.21865, elevation_m: 2057.4}
-  source: gridmet
-  calendar: gregorian_v1
-  humidity: melodist_h4_v1
-  columns:
-    date: "__index_level_0__"
-    precip_mm: "pr(mm)"
-    tmin_c: "tmmn(degc)"
-    tmax_c: "tmmx(degc)"
-    rhmin_pct: "rmin(%)"
-    rhmax_pct: "rmax(%)"
-    solar_langley_day: "srad(l/day)"
-    wind_velocity_m_s: "vs(m/s)"
-    wind_direction_deg: "th(DegreesClockwisefromnorth)"
-```
-
-Use `location: station` when donor geometry is intended. Map `tdew_c`
-if the producer supplies the desired scalar. For Daymet the supplied
-dew point is authoritative, including when VP is present. To explicitly
-choose VP instead, replace `tdew_c` with `vp_pa: "vp(Pa)"` and select
-`daily_vp_v1`. No A3 conversion floors dew point at Tmin.
+The [producer checks](work-packages/20261223-a3-observed-parquet/artifacts/review.md)
+trace these examples to current wepppy code. The PRISM source and wind
+files are internal to wepppy. Future wepppy integration must verify the
+same ordered calendar labels and include both wind columns in each
+prepared series. For padded Daymet years the producer must mark the supplied
+leap-year December 31 false. Preserve supplied dew point even when VP is present.
+No A3 conversion floors dew point at Tmin.
 
 **Source versus prepared weather.** The current PRISM adapter converts
-a working copy to PRN and floors TD in the legacy text. The stored
-source remains metric and retains raw TD. A3 reads the source directly.
+a working copy to PRN and floors TD in the legacy text. The
+proposed input uses the metric values and raw TD.
 Daymet preparation can also bound solar radiation and supply shared wind
 after source serialization. Specify prepared values upstream when those
 transforms are intended. Source mapping alone makes no claim of identity

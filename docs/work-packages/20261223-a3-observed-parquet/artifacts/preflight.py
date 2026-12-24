@@ -25,7 +25,17 @@ WIND = "th(DegreesClockwisefromnorth)"
 
 
 def example(name):
-    return yaml.safe_load((HERE / f"{name}.yaml").read_text())["observed"]
+    spec = yaml.safe_load((HERE / f"{name}.yaml").read_text())["observed"]
+    assert set(spec) == {
+        "location",
+        "parquet",
+        "source",
+        "calendar",
+        "humidity",
+        "columns",
+    }
+    assert isinstance(spec["parquet"], str) and spec["parquet"].endswith(".parquet")
+    return spec
 
 
 def grid_response(year):
@@ -62,21 +72,32 @@ def bulk_frame():
     return prism.parse_bulk("\n".join(lines).encode(), [cell], start, end)[cell.id]
 
 
-def check(root, spec, frame, year):
-    path = root / spec["parquet"]
-    frame.to_parquet(path)
-    file = pq.ParquetFile(path)
-    table = file.read()
+def mapped(table, spec):
     fields = {
         role: (binding if isinstance(binding, str) else binding["column"])
         for role, binding in spec["columns"].items()
     }
     assert set(fields.values()) <= set(table.column_names)
     assert len(fields) == len(set(fields.values()))
-    dates = pd.DatetimeIndex(table[fields.pop("date")].to_pylist())
+    return table.select(list(fields.values())).rename_columns(list(fields))
+
+
+def check(root, spec, frame, year):
+    path = root / spec["parquet"]
+    frame.to_parquet(path)
+    file = pq.ParquetFile(path)
+    table = file.read()
+    roles = mapped(table, spec)
+    assert mapped(table, dict(spec, source="another label")).equals(roles)
+    dates = pd.DatetimeIndex(roles["date"].to_pylist())
     assert dates.equals(pd.date_range(f"{year}-01-01", f"{year}-12-31"))
-    for name in fields.values():
-        assert all(D(str(value)).is_finite() for value in table[name].to_pylist())
+    for name in roles.column_names:
+        if name == "source_observed":
+            mask = roles[name].to_pylist()
+            assert all(type(x) is bool for x in mask)
+            assert spec["calendar"] == "masked_gregorian_v1"
+        elif name != "date":
+            assert all(D(str(value)).is_finite() for value in roles[name].to_pylist())
     codecs = {
         file.metadata.row_group(i).column(j).compression
         for i in range(file.num_row_groups)
@@ -86,9 +107,39 @@ def check(root, spec, frame, year):
         path.name,
         len(dates),
         ",".join(sorted(codecs)),
-        ",".join(fields.values()),
+        ",".join(table.column_names),
     )
-    return dates
+    return roles
+
+
+def check_generic(root, grid, original):
+    spec = example("site")
+    assert spec["source"] != grid["source"]
+    assert spec["humidity"] == grid["humidity"]
+    columns = spec["columns"]
+    renamed = original.rename_columns([columns[k] for k in original.column_names])
+    frame = renamed.to_pandas(ignore_metadata=True).set_index(columns["date"])
+    frame = frame[frame.columns[::-1]]
+    assert check(root, spec, frame, 2020).equals(original)
+    print("Relabeled and reordered site matches every gridMET role.")
+    masked = dict(
+        spec,
+        parquet="masked.parquet",
+        calendar="masked_gregorian_v1",
+        columns=dict(columns, source_observed="measured"),
+    )
+    frame["measured"] = [True] * 365 + [False]
+    roles = check(root, masked, frame, 2020)
+    assert roles["source_observed"].to_pylist() == [True] * 365 + [False]
+    assert roles.drop(["source_observed"]).equals(original)
+    print("Masked example 366 forcing, 365 observed, 1 supplied on Dec 31.")
+
+
+def assemble(weather, wind):
+    # Model the future producer handoff. CLIGEN never reads a second file.
+    if not weather.index.is_unique or not weather.index.equals(wind.index):
+        raise ValueError("weather and wind date mismatch")
+    return weather.join(wind[["vs(m/s)", WIND]], validate="one_to_one")
 
 
 def examples(root):
@@ -101,7 +152,7 @@ def examples(root):
         frame = gridmet.retrieve_historical_timeseries(-120, 39, 2020, 2020)
     assert frame["pr(mm/day)"].eq(25.4).all()
     assert frame["rmin(%)"].eq(30).all() and frame["rmax(%)"].eq(90).all()
-    check(root, grid, frame, 2020)
+    check_generic(root, grid, check(root, grid, frame, 2020))
     raw = "year,yday,dayl(s),prcp(mm/day),srad(W/m^2),swe(kg/m^2),tmax(degc),tmin(degc),vp(Pa)\n"
     raw += "".join(
         f"2021,{i},36000.0,25.4,100.0,0.0,10.0,0.0,500.0\n" for i in range(1, 366)
@@ -123,13 +174,28 @@ def examples(root):
         "unit": "MJ/m2/day",
     }
     assert all(abs(x - 200) <= math.ulp(200.0) for x in frame.soltotal * (1e6 / 41840))
-    dates = check(root, source, frame, 2021)
-    assert dates.equals(check(root, source["wind"], wind, 2021))
+    for bad in [
+        wind.iloc[:-1],
+        wind.shift(1, freq="D"),
+        pd.concat([wind, wind.iloc[-1:]]),
+    ]:
+        try:
+            assemble(frame, bad)
+        except ValueError:
+            continue
+        raise AssertionError("misaligned wind accepted")
+    joined = assemble(frame, wind)
+    roles = check(root, source, joined, 2021)
+    assert roles["wind_velocity_m_s"].to_pylist() == wind["vs(m/s)"].tolist()
+    assert roles["wind_direction_deg"].to_pylist() == wind[WIND].tolist()
+    print("Producer assembly rejected short, shifted and duplicate wind axes.")
     vpd = example("prism-vpd")
     assert vpd["humidity"] == "linear_vpd_v1"
     for k in ["min", "max"]:
         assert vpd["columns"][f"vpd{k}_pa"] == {"column": f"vpd{k}", "unit": "hPa"}
         assert f"vpd{k}" not in frame
+    extended = joined.assign(vpdmin=1.5, vpdmax=4.0)
+    check(root, vpd, extended, 2021)
     print(
         "Prism800m ppt 25.4 mm, tdmean -3 C, soltotal 200 langley/day. VPD extension requires both missing columns."
     )

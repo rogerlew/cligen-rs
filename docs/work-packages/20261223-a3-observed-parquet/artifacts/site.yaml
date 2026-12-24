@@ -1,0 +1,23 @@
+cligen_runspec: 1
+station: {par: station.par}
+mode: observed
+generation_profile: observed_parquet_v1
+simulation: {begin_year: 2020, years: 1, interpolation: fourier}
+observed:
+  location: station
+  parquet: site.prn.parquet
+  source: site-42
+  calendar: gregorian_v1
+  humidity: melodist_h4_v1
+  columns:
+    date: day
+    precip_mm: rain_and_snow
+    tmin_c: low
+    tmax_c: high
+    tdew_c: dew
+    rhmin_pct: humidity_low
+    rhmax_pct: humidity_high
+    solar_langley_day: radiation
+    wind_velocity_m_s: speed
+    wind_direction_deg: bearing
+output: {cli: site.cli, parquet: site.cli.parquet}

@@ -20,6 +20,8 @@ The present dispatch covers design and scaffolding only.
 - [x] 2026-12-23 17:24 PST — traced active wepppy dispatch and verified
   fresh producer frames with synthetic responses. Superseded the earlier
   PRISM mapping and file-based design evidence.
+- [x] 2026-12-23 17:30 PST — specified one producer-prepared file per
+  series and verified renamed roles, inline wind and a Boolean mask.
 - [ ] Freeze implementation fixtures and machine schemas.
 - [ ] Implement input resolution and the observed generation seam.
 - [ ] Publish v2, verify readback, record review and disposition.
@@ -35,7 +37,9 @@ ObservedPRISM route selects Daymet. See the
 ## Decision Log
 
 Use typed YAML bindings and accept ordinary Parquet names alongside
-`.prn.parquet`. Join separate wind on identical calendar labels.
+`.prn.parquet`. The producer aligns wind by date before writing a
+single daily file. Only roles, units, calendar and method govern reading.
+Use a Boolean column for masked calendars. Keep the source label opaque.
 Preserve gridMET RH. Trust supplied Daymet TD and keep VP selection
 explicit. Use constant daily VP for TD-derived RH extrema, including
 the proposed current-field PRISM example. The separate PRISM VPD
@@ -90,12 +94,12 @@ diff -u "$a/preflight.txt" "$scratch/receipt"
 cargo test --test cli_parity --test runspec_cli --test parquet_output
 ```
 
-After implementation, exercise the three current layouts. The donor
+After implementation, exercise the single-file examples. The donor
 is for software testing only.
 
 ```sh
 cp fixtures/mt-wilson-ca/ca046006.par "$out/station.par"
-for name in gridmet daymet prism
+for name in site gridmet daymet prism prism-vpd
 do
   cp "$a/$name.yaml" "$out/$name.yaml"
   cargo run --bin cligen -- run "$out/$name.yaml" || exit 1
@@ -104,18 +108,21 @@ done
 import sys
 from pathlib import Path
 import pyarrow.parquet as pq
-for name, days in [("gridmet", 366), ("daymet", 365), ("prism", 365)]:
+for name, days in [("site", 366), ("gridmet", 366), ("daymet", 365), ("prism", 365)]:
     t = pq.read_table(Path(sys.argv[1]) / f"{name}.cli.parquet")
     assert t.num_rows == days
     assert set(t["humidity_method"].to_pylist()) == {"melodist_h4_v1"}
     assert all(t[k].null_count == 0 for k in ("rhmin_pct", "rhmax_pct"))
     assert all(t[k].null_count == days for k in ("vpdmin_pa", "vpdmax_pa"))
+vpd = pq.read_table(Path(sys.argv[1]) / "prism-vpd.cli.parquet")
+assert set(vpd["humidity_method"].to_pylist()) == {"linear_vpd_v1"}
+assert vpd["vpdmin_pa"].to_pylist() == [150.] * 365
+assert vpd["vpdmax_pa"].to_pylist() == [400.] * 365
 PY
 ```
 
-Bind the VPD example to the current PRISM source and require failure
-on missing deficit columns. Exercise its positive case with a separate
-synthetic file containing both extrema.
+In a fresh directory bind the VPD example to `prism.prn.parquet` and require failure
+on missing deficit columns. Reject a second weather path at resolution.
 
 ## Validation and Acceptance
 
@@ -163,3 +170,6 @@ PRISM example and compatibility checks.
 Revision 4, 2026-12-23 — replaced the converted PRISM example with
 the active metric source and separate wind mapping. Isolated the future
 VPD path and replaced the design preflight with fresh producer checks.
+
+Revision 5, 2026-12-23 — moved assembly entirely to the producer.
+Replaced the dataset-specific calendar with a mapped observation mask.

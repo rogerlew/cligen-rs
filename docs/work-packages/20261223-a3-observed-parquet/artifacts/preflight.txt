@@ -1,7 +1,12 @@
-gridmet_2020-2020.parquet 366 SNAPPY pr(mm/day),tmmn(degc),tmmx(degc),tdew(degc),rmin(%),rmax(%),srad(l/day),vs(m/s),th(DegreesClockwisefromnorth)
-daymet_2021-2021.parquet 365 SNAPPY prcp(mm/day),tmin(degc),tmax(degc),tdew(degc),srad(l/day),vs(m/s),th(DegreesClockwisefromnorth)
-prism800m-source-ws.parquet 365 SNAPPY ppt,tmin,tmax,tdmean,soltotal
-gridmet-wind.parquet 365 SNAPPY vs(m/s),th(DegreesClockwisefromnorth)
+gridmet_2020-2020.parquet 366 SNAPPY pr(mm/day),srad(Wm-2),srad(l/day),tmmx(degc),tmmn(degc),tavg(degc),vs(m/s),th(DegreesClockwisefromnorth),rmax(%),rmin(%),ravg(%),tdew(degc),__index_level_0__
+site.prn.parquet 366 SNAPPY bearing,speed,radiation,humidity_high,humidity_low,dew,high,low,rain_and_snow,day
+Relabeled and reordered site matches every gridMET role.
+masked.parquet 366 SNAPPY bearing,speed,radiation,humidity_high,humidity_low,dew,high,low,rain_and_snow,measured,day
+Masked example 366 forcing, 365 observed, 1 supplied on Dec 31.
+daymet_2021-2021.parquet 365 SNAPPY year,yday,dayl(s),prcp(mm/day),srad(W/m^2),swe(kg/m^2),tmax(degc),tmin(degc),vp(Pa),vs(m/s),th(DegreesClockwisefromnorth),srad(J/m^2),srad(l/day),tdew(degc),__index_level_0__
+prism.prn.parquet 365 SNAPPY ppt,tmin,tmax,tdmean,soltotal,vs(m/s),th(DegreesClockwisefromnorth),date
+Producer assembly rejected short, shifted and duplicate wind axes.
+prism-vpd.prn.parquet 365 SNAPPY ppt,tmin,tmax,tdmean,soltotal,vs(m/s),th(DegreesClockwisefromnorth),vpdmin,vpdmax,date
 Prism800m ppt 25.4 mm, tdmean -3 C, soltotal 200 langley/day. VPD extension requires both missing columns.
 Daymet TD -5 C RHmin / RHmax (%) 34.2351079776 68.9103829567
 Daymet TD +2 C RHmin / RHmax (%) 57.4091313056 100.0000000000

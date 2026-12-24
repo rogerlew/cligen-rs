@@ -17,7 +17,7 @@ axes. A revision of one does not imply a revision of another.
 ## Active queue
 
 **2026-12-23 · A3 observed weather interchange, scaffolded.** Freeze
-offline fixtures for [mapped Parquet input and humidity-aware output](work-packages/20261223-a3-observed-parquet/package.md)
+offline fixtures for [one mapped Parquet input per series and humidity-aware output](work-packages/20261223-a3-observed-parquet/package.md)
 under the [proposed contract](specifications/SPEC-OBSERVED-PARQUET.md)
 and [ExecPlan](exec-plans/20261223-a3-observed-parquet.md). This bounded
 cligen-rs work reopens file I/O for observed climates only. Keep wepppy

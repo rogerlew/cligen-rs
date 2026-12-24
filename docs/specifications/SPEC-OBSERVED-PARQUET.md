@@ -1,6 +1,6 @@
 # SPEC-OBSERVED-PARQUET — Mapped daily weather and humidity
 
-**Proposed revision 4 · A3 · 2026-12-23** · [Flow and examples](../observed-weather-flow.md) · [Work package](../work-packages/20261223-a3-observed-parquet/package.md)
+**Proposed revision 5 · A3 · 2026-12-23** · [Flow and examples](../observed-weather-flow.md) · [Work package](../work-packages/20261223-a3-observed-parquet/package.md)
 
 This is the prospective extension contract. No new identifier is accepted
 by the current runtime. [ADR-0001](../decisions/0001-source-code-authority-port.md)
@@ -13,19 +13,20 @@ revisions and machine schemas before accepting the new profile.
 
 ## Producer authority
 
-Follow the [active route and source fields](../observed-weather-flow.md#what-the-active-producers-supply)
-at the [checked wepppy revision](../work-packages/20261223-a3-observed-parquet/artifacts/review.md).
-Producer contracts and call paths govern units, data availability and
-day labels. No historical output or inactive helper defines the mapping.
-wepppy owns spatial preparation. A3 accepts the selected whole-year
-series before PRN quantization or legacy text replacement.
+A producer supplies exactly **one daily Parquet file per observed
+series**. It selects the site, aligns dates, combines all contributing
+sources and supplies suitable values before PRN quantization or legacy
+text replacement. The [wepppy examples](../observed-weather-flow.md#what-the-active-producers-supply)
+illustrate bindings for one producer. They impose no dataset vocabulary
+or physical column names on other producers.
 
 ## Selection
 
-The producer supplies one daily series and optionally separate daily wind.
-cligen-rs validates and converts it once. WEPP Forest will consume the
-resulting climate explicitly. No file discovery, product-specific rename
-pass, implicit source priority or weather download belongs in the reader.
+cligen-rs reads one file and resolves all mapped roles against its schema.
+No discovery, joins, implicit source priority or downloads belong in the
+reader. Reject a path list, directory, glob, secondary weather binding
+such as `observed.wind`, or a column referencing another file. The
+runspec and station parameter file retain their existing roles.
 
 - Extend `cligen_runspec: 1` with the opt-in profile `observed_parquet_v1`
   in `mode: observed`. Require exactly one of the unchanged `observed.prn`
@@ -34,7 +35,7 @@ pass, implicit source priority or weather download belongs in the reader.
   Reject combinations with other modes, legacy PRN, implicit
   profile selection, missing or duplicate keys and unknown fields.
 - `observed.parquet` is a nonempty lexical path ending in `.parquet`.
-  Prefer `.prn.parquet`. Ordinary wepppy names work without copying.
+  Prefer `.prn.parquet`. Existing ordinary `.parquet` paths work unchanged.
   Reject a CLIGEN climate artifact as observed input by its schema identity.
   Require distinct `output.cli` and `output.parquet` (`.cli.parquet`).
   Preserve runspec relative paths, station selection, interpolation,
@@ -45,9 +46,10 @@ pass, implicit source priority or weather download belongs in the reader.
   custom producer metadata, pandas or a particular physical column order.
   Read uncompressed, Snappy and Zstd columns directly. Report unsupported
   codecs with the affected column. Keep the existing Zstd output policy.
-  `source` is a nonempty product identifier for provenance, e.g.
-  `gridmet`, `daymet`, `observed_prism_800m`. The selected method and mappings
-  determine computation, independently of that label.
+  `source` is a nonempty free-form provenance label. No allowlist,
+  method selection, unit inference, calendar rule or validation may
+  depend on it. Changing only this label changes provenance and run
+  identity. Weather, masks, storm draws and RNG state must stay identical.
 - Declare `observed.location: station` to use the selected station
   geometry, or provide the complete target
   `{latitude_deg: 39.13545, longitude_deg: -120.21865, elevation_m: 2057.4}`
@@ -71,6 +73,7 @@ unmapped columns including alternate humidity values and auxiliary dates.
 | Role | Canonical unit or representation | Other accepted units |
 |---|---|---|
 | `date` | Date32 or timezone-free midnight Timestamp (s, ms, µs, ns), or exact UTF8 YYYY-MM-DD | string binding only |
+| `source_observed` | Boolean, required only for a masked calendar | string binding only |
 | `precip_mm` | mm of water per day | — |
 | `tmin_c`, `tmax_c`, `tdew_c` | degC | `K` − 273.15 or `degF` with (x − 32) × 5 / 9 |
 | `rhmin_pct`, `rhmax_pct` | percent | `fraction` × 100 |
@@ -83,28 +86,13 @@ Require date, precipitation, Tmin, Tmax and the selected humidity roles
 on **every** day, dry days included. Solar is optional. Wind
 speed and direction are optional together. Omission explicitly retains
 the generated variable across the series. A mapped null never requests
-generation. Accept scalar Float32, Float64 and exactly f64-representable
-integer values. Reject null, nonfinite, invalid cast or unit, negative
+generation. For numeric roles accept scalar Float32, Float64 and exactly
+f64-representable integer values. Reject null, nonfinite, invalid cast or unit, negative
 precipitation, solar or speed, direction outside [0,360], reversed air
 extrema and invalid humidity domains. No PRN sentinel semantics apply.
 Errors name path, role, physical column, row and date where available.
 Producer owns product suitability, unit truth, missing-value cleanup,
 pixel choice and any adjustment. Never estimate or correct a supplied TD.
-
-### Shared wind
-
-The active Prism800m producer writes one `gridmet-wind.parquet` at the
-watershed centroid alongside daily files for the selected cells.
-[Bind it once per runspec](../work-packages/20261223-a3-observed-parquet/artifacts/prism.yaml)
-with optional `observed.wind`, containing exactly `parquet` and `columns`.
-Require exactly `date`, `wind_velocity_m_s` and `wind_direction_deg`
-in this mapping. It replaces both inline wind bindings. Reject duplicate
-sources. Apply the same path, unit and validity rules to both files.
-Match the complete ordered date axes exactly by civil label. Reject any
-gap, duplicate, shift or extra date. Do not perform subdaily realignment.
-Bind both lexical paths, mappings and file hashes into run identity.
-Omitting both wind sources selects CLIGEN wind, which does not reproduce
-the Prism800m product.
 
 ## Dates and missingness
 
@@ -117,16 +105,14 @@ fail before RNG consumption. This profile requires complete coverage
 and has no implicit 100-year cut or EOF generation. The PRN rules stay
 unchanged.
 
-- `gregorian_v1` declares complete source dates.
-- `wepppy_daymet_padded_v1` declares a complete producer-supplied
-  Gregorian axis with leap-year December 31 supplied by the producer.
-  Preserve that row as delivered and mark it `source_observed=false`.
-  February 29 is observed. In ordinary years every date is observed.
-  [Daymet](https://daymet.ornl.gov/single-pixel-tool-guide) and the
-  [A10 calendar](SPEC-A10-CORPUS.md#daymet-calendar-contract) distinguish
-  raw `daymet_official_365_v1` from this padded product. Reject raw
-  incomplete years here. Never shift dates, fill values or infer the
-  transform from row count. A3 leaves further imputation policy deferred.
+- `gregorian_v1` explicitly declares every supplied day observed.
+  Omit the mask binding. Emit `source_observed=true` on every row.
+- `masked_gregorian_v1` requires a non-null Boolean `source_observed`
+  binding in the same file. Copy it unchanged. A false row still requires
+  complete supplied forcing and is excluded from observational counts.
+  The producer marks padded days. No reader may infer a mask from a
+  label, date, repeated value or row count. Reject an incomplete axis
+  under either calendar. Never shift dates or fill missing values.
 
 Preflight expected axis, observed and masked counts over [start, end)
 with end the following January 1. A valid forcing row requires all mapped
@@ -171,12 +157,11 @@ methods bind exactly one of TD or VP. Record scalar origin in provenance
 as `mapped_td`, `daily_vp`, `rh_midpoint` or `vpd_endpoint_mean`.
 Melt response is expected. Evapotranspiration changes and evaluation are deferred.
 
-**[gridMET](https://www.climatologylab.org/gridmet.html).** Preserve
+**Supplied RH pair.** Preserve
 0 < RHmin ≤ RHmax ≤ 100 after unit conversion. Without a mapped
 scalar use TD(E(m) × (RHmin + RHmax)/200).
 
-**Daily TD or VP.** For [Daymet](https://daymet.ornl.gov/single-pixel-tool-guide) prefer
-wepppy's supplied daily dew point. Preserve it exactly in `tdew_c`
+**Daily TD or VP.** For a mapped daily dew point preserve `tdew_c` exactly
 after declared unit conversion and set vp = E(tdew_c). With an explicit
 VP mapping instead, use the positive supplied VP and set the scalar
 to TD(vp). Do not compare the two sources or apply a Tmin floor.
@@ -196,17 +181,8 @@ Require positive results. For a = b the two results coincide. Constant
 vp is an assumption for deriving endpoints. H4 between those endpoints
 generally gives varying hourly vapor pressure.
 
-**Current PRISM 800 m.** The metric source uses `date`, `ppt`, `tmin`,
-`tmax`, `tdmean` and `soltotal`. Convert solar MJ/m²/day to langleys/day.
-The explicit `daily_tdew_v1` example treats raw `tdmean` as daily TD
-and derives RH for H4 using the assumption above. That is a proposed
-use of current fields. It does not reproduce the legacy PRN and CLI
-transformations or provide observed deficit extrema.
-
-**[PRISM deficit extension](https://prism.nacse.org/documents/PRISM_datasets.pdf).**
-The current bulk protocol supplies neither deficit column. Selecting
-`linear_vpd_v1` without both must fail at binding. For an explicitly
-extended source preserve 0 ≤ VPDmin ≤ VPDmax, converting hPa to Pa once. Do not
+**Supplied VPD pair.** Require both deficit roles at binding. Preserve
+0 ≤ VPDmin ≤ VPDmax after conversion to Pa. Do not
 convert the pair to RH. Prefer mapping the supplied daily mean
 dew point for the scalar. When omitted, estimate a representative
 scalar from endpoint pressures, TD(((E(a) − VPDmin) + (E(b) − VPDmax))/2).
@@ -331,7 +307,7 @@ e_h   = E(T_h) − VPD_h
 RH_h  = 100 × e_h / E(T_h)
 ```
 
-This PRISM assumption pairs extrema with temperature, without observed
+This calculation pairs extrema with temperature, without observed
 times of occurrence. Interpolating endpoint RH yields a different e_h.
 Reject nonfinite or nonpositive e_h with date, hour and forcing values.
 Never substitute a different humidity method or invented dry-air floor.

@@ -4,7 +4,8 @@
 
 ## Static inspection
 
-The input authority is wepppy `ef5fa09bcb5f9050331274dc59f9f7b14ed88259`.
+For the wepppy examples the input authority is
+wepppy `ef5fa09bcb5f9050331274dc59f9f7b14ed88259`.
 Start with `wepppy/nodb/core/climate_mode_build_services.py:44–55,70,88`.
 `Observed` and `ObservedPRISM` dispatch to Daymet. `PRISM` selects
 stochastic climate. `Prism800m` selects historic PRISM. The earlier
@@ -39,16 +40,23 @@ diff -u "$a/preflight.txt" "$scratch/receipt"
 
 The script substitutes synthetic gridMET and Daymet network responses,
 stubs Redis health probes at import and feeds a synthetic bulk response
-to the PRISM parser. It serializes the returned frames with the producer's
-pandas call and checks the physical mappings with PyArrow. No archived
-files, weather services, full project builds or Rust A3 reader are used.
-The interpolated gridMET route was inspected statically.
+to the PRISM parser. It uses pandas to write one Parquet per example
+and PyArrow to resolve mapped roles. The interpolated gridMET route
+was inspected statically. No archives, weather downloads, full project
+builds or Rust A3 reader are involved.
 
-All mapped columns were finite and all four files used Snappy compression.
-The 2020 point series had 366 dates. The 2021 Daymet, PRISM and wind
-series each had 365, with identical PRISM and wind labels. PRISM retained
-25.4 mm precipitation and −3 °C TD. Its 8.368 MJ/m²/day converts to
-200 langleys/day. Neither proposed VPD column was present.
+All six independent files used Snappy. Mapped weather was finite.
+
+| Example | Result |
+|---|---|
+| Point gridMET and [generic site](site.yaml) | 366 dates in 2020. Reversing field order and changing physical names and the source label preserved every mapped role. |
+| Masked site | 366 complete forcing rows. A Boolean column marks December 31 false, giving 365 observed rows without changing weather. |
+| Daymet | 365 dates in 2021 with supplied TD. Unmapped VP remains unused. |
+| Prepared PRISM | The script simulates future producer assembly. It joins 365 ordered dates with centroid wind and rejects short, shifted and duplicate wind axes. Readback preserves both wind fields. Precipitation is 25.4 mm, TD is −3 °C and 8.368 MJ/m²/day converts to 200 langleys/day. |
+| Extended PRISM | Current fields lack both deficits. The script adds synthetic 1.5 and 4.0 hPa columns to the prepared frame for the proposed VPD example. |
+
+The last two assemblies are design fixtures. The current wepppy
+writer still stores separate PRISM and wind sources. Integration is deferred.
 
 Independent Decimal calculations exercise the daily pairs and hourly
 paths. At 5 °C between 0 and 10 °C, deficits of 150 and 400 Pa give
