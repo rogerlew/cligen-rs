@@ -1,0 +1,190 @@
+"""Local Playwright smoke and accessibility checks. Never record station values."""
+
+import argparse
+import functools
+import http.server
+import os
+import threading
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+
+class Silent(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def audit(page, name):
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), name
+    if not page.evaluate("!!window.axe"):
+        page.add_script_tag(path=os.environ["AXE_JS"])
+    problems = page.evaluate(
+        """async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.id,v.nodes.length,v.nodes[0].target])"""
+    )
+    if problems:
+        raise ValueError((name, problems))
+
+
+def exercise(page, base, mobile, full):
+    page.goto(base)
+    page.wait_for_selector("#dots circle")
+    assert page.locator("#dots circle").count() == 2757
+    audit(page, "map")
+    page.click("#plus")
+    assert page.get_attribute("#atlas", "viewBox").endswith("500 305")
+    page.click("#resetMap")
+    page.click("#next")
+    page.click("#prev")
+    page.select_option("#state", "PI")
+    assert page.locator("#dots circle").count() == 0
+    assert page.locator("#results").inner_text() == "8 results"
+    page.click("#clear")
+    page.select_option("#change", "promoted")
+    assert page.locator("#results").inner_text() == "55 results"
+    page.click("#clear")
+    page.select_option("#grade", "A")
+    assert page.locator("#results").inner_text() == "294 results"
+    page.click('[data-pass="first"]')
+    assert page.locator("#results").inner_text() == "306 results"
+    page.click("#clear")
+    page.fill("#search", "zzzzzzz")
+    assert page.locator("#results").inner_text() == "0 results"
+    page.fill("#search", "id106388.par")
+    assert page.locator("#dots circle").count() == 1
+    if mobile:
+        page.locator(".row").first.tap()
+    else:
+        page.locator("#dots circle").first.click(force=True)
+    page.wait_for_selector("#heat button")
+    assert (
+        page.url
+        == base
+        + "stations/?collection=us-2027&version=2027.b4.1&station=id106388.par#first"
+    )
+    assert page.locator('[data-pass="first"]').get_attribute("aria-pressed") == "true"
+    page.click('[data-pass="final"]')
+    assert page.locator("#heat button").count() == 144
+    assert page.locator("#chart svg").count() == int(full)
+    audit(page, "station")
+    page.focus("#heat button")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowRight")
+    assert page.locator("#heat button:focus").get_attribute("data-index") == "13"
+    for direction in ("ArrowRight", "ArrowLeft"):
+        for _ in range(11):
+            page.keyboard.press(direction)
+            assert page.evaluate("""() => {
+                const b=document.activeElement;
+                const rect=b.getBoundingClientRect();
+                return rect.left>=b.closest("tr").querySelector("th").getBoundingClientRect().right-1 &&
+                  rect.right<=document.querySelector("#heat").getBoundingClientRect().right+1;
+            }""")
+    page.select_option("#field", "5")
+    page.select_option("#month", "11")
+    page.click('[data-pass="first"]')
+    assert (
+        page.locator("#heat button[aria-pressed=true]").get_attribute("data-index")
+        == "71"
+    )
+    if full:
+        page.check("#adjusted")
+        page.click("#chart summary")
+        assert page.locator("#chart tbody tr").count() == 12
+        page.click("#details summary")
+        audit(page, "tables")
+    page.goto(
+        base + "stations/?collection=us-2027&version=2027.b4.1&station=ak505076.par"
+    )
+    page.wait_for_selector("#heat button")
+    assert page.locator("#heat button.gE").count() == 144
+    page.goto(
+        base + "stations/?collection=us-2027&version=2027.b4.1&station=pi914229.par"
+    )
+    page.wait_for_selector("#heat button")
+    assert page.locator("#heat button.gU").count() == 144
+    if full:
+        assert page.locator("#details").inner_text().count("—") > 0
+    page.click("#compare")
+    page.wait_for_selector("#pair")
+    page.select_option("#month", "11")
+    page.select_option("#field", "11")
+    assert (
+        page.locator("#pair").inner_text().count("—") > 0
+        or page.locator("#pair table").count() == 2
+    )
+    audit(page, "national")
+    page.click("#guide")
+    page.wait_for_selector(".article")
+    audit(page, "methods")
+    page.click("#explore")
+    page.wait_for_selector("#atlas")
+
+
+def run(path, full):
+    # Emulate a repository subpath without serving its parent or recording requests.
+    class Nested(Silent):
+        def do_GET(self):
+            if not self.path.startswith("/cligen-rs/"):
+                return self.send_error(404)
+            self.path = self.path[len("/cligen-rs") :]
+            super().do_GET()
+
+    server = http.server.ThreadingHTTPServer(
+        ("127.0.0.1", 0), functools.partial(Nested, directory=path)
+    )
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}/cligen-rs/"
+    errors = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
+        for mobile, width in [(False, 1366), (True, 390)]:
+            page = browser.new_page(
+                viewport={"width": width, "height": 900},
+                has_touch=mobile,
+                is_mobile=mobile,
+            )
+            page.set_default_timeout(6000)
+            page.on("pageerror", lambda _: errors.append("pageerror"))
+            page.on(
+                "request",
+                lambda r: (
+                    errors.append("external") if not r.url.startswith(base) else None
+                ),
+            )
+            exercise(page, base, mobile, full)
+            print("passed", width, "pixels")
+        good = "collection=us-2027&version=2027.b4.1&station=id106388.par"
+        for bad in [
+            good.upper(),
+            good.replace("id10", "ID10"),
+            good.replace("b4.1", "b4.2"),
+            good + "&station=id106388.par",
+            good + "&extra=x",
+            good.split("&station")[0],
+            good.replace("id106388.par", "%252e%252e"),
+            good.replace("id", "missing"),
+        ]:
+            page.goto(base + "stations/?" + bad)
+            page.wait_for_selector("h1")
+            assert page.locator("h1").inner_text() == "Station archive unavailable"
+        if full:
+            page.route(
+                "**/private/*.json", lambda route: route.fulfill(status=200, body="{}")
+            )
+            page.goto(base + "stations/?" + good)
+            page.wait_for_selector("h1")
+            assert page.locator("h1").inner_text() == "Station archive unavailable"
+        assert not errors, errors[:3]
+        print("exact routes and accessibility checks passed", browser.version)
+        browser.close()
+    server.shutdown()
+    server.server_close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("path", type=Path)
+    parser.add_argument("--full", action="store_true")
+    opts = parser.parse_args()
+    run(opts.path, opts.full)

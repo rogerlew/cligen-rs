@@ -1,0 +1,155 @@
+"""Build a relocatable summary-only site, or a separate local full site."""
+
+import argparse
+import csv
+import json
+import os
+from pathlib import Path
+from urllib.parse import urlencode
+
+from agreement import (
+    AUDIT,
+    B3,
+    B4,
+    COLLECTION,
+    FIELDS,
+    PASSES,
+    POLICY,
+    SOURCES,
+    VERSION,
+    boundaries,
+    encode,
+    inputs,
+    sha,
+    verified,
+)
+
+STATIC = Path(__file__).resolve().parent / "static"
+ASSETS = ("states.json", "US-Atlas-LICENSE.txt", "app.js", "atlas.css", "map.js")
+
+
+def route(par):
+    return "stations/?" + urlencode(
+        {"collection": COLLECTION, "version": VERSION, "station": par}
+    )
+
+
+def read(path):
+    with path.open() as f:
+        return {r["par"]: r for r in csv.DictReader(f)}
+
+
+def summary():
+    inputs()
+    receipt = json.loads((B4 / "verification.json").read_bytes())
+    for name, h in receipt["reports"].items():
+        verified(B4 / name, h)
+    stations = read(AUDIT / "stations.csv")
+    flags = read(B3 / "flags.csv")
+    dispositions = read(B3 / "stations.csv")
+    grades = read(B4 / "summary.csv")
+    assert len(stations) == 2765 and stations.keys() == flags.keys() == grades.keys()
+    support = {k: read(AUDIT / (k + "_support.csv")) for k in SOURCES}
+    index = []
+    for par, r in sorted(stations.items()):
+        g = grades[par]
+        place = par[:2].upper()
+        name = r["desc"][:40].strip().removesuffix(" " + place).strip()
+        item = {
+            "key": par,
+            "grids": [k for k in SOURCES if support[k][par]["status"] == "sampled"],
+            "name": name,
+            "state": place,
+            "lat": float(r["latitude"]),
+            "lon": float(r["longitude"]),
+            "warning": r["location"],
+            "reason": dispositions[par]["reason"],
+            "url": route(par),
+            "change": g["change"],
+            "height": float(r["reported_m"]),
+            "ned": [
+                float(r[x]) if r[x] else None
+                for x in ("ned_center_m", "ned_min_m", "ned_max_m")
+            ],
+        }
+        for v in PASSES:
+            item[v] = {
+                "grade": g[v + "_grade"],
+                "counts": [int(g[v + "_" + k]) for k in "dneu"],
+                "cells": g[v + "_cells"],
+                "flags": "".join(flags[par][v + "_" + k] for k in FIELDS),
+            }
+        index.append(item)
+    return {
+        "collection": COLLECTION,
+        "version": VERSION,
+        "policy": POLICY,
+        "full": False,
+        "stations": index,
+        "national": json.loads((B4 / "national.json").read_bytes()),
+        "fields": [[k, *v] for k, v in FIELDS.items()],
+        "limits": [boundaries_row[1:] for boundaries_row in boundaries().values()],
+    }
+
+
+def local(out, data, folder):
+    from verify_archive import connect
+
+    db, identity = connect(folder)
+    checks = json.loads((B4 / "verification.json").read_bytes())
+    for key in ("sources_sha256", "documents_sha256"):
+        assert identity[key] == checks[key]
+    data["full"] = True
+    data["identity"] = identity
+    (out / "private").mkdir()
+    q = db.execute(
+        "select par,parameter_sha256,payload from station_documents order by par"
+    )
+    for i, item in enumerate(data["stations"]):
+        key, h, payload = q.fetchone()
+        assert item["key"] == key and sha(payload) == h
+        item.update(id=i, sha=h)
+        (out / "private" / f"{i}.json").write_bytes(payload)
+    assert q.fetchone() is None
+    db.close()
+
+
+def shell(h, base):
+    return (
+        (STATIC / "index.html")
+        .read_text()
+        .replace("@BASE@", base)
+        .replace("@CATALOG@", h)
+    )
+
+
+def main(out, folder=None):
+    os.umask(0o077)
+    data = summary()
+    if folder:
+        from archive import private_target
+
+        private_target(out)
+        local(out, data, folder)
+    else:
+        out.mkdir(exist_ok=False)
+    (out / "stations").mkdir()
+    raw = encode(data)
+    (out / "catalog.json").write_bytes(raw)
+    for base, target in (("./", out), ("../", out / "stations")):
+        (target / "index.html").write_text(shell(sha(raw), base))
+    for asset in ASSETS:
+        (out / asset).write_bytes((STATIC / asset).read_bytes())
+    (out / ".nojekyll").touch()
+
+
+def args():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("out", type=Path)
+    p.add_argument("--local", type=Path, metavar="ARCHIVE_DIRECTORY")
+    return p.parse_args()
+
+
+if __name__ == "__main__":
+    a = args()
+    main(a.out, a.local)

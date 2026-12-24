@@ -2,6 +2,8 @@
 
 import math
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from agreement import FIXTURE, ORDER, boundaries, cell, movement, station
 
@@ -30,6 +32,14 @@ class Reference(unittest.TestCase):
                 cell("B", value, cuts)
         for flag in "EU":
             self.assertEqual(cell(flag, None, cuts), flag)
+
+    def test_altered_boundaries(self):
+        for invalid in (b"", b"duplicate", b"rounded"):
+            with (
+                patch.object(Path, "read_bytes", return_value=invalid),
+                self.assertRaises(ValueError),
+            ):
+                boundaries()
 
     def test_future(self):
         thresholds = boundaries()
