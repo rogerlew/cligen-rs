@@ -220,17 +220,48 @@ function guide() {
   active("guide");
   $("main").innerHTML =
     heading(
-      "Reference &nbsp; / &nbsp; us-2027-agreement-v1",
-      "Reading the atlas",
-      "Provisional evidence for 1991–2020. Both passes use the selected B3.1 reference.",
+      "Methods &nbsp; / &nbsp; 1991–2020",
+      "How to read the station grades",
+      "The atlas compares weather estimates across sources and time periods. Even close agreement can’t guarantee accuracy.",
     ) +
-    `<article class="panel padded article"><h2>Agreement and screening</h2>${legend()}
-    <p>Station grades count severe D warnings in the original B3 screen and divide by the number of estimated slots among 12 parameters × 12 months. E and U counts appear separately. The inclusive upper bounds are A 1/16, B 1/9, C 29/144 and D 13/48. Higher shares receive F. E means history only. U means unresolved.</p>
-    <p>Individual heatmap cells compare the B3 discrepancy score to four fixed cutoffs per field and month. Each cutoff includes ties. C represents typical discrepancy. These cells never determine the station ratio. Filters, revisions and map extent cannot reset the cutoffs.</p>
-    <h2>Original B3 warnings</h2><p>A requires strong agreement and fit support. B indicates reasonable agreement, C limited support or material disagreement, and D severe discrepancy or an elevation difference of at least 100 m. E retains a historical value. U preserves the original with no usable replacement. A favorable relative grade can coexist with a warning.</p>
-    <h2>Inputs and limits</h2><p>B3a divided mass equally between Daymet and the related PRISM and gridMET family. B3.1 reduces gridMET’s share within that family for precipitation. Wet means more than zero millimeters. Conditional amounts and transitions use event denominators. Daily temperature means use a bounded elevation adjustment. Dew point uses PRISM alone. The 2015 period is unknown.</p>
-    <p>Eligible dates preserve Daymet leap days and exclude leap-year December 31. Matched fit evidence exists only for development sites. Period shifts compare 2006–2020 with 1991–2005. Missing diagnostics are unavailable. No grade establishes accuracy, confidence bounds or independence. Independent calibration and A4d remain on hold.</p>
-    <h2>Version and map</h2><p>US 2027 · ${data.version} · B3.1. Station links require the exact collection, version and filename. Island insets have independent scales. Boundaries from US Atlas 3.0.1, based on US Census geography. <a href="US-Atlas-LICENSE.txt">Map license</a>.</p></article>`;
+    `<article class="panel padded article">
+    <h2>Start with the station</h2>
+    <p>Open a station on the <a href="./">map</a>. The letter beside <strong>Station agreement</strong> tells you how often its estimates raised a severe warning. Stations with an A have the lowest warning rates. C is typical, and F marks the highest rates.</p>
+    ${legend()}
+    <p>Each station has 144 squares, one for each of 12 weather measures in each month. <strong>E</strong> means we kept the historical value. <strong>U</strong> means we couldn’t resolve the station or supply a usable estimate. We leave both out of the warning rate.</p>
+    <p class="note"><strong>Example &nbsp; 12/120 D · 24 E · 0 U</strong><br>Of 120 new estimates, 12 had a severe warning (D). That’s 10%, which earns a <strong>B</strong>. The other 24 values come from the historical record.</p>
+
+    <h2>Check the month you care about</h2>
+    <p>In <strong>Monthly agreement</strong>, select a square or use the arrow keys. Try <strong>Wet-day mean</strong> under <strong>Jul</strong> to see how closely the estimates agree on the average amount of precipitation on wet days in July.</p>
+    <p>Suppose you see <strong>Agreement D → C</strong>. The differences were larger than usual in the first calculation (D) and typical in the second (C). The comparison is always with the same measure and month at other stations. Both calculations cover the same years.</p>
+    <p><strong>B3 screen</strong> is the original check for problems such as a large elevation mismatch or too little evidence. The station warning rate counts D flags here. A D in the heatmap alone doesn’t count.</p>
+
+    <h2>What changed between estimates?</h2>
+    <p><strong>First</strong> and <strong>Selected</strong> use the same 1991–2020 period. Selected gives PRISM more influence and gridMET less when estimating precipitation. Both use the same grading scale, even when you filter the map.</p>
+    <p>On <a href="./#changes">National changes</a>, a promotion means a move toward A and a demotion means a move toward F. Changes involving E or U appear separately because they describe which estimates are available.</p>
+
+    <details><summary>What do the weather measures mean?</summary>
+    <p>A <strong>wet day</strong> has more than 0 mm of precipitation. The wet-day mean averages amounts on those days only. <strong>Wet after dry</strong> is the chance of a wet day following a dry one. A value of 0.30 means 30%. <strong>Wet after wet</strong> asks the same question after a wet day.</p>
+    <p>Maximum and minimum temperatures are averages of daily highs and lows. <strong>SD</strong> (standard deviation) describes how much daily values vary around the average. A high positive <strong>skew</strong> means a few unusually wet days stand out.</p>
+    <p>In the local charts, 2015 and 2027 identify station collections. The years behind the 2015 values are unknown. A dash or gap means data are unavailable. A zero terrain effect can mean no adjustment was made.</p></details>
+
+    <details><summary>What can trigger a B3 warning?</summary>
+    <p>We check how far the weather grids differ, how much the terrain adjustment changes the estimate and how much the estimate shifts between 1991–2005 and 2006–2020. At some stations used to develop the method, we can also compare estimates with observations (fit error).</p>
+    <p>We divide each available difference by a scale for that measure and use the largest absolute result as the score. A score above 2 triggers a <strong>D</strong>. So does a difference of at least 100 m between the reported station elevation and the terrain map (NED).</p>
+    <p>A <strong>C</strong> can flag a score above 1, a location concern, a missing comparison between periods or just one source. The remaining estimates receive <strong>B</strong>, or <strong>A</strong> for scores at or below 0.5 with at least 24 years of matched observations for that month.</p></details>
+
+    <details><summary>Where are the grade cutoffs?</summary>
+    <p>For stations, use the first limit that includes the share of severe warnings. The limits are <strong>A</strong> 1/16 (6.25%), <strong>B</strong> 1/9 (11.11%), <strong>C</strong> 29/144 (20.14%) and <strong>D</strong> 13/48 (27.08%). Anything higher earns <strong>F</strong>. Only the displayed percentages are rounded.</p>
+    <p>For each heatmap square, we compare the B3 score with the 10th, 30th, 70th and 90th percentiles for that measure and month in the selected version (B3.1). Lower scores mean closer agreement. A score exactly on a cutoff gets the better grade. All versions keep these cutoffs.</p></details>
+
+    <details><summary>How do the three weather grids contribute?</summary>
+    <p>With all three grids available, Daymet supplies half the starting weight for precipitation. PRISM and gridMET share some of their inputs, so they split the other half. Their shares change from 25% each in First (B3a) to 37.5% for PRISM and 12.5% for gridMET in Selected (B3.1).</p>
+    <p>In the local view, <strong>Mass</strong> is the starting weight. The <strong>Effective</strong> share also accounts for how often each grid recorded the relevant event, such as a wet day or a day following a dry one.</p>
+    <p>Elevation adjustments change average highs and lows by at most 0.6 °C per grid. Dew point comes from PRISM alone. To match Daymet’s calendar in leap years, we keep February 29 and omit December 31.</p></details>
+
+    <h2>About this version</h2>
+    <p>These estimates are provisional. Two sources can agree because they use the same observations. We still need independent checks to say how far an estimate might be from actual conditions. Those checks and the weather generator review (A4d) remain on hold.</p>
+    <p class="minor">US 2027 · ${data.version} · ${data.policy}. Station links identify the exact collection, version and filename. Island maps use separate scales. Boundaries come from US Atlas 3.0.1, based on US Census geography. <a href="US-Atlas-LICENSE.txt">Map license</a>.</p></article>`;
 }
 const fieldTitle = (i, m) => data.fields[i][1] + " · " + months[m];
 const wrapTable = (head, body) =>
