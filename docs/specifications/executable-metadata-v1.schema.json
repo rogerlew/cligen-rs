@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "release_tag",
+    "package_version",
+    "binary",
+    "source",
+    "build",
+    "features",
+    "validation"
+  ],
+  "properties": {
+    "schema": {
+      "const": "cligen-rs-binary-release-v1"
+    },
+    "release_tag": {
+      "const": "v6.0.0"
+    },
+    "package_version": {
+      "const": "6.0.0"
+    },
+    "binary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "role",
+        "sha256",
+        "size_bytes"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "cligen",
+            "cligen.exe"
+          ]
+        },
+        "role": {
+          "const": "generator"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "dirty",
+        "commit",
+        "git_tree",
+        "files",
+        "manifest_sha256",
+        "archive_sha256"
+      ],
+      "properties": {
+        "repository": {
+          "const": "https://github.com/rogerlew/cligen-rs"
+        },
+        "dirty": {
+          "const": false
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "git_tree": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "size_bytes"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)[^\\\\:]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "archive_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "rustc",
+        "built_utc",
+        "lockfile_sha256",
+        "run_id"
+      ],
+      "properties": {
+        "target": {
+          "enum": [
+            "x86_64-unknown-linux-gnu",
+            "aarch64-apple-darwin",
+            "x86_64-pc-windows-msvc"
+          ]
+        },
+        "rustc": {
+          "type": "string",
+          "pattern": "^rustc [0-9].+"
+        },
+        "built_utc": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+        },
+        "lockfile_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^(local|[1-9][0-9]*)$"
+        }
+      }
+    },
+    "features": {
+      "const": {
+        "capabilities_version": 1,
+        "run_file_format": "yaml",
+        "run_file_version": 1,
+        "commands": [
+          "validate",
+          "run",
+          "quality",
+          "stations",
+          "prism",
+          "capabilities"
+        ],
+        "legacy_argv_supported": false,
+        "legacy_stdin_supported": false,
+        "station_inputs": [
+          "par",
+          "document"
+        ],
+        "generation_modes": [
+          "continuous",
+          "observed",
+          "single_storm",
+          "design_storm"
+        ],
+        "generation_profiles": [
+          "faithful_5_32_3",
+          "fast_batch_v0",
+          "observed_parquet_v1"
+        ],
+        "default_generation_profile": "faithful_5_32_3",
+        "interpolation": [
+          "none",
+          "linear",
+          "fourier",
+          "monthly_mean_preserving"
+        ],
+        "faithful_rng_scheme": "cligen_randn_5_32_3",
+        "k10_burn_supported": false,
+        "observed_prn_supported": true,
+        "observed_parquet_version": 1,
+        "observed_parquet_files_per_series": 1,
+        "observed_calendars": [
+          "gregorian_v1",
+          "masked_gregorian_v1"
+        ],
+        "humidity_input_methods": [
+          "melodist_h4_v1",
+          "daily_tdew_v1",
+          "daily_vp_v1",
+          "linear_vpd_v1"
+        ],
+        "humidity_output_methods": [
+          "melodist_h4_v1",
+          "linear_vpd_v1"
+        ],
+        "cli_text_version": 1,
+        "cli_parquet_versions": [
+          1,
+          2
+        ],
+        "provenance_schema_versions": [
+          1,
+          2
+        ],
+        "quality_report_schema_versions": [
+          2,
+          3
+        ],
+        "metrics_version": 3
+      }
+    },
+    "validation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "const": "candidate"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "notes"
+          ],
+          "properties": {
+            "status": {
+              "const": "rehearsal"
+            },
+            "notes": {
+              "const": "RELEASE_NOTES.md"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "notes",
+            "version_doi",
+            "zenodo_sha256"
+          ],
+          "properties": {
+            "status": {
+              "const": "release"
+            },
+            "notes": {
+              "const": "RELEASE_NOTES.md"
+            },
+            "version_doi": {
+              "type": "string",
+              "pattern": "^10\\.5281/zenodo\\.[1-9][0-9]*$"
+            },
+            "zenodo_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
