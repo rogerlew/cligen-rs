@@ -1,0 +1,12 @@
+{
+  "wet_mm": [0, 0.1, 1, 2, 0, 3],
+  "positive": [4, 3, 2, 2, 2],
+  "mm1": [3, 2, 3, 1, 2],
+  "legacy_to_physical": [["p_mean", 1, 25.4], ["tmin", -4, -20], ["sdmax", 9, 5], ["solar", 100, 4.184], ["dew", 32, 0], ["wd", 0.35, 0.35]],
+  "grade_order": "ABCDF",
+  "burns": [0, 10007, 30011],
+  "years": [30, 100],
+  "runs": 32076,
+  "sparse_min_stations": 3,
+  "sparse_min_cells": 10
+}
