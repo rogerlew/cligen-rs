@@ -40,6 +40,14 @@ function annual(study, basis) {
       row.insertCell().textContent = sample[id][key].toFixed(2);
   }
   const depth = sample.depth_mm;
+  if (elem("annual-bias")) {
+    elem("annual-bias").textContent =
+      "The average overestimate changed from " +
+      (depth.base - depth.gauge).toFixed(2) +
+      " to " +
+      (depth.trial - depth.gauge).toFixed(2) +
+      " mm per year.";
+  }
   elem("annual-change").textContent =
     "Expected depth fell at " +
     depth.decreases +
@@ -56,6 +64,7 @@ function render(report) {
   const basis =
     elem("basis")?.value ?? (elem("implied").checked ? "implied" : "original");
   const scope = study[basis];
+  const reference = scope[elem("main").dataset.reference ?? "B3.1"];
   if (study.annual) annual(study, basis);
   const arm = scope[elem("arm")?.value ?? "B3.5"],
     gate = arm.gate;
@@ -112,7 +121,7 @@ function render(report) {
   const rows = elem("fields");
   rows.replaceChildren();
   const deltas = Object.keys(labels).map(
-    (k) => 100 * (arm[stat][k] / scope["B3.1"][stat][k] - 1),
+    (k) => 100 * (arm[stat][k] / reference[stat][k] - 1),
   );
   const bound = Math.max(...deltas.map(Math.abs), 75);
   Object.entries(labels).forEach(([key, label], i) => {
@@ -121,7 +130,7 @@ function render(report) {
     th.scope = "row";
     th.textContent = label;
     tr.append(th);
-    for (const model of [scope["B3.1"], arm])
+    for (const model of [reference, arm])
       tr.insertCell().textContent = model[stat][key].toFixed(4);
     const cell = tr.insertCell(),
       delta = deltas[i];
@@ -148,7 +157,7 @@ fetch(elem("main").dataset.report ?? "balance.json")
   })
   .then((report) => {
     for (const control of document.querySelectorAll(
-      ".balance select, .balance input",
+      "#threshold, #arm, #basis, #stat, #implied",
     ))
       control.onchange = () => render(report);
     render(report);

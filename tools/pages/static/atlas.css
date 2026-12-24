@@ -1178,3 +1178,22 @@ nav a {
     padding: 8px 4px;
   }
 }
+.monthly #sources td,
+.monthly #months td {
+  text-align: right;
+}
+.monthly #sources tbody tr:last-child {
+  background: #e5f3f0;
+  font-weight: 650;
+}
+.monthly #example {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.monthly #days {
+  width: 100%;
+  accent-color: #087060;
+}
+.monthly select {
+  max-width: 100%;
+}

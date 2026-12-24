@@ -102,3 +102,13 @@ Show both thresholds, the original, transition-derived and rounded bases,
 the seven fields and annual expected values on complete sites. Keep
 the retrospective block check separate from the frozen decision. Preserve
 previous results, release identities, existing routes and earlier anchors.
+
+### Investigation 05 · B3.6
+
+B3.5 is the operator-selected provisional development baseline. Preserve
+the earlier gate and B3.1 release and grading reference. Publish monthly.html
+with monthly.json and by_month.json from the [monthly experiment](../work-packages/20261224-us-2027-b36/artifacts/design.md).
+Distinguish monthly depth, wet-day counts and conditional mean from
+daily depth. Include matching grid and gauge summaries by month, annual
+estimates at complete sites, signed bias and absolute error. Keep the
+alternate spread and skew diagnostic separate from the primary test.

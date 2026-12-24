@@ -1,0 +1,223 @@
+<main
+  class="wrap notebook balance monthly"
+  id="main"
+  tabindex="-1"
+  data-report="monthly.json"
+  data-reference="B3.5"
+>
+  <div class="eyebrow">Investigation 05 · 24 December 2026</div>
+  <h1>How much rain falls, and on how many days?</h1>
+  <p class="lead">
+    We used PRISM and gridMET for the monthly total and B3.5 for the number of
+    wet days. The total came closer to gauge measurements in every calendar
+    month on average. At the 1 mm threshold, we still spread the rain across too
+    many days.
+  </p>
+  <p>
+    <a href="continuation.html">04 · Shorter wet spells</a> &nbsp; / &nbsp;
+    <a href="decisions.html#d12">Why B3.5 is the new baseline</a> &nbsp; /
+    &nbsp;
+    <a href="decisions.html#d13">Decision 13</a>
+  </p>
+  <section class="panel padded" aria-labelledby="monthly-title">
+    <h2 id="monthly-title">Compare the grids, gauges and models</h2>
+    <div class="controls">
+      <label
+        >Count a wet day<select id="threshold">
+          <option value="positive">Above 0 mm</option>
+          <option value="mm1">At least 1 mm</option>
+        </select></label
+      >
+      <label
+        >Calendar month<select id="period">
+          <option>All months</option>
+        </select></label
+      >
+      <label
+        >Show<select id="view">
+          <option value="estimate">Average</option>
+          <option value="bias">Bias</option>
+          <option value="mae">Mean absolute error</option>
+        </select></label
+      >
+    </div>
+    <p class="minor" id="coverage" role="status">Loading monthly values…</p>
+    <table id="sources">
+      <thead>
+        <tr>
+          <th scope="col">Source</th>
+          <th scope="col">Total (mm)</th>
+          <th scope="col">Wet days</th>
+          <th scope="col">mm per wet day</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="explain" class="minor"></p>
+    <p>
+      We calculate each station’s mean amount per wet day before averaging
+      across stations and regions. Dividing the averages in the first two
+      columns can give a different answer.
+    </p>
+    <details>
+      <summary>See the change in error for all twelve months</summary>
+      <label
+        >Monthly measure<select id="quantity">
+          <option value="depth_mm">Total (mm)</option>
+          <option value="wet_days">Wet days</option>
+          <option value="mean_mm">mm per wet day</option>
+        </select></label
+      >
+      <p class="minor">
+        Mean absolute error before and after the change. Negative differences
+        mean less error.
+      </p>
+      <table id="months">
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            <th scope="col">B3.5</th>
+            <th scope="col">B3.6</th>
+            <th scope="col">Difference</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </details>
+  </section>
+  <article>
+    <h2>How the calculation works</h2>
+    <p>
+      For each station and calendar month, we give PRISM 75% and gridMET 25% of
+      the monthly total. Daymet still helps determine how often it rains and
+      which dates we can compare. It contributes no rain to the monthly total.
+    </p>
+    <p>
+      We estimate the number of wet days from B3.5’s chances of rain after a wet
+      day and after a dry day. We divide the monthly total by that expected
+      number of wet days. The result is the mean amount on a wet day.
+    </p>
+    <div class="notice">
+      <strong
+        >Try a 30-day month with 80 mm from PRISM and 48 mm from gridMET</strong
+      >
+      <p>The weighted total is 72 mm. That is 2.4 mm per calendar day.</p>
+      <label for="days">Expected wet days</label>
+      <input id="days" type="range" min="1" max="30" value="6" />
+      <output id="example" for="days"
+        >72 mm ÷ 6 wet days = 12.00 mm per wet day</output
+      >
+    </div>
+    <h2>Why the two wet-day definitions matter</h2>
+    <p>
+      Counting any rain, monthly total error fell from 3.56 to 2.47 mm. Error in
+      the mean amount on wet days also fell slightly. At 1 mm, monthly total
+      error fell from 3.78 to 2.49 mm. But B3.5 predicts 7.33 wet days per month
+      where gauges record 6.57. Sharing that smaller total across the same 7.33
+      days left the average wet day almost 1 mm too dry.
+    </p>
+  </article>
+  <section aria-labelledby="compare-title" class="panel padded">
+    <h2 id="compare-title">Did the change pass?</h2>
+    <p>
+      The wet-day definition at the top applies throughout. The month and
+      display choices above affect only the first table. The tests below use all
+      eligible months.
+    </p>
+    <div class="controls">
+      <label
+        >Compare with B3.5<select id="arm">
+          <option>B3.6</option>
+          <option value="spread">Alternate SD and skew</option>
+        </select></label
+      >
+      <label
+        >Precision<select id="basis">
+          <option value="implied">Before rounding</option>
+          <option value="readback">Station-file rounding</option>
+        </select></label
+      >
+      <label
+        >Error measure<select id="stat">
+          <option value="mae">Mean absolute error</option>
+          <option value="p95">95th percentile of absolute error</option>
+        </select></label
+      >
+    </div>
+    <p class="minor" id="sample"></p>
+    <div role="status" class="notice" id="verdict">Loading results…</div>
+    <p id="legend"></p>
+    <div
+      class="scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Field errors and percentage changes"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col">B3.5</th>
+            <th scope="col" id="version">B3.6</th>
+            <th scope="col">Change in error</th>
+          </tr>
+        </thead>
+        <tbody id="fields"></tbody>
+      </table>
+    </div>
+    <p class="minor">
+      Probabilities are fractions. Skew has no units. Smaller errors are better.
+    </p>
+    <h2>Expected annual precipitation</h2>
+    <p id="annual-note"></p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Per year</th>
+          <th scope="col">Gauges</th>
+          <th scope="col">B3.5</th>
+          <th scope="col">B3.6</th>
+        </tr>
+      </thead>
+      <tbody id="annual"></tbody>
+    </table>
+    <p id="annual-change"></p>
+    <p id="annual-bias"></p>
+    <p class="minor">
+      The annual check carries rain probabilities across month boundaries. Both
+      variants have the same expected depth and wet days.
+    </p>
+  </section>
+  <article>
+    <h2>Why we kept B3.5</h2>
+    <p>
+      B3.6 changes the wet-day mean alone. The combined error fell 3.79% above
+      zero and 1.12% at 1 mm. We required 2% at both thresholds. At 1 mm the
+      error in the mean amount on wet days also rose 14.99%, above the 5% limit.
+    </p>
+    <p>
+      We separately checked using only PRISM and gridMET for the standard
+      deviation and skew of wet-day amounts. That improved the standard
+      deviation but left the same mean error and increased skew error by 5.94%
+      at 1 mm. Both tests used the same
+      <a href="observations.html">observations and safeguards</a>.
+    </p>
+    <h2>What these numbers represent</h2>
+    <p>
+      The grids and gauges use the same eligible dates within each comparison.
+      The models use expected wet days. We use average month lengths over
+      1991–2020 and weight geographic blocks equally. Different months can
+      include different sites and years. Only sites with all twelve months
+      represented enter the annual table. These are expected values for
+      development stations. We cannot infer a national trend or independent
+      accuracy from them.
+    </p>
+    <p>
+      <a href="by_month.json" download>Monthly values</a> ·
+      <a href="monthly.json" download>Scores and annual checks</a> ·
+      <a href="@B36@/design.md">Frozen design</a> ·
+      <a href="@B36@/results.md">Full results</a> ·
+      <a href="@B36@/replay.md">Reproduce the study</a>
+    </p>
+  </article>
+</main>

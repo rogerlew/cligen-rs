@@ -79,7 +79,7 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 11
+    assert page.locator("article").count() == 13
     audit(page, "decisions")
     page.click("#d09 a[href='balance.html']")
     page.wait_for_selector("#fields tr")
@@ -143,6 +143,47 @@ def notebook(page, base, path):
     page.click("a[href='decisions.html#d11']")
     page.click("#d11 a[href='continuation.html']")
     page.wait_for_selector("#annual tr")
+    page.click("a[href='monthly.html']")
+    page.wait_for_selector("#sources tbody tr")
+    page.wait_for_selector("#fields tr")
+    assert page.locator("#sources tbody tr").count() == 6
+    assert "71.37" in page.inner_text("#sources")
+    assert "3.79% lower" in page.inner_text("#verdict")
+    assert "12.19" in page.inner_text("#annual-bias")
+    assert "936.35" in page.inner_text("#annual")
+    page.click("details summary")
+    page.wait_for_selector("#months tbody tr")
+    assert page.locator("#months tbody tr").count() == 12
+    assert page.locator("#months tbody tr").evaluate_all(
+        "rows => rows.every(r=>Number(r.cells[3].textContent)<0)"
+    )
+    page.select_option("#quantity", "wet_days")
+    assert page.locator("#months tbody tr").evaluate_all(
+        "rows => rows.every(r=>Number(r.cells[3].textContent)===0)"
+    )
+    page.focus("#days")
+    page.keyboard.press("ArrowLeft")
+    assert "14.40" in page.inner_text("#example")
+    audit(page, "monthly depth")
+    page.select_option("#period", label="January")
+    assert "2,581" not in page.inner_text("#coverage")
+    page.select_option("#period", index=0)
+    page.select_option("#threshold", "mm1")
+    assert "1.12% lower" in page.inner_text("#verdict")
+    assert "14.99%" in page.inner_text("#fields")
+    assert "7.33" in page.inner_text("#sources")
+    page.select_option("#view", "mae")
+    assert "2.49" in page.inner_text("#sources")
+    page.select_option("#view", "bias")
+    assert "-0.98" in page.inner_text("#sources")
+    page.select_option("#arm", "spread")
+    assert "5.08% lower" in page.inner_text("#verdict")
+    page.select_option("#basis", "readback")
+    assert "Skew" in page.inner_text("#verdict")
+    audit(page, "monthly sensitivity")
+    page.click("a[href='decisions.html#d12']")
+    page.click("#d13 a[href='monthly.html']")
+    page.wait_for_selector("#sources tbody tr")
     page.goto(base + "daymet.html")
     page.locator("a[href='balance.html']").first.click()
     page.wait_for_selector("#fields tr")

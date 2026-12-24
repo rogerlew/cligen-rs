@@ -62,10 +62,13 @@ def notebook(catalog, packages=None):
     ).read_bytes()
     for asset in ("continuation.json", "sensitivity.json"):
         files[asset] = (WORK / "20261224-us-2027-b35/artifacts" / asset).read_bytes()
+    for asset in ("monthly.json", "by_month.json"):
+        files[asset] = (WORK / "20261224-us-2027-b36/artifacts" / asset).read_bytes()
     investigations = {
         "balance": "balance",
         "persistence": "persistence",
         "continuation": "balance",
+        "monthly": "monthly",
     }
     for script in sorted(set(investigations.values())):
         files[script + ".js"] = (STATIC / (script + ".js")).read_bytes()
@@ -91,6 +94,7 @@ def notebook(catalog, packages=None):
         ("balance", "Monthly precipitation constraint"),
         ("persistence", "Rain after wet and dry days"),
         ("continuation", "Changing rain after a wet day"),
+        ("monthly", "Monthly precipitation and wet days"),
         ("observations", "Observations and fit errors"),
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
@@ -119,6 +123,10 @@ def notebook(catalog, packages=None):
                 "@B35@",
                 "https://github.com/rogerlew/cligen-rs/blob/6ac97c61823d556f089c4903118631eefc1e68d7/docs/work-packages/20261224-us-2027-b35/artifacts",
             )
+            .replace(
+                "@B36@",
+                "https://github.com/rogerlew/cligen-rs/blob/b8c09a3c042b35189489be7901806754e8332056/docs/work-packages/20261224-us-2027-b36/artifacts",
+            )
             .replace("@DOWNLOADS@", downloads)
             .replace("@ERRORS@", error_rows(json.loads(files["errors.json"])))
         )
@@ -129,6 +137,8 @@ def notebook(catalog, packages=None):
         )
         if page in investigations:
             extra = f'<script defer src="{investigations[page]}.js"></script>'
+        if page == "monthly":
+            extra += '<script defer src="balance.js"></script>'
         files[name] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · CLIGEN</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="atlas.css">{extra}</head>
