@@ -13,7 +13,9 @@ moisture variables together with precipitation produces better weather.
 - [x] 2026-12-24 11:01 UTC — Inspect A3, profile and station contracts.
 - [x] 2026-12-24 11:05 UTC — Prepare [A4a-STOCH](../work-packages/20261224-a4a-stochastic-parquet/package.md) and replay seven controls.
 - [x] 2026-12-24 11:17 UTC — Select PRISM Daily for the first calibration study and gridMET for comparison.
-- [ ] 2026-12-24 — A4a-STOCH implementation and standalone readback.
+- [x] 2026-12-24 11:20 UTC — Rebuild the v1 controls and reproduce the frozen receipt.
+- [x] 2026-12-24 11:30 UTC — Implement A4a-STOCH, verify both readers and compare all seven runs.
+- [x] 2026-12-24 11:33 UTC — Complete the local gates and record the supplemental 200-year row-group check.
 - [ ] 2026-12-24 — A4b-STOCH calibration study.
 - [ ] 2026-12-24 — A4c-STOCH experimental joint generator.
 - [ ] 2026-12-24 — A4d-STOCH evaluation and disposition.
@@ -23,9 +25,9 @@ Unchecked dates record planning, with no scheduled execution.
 ## Surprises & Discoveries
 
 The v2 row already carries one RH or vapor pressure deficit (VPD) pair.
-The current reader requires mapped input provenance and interprets false
-observation flags as masked source days. An entirely generated file
-needs its own provenance. A4a and A4b already describe station work,
+The A3 reader requires mapped input provenance and interprets false
+observation flags as masked source days. Continuous files use provenance 5
+and count all days as generated. A4a and A4b already describe station work,
 so use the STOCH suffix throughout this sequence.
 
 For New Meadows, the existing generated daily dew point would give
@@ -33,7 +35,15 @@ RHmax above 100% before bounding on 9,784 of 11,322 days. Across the four
 donors the fraction ranges from 19.0% to 86.4%. These are diagnostic
 frequencies. They cannot establish a bias without independent observations.
 
+The prepared Python checker represented cases as tuples in memory and
+lists on disk. Normalizing cases to lists made the final comparison
+type-consistent. The frozen control file remains unchanged.
+
 ## Decision Log
+
+- 2026-12-24 — Preserve the released 6.0.1 capability and sidecar
+  fixtures. Development builds advertise the two generated profiles
+  with probe v3. Release qualification is separate.
 
 - 2026-12-24 — Preserve all original weather in A4a. Use A3's daily
   dew point conversion and explicit original-stream and K10 selectors.
@@ -50,19 +60,20 @@ frequencies. They cannot establish a bias without independent observations.
 
 ## Outcomes & Retrospective
 
-Preparation produced a [draft contract](../specifications/SPEC-STOCHASTIC-PARQUET.md),
-proposed runspecs, reference hashes and an executable comparison.
-The current binary rejects both proposed selectors as expected.
-No implementation, scientific promotion or downstream adoption is claimed.
-Update this section at each package disposition.
+A4a established [continuous v2 interoperability](../specifications/SPEC-STOCHASTIC-PARQUET.md).
+The [execution record](../work-packages/20261224-a4a-stochastic-parquet/artifacts/verification.md)
+covers 47,480 days with unchanged weather, process counts and 17 existing
+QC diagnostics. The generated RHmax cap applied on 20,561 days. This
+describes the seven synthetic runs only. A4b starts with PRISM Daily
+source qualification. Humidity skill and downstream adoption remain open.
 
 ## Context and Orientation
 
 Run from the root of rogerlew/cligen-rs. The continuous generator in
 `crates/cligen/src/daily.rs` couples temperature and dew point. It draws
 radiation separately. `crates/cligen/src/runspec.rs` publishes continuous
-v1 and selects the v2 path for mapped input. The main seams are
-`runspec/climate.rs`, `runspec/publication.rs`, `observed_parquet/humidity.rs`
+v1 and selects v2 for mapped or explicitly requested generated input. The main seams are
+`runspec/climate.rs`, `runspec/stochastic.rs`, `runspec/publication.rs`, `observed_parquet/humidity.rs`
 and `parquet_output/v2.rs` under `crates/cligen/src/`. Consult
 [ADR-0001](../decisions/0001-source-code-authority-port.md),
 [ADR-0002](../decisions/0002-quality-metrics-authority.md) and
@@ -161,13 +172,12 @@ measurements before claiming physical skill.
 
 ## Concrete Steps
 
-For A4a execution start a new worktree at current `origin/main` on
-`feat/stochastic-parquet-v2`. In its root run the
+For A4a replay use the
 [control and candidate commands](../work-packages/20261224-a4a-stochastic-parquet/artifacts/verification.md#reproduce-from-the-repository-root).
 The initial comparison must reproduce the committed receipt. The
 candidate comparison must pass after implementation. Each later stage
 gets a package, specification, frozen tests and recorded commands before
-its experiment. The current dispatch covers only the roadmap and preparation.
+its experiment. The A4a dispatch ends with the interoperability baseline.
 
 ## Validation and Acceptance
 
@@ -207,3 +217,5 @@ Revision 2026-12-24 — Opened the four-stage plan and prepared A4a.
 Revision 2026-12-24 — Replaced the provisional gridMET-first choice with
 PRISM Daily as the first A4b candidate. Recorded acquisition, timing and
 independent evaluation requirements. A4a stays unchanged.
+
+Revision 2026-12-24 — Executed A4a and retained the PRISM-first A4b plan.

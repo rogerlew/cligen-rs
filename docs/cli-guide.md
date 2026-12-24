@@ -51,6 +51,33 @@ Relative paths resolve from the runspec's directory. Existing destinations
 fail closed unless `overwrite: true` is explicit. Successful generation emits
 the `.cli`, provenance JSON, and—by default—a quality-report JSON companion.
 
+## Generate continuous climate with relative humidity
+
+Use a development build with [capabilities v3](specifications/capabilities-v3.schema.json).
+From the repository root, run the New Meadows example in a fresh directory.
+
+```sh
+d=docs/work-packages/20261224-a4a-stochastic-parquet/artifacts
+out=$(mktemp -d)
+cp fixtures/new-meadows-id/id106388.par "$out/station.par"
+cp "$d/continuous.yaml" "$out/inp.yaml"
+cargo run --release --bin cligen -- validate "$out/inp.yaml"
+cargo run --release --bin cligen -- run "$out/inp.yaml"
+```
+
+The [original-stream example](work-packages/20261224-a4a-stochastic-parquet/artifacts/continuous.yaml)
+selects `stochastic_parquet_v1`. For a ten-stream burn use the
+[K10 example](work-packages/20261224-a4a-stochastic-parquet/artifacts/k10.yaml)
+in a fresh directory. Both require `output.cli` and `output.parquet`.
+The default profile continues to write climate v1 when Parquet is requested.
+
+Read `weather.cli.parquet` alone for daily forcing. The two RH endpoints
+assume constant vapor pressure from generated dew point. All days have
+`source_observed=false`. Inspect `diagnostics.saturated_at_tmin` in
+`weather.cli.provenance.json` for the number of days when RHmax would
+exceed 100%. At New Meadows this occurs on 9,784 of 11,322 days in
+the original-stream example. See the [continuous contract](specifications/SPEC-STOCHASTIC-PARQUET.md).
+
 ## Run a mapped observed series
 
 Start with a complete Gregorian series for one site and an explicit donor
@@ -205,7 +232,7 @@ the preprocessing and output boundaries.
 
 ## Replay a WEPPpy burn
 
-Verify the installation against the release inventory and compare the full
+For release 6.0.1, verify the installation against the release inventory and compare the full
 `cligen capabilities --json` response with the adjacent v2 JSON features.
 Require `capabilities_version: 2`, `k10_burn_supported: true` and the
 requested selector in `generation_profiles`. Fail if any check fails.
