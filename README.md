@@ -139,3 +139,23 @@ lineage are documented in
 The Rust code is licensed under [Apache-2.0](LICENSE). The full
 authorship lineage of the model this port reproduces — four decades of
 it — is recorded in [CREDITS.md](CREDITS.md).
+
+## Citation and releases
+
+Cite Roger Lew, *cligen-rs*, with the [version DOI](release/DOIS.md) or
+the full commit used. See [CITATION.cff](CITATION.cff) and [model credits](CREDITS.md).
+The 6.0.0 release line preserves the CLIGEN 5.32.3 reference for faithful
+mode. On a verified installation, run `cligen capabilities --json` to
+compare the supported interfaces with the [executable sidecar](docs/specifications/SPEC-EXECUTABLE-METADATA.md).
+The legacy Fortran command line and wepppy K10 variant use different contracts.
+
+See [offline builds](release/source-distribution.md), [contributing](CONTRIBUTING.md)
+and the [code of conduct](CODE_OF_CONDUCT.md).
+
+## Funding
+
+This project, "RII Track-1: Idaho Community-engaged Resilience for Energy-Water Systems (I-CREWS)," was funded under National Science Foundation grant No. OIA-2242769. The total amount of federal funds for the project is $20 million, while the total amount of non-federal funds for the project is $4 million.
+
+These amounts cover the full I-CREWS project. See the [software management
+plan](docs/software-management.md) for the proposed NASA SMD award
+80NSSC26K0800 deliverable and reporting responsibilities.
