@@ -9,13 +9,58 @@ const labels = {
   wet: "Wet frequency",
   yield_mm: "Depth per day (mm)",
 };
+function annual(study, basis) {
+  const rounded = basis === "readback";
+  const threshold = elem("threshold").value === "mm1";
+  const sample = study.annual[rounded ? "readback" : "implied"];
+  elem("annual-note").textContent =
+    "Expected annual values for " +
+    sample.sites +
+    " sites in " +
+    sample.blocks +
+    " blocks. " +
+    (rounded
+      ? "Both models use rounded probabilities and amounts. "
+      : "Both models use the original precision of their probabilities and amounts. ") +
+    (threshold
+      ? "Days with less than 1 mm contribute no precipitation here."
+      : "All precipitation counts.");
+  const rows = elem("annual");
+  rows.replaceChildren();
+  for (const [id, label] of [
+    ["wet_days", "Wet days"],
+    ["depth_mm", "Depth (mm)"],
+  ]) {
+    const row = rows.insertRow();
+    const title = document.createElement("th");
+    title.scope = "row";
+    title.textContent = label;
+    row.append(title);
+    for (const key of ["gauge", "base", "trial"])
+      row.insertCell().textContent = sample[id][key].toFixed(2);
+  }
+  const depth = sample.depth_mm;
+  elem("annual-change").textContent =
+    "Expected depth fell at " +
+    depth.decreases +
+    " of " +
+    sample.sites +
+    " sites. Mean absolute error fell from " +
+    depth.base_mae.toFixed(2) +
+    " to " +
+    depth.trial_mae.toFixed(2) +
+    " mm per year.";
+}
 function render(report) {
   const study = report[elem("threshold").value];
-  const scope = study[elem("implied").checked ? "implied" : "original"];
-  const arm = scope[elem("arm").value],
+  const basis =
+    elem("basis")?.value ?? (elem("implied").checked ? "implied" : "original");
+  const scope = study[basis];
+  if (study.annual) annual(study, basis);
+  const arm = scope[elem("arm")?.value ?? "B3.5"],
     gate = arm.gate;
   const stat = elem("stat").value;
-  const name = elem("arm").selectedOptions[0].text;
+  const name = elem("arm")?.selectedOptions[0].text ?? "B3.5";
   const [months, stations, blocks] = study.support;
   elem("sample").textContent =
     months.toLocaleString("en-US") +
@@ -96,14 +141,16 @@ function render(report) {
     );
   });
 }
-fetch("balance.json")
+fetch(elem("main").dataset.report ?? "balance.json")
   .then((response) => {
     if (!response.ok) throw Error("missing study");
     return response.json();
   })
   .then((report) => {
-    for (const id of ["threshold", "arm", "stat", "implied"])
-      elem(id).onchange = () => render(report);
+    for (const control of document.querySelectorAll(
+      ".balance select, .balance input",
+    ))
+      control.onchange = () => render(report);
     render(report);
   })
   .catch(() => {
