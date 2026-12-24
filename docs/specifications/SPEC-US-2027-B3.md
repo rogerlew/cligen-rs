@@ -143,3 +143,17 @@ Stratify development errors by season, relief (≥100 m versus lower) and
 matched support (10–23 versus ≥24). Keep poor results and all regressions.
 Independent interval criteria remain a separate prospective decision
 before calibration. Neither B3 nor its flags change A4d or generator gates.
+
+### Comparison details fixed before scoring
+
+The historical comparison uses only stored fields at the primary
+threshold. Its original threshold and reference dates are unknown.
+Neither wet frequency nor contribution per day has a direct 2015
+counterpart. Do not infer them. Missing point fields, missing split
+diagnostics and single-source ranges remain unavailable. Break pairs at
+the half-record boundary. Fit residuals enter flags only on matched
+periods, never as catalog predictors. Denominator tests use previous wet
+and previous dry counts separately. For a half record also require ten
+current wet depths. For uncertainty diagnostics take the absolute change
+in the blended estimate including any selected fixed correction. D, C, B,
+A precedence applies to eligible estimates. U and E take priority.
