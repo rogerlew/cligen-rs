@@ -52,3 +52,18 @@ missing or mismatched identities. Explicit upgrade creates a fresh record.
 Verify both consumers and replays. Only approved outputs can cross the
 publication boundary. Build and check from source without climate reads.
 Only trusted main may deploy. No release upload on a topic branch.
+
+### Local project CLI
+
+Run tools/us2027_b6/project.py create PACKAGES OUT VERSION KEY --years N
+--burn N to resolve an explicit continuous faithful CLI run. Output a
+SHA-256 pin for project.json. Keep that pin externally. Replay with
+project.py replay OUT PIN. Extra caller inputs are optional. Supply
+--localized PATH and --recipe PATH together for an already localized
+station and a UTF-8 method description. Repeat --aux PATH to retain
+ancillary localization files in argument order. Preserve the original
+catalog bytes separately, name the effective input localized.par and
+pin every byte. Never re-query a changing grid. No localization is
+performed by this tool. No shell evaluation of caller-supplied recipes.
+Test with a synthetic one-field edit, remove the original ancillary
+source and require replay to fail if the retained copy changes.
