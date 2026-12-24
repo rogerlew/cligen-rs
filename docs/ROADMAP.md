@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## First priority — 2027 US station database
 
-**Complete B5 and B6 before further stochastic v2 generator
+**Complete B6 before further stochastic v2 generator
 development and promotion.**
 Estimate contemporary station climate and quantify how well each monthly
 target is known. Keep the 2015 collection, production defaults and existing
@@ -26,8 +26,8 @@ supports development on explicitly eligible fields and dates. Independent
 uncertainty calibration remains on hold. All 111 geographically withheld
 candidates match PRISM normal input identifiers. Before calibration obtain
 field-specific exclusion evidence or an independent point network with
-documented location histories. Preserve the split and reserve evaluation
-outcomes for B5. Do not infer independence from product agreement.
+documented location histories. Preserve the split and restrict evaluation
+records to the authorized B5 comparison and exact replay. Do not infer independence from product agreement.
 
 [B3a and B3b](work-packages/20261224-us-2027-b3a-b3b/package.md) supply
 a complete provisional inventory and [two sets of flags](work-packages/20261224-us-2027-b3a-b3b/artifacts/flags.csv).
@@ -37,15 +37,19 @@ retentions and missing diagnostics. Follow the [B4 handoff](work-packages/202612
 
 The [B4 archive and explorer](work-packages/20261224-us-2027-b4/package.md)
 are ready for local inspection. [Preview and replay](work-packages/20261224-us-2027-b4/artifacts/replay.md)
-preserve the provisional 2027.b4.1 station links. B5 should freeze
-transfer criteria and the simulation design before using evaluation
-evidence. The [paired comparison](work-packages/20261224-us-2027-b4/artifacts/results.md)
+preserve the provisional 2027.b4.1 station links. The [paired comparison](work-packages/20261224-us-2027-b4/artifacts/results.md)
 shows 55 station promotions and 75 demotions on unchanged support.
 Agreement does not qualify the withheld gauges for independent testing.
 
+The [B5 evidence](work-packages/20261224-us-2027-b5/artifacts/results.md)
+supports B6 engineering and rights review only. The selected rain blend
+improved average transfer but exceeded the wet-day skew safeguard.
+Preserve both passes, retain unresolved exclusions and show the generator
+diagnostics separately from observed errors. Keep the 2027 collection
+provisional and opt-in. No default change or accuracy claim follows.
+
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B5 · Validation** | Test geographic transfer on the reserved evaluation set. Separate it from any independently qualified comparison. Run replicated 30- and 100-year simulations with the existing generator against both collections. | Report station estimation error, generator error and simulation variability separately. Assess extremes and report which claims remain unsupported by field and region. |
 | **B6 · Publication and replay** | Package immutable releases with redistribution review, hashes and deterministic SQLite, `.par` and `.station.json` exports. Verify CLIGEN and WEPPpy readback, precision and project replay. Adapt Forest's Pages pipeline for trusted self-hosted builds and deployment from main. | Reopen an old project after an upgrade, regenerate with its original inputs and follow its original diagnostics link. Verify downloads and site-only builds without rebuilding climate. Keep selection opt-in. |
 
 ### Complete coverage and visible quality
@@ -53,8 +57,8 @@ Agreement does not qualify the withheld gauges for independent testing.
 Use only the 298 fit candidates for development, including comparisons
 across held-out blocks within fit. Freeze each method before applying it
 catalog-wide. Use eligible grid predictors and metadata for that application.
-Keep the 76 calibration and 35 evaluation point records sealed until their authorized stages. Never tune
-from their results. Preserve [B1/B2 masks and roles](specifications/SPEC-US-2027-EVIDENCE.md).
+Keep the 76 calibration point records sealed. B5 used 35 evaluation
+candidates with separate approval. Never tune on their results. Preserve [B1/B2 masks and roles](specifications/SPEC-US-2027-EVIDENCE.md).
 Catalog coverage confers no permission to fill missing observations.
 
 Record source support, raw and adjusted values, terrain offsets, exclusions
