@@ -1,6 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/rogerlew/cligen-rs/main/docs/specifications/quality-report.schema.json",
-  "title": "Latest cligen-rs quality-report schema",
-  "$ref": "quality-report-s3-m3.schema.json"
+  "title": "Supported cligen-rs quality-report envelopes",
+  "oneOf": [
+    {
+      "$ref": "quality-report-s2-m3.schema.json"
+    },
+    {
+      "$ref": "quality-report-s3-m3.schema.json"
+    },
+    {
+      "$ref": "quality-report-s4-m3.schema.json"
+    },
+    {
+      "$ref": "quality-report-s5-m3.schema.json"
+    }
+  ]
 }

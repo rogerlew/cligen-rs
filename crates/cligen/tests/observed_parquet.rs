@@ -382,3 +382,69 @@ fn readback_rejects_altered_header_and_saturation_counts() {
         assert!(read_cli_parquet_v2(&path).is_err(), "{field}");
     }
 }
+
+#[test]
+fn k10_mapped_readback_and_draws() {
+    let dir = Fixture::new("k10");
+    for name in ["site", "vp"] {
+        for n in [0, 17] {
+            let yaml = format!("{}rng: {{burn: {n}}}\n", dir.yaml(name));
+            let old = dir.resolve(&yaml).generate_climate_v2().unwrap();
+            let spec = yaml
+                .replace("observed_parquet_v1", "observed_parquet_wepppy_k10_v1")
+                .replace(
+                    "output: {",
+                    "output: {overwrite: true, command_echo: custom, ",
+                );
+            let path = dir.0.join("test.yaml");
+            fs::write(&path, &spec).unwrap();
+            let run = dir.resolve(&spec);
+            let k = run.generate_climate_v2().unwrap();
+            assert_ne!(
+                old.provenance.effective_runspec_sha256,
+                k.provenance.effective_runspec_sha256
+            );
+            let mut draws = old.process.randn_draws;
+            draws[9] += n;
+            assert_eq!(k.process.randn_draws, draws);
+            assert_eq!(k.rows.len(), 366);
+            let mut changed = 0;
+            for (a, b) in old.rows.iter().zip(&k.rows) {
+                let mut row = a.clone();
+                row.fields.run_id.clone_from(&b.fields.run_id);
+                row.fields.generation_profile = "observed_parquet_wepppy_k10_v1".into();
+                if row.fields.time_to_peak_fraction != b.fields.time_to_peak_fraction {
+                    changed += 1;
+                }
+                row.fields.time_to_peak_fraction = b.fields.time_to_peak_fraction;
+                assert_eq!(&row, b);
+            }
+            assert_eq!(changed > 0, n > 0);
+            assert_eq!(k.rows[59].source_observed, name == "site");
+            for _ in 0..2 {
+                assert!(Command::new(env!("CARGO_BIN_EXE_cligen"))
+                    .arg("run")
+                    .arg(&path)
+                    .status()
+                    .unwrap()
+                    .success());
+                let read = read_cli_parquet_v2(&dir.0.join(format!("{name}.cli.parquet"))).unwrap();
+                assert_eq!(read.rows, k.rows);
+                assert_eq!(read.provenance.provenance_schema_version, 4);
+                assert!(read
+                    .header
+                    .command_echo
+                    .ends_with("--generation-profile observed-parquet-wepppy-k10-v1"));
+                let report: serde_json::Value = serde_json::from_slice(
+                    &fs::read(dir.0.join(format!("{name}.cli.quality.json"))).unwrap(),
+                )
+                .unwrap();
+                assert_eq!(report["quality_report_schema_version"], 5);
+                assert_eq!(
+                    report["identity"]["provenance"]["generation"]["rng_scheme"],
+                    "cligen_randn_wepppy_k10_v1"
+                );
+            }
+        }
+    }
+}
