@@ -4,6 +4,7 @@ mod humidity;
 mod reader;
 use crate::provenance::SchemaIdentityV1;
 use chrono::NaiveDate;
+pub(crate) use humidity::generated_rh;
 pub use humidity::Pair;
 pub(crate) use reader::read;
 use serde::{Deserialize, Serialize};

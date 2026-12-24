@@ -126,7 +126,11 @@ fn standalone_profiles_and_envelopes() {
         assert_eq!(
             result.legacy_cli.replace(
                 &format!(" --generation-profile {}", profile.replace('_', "-")),
-                ""
+                if spec == K10 {
+                    " --generation-profile wepppy-k10-v1"
+                } else {
+                    ""
+                }
             ),
             expected.legacy_cli
         );

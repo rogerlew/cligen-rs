@@ -1,7 +1,22 @@
 use std::process::Command;
 
 #[test]
-fn probe_is_deterministic_and_matches_the_release_contract() {
+fn published_probe_remains_pinned_to_its_release() {
+    let schema: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../docs/specifications/executable-metadata-v2.schema.json"
+    ))
+    .unwrap();
+    let expected: serde_json::Value =
+        serde_json::from_slice(include_bytes!("../schemas/capabilities-v2.json")).unwrap();
+    assert_eq!(expected, schema["properties"]["features"]["const"]);
+    assert_eq!(
+        env!("CARGO_PKG_VERSION"),
+        schema["properties"]["package_version"]["const"]
+    );
+}
+
+#[test]
+fn probe_is_deterministic_and_matches_the_development_contract() {
     let schema: serde_json::Value = serde_json::from_str(include_str!(
         "../../../docs/specifications/capabilities-v3.schema.json"
     ))

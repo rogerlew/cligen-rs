@@ -34,7 +34,7 @@ pub struct ClimateHeaderV2 {
     pub monthly_precip_mm: [f64; 12],
 }
 impl ClimateHeaderV2 {
-    fn project(
+    pub(super) fn project(
         h: &mut LegacyCliHeader,
         location: Location,
     ) -> Result<(Geometry, Self), RunspecError> {
@@ -130,9 +130,6 @@ impl EffectiveRunspecV2 {
             burn_per_stream: self.burn,
         }
     }
-    pub(crate) fn interpolation_id(&self) -> i32 {
-        runtime_interpolation(self.interpolation)
-    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -185,18 +182,18 @@ impl ArtifactV2 {
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct ArtifactProvenanceV2 {
+pub struct ArtifactProvenanceV2<E = EffectiveRunspecV2, D = DiagnosticsV2, O = ObservedInputV1> {
     pub provenance_schema_version: u32,
     pub producer: ProducerV1,
     pub origin: ArtifactOriginV1,
     pub source_authority: SourceAuthorityV1,
     pub station: StationProvenanceV1,
     pub generation: GenerationV2,
-    pub effective_runspec: EffectiveRunspecV2,
+    pub effective_runspec: E,
     pub effective_runspec_sha256: String,
-    pub observed_input: ObservedInputV1,
+    pub observed_input: O,
     pub actual: ActualOutputV1,
-    pub diagnostics: DiagnosticsV2,
+    pub diagnostics: D,
     pub artifact: ArtifactV2,
 }
 
@@ -209,12 +206,12 @@ pub struct ClimateRowV2 {
     pub source_observed: bool,
 }
 #[derive(Clone, Debug, PartialEq)]
-pub struct GeneratedClimateV2 {
+pub struct GeneratedClimateV2<P = ArtifactProvenanceV2> {
     pub legacy_cli: String,
     pub header: ClimateHeaderV2,
     pub rows: Vec<ClimateRowV2>,
     /// Text provenance. The embedded copy has its own artifact descriptor.
-    pub provenance: ArtifactProvenanceV2,
+    pub provenance: P,
     pub process: quality::report::ProcessMetrics,
 }
 
@@ -281,7 +278,7 @@ fn assemble(
     })
 }
 
-fn json_bytes(value: &impl Serialize) -> Result<Vec<u8>, RunspecError> {
+pub(super) fn json_bytes(value: &impl Serialize) -> Result<Vec<u8>, RunspecError> {
     serde_json::to_vec(value).map_err(|e| invalid("serialization", &e.to_string()))
 }
 
@@ -343,18 +340,7 @@ impl PreparedRun {
                 )
             })
             .collect::<Result<Vec<_>, _>>()?;
-        let legacy_cli = generated.render_cli();
-        // Monthly F5.1 fields can overflow independently of the daily table.
-        if legacy_cli
-            .lines()
-            .skip(5)
-            .take(8)
-            .any(|line| line.contains('*'))
-        {
-            return Err(invalid("output.cli", "monthly header overflow"));
-        }
-        let table = quality::intake::parse_cli_table(&legacy_cli)
-            .map_err(|e| RunspecError::Quality(QualityError::Cli(e)))?;
+        let (legacy_cli, table) = text_projection(&generated)?;
         let observed_days = rows.iter().filter(|r| r.source_observed).count();
         let diagnostics = DiagnosticsV2 {
             station_id: header.station_id.clone(),
@@ -396,4 +382,22 @@ impl PreparedRun {
             table,
         ))
     }
+}
+
+pub(super) fn text_projection(
+    generated: &GeneratedRun,
+) -> Result<(String, quality::intake::CliTable), RunspecError> {
+    let legacy_cli = generated.render_cli();
+    // Monthly F5.1 fields can overflow independently of the daily table.
+    if legacy_cli
+        .lines()
+        .skip(5)
+        .take(8)
+        .any(|line| line.contains('*'))
+    {
+        return Err(invalid("output.cli", "monthly header overflow"));
+    }
+    let table = quality::intake::parse_cli_table(&legacy_cli)
+        .map_err(|e| RunspecError::Quality(QualityError::Cli(e)))?;
+    Ok((legacy_cli, table))
 }

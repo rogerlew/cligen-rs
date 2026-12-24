@@ -1,4 +1,4 @@
-//! Stage a complete mapped climate before publishing any member. Preserve
+//! Stage a complete v2 climate before publishing any member. Preserve
 //! overwritten destinations until the last no-replace rename succeeds.
 use super::*;
 use quality::report::{Identity, QualityReport};
@@ -18,11 +18,11 @@ enum Product {
 }
 
 impl PreparedRun {
-    fn mapped_quality(
+    fn climate_quality<P: parquet_output::Envelope>(
         &self,
-        c: &GeneratedClimateV2,
+        c: &GeneratedClimateV2<P>,
         table: &quality::intake::CliTable,
-    ) -> Result<QualityReport<ArtifactProvenanceV2>, RunspecError> {
+    ) -> Result<QualityReport<P>, RunspecError> {
         // The v2 envelope validator also validates the entire post-hoc metrics
         // vector. Attach run-only observations after validating those counters.
         let mut metrics = quality::compute_report_from_table(
@@ -41,10 +41,12 @@ impl PreparedRun {
         )
         .map_err(RunspecError::Quality)?;
         if let Some(group) = &mut metrics.par_convergence {
-            group.observed_passthrough = Some(true)
+            group.observed_passthrough = Some(self.generation_profile.is_mapped())
         }
         Ok(QualityReport {
-            quality_report_schema_version: if self.generation_profile.burns_k10() {
+            quality_report_schema_version: if self.generation_profile.is_stochastic_parquet() {
+                6
+            } else if self.generation_profile.burns_k10() {
                 5
             } else {
                 3
@@ -67,7 +69,21 @@ impl PreparedRun {
         self.check_overwrite()?;
         let paths = self.transaction_paths()?;
         let _lock = OutputLock::acquire(&self.output_path)?;
-        let (climate, table) = self.generate_projection()?;
+        if self.resolved_profile.is_stochastic_parquet() {
+            let (climate, table) = self.stochastic_projection()?;
+            self.stage_v2(paths, climate, table)
+        } else {
+            let (climate, table) = self.generate_projection()?;
+            self.stage_v2(paths, climate, table)
+        }
+    }
+
+    fn stage_v2<P: parquet_output::Envelope>(
+        &self,
+        paths: Vec<(Product, PathBuf)>,
+        climate: GeneratedClimateV2<P>,
+        table: quality::intake::CliTable,
+    ) -> Result<(), RunspecError> {
         let mut staged = Vec::new();
         for (product, path) in paths {
             let replace =
@@ -77,13 +93,16 @@ impl PreparedRun {
                 Product::Text => entry.write(file, climate.legacy_cli.as_bytes())?,
                 Product::Provenance => entry.write(file, &pretty(&climate.provenance)?)?,
                 Product::Quality => {
-                    entry.write(file, &pretty(&self.mapped_quality(&climate, &table)?)?)?
+                    entry.write(file, &pretty(&self.climate_quality(&climate, &table)?)?)?
                 }
                 Product::Parquet => {
                     parquet_output::write_v2(file, &climate).map_err(RunspecError::Parquet)?;
-                    let decoded = parquet_output::read_cli_parquet_v2(&entry.stage)
+                    let decoded = parquet_output::read_v2::<P>(&entry.stage)
                         .map_err(RunspecError::Parquet)?;
-                    if decoded.rows != climate.rows || decoded.header != climate.header {
+                    if decoded.rows != climate.rows
+                        || decoded.header != climate.header
+                        || decoded.provenance != climate.provenance.embedded()
+                    {
                         return Err(invalid("output.parquet", "staged readback mismatch"));
                     }
                 }
@@ -195,7 +214,12 @@ impl Staged {
     fn write(&self, mut file: File, bytes: &[u8]) -> Result<(), RunspecError> {
         file.write_all(bytes)
             .and_then(|_| file.sync_all())
-            .map_err(|e| output_error(&self.stage, e))
+            .map_err(|e| output_error(&self.stage, e))?;
+        drop(file);
+        if fs::read(&self.stage).map_err(|e| output_error(&self.stage, e))? != bytes {
+            return Err(invalid("output", "staged bytes mismatch"));
+        }
+        Ok(())
     }
     fn install(&mut self) -> Result<(), RunspecError> {
         if self.replace
@@ -259,6 +283,25 @@ fn publish(entries: &mut [Staged]) -> Result<(), RunspecError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn stage_write_failure_discards_pending_set() {
+        let dir = std::env::temp_dir().join(format!("cligen-a4a-stage-{}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("prior");
+        fs::write(&path, "old").unwrap();
+        {
+            let (first, file) = Staged::create(&path, true).unwrap();
+            first.write(file, b"replacement").unwrap();
+            let (second, file) = Staged::create(&dir.join("next"), false).unwrap();
+            drop(file);
+            let read_only = File::open(&second.stage).unwrap();
+            assert!(second.write(read_only, b"new").is_err());
+        }
+        assert_eq!(fs::read(&path).unwrap(), b"old");
+        assert_eq!(fs::read_dir(&dir).unwrap().count(), 1);
+        fs::remove_dir_all(dir).unwrap();
+    }
+
     #[test]
     fn late_rename_failure_restores_old_and_removes_new() {
         let dir = std::env::temp_dir().join(format!("cligen-a3-rollback-{}", std::process::id()));

@@ -6,11 +6,13 @@
 
 mod climate;
 mod publication;
+mod stochastic;
 pub use climate::*;
 use std::fmt;
 use std::fs::{self, File, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
+pub use stochastic::*;
 
 use serde::Deserialize;
 use unicode_casefold::UnicodeCaseFold as _;
@@ -402,7 +404,7 @@ impl std::error::Error for RunspecError {}
 #[derive(Debug)]
 pub struct PreparedRun {
     pub output_path: PathBuf,
-    /// Typed companion destination, required for mapped weather.
+    /// Typed companion destination, required for climate v2.
     pub parquet_path: Option<PathBuf>,
     pub overwrite: bool,
     pub iopt: i32,
@@ -423,6 +425,7 @@ pub struct PreparedRun {
     observed_input: Option<ObservedInputV1>,
     observed: Input,
     input_paths: Vec<PathBuf>,
+    resolved_profile: GenerationProfile,
     resolved_output_path: PathBuf,
     resolved_parquet_path: Option<PathBuf>,
 }
@@ -441,6 +444,9 @@ pub struct GeneratedClimateV1 {
 impl PreparedRun {
     /// Generate the `.cli` text without touching the output path.
     pub fn generate(&self) -> Result<String, RunspecError> {
+        if self.resolved_profile.is_stochastic_parquet() {
+            return Ok(self.generate_stochastic_climate_v2()?.legacy_cli);
+        }
         if matches!(self.observed, Input::Mapped(_)) {
             return Ok(self.generate_climate_v2()?.legacy_cli);
         }
@@ -459,10 +465,10 @@ impl PreparedRun {
     }
 
     fn require_legacy(&self) -> Result<(), RunspecError> {
-        if matches!(self.observed, Input::Mapped(_)) {
+        if self.resolved_profile.requires_v2() {
             return Err(invalid(
                 "generation_profile",
-                "mapped weather requires climate v2",
+                "selected profile requires climate v2",
             ));
         }
         Ok(())
@@ -494,7 +500,7 @@ impl PreparedRun {
     /// quality report. `output.overwrite` governs both declared climate
     /// destinations; derived companions are rewritten to match the text.
     pub fn generate_and_write(&self) -> Result<(), RunspecError> {
-        if matches!(self.observed, Input::Mapped(_)) {
+        if self.resolved_profile.requires_v2() {
             return self.publish_v2();
         }
         self.validate_prepared_snapshot()?;
@@ -731,9 +737,7 @@ impl PreparedRun {
             "burn changed after runspec resolution",
         )?;
         ensure_snapshot(
-            self.generation_profile.is_mapped() == matches!(self.observed, Input::Mapped(_))
-                && provenance_profile(self.generation_profile)
-                    == self.effective_runspec.generation_profile
+            self.generation_profile == self.resolved_profile
                 && provenance_qc(self.generation_profile, self.qc_filter)
                     == self.effective_runspec.qc_filter,
             "prepared_run.generation_profile",
@@ -911,7 +915,7 @@ fn runtime_mode(mode: GenerationModeV1) -> RunMode {
     }
 }
 
-fn runtime_interpolation(interpolation: InterpolationV1) -> i32 {
+pub(crate) fn runtime_interpolation(interpolation: InterpolationV1) -> i32 {
     match interpolation {
         InterpolationV1::None => 0,
         InterpolationV1::Linear => 1,
@@ -928,29 +932,25 @@ fn ensure_snapshot(condition: bool, field_path: &str, message: &str) -> Result<(
     }
 }
 
-// The legacy snapshot records the storm backend only. A3 binds the full
-// selection and public profile separately in effective runspec v2.
+// The legacy snapshot records the RNG backend. Climate v2 binds the full
+// public profile separately in each family’s effective runspec.
 fn provenance_profile(profile: GenerationProfile) -> GenerationProfileV1 {
     match profile {
-        GenerationProfile::ObservedParquetV1 | GenerationProfile::Faithful5323 => {
-            GenerationProfileV1::Faithful5323
-        }
-        GenerationProfile::WepppyK10V1 | GenerationProfile::ObservedParquetWepppyK10V1 => {
-            GenerationProfileV1::WepppyK10V1
-        }
+        GenerationProfile::StochasticParquetV1
+        | GenerationProfile::ObservedParquetV1
+        | GenerationProfile::Faithful5323 => GenerationProfileV1::Faithful5323,
+        GenerationProfile::StochasticParquetWepppyK10V1
+        | GenerationProfile::WepppyK10V1
+        | GenerationProfile::ObservedParquetWepppyK10V1 => GenerationProfileV1::WepppyK10V1,
         GenerationProfile::FastBatchV0 => GenerationProfileV1::FastBatchV0,
     }
 }
 
 fn provenance_rng(profile: GenerationProfile) -> RngSchemeV1 {
-    match profile {
-        GenerationProfile::ObservedParquetV1 | GenerationProfile::Faithful5323 => {
-            RngSchemeV1::CligenRandn5323
-        }
-        GenerationProfile::WepppyK10V1 | GenerationProfile::ObservedParquetWepppyK10V1 => {
-            RngSchemeV1::WepppyK10V1
-        }
-        GenerationProfile::FastBatchV0 => RngSchemeV1::SplitMix64MonthlyV0,
+    match provenance_profile(profile) {
+        GenerationProfileV1::Faithful5323 => RngSchemeV1::CligenRandn5323,
+        GenerationProfileV1::WepppyK10V1 => RngSchemeV1::WepppyK10V1,
+        GenerationProfileV1::FastBatchV0 => RngSchemeV1::SplitMix64MonthlyV0,
     }
 }
 
@@ -958,6 +958,8 @@ fn provenance_qc(profile: GenerationProfile, qc: QcFilter) -> Option<QcPolicyV1>
     match profile {
         GenerationProfile::FastBatchV0 => None,
         GenerationProfile::ObservedParquetV1
+        | GenerationProfile::StochasticParquetV1
+        | GenerationProfile::StochasticParquetWepppyK10V1
         | GenerationProfile::Faithful5323
         | GenerationProfile::WepppyK10V1
         | GenerationProfile::ObservedParquetWepppyK10V1 => Some(match qc {
@@ -1072,6 +1074,13 @@ impl RunspecDocument {
         if self.generation_profile.is_mapped() && self.mode != Some(RunMode::Observed) {
             return Err(invalid("generation_profile", "requires observed mode"));
         }
+        if self.generation_profile.is_stochastic_parquet() && self.mode != Some(RunMode::Continuous)
+        {
+            return Err(invalid("generation_profile", "requires continuous mode"));
+        }
+        if self.generation_profile.requires_v2() {
+            required_text(self.output_ref()?.parquet.as_deref(), "output.parquet")?;
+        }
         if self.generation_profile == GenerationProfile::WepppyK10V1
             && !matches!(self.mode, Some(RunMode::Continuous | RunMode::Observed))
         {
@@ -1111,7 +1120,7 @@ impl RunspecDocument {
             ));
         }
         let station = read_station(base_dir, station_selection)?;
-        if selection.is_some() {
+        if self.generation_profile.requires_v2() {
             let donor = &station.model;
             if donor.years < 0
                 || !matches!(donor.igcode, 0 | 1)
@@ -1121,7 +1130,7 @@ impl RunspecDocument {
             {
                 return Err(invalid(
                     "station",
-                    "invalid A3 donor geometry, station ID, years or wind/ET flag",
+                    "invalid climate v2 donor geometry, station ID, years or wind/ET flag",
                 ));
             }
         }
@@ -1236,6 +1245,7 @@ impl RunspecDocument {
             observed_input,
             observed: observed.map_or(Input::Prn(None), |value| value.input),
             input_paths,
+            resolved_profile: generation_profile,
             resolved_output_path: output_path,
             resolved_parquet_path: parquet_path,
         })
@@ -1287,7 +1297,9 @@ impl RunspecDocument {
                 "is not accepted with generation_profile fast_batch_v0 (pre-knob profile, always unconditioned)",
             ));
         }
-        self.burn_value()?;
+        if self.burn_value()? > 99999 && self.generation_profile.requires_v2() {
+            return Err(invalid("rng.burn", "overflows climate v2 I5 header"));
+        }
         if let Some(storm) = &self.single_storm {
             validate_single_storm(storm)?;
         }
@@ -1330,12 +1342,7 @@ impl RunspecDocument {
     fn validate_observed_blocks(&self) -> Result<(), RunspecError> {
         let observed = self.observed.as_ref().ok_or_else(|| missing("observed"))?;
         match (&observed.mapping, self.generation_profile.is_mapped()) {
-            (Some(_), true) if observed.prn.is_none() => {
-                if self.burn_value()? > 99999 {
-                    return Err(invalid("rng.burn", "overflows A3 I5 header"));
-                }
-                required_text(self.output_ref()?.parquet.as_deref(), "output.parquet")?;
-            }
+            (Some(_), true) if observed.prn.is_none() => {}
             (_, true) | (Some(_), _) => {
                 return Err(invalid(
                     "observed",

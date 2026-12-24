@@ -25,6 +25,12 @@ pub enum GenerationProfile {
     /// Mapped weather with the WEPPpy burn.
     #[serde(rename = "observed_parquet_wepppy_k10_v1")]
     ObservedParquetWepppyK10V1,
+    /// Continuous climate v2 with RH from generated dew point.
+    #[serde(rename = "stochastic_parquet_v1")]
+    StochasticParquetV1,
+    /// Continuous climate v2 with generated RH and the WEPPpy burn.
+    #[serde(rename = "stochastic_parquet_wepppy_k10_v1")]
+    StochasticParquetWepppyK10V1,
 }
 
 impl GenerationProfile {
@@ -35,8 +41,24 @@ impl GenerationProfile {
         )
     }
 
+    pub(crate) fn is_stochastic_parquet(self) -> bool {
+        matches!(
+            self,
+            Self::StochasticParquetV1 | Self::StochasticParquetWepppyK10V1
+        )
+    }
+
+    pub(crate) fn requires_v2(self) -> bool {
+        self.is_mapped() || self.is_stochastic_parquet()
+    }
+
     pub(crate) fn burns_k10(self) -> bool {
-        matches!(self, Self::WepppyK10V1 | Self::ObservedParquetWepppyK10V1)
+        matches!(
+            self,
+            Self::WepppyK10V1
+                | Self::ObservedParquetWepppyK10V1
+                | Self::StochasticParquetWepppyK10V1
+        )
     }
 
     pub(crate) fn matches_marker(self, echo: &str, qc_off: bool) -> bool {
@@ -59,6 +81,8 @@ impl GenerationProfile {
             Self::FastBatchV0 => "fast_batch_v0",
             Self::ObservedParquetV1 => "observed_parquet_v1",
             Self::WepppyK10V1 => "wepppy_k10_v1",
+            Self::StochasticParquetV1 => "stochastic_parquet_v1",
+            Self::StochasticParquetWepppyK10V1 => "stochastic_parquet_wepppy_k10_v1",
             Self::ObservedParquetWepppyK10V1 => "observed_parquet_wepppy_k10_v1",
         }
     }
@@ -71,6 +95,8 @@ impl GenerationProfile {
             Self::FastBatchV0 => "fast-batch-v0",
             Self::ObservedParquetV1 => "observed-parquet-v1",
             Self::WepppyK10V1 => "wepppy-k10-v1",
+            Self::StochasticParquetV1 => "stochastic-parquet-v1",
+            Self::StochasticParquetWepppyK10V1 => "stochastic-parquet-wepppy-k10-v1",
             Self::ObservedParquetWepppyK10V1 => "observed-parquet-wepppy-k10-v1",
         }
     }
