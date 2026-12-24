@@ -34,6 +34,7 @@ machinery without an ADR.
 | [SPEC-US-2027-EVIDENCE](SPEC-US-2027-EVIDENCE.md) | B1 and B2 station and source audit | research only |
 | [SPEC-US-2027-B3](SPEC-US-2027-B3.md) | B3 reconciliation, provisional flags and immutable identities | research only |
 | [SPEC-US-2027-AGREEMENT](SPEC-US-2027-AGREEMENT.md) | Fixed B3.1 station and monthly agreement grades for the 2027 series | B4 research contract |
+| [SPEC-US-2027-B4](SPEC-US-2027-B4.md) | Provisional private database and static station views | B4 research contract |
 | [SPEC-A8C-ROUTED-DAILY](SPEC-A8C-ROUTED-DAILY.md) | Historical A8c station route, integrated daily precipitation mechanism, fallback, RNG, and pilot boundary | **RETIRED** (rev 1; runtime and accepted schemas removed by A8c1) |
 | [SPEC-A9-RESEARCH-FOUNDATION](SPEC-A9-RESEARCH-FOUNDATION.md) | Research-only successor fit, objective, data-role, RNG, calibration, and confirmation contracts ([fit schema](a9-fit-artifact-v1.schema.json), [objective schema](a9-objective-registry-v1.schema.json), [data-role schema](a9-data-role-manifest-v1.schema.json)) | research-only (rev 1; A9a; no accepted runtime identifier) |
 | [SPEC-A10-CORPUS](SPEC-A10-CORPUS.md) | Research-only normalized corpus, roles, shards, offline transfer manifests, and canonical Daymet calendar profile | research-only (rev 2; A10M1/calendar hardening; no accepted runtime identifier) |

@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261224-us-2027-b4](20261224-us-2027-b4/package.md) | SCAFFOLDED — Provisional US 2027 archive and explorer |
 | [20261224-us-2027-b3a-b3b](20261224-us-2027-b3a-b3b/package.md) | EXECUTED-COMPLETE — US station first pass, block tests and provisional grades. Independent calibration remains on hold. |
 | [20261224-us-2027-b1-b2](20261224-us-2027-b1-b2/package.md) | EXECUTED-HOLD-INDEPENDENCE — B1 inventory and B2 harmonization complete. B3 development only. |
 | [20261225-agent-review-policy](20261225-agent-review-policy/package.md) | EXECUTED-COMPLETE — Specify when independent review is required and how to resolve findings. |

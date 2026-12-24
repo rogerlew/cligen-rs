@@ -1,0 +1,8 @@
+{
+  "station_ties": [[9,144,"A"],[16,144,"B"],[29,144,"C"],[39,144,"D"],[40,144,"F"],[0,0,"E"]],
+  "improvement": {"before":[29,39,40,0],"after":[16,29,39,0],"n":144,"promoted":3,"demoted":0},
+  "coverage":[["B","E"],["U","C"],["E","U"]],
+  "grades":{"A":294,"B":564,"C":1013,"D":556,"F":245,"E":1,"U":92},
+  "changes":{"promoted":55,"demoted":75,"unchanged":2542,"retained":93,"coverage":0},
+  "routes":["id106388.par","ak505076.par","missing.par","ID106388.par"]
+}
