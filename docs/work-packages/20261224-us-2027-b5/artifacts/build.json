@@ -1,0 +1,9 @@
+{
+  "base": "6f9f355d91c7d91304ee51d10509de7baae458e2",
+  "command": "cargo build --release --locked -j 12",
+  "rustc": "1.92.0 ded5c06cf LLVM 21.1.3 x86_64-unknown-linux-gnu",
+  "lock": "9fd00f30abcbea701c4b844d1139519bd28844c70571e0194a880316683999a7",
+  "binary": "9dbe725b74f69000608e58f602e034673af1acd9c99e95097d27f0d79599b719",
+  "archive": "42e6a6b3b77fa9dc79555420aaf85c0d467059431ca26c3a985bb760dd52ae2d",
+  "version": "2027.b4.1"
+}

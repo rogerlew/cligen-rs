@@ -1,0 +1,18 @@
+{
+  "approval_scope": {
+    "protocol": "f629ff1aaea44b16baa8e2348ce45b4244bd53e3514a665a4c01b03ff83ce269",
+    "scope": "B5-1 geographic transfer and exact replay only",
+    "keys": "7deddfe88fa9711e7bf24bed2a1b92f1743aaea3eaf675689425324319ac5b76",
+    "columns": [
+      "date",
+      "source_day",
+      "linked",
+      "p",
+      "high",
+      "low",
+      "td"
+    ],
+    "candidates": 35
+  },
+  "simulation_keys": "ca1225e5683c52c650ab48ea4caa2c0f329af3d589e4d8bcaeef228761a67264"
+}
