@@ -13,6 +13,14 @@ remain authoritative for legacy paths. See the [runspec schema](runspec.schema.j
 [header](climate-header-v2.schema.json), [provenance](provenance-v2.schema.json)
 and [quality envelope](quality-report-s3-m3.schema.json).
 
+## WEPPpy K10 extension in 6.0.1
+
+The [WEPPpy K10 matrix](SPEC-GENERATION-PROFILES.md#wepppy-k10-revision-6-cligen-rs-601) extends every mapped rule below to
+`observed_parquet_wepppy_k10_v1` with three substitutions. Apply the
+ten-stream burn, append the mapped K10 marker, and use provenance 4 with
+quality 5/3. Keep masked forcing, calendar, humidity and climate v2 unchanged.
+The original profile remains available with its original identities.
+
 ## Producer authority
 
 A producer supplies exactly **one daily Parquet file per observed

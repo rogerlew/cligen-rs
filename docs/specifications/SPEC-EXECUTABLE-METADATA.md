@@ -1,4 +1,4 @@
-# Executable metadata v1
+# Executable metadata v2
 
 The release operator publishes one generator per target. Consumers first
 verify the distribution checksum against an independently trusted inventory.
@@ -11,19 +11,23 @@ name, including `.exe` on Windows. It identifies a build, separate from
 `cligen capabilities --json` requires the flag, takes no files and writes
 one deterministic UTF-8 JSON object plus a newline on stdout, exiting zero.
 It uses no clock, network, cache, random draws or station data. Invalid
-arguments or a write failure return nonzero. The [v1 fixture](../../crates/cligen/schemas/capabilities-v1.json)
+arguments or a write failure return nonzero. The [v2 fixture](../../crates/cligen/schemas/capabilities-v2.json)
 defines exact keys, types, values and array order for this release.
 The schema pins the object. New incompatible semantics need a version bump.
 
 The [runspec](SPEC-RUNSPEC.md) governs combinations. Use YAML version 1,
 station par or document, and the named interpolation. The legacy command
-line and stdin protocols are unsupported. Faithful and mapped profiles
-use the source RNG with K1 through K9 burn only. The wepppy K10 variant
-differs. Experimental fast_batch_v0 uses splitmix64_monthly_v0 and rejects
+line and stdin protocols are unsupported. The original faithful and mapped profiles burn K1 through K9.
+Use the [WEPPpy K10 matrix](SPEC-GENERATION-PROFILES.md#wepppy-k10-revision-6-cligen-rs-601) for explicit K1 through K10 burns.
+Require capabilities version 2, `k10_burn_supported: true` and the exact
+requested profile. The [6.0.0 sidecar](executable-metadata-v1.schema.json)
+and [probe](../../crates/cligen/schemas/capabilities-v1.json) remain v1. Experimental fast_batch_v0 uses splitmix64_monthly_v0 and rejects
 qc_filter. Never auto-select it.
 
 | Mode | Output in addition to mandatory text v1 |
 | --- | --- |
+| Continuous or observed PRN with wepppy_k10_v1 | Provenance 3, optional climate 1 and quality 4/3 by default. |
+| Observed with observed_parquet_wepppy_k10_v1 | Provenance 4, mandatory climate 2 and quality 5/3 by default. |
 | Continuous or observed PRN | Provenance 1, optional climate Parquet 1 and quality 2/3 by default. PRN retains cap and stop rules. |
 | Single or design storm | Provenance 1, quality 2/3 by default. No simulation block or Parquet. |
 | Observed with observed_parquet_v1 | Exactly one [mapped file](SPEC-OBSERVED-PARQUET.md), full years and explicit calendar. Provenance 2, mandatory climate Parquet 2 and quality 3/3 by default. |
@@ -34,7 +38,7 @@ are producer claims. Check downstream support independently.
 
 ## Sidecar and release states
 
-Validate the [JSON Schema](executable-metadata-v1.schema.json) and reject
+Validate the [JSON Schema](executable-metadata-v2.schema.json) and reject
 duplicate keys. Compare the binary's exact basename, size and SHA-256,
 target, build mode (native checkout or offline rebuild), Rust version, package version and source identity to qualification.
 The clean source manifest covers the tracked files selected for the offline

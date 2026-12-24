@@ -1,4 +1,4 @@
-# Qualify and publish cligen-rs 6.0.0
+# Qualify and publish cligen-rs 6.0.1
 
 The release operator owns publication. GitHub Actions builds read-only
 candidates. The checkout must be clean, including release documents.
@@ -46,7 +46,7 @@ gh api repos/rogerlew/cligen-rs/immutable-releases
 
 Obtain release authorization for the exact commit, tag and assets. Check
 for an existing tag, release and deposit before any write. Publish the
-qualified commit once as v6.0.0 with the offline source tarball and its
+qualified commit once as v6.0.1 with the offline source tarball and its
 checksum, license, build instructions and a note that binaries are pending.
 Keep data releases separate. [Zenodo processes a published release](https://help.zenodo.org/docs/vcs/archive-software/vcs-upload/).
 Do not rely on the attached tarball being included in the deposited ZIP.
@@ -78,6 +78,6 @@ each extracted ZIP and repeat the native probe. Upload only approved
 assets without replacing the existing source. Download anonymously, verify
 checksums and repeat the smoke tests. Retain the inventory, release URL,
 version and concept DOI, deposit hash, date, source download URL and
-checksums under `release/records/v6.0.0.json`. Update
+checksums under `release/records/v6.0.1.json`. Update
 [the index](../release/DOIS.md) and README via a follow-up PR. Use a
 version DOI for a specific result and the concept DOI for the project.

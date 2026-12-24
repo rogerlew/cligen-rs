@@ -1,8 +1,18 @@
 # SPEC-PROVENANCE — Generated Climate Artifact Provenance
 
-Status: active (revision 2 for A3, preserving A1 revision 1)
+Status: active (K10 revisions 3 and 4, preserving A1 revision 1 and A3 revision 2)
 Surface: deterministic provenance shared by text companions, Parquet metadata,
 and run-emitted quality reports.
+
+## WEPPpy K10 extension in 6.0.1
+
+The [WEPPpy K10 matrix](SPEC-GENERATION-PROFILES.md#wepppy-k10-revision-6-cligen-rs-601) binds [continuous and PRN v3](provenance-v3.schema.json)
+and [mapped v4](provenance-v4.schema.json) to the effective profile, required
+command suffix, QC, burn and `cligen_randn_wepppy_k10_v1` scheme. Use the
+canonical field order and hash rules of revisions 1 and 2 respectively.
+A zero burn retains this identity. The Rust V1 and V2 structure names refer
+to the two climate families. Dispatch by the validated envelope version.
+The [combined schema](provenance.schema.json) accepts all four versions.
 
 ## Purpose
 
@@ -160,7 +170,7 @@ scanner; it must not parse and reformat numbers or strings before hashing.
 
 The JSON Schema is the portable structural/closed-vocabulary validator.
 Revision 1 is permanently published as `provenance-v1.schema.json`; the
-unversioned filename is only a latest-version alias. Quality envelope v2
+unversioned filename accepts all supported envelopes. Quality envelope v2
 references the versioned provenance resource, never the mutable alias.
 Cross-field equality and calendar arithmetic that Draft 2020-12 cannot express
 (input-hash equality, burn/profile agreement, inclusive day counts, requested

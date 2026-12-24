@@ -19,9 +19,37 @@ pub enum GenerationProfile {
     /// Explicit mapped daily weather with the source storm engine.
     #[serde(rename = "observed_parquet_v1")]
     ObservedParquetV1,
+    /// WEPPpy 5.323-k10.1 burn on continuous and observed PRN runs.
+    #[serde(rename = "wepppy_k10_v1")]
+    WepppyK10V1,
+    /// Mapped weather with the WEPPpy burn.
+    #[serde(rename = "observed_parquet_wepppy_k10_v1")]
+    ObservedParquetWepppyK10V1,
 }
 
 impl GenerationProfile {
+    pub(crate) fn is_mapped(self) -> bool {
+        matches!(
+            self,
+            Self::ObservedParquetV1 | Self::ObservedParquetWepppyK10V1
+        )
+    }
+
+    pub(crate) fn burns_k10(self) -> bool {
+        matches!(self, Self::WepppyK10V1 | Self::ObservedParquetWepppyK10V1)
+    }
+
+    pub(crate) fn matches_marker(self, echo: &str, qc_off: bool) -> bool {
+        let base = if qc_off {
+            echo.strip_suffix(" --qc-filter off")
+        } else {
+            Some(echo)
+        };
+        base.and_then(|s| s.strip_suffix(self.provenance_name()))
+            .and_then(|s| s.strip_suffix("--generation-profile "))
+            .is_some_and(|s| s.is_empty() || s.ends_with(' '))
+    }
+
     /// Canonical schema/provenance identifier. This follows the closed
     /// SPEC-RUNSPEC enum spelling; legacy command markers are a separate
     /// presentation surface.
@@ -30,6 +58,8 @@ impl GenerationProfile {
             Self::Faithful5323 => "faithful_5_32_3",
             Self::FastBatchV0 => "fast_batch_v0",
             Self::ObservedParquetV1 => "observed_parquet_v1",
+            Self::WepppyK10V1 => "wepppy_k10_v1",
+            Self::ObservedParquetWepppyK10V1 => "observed_parquet_wepppy_k10_v1",
         }
     }
 
@@ -40,6 +70,8 @@ impl GenerationProfile {
             Self::Faithful5323 => "faithful-5.32.3",
             Self::FastBatchV0 => "fast-batch-v0",
             Self::ObservedParquetV1 => "observed-parquet-v1",
+            Self::WepppyK10V1 => "wepppy-k10-v1",
+            Self::ObservedParquetWepppyK10V1 => "observed-parquet-wepppy-k10-v1",
         }
     }
 

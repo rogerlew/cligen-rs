@@ -9,7 +9,8 @@ use arrow_array::BooleanArray;
 use chrono::{Datelike, NaiveDate};
 use ParquetOutputError::InvalidArtifact as Invalid;
 
-const PROFILE: &str = "observed_parquet_v1";
+use crate::profile::GenerationProfile;
+use crate::provenance::QcPolicyV1;
 
 /// Logical Arrow schema for daily climate with one humidity pair and mask.
 pub fn cli_parquet_schema_v2() -> Schema {
@@ -53,13 +54,16 @@ fn footer(
     Ok(vec![
         key_value("cligen.output_schema", CLI_PARQUET_SCHEMA_ID),
         key_value("cligen.output_schema_version", "2"),
-        key_value("cligen.provenance_schema_version", "2"),
+        key_value(
+            "cligen.provenance_schema_version",
+            &p.provenance_schema_version.to_string(),
+        ),
         key_value(
             "cligen.station_input_schema",
             &format!("{}/{}", station.id, station.version),
         ),
         key_value("cligen.station_model", "fixed_monthly_5_32_3"),
-        key_value("cligen.generation_profile", PROFILE),
+        key_value("cligen.generation_profile", &p.generation.profile),
         key_value("cligen.calendar", "proleptic_gregorian"),
         key_value("cligen.precipitation_representation", "parametric"),
         key_value("cligen.coverage", "complete_run"),
@@ -184,7 +188,12 @@ fn validate_provenance(p: &ArtifactProvenanceV2) -> Result<(), ParquetOutputErro
         .map_err(|e| Invalid(e.to_string()))?;
     provenance::validate_lexical_path("station.lexical_path", &e.station.lexical_path)
         .map_err(|e| Invalid(e.to_string()))?;
-    if p.provenance_schema_version != 2
+    let profile = match p.provenance_schema_version {
+        2 => GenerationProfile::ObservedParquetV1,
+        4 => GenerationProfile::ObservedParquetWepppyK10V1,
+        _ => return Err(Invalid("unsupported mapped provenance version".into())),
+    };
+    if e.generation_profile != profile.id()
         || p.artifact != ArtifactV2::new(None)
         || p.source_authority != SourceAuthorityV1::cligen_5_32_3()
         || p.producer.name != "cligen-rs"
@@ -192,16 +201,12 @@ fn validate_provenance(p: &ArtifactProvenanceV2) -> Result<(), ParquetOutputErro
         || p.producer.version.is_empty()
         || p.effective_runspec_sha256 != sha256_hex(compact(e)?.as_bytes())
         || p.generation != e.generation()
-        || e.generation_profile != PROFILE
         || e.mode != GenerationModeV1::Observed
         || p.observed_input.schema != s.schema
         || p.observed_input.input_sha256 != s.input_sha256
         || e.cligen_runspec != 1
         || e.output.parquet_lexical_path.is_none()
-        || !e
-            .output
-            .command_echo
-            .contains("--generation-profile observed-parquet-v1")
+        || !profile.matches_marker(&e.output.command_echo, e.qc_filter == QcPolicyV1::Off)
     {
         return Err(Invalid("inconsistent climate v2 provenance".into()));
     }
@@ -294,7 +299,7 @@ fn validate_rows(
         if f.sim_day_index != i as i32 + 1
             || (f.year, f.month, f.day_of_month)
                 != (date.year(), date.month() as i8, date.day() as i8)
-            || f.generation_profile != PROFILE
+            || f.generation_profile != e.generation_profile
             || f.run_id != p.effective_runspec_sha256
             || f.station_parameter_set_sha256 != p.station.parameter_set_sha256
         {

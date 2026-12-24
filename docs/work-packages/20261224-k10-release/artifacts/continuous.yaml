@@ -1,0 +1,7 @@
+cligen_runspec: 1
+station: {par: id106388.par}
+mode: continuous
+simulation: {begin_year: 1, years: 31, interpolation: none}
+generation_profile: wepppy_k10_v1
+rng: {burn: 17}
+output: {cli: generated.cli, parquet: generated.cli.parquet}

@@ -6,6 +6,9 @@ generator state.
 
 ## Authority and compatibility
 
+The [WEPPpy K10 matrix](SPEC-GENERATION-PROFILES.md#wepppy-k10-revision-6-cligen-rs-601) adds mandatory terminal command markers even at zero burn.
+All daily fields and header formats retain their existing layout.
+
 `reference/cligen532/cligen.f:3055-3056,3175-3176,3722-3754,965-966`
 defines the faithful bytes. `crate::output` implements its formats through the
 pinned Fortran formatter. The 12 golden files remain the acceptance authority.

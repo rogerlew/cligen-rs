@@ -81,7 +81,7 @@ fn cligen_binary_runs_all_golden_runspecs_byte_identically() {
 fn k10_matches_deployed_daily_bytes_including_trailer() {
     use sha2::{Digest, Sha256};
     let root = repo_root();
-    let dir = root.join("target/k10-replay");
+    let dir = root.join(format!("target/k10-replay-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let vectors = [
         (
@@ -177,4 +177,5 @@ fn k10_matches_deployed_daily_bytes_including_trailer() {
             "{case} {burn}"
         );
     }
+    std::fs::remove_dir_all(dir).unwrap();
 }

@@ -10,6 +10,13 @@ import tempfile
 import tomllib
 
 
+def version():
+    return tomllib.loads(Path("Cargo.toml").read_text())["workspace"]["package"]["version"]
+
+
+ARCHIVE = f"cligen-rs-{version()}-source.tar.gz"
+
+
 def git(*args):
     return subprocess.check_output(["git", *args], text=True).strip()
 
@@ -88,7 +95,7 @@ def build(destination):
         identity = export_tree(root)
         vendor(root)
         (root / "SOURCE.json").write_bytes(canonical(identity) + b"\n")
-        archive = destination / "cligen-rs-6.0.0-source.tar.gz"
+        archive = destination / ARCHIVE
         with tarfile.open(archive, "x:gz", compresslevel=5) as tar:
             tar.add(root, arcname="source")
         identity["archive_sha256"] = digest(archive)

@@ -18,7 +18,7 @@ enum Product {
 }
 
 impl PreparedRun {
-    fn quality_v3(
+    fn mapped_quality(
         &self,
         c: &GeneratedClimateV2,
         table: &quality::intake::CliTable,
@@ -44,7 +44,11 @@ impl PreparedRun {
             group.observed_passthrough = Some(true)
         }
         Ok(QualityReport {
-            quality_report_schema_version: 3,
+            quality_report_schema_version: if self.generation_profile.burns_k10() {
+                5
+            } else {
+                3
+            },
             metrics_version: metrics.metrics_version,
             identity: Identity {
                 content: metrics.identity.content,
@@ -73,7 +77,7 @@ impl PreparedRun {
                 Product::Text => entry.write(file, climate.legacy_cli.as_bytes())?,
                 Product::Provenance => entry.write(file, &pretty(&climate.provenance)?)?,
                 Product::Quality => {
-                    entry.write(file, &pretty(&self.quality_v3(&climate, &table)?)?)?
+                    entry.write(file, &pretty(&self.mapped_quality(&climate, &table)?)?)?
                 }
                 Product::Parquet => {
                     parquet_output::write_v2(file, &climate).map_err(RunspecError::Parquet)?;

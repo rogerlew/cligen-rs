@@ -79,6 +79,18 @@ fn runspec_schema_and_semantic_validation_agree() {
         check(&dir.yaml(name), true)
     }
     let yaml = dir.yaml("site");
+    let mapped = yaml.replace("observed_parquet_v1", "observed_parquet_wepppy_k10_v1");
+    check(&mapped, true);
+    check(
+        &format!("{mapped}rng: {{burn: 99999}}\nqc_filter: off"),
+        true,
+    );
+    check(&format!("{mapped}rng: {{burn: 100000}}"), false);
+    check(
+        &mapped.replace("observed_parquet_wepppy_k10_v1", "wepppy_k10_v1"),
+        false,
+    );
+    check(&mapped.replace(", parquet: site.cli.parquet", ""), false);
     for (from, to) in [
         ("mode: observed", "mode: continuous"),
         ("observed_parquet_v1", "faithful_5_32_3"),
@@ -408,6 +420,13 @@ fn k10_mapped_readback_and_draws() {
             draws[9] += n;
             assert_eq!(k.process.randn_draws, draws);
             assert_eq!(k.rows.len(), 366);
+            // First timepk result from the controlled fork for the same donor.
+            let first = k.rows.iter().find(|r| r.fields.precip_mm > 0.0).unwrap();
+            let bits = if n == 0 { 1033743336 } else { 1026584216 };
+            assert_eq!(
+                first.fields.time_to_peak_fraction,
+                f64::from(f32::from_bits(bits))
+            );
             let mut changed = 0;
             for (a, b) in old.rows.iter().zip(&k.rows) {
                 let mut row = a.clone();
@@ -447,4 +466,97 @@ fn k10_mapped_readback_and_draws() {
             }
         }
     }
+}
+
+#[test]
+fn k10_legacy_profile_owns_version_scheme_and_marker() {
+    use cligen::{provenance::RngSchemeV1, quality::QualityReport};
+    let dir = Fixture::new("legacy-k10");
+    for (n, qc) in [(0, "faithful"), (17, "off")] {
+        let yaml=format!("cligen_runspec: 1\nstation: {{par: station.par}}\nmode: continuous\nsimulation: {{begin_year: 1, years: 2}}\nrng: {{burn: {n}}}\nqc_filter: {qc}\noutput: {{cli: climate.cli, parquet: climate.cli.parquet, overwrite: true, command_echo: 'custom --generation-profile fast-batch-v0'}}\n");
+        let old = dir.resolve(&yaml).generate_climate_v1().unwrap();
+        let spec = format!("{yaml}generation_profile: wepppy_k10_v1\n");
+        let run = dir.resolve(&spec);
+        run.generate_and_write().unwrap();
+        let read = read_cli_parquet_v1(&dir.0.join("climate.cli.parquet")).unwrap();
+        assert!(read
+            .rows
+            .iter()
+            .all(|r| r.generation_profile == "wepppy_k10_v1"));
+        let p = read.provenance;
+        assert_ne!(
+            p.effective_runspec_sha256,
+            old.provenance.effective_runspec_sha256
+        );
+        assert_eq!(p.provenance_schema_version, 3);
+        assert_eq!(p.generation.rng_scheme, RngSchemeV1::WepppyK10V1);
+        assert_eq!(p.generation.burn_per_stream, n);
+        if n == 0 {
+            assert_eq!(
+                old.legacy_cli.lines().skip(15).collect::<Vec<_>>(),
+                fs::read_to_string(dir.0.join("climate.cli"))
+                    .unwrap()
+                    .lines()
+                    .skip(15)
+                    .collect::<Vec<_>>()
+            );
+        }
+        let mut bad = p.clone();
+        bad.provenance_schema_version = 1;
+        assert!(bad.validate().is_err());
+        bad = p.clone();
+        bad.generation.rng_scheme = RngSchemeV1::CligenRandn5323;
+        assert!(bad.validate().is_err());
+        bad = p;
+        bad.effective_runspec.output.command_echo = "custom".into();
+        bad.effective_runspec_sha256 = bad.effective_runspec.sha256().unwrap();
+        assert!(bad.validate().is_err());
+        let mut report =
+            QualityReport::parse_json(&fs::read(run.quality_sidecar_path()).unwrap()).unwrap();
+        assert_eq!(report.quality_report_schema_version, 4);
+        report.quality_report_schema_version = 2;
+        assert!(report.validate().is_err());
+        report.quality_report_schema_version = 4;
+        report.null_run_only_surfaces();
+        report.validate().unwrap();
+    }
+}
+
+#[test]
+fn unsupported_k10_combinations_fail_cli_and_schema() {
+    let dir = Fixture::new("reject-k10");
+    let schema = serde_json::from_str(include_str!(
+        "../../../docs/specifications/runspec.schema.json"
+    ))
+    .unwrap();
+    let validator = jsonschema::validator_for(&schema).unwrap();
+    let storm = include_str!("fixtures/runspec/new-meadows-id-single-storm-seed17/inp.yaml")
+        .replace(
+            "../../../../../../fixtures/new-meadows-id/id106388.par",
+            "station.par",
+        );
+    let prn="cligen_runspec: 1\nstation: {par: station.par}\nmode: observed\nobserved: {prn: ws.prn}\noutput: {cli: out.cli}\n";
+    for yaml in [
+        format!("{storm}generation_profile: wepppy_k10_v1\n"),
+        format!("{prn}generation_profile: wepppy_k10_v2\n"),
+        format!("{prn}generation_profile: observed_parquet_wepppy_k10_v1\n"),
+        format!("{prn}generation_profile: wepppy_k10_v1\nrng: {{burn: 2147483648}}"),
+        dir.yaml("site")
+            .replace("observed_parquet_v1", "wepppy_k10_v1"),
+    ] {
+        let val: serde_json::Value = serde_yaml::from_str(&yaml).unwrap();
+        assert!(!validator.is_valid(&val), "{yaml}");
+        assert!(RunspecDocument::parse(&yaml)
+            .and_then(|d| d.validate())
+            .is_err());
+        let path = dir.0.join("reject.yaml");
+        fs::write(&path, yaml).unwrap();
+        let output = Command::new(env!("CARGO_BIN_EXE_cligen"))
+            .arg("validate")
+            .arg(path)
+            .output()
+            .unwrap();
+        assert!(!output.status.success());
+    }
+    dir.no_artifacts();
 }

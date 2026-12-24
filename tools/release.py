@@ -9,18 +9,16 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
-import tomllib
 import zipfile
 
 from jsonschema import Draft202012Validator
 
 from check_snapshot import verify_zip
-from source_bundle import canonical, digest, export_tree, git
+from source_bundle import ARCHIVE, canonical, digest, export_tree, git, version
 
 TARGETS = ("x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin")
-SCHEMA = Path("docs/specifications/executable-metadata-v1.schema.json")
+SCHEMA = Path("docs/specifications/executable-metadata-v2.schema.json")
 NOTES = "RELEASE_NOTES.md"
-ARCHIVE = "cligen-rs-6.0.0-source.tar.gz"
 
 
 def require(condition, message):
@@ -41,10 +39,6 @@ def read(path):
 def executable(target):
     require(target in TARGETS, "unsupported target")
     return "cligen.exe" if "windows" in target else "cligen"
-
-
-def version():
-    return tomllib.loads(Path("Cargo.toml").read_text())["workspace"]["package"]["version"]
 
 
 def verify_source(source, archive):
@@ -80,7 +74,7 @@ def verify(directory, target, source, run_id, status, *, mode="native", native=F
     require(canonical(data["source"]) == canonical(source), "source identity mismatch")
     require(data["binary"]["name"] == binary.name and data["binary"]["sha256"] == digest(binary)
             and data["binary"]["size_bytes"] == binary.stat().st_size, "executable mismatch")
-    expected = canonical(read(Path("crates/cligen/schemas/capabilities-v1.json")))
+    expected = canonical(read(Path("crates/cligen/schemas/capabilities-v2.json")))
     require(canonical(data["features"]) == expected, "invalid capability values or types")
     if native:
         require(canonical(probe(binary)) == expected, "runtime probe disagrees with sidecar")
@@ -98,7 +92,7 @@ def candidate(binary, target, source_dir, output, run_id, mode):
     output.mkdir(parents=True, exist_ok=False)
     staged = output / binary.name
     shutil.copy2(binary, staged)
-    data = dict(schema="cligen-rs-binary-release-v1", release_tag="v" + version(),
+    data = dict(schema="cligen-rs-binary-release-v2", release_tag="v" + version(),
                 package_version=version(), source=source, features=probe(staged),
                 binary=dict(name=staged.name, role="generator", sha256=digest(staged),
                             size_bytes=staged.stat().st_size),

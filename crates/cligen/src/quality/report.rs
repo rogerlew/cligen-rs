@@ -81,6 +81,7 @@ impl QualityReport {
     /// `par_convergence.observed_passthrough`. After this, a
     /// run-emitted report byte-equals its post-hoc counterpart.
     pub fn null_run_only_surfaces(&mut self) {
+        self.quality_report_schema_version = QUALITY_REPORT_SCHEMA_VERSION;
         self.identity.provenance = None;
         self.process = None;
         if let Some(par_convergence) = &mut self.par_convergence {
@@ -88,7 +89,7 @@ impl QualityReport {
         }
     }
 
-    /// Parse and validate one complete envelope-2/metrics-3 JSON document.
+    /// Parse and validate one complete envelope-2 or 4, metrics-3 JSON document.
     ///
     /// Validation runs against the published Draft 2020-12 combination
     /// schema before typed deserialization, so unknown nested members fail
@@ -233,29 +234,48 @@ impl<'de> Visitor<'de> for StrictJsonVisitor {
     }
 }
 
-const PROVENANCE_SCHEMA_URI: &str = "https://raw.githubusercontent.com/rogerlew/cligen-rs/main/docs/specifications/provenance-v1.schema.json";
+pub(super) fn report_version(provenance: Option<&crate::provenance::ArtifactProvenanceV1>) -> u32 {
+    if provenance.is_some_and(|p| p.generation.profile == GenerationProfileV1::WepppyK10V1) {
+        4
+    } else {
+        QUALITY_REPORT_SCHEMA_VERSION
+    }
+}
 
-fn quality_schema_validator() -> Result<&'static jsonschema::Validator, QualityError> {
-    static VALIDATOR: OnceLock<Result<jsonschema::Validator, String>> = OnceLock::new();
-    VALIDATOR
-        .get_or_init(build_quality_schema_validator)
+fn quality_schema_validator(k10: bool) -> Result<&'static jsonschema::Validator, QualityError> {
+    type Cached = OnceLock<Result<jsonschema::Validator, String>>;
+    static ORIGINAL: Cached = OnceLock::new();
+    static K10: Cached = OnceLock::new();
+    let cache = if k10 { &K10 } else { &ORIGINAL };
+    cache
+        .get_or_init(|| build_quality_schema_validator(k10))
         .as_ref()
         .map_err(|message| invalid("schema", message))
 }
 
-fn build_quality_schema_validator() -> Result<jsonschema::Validator, String> {
-    let schema: JsonValue = serde_json::from_str(include_str!(
-        "../../schemas/quality-report-s2-m3.schema.json"
-    ))
-    .map_err(|error| format!("invalid embedded quality-report schema: {error}"))?;
-    let provenance: JsonValue =
-        serde_json::from_str(include_str!("../../schemas/provenance-v1.schema.json"))
-            .map_err(|error| format!("invalid embedded provenance schema: {error}"))?;
-    let registry = jsonschema::Registry::new()
-        .add(PROVENANCE_SCHEMA_URI, provenance)
-        .map_err(|error| format!("cannot register provenance schema: {error}"))?
-        .prepare()
-        .map_err(|error| format!("cannot prepare local schema registry: {error}"))?;
+fn build_quality_schema_validator(k10: bool) -> Result<jsonschema::Validator, String> {
+    let original = include_str!("../../schemas/quality-report-s2-m3.schema.json");
+    let mut registry = jsonschema::Registry::new();
+    let mut dependencies = vec![include_str!("../../schemas/provenance-v1.schema.json")];
+    let text = if k10 {
+        dependencies.extend([
+            original,
+            include_str!("../../schemas/provenance-v3.schema.json"),
+        ]);
+        include_str!("../../schemas/quality-report-s4-m3.schema.json")
+    } else {
+        original
+    };
+    for dependency in dependencies {
+        let schema: JsonValue = serde_json::from_str(dependency).map_err(|e| e.to_string())?;
+        let id = schema["$id"]
+            .as_str()
+            .ok_or("missing embedded schema id")?
+            .to_owned();
+        registry = registry.add(&id, schema).map_err(|e| e.to_string())?;
+    }
+    let schema = serde_json::from_str(text).map_err(|e| e.to_string())?;
+    let registry = registry.prepare().map_err(|e| e.to_string())?;
     jsonschema::draft202012::options()
         .with_registry(&registry)
         .build(&schema)
@@ -263,7 +283,7 @@ fn build_quality_schema_validator() -> Result<jsonschema::Validator, String> {
 }
 
 fn validate_json_schema(value: &JsonValue) -> Result<(), QualityError> {
-    quality_schema_validator()?
+    quality_schema_validator(value["quality_report_schema_version"] == 4)?
         .validate(value)
         .map_err(|error| {
             invalid(
@@ -829,7 +849,7 @@ fn month_refs<T>(months: &Months<T>) -> [&T; 12] {
 
 fn validate_report_relations(report: &QualityReport) -> Result<(), QualityError> {
     ensure(
-        report.quality_report_schema_version == QUALITY_REPORT_SCHEMA_VERSION,
+        report.quality_report_schema_version == report_version(report.identity.provenance.as_ref()),
         "quality_report_schema_version",
         "does not match the supported envelope revision",
     )?;
@@ -2333,10 +2353,14 @@ fn validate_process_profile(
         provenance.generation.profile,
         provenance.generation.qc_policy,
     ) {
-        (GenerationProfileV1::Faithful5323, Some(QcPolicyV1::Faithful)) => {
-            (Some("faithful"), false)
-        }
-        (GenerationProfileV1::Faithful5323, Some(QcPolicyV1::Off)) => (Some("off"), true),
+        (
+            GenerationProfileV1::Faithful5323 | GenerationProfileV1::WepppyK10V1,
+            Some(QcPolicyV1::Faithful),
+        ) => (Some("faithful"), false),
+        (
+            GenerationProfileV1::Faithful5323 | GenerationProfileV1::WepppyK10V1,
+            Some(QcPolicyV1::Off),
+        ) => (Some("off"), true),
         (GenerationProfileV1::FastBatchV0, None) => (None, true),
         _ => {
             return Err(invalid(

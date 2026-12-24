@@ -430,6 +430,7 @@ fn generation_profile(provenance: &ArtifactProvenanceV1) -> &'static str {
     match provenance.generation.profile {
         GenerationProfileV1::Faithful5323 => "faithful_5_32_3",
         GenerationProfileV1::FastBatchV0 => "fast_batch_v0",
+        GenerationProfileV1::WepppyK10V1 => "wepppy_k10_v1",
     }
 }
 
@@ -478,7 +479,10 @@ fn validate_footer(
             "cligen.output_schema_version",
             CLI_PARQUET_SCHEMA_VERSION.to_owned(),
         ),
-        ("cligen.provenance_schema_version", "1".to_owned()),
+        (
+            "cligen.provenance_schema_version",
+            provenance.provenance_schema_version.to_string(),
+        ),
         (
             "cligen.station_input_schema",
             station_input_schema(provenance),
@@ -697,7 +701,10 @@ fn writer_properties(
     let metadata = vec![
         key_value("cligen.output_schema", CLI_PARQUET_SCHEMA_ID),
         key_value("cligen.output_schema_version", CLI_PARQUET_SCHEMA_VERSION),
-        key_value("cligen.provenance_schema_version", "1"),
+        key_value(
+            "cligen.provenance_schema_version",
+            &artifact.provenance.provenance_schema_version.to_string(),
+        ),
         key_value(
             "cligen.station_input_schema",
             &station_input_schema(artifact.provenance),

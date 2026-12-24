@@ -1,6 +1,6 @@
-# cligen-rs 6.0.0
+# cligen-rs 6.0.1 · 2026-12-24
 
-The first Rust software release line preserves the pinned CLIGEN 5.32.3
+This release preserves the pinned CLIGEN 5.32.3
 model. The faithful profile reproduces all twelve reference climate files
 byte for byte. The reference compiler, flags, math library and source hash
 are in the golden fixture harness build provenance.
@@ -12,8 +12,13 @@ Parquet v2. Existing PRN and continuous defaults remain unchanged.
 
 Use `cligen capabilities --json` to inspect the exact binary. Compare the
 result to the adjacent JSON metadata after verifying independent checksums.
-This CLI uses YAML. The WEPPpy legacy launcher and positive K10 burn
-variant require a separate integration. No Forest v2 consumption, hourly
+This CLI uses YAML. The v2 probe and executable metadata advertise two new profiles.
+For continuous and observed PRN use `wepppy_k10_v1` (provenance 3, quality 4).
+For mapped input use `observed_parquet_wepppy_k10_v1` (provenance 4, quality 5).
+They burn one extra RANDN on stream K10 per iteration, even with QC off.
+Omitted burn is zero. To replay a historical run specify the effective burn
+and faithful QC. Legacy argv and automatic launcher selection remain outside
+the YAML interface. No Forest v2 consumption, hourly
 reconstruction or production deployment is implied.
 
 Station collections and PRISM normals are external downloads. Existing

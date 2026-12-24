@@ -727,8 +727,7 @@ impl PreparedRun {
             "burn changed after runspec resolution",
         )?;
         ensure_snapshot(
-            (self.generation_profile == GenerationProfile::ObservedParquetV1)
-                == matches!(self.observed, Input::Mapped(_))
+            self.generation_profile.is_mapped() == matches!(self.observed, Input::Mapped(_))
                 && provenance_profile(self.generation_profile)
                     == self.effective_runspec.generation_profile
                 && provenance_qc(self.generation_profile, self.qc_filter)
@@ -927,6 +926,9 @@ fn provenance_profile(profile: GenerationProfile) -> GenerationProfileV1 {
         GenerationProfile::ObservedParquetV1 | GenerationProfile::Faithful5323 => {
             GenerationProfileV1::Faithful5323
         }
+        GenerationProfile::WepppyK10V1 | GenerationProfile::ObservedParquetWepppyK10V1 => {
+            GenerationProfileV1::WepppyK10V1
+        }
         GenerationProfile::FastBatchV0 => GenerationProfileV1::FastBatchV0,
     }
 }
@@ -936,6 +938,9 @@ fn provenance_rng(profile: GenerationProfile) -> RngSchemeV1 {
         GenerationProfile::ObservedParquetV1 | GenerationProfile::Faithful5323 => {
             RngSchemeV1::CligenRandn5323
         }
+        GenerationProfile::WepppyK10V1 | GenerationProfile::ObservedParquetWepppyK10V1 => {
+            RngSchemeV1::WepppyK10V1
+        }
         GenerationProfile::FastBatchV0 => RngSchemeV1::SplitMix64MonthlyV0,
     }
 }
@@ -943,7 +948,10 @@ fn provenance_rng(profile: GenerationProfile) -> RngSchemeV1 {
 fn provenance_qc(profile: GenerationProfile, qc: QcFilter) -> Option<QcPolicyV1> {
     match profile {
         GenerationProfile::FastBatchV0 => None,
-        GenerationProfile::ObservedParquetV1 | GenerationProfile::Faithful5323 => Some(match qc {
+        GenerationProfile::ObservedParquetV1
+        | GenerationProfile::Faithful5323
+        | GenerationProfile::WepppyK10V1
+        | GenerationProfile::ObservedParquetWepppyK10V1 => Some(match qc {
             QcFilter::Faithful => QcPolicyV1::Faithful,
             QcFilter::Off => QcPolicyV1::Off,
         }),
@@ -1052,10 +1060,16 @@ impl RunspecDocument {
     fn validate_selection(&self) -> Result<Option<Selection>, RunspecError> {
         self.validate_required_fields()?;
         self.validate_scalar_domains()?;
-        if self.generation_profile == GenerationProfile::ObservedParquetV1
-            && self.mode != Some(RunMode::Observed)
-        {
+        if self.generation_profile.is_mapped() && self.mode != Some(RunMode::Observed) {
             return Err(invalid("generation_profile", "requires observed mode"));
+        }
+        if self.generation_profile == GenerationProfile::WepppyK10V1
+            && !matches!(self.mode, Some(RunMode::Continuous | RunMode::Observed))
+        {
+            return Err(invalid(
+                "generation_profile",
+                "wepppy_k10_v1 requires continuous or observed PRN input",
+            ));
         }
         self.validate_mode_blocks()?;
         self.observed
@@ -1306,17 +1320,17 @@ impl RunspecDocument {
 
     fn validate_observed_blocks(&self) -> Result<(), RunspecError> {
         let observed = self.observed.as_ref().ok_or_else(|| missing("observed"))?;
-        match (&observed.mapping, self.generation_profile) {
-            (Some(_), GenerationProfile::ObservedParquetV1) if observed.prn.is_none() => {
+        match (&observed.mapping, self.generation_profile.is_mapped()) {
+            (Some(_), true) if observed.prn.is_none() => {
                 if self.burn_value()? > 99999 {
                     return Err(invalid("rng.burn", "overflows A3 I5 header"));
                 }
                 required_text(self.output_ref()?.parquet.as_deref(), "output.parquet")?;
             }
-            (_, GenerationProfile::ObservedParquetV1) | (Some(_), _) => {
+            (_, true) | (Some(_), _) => {
                 return Err(invalid(
                     "observed",
-                    "observed.parquet requires exactly observed_parquet_v1",
+                    "observed.parquet requires a mapped profile and excludes PRN",
                 ))
             }
             (None, _) => {
@@ -1516,13 +1530,11 @@ impl RunspecDocument {
             }
         });
         if let Some(prn) = prn {
-            fields.push(
-                if self.generation_profile == GenerationProfile::ObservedParquetV1 {
-                    format!("--observed-parquet={prn}")
-                } else {
-                    format!("-O{prn}")
-                },
-            );
+            fields.push(if self.generation_profile.is_mapped() {
+                format!("--observed-parquet={prn}")
+            } else {
+                format!("-O{prn}")
+            });
         }
         if output != "wepp.cli" {
             fields.push(format!("-o{output}"));

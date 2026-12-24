@@ -188,6 +188,9 @@ the source units `lintrp`, `fouri1/2`, and `ryf1/2`
 
 ### Streams, fixed seeds, and burn
 
+The [WEPPpy K10 matrix](SPEC-GENERATION-PROFILES.md#wepppy-k10-revision-6-cligen-rs-601) describes an opt-in departure from this burn loop.
+The source-authority trajectory below excludes that extension.
+
 Ten separately stateful `randn` streams are initialized by block data
 (`cligen.f:1054-1063`). Each is four integers:
 

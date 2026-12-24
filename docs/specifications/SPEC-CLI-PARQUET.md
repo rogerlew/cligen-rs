@@ -2,6 +2,14 @@
 
 Status: active (revision 2, preserving A1 revision 1)
 
+## WEPPpy K10 extension in 6.0.1
+
+The [WEPPpy K10 matrix](SPEC-GENERATION-PROFILES.md#wepppy-k10-revision-6-cligen-rs-601) keeps the 17 and 23 column layouts.
+For the K10 profiles use provenance version 3 with climate 1 and version 4
+with climate 2. The footer version, structured profile and every row must
+match validated provenance. The legacy metadata example below describes
+the original profiles.
+
 ## Revision 2
 
 [Mapped observed weather](SPEC-OBSERVED-PARQUET.md) requires the

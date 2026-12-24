@@ -28,7 +28,7 @@ machinery without an ADR.
 
 | Spec | Surface | Status |
 |---|---|---|
-| [SPEC-EXECUTABLE-METADATA](SPEC-EXECUTABLE-METADATA.md) | Capability query and executable sidecars | active (v1) |
+| [SPEC-EXECUTABLE-METADATA](SPEC-EXECUTABLE-METADATA.md) | Capability query and executable sidecars | active (v2, v1 retained) |
 | [SPEC-PAR](SPEC-PAR.md) | Station parameter (`.par`) format + typed par model | active |
 | [SPEC-STATION-DOCUMENT](SPEC-STATION-DOCUMENT.md) | Modern fixed-monthly station JSON + shared typed model ([JSON Schema](station-document.schema.json)) | active (rev 1; A4a) |
 | [SPEC-A8C-ROUTED-DAILY](SPEC-A8C-ROUTED-DAILY.md) | Historical A8c station route, integrated daily precipitation mechanism, fallback, RNG, and pilot boundary | **RETIRED** (rev 1; runtime and accepted schemas removed by A8c1) |
@@ -81,9 +81,9 @@ machinery without an ADR.
 | [SPEC-CLI-TEXT](SPEC-CLI-TEXT.md) | Frozen `.cli` text output + mandatory provenance companion | active (rev 1; A1) |
 | [SPEC-CLI-DIFF](SPEC-CLI-DIFF.md) | `.cli` field-wise trajectory differ | active |
 | [SPEC-CLI-PARQUET](SPEC-CLI-PARQUET.md) | Parametric typed row stream + `.cli.parquet` output ([v1](cli-parquet-v1.fields.json), [v2](cli-parquet-v2.fields.json), [header](climate-header-v2.schema.json)) | active (rev 2, A3) |
-| [SPEC-GENERATION-PROFILES](SPEC-GENERATION-PROFILES.md) | Versioned generator-profile selector + `qc_filter` conditioning knob + CLI declaration | active (rev 5, A3) |
+| [SPEC-GENERATION-PROFILES](SPEC-GENERATION-PROFILES.md) | Versioned generator-profile selector + `qc_filter` conditioning knob + CLI declaration | active (rev 6, K10) |
 | [SPEC-FAST-BATCH-V1](SPEC-FAST-BATCH-V1.md) | Fast-batch-v1 runtime contract + quality assessment (design study of record) | **RETIRED** (Q4 adjudication ratified 2026-07-10; v0 stays a closed spike) |
-| [SPEC-QUALITY-REPORT](SPEC-QUALITY-REPORT.md) | Machine-readable per-run climate quality report (the ADR-0002 instrument; [envelope 3](quality-report-s3-m3.schema.json), [envelope-2/metrics-3 schema](quality-report-s2-m3.schema.json), [frozen envelope-2/metrics-2 schema](quality-report-v2.schema.json), [preserved v1 schema](quality-report-v1.schema.json), [latest alias](quality-report.schema.json)) | active (rev 9, envelopes 2 and 3, metrics 3) |
+| [SPEC-QUALITY-REPORT](SPEC-QUALITY-REPORT.md) | Machine-readable per-run climate quality report (the ADR-0002 instrument; [K10 envelope 4](quality-report-s4-m3.schema.json), [K10 envelope 5](quality-report-s5-m3.schema.json), [envelope 3](quality-report-s3-m3.schema.json), [envelope-2/metrics-3 schema](quality-report-s2-m3.schema.json), [frozen envelope-2/metrics-2 schema](quality-report-v2.schema.json), [preserved v1 schema](quality-report-v1.schema.json), [union](quality-report.schema.json)) | active (rev 10, envelopes 2–5, metrics 3) |
 | [SPEC-OBSERVED-TARGET-CORPUS](SPEC-OBSERVED-TARGET-CORPUS.md) | Independently versioned, hash-pinned observed targets for A5 candidate fitting and held-out evaluation | active (rev 1 — A5a; [v1 schema](observed-target-corpus-v1.schema.json)) |
 | [SPEC-A5-EVALUATION](SPEC-A5-EVALUATION.md) | Fixed A5 candidate matrix, aggregation hierarchy, promotion gates, executable observed-target bootstrap, experimental A5b lineage boundary, and separate downstream-WEPP response protocol ([metric-cell manifest v1](a5-climate-gate-metrics-v1.json), [manifest schema](a5-climate-gate-metrics-v1.schema.json), [WEPP response v1 schema](a5-wepp-response-v1.schema.json)) | active (rev 3 — A5b prospective amendment) |
 | [SPEC-A5B-CANDIDATES](SPEC-A5B-CANDIDATES.md) | Experimental A5b coefficient-augmented station bundles, seven fixed candidate models, independent overlay plans, run records, and sealed evidence manifest ([station schema](a5b-augmented-station-v1.schema.json), [plan schema](a5b-overlay-plan-v1.schema.json), [run-record schema](a5b-run-record-v1.schema.json), [evidence schema](a5b-candidate-evidence-v1.schema.json)) | active (rev 1 — A5b; not a promoted profile) |
@@ -93,6 +93,6 @@ machinery without an ADR.
 | [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md) | One mapped observed Parquet file per series, daily RH or VPD extrema and climate Parquet v2 for WEPP Forest ([flow](../observed-weather-flow.md)) | active rev 6, [normalized input](observed-parquet-v1.schema.json) |
 | [SPEC-GENERATOR-CORE](SPEC-GENERATOR-CORE.md) | Generator core: seed/state ownership, faithful-mode shapes | active |
 | [SPEC-FAITHFUL-GENERATION](SPEC-FAITHFUL-GENERATION.md) | End-to-end continuous stochastic + hybrid observed climate-generation behavior | active |
-| [SPEC-PROVENANCE](SPEC-PROVENANCE.md) | Independently versioned generated-artifact lineage shared by text, Parquet, and quality output ([v1 schema](provenance-v1.schema.json), [v2](provenance-v2.schema.json), [latest alias](provenance.schema.json)) | active (rev 2, A3) |
-| [SPEC-RUNSPEC](SPEC-RUNSPEC.md) | `inp.yaml` run specification + `cligen` CLI surface (no legacy interface) | active (rev 8, A3 mapped weather) |
+| [SPEC-PROVENANCE](SPEC-PROVENANCE.md) | Independently versioned generated-artifact lineage shared by text, Parquet, and quality output ([v1 schema](provenance-v1.schema.json), [v2](provenance-v2.schema.json), [v3](provenance-v3.schema.json), [v4](provenance-v4.schema.json), [union](provenance.schema.json)) | active (versions 1–4) |
+| [SPEC-RUNSPEC](SPEC-RUNSPEC.md) | `inp.yaml` run specification + `cligen` CLI surface (no legacy interface) | active (rev 9, K10) |
 | SPEC-PYO3 | Python API surface | planned |

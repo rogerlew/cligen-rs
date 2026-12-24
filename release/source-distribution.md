@@ -24,7 +24,9 @@ On Windows the program is cligen.exe. Keep the adjacent license texts,
 notices and package metadata in the distribution. No Fortran compiler,
 station download or PRISM grid is required for the standard tests. Full
 tap replays need separate local captures. The portable tests include
-twelve pinned CLI comparisons. The release process tests native builds
+twelve faithful comparisons and ten WEPPpy K10 daily byte vectors.
+Version 6.0.1 additionally exercises mapped climate v2 replay with K10.
+The comparator executables are unnecessary for these regressions. The release process tests native builds
 separately from archive reconstruction. Equivalent products can have
 different executable hashes.
 

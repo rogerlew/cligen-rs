@@ -149,10 +149,12 @@ Use the [project DOI](https://doi.org/10.5281/zenodo.25587162) for all versions.
 See the [release records](release/DOIS.md), [CITATION.cff](CITATION.cff)
 and [model credits](CREDITS.md).
 
-The 6.0.0 release line preserves the CLIGEN 5.32.3 reference for faithful
+Version 6.0.1 preserves the CLIGEN 5.32.3 reference for faithful
 mode. On a verified installation, run `cligen capabilities --json` to
 compare the supported interfaces with the [executable sidecar](docs/specifications/SPEC-EXECUTABLE-METADATA.md).
-The legacy Fortran command line and wepppy K10 variant use different contracts.
+For historical WEPPpy runs use the [K10 examples](docs/cli-guide.md#replay-a-wepppy-burn).
+The YAML profiles `wepppy_k10_v1` and `observed_parquet_wepppy_k10_v1`
+explicitly include time to peak in the burn. Existing runs keep their behavior.
 
 See [offline builds](release/source-distribution.md), [contributing](CONTRIBUTING.md)
 and the [code of conduct](CODE_OF_CONDUCT.md).

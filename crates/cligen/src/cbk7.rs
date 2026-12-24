@@ -159,8 +159,8 @@ impl Cbk7State {
         }
     }
 
-    /// The faithful burn with observation-only per-stream draw accounting.
-    pub(crate) fn burn_observed(&mut self, n: u32, process: &mut ProcessCounters) {
+    /// Count returned draws. WEPPpy f7f337b adds K10 after K9 in each iteration.
+    pub(crate) fn burn_observed(&mut self, n: u32, burn_k10: bool, process: &mut ProcessCounters) {
         for _ in 0..n {
             let _ = randn_observed(&mut self.k1, 0, process);
             let _ = randn_observed(&mut self.k2, 1, process);
@@ -171,6 +171,9 @@ impl Cbk7State {
             let _ = randn_observed(&mut self.k7, 6, process);
             let _ = randn_observed(&mut self.k8, 7, process);
             let _ = randn_observed(&mut self.k9, 8, process);
+            if burn_k10 {
+                let _ = randn_observed(&mut self.k10, 9, process);
+            }
         }
     }
 
@@ -187,5 +190,70 @@ impl Cbk7State {
     pub fn prw_col(&self, state: usize) -> [f32; 12] {
         assert!((1..=2).contains(&state), "prw column index 1..=2");
         std::array::from_fn(|m| self.prw[m][state - 1])
+    }
+}
+
+#[test]
+fn instrumented_burn_matches_fork_seed_taps() {
+    // All ten columns after fork f7f337b cligen.f:738. See K10 package evidence.
+    for (n, expected) in [
+        (
+            17,
+            [
+                [467, 35, 440, 48],
+                [5, 86, 368, 62],
+                [9, 29, 166, 62],
+                [135, 72, 857, 33],
+                [255, 27, 250, 4],
+                [313, 62, 919, 73],
+                [1, 8, 807, 90],
+                [415, 3, 614, 31],
+                [160, 51, 660, 38],
+                [586, 72, 798, 32],
+            ],
+        ),
+        (
+            12345,
+            [
+                [787, 23, 224, 47],
+                [805, 50, 925, 47],
+                [649, 57, 256, 59],
+                [735, 21, 447, 16],
+                [55, 92, 712, 86],
+                [793, 42, 270, 33],
+                [961, 8, 54, 34],
+                [815, 81, 519, 54],
+                [760, 64, 983, 8],
+                [146, 75, 192, 28],
+            ],
+        ),
+        (
+            99999,
+            [
+                [3, 66, 297, 61],
+                [45, 76, 952, 7],
+                [681, 84, 132, 1],
+                [215, 3, 211, 53],
+                [295, 47, 700, 1],
+                [17, 26, 617, 83],
+                [409, 52, 153, 20],
+                [735, 96, 526, 51],
+                [440, 24, 197, 85],
+                [674, 67, 749, 3],
+            ],
+        ),
+    ] {
+        let mut state = Cbk7State::default();
+        let mut counts = ProcessCounters::default();
+        state.burn_observed(n, true, &mut counts);
+        assert_eq!(counts.randn_draws, [u64::from(n); 10]);
+        assert_eq!(
+            [
+                state.k1, state.k2, state.k3, state.k4, state.k5, state.k6, state.k7, state.k8,
+                state.k9, state.k10
+            ]
+            .map(|k| k.0),
+            expected
+        );
     }
 }
