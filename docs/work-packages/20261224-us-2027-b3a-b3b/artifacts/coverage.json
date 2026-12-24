@@ -1,0 +1,78 @@
+{
+  "audit": {
+    "daymet_support.csv": "3b09f8539d0c2227c111b693d9c4e5201c82da0ad015d2a658540832f2aced25",
+    "gridmet_support.csv": "39a76b192afefe28c3b8d287c089a634d32c9bfa76926b85d2f95a86d5d82c83",
+    "partitions.csv": "7116b144a63ca1954bdbf0a24badf18bc8aa1c874bb229b0911c009bc8520a5c",
+    "prism_support.csv": "c14c90075200a72a7704f3cbdb5d655ca5f594c52e7755f96146911fd7b3d559",
+    "stations.csv": "aa389448812a90dbf3ae03e1c27fab0cbc815327ef0cbde9692cf956a07b02a4"
+  },
+  "better_flags": 995,
+  "candidate_slots": 398160,
+  "catalog_inputs": 10920,
+  "diagnostic_slots": 298620,
+  "fields": [
+    "p_mean",
+    "p_sd",
+    "p_skew",
+    "ww",
+    "wd",
+    "tmax",
+    "tmin",
+    "sdmax",
+    "sdmin",
+    "solar",
+    "solar_sd",
+    "dew"
+  ],
+  "files": {
+    "details.parquet": "81c468ab3444e123e36c2d9681adb6934d5d2ac6acfa287146dec0b546c2bdd5",
+    "grid_reads.json": "f7ce11d1f5111a8ee68394b71ccc49fd7aa706d44d1b49f810a11c559a7620df",
+    "history.parquet": "129c111962432b833b417b87ed0f8f92c1a3bce83dbd7a3df692a0aac459afd3",
+    "metadata.parquet": "b8ef8901bcc8f246e3db88d7352c1f12dcb691ffce6a1833498f329338e053e9"
+  },
+  "final": {
+    "all": {
+      "A": 2380,
+      "B": 29143,
+      "C": 280283,
+      "D": 69100,
+      "E": 2153098,
+      "U": 87216
+    },
+    "candidate": {
+      "A": 2380,
+      "B": 29143,
+      "C": 280283,
+      "D": 69100,
+      "E": 4006,
+      "U": 13248
+    }
+  },
+  "first": {
+    "all": {
+      "A": 2390,
+      "B": 29145,
+      "C": 280410,
+      "D": 68961,
+      "E": 2153098,
+      "U": 87216
+    },
+    "candidate": {
+      "A": 2390,
+      "B": 29145,
+      "C": 280410,
+      "D": 68961,
+      "E": 4006,
+      "U": 13248
+    }
+  },
+  "fit_inputs": 1490,
+  "manifest": "1a1b11ea8330158811c3b61ec670d46b9c52af17b5bc7042f791539449c91e70",
+  "monthly_and_cdf_slots": 2621220,
+  "nonfit_point_files": 0,
+  "point_files": 298,
+  "stations": 2765,
+  "stations_with_D": 2671,
+  "unresolved_sites": 92,
+  "worse_flags": 1156
+}

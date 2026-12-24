@@ -45,6 +45,23 @@ class Research(unittest.TestCase):
             )
             self.assertAlmostEqual(vals[0] * vals[5], vals[6])
 
+    def test_constant_decimal_depth(self):
+        rain = np.resize([0.0, 0.3], len(CIVIL))
+        st = stats({0: {"p": rain}}, "P")
+        self.assertFalse(st.ok(24).any())
+        self.assertTrue((st.values[0, :, 1] == 0).all())
+        self.assertTrue(np.isnan(st.values[0, :, 2]).all())
+
+    def test_grade(self):
+        from catalog import grade
+
+        scores = np.array(list(F["grade"].values()))
+        np.testing.assert_array_equal(
+            grade(scores, np.full(4, 24), False, False), list("ABCD")
+        )
+        self.assertEqual(grade(0.1, 24, True, False), "C")
+        self.assertEqual(grade(0.1, 24, False, True), "D")
+
     def test_units(self):
         got = [
             convert(k, v)

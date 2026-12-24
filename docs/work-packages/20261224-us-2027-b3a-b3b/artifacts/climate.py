@@ -180,6 +180,16 @@ def stats(grids, group, point=None, mm1=False, half=None):
     if group == "P":
         counts = np.array([rain_counts(row["p"], mask, mm1) for row in data])
         values = np.array([rain_metrics(c, days) for c in counts])
+        # Raw moments can cancel imperfectly for identical decimal depths.
+        # A constant wet sample has zero SD and undefined skew.
+        for i, row in enumerate(data):
+            x = row["p"]
+            wet = mask & ((x >= 1) if mm1 else (x > 0))
+            lo, hi = np.full(12, np.inf), np.full(12, -np.inf)
+            np.minimum.at(lo, INDEX[wet], x[wet])
+            np.maximum.at(hi, INDEX[wet], x[wet])
+            values[i, lo == hi, 1] = 0.0
+            values[i, lo == hi, 2] = np.nan
     else:
         values = np.array(
             [other_metrics([row[k] for k in keys], mask, days) for row in data]
