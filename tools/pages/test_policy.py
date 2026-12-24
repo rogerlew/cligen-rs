@@ -1,0 +1,49 @@
+"""Synthetic changes and all inclusive boundary tests run without the catalog."""
+
+import math
+import unittest
+
+from agreement import FIXTURE, ORDER, boundaries, cell, movement, station
+
+
+class Reference(unittest.TestCase):
+    def test_ratios(self):
+        for d, n, grade in FIXTURE["station_ties"]:
+            self.assertEqual(station(d, n), grade)
+        for i, d in enumerate([9, 16, 29, 39]):
+            for delta in (-1, 0, 1):
+                self.assertEqual(station(d + delta, 144), ORDER[i + (delta > 0)])
+        self.assertEqual(station(0, 0, True), "U")
+
+    def test_all_cells(self):
+        for _, *cuts in boundaries().values():
+            for i, x in enumerate(cuts):
+                self.assertEqual(cell("D", x, cuts), ORDER[i])
+                self.assertEqual(
+                    cell("A", math.nextafter(x, -math.inf), cuts), ORDER[i]
+                )
+                self.assertEqual(
+                    cell("C", math.nextafter(x, math.inf), cuts), ORDER[i + 1]
+                )
+        for value in [None, -1.0, float("nan"), float("inf")]:
+            with self.assertRaises(ValueError):
+                cell("B", value, cuts)
+        for flag in "EU":
+            self.assertEqual(cell(flag, None, cuts), flag)
+
+    def test_future(self):
+        thresholds = boundaries()
+        trial = FIXTURE["improvement"]
+        changes = [
+            movement(station(x, trial["n"]), station(y, trial["n"]))
+            for x, y in zip(trial["before"], trial["after"])
+        ]
+        for kind in ("promoted", "demoted"):
+            self.assertEqual(changes.count(kind), trial[kind])
+        for a, b in FIXTURE["coverage"]:
+            self.assertEqual(movement(a, b), "coverage")
+        self.assertEqual(thresholds, boundaries())
+
+
+if __name__ == "__main__":
+    unittest.main()
