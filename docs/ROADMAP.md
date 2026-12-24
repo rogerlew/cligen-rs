@@ -57,9 +57,14 @@ log with evidence and limitations for every future station revision.
 
 The [B3.3 investigation](work-packages/20261224-us-2027-b33/artifacts/results.md)
 found that matching monthly depth still left excessive wet-day mean errors.
-Keep B3.1 provisional. If precipitation development resumes, examine why
-rain persists too often after wet days before adjusting amounts. The
-development sample cannot establish independent accuracy.
+[B3.4](work-packages/20261224-us-2027-b34/artifacts/results.md)
+found opposite effects of removing Daymet at the two thresholds. Leaving
+gridMET out improved rain after wet days at both thresholds but worsened
+rain after dry days above zero. Keep B3.1 provisional. The next bounded
+precipitation test would omit gridMET only from P(W/W), holding dates
+and other station fields fixed. Check implied wet frequency and daily
+depth under the existing safeguards before considering a change. These
+development results cannot establish independent accuracy.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
