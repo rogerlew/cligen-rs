@@ -164,7 +164,7 @@ output:
 
 ## Mapped observed selection
 
-For `observed_parquet_v1` apply [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md)
+For `observed_parquet_v1` and `observed_parquet_wepppy_k10_v1` apply [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md)
 to the entire observed block, year resolution, echo, quality and publication.
 The input must be exactly one prepared daily file. Both climate destinations
 are required. Validation checks the complete mapped source before generation.

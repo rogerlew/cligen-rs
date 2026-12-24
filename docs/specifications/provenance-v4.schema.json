@@ -72,7 +72,8 @@
         },
         "burn_per_stream": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 99999
         }
       }
     },
@@ -122,7 +123,8 @@
         },
         "burn": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "maximum": 99999
         },
         "generation_profile": {
           "const": "observed_parquet_wepppy_k10_v1"
@@ -137,10 +139,34 @@
           "$ref": "observed-parquet-v1.schema.json"
         },
         "output": {
-          "$ref": "provenance-v1.schema.json#/$defs/effective_output",
-          "properties": {
-            "command_echo": {
-              "pattern": "(^| )--generation-profile observed-parquet-wepppy-k10-v1( --qc-filter off)?$"
+          "$ref": "provenance-v1.schema.json#/$defs/effective_output"
+        }
+      },
+      "if": {
+        "properties": {
+          "qc_filter": {
+            "const": "off"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "output": {
+            "properties": {
+              "command_echo": {
+                "pattern": "(^| )--generation-profile observed-parquet-wepppy-k10-v1 --qc-filter off$"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "output": {
+            "properties": {
+              "command_echo": {
+                "pattern": "(^| )--generation-profile observed-parquet-wepppy-k10-v1$"
+              }
             }
           }
         }
@@ -317,5 +343,13 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "$ref": "provenance-v1.schema.json#/$defs/qc_contract"
+    },
+    {
+      "$ref": "provenance-v1.schema.json#/$defs/interpolation_contract"
+    }
+  ]
 }

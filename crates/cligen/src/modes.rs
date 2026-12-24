@@ -536,7 +536,7 @@ pub(crate) enum ObservedSource<'a> {
 /// observations.
 pub fn run_to_cli(inp: &RunInputs<'_>) -> Result<RunOutput, RunError> {
     if inp.generation_profile == GenerationProfile::WepppyK10V1
-        && !matches!((inp.iopt, inp.prn_bytes), (5, None) | (6, Some(_)))
+        && (inp.storm.is_some() || !matches!((inp.iopt, inp.prn_bytes), (5, None) | (6, Some(_))))
     {
         return Err(RunError::InvalidInput {
             field: "generation_profile",

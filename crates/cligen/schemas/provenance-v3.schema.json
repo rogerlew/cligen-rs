@@ -157,10 +157,34 @@
           ]
         },
         "output": {
-          "$ref": "provenance-v1.schema.json#/$defs/effective_output",
-          "properties": {
-            "command_echo": {
-              "pattern": "(^| )--generation-profile wepppy-k10-v1( --qc-filter off)?$"
+          "$ref": "provenance-v1.schema.json#/$defs/effective_output"
+        }
+      },
+      "if": {
+        "properties": {
+          "qc_filter": {
+            "const": "off"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "output": {
+            "properties": {
+              "command_echo": {
+                "pattern": "(^| )--generation-profile wepppy-k10-v1 --qc-filter off$"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "output": {
+            "properties": {
+              "command_echo": {
+                "pattern": "(^| )--generation-profile wepppy-k10-v1$"
+              }
             }
           }
         }

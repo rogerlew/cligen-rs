@@ -172,3 +172,24 @@ fn runspec_accepts_the_knob_and_fails_closed_on_misuse() {
         .unwrap_err();
     assert!(error.to_string().contains("fast_batch_v0"), "{error}");
 }
+
+#[test]
+fn direct_k10_api_requires_compatible_inputs() {
+    let par = new_meadows_par();
+    let mut run = new_meadows_inputs(&par, "custom", QcFilter::Off);
+    run.generation_profile = GenerationProfile::WepppyK10V1;
+    run.years = Some(1);
+    assert!(run_to_cli(&run)
+        .unwrap()
+        .cli
+        .contains("custom --generation-profile wepppy-k10-v1 --qc-filter off"));
+    run.storm = Some(Default::default());
+    assert!(run_to_cli(&run).is_err());
+    run.storm = None;
+    for mode in [4, 6, 7] {
+        run.iopt = mode;
+        assert!(run_to_cli(&run).is_err());
+    }
+    run.generation_profile = GenerationProfile::ObservedParquetWepppyK10V1;
+    assert!(run_to_cli(&run).is_err());
+}

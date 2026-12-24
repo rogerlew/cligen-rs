@@ -29,3 +29,13 @@ for stem, version in [("generated", 3), ("observed", 3), ("site", 4)]:
         p["generation"]["rng_scheme"] = "cligen_randn_5_32_3"
         assert not validator.is_valid(bad)
         print(stem, kind, "valid, mislabeled RNG rejected")
+        p["generation"]["rng_scheme"] = "cligen_randn_wepppy_k10_v1"
+        e = p["effective_runspec"]
+        e["output"]["command_echo"] += " --qc-filter off"
+        assert not validator.is_valid(bad)
+        e["output"]["command_echo"] = e["output"]["command_echo"].removesuffix(" --qc-filter off")
+        if version == 4:
+            for parent, field in [(e, "burn"), (p["generation"], "burn_per_stream")]:
+                parent[field] = 100000
+                assert not validator.is_valid(bad)
+                parent[field] = 17

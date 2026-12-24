@@ -7,3 +7,15 @@ over custom echo text. Check direct Rust inputs, both native readers and
 envelope cross-rejection. Validate the mapped marker on mapped artifacts,
 since shared intermediate controls also serve mapped runs. Return stripped
 reports to the post-hoc envelope.
+
+The independent scientific reviewer reproduced all 30 four-limb post-burn
+states by packing the limbs and multiplying by 100003 modulo 10^10 with
+binary32 endpoint rejection. No trajectory defect. Added the missing mapped
+burn limits on both v4 fields and rejected direct K10 storm payloads.
+
+The release and consumer reviewer confirmed packaging identities and flagged
+one-day PRN quality nullability, mapped limits and terminal QC agreement.
+Reproduced the one-record EOF failure on d43569a. Envelope 4 now reuses the
+original nullable group properties. Both K10 schemas bind the QC suffix,
+and the mapped schema checks policy and interpolation agreement. Revised
+the alias and mapped selector documentation. Added targeted regressions.

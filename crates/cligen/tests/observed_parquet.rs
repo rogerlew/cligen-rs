@@ -560,3 +560,25 @@ fn unsupported_k10_combinations_fail_cli_and_schema() {
     }
     dir.no_artifacts();
 }
+
+#[test]
+fn k10_one_day_prn_eof_preserves_nullable_quality_groups() {
+    let dir = Fixture::new("short-k10");
+    let line = include_str!("../../../fixtures/mt-wilson-ca/ws.prn")
+        .lines()
+        .next()
+        .unwrap();
+    fs::write(dir.0.join("short.prn"), format!("{line}\n")).unwrap();
+    let yaml="cligen_runspec: 1\nstation: {par: station.par}\nmode: observed\nobserved: {prn: short.prn}\ngeneration_profile: wepppy_k10_v1\noutput: {cli: short.cli}\n";
+    let run = dir.resolve(yaml);
+    run.generate_and_write().unwrap();
+    let report =
+        cligen::quality::QualityReport::parse_json(&fs::read(run.quality_sidecar_path()).unwrap())
+            .unwrap();
+    assert_eq!(report.identity.content.days, 1);
+    assert!(
+        report.interannual.is_none()
+            && report.par_convergence.is_none()
+            && report.covariation.is_none()
+    );
+}

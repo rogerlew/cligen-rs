@@ -37,13 +37,13 @@
       }
     },
     "par_convergence": {
-      "$ref": "quality-report-s2-m3.schema.json#/$defs/par_convergence"
+      "$ref": "quality-report-s2-m3.schema.json#/properties/par_convergence"
     },
     "interannual": {
-      "$ref": "quality-report-s2-m3.schema.json#/$defs/interannual"
+      "$ref": "quality-report-s2-m3.schema.json#/properties/interannual"
     },
     "covariation": {
-      "$ref": "quality-report-s2-m3.schema.json#/$defs/covariation"
+      "$ref": "quality-report-s2-m3.schema.json#/properties/covariation"
     },
     "tails": {
       "$ref": "quality-report-s2-m3.schema.json#/$defs/tails"
