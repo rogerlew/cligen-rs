@@ -23,7 +23,7 @@ station document and the queued A4b station utilities.
 | Stage | Work | Exit evidence |
 |---|---|---|
 | [A4a-STOCH](work-packages/20261224-a4a-stochastic-parquet/package.md) · prepared | Write continuous v2 with RH extrema derived from generated dew point and temperatures, for both original and K10 burn semantics. | Standalone readback, unchanged weather and RNG counts, saturation diagnostics. |
-| A4b-STOCH | Fit a versioned joint station parameter artifact from aligned daily precipitation, temperature, solar and moisture data. | Reproducible fit, wet/dry and amount dependence, persistence and independent validation split. |
+| A4b-STOCH | Fit precipitation, temperature, solar and moisture jointly using [PRISM Daily VPD extrema first](exec-plans/20261224-stochastic-parquet.md#a4b-daily-calibration-sources), with gridMET RH extrema as the comparator. | Reproducible station parameters, documented day windows, wet/dry and amount dependence, persistence and an independent validation split. |
 | A4c-STOCH | Test a declared joint generator conditioned on precipitation occurrence and amount, season and preceding weather. | Consistent thermal, solar and humidity vectors with retained storm synthesis and reproducible runs. |
 | A4d-STOCH | Evaluate against A4a and held-out weather at 30 and 100 years. | Quantify precipitation, persistence, compound events and downstream effects before considering promotion. |
 
