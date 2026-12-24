@@ -1,4 +1,4 @@
-"""Freeze continuous v1 controls or compare a future stochastic climate v2 build."""
+"""Freeze continuous v1 controls or compare a stochastic climate v2 build."""
 import argparse
 import datetime as dt
 import hashlib
@@ -7,9 +7,11 @@ import math
 from pathlib import Path
 import shutil
 import struct
+import sys
 import subprocess
 import tempfile
 
+import pyarrow as pa
 import pyarrow.parquet as pq
 
 HERE = Path(__file__).resolve().parent
@@ -48,9 +50,14 @@ def generate(binary, station, case, candidate):
         work = Path(tmp)
         shutil.copyfile(station, work / "station.par")
         (work / "inp.yaml").write_text(spec(case, candidate))
-        subprocess.run([binary, "run", "inp.yaml"], cwd=work, check=True,
-                       stdout=subprocess.DEVNULL)
-        file = pq.ParquetFile(work / "weather.cli.parquet")
+        run = subprocess.run([binary, "run", "inp.yaml"], cwd=work, check=True,
+                             capture_output=True)
+        path = work / "weather.cli.parquet"
+        if candidate:
+            isolated = work / "standalone"
+            isolated.mkdir()
+            path = shutil.copyfile(path, isolated / "copy.cli.parquet")
+        file = pq.ParquetFile(path)
         rows = file.read()
         assert rows.column_names == (NAMES if candidate else NAMES[:17])
         assert rows.num_rows == case[-1]
@@ -68,8 +75,34 @@ def generate(binary, station, case, candidate):
             assert quality["quality_report_schema_version"] == 6
             assert prov["observed_input"] is None
             assert prov["generation"]["mode"] == "continuous"
-            assert b"cligen.climate_header" in footer
-        return rows.to_pylist(), text.split(b"\n", 15)[15], quality, prov
+            for field, expected in zip(rows.schema, FIELDS["fields"], strict=True):
+                assert field.type == pa.type_for_alias(expected["arrow_type"])
+                assert field.nullable == expected["nullable"]
+                for key in ("units", "description"):
+                    assert field.metadata[key.encode()].decode() == expected[key]
+            header_bytes = footer[b"cligen.climate_header"]
+            header = json.loads(header_bytes)
+            diag = prov["diagnostics"]
+            assert diag["climate_header_sha256"] == sha(header_bytes)
+            assert header["station_id"] == diag["station_id"]
+            assert header["station_id"].strip() == station.read_text().splitlines()[0][:40].strip()
+            assert header["observed_years"] == diag["station_observed_years"]
+            assert all(header[key] == val for key, val in diag["station_location"].items())
+            assert (header["begin_year"], header["simulated_years"]) == case[1:3]
+            assert header["command_echo"] == prov["effective_runspec"]["output"]["command_echo"]
+            assert prov["artifact"]["content_sha256"] is None
+            assert {**prov, "artifact": companion["artifact"]} == companion
+            lines = text.splitlines()
+            lat, lon, elev, years = map(float, lines[4].split()[:4])
+            assert (round(header["latitude_deg"], 2), round(header["longitude_deg"], 2),
+                    header["elevation_m"], header["observed_years"]) == (lat, lon, elev, years)
+            printed = sum(float(line.split()[3]) > 0 for line in lines[15:15 + case[-1]])
+            assert printed == diag["text_wet_days"]
+            print(json.dumps(dict(station=station.name, case=case, run_id=prov["effective_runspec_sha256"],
+                                  header_sha256=diag["climate_header_sha256"], text_sha256=sha(text),
+                                  parquet_sha256=sha(path.read_bytes()), text_wet_days=printed,
+                                  warnings=(run.stdout + run.stderr).decode().splitlines())), file=sys.stderr)
+        return rows.to_pylist(), text, quality, prov, (run.stdout, run.stderr)
 
 
 def pressure(temp):
@@ -84,11 +117,16 @@ def endpoints(low, high, dew):
 
 
 def check_case(case, control, candidate):
-    rows, daily, quality, prov = control
+    rows, text, quality, prov, messages = control
+    daily = text.split(b"\n", 15)[15]
     family, year, _, burn, count = case
     if candidate:
-        other, body, report, generated = candidate
-        assert body == daily
+        other, out_text, report, generated, out_messages = candidate
+        assert out_messages == messages
+        marker = b" --generation-profile "
+        old = marker + b"wepppy-k10-v1" if family == "k10" else b""
+        new = marker + generated["generation"]["profile"].replace("_", "-").encode()
+        assert new in out_text and out_text.replace(new, old, 1) == text
         for field in ("process", "par_convergence", "interannual", "covariation", "tails"):
             assert report[field] == quality[field], field
         for key in ("rng_scheme", "burn_per_stream", "qc_policy", "mode", "interpolation"):
@@ -122,7 +160,7 @@ def check_case(case, control, candidate):
         assert (diag["generated_days"], diag["observed_days"]) == (count, 0)
         assert (diag["saturated_at_tmin"], diag["saturated_at_tmax"]) == (cold, warm)
         assert diag["typed_wet_days"] == wet
-    return dict(case=case, daily_sha256=sha(daily), weather_sha256=weather.hexdigest(),
+    return dict(case=list(case), daily_sha256=sha(daily), weather_sha256=weather.hexdigest(),
                 process_sha256=sha(json.dumps(quality["process"], sort_keys=True).encode()),
                 wet=wet, saturated_at_tmin=cold, saturated_at_tmax=warm)
 

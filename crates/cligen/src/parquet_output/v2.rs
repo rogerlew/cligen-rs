@@ -1,6 +1,6 @@
-//! Standalone mapped climate writer and conformance reader.
+//! Standalone mapped and continuous climate writer and conformance reader.
 use super::*;
-use crate::observed_parquet::{Calendar, Location, Pair};
+use crate::observed_parquet::{generated_rh, Calendar, Geometry, Location, Pair, Selection};
 use crate::provenance::{self, sha256_hex, DateV1, GenerationModeV1, SourceAuthorityV1};
 use crate::runspec::{
     ArtifactProvenanceV2, ArtifactV2, ClimateHeaderV2, ClimateRowV2, GeneratedClimateV2,
@@ -10,7 +10,15 @@ use chrono::{Datelike, NaiveDate};
 use ParquetOutputError::InvalidArtifact as Invalid;
 
 use crate::profile::GenerationProfile;
-use crate::provenance::QcPolicyV1;
+use crate::provenance::{ActualOutputV1, EffectiveOutputV1, EffectiveStationV1, QcPolicyV1};
+use crate::runspec::{
+    runtime_interpolation, GeneratedHumidity, GenerationV2, StochasticProvenanceV5,
+};
+use serde::{de::DeserializeOwned, Serialize};
+
+#[cfg(test)]
+#[path = "stochastic_tests.rs"]
+mod stochastic_tests;
 
 /// Logical Arrow schema for daily climate with one humidity pair and mask.
 pub fn cli_parquet_schema_v2() -> Schema {
@@ -46,8 +54,8 @@ pub fn cli_parquet_schema_v2() -> Schema {
 fn compact<T: serde::Serialize>(x: &T) -> Result<String, ParquetOutputError> {
     serde_json::to_string(x).map_err(|e| Invalid(e.to_string()))
 }
-fn footer(
-    p: &ArtifactProvenanceV2,
+fn footer<E: Serialize, D: Serialize, O: Serialize>(
+    p: &ArtifactProvenanceV2<E, D, O>,
     h: &ClimateHeaderV2,
 ) -> Result<Vec<KeyValue>, ParquetOutputError> {
     let station = &p.station.input_schema;
@@ -97,18 +105,147 @@ fn batch(
     )));
     Ok(RecordBatch::try_new(schema, columns)?)
 }
-pub(crate) fn write_v2(file: File, climate: &GeneratedClimateV2) -> Result<(), ParquetOutputError> {
-    let mut provenance = climate.provenance.clone();
-    provenance.artifact = ArtifactV2::new(None);
+// Family-specific contracts share a single Arrow codec and publication path.
+pub(crate) trait Envelope: Clone + PartialEq + Serialize + DeserializeOwned {
+    fn embedded(&self) -> Self;
+    fn keys(&self, h: &ClimateHeaderV2) -> Result<Vec<KeyValue>, ParquetOutputError>;
+    fn method(&self) -> &str;
+    fn check_metadata(&self, h: &ClimateHeaderV2) -> Result<(), ParquetOutputError>;
+    fn check_rows(
+        &self,
+        rows: &[ClimateRowV2],
+        h: &ClimateHeaderV2,
+    ) -> Result<(), ParquetOutputError>;
+}
+
+impl Envelope for ArtifactProvenanceV2 {
+    fn embedded(&self) -> Self {
+        Self {
+            artifact: ArtifactV2::new(None),
+            ..self.clone()
+        }
+    }
+    fn keys(&self, h: &ClimateHeaderV2) -> Result<Vec<KeyValue>, ParquetOutputError> {
+        footer(self, h)
+    }
+    fn method(&self) -> &str {
+        &self.effective_runspec.observed.humidity_method
+    }
+    fn check_metadata(&self, h: &ClimateHeaderV2) -> Result<(), ParquetOutputError> {
+        validate_provenance(self)?;
+        let e = &self.effective_runspec;
+        let d = &self.diagnostics;
+        let g = match e.observed.location {
+            Location::Station(_) => d.station_location,
+            Location::Target(g) => g,
+        };
+        d.station_location.validate().map_err(Invalid)?;
+        validate_header(
+            h,
+            &self.generation,
+            &e.output,
+            (e.begin_year, e.years),
+            g,
+            &d.station_id,
+            &d.climate_header_sha256,
+        )
+    }
+    fn check_rows(
+        &self,
+        rows: &[ClimateRowV2],
+        h: &ClimateHeaderV2,
+    ) -> Result<(), ParquetOutputError> {
+        let counts = validate_rows(rows, self, h, Some(&self.effective_runspec.observed))?;
+        validate_mapped_counts(rows, self, counts)
+    }
+}
+
+impl Envelope for StochasticProvenanceV5 {
+    fn embedded(&self) -> Self {
+        Self {
+            artifact: ArtifactV2::stochastic(None),
+            ..self.clone()
+        }
+    }
+    fn keys(&self, h: &ClimateHeaderV2) -> Result<Vec<KeyValue>, ParquetOutputError> {
+        footer(self, h)
+    }
+    fn method(&self) -> &str {
+        &self.effective_runspec.humidity.method
+    }
+    fn check_metadata(&self, h: &ClimateHeaderV2) -> Result<(), ParquetOutputError> {
+        let e = &self.effective_runspec;
+        let profile = [
+            GenerationProfile::StochasticParquetV1,
+            GenerationProfile::StochasticParquetWepppyK10V1,
+        ]
+        .into_iter()
+        .find(|p| p.id() == e.generation_profile)
+        .ok_or_else(|| Invalid("unsupported continuous climate profile".into()))?;
+        validate_common(self, &e.station, &e.output)?;
+        if self.provenance_schema_version != 5
+            || self.artifact != ArtifactV2::stochastic(None)
+            || self.generation != e.generation(profile)
+            || e.mode != GenerationModeV1::Continuous
+            || e.cligen_runspec != 1
+            || e.humidity != GeneratedHumidity::daily_tdew()
+            || !profile.matches_marker(&e.output.command_echo, e.qc_filter == QcPolicyV1::Off)
+        {
+            return Err(Invalid("inconsistent continuous climate provenance".into()));
+        }
+        let d = &self.diagnostics;
+        let g = d.station_location;
+        g.validate().map_err(Invalid)?;
+        if h.observed_years != d.station_observed_years
+            || g.latitude_deg != f64::from(g.latitude_deg as f32)
+            || g.longitude_deg != f64::from(g.longitude_deg as f32)
+            || g.elevation_m != f64::from(g.elevation_m as i32)
+        {
+            return Err(Invalid("invalid continuous donor".into()));
+        }
+        validate_header(
+            h,
+            &self.generation,
+            &e.output,
+            (e.begin_year, e.years),
+            g,
+            &d.station_id,
+            &d.climate_header_sha256,
+        )
+    }
+    fn check_rows(
+        &self,
+        rows: &[ClimateRowV2],
+        h: &ClimateHeaderV2,
+    ) -> Result<(), ParquetOutputError> {
+        let c = validate_rows(rows, self, h, None)?;
+        let d = &self.diagnostics;
+        if c.observed != 0
+            || d.observed_days != 0
+            || rows.len() != d.generated_days
+            || c.wet != d.typed_wet_days
+            || c.printed != d.text_wet_days
+            || c.cold != d.saturated_at_tmin
+            || c.warm != d.saturated_at_tmax
+        {
+            return Err(Invalid(
+                "invalid generated coverage or weather counts".into(),
+            ));
+        }
+        Ok(())
+    }
+}
+
+pub(crate) fn write_v2<P: Envelope>(
+    file: File,
+    climate: &GeneratedClimateV2<P>,
+) -> Result<(), ParquetOutputError> {
+    let provenance = climate.provenance.embedded();
     let schema = Arc::new(cli_parquet_schema_v2());
-    let props = physical_properties(footer(&provenance, &climate.header)?)?;
+    let props = physical_properties(provenance.keys(&climate.header)?)?;
     let mut writer = ArrowWriter::try_new(file, schema.clone(), Some(props))?;
     for chunk in climate.rows.chunks(PARQUET_MAX_ROW_GROUP_ROWS) {
-        writer.write(&batch(
-            schema.clone(),
-            chunk,
-            &provenance.effective_runspec.observed.humidity_method,
-        )?)?;
+        writer.write(&batch(schema.clone(), chunk, provenance.method())?)?;
         writer.flush()?;
     }
     writer.close()?;
@@ -116,9 +253,9 @@ pub(crate) fn write_v2(file: File, climate: &GeneratedClimateV2) -> Result<(), P
 }
 
 #[derive(Debug)]
-pub struct ParquetReadbackV2 {
+pub struct ParquetReadbackV2<P = ArtifactProvenanceV2> {
     pub header: ClimateHeaderV2,
-    pub provenance: ArtifactProvenanceV2,
+    pub provenance: P,
     pub rows: Vec<ClimateRowV2>,
 }
 
@@ -127,6 +264,26 @@ pub struct ParquetReadbackV2 {
 /// # Errors
 /// Rejects inconsistent schema, header, provenance, humidity, identities or span.
 pub fn read_cli_parquet_v2(path: &Path) -> Result<ParquetReadbackV2, ParquetOutputError> {
+    read_v2(path)
+}
+
+/// Standalone continuous forcing and its provenance 5 envelope.
+pub type StochasticParquetReadbackV2 = ParquetReadbackV2<StochasticProvenanceV5>;
+
+/// Read continuous climate v2 without a station, runspec or sidecars.
+///
+/// # Errors
+/// Rejects other families, inconsistent metadata, dates, weather precision,
+/// recomputed RH, coverage or diagnostics.
+pub fn read_stochastic_cli_parquet_v2(
+    path: &Path,
+) -> Result<StochasticParquetReadbackV2, ParquetOutputError> {
+    read_v2(path)
+}
+
+pub(crate) fn read_v2<P: Envelope>(
+    path: &Path,
+) -> Result<ParquetReadbackV2<P>, ParquetOutputError> {
     let builder = ParquetRecordBatchReaderBuilder::try_new(File::open(path)?)?;
     let schema = cli_parquet_schema_v2();
     if builder.schema().fields() != schema.fields()
@@ -152,25 +309,21 @@ pub fn read_cli_parquet_v2(path: &Path) -> Result<ParquetReadbackV2, ParquetOutp
         .collect();
     let header = serde_json::from_str(&required_footer_value(&entries, "cligen.climate_header")?)
         .map_err(|e| Invalid(e.to_string()))?;
-    let provenance = serde_json::from_str(&required_footer_value(&entries, "cligen.provenance")?)
-        .map_err(|e| Invalid(e.to_string()))?;
-    if keys != footer(&provenance, &header)? {
+    let provenance: P =
+        serde_json::from_str(&required_footer_value(&entries, "cligen.provenance")?)
+            .map_err(|e| Invalid(e.to_string()))?;
+    if keys != provenance.keys(&header)? {
         return Err(Invalid(
             "noncanonical or inconsistent climate v2 footer".into(),
         ));
     }
     validate_physical_policy(builder.metadata(), 23)?;
-    validate_provenance(&provenance)?;
-    validate_header(&provenance, &header)?;
+    provenance.check_metadata(&header)?;
     let mut rows = Vec::new();
     for batch in builder.build()? {
-        decode(
-            &batch?,
-            &provenance.effective_runspec.observed.humidity_method,
-            &mut rows,
-        )?;
+        decode(&batch?, provenance.method(), &mut rows)?;
     }
-    validate_rows(&rows, &provenance)?;
+    provenance.check_rows(&rows, &header)?;
     Ok(ParquetReadbackV2 {
         header,
         provenance,
@@ -178,15 +331,34 @@ pub fn read_cli_parquet_v2(path: &Path) -> Result<ParquetReadbackV2, ParquetOutp
     })
 }
 
+fn validate_common<E: Serialize, D, O>(
+    p: &ArtifactProvenanceV2<E, D, O>,
+    station: &EffectiveStationV1,
+    output: &EffectiveOutputV1,
+) -> Result<(), ParquetOutputError> {
+    provenance::validate_station(&p.station, station).map_err(|e| Invalid(e.to_string()))?;
+    provenance::validate_output(output).map_err(|e| Invalid(e.to_string()))?;
+    provenance::validate_lexical_path("station.lexical_path", &station.lexical_path)
+        .map_err(|e| Invalid(e.to_string()))?;
+    if p.source_authority != SourceAuthorityV1::cligen_5_32_3()
+        || p.producer.name != "cligen-rs"
+        || p.producer.repository != provenance::PRODUCER_REPOSITORY
+        || p.producer.version.is_empty()
+        || p.producer.implementation_revision.as_deref() == Some("")
+        || p.effective_runspec_sha256 != sha256_hex(compact(&p.effective_runspec)?.as_bytes())
+        || output.parquet_lexical_path.is_none()
+    {
+        return Err(Invalid("invalid climate lineage".into()));
+    }
+    Ok(())
+}
+
 fn validate_provenance(p: &ArtifactProvenanceV2) -> Result<(), ParquetOutputError> {
     let e = &p.effective_runspec;
     let s = &e.observed;
     s.validate().map_err(Invalid)?;
-    provenance::validate_station(&p.station, &e.station).map_err(|e| Invalid(e.to_string()))?;
-    provenance::validate_output(&e.output).map_err(|e| Invalid(e.to_string()))?;
+    validate_common(p, &e.station, &e.output)?;
     provenance::validate_hash("observed.input_sha256", &s.input_sha256)
-        .map_err(|e| Invalid(e.to_string()))?;
-    provenance::validate_lexical_path("station.lexical_path", &e.station.lexical_path)
         .map_err(|e| Invalid(e.to_string()))?;
     let profile = match p.provenance_schema_version {
         2 => GenerationProfile::ObservedParquetV1,
@@ -195,17 +367,11 @@ fn validate_provenance(p: &ArtifactProvenanceV2) -> Result<(), ParquetOutputErro
     };
     if e.generation_profile != profile.id()
         || p.artifact != ArtifactV2::new(None)
-        || p.source_authority != SourceAuthorityV1::cligen_5_32_3()
-        || p.producer.name != "cligen-rs"
-        || p.producer.repository != provenance::PRODUCER_REPOSITORY
-        || p.producer.version.is_empty()
-        || p.effective_runspec_sha256 != sha256_hex(compact(e)?.as_bytes())
         || p.generation != e.generation()
         || e.mode != GenerationModeV1::Observed
         || p.observed_input.schema != s.schema
         || p.observed_input.input_sha256 != s.input_sha256
         || e.cligen_runspec != 1
-        || e.output.parquet_lexical_path.is_none()
         || !profile.matches_marker(&e.output.command_echo, e.qc_filter == QcPolicyV1::Off)
     {
         return Err(Invalid("inconsistent climate v2 provenance".into()));
@@ -213,15 +379,14 @@ fn validate_provenance(p: &ArtifactProvenanceV2) -> Result<(), ParquetOutputErro
     Ok(())
 }
 fn validate_header(
-    p: &ArtifactProvenanceV2,
     h: &ClimateHeaderV2,
+    generation: &GenerationV2,
+    output: &EffectiveOutputV1,
+    span: (i32, i32),
+    g: Geometry,
+    station_id: &str,
+    digest: &str,
 ) -> Result<(), ParquetOutputError> {
-    let e = &p.effective_runspec;
-    let g = match e.observed.location {
-        Location::Station(_) => p.diagnostics.station_location,
-        Location::Target(g) => g,
-    };
-    p.diagnostics.station_location.validate().map_err(Invalid)?;
     if h.observed_years < 0
         || h.station_id.is_empty()
         || h.burn > 99999
@@ -240,16 +405,15 @@ fn validate_header(
     if (h.isim, h.itemp) != (1, 0)
         || !matches!(h.igcode, 0 | 1)
         || h.version != f64::from(5.323_f32)
-        || h.station_id != p.diagnostics.station_id
+        || h.station_id != station_id
         || h.latitude_deg != g.latitude_deg
         || h.longitude_deg != g.longitude_deg
         || h.elevation_m != g.elevation_m
-        || h.begin_year != e.begin_year
-        || h.simulated_years != e.years
-        || h.command_echo != e.output.command_echo
-        || u32::try_from(h.burn) != Ok(e.burn)
-        || h.interpolation != e.interpolation_id()
-        || p.diagnostics.climate_header_sha256 != sha256_hex(compact(h)?.as_bytes())
+        || (h.begin_year, h.simulated_years) != span
+        || h.command_echo != output.command_echo
+        || u32::try_from(h.burn) != Ok(generation.burn_per_stream)
+        || h.interpolation != runtime_interpolation(generation.interpolation)
+        || digest != sha256_hex(compact(h)?.as_bytes())
     {
         return Err(Invalid("header and provenance disagree".into()));
     }
@@ -285,33 +449,77 @@ fn decode(
     }
     Ok(())
 }
-fn validate_rows(
+#[derive(Default)]
+struct Counts {
+    observed: usize,
+    wet: usize,
+    printed: usize,
+    cold: usize,
+    warm: usize,
+}
+
+impl Counts {
+    fn check_generated(&mut self, r: &ClimateRowV2) -> Result<(), ParquetOutputError> {
+        let f = &r.fields;
+        let (rh, [cold, warm]) = generated_rh(f.tmin_c, f.tmax_c, f.tdew_c).map_err(Invalid)?;
+        if rh != r.humidity {
+            return Err(Invalid(format!(
+                "derived RH mismatch at day {}",
+                f.sim_day_index
+            )));
+        }
+        self.cold += usize::from(cold);
+        self.warm += usize::from(warm);
+        // F5.1 rounds the exact widened precipitation to nearest, ties to even.
+        let tenths = (f.precip_mm * 10.).round_ties_even();
+        if tenths > 9999. {
+            return Err(Invalid("precipitation overflows F5.1".into()));
+        }
+        self.printed += usize::from(tenths > 0.);
+        Ok(())
+    }
+}
+fn validate_rows<E, D, O>(
     rows: &[ClimateRowV2],
-    p: &ArtifactProvenanceV2,
-) -> Result<(), ParquetOutputError> {
-    let e = &p.effective_runspec;
+    p: &ArtifactProvenanceV2<E, D, O>,
+    h: &ClimateHeaderV2,
+    selection: Option<&Selection>,
+) -> Result<Counts, ParquetOutputError> {
     let mut date =
-        NaiveDate::from_ymd_opt(e.begin_year, 1, 1).ok_or_else(|| Invalid("bad start".into()))?;
-    let mut observed = 0;
-    let mut wet = 0;
+        NaiveDate::from_ymd_opt(h.begin_year, 1, 1).ok_or_else(|| Invalid("bad start".into()))?;
+    let mut counts = Counts::default();
     for (i, r) in rows.iter().enumerate() {
         let f = &r.fields;
         if f.sim_day_index != i as i32 + 1
             || (f.year, f.month, f.day_of_month)
                 != (date.year(), date.month() as i8, date.day() as i8)
-            || f.generation_profile != e.generation_profile
+            || f.generation_profile != p.generation.profile
             || f.run_id != p.effective_runspec_sha256
             || f.station_parameter_set_sha256 != p.station.parameter_set_sha256
         {
             return Err(Invalid(format!("identity or date mismatch at {date}")));
         }
-        validate_numbers(f, &e.observed)?;
+        validate_numbers(f, selection)?;
+        if selection.is_none() {
+            counts.check_generated(r)?;
+        }
         date = date
             .succ_opt()
             .ok_or_else(|| Invalid("date overflow".into()))?;
-        observed += usize::from(r.source_observed);
-        wet += usize::from(f.precip_mm > 0.);
+        counts.observed += usize::from(r.source_observed);
+        counts.wet += usize::from(f.precip_mm > 0.);
     }
+    validate_span_v2(rows.len(), date, h, &p.actual)?;
+    Ok(counts)
+}
+
+fn validate_mapped_counts(
+    rows: &[ClimateRowV2],
+    p: &ArtifactProvenanceV2,
+    counts: Counts,
+) -> Result<(), ParquetOutputError> {
+    let Counts { observed, wet, .. } = counts;
+    let e = &p.effective_runspec;
     let d = &p.diagnostics;
     let derived = matches!(
         e.observed.humidity,
@@ -331,27 +539,28 @@ fn validate_rows(
     {
         return Err(Invalid("invalid observation or projection counts".into()));
     }
-    validate_span_v2(rows.len(), date, p)
+    Ok(())
 }
 fn validate_span_v2(
     len: usize,
     end: NaiveDate,
-    p: &ArtifactProvenanceV2,
+    h: &ClimateHeaderV2,
+    actual: &ActualOutputV1,
 ) -> Result<(), ParquetOutputError> {
-    let e = &p.effective_runspec;
-    if !(1..=99999).contains(&e.begin_year)
-        || e.begin_year.checked_add(e.years) != Some(end.year())
+    if !(1..=99999).contains(&h.begin_year)
+        || h.begin_year.checked_add(h.simulated_years) != Some(end.year())
+        || h.simulated_years < 1
         || end.year() > 100000
         || end.ordinal() != 1
-        || p.actual.emitted_day_count != len as u64
-        || p.actual.coverage != CoverageV1::CompleteRun
-        || p.actual.first_date
+        || actual.emitted_day_count != len as u64
+        || actual.coverage != CoverageV1::CompleteRun
+        || actual.first_date
             != Some(DateV1 {
-                year: e.begin_year,
+                year: h.begin_year,
                 month: 1,
                 day: 1,
             })
-        || p.actual.last_date
+        || actual.last_date
             != Some(DateV1 {
                 year: end.year() - 1,
                 month: 12,
@@ -364,26 +573,18 @@ fn validate_span_v2(
 }
 fn validate_numbers(
     f: &ClimateRowV1,
-    s: &crate::observed_parquet::Selection,
+    selection: Option<&Selection>,
 ) -> Result<(), ParquetOutputError> {
     for (name, v) in f.numeric_values() {
-        let generated = match name {
+        let generated = selection.is_none_or(|s| match name {
             "duration_h" | "time_to_peak_fraction" | "peak_intensity_ratio" => true,
             "solar_langley_day" => s.generated_solar,
             "wind_velocity_m_s" | "wind_direction_deg" => s.generated_wind,
             _ => false,
-        };
+        });
         if !v.is_finite() || (generated && v != f64::from(v as f32)) {
             return Err(Invalid(format!("invalid {name}")));
         }
     }
-    if f.precip_mm < 0.
-        || f.tmin_c > f.tmax_c
-        || f.solar_langley_day < 0.
-        || f.wind_velocity_m_s < 0.
-        || !(0.0..=360.).contains(&f.wind_direction_deg)
-    {
-        return Err(Invalid("invalid weather domain".into()));
-    }
-    Ok(())
+    f.validate_weather_domain().map_err(Invalid)
 }

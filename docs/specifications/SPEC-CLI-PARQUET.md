@@ -2,6 +2,10 @@
 
 Status: active (revision 2, preserving A1 revision 1)
 
+## [Continuous climate v2](SPEC-STOCHASTIC-PARQUET.md)
+
+Both profiles use the same v2 layout and physical policy as mapped files. All ten weather values widen from f32. Select the dedicated standalone reader for provenance 5.
+
 ## WEPPpy K10 extension in 6.0.1
 
 The [WEPPpy K10 matrix](SPEC-GENERATION-PROFILES.md#wepppy-k10-revision-6-cligen-rs-601) keeps the 17 and 23 column layouts.

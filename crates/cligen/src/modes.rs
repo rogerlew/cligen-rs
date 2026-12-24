@@ -543,10 +543,10 @@ pub fn run_to_cli(inp: &RunInputs<'_>) -> Result<RunOutput, RunError> {
             message: "wepppy_k10_v1 requires continuous or observed PRN input",
         });
     }
-    if inp.generation_profile.is_mapped() {
+    if inp.generation_profile.requires_v2() {
         return Err(RunError::InvalidInput {
             field: "generation_profile",
-            message: "mapped input requires a resolved runspec",
+            message: "climate v2 requires a resolved runspec",
         });
     }
     if inp.generation_profile == GenerationProfile::FastBatchV0 && inp.qc_filter == QcFilter::Off {
@@ -768,6 +768,8 @@ pub(crate) fn run_to_cli_resolved(inp: &ResolvedRunInputs<'_>) -> Result<Generat
 fn process_qc_filter(profile: GenerationProfile, qc: QcFilter) -> Option<String> {
     match profile {
         GenerationProfile::ObservedParquetV1
+        | GenerationProfile::StochasticParquetV1
+        | GenerationProfile::StochasticParquetWepppyK10V1
         | GenerationProfile::Faithful5323
         | GenerationProfile::WepppyK10V1
         | GenerationProfile::ObservedParquetWepppyK10V1 => Some(qc.provenance_name().to_owned()),

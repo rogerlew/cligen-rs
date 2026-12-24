@@ -35,6 +35,8 @@ impl MonthlyBatchBackend {
     pub fn from_profile(profile: GenerationProfile, qc: QcFilter, seeds: &Cbk7State) -> Self {
         match profile {
             GenerationProfile::ObservedParquetV1
+            | GenerationProfile::StochasticParquetV1
+            | GenerationProfile::StochasticParquetWepppyK10V1
             | GenerationProfile::Faithful5323
             | GenerationProfile::WepppyK10V1
             | GenerationProfile::ObservedParquetWepppyK10V1 => {

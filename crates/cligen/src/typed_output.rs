@@ -87,6 +87,18 @@ impl ClimateRowV1 {
         source: &DailyRow,
     ) -> Result<Self, TypedOutputError> {
         identity.validate()?;
+        let row = Self::project_daily(identity, sim_day_index, source)?;
+        row.validate()?;
+        Ok(row)
+    }
+
+    // Both climate families use this widening. Their profile vocabularies
+    // and acceptance checks belong to the respective envelope.
+    pub(crate) fn project_daily(
+        identity: &ClimateIdentityV1,
+        sim_day_index: i32,
+        source: &DailyRow,
+    ) -> Result<Self, TypedOutputError> {
         let month = i8::try_from(source.mo).map_err(|_| TypedOutputError::InvalidDate {
             year: source.iyear,
             month: source.mo,
@@ -97,7 +109,7 @@ impl ClimateRowV1 {
             month: source.mo,
             day: source.jd,
         })?;
-        let row = Self {
+        Ok(Self {
             run_id: identity.run_id.clone(),
             generation_profile: identity.generation_profile.clone(),
             station_parameter_set_sha256: identity.station_parameter_set_sha256.clone(),
@@ -115,9 +127,7 @@ impl ClimateRowV1 {
             wind_velocity_m_s: source.wv as f64,
             wind_direction_deg: source.th as f64,
             tdew_c: source.tdp as f64,
-        };
-        row.validate()?;
-        Ok(row)
+        })
     }
 
     /// Validate one row independently of a sequence.
@@ -144,6 +154,19 @@ impl ClimateRowV1 {
             if !narrowed.is_finite() || (narrowed as f64).to_bits() != value.to_bits() {
                 return Err(TypedOutputError::NotExactF32 { name });
             }
+        }
+        Ok(())
+    }
+
+    // The v2 forcing contract adds physical bounds to finite daily values.
+    pub(crate) fn validate_weather_domain(&self) -> Result<(), String> {
+        if self.precip_mm < 0.
+            || self.tmin_c > self.tmax_c
+            || self.solar_langley_day < 0.
+            || self.wind_velocity_m_s < 0.
+            || !(0.0..=360.).contains(&self.wind_direction_deg)
+        {
+            return Err("invalid weather domain".into());
         }
         Ok(())
     }

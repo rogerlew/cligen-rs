@@ -38,6 +38,37 @@ fn dew(pressure: f64) -> Result<f64, String> {
     }
 }
 
+fn relative_humidity(a: f64, b: f64, vp: f64) -> Result<(Pair, [bool; 2]), String> {
+    let (cold, warm) = (saturation(a)?, saturation(b)?);
+    let exceeded = [vp > cold, vp > warm];
+    let rh = |p: f64| -> Result<f64, String> {
+        let raw = 100. * vp / p;
+        if !raw.is_finite() {
+            return Err("nonfinite derived RH".into());
+        }
+        Ok(raw.min(100.))
+    };
+    let pair = Pair::RhPct {
+        min: rh(warm)?,
+        max: rh(cold)?,
+    };
+    Ok((pair, exceeded))
+}
+
+/// Generated daily dew point in Celsius, with strict pre-cap exceedances.
+pub(crate) fn generated_rh(tmin: f64, tmax: f64, td: f64) -> Result<(Pair, [bool; 2]), String> {
+    if tmin > tmax {
+        return Err("reversed daily temperature extrema".into());
+    }
+    let (pair, flags) = relative_humidity(tmin, tmax, saturation(td)?)?;
+    pair.validate()?;
+    Ok((pair, flags))
+}
+
+#[cfg(test)]
+#[path = "generated_tests.rs"]
+mod generated_tests;
+
 pub(super) struct Daily {
     pub pair: Pair,
     pub td: f64,
@@ -79,22 +110,9 @@ pub(super) fn derive(method: Method, values: &[Option<f64>]) -> Result<Daily, St
                 Some(td) => (td, saturation(td)?),
                 None => (dew(get(VpPa))?, get(VpPa)),
             };
-            let (cold, warm) = (saturation(a)?, saturation(b)?);
-            exceeded = [vp > cold, vp > warm];
-            let rh = |p: f64| -> Result<f64, String> {
-                let raw = 100. * vp / p;
-                if !raw.is_finite() {
-                    return Err("nonfinite derived RH".into());
-                }
-                Ok(raw.min(100.))
-            };
-            (
-                Pair::RhPct {
-                    min: rh(warm)?,
-                    max: rh(cold)?,
-                },
-                td,
-            )
+            let (pair, flags) = relative_humidity(a, b, vp)?;
+            exceeded = flags;
+            (pair, td)
         }
     };
     pair.validate()?;

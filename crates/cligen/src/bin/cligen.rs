@@ -203,7 +203,7 @@ fn main() -> ExitCode {
     let result = match cli.command {
         Command::Capabilities { .. } => std::io::stdout()
             .lock()
-            .write_all(include_bytes!("../../schemas/capabilities-v2.json"))
+            .write_all(include_bytes!("../../schemas/capabilities-v3.json"))
             .map_err(|error| error.to_string()),
         Command::Validate { input } => load_runspec_file(&input)
             .map(|_| ())

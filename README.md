@@ -77,6 +77,13 @@ cold-start days, 57.3M adjudicated formatted fields). The forward
 queue is the augmentation series (provenance/parquet first) —
 see [docs/ROADMAP.md](docs/ROADMAP.md).
 
+## Generated daily humidity
+
+Development builds can write continuous climate Parquet v2 with daily
+RH extrema derived from generated dew point. The [runnable example](docs/cli-guide.md#generate-continuous-climate-with-relative-humidity)
+covers the original and WEPPpy K10 burn options and explains the saturation
+diagnostics. Both profiles preserve the corresponding daily weather.
+
 ## Observed daily weather
 
 Use the explicit `observed_parquet_v1` profile to map a single daily

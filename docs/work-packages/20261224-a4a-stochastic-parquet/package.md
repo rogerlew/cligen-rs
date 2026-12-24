@@ -1,8 +1,8 @@
 # A4a-STOCH — Continuous stochastic climate Parquet v2
 
-**SCAFFOLDED · 2026-12-24 · Mixed evidence**
+**EXECUTED-COMPLETE · 2026-12-24 · Ran and static review**
 
-[Roadmap](../../ROADMAP.md#active-queue) · [Living plan](../../exec-plans/20261224-stochastic-parquet.md) · [Draft contract](../../specifications/SPEC-STOCHASTIC-PARQUET.md) · [Baseline and verification](artifacts/verification.md)
+[Roadmap](../../ROADMAP.md#active-queue) · [Living plan](../../exec-plans/20261224-stochastic-parquet.md) · [Contract](../../specifications/SPEC-STOCHASTIC-PARQUET.md) · [Baseline and verification](artifacts/verification.md)
 
 ## Objective
 
@@ -21,10 +21,11 @@ for later scientific evaluation. The [A3 package](../20261223-a3-observed-parque
 owns mapped input and the v2 field layout. Reuse its humidity arithmetic
 and publication policy. Keep mapped observation semantics separate.
 
-This preparation freezes controls, proposed inputs, expected behavior and
-tests. Implementation, calibration, weather resampling, downstream reader
-changes, release and deployment are outside this preparation. No changes
-to the default generator, legacy station files or the vendored reference.
+Preparation froze the control runs and selection matrix. Execution added
+the two profiles, schema versions, typed APIs, staging and readback.
+Calibration, resampling, downstream readers, release and deployment stay
+outside this package. The default generator, legacy station files and
+vendored reference are unchanged.
 
 ## Data calendar and missingness preflight
 
@@ -56,4 +57,20 @@ readback, publication rollback, existing goldens and repository gates.
 Any change to daily weather, process counters or the behavior of old
 profiles blocks acceptance. A pass establishes interoperability in
 cligen-rs. Humidity realism and multivariate skill require A4b–d-STOCH.
-A4a-STOCH stays open until its implementation gates pass or a hold is recorded.
+
+## Disposition
+
+**Pass for continuous v2 interoperability.** The [candidate receipts](artifacts/candidate.jsonl)
+and [verification record](artifacts/verification.md#execution) cover
+47,480 synthetic days. Both profiles preserved every control field and
+process counter. Original-stream New Meadows still exceeds saturation at
+Tmin on 86.4% of the 31-year control. All rows are eligible for forcing
+and none contribute observational evidence.
+
+The development probe advances to v3 to preserve the exact 6.0.1
+capability fixture. The release workflow remains pinned to that release.
+A future release requires its own matching metadata and qualification.
+
+[A4b-STOCH](../../exec-plans/20261224-stochastic-parquet.md#a4b-daily-calibration-sources)
+starts with PRISM Daily source and calendar qualification and retains
+gridMET as the comparator. This package makes no humidity skill claim.
