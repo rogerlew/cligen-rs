@@ -14,6 +14,44 @@ The station-file schema version, station-model identifier, generation
 profile, and typed-output schema version are independent compatibility
 axes. A revision of one does not imply a revision of another.
 
+## First priority — 2027 US station database
+
+**B1–B6 precede further stochastic v2 generator development and promotion.**
+Estimate contemporary station climate and quantify how well each monthly
+target is known. Keep the 2015 collection, production defaults and existing
+Parquet v2 interfaces unchanged. The 2027 designation identifies the release.
+Use 1991–2020 as the proposed normal period and verify coverage in B2.
+
+| Stage | Work | Exit evidence |
+|---|---|---|
+| **B1 · Station inventory and elevation audit** | Start with all 2,765 [US 2015 catalog entries](specifications/SPEC-STATION-DB.md). Reconcile identifiers, station moves, record periods, coordinates and elevation units. Compare reported elevations with WEPPpy's 30 m NED VRT, the terrain range allowed by coordinate precision and each grid's effective elevation. | A reproducible crosswalk, terrain diagnostics and an explicit disposition for every station, including unresolved locations. Preserve reported values. |
+| **B2 · Comparable climate records** | Align PRISM, gridMET, Daymet and available point observations by period, calendar, units, variable definition and wet-day rule. Audit native spatial support, shared inputs and station assimilation. Treat 2015 parameters with unknown periods as historical references. | Before fitting, pin source versions, [Daymet calendar](specifications/SPEC-A10-CORPUS.md), masks, eligible months and years, field coverage and geographically separate fit, calibration and evaluation stations. Identify which observations are independent. |
+| **B3 · Reconciliation and uncertainty** | Fit residual terrain corrections and nonnegative weights summing to one by field, season and terrain, pooling sparse groups. Account for shared PRISM and gridMET information. Compare with 2015, single products and a simple median. | For each station, month and field, retain raw and adjusted estimates, weights, uncertainty bounds, support and reasons for exclusions. Freeze the method and discrepancy rules before B5. |
+| **B4 · Provisional database and explorer** | Build one versioned DuckDB file with sources, diagnostics, parameters and [station documents](specifications/SPEC-STATION-DOCUMENT.md). Generate a static map and search index with per-station views and optional DuckDB-Wasm queries over Parquet exports. | Trace any 2027 estimate to its inputs. Plot monthly normals, weights, uncertainty and differences from 2015 alongside elevations and quality flags. Check site exports against the database. |
+| **B5 · Independent validation** | Score withheld observations by region, terrain, month and field. Check bias, interval coverage and width, extreme events and unresolved sites. Run replicated 30- and 100-year simulations with the existing generator against both collections. | Report station estimation error separately from generator error and simulation variability. Record which fields and stations qualify, retain historical values with provenance where justified, and flag unsupported cases. |
+| **B6 · Publication and compatibility** | Package the qualified collection with hashes, provenance and deterministic SQLite, `.par` and `.station.json` exports. Verify CLIGEN and WEPPpy readback, units and export precision. Adapt Forest's build, check and deploy workflow for GitHub Pages using trusted self-hosted runners on main. | Reproducible release, reviewed redistribution rights, verified downloads and a static explorer tied to the same release. Site-only changes require no climate rebuild. Keep selection opt-in. |
+
+### How uncertainty affects acceptance
+
+Reject demonstrably corrupt inputs. Use residuals from calibration stations
+to flag or downweight anomalous estimates. Require corroboration before
+discarding plausible extremes. Reconcile wet-day transitions and conditional
+amounts together. Retain historical storm and wind parameters where the new
+sources cannot support an update.
+
+Allow wider discrepancies where independently calibrated uncertainty is
+larger. In B3, specify the interval coverage target, maximum useful width
+and absolute error limits by field. Test all three in B5. If independent
+evidence is insufficient or intervals are too wide, report the result as
+unresolved. Publish errors in physical units alongside interval scores.
+
+**Return to stochastic v2 after B6.** Freeze the qualified targets and
+uncertainty rules for a new prospective comparison. Preserve the original
+A4d-STOCH thresholds and HOLD. A revised station target cannot resolve
+wind-direction readback failures or establish physical humidity consistency.
+Require those checks, colocated hourly evidence and exact preservation of
+precipitation, storms, wind and existing RNG trajectories independently.
+
 ## Active queue
 
 **Stochastic climate Parquet v2.** [Living plan](exec-plans/20261224-stochastic-parquet.md).
