@@ -1,0 +1,22 @@
+{
+  "station_reference": 2672,
+  "median": "11/72",
+  "boundaries": 144,
+  "equal_at_cut": [
+    144,
+    144,
+    144,
+    144
+  ],
+  "input_rows": {
+    "details": 696780,
+    "history": 218435,
+    "metadata": 2765
+  },
+  "documents_sha256": "19fd14928669aa789f65874e7b64b10e8fcc44f3aa8820158cd28cbcf98ad2f9",
+  "sources_sha256": "5982631b1b67ef752a92b1ddd5e0bb9852a6b5234d772eeb031220c8c7f2fb96",
+  "reports": {
+    "national.json": "a5b5f45e92b1c6625c48dcf90dc5591372b7b668f8a0150495070e6991e31ec7",
+    "summary.csv": "a90298e227e5054df09c062a0c0c2f9a2ffd55141aed16f8bca3b671d1886826"
+  }
+}
