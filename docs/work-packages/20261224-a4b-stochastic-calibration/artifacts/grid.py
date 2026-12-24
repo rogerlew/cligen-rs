@@ -10,7 +10,7 @@ from acquire import BASE, rpc, sha256
 KEYS = ["pr(mm)", "tmmn(K)", "tmmx(K)", "srad(Wm-2)", "rmin(%)", "rmax(%)"]
 
 
-def fetch(site, window):
+def fetch(site, window, offline=False):
     folder = BASE / "gridmet" / site["id"] / window["role"]
     folder.mkdir(parents=True, exist_ok=True)
 
@@ -19,6 +19,8 @@ def fetch(site, window):
         file = folder / (field + ".nc")
         meta = file.with_suffix(".json")
         if not file.exists():
+            if offline:
+                raise ValueError("missing native input")
             raw = rpc.BulkTransport().request("GET", url, meta, limit=12_000_000)
             file.write_bytes(raw)
         info = json.loads(meta.read_bytes())
@@ -29,7 +31,7 @@ def fetch(site, window):
         return decode(raw)
 
     th.request_point_payload = get
-    th.request_thredds_point(
+    return th.request_thredds_point(
         site["lon"],
         site["lat"],
         required_series=KEYS,
