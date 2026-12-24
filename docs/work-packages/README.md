@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261224-us-2027-b3a-b3b](20261224-us-2027-b3a-b3b/package.md) | SCAFFOLDED — US station reconciliation |
 | [20261224-us-2027-b1-b2](20261224-us-2027-b1-b2/package.md) | EXECUTED-HOLD-INDEPENDENCE — B1 inventory and B2 harmonization complete. B3 development only. |
 | [20261225-agent-review-policy](20261225-agent-review-policy/package.md) | EXECUTED-COMPLETE — Specify when independent review is required and how to resolve findings. |
 | [20261225-us-2015-elevations](20261225-us-2015-elevations/package.md) | EXECUTED-COMPLETE — Verify 79 US 2015 stations and publish the corrected 2026.07.1 collection. |
