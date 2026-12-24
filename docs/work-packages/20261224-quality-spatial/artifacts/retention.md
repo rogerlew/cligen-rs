@@ -12,6 +12,7 @@ the ZIP directory and path index in archive sizes. Counts are logical bytes.
 | Published 6.0.0, New Meadows | 2,565,276 | 1,171,431 | 359,054 | 10 |
 | Repeat build after a failed attempt, edit active copy | 4,318,888 | 1,172,670 | 599,702 | 21 |
 | 12 independent native runs with active CLI copies | 30,679,321 | 13,861,129 | 4,203,440 | 72 |
+| 1,000 independent native runs with active CLI copies | 2,556,353,181 | 1,154,162,094 | 349,372,616 | 6,000 |
 
 The first sample reproduces the integration benchmark's byte count. Its
 quality JSON compresses from 937,116 to 113,268 bytes of DEFLATE payload.
@@ -29,6 +30,18 @@ receipts survive, including the failure. The third case includes only
 station, runspec, native products and one active copy per series. Twelve
 combinations of four donors and three burn settings give 43 distinct objects across
 72 paths. There is no project-level overhead in this case.
+
+An additional [1,000-series run](scale.jsonl) tested the projection
+directly at the native boundary. Four donors each used K10 burns 1
+through 250. Twelve workers launched fresh 31-year runs. There were
+1,000 distinct daily bodies across 11,322,000 days. The 6,000 files
+included a separate active CLI for each series, using the same inventory
+as the 12-case test. Archiving the 5,000 closed attempt files reduced
+combined storage by 54.9%. This is a storage test only. It does
+not add 1,000 comparisons against Fortran or simulate project-level costs.
+Run `/usr/bin/python3 -B "$d/scale.py" target/release/cligen` from the
+repository root with the evidence directory as `d`. The script holds
+the inventory in memory for independent byte verification.
 
 The script stores one blob per SHA-256 with a path index, using ZIP
 DEFLATE level 1. It reads every file back, checks the index, recomputes

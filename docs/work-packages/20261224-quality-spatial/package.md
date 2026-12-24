@@ -43,8 +43,9 @@ formatting and less repeated quality work preserved exact output.
 
 The [storage experiment and proposed policy](artifacts/retention.md)
 reproduced the WEPPpy layout, retained failure history and restored all
-bytes. Archiving closed attempts with live files separate projected a
-54% reduction for the sampled build. Consumer integration remains a
+bytes. With 1,000 separately generated native series and active copies,
+archiving closed attempts reduced 2.56 GB to 1.15 GB. A fully archived
+build took 349 MB. All 6,000 files restored byte for byte. Consumer integration remains a
 WEPPpy decision. No release, deployment, project cleanup or memory tuning
 is part of this package. No corresponding roadmap entry was open.
 

@@ -19,10 +19,10 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def stage(directory, case, engine, binary):
+def stage(directory, case, engine, binary, burns=(None, 17, 12345)):
     directory.mkdir()
     station = Path("fixtures") / DONORS[case % len(DONORS)]
-    burn = [None, 17, 12345][case // len(DONORS)]
+    burn = burns[case // len(DONORS)]
     if engine == "fortran":
         shutil.copyfile(station, directory / station.name)
         flags = [f"-i{station.name}"] + ([] if burn is None else [f"-r{burn}"])
