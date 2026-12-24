@@ -1,0 +1,54 @@
+# US 2027 · Notebook, B3.2 experiment and opt-in distribution
+
+Extension tooling only. The [B3 contract](SPEC-US-2027-B3.md) governs
+masks, denominator tests, scales and weighting. [B4](SPEC-US-2027-B4.md)
+governs the existing routes. Keep [agreement v1](SPEC-US-2027-AGREEMENT.md).
+No production profile or default change.
+
+## Notebook
+
+Publish stable relative daymet.html and chronological decision anchors.
+Each scientific change records date, affected version, rationale, evidence,
+status and supersession. Preserve earlier entries and negative results.
+Include citations, denominators, provenance and limitations. Separate public
+grid comparisons from restricted station and observation records.
+Annualize B4 monthly mean daily grid depths with mean Gregorian month lengths,
+requiring twelve supported months on all three grids. Use the arithmetic
+PRISM/gridMET midpoint, equal station weight, strict absolute relative gap
+over 20% and pair difference at most 5% of midpoint. For monthly sensitivity
+pair eligible months at both thresholds. Never use the midpoint as truth.
+
+## Prospective B5b experiment
+
+B3.2 removes Daymet before precipitation eligibility and calculation for
+all five fields and both diagnostics. Preserve PRISM:gridMET 3:1,
+renormalized over available sources. Recompute masks including Gregorian
+leap-year December 31 where eligible. Require B3 support or preserve the
+entire historical tuple. U remains excluded. Copy non-rain targets unchanged.
+Retain the B3.1 source comparison. Reduced spread after source removal
+cannot establish better accuracy.
+
+Use only 298 B3 fit keys. Compare B3.1 and B3.2 on the same complete
+station-months and dates by removing Daymet from the pooled counts on
+B3.1 support. Also report operational masks separately with their own
+matched point targets. Both >0 and ≥1 mm must pass the unchanged B3 rule
+for a favorable development result on common dates. No training, selection
+or substitution on evaluation, calibration or confirmation. Apply the
+frozen revision to the catalog regardless, as an opt-in experiment only.
+Report mean errors, tail failures, grade changes, paired discrepancies,
+denominators and exclusions. Preserve failures. No new accuracy claim.
+
+## Release and replay
+
+Stage us-2027 versions 2027.b4.1 (B3.1) and 2027.b6.1 (B3.2), database
+revisions 1 and 2. Each new directory contains a sorted SQLite stations
+catalog with the legacy schema, exact .par keys, CLI-converted
+.station.json files and SHA-256 manifest binding sources, version and files.
+Exclude U, retain historical slots byte for byte. Do not overwrite versions.
+Use the B5 precision adapter. Keep document lineage tied to the transported
+bytes. Follow [project pinning](SPEC-US-2027-B3.md#immutable-identities)
+and [RunSpec](SPEC-RUNSPEC.md). Replay fails closed before executing on
+missing or mismatched identities. Explicit upgrade creates a fresh record.
+Verify both consumers and replays. Only approved outputs can cross the
+publication boundary. Build and check from source without climate reads.
+Only trusted main may deploy. No release upload on a topic branch.
