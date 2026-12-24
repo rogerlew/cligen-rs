@@ -3,7 +3,7 @@
 use super::*;
 use quality::report::{Identity, QualityReport};
 
-fn pretty(value: &impl serde::Serialize) -> Result<Vec<u8>, RunspecError> {
+pub(super) fn pretty(value: &impl serde::Serialize) -> Result<Vec<u8>, RunspecError> {
     let mut bytes =
         serde_json::to_vec_pretty(value).map_err(|e| invalid("serialization", &e.to_string()))?;
     bytes.push(b'\n');

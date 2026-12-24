@@ -21,6 +21,13 @@
 
 /// Fortran `Fw.d` output editing of an f32.
 pub fn f_edit(v: f32, w: usize, d: usize) -> String {
+    let mut out = String::with_capacity(w);
+    append_f(&mut out, v, w, d);
+    out
+}
+
+/// Append one F field directly to the record without allocating a field string.
+pub(crate) fn append_f(out: &mut String, v: f32, w: usize, d: usize) {
     let bits = v.to_bits();
     let neg = bits & 0x8000_0000 != 0;
     let exp = ((bits >> 23) & 0xFF) as i32;
@@ -49,8 +56,8 @@ pub fn f_edit(v: f32, w: usize, d: usize) -> String {
         } else {
             let num = m * pow10;
             let den = 1u128 << shift;
-            let q = num / den;
-            let r = num % den;
+            let q = num >> shift;
+            let r = num & (den - 1);
             // ties-to-even on the exact remainder
             match (2 * r).cmp(&den) {
                 std::cmp::Ordering::Greater => q + 1,
@@ -59,36 +66,78 @@ pub fn f_edit(v: f32, w: usize, d: usize) -> String {
             }
         }
     };
-    let mut text = if d == 0 {
-        format!("{n}.")
-    } else {
-        format!("{}.{:0width$}", n / pow10, n % pow10, width = d)
-    };
-    if neg {
-        text.insert(0, '-');
-    }
-    if text.len() > w {
-        // gfortran drops the leading zero of 0.xxx to fit the width.
-        let dropped = if let Some(rest) = text.strip_prefix("0.") {
-            format!(".{rest}")
-        } else if let Some(rest) = text.strip_prefix("-0.") {
-            format!("-.{rest}")
-        } else {
-            text.clone()
-        };
-        text = dropped;
-    }
-    if text.len() > w {
-        return "*".repeat(w);
-    }
-    format!("{text:>w$}")
+    append_field(out, n, neg, w, Some(d));
 }
 
 /// Fortran `Iw` output editing.
 pub fn i_edit(v: i64, w: usize) -> String {
-    let text = format!("{v}");
-    if text.len() > w {
-        return "*".repeat(w);
+    let mut out = String::with_capacity(w);
+    append_i(&mut out, v, w);
+    out
+}
+
+pub(crate) fn append_i(out: &mut String, v: i64, w: usize) {
+    append_field(out, v.unsigned_abs().into(), v < 0, w, None);
+}
+
+// Fill from the right. A u128 has at most 39 digits. Allow one extra
+// leading zero, the decimal point and a sign. The descriptor controls
+// padding outside the buffer, including widths larger than the number.
+fn append_field(
+    out: &mut String,
+    mut n: u128,
+    negative: bool,
+    width: usize,
+    decimals: Option<usize>,
+) {
+    let mut buf = [0u8; 42];
+    let mut start = buf.len();
+    if let Some(d) = decimals {
+        for _ in 0..d {
+            start -= 1;
+            buf[start] = b'0' + (n % 10) as u8;
+            n /= 10;
+        }
+        start -= 1;
+        buf[start] = b'.';
     }
-    format!("{text:>w$}")
+    // gfortran suppresses the zero before the decimal point only when
+    // required to fit. Integers always have at least one digit.
+    if n != 0 || decimals.is_none() || buf.len() - start + usize::from(negative) < width {
+        loop {
+            start -= 1;
+            buf[start] = b'0' + (n % 10) as u8;
+            n /= 10;
+            if n == 0 {
+                break;
+            }
+        }
+    }
+    if negative {
+        start -= 1;
+        buf[start] = b'-';
+    }
+    let used = buf.len() - start;
+    if used > width {
+        out.extend(std::iter::repeat_n('*', width));
+        return;
+    }
+    out.extend(std::iter::repeat_n(' ', width - used));
+    out.push_str(std::str::from_utf8(&buf[start..]).expect("ASCII decimal field"));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn integers_and_suppressed_zero_respect_field_width() {
+        assert_eq!(i_edit(i64::MIN, 20), i64::MIN.to_string());
+        assert_eq!(i_edit(-10, 2), "**");
+        assert_eq!(i_edit(0, 1), "0");
+        assert_eq!(i_edit(42, 80), format!("{:80}", 42));
+        assert_eq!(f_edit(-0.0, 4, 2), "-.00");
+        assert_eq!(f_edit(-0.0, 3, 2), "***");
+        assert_eq!(f_edit(0.0, 1, 0), ".");
+    }
 }

@@ -69,50 +69,58 @@ pub fn distinct_years(rows: &[DailyValue]) -> u32 {
 
 // ---- group A ----
 
-type MonthEstimate = dyn Fn(&[DailyValue], usize) -> (Option<f64>, u64);
-
-fn month_values(rows: &[DailyValue], month: usize, value: fn(&DailyValue) -> f64) -> Vec<f64> {
-    rows.iter()
-        .filter(|row| row.month as usize == month + 1)
-        .map(value)
-        .collect()
+// Index once per scope, in chronological order. A transition belongs to
+// the destination month, even across a year boundary, but the first row
+// of a decade has no predecessor within that decade.
+#[derive(Default)]
+struct MonthSample<'a> {
+    days: Vec<&'a DailyValue>,
+    wet_amounts: Vec<f64>,
+    opportunities: [u64; 2],
+    wet_outcomes: [u64; 2],
 }
 
-fn wet_month_values(rows: &[DailyValue], month: usize) -> Vec<f64> {
-    rows.iter()
-        .filter(|row| row.month as usize == month + 1 && row.is_wet())
-        .map(|row| row.precip_mm)
-        .collect()
-}
+type Sample<'a> = [MonthSample<'a>; 12];
+type MonthEstimate = fn(&MonthSample<'_>) -> (Option<f64>, u64);
 
-fn transition_rate(rows: &[DailyValue], month: usize, from_wet: bool) -> (Option<f64>, u64) {
-    let mut opportunities = 0u64;
-    let mut wet_outcomes = 0u64;
-    for pair in rows.windows(2) {
-        if pair[1].month as usize != month + 1 || pair[0].is_wet() != from_wet {
-            continue;
+fn month_samples(rows: &[DailyValue]) -> Sample<'_> {
+    let mut months = Sample::default();
+    for (i, row) in rows.iter().enumerate() {
+        let sample = &mut months[(row.month - 1) as usize];
+        sample.days.push(row);
+        if row.is_wet() {
+            sample.wet_amounts.push(row.precip_mm);
         }
-        opportunities += 1;
-        wet_outcomes += u64::from(pair[1].is_wet());
+        if i > 0 {
+            let from = usize::from(rows[i - 1].is_wet());
+            sample.opportunities[from] += 1;
+            sample.wet_outcomes[from] += u64::from(row.is_wet());
+        }
     }
+    months
+}
+
+fn transition_rate(sample: &MonthSample<'_>, from_wet: bool) -> (Option<f64>, u64) {
+    let from = usize::from(from_wet);
+    let opportunities = sample.opportunities[from];
     if opportunities == 0 {
         return (None, 0);
     }
     (
-        finite(wet_outcomes as f64 / opportunities as f64),
+        finite(sample.wet_outcomes[from] as f64 / opportunities as f64),
         opportunities,
     )
 }
 
 fn build_par_parameter(
-    rows: &[DailyValue],
-    decades: &[DecadeSlice<'_>],
+    rows: &Sample<'_>,
+    decades: &[(&DecadeSlice<'_>, Sample<'_>)],
     targets: &[Option<f64>; 12],
-    estimate: &MonthEstimate,
+    estimate: MonthEstimate,
 ) -> ParParameter {
-    let cells = |scope: &[DailyValue]| {
+    let cells = |scope: &Sample<'_>| {
         Months::from_fn(|month| {
-            let (generated, n) = estimate(scope, month);
+            let (generated, n) = estimate(&scope[month]);
             ParCell::new(targets[month], generated, n)
         })
     };
@@ -120,38 +128,33 @@ fn build_par_parameter(
         months: cells(rows),
         by_decade: decades
             .iter()
-            .map(|block| ParDecade {
+            .map(|(block, sample)| ParDecade {
                 decade: block.decade,
                 start_year: block.start_year,
                 n_years: block.n_years,
-                months: cells(block.rows),
+                months: cells(sample),
             })
             .collect(),
     }
 }
 
 fn wet_statistic(
-    scope: &[DailyValue],
-    month: usize,
+    sample: &MonthSample<'_>,
     statistic: fn(&[f64]) -> Option<f64>,
 ) -> (Option<f64>, u64) {
-    let values = wet_month_values(scope, month);
-    (statistic(&values), values.len() as u64)
+    (
+        statistic(&sample.wet_amounts),
+        sample.wet_amounts.len() as u64,
+    )
 }
 
 fn daily_statistic(
-    scope: &[DailyValue],
-    month: usize,
+    sample: &MonthSample<'_>,
     value: fn(&DailyValue) -> f64,
     statistic: fn(&[f64]) -> Option<f64>,
 ) -> (Option<f64>, u64) {
-    let values = month_values(scope, month, value);
+    let values: Vec<_> = sample.days.iter().map(|row| value(row)).collect();
     (statistic(&values), values.len() as u64)
-}
-
-fn wet_fraction(scope: &[DailyValue], month: usize) -> (Option<f64>, u64) {
-    let days = month_values(scope, month, |row| f64::from(u8::from(row.is_wet())));
-    (mean(&days), days.len() as u64)
 }
 
 /// Group A — convergence to the fixed-monthly station contract. Metrics v3
@@ -163,52 +166,54 @@ pub fn par_convergence(
     targets: &ParTargets,
     observed_passthrough: Option<bool>,
 ) -> ParConvergence {
-    let build = |estimate: &MonthEstimate, target: &[Option<f64>; 12]| {
-        build_par_parameter(rows, decades, target, estimate)
+    let all = month_samples(rows);
+    let blocks: Vec<_> = decades
+        .iter()
+        .map(|block| (block, month_samples(block.rows)))
+        .collect();
+    let build = |estimate: MonthEstimate, target: &[Option<f64>; 12]| {
+        build_par_parameter(&all, &blocks, target, estimate)
     };
     ParConvergence {
         observed_passthrough,
-        precip_wet_mean_mm: build(
-            &|s, m| wet_statistic(s, m, mean),
-            &targets.precip_wet_mean_mm,
-        ),
-        precip_wet_sd_mm: build(
-            &|s, m| wet_statistic(s, m, sample_sd),
-            &targets.precip_wet_sd_mm,
-        ),
+        precip_wet_mean_mm: build(|s| wet_statistic(s, mean), &targets.precip_wet_mean_mm),
+        precip_wet_sd_mm: build(|s| wet_statistic(s, sample_sd), &targets.precip_wet_sd_mm),
         precip_wet_skew: build(
-            &|s, m| wet_statistic(s, m, adjusted_skew),
+            |s| wet_statistic(s, adjusted_skew),
             &targets.precip_wet_skew,
         ),
-        wet_day_fraction: build(&wet_fraction, &targets.wet_day_fraction),
-        p_ww: build(&|s, m| transition_rate(s, m, true), &targets.p_ww),
-        p_wd: build(&|s, m| transition_rate(s, m, false), &targets.p_wd),
+        wet_day_fraction: build(
+            |s| daily_statistic(s, |row| f64::from(row.is_wet()), mean),
+            &targets.wet_day_fraction,
+        ),
+        p_ww: build(|s| transition_rate(s, true), &targets.p_ww),
+        p_wd: build(|s| transition_rate(s, false), &targets.p_wd),
         tmax_mean_c: build(
-            &|s, m| daily_statistic(s, m, |row| row.tmax_c, mean),
+            |s| daily_statistic(s, |row| row.tmax_c, mean),
             &targets.tmax_mean_c,
         ),
         tmax_sd_c: build(
-            &|s, m| daily_statistic(s, m, |row| row.tmax_c, sample_sd),
+            |s| daily_statistic(s, |row| row.tmax_c, sample_sd),
             &targets.tmax_sd_c,
         ),
         tmin_mean_c: build(
-            &|s, m| daily_statistic(s, m, |row| row.tmin_c, mean),
+            |s| daily_statistic(s, |row| row.tmin_c, mean),
             &targets.tmin_mean_c,
         ),
         tmin_sd_c: build(
-            &|s, m| daily_statistic(s, m, |row| row.tmin_c, sample_sd),
+            |s| daily_statistic(s, |row| row.tmin_c, sample_sd),
             &targets.tmin_sd_c,
         ),
         radiation_mean_ly: build(
-            &|s, m| daily_statistic(s, m, |row| row.radiation_ly, mean),
+            |s| daily_statistic(s, |row| row.radiation_ly, mean),
             &targets.radiation_mean_ly,
         ),
         dewpoint_mean_c: build(
-            &|s, m| daily_statistic(s, m, |row| row.dewpoint_c, mean),
+            |s| daily_statistic(s, |row| row.dewpoint_c, mean),
             &targets.dewpoint_mean_c,
         ),
         wind_speed_mean_ms: build(
-            &|s, m| daily_statistic(s, m, |row| row.wind_speed_ms, mean),
+            |s| daily_statistic(s, |row| row.wind_speed_ms, mean),
             &targets.wind_speed_mean_ms,
         ),
     }

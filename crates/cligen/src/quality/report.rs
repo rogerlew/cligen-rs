@@ -242,12 +242,35 @@ pub(super) fn report_version(provenance: Option<&crate::provenance::ArtifactProv
     }
 }
 
+type SchemaCache = OnceLock<Result<jsonschema::Validator, String>>;
+
+fn schema_cache(k10: bool) -> &'static SchemaCache {
+    static ORIGINAL: SchemaCache = OnceLock::new();
+    static K10: SchemaCache = OnceLock::new();
+    if k10 {
+        &K10
+    } else {
+        &ORIGINAL
+    }
+}
+
+// Cold compilation depends only on the embedded schemas. Overlap it with
+// report construction. Validation still consumes the cached Result at the
+// original boundary, including if the OS could not start a helper thread.
+pub(crate) fn with_schema_warmup<T>(k10: bool, build: impl FnOnce() -> T) -> T {
+    if schema_cache(k10).get().is_some() {
+        return build();
+    }
+    std::thread::scope(|scope| {
+        let _worker = std::thread::Builder::new().spawn_scoped(scope, || {
+            let _ = quality_schema_validator(k10);
+        });
+        build()
+    })
+}
+
 fn quality_schema_validator(k10: bool) -> Result<&'static jsonschema::Validator, QualityError> {
-    type Cached = OnceLock<Result<jsonschema::Validator, String>>;
-    static ORIGINAL: Cached = OnceLock::new();
-    static K10: Cached = OnceLock::new();
-    let cache = if k10 { &K10 } else { &ORIGINAL };
-    cache
+    schema_cache(k10)
         .get_or_init(|| build_quality_schema_validator(k10))
         .as_ref()
         .map_err(|message| invalid("schema", message))

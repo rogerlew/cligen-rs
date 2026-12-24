@@ -502,9 +502,9 @@ impl PreparedRun {
         self.preflight_outputs()?;
         self.require_legacy()?;
         let generated = self.generate_output()?;
-        let provenance =
-            self.artifact_provenance(&generated, self.text_artifact_identity(&generated))?;
         let legacy_cli = generated.render_cli();
+        let provenance =
+            self.artifact_provenance(&generated, self.text_artifact_identity(&legacy_cli))?;
         let mut output = self.open_output()?;
         output
             .write_all(legacy_cli.as_bytes())
@@ -545,7 +545,10 @@ impl PreparedRun {
     pub fn quality_provenance(&self) -> Result<ArtifactProvenanceV1, RunspecError> {
         self.require_legacy()?;
         let generated = self.generate_output()?;
-        self.artifact_provenance(&generated, self.text_artifact_identity(&generated))
+        self.artifact_provenance(
+            &generated,
+            self.text_artifact_identity(&generated.render_cli()),
+        )
     }
 
     /// Generate an in-memory quality report with provenance bound inside the
@@ -556,9 +559,9 @@ impl PreparedRun {
     pub fn generate_quality_report(&self) -> Result<quality::QualityReport, RunspecError> {
         self.require_legacy()?;
         let generated = self.generate_output()?;
-        let provenance =
-            self.artifact_provenance(&generated, self.text_artifact_identity(&generated))?;
         let legacy_cli = generated.render_cli();
+        let provenance =
+            self.artifact_provenance(&generated, self.text_artifact_identity(&legacy_cli))?;
         quality::compute_report_with_station(
             &legacy_cli,
             &self.station,
@@ -573,11 +576,12 @@ impl PreparedRun {
         &self,
         generated: &GeneratedRun,
     ) -> Result<GeneratedClimateV1, RunspecError> {
+        let legacy_cli = generated.render_cli();
         let provenance =
-            self.artifact_provenance(generated, self.text_artifact_identity(generated))?;
+            self.artifact_provenance(generated, self.text_artifact_identity(&legacy_cli))?;
         let rows = self.build_climate_rows_v1(generated)?;
         Ok(GeneratedClimateV1 {
-            legacy_cli: generated.render_cli(),
+            legacy_cli,
             rows,
             provenance,
             process: generated.process.clone(),
@@ -675,8 +679,8 @@ impl PreparedRun {
         }
     }
 
-    fn text_artifact_identity(&self, generated: &GeneratedRun) -> ArtifactIdentityV1 {
-        let content_sha256 = quality::sha256_hex(generated.render_cli().as_bytes());
+    fn text_artifact_identity(&self, legacy_cli: &str) -> ArtifactIdentityV1 {
+        let content_sha256 = quality::sha256_hex(legacy_cli.as_bytes());
         match self.iopt {
             4 | 7 => ArtifactIdentityV1::storm_cli_text(content_sha256),
             _ => ArtifactIdentityV1::cli_text(content_sha256),
@@ -841,15 +845,20 @@ impl PreparedRun {
         provenance: &ArtifactProvenanceV1,
         process: &crate::quality::report::ProcessMetrics,
     ) -> Result<(), RunspecError> {
-        let report = quality::compute_report_with_station(
-            legacy_cli,
-            &self.station,
-            &self.station_provenance.legacy_source_sha256,
-            Some(provenance.clone()),
-            Some(process.clone()),
-        )
-        .map_err(RunspecError::Quality)?;
-        let bytes = report.to_json_bytes().map_err(RunspecError::Quality)?;
+        let report =
+            quality::report::with_schema_warmup(self.generation_profile.burns_k10(), || {
+                quality::compute_report_with_station(
+                    legacy_cli,
+                    &self.station,
+                    &self.station_provenance.legacy_source_sha256,
+                    Some(provenance.clone()),
+                    Some(process.clone()),
+                )
+            })
+            .map_err(RunspecError::Quality)?;
+        // Construction validates the complete report. It never crosses a
+        // mutable caller boundary before this serialization.
+        let bytes = publication::pretty(&report)?;
         let path = self.quality_sidecar_path();
         write_atomic_companion(&path, &bytes, "output.quality")
     }
