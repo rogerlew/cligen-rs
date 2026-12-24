@@ -1,0 +1,13 @@
+level,arm,band,stations,blocks,cells,sparse_blocks,scaled_mae,gradient
+station,first,AB,5,2,492,True,0.387502048,increasing
+station,first,C,16,4,1442,False,0.478114381,increasing
+station,first,DF,10,4,659,False,0.510076112,increasing
+monthly,first,AB,29,5,752,False,0.340199168,increasing
+monthly,first,C,31,5,1097,False,0.443830704,increasing
+monthly,first,DF,31,5,744,False,0.653791813,increasing
+station,final,AB,6,2,600,True,0.362823286,increasing
+station,final,C,15,4,1231,False,0.461239996,increasing
+station,final,DF,10,4,762,False,0.489806197,increasing
+monthly,final,AB,29,5,753,False,0.327257125,increasing
+monthly,final,C,31,5,1092,False,0.421075576,increasing
+monthly,final,DF,31,5,748,False,0.620361895,increasing

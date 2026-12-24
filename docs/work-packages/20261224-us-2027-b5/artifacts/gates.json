@@ -1,0 +1,46 @@
+{
+  "positive_archive": {
+    "blocks": 5,
+    "wins": 5,
+    "before": 0.848457337354233,
+    "after": 0.7651215126550635,
+    "mae_regressions": [
+      "p_skew"
+    ],
+    "tail_regressions": [],
+    "decision": "mixed"
+  },
+  "positive_common": {
+    "blocks": 5,
+    "wins": 5,
+    "before": 0.7146075018568261,
+    "after": 0.6642481685998308,
+    "mae_regressions": [
+      "p_skew"
+    ],
+    "tail_regressions": [],
+    "decision": "mixed"
+  },
+  "mm1_archive": {
+    "blocks": 5,
+    "wins": 5,
+    "before": 0.8776726927803749,
+    "after": 0.7993328869529513,
+    "mae_regressions": [
+      "p_skew"
+    ],
+    "tail_regressions": [],
+    "decision": "mixed"
+  },
+  "mm1_common": {
+    "blocks": 5,
+    "wins": 5,
+    "before": 0.7509230845102757,
+    "after": 0.7047557462908369,
+    "mae_regressions": [
+      "p_skew"
+    ],
+    "tail_regressions": [],
+    "decision": "mixed"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "transport_index": "89bc6f16e1c62b4eb498fead2d25843c9574ebdbe608c9eacc548b3ed9a60a40",
+  "simulation_log": "074e934ae616cabdcb31b380bfcf13d6b3d61a19a5338523ab17a611342d024f",
+  "legacy": 2673,
+  "transfer_log": "dd81765fa65363473e9191ebde6c44934709d8728c7f3094bb2813ffb7fa5108",
+  "point": 35,
+  "grids": 105,
+  "calibration": 0,
+  "matched.csv": "d5539034b5316b022d2c83912dd2633514417799da4c7011c5d8483dcac26836",
+  "masks.json": "ecac1458a0ee2f6f7dca2ead3e8f07786af07bea7a507528e1887034e2e09a08",
+  "reads.jsonl": "dd81765fa65363473e9191ebde6c44934709d8728c7f3094bb2813ffb7fa5108",
+  "errors.csv": "cf4d8d75920e4585e6bc207012368b0ffe0b5992a1f19a3bb81ebbbf36a0c68c",
+  "poor.csv": "5e47c7de2d4cd667c5a1ce7cb1fb7f6c49437c425adf7487e67ba7f239fb39df",
+  "gradient.csv": "ef87aa2cc2bcdf44e4b65712fa1770ad7520e8b353f0271c8ae7d96205de25c6",
+  "grade_errors.csv": "da2043b54a0049a40609272a4db2522b2c60daaa50aa7f130ad9e81d3985b81a",
+  "gates.json": "d3f30396dc7a5a3a937f4f8811291890346d639c7c22eb68baf503bc491daee8",
+  "eligibility.csv": "c13a7142b64d1e010ffda2d46c506691f0c48c0223342928379dc4a4463ad84f"
+}
