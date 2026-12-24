@@ -60,3 +60,41 @@ and exceeds the rounding radius. The 100 m flag identifies large vertical
 offsets for review. Neither establishes a move or a bad elevation. Keep
 shorter shifts and incomplete histories visible. These flags restrict
 validation, never erase inventory rows. Buffer status takes precedence.
+
+## Daily audit revision 1
+
+Use each product at its native label and location. Keep raw bytes private.
+Retain a normalized nullable daily table per source and station, with
+separate GHCN-Daily files per linked ID. Only compare summaries on explicit
+masks. Cross-product dates are label intersections, not synchronous events.
+
+* GHCN-Daily PRCP, TMIN and TMAX are tenths of mm and °C. Mask -9999,
+  nonblank Q flags, PRCP partial accumulations A/B/C/E, ambiguous H/I,
+  presumed-zero P and lagged-temperature L. Preserve T traces as reported
+  numeric values plus a flag. Keep hourly-derived temperature H identifiable.
+  Report both quality-screened series coverage and joint coverage on dates
+  with a linked history for that specific ID.
+* Daymet V4 R1 uses dayl seconds times daylight srad W/m² divided by
+  1,000,000. Preserve vp Pa. Use the reported elevation and projected
+  query point. No off-grid nearest-land replacement.
+* gridMET uses automatic NetCDF scale and offset, subtract 273.15 from
+  kelvin, multiply daily mean shortwave W/m² by 0.0864. Keep both RH
+  extrema in %. Track nonpermanent values separately and exclude them
+  from strict counts when the file declares a cutoff. Missing vintage
+  flags are unknown. No reconstruction of dew point.
+* PRISM Daily uses SI, direct tdmean, horizontal soltotal and hPa × 100
+  for deficit extrema. Pin release inventories and the actual CSV bytes.
+  Keep each field's raw spatial support. Audit archived normals input
+  lists separately by month and network-qualified identifier.
+* Exclude negative amounts, energy and pressures, out-of-domain RH,
+  and both members of inverted endpoint pairs. Report losses, preserve
+  raw values, allow physically plausible extremes. No inferred humidity
+  consistency. Monthly statistics use complete source months and report
+  eligible years. Keep wet counts, lag denominators and transitions on
+  consecutive eligible days. Compare only development summaries. Reserve
+  calibration and evaluation weather from discrepancy analyses.
+
+Point coverage also includes daily mean dew point (ADPT ÷ 10 °C),
+RH minimum, maximum and average (%), AWND ÷ 10 m/s and TSUN minutes
+(0–1,440). The last two measure mean speed and sunshine duration.
+Neither can support a wind rose or horizontal radiation target.
