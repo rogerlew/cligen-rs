@@ -1,6 +1,10 @@
 # Protect main and qualify citable CLIGEN releases
 
-Status: `IN PROGRESS`
+Status: `EXECUTED-COMPLETE`
+
+[Release evidence](artifacts/execution.md) covers [v6.0.0](../../../release/DOIS.md).
+The operator authorized private scheduling with activation deferred until
+host isolation is demonstrated. Hosted CI and builds cover the release.
 
 Date: 2026-12-23
 
@@ -22,7 +26,7 @@ The [ExecPlan](../../exec-plans/20261223-ci-zenodo-governance.md) separates
 these operations so a hosted CI rollout can proceed independently of a DOI,
 a runner allocation or an award determination.
 
-The intended implementation includes protected `main`, CI, native qualification,
+The implementation includes protected `main`, CI, native qualification,
 executable JSON sidecars, an offline source bundle, citation, contributor and
 conduct guidance, software management and a release record. Exclude changes
 to model behavior, generation defaults, data distribution contracts, existing
@@ -59,8 +63,9 @@ migration, deployment or blanket adoption of Forest workflows.
   current GitHub Actions results with zero approvals for the sole maintainer.
 - **Separate scheduling.** The operator authorized a private runner repository
   and gated activation. Verify disposable machines before registration.
-- **Source first.** Only the generator qualifies for optional binary assets.
-  Verify the archive and approved release identity before distribution.
+- **Source first.** The operator approved publishing the final PR #2 merge
+  with verified generator binaries for Linux x64, Windows x64 and
+  Apple Silicon after native and offline qualification and archive review.
 
 ## Plan
 
@@ -83,20 +88,13 @@ study requires its own preflight before data processing.
 
 ## Execution & dispatch
 
-The integrator owns changes in `/workdir/cligen-rs`. This scaffold starts on
-`main` at `3d0980e` with local commits only. Reviewers inspect without writes.
-For bootstrap, explicitly dispatch the integrator from current `origin/main`
-in this repository to push only `origin/ci/bootstrap` and open a PR targeting
-`main`. Carry this approved scaffold into that PR if absent upstream. Use
-the local tip if it consists solely of scaffold commits atop the current
-base, otherwise apply just those commits in order to the named topic branch.
-After merge reconcile local main with the merged history, preserving any
-unpublished work. No branch switch or remote write during scaffolding.
-Merge the branch guidance with CI before enforcement. Subsequent dispatches
-must name the repository, current `origin/main` base and specific topic push
-target, with integration via PR. The GitHub admin owns protection, the
-host owner controls runner isolation, the PI and university own award
-decisions and the release operator alone authorizes publication.
+The integrator worked in `/workdir/cligen-rs` from `3d0980e`. The
+scaffold and CI bootstrap went through PR #1 from `ci/bootstrap`.
+PR #2 from `release/6.0.0` qualified the software. The evidence dispatch
+from `origin/main` at `92f7df1` targets `origin/docs/6.0.0-record` via
+a documentation PR to `main`. The release tag stays on PR #2's merge.
+See the [execution record](artifacts/execution.md) for gate and review
+results. Future dispatches follow [AGENTS.md](../../../AGENTS.md).
 
 ## Gates
 
@@ -107,20 +105,22 @@ and `cargo crap --workspace --lcov target/lcov.info --exclude 'tests/**' --fail-
 Keep the CRAP 30 limit. Require the ExecPlan's live checks and release
 rehearsals for their respective stages. Preserve faithful CLI byte parity.
 
-## Exit criteria
+## Disposition
 
-Keep this scaffold open. Completion requires evidence of enforced PR checks,
-verified CLIGEN runner isolation and routing, published project guidance,
-qualified source and sidecars, a verified version DOI and reconciled records
-for all approved assets. A decision to defer sharing or publication requires
-an explicit scope disposition. Record `EXECUTED-HOLD-RUNNERS` for unavailable
-isolation or scope, `EXECUTED-HOLD-RIGHTS` for unresolved distribution terms
-or `EXECUTED-HOLD-ARCHIVE` for an unverified deposit if execution reaches
-that boundary. Continue independent milestones and name the first recovery
-step in the evidence.
+Strict PR checks blocked a failing revision and admitted the corrected
+one. All six builds passed, Zenodo archived the verified source and
+fresh downloads passed native checks on all three platforms. The
+[release record](../../../release/records/v6.0.0.json) pins the artifacts.
+
+The operator explicitly limited shared-hardware work to the private
+repository and disabled route. Activation remains a separate
+[roadmap item](../../ROADMAP.md#active-queue). Require a host-owner
+demonstration of disposable VM isolation and cleanup before enabling it.
+No shared hardware was used for qualification.
 
 ## Artifacts
 
 - [Inventory and reproducible readback](artifacts/inventory.md)
 - [Executable sidecar and wepppy compatibility review](artifacts/sidecars.md)
 - [Independent review and local gates](artifacts/review.md)
+- [Implementation, qualification and publication](artifacts/execution.md)

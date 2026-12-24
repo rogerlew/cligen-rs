@@ -16,11 +16,9 @@ axes. A revision of one does not imply a revision of another.
 
 ## Active queue
 
-**Development and release infrastructure, 2026-12-23.** The
-[CI and Zenodo package](work-packages/20261223-ci-zenodo-governance/package.md)
-targets cligen-rs 6.0.0 and is scaffolded for operator review. It covers
-protected PRs, isolated CLIGEN runners on shared hardware,
-source archiving, citation, grant review and executable JSON sidecars.
+**Dedicated CLIGEN runners.** Keep activation off until the host owner
+demonstrates disposable VM isolation and single-job cleanup on the shared
+machines. Follow the [routing plan](exec-plans/20261223-ci-zenodo-governance.md#2-protect-main-and-qualify-trusted-execution).
 The [consumer review](work-packages/20261223-ci-zenodo-governance/artifacts/sidecars.md)
 leaves wepppy integration and production selection deferred.
 
