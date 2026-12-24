@@ -20,8 +20,19 @@
     "excess_frequency": 0.025929193874914193,
     "negative_tail": 124,
     "net": -1.0281722963127624,
+    "observed_stationary_minus_empirical": 0.00010273603508917893,
     "occurrence_term": -1.0562159131996953,
-    "tail_size": 127
+    "tail_size": 127,
+    "wet_after_dry": {
+      "bias": 0.005798956858706031,
+      "blocks_above_point": 32,
+      "frequency_term": 0.005296069492604459
+    },
+    "wet_after_wet": {
+      "bias": 0.06700247336605744,
+      "blocks_above_point": 42,
+      "frequency_term": 0.020530388347220558
+    }
   },
   "positive": {
     "at_least_10pct": {
@@ -44,7 +55,18 @@
     "excess_frequency": 0.008756898673711731,
     "negative_tail": 113,
     "net": -0.23990131228769748,
+    "observed_stationary_minus_empirical": 0.00011710517244805323,
     "occurrence_term": -0.29400586467111894,
-    "tail_size": 130
+    "tail_size": 130,
+    "wet_after_dry": {
+      "bias": -0.004579249116006938,
+      "blocks_above_point": 9,
+      "frequency_term": -0.004435796336517482
+    },
+    "wet_after_wet": {
+      "bias": 0.034803358424225606,
+      "blocks_above_point": 40,
+      "frequency_term": 0.01307558983778116
+    }
   }
 }

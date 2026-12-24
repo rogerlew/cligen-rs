@@ -3,7 +3,7 @@
 import json
 
 import numpy as np
-from constraint import load, matched, variants
+from constraint import frequency, load, matched, variants
 
 
 def diagnose(b, d, obs):
@@ -20,6 +20,25 @@ def diagnose(b, d, obs):
     def block(x):
         return x.groupby(level="block").mean().mean()
 
+    # Change one transition at a time, averaging the two possible orders.
+    point_q = frequency(obs.ww, obs.wd)
+    wet_first = frequency(b.ww, obs.wd)
+    dry_first = frequency(obs.ww, b.wd)
+    persistence = ((wet_first - point_q) + (q - dry_first)) / 2
+    onset = ((dry_first - point_q) + (q - wet_first)) / 2
+    residual = point_q - obs.wet
+    np.testing.assert_allclose(
+        persistence + onset + residual, q - obs.wet, atol=1e-14, rtol=0
+    )
+
+    def transition(delta, contribution):
+        by_block = delta.groupby(level="block").mean()
+        return {
+            "bias": by_block.mean(),
+            "blocks_above_point": int(by_block.gt(0).sum()),
+            "frequency_term": block(contribution),
+        }
+
     def group(mask):
         assert mask.sum() >= 10
         return {
@@ -35,6 +54,9 @@ def diagnose(b, d, obs):
         "depth_term": block(depth),
         "occurrence_term": block(occurrence),
         "net": block(error),
+        "wet_after_wet": transition(b.ww - obs.ww, persistence),
+        "wet_after_dry": transition(b.wd - obs.wd, onset),
+        "observed_stationary_minus_empirical": block(residual),
         "excess_frequency": block(q - obs.wet),
         "negative_tail": int((high & error.lt(0)).sum()),
         "tail_size": int(high.sum()),
