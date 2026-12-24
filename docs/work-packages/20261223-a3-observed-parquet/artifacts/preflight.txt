@@ -1,7 +1,8 @@
-gridmet_2020-2020.parquet axis / observed / masked 366 366 0
-daymet_2021-2021.parquet axis / observed / masked 365 365 0
+gridmet_2020-2020.parquet Snappy, axis / observed / masked 366 366 0 sub-0.05 mm wet days 0
+Scalar estimate differs by >= 0.1 C, all / wet 209 66
+daymet_2021-2021.parquet Snappy, axis / observed / masked 365 365 0 sub-0.05 mm wet days 0
 Ordered days / TD above Tmin / TD above Tmax 365 12 0
-daymet_observed_1063_1980-2025.parquet axis / observed / masked 16802 16790 12
+daymet_observed_1063_1980-2025.parquet Snappy, axis / observed / masked 16802 16790 12 sub-0.05 mm wet days 31
 Excluded December 31 from observed counts 1980 1984 1988 1992 1996 2000 2004 2008 2012 2016 2020 2024
 Reject 1980-01-17 Tmin > Tmax -3.9300566321459947 -4.127272193043931
 Reject 1980-01-27 Tmin > Tmax -5.47395426854573 -5.7952473441108845
@@ -14,6 +15,11 @@ Ordered days / TD above Tmin / TD above Tmax 16795 722 0
 Daymet TD -5 C RHmin / RHmax (%) 34.2351079776 68.9103829567
 Daymet TD +2 C RHmin / RHmax (%) 57.4091313056 100.0000000000
 Daymet VP 500 Pa RHmin / RHmax (%) 40.6551747950 81.8330605565
+PRISM 0 to 30 C, endpoint mean / midday actual Pa 5E+2 -225.9348111493
+50% RH at -0.01 C liquid / phase pressure Pa 305.2773516011 305.3233692410
+50% RH at 0 C liquid / phase pressure Pa 305.5000000000 305.5750000000
+50% RH at 0.01 C liquid / phase pressure Pa 305.7227919985 305.7227919985
+50% RH at -10 C liquid / phase pressure Pa 142.7137836547 129.9362373140
 pair Tmin Tmax min max T_hour -> RH (%) or VPD (Pa), actual pressure (Pa)
 RH 0 10 30 90 -1 -> 90.0000000000 511.0791266520
 RH 0 10 30 90 0 -> 90.0000000000 549.9000000000

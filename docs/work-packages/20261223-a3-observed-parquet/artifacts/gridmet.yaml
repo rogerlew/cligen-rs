@@ -4,6 +4,7 @@ mode: observed
 generation_profile: observed_parquet_v1
 simulation: {begin_year: 2020, years: 1, interpolation: fourier}
 observed:
+  location: station
   parquet: gridmet_2020-2020.parquet
   source: gridmet
   calendar: gregorian_v1
@@ -13,6 +14,7 @@ observed:
     precip_mm: "pr(mm/day)"
     tmin_c: "tmmn(degc)"
     tmax_c: "tmmx(degc)"
+    tdew_c: "tdew(degc)"
     rhmin_pct: "rmin(%)"
     rhmax_pct: "rmax(%)"
     solar_langley_day: "srad(l/day)"

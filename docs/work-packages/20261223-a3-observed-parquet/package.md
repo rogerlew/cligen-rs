@@ -3,7 +3,7 @@
 Status: `SCAFFOLDED` · Date: 2026-12-23 · Evidence mode: Mixed
 (design review and offline fixture preflight only)
 
-[Flow contract](../../observed-weather-flow.md) · [Specification](../../specifications/SPEC-OBSERVED-PARQUET.md) · [Living ExecPlan](../../exec-plans/20261223-a3-observed-parquet.md) · [Design evidence](artifacts/review.md)
+[Flow contract](../../observed-weather-flow.md) · [Specification](../../specifications/SPEC-OBSERVED-PARQUET.md) · [Living ExecPlan](../../exec-plans/20261223-a3-observed-parquet.md) · [Design evidence](artifacts/review.md) · [Interface review](artifacts/interfaces.md)
 
 ## Objective
 
@@ -34,21 +34,25 @@ reporting. No scientific promotion follows from file interoperability.
 ## Plan
 
 1. **Freeze fixtures before code.** Use [gridMET](artifacts/gridmet.yaml),
-   [Daymet](artifacts/daymet.yaml) and [PRISM](artifacts/prism.yaml)
+   [Daymet](artifacts/daymet.yaml) and both PRISM layouts
+   ([metric](artifacts/prism.yaml), [converted](artifacts/prism-wepppy.yaml))
    as proposed runspecs. Create small offline Parquet fixtures, hashes,
    expected normalized rows, humidity reference vectors and rejection
    fixtures. Include a real archived schema and an independent reader.
    Freeze updated runspec, profile, provenance, mapped-input and v2
    output contracts and field manifest. Keep v1 artifacts immutable.
 2. **Resolve input.** Add typed role bindings, explicit units and a
-   date-aware observed cursor. Check schema and semantic resolver agree.
+   date-aware observed cursor. Enable the pinned parquet crate's `snap`
+   feature and update the lockfile. Exercise Rust readback on the
+   original Snappy layouts without a Python re-encoding step. Check
+   agreement between schema and semantic resolver.
    Reject mixed sources, unknown mappings and invalid data before RNG
    initialization or output creation.
 3. **Generate and publish.** Feed the existing observed storm seam,
    retain mapped f64 values, calculate humidity once, and produce
-   `.cli.parquet` v2 and text with shared provenance. Cover quality,
-   staging, overwrite and failure cleanup. Keep unmapped generation
-   and the legacy route unchanged.
+   `.cli.parquet` v2 and text with shared provenance. Cover quality
+   envelope 3 with metrics 3, staging, overwrite and failure cleanup.
+   Keep unmapped generation and the legacy route unchanged.
 4. **Verify the boundary.** Run the CLI and independent readback.
    Reconstruct H4 and linear VPD at hourly test temperatures using only v2.
    Report first differences, source retention and text rounding, masks,
@@ -104,23 +108,39 @@ cargo crap --workspace --lcov target/lcov.info --exclude 'tests/**' --fail-above
   sentinel/EOF behavior, v1 Parquet, station parameter identity, profile
   defaults and prior provenance vectors. Never regenerate old goldens
   to clear a failure.
+- Preserve `RunInputs` and the PRN caller surface. Reject A3 through
+  `generate_climate_v1`. Use a distinct resolved input variant and v2
+  typed output. Verify the Parquet echo, exact span and default-enabled
+  quality report with a v2 provenance payload.
 - Test `.prn.parquet` and ordinary `.parquet`, renamed/reordered
   physical columns, pandas timestamps, supplemental columns and
   explicit unit conversions. Equivalent inputs produce equal normalized
   weather. Distinct mappings and bytes retain distinct lineage.
 - Prove exact canonical source retention, including sub-PRN wet amounts,
   dry days and unchanged supplied Daymet TD with conflicting unused VP.
+  Exercise a separately mapped scalar with RH and VPD. Vary the scalar
+  alone and verify unchanged hourly reconstruction. Check liquid and
+  ice pressure on both sides of freezing. Use a dry PRISM day whose
+  endpoint pressures are valid but midpoint pressure is negative.
+  Validate actual pressure only for invoked phase hours.
   Test derived Daymet RH against constant VP, saturation counts, cold
   dry air, equal temperatures and exact gridMET RH retention. Verify
   PRISM hPa conversion, midpoint VPD subtraction and rejection of
   nonpositive hourly vapor pressure. Reject incomplete or mixed pairs.
   Require agreement to the published precision of the independent [vectors](artifacts/preflight.txt).
-- Read output with arrow-rs and a second implementation. Check schema,
-  dates, masks, projection, conditioning, humidity reconstruction and
+- Read v2 alone with arrow-rs and an independent reader in an empty
+  directory. Verify the four monthly arrays, positional flags, generator
+  version and resolved span. Exercise both donor geometry and a distinct
+  target. Changing only target geometry must change identity and the
+  effective header while preserving generator draws.
+- Include 0.02 mm with positive storm duration, typed wet count 1 and
+  text wet count 0 on that day. Reject numeric field overflow even with
+  quality disabled. Check schema, dates, masks, projection,
+  conditioning, humidity reconstruction and
   lineage. Changing humidity alone must leave generated storm fields
   and RNG state unchanged. Check invalid paths, collisions, bad columns,
-  nonfinite values and interrupted writes leave no new final artifacts
-  or damage to previous ones.
+  nonfinite values and handled late publication failures leave no new
+  final artifacts or damage to previous ones. Document crash recovery.
 
 ## Exit criteria and artifacts
 

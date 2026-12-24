@@ -1,6 +1,6 @@
 # SPEC-OBSERVED-PARQUET — Mapped daily weather and humidity
 
-**Proposed revision 2 · A3 · 2026-12-23** · [Flow and examples](../observed-weather-flow.md) · [Work package](../work-packages/20261223-a3-observed-parquet/package.md)
+**Proposed revision 3 · A3 · 2026-12-23** · [Flow and examples](../observed-weather-flow.md) · [Work package](../work-packages/20261223-a3-observed-parquet/package.md)
 
 This is the prospective extension contract. No new identifier is accepted
 by the current runtime. [ADR-0001](../decisions/0001-source-code-authority-port.md)
@@ -21,8 +21,8 @@ pass, implicit source priority or weather download belongs in the reader.
 - Extend `cligen_runspec: 1` with the opt-in profile `observed_parquet_v1`
   in `mode: observed`. Require exactly one of the unchanged `observed.prn`
   or the new `observed.parquet`. Only the latter uses this profile and
-  requires the four sibling keys `source`, `calendar`, `humidity` and
-  `columns`. Reject combinations with other modes, legacy PRN, implicit
+  requires `source`, `calendar`, `location`, `humidity` and `columns`.
+  Reject combinations with other modes, legacy PRN, implicit
   profile selection, missing or duplicate keys and unknown fields.
 - `observed.parquet` is a nonempty lexical path ending in `.parquet`.
   Prefer `.prn.parquet`. Ordinary wepppy names work without copying.
@@ -34,9 +34,20 @@ pass, implicit source priority or weather download belongs in the reader.
 - The input identity is `org.openwepp.cligen.observed.parquet/1`,
   comprising Parquet bytes **and** the resolved mapping. Do not require
   custom producer metadata, pandas or a particular physical column order.
+  Read uncompressed, Snappy and Zstd columns directly. Report unsupported
+  codecs with the affected column. Keep the existing Zstd output policy.
   `source` is a nonempty product identifier for provenance, e.g.
   `gridmet`, `daymet`, `prism_observed`. The selected method and mappings
   determine computation, independently of that label.
+- Declare `observed.location: station` to use the selected station
+  geometry, or provide the complete target
+  `{latitude_deg: 39.13545, longitude_deg: -120.21865, elevation_m: 2057.4}`
+  (illustrative). Use finite WGS84 degrees north/east in [−90,90] and
+  [−180,180] and elevation in metres. This chooses WEPP forcing geometry.
+  The selected station still supplies generator parameters, station ID,
+  record length and monthly normals. A target never mutates the donor or
+  changes storm draws. Record both locations and the choice in provenance.
+  Do not infer a site from an archive filename.
 
 ## Column bindings
 
@@ -59,8 +70,8 @@ unmapped columns including alternate humidity values and auxiliary dates.
 | `wind_velocity_m_s` | m/s | — |
 | `wind_direction_deg` | degree clockwise from north | — |
 
-Require date, precipitation, Tmin, Tmax and exactly the method-specific
-roles below on **every** day, dry days included. Solar is optional. Wind
+Require date, precipitation, Tmin, Tmax and the selected humidity roles
+on **every** day, dry days included. Solar is optional. Wind
 speed and direction are optional together. Omission explicitly retains
 the generated variable across the series. A mapped null never requests
 generation. Accept scalar Float32, Float64 and exactly f64-representable
@@ -126,11 +137,19 @@ TD(e) = 237.3 L(e) / (17.3 - L(e))
 Use pinned libm. Require T > −237.3 °C for E, positive pressure for TD,
 L < 17.3 and finite intermediates and results. Define a = Tmin,
 b = Tmax and m = (a + b)/2. The scalar `tdew_c` in the v1 prefix remains
-available for text projection and existing melt physics.
+available for text projection, melt and evapotranspiration (ET).
+
+With RH or VPD pairs, an **optional** `tdew_c` mapping supplies that
+scalar independently. Preserve it exactly after unit conversion. It
+never enters either hourly interpolation. If omitted, derive the scalar
+as specified below. A mapped null is an error. With the single-variable
+methods bind exactly one of TD or VP. Record scalar origin in provenance
+as `mapped_td`, `daily_vp`, `rh_midpoint` or `vpd_endpoint_mean`.
+Compare phase rules on the same climate with identical scalar inputs.
 
 **[gridMET](https://www.climatologylab.org/gridmet.html).** Preserve
-0 < RHmin ≤ RHmax ≤ 100 after unit conversion. Use
-TD(E(m) × (RHmin + RHmax)/200) for the scalar.
+0 < RHmin ≤ RHmax ≤ 100 after unit conversion. Without a mapped
+scalar use TD(E(m) × (RHmin + RHmax)/200).
 
 **[Daymet](https://daymet.ornl.gov/single-pixel-tool-guide).** Prefer
 wepppy's supplied daily dew point. Preserve it exactly in `tdew_c`
@@ -155,9 +174,13 @@ generally gives varying hourly vapor pressure.
 
 **[PRISM observed](https://prism.nacse.org/documents/PRISM_datasets.pdf).**
 Preserve 0 ≤ VPDmin ≤ VPDmax, converting hPa to Pa once. Do not
-convert the pair to RH. For the scalar use TD(E(m) − (VPDmin + VPDmax)/2).
-Reject nonpositive pressure at the scalar conversion. The hourly
-consumer independently checks the actual temperatures it uses.
+convert the pair to RH. Prefer mapping the supplied daily mean
+dew point for the scalar. When omitted, estimate a representative
+scalar from endpoint pressures, TD(((E(a) − VPDmin) + (E(b) − VPDmax))/2).
+Require positive endpoint pressures for this estimate. This convention
+preserves constant vapor pressure at the endpoints. Interpolating
+deficits at m can instead yield negative pressure on a dry day. Only
+the hourly consumer knows which temperatures the phase solver uses.
 
 ## Generation and artifact contract
 
@@ -191,25 +214,68 @@ contradictory representations. Method and profile are constant per file.
 Keep v1 date, identity, Arrow metadata, row group and staging rules.
 Declare version 2 in footer and Arrow schema. Reject unknown versions.
 
+### Standalone climate header
+
+Include `cligen.climate_header` in the v2 Parquet footer as a compact
+JSON object. Serialize the [owned pre-format header](../../crates/cligen/src/output.rs)
+once, using the following fields in declaration order. Preserve f32
+values by exact widening, integer fields as JSON integers and strings
+verbatim. Apply only the explicit geometry and span choices below.
+
+| Fields | Authority |
+|---|---|
+| `version`, `isim`, `itemp`, `igcode`, `station_id` | CLIGEN version and parametric mode, station wind/ET flag and donor ID |
+| `latitude_deg`, `longitude_deg`, `elevation_m` | Effective forcing location as f64, using the existing converted header values for `station` |
+| `observed_years`, `begin_year`, `simulated_years` | Donor record length, first input year and resolved input year count |
+| `burn`, `interpolation`, `command_echo` | Resolved run |
+| `monthly_tmax_c`, `monthly_tmin_c`, `monthly_solar_langley_per_day`, `monthly_precip_mm` | Four January–December arrays of 12 values from the donor header |
+
+Forest consumes `version` as `datver`. Translate mode flags **by
+position**. CLIGEN `(isim, itemp, igcode) = (1, 0, igcode)` becomes
+Forest `(itemp, ibrkpt, iwind) = (1, 0, igcode)`. Preserve the donor's
+ET convention (0 Penman, 1 Priestley–Taylor) even when wind is mapped.
+Check header location, station identity and span against provenance and
+daily dates. Reject absent or inconsistent metadata. No text, station,
+runspec or sidecar file is needed by the climate reader. Pass daily
+fields in v1 units to the existing Forest parametric adapter once.
+Keep its duration, peak and unit conversion rules.
+
+### Text and quality
+
 The text companion uses the frozen 13 columns, projecting the assembled
 values through the existing f32 formatting boundary. Use scalar `tdew_c`.
-Append `--generation-profile observed-parquet-v1` to the command echo.
-Never silently substitute text or v1 for humidity-aware output.
+Use the effective header with existing coordinate format and integer
+elevation (nearest metre, ties away from zero). For the default echo
+replace PRN's `-O` token with `--observed-parquet=<lexical path>`.
+Always append `--generation-profile observed-parquet-v1` including on
+custom echoes. Reject numeric field overflow before publication even
+with quality disabled. Never substitute text or v1 for v2.
 
 Extend [provenance](SPEC-PROVENANCE.md) to version 2 for this profile
 only. Bind the exact input hash and schema, lexical path, source,
-calendar, input conversion, output method, normalized role/name/unit triples in the table
-order and generated-field choices into effective runspec identity. Retain
+calendar, location choice, input conversion, scalar origin, output
+method, normalized role/name/unit triples in the table order and
+generated-field choices into effective runspec identity. Retain
 station and generator lineage, RNG scheme and burn, QC, actual dates,
 mask counts, mixed numeric origin and artifact versions. Keep text
-hash and embedded Parquet provenance rules. Propagate the same identity
-into enabled quality reports and identify text rounding in diagnostics.
-Stage and validate before publication. On handled failure remove staging
-files and preserve prior destinations.
+hash and embedded Parquet provenance rules. Include typed and text
+positive precipitation counts in the projection diagnostics. Retain
+positive typed amounts and storm durations when text rounds to zero.
+
+For enabled A3 quality reports use `quality_report_schema_version: 3`
+with provenance 2, keeping [metrics version 3](SPEC-QUALITY-REPORT.md)
+on the text projection. Preserve older envelopes and post-hoc behavior.
+Stage and validate the complete requested set before publication.
+On handled failure remove staging files and restore prior destinations.
+Multiple renames do not guarantee crash atomicity.
 
 ## Hourly reconstruction in wepp-forest-rs
 
-Use WEPP's existing hourly air temperature T_h in °C. Define a common
+Evaluate only when the existing winter routine calls hourly
+Harder–Pomeroy on positive incoming water. Use its final phase air
+temperature T_h in °C after the small-range averaging and first-hours
+smoothing in `src/continuous/winter.rs`. Promote that temperature to
+f64 and use the daily typed a and b for interpolation. Define a common
 position f = (T_h − a)/(b − a) bounded to [0,1]. If a = b use f = 0.5
 as an explicit midpoint convention. If the hourly clock smooths T_h
 outside the daily range, bound only f and use the actual T_h in E.
@@ -237,9 +303,10 @@ times of occurrence. Interpolating endpoint RH yields a different e_h.
 Reject nonfinite or nonpositive e_h with date, hour and forcing values.
 Never substitute a different humidity method or invented dry-air floor.
 
-For either method, feed RH_h to the phase psychrometrics or supply
-TD(e_h) to its dew-point interface. Preserve saturation handling. The
-first experiment changes only humidity for hourly Harder–Pomeroy.
-Keep scalar TD for melt and the existing RST logic. No calibration,
+Pass TD(e_h) to the existing phase solver. Its liquid-water RH
+ratio, saturation cap and use of ice saturation at T_h ≤ 0 °C stay
+intact. Direct substitution of e_h into vapor density would change
+cold-weather physics. Keep the scalar TD for melt and ET. RST never
+evaluates hourly humidity. No calibration,
 precipitation multiplier or snow setting belongs to this profile.
 WEPP support requires its own explicit selection and paired verification.

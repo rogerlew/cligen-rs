@@ -4,6 +4,7 @@ mode: observed
 generation_profile: observed_parquet_v1
 simulation: {begin_year: 2021, years: 1, interpolation: fourier}
 observed:
+  location: station
   parquet: daymet_2021-2021.parquet
   source: daymet
   calendar: wepppy_daymet_padded_v1

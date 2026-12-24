@@ -1,0 +1,23 @@
+# Verified post-df_to_prn units, with gridMET wind.
+cligen_runspec: 1
+station: {par: station.par}
+mode: observed
+generation_profile: observed_parquet_v1
+simulation: {begin_year: 2021, years: 1, interpolation: fourier}
+observed:
+  location: station
+  parquet: prism_2021-2021.parquet
+  source: prism_observed
+  calendar: gregorian_v1
+  humidity: linear_vpd_v1
+  columns:
+    date: date
+    precip_mm: {column: "ppt(mm)", unit: hundredth_inch}
+    tmin_c: {column: "tmin(degc)", unit: degF}
+    tmax_c: {column: "tmax(degc)", unit: degF}
+    tdew_c: "tdmean(degc)"
+    wind_velocity_m_s: "vs(m/s)"
+    wind_direction_deg: "th(DegreesClockwisefromnorth)"
+    vpdmin_pa: {column: "vpdmin(hPa)", unit: hPa}
+    vpdmax_pa: {column: "vpdmax(hPa)", unit: hPa}
+output: {cli: prism.cli, parquet: prism.cli.parquet}

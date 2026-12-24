@@ -1,9 +1,11 @@
+# Synthetic metric series, before PRN conversion.
 cligen_runspec: 1
 station: {par: station.par}
 mode: observed
 generation_profile: observed_parquet_v1
 simulation: {begin_year: 2021, years: 1, interpolation: fourier}
 observed:
+  location: station
   parquet: prism.prn.parquet
   source: prism_observed
   calendar: gregorian_v1

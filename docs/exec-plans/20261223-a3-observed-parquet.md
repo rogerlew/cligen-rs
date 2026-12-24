@@ -15,6 +15,8 @@ The present dispatch covers design and scaffolding only.
   archive preflight, independent numerical vectors and baseline gates.
 - [x] 2026-12-23 17:06 PST — corrected the v2 contract to daily RH
   or VPD pairs and verified the two interpolation paths independently.
+- [x] 2026-12-23 17:13 PST — reviewed cross-repository interfaces,
+  preserved scalar TD and required self-contained forcing metadata.
 - [ ] Freeze implementation fixtures and machine schemas.
 - [ ] Implement input resolution and the observed generation seam.
 - [ ] Publish v2, verify readback, record review and disposition.
@@ -101,6 +103,11 @@ assert all(t[k].null_count == t.num_rows for k in ("vpdmin_pa", "vpdmax_pa"))' "
 
 ## Validation and Acceptance
 
+Repeat the reader check with only the v2 file in a fresh directory.
+Check `cligen.climate_header` against the donor and a distinct target.
+Include Snappy input support in Cargo and a quality envelope 3 test
+before treating the CLI example as complete.
+
 Require all [package gates](../work-packages/20261223-a3-observed-parquet/package.md#gates)
 including the independent numeric and calendar fixtures, paired typed
 and text checks, 12 golden replays and coverage gates for production
@@ -122,7 +129,7 @@ Keep external archives outside the repository and pin fixture hashes.
 
 ## Interfaces and Dependencies
 
-Use the existing Arrow/Parquet and pinned math dependencies. No PyO3,
+Enable Snappy in the existing Parquet dependency. Retain pinned math. No PyO3,
 live climate service or downstream build is required. The YAML and
 climate schema revisions are independent of the station model.
 
@@ -132,3 +139,7 @@ producer-authoritative Daymet TD and the observed input boundary.
 Revision 2, 2026-12-23 — operator clarified the output quantities.
 Use RH extrema for H4 and VPD extrema for the deficit path. Keep
 daily dew point for scalar consumers only.
+
+Revision 3, 2026-12-23 — [interface review](../work-packages/20261223-a3-observed-parquet/artifacts/interfaces.md)
+added the standalone header, independent scalar TD binding, converted
+PRISM example and compatibility checks.

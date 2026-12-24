@@ -22,7 +22,15 @@ def example(name):
 
 def check(path, spec, digest, first, last, expected, reversed_count=0):
     assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
-    table = pq.ParquetFile(path).read()
+    file = pq.ParquetFile(path)
+    metadata = file.metadata
+    codecs = {
+        metadata.row_group(i).column(j).compression
+        for i in range(metadata.num_row_groups)
+        for j in range(metadata.num_columns)
+    }
+    assert codecs == {"SNAPPY"}
+    table = file.read()
     bindings = spec["columns"]
     assert len(set(bindings.values())) == len(bindings)
     dates = table[bindings["date"]]
@@ -46,7 +54,14 @@ def check(path, spec, digest, first, last, expected, reversed_count=0):
             field = table[name]
             assert field.type == pa.float64() and not field.null_count
             assert all(math.isfinite(x) for x in field.to_pylist())
-    print(path.name, "axis / observed / masked", *expected)
+    small = sum(0 < x < 0.05 for x in table[bindings["precip_mm"]].to_pylist())
+    print(
+        path.name,
+        "Snappy, axis / observed / masked",
+        *expected,
+        "sub-0.05 mm wet days",
+        small,
+    )
     if masked:
         print("Excluded December 31 from observed counts", *masked)
 
@@ -70,6 +85,20 @@ def check(path, spec, digest, first, last, expected, reversed_count=0):
             table[bindings[key]].to_pylist() for key in ("rhmin_pct", "rhmax_pct")
         )
         assert all(0 < x <= y <= 100 for x, y in zip(low, high, strict=True))
+        # Would the unmapped scalar estimate change forcing for melt and ET?
+        supplied = table[bindings["tdew_c"]].to_pylist()
+        precip = table[bindings["precip_mm"]].to_pylist()
+        changes = []
+        for a, b, x, y, d, p in zip(lo, hi, low, high, supplied, precip, strict=True):
+            mid = (a + b) / 2
+            z = 17.3 * mid / (237.3 + mid) + math.log((x + y) / 200)
+            if abs(d - 237.3 * z / (17.3 - z)) >= 0.1:
+                changes.append(p)
+        print(
+            "Scalar estimate differs by >= 0.1 C, all / wet",
+            len(changes),
+            sum(p > 0 for p in changes),
+        )
 
 
 def es(t):
@@ -99,6 +128,28 @@ def vectors():
         rhmin, rhmax = [min(D(100), 100 * vp / es(D(t))) for t in (b, a)]
         assert 0 < rhmin <= rhmax <= 100
         print("Daymet", name, "RHmin / RHmax (%)", f"{rhmin:.10f}", f"{rhmax:.10f}")
+    # Constant endpoint vapor pressure can still give impossible midday VPD.
+    low, high = es(D(0)) - 500, es(D(30)) - 500
+    scalar_pressure = ((es(D(0)) - low) + (es(D(30)) - high)) / 2
+    assert scalar_pressure == 500
+    midpoint = es(D(15)) - (low + high) / 2
+    assert midpoint < 0
+    print(
+        "PRISM 0 to 30 C, endpoint mean / midday actual Pa",
+        scalar_pressure.normalize(),
+        f"{midpoint:.10f}",
+    )
+    for temp in (D("-0.01"), D(0), D("0.01"), D(-10)):
+        ratio = D("0.5")
+        ice = D("611.15") * (D("22.452") * temp / (D("272.55") + temp)).exp()
+        solver = ratio * (ice if temp <= 0 else es(temp))
+        print(
+            "50% RH at",
+            temp,
+            "C liquid / phase pressure Pa",
+            f"{ratio * es(temp):.10f}",
+            f"{solver:.10f}",
+        )
     print("pair Tmin Tmax min max T_hour -> RH (%) or VPD (Pa), actual pressure (Pa)")
     for kind, a, b, x, y, temps in [
         ("RH", 0, 10, 30, 90, [-1, 0, 5, 10, 11]),
@@ -162,4 +213,12 @@ if __name__ == "__main__":
             "column": f"vpd{k}(hPa)",
             "unit": "hPa",
         }
+    legacy = example("prism-wepppy")["columns"]
+    assert legacy["tdew_c"] == "tdmean(degc)"
+    for key, unit in (
+        ("precip_mm", "hundredth_inch"),
+        ("tmin_c", "degF"),
+        ("tmax_c", "degF"),
+    ):
+        assert legacy[key] == {"column": prism["columns"][key], "unit": unit}
     vectors()

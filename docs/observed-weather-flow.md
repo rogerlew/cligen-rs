@@ -23,6 +23,7 @@ quantity and target unit. The right side names the actual column.
 # Inside observed, in place of the legacy prn key
 parquet: ward.prn.parquet
 source: gridmet
+location: {latitude_deg: 39.13545, longitude_deg: -120.21865, elevation_m: 2057.4}
 calendar: gregorian_v1
 humidity: melodist_h4_v1
 columns:
@@ -34,29 +35,47 @@ columns:
   rhmax_pct: "rmax(%)"
 ```
 
-This minimal example lets CLIGEN supply solar and wind. For a full
-wepppy file map those columns as in the examples below. Unmapped columns,
-including an unused gridMET `tdew(degc)`, have no influence on weather.
+This example chooses Ward Creek as the forcing site and lets CLIGEN
+supply solar and wind. Use `location: station` only when donor geometry
+is intended. One v2 file carries the effective header and daily weather.
+WEPP can read it without locating the donor or parsing text. Select by
+schema. The wepppy report `climate/wepp_cli.parquet` is a separate
+export reconstructed from rounded text.
 
 | Input and complete example | Humidity authority | Interpretation |
 |---|---|---|
 | [gridMET](work-packages/20261223-a3-observed-parquet/artifacts/gridmet.yaml) | RHmin and RHmax, % | Preferred MELODIST H4 candidate. One gridMET archive uses `pr(mm/day)`, another uses `pr(mm)`. Change only the mapping for that field. |
 | [Daymet](work-packages/20261223-a3-observed-parquet/artifacts/daymet.yaml) | Supplied daily dew point in °C | Preserve daily TD. Derive RH extrema from constant daily vapor pressure for H4. A VP mapping is also available. |
-| [PRISM observed](work-packages/20261223-a3-observed-parquet/artifacts/prism.yaml) | VPDmin and VPDmax, hPa mapped to Pa | WEPP interpolates VPD with hourly air temperature and subtracts it from saturation vapor pressure. This is separate from station localization using PRISM normals. |
+| [PRISM metric input](work-packages/20261223-a3-observed-parquet/artifacts/prism.yaml) | VPDmin and VPDmax, hPa mapped to Pa | WEPP interpolates VPD with hourly air temperature and subtracts it from saturation vapor pressure. This is separate from station localization using PRISM normals. |
+
+**Separate phase from other water-balance inputs.** In RH and VPD
+runs, map the daily scalar separately with `tdew_c` to preserve the
+producer's melt and ET inputs. The phase solver uses only the pair.
+Omit the scalar binding to request the documented estimate. Use the
+same scalar and weather for both arms of a phase comparison.
 
 **Daymet is producer-authoritative.** Map `tdew_c: "tdew(degc)"` even
 when VP is present. The Blackwood layout needs only this humidity field.
 The inspected archive also has seven reversed Tmin/Tmax rows that
 require producer attention before use. Omit both wind bindings for
-that file so CLIGEN generates wind. To use daily vapor pressure instead, select `humidity: daily_vp_v1`
+that file to generate wind. To use daily vapor pressure instead,
+select `humidity: daily_vp_v1`
 and **replace** the dew-point binding with `vp_pa: "vp(Pa)"`. Neither
 method clips to Tmin or attempts to undo upstream processing. The
 proposed contract caps derived RH at 100% and records saturation counts.
 
-**Units are a producer declaration.** For example, if an archive holds
-already converted PRN units under older headings, the producer can use
-these bindings in place of the three metric ones in the PRISM example.
-cligen-rs never guesses units from a name or value range.
+**Acquisition and prepared weather can differ.** Direct Daymet input
+preserves the mapped solar column. Historical wepppy preparation may
+also limit radiation to the daily potential or join shared gridMET wind.
+For a replay requiring those steps, have the producer supply one prepared
+table and record those transforms. Preserve acquisition files unchanged.
+
+**PRISM units depend on when the file was saved.** Use the
+[wepppy archive example](work-packages/20261223-a3-observed-parquet/artifacts/prism-wepppy.yaml)
+for verified post-`df_to_prn` files with gridMET wind. The inspected
+builder keeps metric column names after converting three values.
+The metric example above is synthetic. Select bindings from producer
+lineage. Omit both wind columns if wind was absent.
 
 ```yaml
 precip_mm: {column: "ppt(mm)", unit: hundredth_inch}
