@@ -23,9 +23,19 @@ from agreement import (
     sha,
     verified,
 )
+from notebook import notebook, revisions
 
 STATIC = Path(__file__).resolve().parent / "static"
-ASSETS = ("states.json", "US-Atlas-LICENSE.txt", "app.js", "atlas.css", "map.js")
+ASSETS = (
+    "states.json",
+    "US-Atlas-LICENSE.txt",
+    "app.js",
+    "atlas.css",
+    "map.js",
+    "daymet.css",
+    "daymet.js",
+    "daymet.json",
+)
 
 
 def route(par):
@@ -50,6 +60,8 @@ def summary():
     grades = read(B4 / "summary.csv")
     assert len(stations) == 2765 and stations.keys() == flags.keys() == grades.keys()
     support = {k: read(AUDIT / (k + "_support.csv")) for k in SOURCES}
+    revision = revisions()
+    assert revision.keys() == stations.keys()
     index = []
     for par, r in sorted(stations.items()):
         g = grades[par]
@@ -57,6 +69,7 @@ def summary():
         name = r["desc"][:40].strip().removesuffix(" " + place).strip()
         item = {
             "key": par,
+            "revision": revision[par],
             "grids": [k for k in SOURCES if support[k][par]["status"] == "sampled"],
             "name": name,
             "state": place,
@@ -123,7 +136,7 @@ def shell(h, base):
     )
 
 
-def main(out, folder=None):
+def main(out, folder=None, packages=None):
     os.umask(0o077)
     data = summary()
     if folder:
@@ -140,6 +153,8 @@ def main(out, folder=None):
         (target / "index.html").write_text(shell(sha(raw), base))
     for asset in ASSETS:
         (out / asset).write_bytes((STATIC / asset).read_bytes())
+    for name, content in notebook(sha(raw), packages).items():
+        (out / name).write_bytes(content)
     (out / ".nojekyll").touch()
 
 
@@ -147,9 +162,10 @@ def args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
     p.add_argument("--local", type=Path, metavar="ARCHIVE_DIRECTORY")
+    p.add_argument("--packages", type=Path)
     return p.parse_args()
 
 
 if __name__ == "__main__":
     a = args()
-    main(a.out, a.local)
+    main(a.out, a.local, a.packages)

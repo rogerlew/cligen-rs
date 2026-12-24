@@ -1007,3 +1007,79 @@ summary {
 .heatwrap button.gE {
   box-shadow: inset 0 0 0 1px #30474350;
 }
+.top {
+  gap: clamp(14px, 2vw, 38px);
+  flex-wrap: wrap;
+}
+nav {
+  flex-wrap: wrap;
+  gap: 0 clamp(13px, 1.7vw, 28px);
+}
+nav a {
+  min-height: 42px;
+}
+.notebook {
+  max-width: 810px;
+  padding: 38px 0 70px;
+  line-height: 1.6;
+}
+.notebook h1 {
+  margin: 6px 0 12px;
+}
+.notebook p {
+  margin: 0 0 16px;
+}
+.notebook h2 {
+  margin: 6px 0 12px;
+  font-size: 1.33rem;
+  line-height: 1.3;
+}
+.notebook .lead {
+  font-size: 1.16rem;
+  color: var(--muted);
+}
+.notebook article {
+  border-top: 1px solid #bccfce;
+  margin-top: 24px;
+  padding-top: 20px;
+  scroll-margin-top: 10px;
+}
+.notebook article > a:first-child {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.notebook .notice {
+  border-left: 4px solid #137366;
+  background: #e5f3f0;
+  padding: 18px;
+  margin: 22px 0;
+}
+.notebook .notice p {
+  margin: 5px 0 0;
+}
+.notebook code {
+  overflow-wrap: anywhere;
+}
+.notebook .scroll {
+  overflow: auto;
+  margin: 12px 0 18px;
+}
+.notebook th,
+.notebook td {
+  padding: 9px 12px;
+  white-space: nowrap;
+}
+@media (max-width: 970px) {
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .top {
+    gap: 0;
+    padding-top: 10px;
+  }
+  .edition {
+    margin-left: auto;
+  }
+}

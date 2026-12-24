@@ -219,13 +219,14 @@ function drawAtlas(topology, select) {
           y,
           grade: info.grade,
           label:
+            info.label ||
             station.name +
-            " · " +
-            key +
-            " · " +
-            info.grade +
-            " · " +
-            denominator(info),
+              " · " +
+              key +
+              " · " +
+              info.grade +
+              " · " +
+              denominator(info),
         };
       });
     group.innerHTML = points

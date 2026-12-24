@@ -5,6 +5,7 @@ from urllib.parse import parse_qsl, urlsplit
 
 from agreement import B4, COLLECTION, FIELDS, PASSES, VERSION, encode, sha
 from build import ASSETS, STATIC, args, shell, summary
+from notebook import notebook
 
 
 def check_local(out, folder, data):
@@ -73,13 +74,20 @@ def check_local(out, folder, data):
     db.close()
 
 
-def check(out, folder):
-    expected = set(ASSETS) | {
-        "index.html",
-        "stations/index.html",
-        "catalog.json",
-        ".nojekyll",
-    }
+def check(out, folder, packages=None):
+    extra = notebook(sha((out / "catalog.json").read_bytes()), packages)
+    for name, content in extra.items():
+        assert (out / name).read_bytes() == content
+    expected = (
+        set(ASSETS)
+        | set(extra)
+        | {
+            "index.html",
+            "stations/index.html",
+            "catalog.json",
+            ".nojekyll",
+        }
+    )
     if folder:
         expected |= {f"private/{i}.json" for i in range(2765)}
     files = set()
@@ -110,7 +118,7 @@ def check(out, folder):
             ("version", VERSION),
             ("station", station["key"]),
         ]
-        for v in PASSES:
+        for v in (*PASSES, "revision"):
             s = station[v]
             assert len(s["cells"]) == len(s["flags"]) == 144
             assert set(s["cells"]) <= set("ABCDFEU")
@@ -137,4 +145,4 @@ def check(out, folder):
 
 if __name__ == "__main__":
     opt = args()
-    check(opt.out, opt.local)
+    check(opt.out, opt.local, opt.packages)
