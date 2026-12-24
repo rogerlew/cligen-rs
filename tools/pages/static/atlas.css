@@ -70,6 +70,10 @@ button:disabled {
   outline: 3px solid #0877c1;
   outline-offset: 3px;
 }
+/* Route changes and the skip link move focus to this reading position. */
+main:focus {
+  outline: none;
+}
 header :focus-visible {
   outline-color: #a9ffe1;
 }
@@ -722,7 +726,14 @@ summary {
   padding: 32px;
 }
 .article .legend {
-  margin-top: 20px;
+  margin: 16px 0;
+}
+.article details {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.article summary {
+  font-size: 1rem;
 }
 .article h2:not(:first-child) {
   margin-top: 29px;

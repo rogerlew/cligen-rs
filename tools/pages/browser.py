@@ -114,9 +114,23 @@ def exercise(page, base, mobile, full):
         or page.locator("#pair table").count() == 2
     )
     audit(page, "national")
-    page.click("#guide")
-    page.wait_for_selector(".article")
-    audit(page, "methods")
+    # Exercise both hash routes from within the same document.
+    for link, first_control in [("#guide", ".article a"), ("#compare", "#field")]:
+        page.focus(link)
+        page.keyboard.press("Enter")
+        page.wait_for_selector(first_control)
+        assert page.locator("main:focus").evaluate(
+            "el => getComputedStyle(el).outlineStyle === 'none'"
+        )
+        page.keyboard.press("Tab")
+        assert page.locator(first_control).first.evaluate(
+            "el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none'"
+        )
+        if link == "#guide":
+            audit(page, "methods")
+            for summary in page.locator(".article summary").all():
+                summary.click()
+            audit(page, "expanded methods")
     page.click("#explore")
     page.wait_for_selector("#atlas")
 

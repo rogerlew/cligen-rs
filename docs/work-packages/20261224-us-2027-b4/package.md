@@ -58,6 +58,9 @@ operator review after a current cligen-required check.
 * All exact links and [site comparisons](artifacts/parity.log) passed.
   Both site exports matched repeat builds byte for byte. Chromium desktop
   and touch tests with axe passed in both modes after review corrections.
+  Follow-up checks cover the expanded Methods guide and keyboard focus
+  after navigation to Methods and National changes. The guide illustrates
+  how the station warning rate differs from the monthly agreement grade.
 * Passed `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`
   and `cargo test` (256 passed, 10 ignored, zero failures). Python quality
   checks passed. No production functions changed.
