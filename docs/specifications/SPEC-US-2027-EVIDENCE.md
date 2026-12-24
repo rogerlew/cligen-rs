@@ -98,3 +98,50 @@ Point coverage also includes daily mean dew point (ADPT ÷ 10 °C),
 RH minimum, maximum and average (%), AWND ÷ 10 m/s and TSUN minutes
 (0–1,440). The last two measure mean speed and sunshine duration.
 Neither can support a wind rose or horizontal radiation target.
+
+## Evidence layout
+
+CSV is UTF-8. Treat file keys, identifiers, month masks and year masks as
+strings, including leading zeros. Missing cells are empty. Preserve the
+catalog columns in stations.csv. All elevations are metres except catalog
+elevation and explicitly named feet. Distances are great-circle km using
+radius 6,371.0088 km. epochs.csv is the in-window history by par, with
+unclipped dates and explicit matching key. The role in stations.csv is the
+only geographic allocation. The fold records the initial block assignment.
+
+The source prefix is prism, gridmet, daymet or ghcn. Join each source's
+support, coverage and quality tables on (par, cell). A cell identifies the
+native grid row and column, the Daymet tile and inferred NA pixel or regional
+query, or a NOAA station ID. Regional query coordinates are projected metres,
+not inferred cell centers. Reported minus product uses the legacy feet value
+converted to metres. Joint means simultaneous valid P, Tmin and Tmax.
+Linked joint also requires NOAA metadata for that particular ID on the date.
+
+Coverage records use one field per row. Available counts finite supplied
+values after source-specific flags, before physical screens and vintage
+exclusions. Invalid counts physical failures on these values. For GHCN,
+quality columns ending in _q and _measurement count quality and subsequent
+measurement-flag exclusions among supplied readings. Columns named days,
+months and years count strict eligible periods. Pack first date, month or
+year into the least significant bit of the first byte and continue in
+chronological order, zero padded. Store month and year bytes as hex and
+the daily bytes as a SHA-256 digest. Dates with no eligible value are null
+in the private daily Parquet. The monthly table contains precipitation sums,
+wet-day counts and means for other fields, null for incomplete source months.
+These are offline research artifacts without a runtime Parquet contract.
+
+In quality tables wet and mm1 correspond to >0 and ≥1 mm. Pairs counts
+adjacent eligible transitions, pair_wet and pair_mm1 count valid transitions
+starting wet, ww ends wet after wet and dw ends wet after dry. Suppress
+point weather summaries outside fit. Keep support and exclusion counts.
+Treat a trace flagged T according to the reported number for thresholds.
+
+common.csv uses the exact date intersection across all three grids for each
+field and the additional linked GHCN requirement for with_point. Use Daymet
+expected days to count complete shared periods and civil counts to show
+the cost of the calendar. The 24-year tabulation describes availability at
+80% of years. It confers no eligibility for normals or independent inference.
+Fit differences are descriptive differences of within-source means on
+matching valid labels per field, aggregated across stations. No spatial
+correction, weighting or model selection. A year count can never authorize
+use of an observation whose source independence is unproven.

@@ -122,9 +122,8 @@ def ghcn_field(records, field):
     values = entries["value"].astype(int)[valid]
     quality = entries["quality"][valid]
     measure = entries["measure"][valid]
-    reject = np.isin(
-        measure, list(map(str.encode, "ABCEHIP" if field == b"PRCP" else "L"))
-    )
+    exclude = "ABCEHIP" if field == b"PRCP" else "L"
+    reject = np.isin(measure, [k.encode() for k in exclude])
     present = values != -9999
     ok = present & (quality == b" ") & ~reject
     out = np.full(N, np.nan)
@@ -136,6 +135,14 @@ def ghcn_field(records, field):
         flags,
         int((present & (quality != b" ")).sum()),
         int((present & (quality == b" ") & reject).sum()),
+        {
+            f"prcp_{k}": int(
+                (present & (quality == b" ") & (measure == k.encode())).sum()
+            )
+            for k in exclude
+        }
+        if field == b"PRCP"
+        else {},
     )
 
 
@@ -180,9 +187,10 @@ def ghcn(r, key, epochs, meta):
     assert np.isin(records["month"], [f"{i:02}".encode() for i in range(1, 13)]).all()
     data, flags, qc = {}, {}, {}
     for field, (v, _) in POINT.items():
-        data[v], flags[v], qc[v + "_q"], qc[v + "_measurement"] = ghcn_field(
+        data[v], flags[v], qc[v + "_q"], qc[v + "_measurement"], reasons = ghcn_field(
             records, field
         )
+        qc.update(reasons)
     linked = np.zeros(N, bool)
     for h in epochs:
         if h["ghcn"] == key:
