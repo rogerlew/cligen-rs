@@ -60,9 +60,15 @@ def notebook(catalog, packages=None):
     files["persistence.json"] = (
         WORK / "20261224-us-2027-b34/artifacts/persistence.json"
     ).read_bytes()
-    investigations = {"balance", "persistence"}
-    for page in sorted(investigations):
-        files[page + ".js"] = (STATIC / (page + ".js")).read_bytes()
+    for asset in ("continuation.json", "sensitivity.json"):
+        files[asset] = (WORK / "20261224-us-2027-b35/artifacts" / asset).read_bytes()
+    investigations = {
+        "balance": "balance",
+        "persistence": "persistence",
+        "continuation": "balance",
+    }
+    for script in sorted(set(investigations.values())):
+        files[script + ".js"] = (STATIC / (script + ".js")).read_bytes()
     files["SOURCES.md"] = (A / "rights.md").read_bytes()
     releases = json.loads(files["releases.json"])
     downloads = ""
@@ -84,6 +90,7 @@ def notebook(catalog, packages=None):
         ("daymet", "Daymet precipitation"),
         ("balance", "Monthly precipitation constraint"),
         ("persistence", "Rain after wet and dry days"),
+        ("continuation", "Changing rain after a wet day"),
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
     ]:
@@ -105,6 +112,10 @@ def notebook(catalog, packages=None):
                 "@B34@",
                 "https://github.com/rogerlew/cligen-rs/blob/511671903a3bc6452baee6bc12828a9be77b51c5/docs/work-packages/20261224-us-2027-b34/artifacts",
             )
+            .replace(
+                "@B35@",
+                "https://github.com/rogerlew/cligen-rs/blob/6ac97c61823d556f089c4903118631eefc1e68d7/docs/work-packages/20261224-us-2027-b35/artifacts",
+            )
             .replace("@DOWNLOADS@", downloads)
             .replace("@ERRORS@", error_rows(json.loads(files["errors.json"])))
         )
@@ -114,7 +125,7 @@ def notebook(catalog, packages=None):
             else ""
         )
         if page in investigations:
-            extra = f'<script defer src="{page}.js"></script>'
+            extra = f'<script defer src="{investigations[page]}.js"></script>'
         files[name] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · CLIGEN</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="atlas.css">{extra}</head>

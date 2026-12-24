@@ -85,3 +85,12 @@ Compare both thresholds for wet after wet and wet after dry. Distinguish
 single-grid errors, signed contributions and omissions on fixed dates.
 Indicate bounded contributions where shares cannot be recovered.
 Preserve decision anchors, station versions and agreement rules.
+
+### Investigation 04 · B3.5
+
+Serve continuation.html with aggregate continuation.json and sensitivity.json
+from the [one-transition experiment](../work-packages/20261224-us-2027-b35/artifacts/design.md).
+Show both thresholds, the original, transition-derived and rounded bases,
+the seven fields and annual expected values on complete sites. Keep
+the retrospective block check separate from the frozen decision. Preserve
+previous results, release identities, existing routes and earlier anchors.
