@@ -1,0 +1,171 @@
+<main class="wrap notebook balance" id="main" tabindex="-1">
+  <div class="eyebrow">Investigation 02 · 24 December 2026</div>
+  <h1>Can we get the monthly total and the wet days right?</h1>
+  <p class="lead">
+    B3.3 brought monthly precipitation closer to the gauges. It still spread
+    that precipitation across too many days, especially when we counted only
+    days with at least 1 mm.
+  </p>
+  <p>
+    <a href="daymet.html">01 · Daymet differences</a> &nbsp; / &nbsp;
+    <a href="decisions.html#d09">Decision 09 · Keep B3.1 provisional</a>
+  </p>
+  <section aria-labelledby="compare-title" class="panel padded">
+    <h2 id="compare-title">Compare development results</h2>
+    <div class="controls">
+      <label
+        >Count a wet day<select id="threshold">
+          <option value="positive">Above 0 mm</option>
+          <option value="mm1">At least 1 mm</option>
+        </select></label
+      >
+      <label
+        >Compare with B3.1<select id="arm">
+          <option>B3.3</option>
+          <option value="mean_only">Mean only</option>
+          <option value="split">Direct split</option>
+          <option>B3.2</option>
+        </select></label
+      >
+      <label
+        >Error measure<select id="stat">
+          <option value="mae">Mean absolute error</option>
+          <option value="p95">95th percentile of absolute error</option>
+        </select></label
+      >
+    </div>
+    <label class="check"
+      ><input type="checkbox" id="implied" />Derive wet frequency from
+      transitions for every method</label
+    >
+    <p class="minor">
+      This option uses the same frequency calculation for all models. Gauge
+      observations stay fixed.
+    </p>
+    <p class="minor" id="sample"></p>
+    <div role="status" aria-live="polite" class="notice" id="verdict">
+      Loading the comparison…
+    </div>
+    <p id="legend">
+      Bars compare field errors. The overall score above always uses mean
+      absolute errors.
+    </p>
+    <div
+      class="scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Field errors and percentage changes"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col">B3.1</th>
+            <th scope="col" id="version">B3.3</th>
+            <th scope="col">Change in error</th>
+          </tr>
+        </thead>
+        <tbody id="fields"></tbody>
+      </table>
+    </div>
+    <p class="minor">
+      Depth is in millimeters. Frequencies and probabilities are fractions. Skew
+      is dimensionless. A smaller error is better.
+    </p>
+  </section>
+  <article>
+    <h2>What changed?</h2>
+    <p>
+      The original blend, B3.1, uses Daymet along with PRISM and gridMET. B3.2
+      drops Daymet from precipitation. The direct split keeps B3.1’s chances of
+      rain after wet and dry days and takes the amounts from B3.2. That
+      combination made the total too low.
+    </p>
+    <p>
+      B3.3 starts with the monthly depth from PRISM and gridMET in a 3:1 blend.
+      It estimates the share of wet days from B3.1’s chances of rain after a wet
+      day and after a dry day. Then it divides the target depth by the expected
+      number of wet days. The spread and skew of wet-day amounts come from B3.2.
+      The mean-only comparison keeps B3.1’s spread and skew instead.
+    </p>
+    <div class="notice">
+      <strong>For example, a 30-day month with 72 mm of precipitation</strong>
+      <p>
+        If the chance of rain is 60% after a wet day and 10% after a dry day,
+        the expected wet fraction settles at 10 ÷ (100 − 60 + 10) = 20%. Six wet
+        days need to average 12 mm each. If the gauge instead records five wet
+        days, those same 72 mm average 14.4 mm per wet day.
+      </p>
+    </div>
+    <h2>Where the constraint fell short</h2>
+    <p>
+      At the primary threshold, B3.3 lowered the combined error by 5.44% across
+      42 geographic blocks. The 95th percentile of absolute errors in the
+      monthly wet-day mean rose from 1.886 to 2.083 mm. That 10.46% increase
+      exceeded the 10% limit.
+    </p>
+    <p>
+      At 1 mm, the combined error fell 4.22%. Average errors in wet-day mean and
+      skew increased 19.43% and 5.94%. Each exceeded the 5% limit. Using the
+      original spread and skew still left the mean error too high.
+    </p>
+    <p>
+      After scoring, we checked the direction of the errors. At 1 mm the
+      predicted wet fraction exceeded the gauge fraction by 2.59 percentage
+      points on average. The predicted wet-day mean was 1.03 mm too low. Of the
+      127 largest errors, 124 were underestimates. Only five happened in months
+      with fewer than 10% predicted wet days.
+    </p>
+    <h2>Did too many wet spells start, or did they last too long?</h2>
+    <p>
+      The clearest problem was rain continuing after a wet day. At the 1 mm
+      threshold, the blend overestimated that chance by 6.70 percentage points
+      on average. It was too high in all 42 geographic blocks. After a dry day
+      the chance of rain was only 0.58 percentage points too high on average.
+    </p>
+    <p>
+      We checked how much each probability contributed to the excess wet days by
+      replacing the gauge probabilities one at a time and averaging both orders.
+      Rain continuing after a wet day accounted for 2.05 of the 2.59 excess
+      percentage points. Above zero, the chance of rain continuing was also too
+      high, but too few wet spells started. These checks describe the blend as a
+      whole. They cannot tell us how much came from Daymet.
+    </p>
+    <h2>How much do rounding and month boundaries matter?</h2>
+    <p>
+      The equation reaches its target when each month stands alone. Writing
+      fixed-width station values and reading the numbers back changed the
+      monthly depth by less than 0.06 mm in every case. Carrying the chance of
+      rain from one month into the next also matters. At the primary threshold,
+      the mean absolute monthly difference was 0.134 mm after rounding and
+      carryover, with a maximum of 2.95 mm.
+    </p>
+    <p>
+      That check followed expected wet and dry days through the 1991–2020
+      calendar at the 171 development sites with all twelve monthly estimates.
+      It describes the transition model. Individual generated storms and annual
+      totals can vary.
+    </p>
+    <h2>How to read this test</h2>
+    <p>
+      These are development comparisons on previously used data. PRISM and
+      gridMET share information and gauges can contribute to the grids. We
+      cannot claim independent validation. The higher threshold omits
+      precipitation below 1 mm and uses a slightly different sample.
+    </p>
+    <p>
+      We gave each geographic block equal weight for the mean errors, divided by
+      the fixed scale of each field and averaged the seven results. The 95th
+      percentile pools absolute errors across station-months. At both thresholds
+      we required at least 2% improvement overall, improvement in a majority of
+      blocks and no field above either error limit.
+    </p>
+    <p>
+      <a href="balance.json" download>Score data</a> ·
+      <a href="diagnosis.json" download>Error breakdown</a> ·
+      <a href="@B33@/results.md">Full results</a> ·
+      <a href="@B33@/design.md">Frozen design</a> ·
+      <a href="@B33@/replay.md">Reproduce the study</a>
+    </p>
+  </article>
+</main>

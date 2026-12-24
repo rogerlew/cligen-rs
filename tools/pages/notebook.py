@@ -55,6 +55,9 @@ def notebook(catalog, packages=None):
         name: (A / name).read_bytes()
         for name in ("comparison.json", "errors.json", "releases.json")
     }
+    for asset in ("balance.json", "diagnosis.json"):
+        files[asset] = (WORK / "20261224-us-2027-b33/artifacts" / asset).read_bytes()
+    files["balance.js"] = (STATIC / "balance.js").read_bytes()
     files["SOURCES.md"] = (A / "rights.md").read_bytes()
     releases = json.loads(files["releases.json"])
     downloads = ""
@@ -74,15 +77,24 @@ def notebook(catalog, packages=None):
     header = template[template.index("<header>") : template.index("</header>") + 9]
     for page, title in [
         ("daymet", "Daymet precipitation"),
+        ("balance", "Monthly precipitation constraint"),
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
     ]:
         name = page + ".html"
-        nav = header.replace(f'href="{name}"', f'aria-current="page" href="{name}"')
+        active = "daymet.html" if page == "balance" else name
+        current = "location" if page == "balance" else "page"
+        nav = header.replace(
+            f'href="{active}"', f'aria-current="{current}" href="{active}"'
+        )
         body = (
             (STATIC / name)
             .read_text()
             .replace("@REPO@", REPO)
+            .replace(
+                "@B33@",
+                "https://github.com/rogerlew/cligen-rs/blob/80b38871f5c0c8a6018a7a3b5d52769cd5645752/docs/work-packages/20261224-us-2027-b33/artifacts",
+            )
             .replace("@DOWNLOADS@", downloads)
             .replace("@ERRORS@", error_rows(json.loads(files["errors.json"])))
         )
@@ -91,6 +103,8 @@ def notebook(catalog, packages=None):
             if page == "daymet"
             else ""
         )
+        if page == "balance":
+            extra = '<script defer src="balance.js"></script>'
         files[name] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · CLIGEN</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="atlas.css">{extra}</head>

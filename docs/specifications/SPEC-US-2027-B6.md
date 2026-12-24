@@ -67,3 +67,12 @@ pin every byte. Never re-query a changing grid. No localization is
 performed by this tool. No shell evaluation of caller-supplied recipes.
 Test with a synthetic one-field edit, remove the original ancillary
 source and require replay to fail if the retained copy changes.
+
+### Investigation 02 · B3.3
+
+Serve balance.html with the [frozen fit comparison](../work-packages/20261224-us-2027-b33/artifacts/design.md).
+Link the investigation from the decision history and the Daymet investigation.
+Expose only the aggregate balance.json and diagnosis.json alongside the
+existing assets. Report original and consistently transition-implied
+diagnostics separately. This does not introduce a station version or
+modify the earlier station links, archives or agreement scale.

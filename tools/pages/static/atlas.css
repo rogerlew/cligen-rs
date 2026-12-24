@@ -1083,3 +1083,63 @@ nav a {
     margin-left: auto;
   }
 }
+.balance .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 16px;
+}
+.balance label {
+  font-weight: 600;
+}
+.balance select {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.balance #sample {
+  margin-top: 1em;
+}
+.balance .track {
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  width: 110px;
+  background: #e9eeee;
+  margin-right: 9px;
+  height: 12px;
+  border-radius: 2px;
+}
+.balance .track::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  left: 50%;
+  border-left: 1px solid #506267;
+}
+.balance .track i {
+  position: absolute;
+  height: 100%;
+}
+.balance th,
+.balance td {
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.balance tbody th {
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .balance .track {
+    display: none;
+  }
+  .balance td,
+  .balance th {
+    padding: 8px 5px;
+    font-size: 0.84rem;
+    white-space: normal;
+  }
+  .balance label {
+    max-width: 100%;
+  }
+}

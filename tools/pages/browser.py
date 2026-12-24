@@ -55,8 +55,28 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 8
+    assert page.locator("article").count() == 9
     audit(page, "decisions")
+    page.click("#d09 a[href='balance.html']")
+    page.wait_for_selector("#fields tr")
+    assert page.locator("#fields tr").count() == 7
+    assert "5.44% lower" in page.inner_text("#verdict")
+    assert "Wet-day mean (mm) — 95th percentile" in page.inner_text("#verdict")
+    page.select_option("#stat", "p95")
+    assert "+10.46% · Over limit" in page.inner_text("#fields")
+    page.select_option("#threshold", "mm1")
+    page.select_option("#stat", "mae")
+    assert "4.22% lower" in page.inner_text("#verdict")
+    assert "Skew — average absolute error" in page.inner_text("#verdict")
+    assert page.inner_text("#fields").count("Over limit") == 2
+    page.check("#implied")
+    assert "4.46% lower" in page.inner_text("#verdict")
+    page.select_option("#arm", "mean_only")
+    assert "0.58% lower" in page.inner_text("#verdict")
+    audit(page, "monthly constraint")
+    page.goto(base + "daymet.html")
+    page.locator("a[href='balance.html']").first.click()
+    page.wait_for_selector("#fields tr")
     page.goto(base + "releases.html")
     audit(page, "versions")
     for link in page.locator("a[download]").all():
