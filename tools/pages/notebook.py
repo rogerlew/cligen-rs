@@ -64,11 +64,15 @@ def notebook(catalog, packages=None):
         files[asset] = (WORK / "20261224-us-2027-b35/artifacts" / asset).read_bytes()
     for asset in ("monthly.json", "by_month.json"):
         files[asset] = (WORK / "20261224-us-2027-b36/artifacts" / asset).read_bytes()
+    study37 = WORK / "20261224-us-2027-b37/artifacts"
+    files["frequency.json"] = (study37 / "frequency.json").read_bytes()
+    files["onset.json"] = (study37 / "diagnosis.json").read_bytes()
     investigations = {
         "balance": "balance",
         "persistence": "persistence",
         "continuation": "balance",
         "monthly": "monthly",
+        "frequency": "frequency",
     }
     for script in sorted(set(investigations.values())):
         files[script + ".js"] = (STATIC / (script + ".js")).read_bytes()
@@ -95,6 +99,7 @@ def notebook(catalog, packages=None):
         ("persistence", "Rain after wet and dry days"),
         ("continuation", "Changing rain after a wet day"),
         ("monthly", "Monthly precipitation and wet days"),
+        ("frequency", "Wet-day frequency and persistence"),
         ("observations", "Observations and fit errors"),
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
@@ -127,6 +132,10 @@ def notebook(catalog, packages=None):
                 "@B36@",
                 "https://github.com/rogerlew/cligen-rs/blob/b8c09a3c042b35189489be7901806754e8332056/docs/work-packages/20261224-us-2027-b36/artifacts",
             )
+            .replace(
+                "@B37@",
+                "https://github.com/rogerlew/cligen-rs/blob/56ace2480decffb64b092ab2290c25fb292d5c3e/docs/work-packages/20261224-us-2027-b37/artifacts",
+            )
             .replace("@DOWNLOADS@", downloads)
             .replace("@ERRORS@", error_rows(json.loads(files["errors.json"])))
         )
@@ -137,7 +146,7 @@ def notebook(catalog, packages=None):
         )
         if page in investigations:
             extra = f'<script defer src="{investigations[page]}.js"></script>'
-        if page == "monthly":
+        if page in ("monthly", "frequency"):
             extra += '<script defer src="balance.js"></script>'
         files[name] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · CLIGEN</title>

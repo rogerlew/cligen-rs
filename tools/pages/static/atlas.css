@@ -1197,3 +1197,19 @@ nav a {
 .monthly select {
   max-width: 100%;
 }
+.frequency .controls label {
+  max-width: 100%;
+}
+.frequency input[type="range"] {
+  display: block;
+  width: 100%;
+  accent-color: #087060;
+}
+.frequency #worked {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.frequency #averages tr:last-child {
+  background: #e5f3f0;
+  font-weight: 650;
+}

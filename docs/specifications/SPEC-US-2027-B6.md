@@ -112,3 +112,12 @@ Distinguish monthly depth, wet-day counts and conditional mean from
 daily depth. Include matching grid and gauge summaries by month, annual
 estimates at complete sites, signed bias and absolute error. Keep the
 alternate spread and skew diagnostic separate from the primary test.
+
+### Investigation 06 · B3.7
+
+Serve frequency.html with frequency.json and onset.json, the aggregate
+[frequency comparison](../work-packages/20261224-us-2027-b37/artifacts/design.md)
+and separate diagnostic. Show the relationship between wet frequency,
+rain persistence, rain after a dry day and mean amount per wet day.
+Flag infeasible examples without clipping. Preserve the B3.5 development
+baseline, the two release identities and B3.1 grade reference.

@@ -59,6 +59,23 @@ function annual(study, basis) {
     depth.trial_mae.toFixed(2) +
     " mm per year.";
 }
+function monthlyAverages(values) {
+  const body = elem("averages");
+  body.replaceChildren();
+  for (const name of ["Gauges", "B3.5", "B3.6", "B3.7"]) {
+    const row = body.insertRow();
+    const title = document.createElement("th");
+    title.scope = "row";
+    title.textContent = name;
+    row.append(title);
+    const ref = name === "Gauges";
+    for (const field of ["depth_mm", "wet_days", "mean_mm"])
+      row.insertCell().textContent =
+        values[ref ? "B3.5" : name][field][ref ? "gauge" : "estimate"].toFixed(
+          2,
+        );
+  }
+}
 function render(report) {
   const study = report[elem("threshold").value];
   const basis =
@@ -66,10 +83,13 @@ function render(report) {
   const scope = study[basis];
   const reference = scope[elem("main").dataset.reference ?? "B3.1"];
   if (study.annual) annual(study, basis);
-  const arm = scope[elem("arm")?.value ?? "B3.5"],
+  if (elem("averages")) monthlyAverages(study.monthly[basis]);
+  const candidate =
+    elem("arm")?.value ?? elem("main").dataset.candidate ?? "B3.5";
+  const arm = scope[candidate],
     gate = arm.gate;
   const stat = elem("stat").value;
-  const name = elem("arm")?.selectedOptions[0].text ?? "B3.5";
+  const name = elem("arm")?.selectedOptions[0].text ?? candidate;
   const [months, stations, blocks] = study.support;
   elem("sample").textContent =
     months.toLocaleString("en-US") +
