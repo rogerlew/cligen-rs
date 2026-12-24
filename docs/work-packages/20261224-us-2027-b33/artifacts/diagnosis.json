@@ -1,0 +1,50 @@
+{
+  "mm1": {
+    "at_least_10pct": {
+      "baseline_p95": 2.2958048592435967,
+      "candidate_p95": 2.5109232108030115,
+      "mae_change": 0.18657269779101188,
+      "months": 2386,
+      "stations": 245,
+      "tail_count": 122
+    },
+    "below_10pct": {
+      "baseline_p95": 1.9703996693131824,
+      "candidate_p95": 2.2548364524866167,
+      "mae_change": 0.13457268429345712,
+      "months": 149,
+      "stations": 62,
+      "tail_count": 5
+    },
+    "depth_term": 0.02804361688693301,
+    "excess_frequency": 0.025929193874914193,
+    "negative_tail": 124,
+    "net": -1.0281722963127624,
+    "occurrence_term": -1.0562159131996953,
+    "tail_size": 127
+  },
+  "positive": {
+    "at_least_10pct": {
+      "baseline_p95": 1.9122685259533332,
+      "candidate_p95": 2.082828502166949,
+      "mae_change": 0.0005394960019021697,
+      "months": 2485,
+      "stations": 245,
+      "tail_count": 125
+    },
+    "below_10pct": {
+      "baseline_p95": 1.6920482457528792,
+      "candidate_p95": 2.0147341983645113,
+      "mae_change": 0.04382420412945314,
+      "months": 96,
+      "stations": 39,
+      "tail_count": 5
+    },
+    "depth_term": 0.05410455238342148,
+    "excess_frequency": 0.008756898673711731,
+    "negative_tail": 113,
+    "net": -0.23990131228769748,
+    "occurrence_term": -0.29400586467111894,
+    "tail_size": 130
+  }
+}
