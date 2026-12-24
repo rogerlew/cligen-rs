@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261224-us-2027-b34](20261224-us-2027-b34/package.md) | EXECUTED-COMPLETE — Source comparison found a threshold-dependent Daymet effect on wet-day persistence. Retain B3.1. |
 | [20261224-us-2027-b33](20261224-us-2027-b33/package.md) | EXECUTED-COMPLETE — Monthly precipitation constraint rejected on wet-day errors. B3.1 stays provisional. |
 | [20261224-us-2027-b5a-b6](20261224-us-2027-b5a-b6/package.md) | EXECUTED-HOLD-DEPLOYMENT — Open science notebook, tested Daymet exclusion and verified opt-in snapshots. Main deployment pending. |
 | [20261224-us-2027-b5](20261224-us-2027-b5/package.md) | EXECUTED-COMPLETE — Mixed geographic transfer, paired 30- and 100-year simulations and B6 readiness limits. |
