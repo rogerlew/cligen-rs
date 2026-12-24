@@ -845,14 +845,17 @@ impl PreparedRun {
         provenance: &ArtifactProvenanceV1,
         process: &crate::quality::report::ProcessMetrics,
     ) -> Result<(), RunspecError> {
-        let report = quality::compute_report_with_station(
-            legacy_cli,
-            &self.station,
-            &self.station_provenance.legacy_source_sha256,
-            Some(provenance.clone()),
-            Some(process.clone()),
-        )
-        .map_err(RunspecError::Quality)?;
+        let report =
+            quality::report::with_schema_warmup(self.generation_profile.burns_k10(), || {
+                quality::compute_report_with_station(
+                    legacy_cli,
+                    &self.station,
+                    &self.station_provenance.legacy_source_sha256,
+                    Some(provenance.clone()),
+                    Some(process.clone()),
+                )
+            })
+            .map_err(RunspecError::Quality)?;
         // Construction validates the complete report. It never crosses a
         // mutable caller boundary before this serialization.
         let bytes = publication::pretty(&report)?;
