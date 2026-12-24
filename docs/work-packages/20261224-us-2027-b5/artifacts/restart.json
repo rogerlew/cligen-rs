@@ -1,0 +1,16 @@
+{
+  "checkpoint.json": {
+    "complete_station_bundles": 865,
+    "digest": "f96137dadfcc7ece8ea83bb9c62587c262eecf39416931de889d18a69ec4f3c9",
+    "remaining_station_bundles": 1808,
+    "initial_exit": 143,
+    "repeated_control": true
+  },
+  "checkpoint2.json": {
+    "complete_station_bundles": 2613,
+    "digest": "35c5e2785fe7b86918e821c34d6005ba579ebfb358f01810470e8e328d83164e",
+    "remaining_station_bundles": 60,
+    "initial_exit": 143,
+    "repeated_control": true
+  }
+}
