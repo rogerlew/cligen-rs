@@ -430,9 +430,9 @@ fn cligen_run_emits_sidecar_by_default_and_output_quality_false_opts_out() {
         dir.join("default.cli.quality.json").exists(),
         "sidecar emitted by default"
     );
-    let report: QualityReport =
-        serde_json::from_slice(&std::fs::read(dir.join("default.cli.quality.json")).unwrap())
-            .unwrap();
+    let emitted = std::fs::read(dir.join("default.cli.quality.json")).unwrap();
+    let report = QualityReport::parse_json(&emitted).unwrap();
+    assert_eq!(emitted, report.to_json_bytes().unwrap());
     assert_eq!(
         report.process.unwrap().qc_filter.as_deref(),
         Some("faithful")

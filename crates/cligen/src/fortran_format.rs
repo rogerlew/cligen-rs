@@ -125,3 +125,19 @@ fn append_field(
     out.extend(std::iter::repeat_n(' ', width - used));
     out.push_str(std::str::from_utf8(&buf[start..]).expect("ASCII decimal field"));
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn integers_and_suppressed_zero_respect_field_width() {
+        assert_eq!(i_edit(i64::MIN, 20), i64::MIN.to_string());
+        assert_eq!(i_edit(-10, 2), "**");
+        assert_eq!(i_edit(0, 1), "0");
+        assert_eq!(i_edit(42, 80), format!("{:80}", 42));
+        assert_eq!(f_edit(-0.0, 4, 2), "-.00");
+        assert_eq!(f_edit(-0.0, 3, 2), "***");
+        assert_eq!(f_edit(0.0, 1, 0), ".");
+    }
+}

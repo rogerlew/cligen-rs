@@ -172,8 +172,8 @@ impl Error for QualityIntakeError {}
 pub fn parse_cli_table(text: &str) -> Result<CliTable, QualityIntakeError> {
     let lines: Vec<&str> = text.lines().collect();
     let data_start = find_data_start(&lines)?;
-    let mut rows = Vec::new();
-    let mut row_lines = Vec::new();
+    let mut rows = Vec::with_capacity(lines.len() - data_start);
+    let mut row_lines = Vec::with_capacity(lines.len() - data_start);
     for (line_index, line) in lines.iter().enumerate().skip(data_start) {
         if line.trim().is_empty() {
             continue;
@@ -216,11 +216,19 @@ fn find_data_start(lines: &[&str]) -> Result<usize, QualityIntakeError> {
 }
 
 fn parse_row(line_number: usize, line: &str) -> Result<DailyValue, QualityIntakeError> {
-    let tokens: Vec<&str> = line.split_whitespace().collect();
-    if tokens.len() != 13 {
+    let mut tokens = [""; 13];
+    let mut fields = line.split_whitespace();
+    for (index, token) in tokens.iter_mut().enumerate() {
+        *token = fields.next().ok_or(QualityIntakeError::MalformedDailyRow {
+            line_number,
+            field_count: index,
+        })?;
+    }
+    let extra = fields.count();
+    if extra > 0 {
         return Err(QualityIntakeError::MalformedDailyRow {
             line_number,
-            field_count: tokens.len(),
+            field_count: tokens.len() + extra,
         });
     }
     let int = |index: usize| parse_i32(line_number, index, tokens[index]);
@@ -376,6 +384,19 @@ mod tests {
 
     fn table(rows: &str) -> String {
         format!("5.32300\nheader filler\n{HEADER}{rows}")
+    }
+
+    #[test]
+    fn daily_fields_preserve_whitespace_and_exact_overflow_count() {
+        let row = "1\u{2003}1 1 0 0 0 0 1 1 1 1 1 1";
+        assert!(parse_row(3, row).is_ok());
+        assert!(matches!(
+            parse_row(3, &format!("{row} 0 0")),
+            Err(QualityIntakeError::MalformedDailyRow {
+                line_number: 3,
+                field_count: 15
+            })
+        ));
     }
 
     #[test]
