@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rogerlew/cligen-rs/main/docs/specifications/observed-parquet-v1.schema.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "lexical_path",
+    "input_sha256",
+    "source",
+    "calendar",
+    "location",
+    "humidity",
+    "scalar_origin",
+    "humidity_method",
+    "columns",
+    "generated_solar",
+    "generated_wind"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": {
+        "id": "org.openwepp.cligen.observed.parquet",
+        "version": "1"
+      }
+    },
+    "lexical_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\.parquet$",
+      "not": {
+        "pattern": "[\\u0000\\r\\n*?\\[\\]{}]"
+      }
+    },
+    "input_sha256": {
+      "$ref": "provenance-v1.schema.json#/$defs/sha256"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "calendar": {
+      "enum": [
+        "gregorian_v1",
+        "masked_gregorian_v1"
+      ]
+    },
+    "location": {
+      "oneOf": [
+        {
+          "const": "station"
+        },
+        {
+          "type": "object",
+          "required": [
+            "latitude_deg",
+            "longitude_deg",
+            "elevation_m"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "latitude_deg": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude_deg": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "elevation_m": {
+              "type": "number"
+            }
+          }
+        }
+      ]
+    },
+    "humidity": {
+      "enum": [
+        "melodist_h4_v1",
+        "daily_tdew_v1",
+        "daily_vp_v1",
+        "linear_vpd_v1"
+      ]
+    },
+    "scalar_origin": {
+      "enum": [
+        "mapped_td",
+        "daily_vp",
+        "rh_midpoint",
+        "vpd_endpoint_mean"
+      ]
+    },
+    "humidity_method": {
+      "enum": [
+        "melodist_h4_v1",
+        "linear_vpd_v1"
+      ]
+    },
+    "columns": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 14,
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "column",
+          "unit"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "date",
+              "source_observed",
+              "precip_mm",
+              "tmin_c",
+              "tmax_c",
+              "tdew_c",
+              "rhmin_pct",
+              "rhmax_pct",
+              "vp_pa",
+              "vpdmin_pa",
+              "vpdmax_pa",
+              "solar_langley_day",
+              "wind_velocity_m_s",
+              "wind_direction_deg"
+            ]
+          },
+          "column": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "generated_solar": {
+      "type": "boolean"
+    },
+    "generated_wind": {
+      "type": "boolean"
+    }
+  }
+}

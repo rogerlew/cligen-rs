@@ -1,0 +1,18 @@
+cligen_runspec: 1
+station: {par: station.par}
+mode: observed
+generation_profile: observed_parquet_v1
+observed:
+  location: {latitude_deg: 39.13545, longitude_deg: -120.21865, elevation_m: 2057.4}
+  parquet: vp.parquet
+  source: ridge
+  calendar: masked_gregorian_v1
+  humidity: daily_vp_v1
+  columns:
+    date: day
+    source_observed: measured
+    precip_mm: rain
+    tmin_c: {column: low, unit: K}
+    tmax_c: {column: high, unit: degF}
+    vp_pa: {column: pressure, unit: kPa}
+output: {cli: vp.cli, parquet: vp.cli.parquet}

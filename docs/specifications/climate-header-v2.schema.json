@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rogerlew/cligen-rs/main/docs/specifications/climate-header-v2.schema.json",
+  "type": "object",
+  "required": [
+    "version",
+    "isim",
+    "itemp",
+    "igcode",
+    "station_id",
+    "latitude_deg",
+    "longitude_deg",
+    "elevation_m",
+    "observed_years",
+    "begin_year",
+    "simulated_years",
+    "burn",
+    "interpolation",
+    "command_echo",
+    "monthly_tmax_c",
+    "monthly_tmin_c",
+    "monthly_solar_langley_per_day",
+    "monthly_precip_mm"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "number"
+    },
+    "isim": {
+      "const": 1
+    },
+    "itemp": {
+      "const": 0
+    },
+    "igcode": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "station_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "latitude_deg": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude_deg": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "elevation_m": {
+      "type": "number"
+    },
+    "observed_years": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "begin_year": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "simulated_years": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "burn": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "interpolation": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "command_echo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "monthly_tmax_c": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "number"
+      }
+    },
+    "monthly_tmin_c": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "number"
+      }
+    },
+    "monthly_solar_langley_per_day": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "number"
+      }
+    },
+    "monthly_precip_mm": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}

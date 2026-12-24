@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rogerlew/cligen-rs/main/docs/specifications/quality-report-s3-m3.schema.json",
+  "type": "object",
+  "required": [
+    "quality_report_schema_version",
+    "metrics_version",
+    "identity",
+    "par_convergence",
+    "interannual",
+    "covariation",
+    "tails",
+    "process"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "quality_report_schema_version": {
+      "const": 3
+    },
+    "metrics_version": {
+      "const": 3
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "content",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "$ref": "quality-report-s2-m3.schema.json#/$defs/identity_content"
+        },
+        "provenance": {
+          "$ref": "provenance-v2.schema.json"
+        }
+      }
+    },
+    "par_convergence": {
+      "$ref": "quality-report-s2-m3.schema.json#/$defs/par_convergence"
+    },
+    "interannual": {
+      "$ref": "quality-report-s2-m3.schema.json#/$defs/interannual"
+    },
+    "covariation": {
+      "$ref": "quality-report-s2-m3.schema.json#/$defs/covariation"
+    },
+    "tails": {
+      "$ref": "quality-report-s2-m3.schema.json#/$defs/tails"
+    },
+    "process": {
+      "$ref": "quality-report-s2-m3.schema.json#/$defs/process"
+    }
+  }
+}

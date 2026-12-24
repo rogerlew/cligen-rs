@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rogerlew/cligen-rs/main/docs/specifications/provenance-v2.schema.json",
+  "type": "object",
+  "required": [
+    "provenance_schema_version",
+    "producer",
+    "origin",
+    "source_authority",
+    "station",
+    "generation",
+    "effective_runspec",
+    "effective_runspec_sha256",
+    "observed_input",
+    "actual",
+    "diagnostics",
+    "artifact"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "provenance_schema_version": {
+      "const": 2
+    },
+    "producer": {
+      "$ref": "provenance-v1.schema.json#/$defs/producer"
+    },
+    "origin": {
+      "const": "generated"
+    },
+    "source_authority": {
+      "$ref": "provenance-v1.schema.json#/$defs/source_authority"
+    },
+    "station": {
+      "$ref": "provenance-v1.schema.json#/$defs/station"
+    },
+    "generation": {
+      "type": "object",
+      "required": [
+        "profile",
+        "qc_policy",
+        "mode",
+        "interpolation",
+        "rng_scheme",
+        "burn_per_stream"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "observed_parquet_v1"
+        },
+        "qc_policy": {
+          "enum": [
+            "faithful",
+            "off"
+          ]
+        },
+        "mode": {
+          "const": "observed"
+        },
+        "interpolation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "linear",
+            "fourier",
+            "monthly_mean_preserving"
+          ],
+          "default": "none"
+        },
+        "rng_scheme": {
+          "const": "cligen_randn_5_32_3"
+        },
+        "burn_per_stream": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "effective_runspec": {
+      "type": "object",
+      "required": [
+        "cligen_runspec",
+        "station",
+        "mode",
+        "begin_year",
+        "years",
+        "interpolation",
+        "burn",
+        "generation_profile",
+        "qc_filter",
+        "observed",
+        "output"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cligen_runspec": {
+          "const": 1
+        },
+        "station": {
+          "$ref": "provenance-v1.schema.json#/$defs/effective_station"
+        },
+        "mode": {
+          "const": "observed"
+        },
+        "begin_year": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "years": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "interpolation": {
+          "type": "string",
+          "enum": [
+            "none",
+            "linear",
+            "fourier",
+            "monthly_mean_preserving"
+          ],
+          "default": "none"
+        },
+        "burn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "generation_profile": {
+          "const": "observed_parquet_v1"
+        },
+        "qc_filter": {
+          "enum": [
+            "faithful",
+            "off"
+          ]
+        },
+        "observed": {
+          "$ref": "observed-parquet-v1.schema.json"
+        },
+        "output": {
+          "$ref": "provenance-v1.schema.json#/$defs/effective_output"
+        }
+      }
+    },
+    "effective_runspec_sha256": {
+      "$ref": "provenance-v1.schema.json#/$defs/sha256"
+    },
+    "observed_input": {
+      "type": "object",
+      "required": [
+        "schema",
+        "input_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": {
+            "id": "org.openwepp.cligen.observed.parquet",
+            "version": "1"
+          }
+        },
+        "input_sha256": {
+          "$ref": "provenance-v1.schema.json#/$defs/sha256"
+        }
+      }
+    },
+    "actual": {
+      "$ref": "provenance-v1.schema.json#/$defs/actual"
+    },
+    "diagnostics": {
+      "type": "object",
+      "required": [
+        "station_id",
+        "station_location",
+        "observed_days",
+        "masked_days",
+        "saturated_at_tmin",
+        "saturated_at_tmax",
+        "typed_wet_days",
+        "text_wet_days",
+        "climate_header_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "station_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "station_location": {
+          "type": "object",
+          "required": [
+            "latitude_deg",
+            "longitude_deg",
+            "elevation_m"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "latitude_deg": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude_deg": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "elevation_m": {
+              "type": "number"
+            }
+          }
+        },
+        "observed_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "masked_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "saturated_at_tmin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "saturated_at_tmax": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "typed_wet_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text_wet_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "climate_header_sha256": {
+          "$ref": "provenance-v1.schema.json#/$defs/sha256"
+        }
+      }
+    },
+    "artifact": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "output_schema",
+            "media_type",
+            "calendar",
+            "precipitation_representation",
+            "numeric_origin",
+            "content_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "output_schema": {
+              "const": {
+                "id": "org.openwepp.cligen.cli.text",
+                "version": "1"
+              }
+            },
+            "media_type": {
+              "const": "text/plain; charset=utf-8"
+            },
+            "calendar": {
+              "const": "proleptic_gregorian"
+            },
+            "precipitation_representation": {
+              "const": "parametric"
+            },
+            "numeric_origin": {
+              "const": "observed_f64_generated_f32"
+            },
+            "content_sha256": {
+              "$ref": "provenance-v1.schema.json#/$defs/sha256"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "output_schema",
+            "media_type",
+            "calendar",
+            "precipitation_representation",
+            "numeric_origin",
+            "content_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "output_schema": {
+              "const": {
+                "id": "org.openwepp.cligen.cli.parquet",
+                "version": "2"
+              }
+            },
+            "media_type": {
+              "const": "application/vnd.apache.parquet"
+            },
+            "calendar": {
+              "const": "proleptic_gregorian"
+            },
+            "precipitation_representation": {
+              "const": "parametric"
+            },
+            "numeric_origin": {
+              "const": "observed_f64_generated_f32"
+            },
+            "content_sha256": {
+              "const": null
+            }
+          }
+        }
+      ]
+    }
+  }
+}

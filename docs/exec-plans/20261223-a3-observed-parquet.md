@@ -6,7 +6,7 @@ Run cligen-rs on a wepppy daily Parquet file without rewriting its
 columns. Produce typed climate that a future WEPP reader can use for
 hourly humidity. This plan coordinates one multi-step implementation
 in [A3](../work-packages/20261223-a3-observed-parquet/package.md).
-The present dispatch covers design and scaffolding only.
+The implementation dispatch starts at ab15fe1 on main. Commit locally and stop for operator review.
 
 ## Progress
 
@@ -22,7 +22,7 @@ The present dispatch covers design and scaffolding only.
   PRISM mapping and file-based design evidence.
 - [x] 2026-12-23 17:30 PST — specified one producer-prepared file per
   series and verified renamed roles, inline wind and a Boolean mask.
-- [ ] Freeze implementation fixtures and machine schemas.
+- [x] 2026-12-23 17:40 PST — Freeze implementation fixtures and machine schemas.
 - [ ] Implement input resolution and the observed generation seam.
 - [ ] Publish v2, verify readback, record review and disposition.
 
@@ -173,3 +173,7 @@ VPD path and replaced the design preflight with fresh producer checks.
 
 Revision 5, 2026-12-23 — moved assembly entirely to the producer.
 Replaced the dataset-specific calendar with a mapped observation mask.
+
+Revision 6, 2026-12-23 — froze direct Snappy frames and offline rejection
+vectors in artifacts/inputs. Run freeze.py on the preflight output and
+compare freeze.txt before generation. Added the masked VP example.
