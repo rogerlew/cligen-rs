@@ -1,0 +1,250 @@
+{
+  "manifest_sha256": "c659712f278d4277cfadf2d73c29fca5733b66cd0981d2bce711be05e5c7e8e6",
+  "days": 708562,
+  "audits": [
+    {
+      "index": 100,
+      "days": 10957,
+      "distinct_donors": 6184,
+      "protected_sha256": "104483cebb54b5a92fde230713dec02fca519c09d5a12ff5d403a1218b88e660",
+      "mismatches": 0
+    },
+    {
+      "index": 101,
+      "days": 10957,
+      "distinct_donors": 6131,
+      "protected_sha256": "4e6c58703e9f28dcc24772b254fa95b27b96734d695e5c01c07f180de75f12f7",
+      "mismatches": 0
+    },
+    {
+      "index": 102,
+      "days": 10957,
+      "distinct_donors": 6165,
+      "protected_sha256": "8d1327bac33f4a8f8fb41451b1f1b087bd94442915ee35ed4a4837f0e66aeb19",
+      "mismatches": 0
+    },
+    {
+      "index": 103,
+      "days": 10957,
+      "distinct_donors": 6216,
+      "protected_sha256": "a527c04086b62f8e5549f067ff1720c84733435dd0b555315160ed5db69826f4",
+      "mismatches": 0
+    },
+    {
+      "index": 104,
+      "days": 10957,
+      "distinct_donors": 6154,
+      "protected_sha256": "6a17d07a8a919240ca8f64a5b324b9f553bd24c3f044784cd9725db2db1a00e9",
+      "mismatches": 0
+    },
+    {
+      "index": 105,
+      "days": 10957,
+      "distinct_donors": 6132,
+      "protected_sha256": "aac6e1b1bdbe55914ca2cf3de6201bbdffab117b7b4ebd3fbf3b1dc240e771b1",
+      "mismatches": 0
+    },
+    {
+      "index": 106,
+      "days": 36524,
+      "distinct_donors": 9463,
+      "protected_sha256": "92178d43c24e63a1b285da40809f0bd8095552e95be10b3e3cd49febfebfa449",
+      "mismatches": 0
+    },
+    {
+      "index": 107,
+      "days": 36524,
+      "distinct_donors": 9433,
+      "protected_sha256": "aa325bdba853c03a0445087daf598554cb359714d3ca31a9d827de844b131421",
+      "mismatches": 0
+    },
+    {
+      "index": 108,
+      "days": 36524,
+      "distinct_donors": 9431,
+      "protected_sha256": "b0fedf3cbd23c139a0f3e160a39d51e4fe5d561fc08fbfc0ed327369c0d9d9db",
+      "mismatches": 0
+    },
+    {
+      "index": 109,
+      "days": 36524,
+      "distinct_donors": 9463,
+      "protected_sha256": "3fed9c647f147c3dd88d609c23982e40b2451a7f1892eb39fca3c28ee7977f8c",
+      "mismatches": 0
+    },
+    {
+      "index": 110,
+      "days": 36524,
+      "distinct_donors": 9413,
+      "protected_sha256": "550571050cd699f3c394e8640ef36e6595e623894bb9f3fc8f7d70501ad439e1",
+      "mismatches": 0
+    },
+    {
+      "index": 111,
+      "days": 36524,
+      "distinct_donors": 9374,
+      "protected_sha256": "bdf6eec15c5d435230346f8cc2a98298371af07d92e4eef0361664da3430529a",
+      "mismatches": 0
+    },
+    {
+      "index": 112,
+      "days": 10957,
+      "distinct_donors": 6171,
+      "protected_sha256": "8e0e5dcc11de602daa747fc299c83a8af82bf811450d93b76f816ae6b71cfd09",
+      "mismatches": 0
+    },
+    {
+      "index": 113,
+      "days": 10957,
+      "distinct_donors": 6118,
+      "protected_sha256": "fb7a79795565de7b151710548022a156c197c121fc2b4da0b26de4fe87e26cf5",
+      "mismatches": 0
+    },
+    {
+      "index": 114,
+      "days": 10957,
+      "distinct_donors": 6225,
+      "protected_sha256": "a06e1dbf95d74c6c17e75130ce6521d8a2e73fc6254e7e706a08605935caccf0",
+      "mismatches": 0
+    },
+    {
+      "index": 115,
+      "days": 10957,
+      "distinct_donors": 6224,
+      "protected_sha256": "aa6a11addec248237f159515e6df21ccadb9303c1d503951aaabe5b98908b80e",
+      "mismatches": 0
+    },
+    {
+      "index": 116,
+      "days": 10957,
+      "distinct_donors": 6093,
+      "protected_sha256": "be3a7a778b1dc4c155038d90731b5b795c0e0d85a2ea7a665f6fb24795fcc4b4",
+      "mismatches": 0
+    },
+    {
+      "index": 117,
+      "days": 10957,
+      "distinct_donors": 6154,
+      "protected_sha256": "8f8e38c4560b61fa48c379e3078cd7c3f9ac7b8bbdb70fb03fe1b4ef787146c1",
+      "mismatches": 0
+    },
+    {
+      "index": 118,
+      "days": 36524,
+      "distinct_donors": 9469,
+      "protected_sha256": "d70900124c9c824277a9d959dd6ee32b20a8fb2108f7a7ba38010a3032212ae5",
+      "mismatches": 0
+    },
+    {
+      "index": 119,
+      "days": 0,
+      "parent_failure": "cligen: weather: day 36012: invalid weather domain"
+    },
+    {
+      "index": 120,
+      "days": 36524,
+      "distinct_donors": 9426,
+      "protected_sha256": "d2c0c2b3b38d1ae388333a2d3cfd8c9d0945fb0ecbd9cf571db8bc4be0d125e7",
+      "mismatches": 0
+    },
+    {
+      "index": 121,
+      "days": 36524,
+      "distinct_donors": 9409,
+      "protected_sha256": "32d905c7acd94b50db506fef1ae8528d0177f66bbe7b562790d41b44529df932",
+      "mismatches": 0
+    },
+    {
+      "index": 122,
+      "days": 0,
+      "parent_failure": "cligen: weather: day 36012: invalid weather domain"
+    },
+    {
+      "index": 123,
+      "days": 36524,
+      "distinct_donors": 9460,
+      "protected_sha256": "cefaba9f87e6686021f35da265ca4a2d51e25e225307383f9a1a961f0ca93bd6",
+      "mismatches": 0
+    },
+    {
+      "index": 124,
+      "days": 10957,
+      "distinct_donors": 6417,
+      "protected_sha256": "2f82bbc4477cb2f24f70bc04ef8467822228b9083bd72b65fb1271877d4c4827",
+      "mismatches": 0
+    },
+    {
+      "index": 125,
+      "days": 10957,
+      "distinct_donors": 6371,
+      "protected_sha256": "7211f615c9c351213f1f927cd5da1b0cd2592f39f814541feac0befe68067137",
+      "mismatches": 0
+    },
+    {
+      "index": 126,
+      "days": 10957,
+      "distinct_donors": 6392,
+      "protected_sha256": "a9943253a3474eb02cedb280e1a39a8964b9bea0fa3a26655377908bd90481ec",
+      "mismatches": 0
+    },
+    {
+      "index": 127,
+      "days": 10957,
+      "distinct_donors": 6366,
+      "protected_sha256": "13ac15dec22787de6830c2d2eb5de9e79ef8a79f87baf41c2c59d9290bbc7c9b",
+      "mismatches": 0
+    },
+    {
+      "index": 128,
+      "days": 10957,
+      "distinct_donors": 6361,
+      "protected_sha256": "3d45635ef7275981b622dbec6c5f5a736a46a5831aaefe5a405ef113ab82cf05",
+      "mismatches": 0
+    },
+    {
+      "index": 129,
+      "days": 10957,
+      "distinct_donors": 6390,
+      "protected_sha256": "a081cc230360235678e853894f2dd08fc01cd08ebfee9890f5d9fe90fa839593",
+      "mismatches": 0
+    },
+    {
+      "index": 130,
+      "days": 36524,
+      "distinct_donors": 9710,
+      "protected_sha256": "ea59fc8f67104b82810317518af08ca747112fe45ff466a1efd351781d800406",
+      "mismatches": 0
+    },
+    {
+      "index": 131,
+      "days": 36524,
+      "distinct_donors": 9701,
+      "protected_sha256": "0bd850eaf85fcf0218762610f9d0c924110e5ac7084f0b2318fd385656683ca1",
+      "mismatches": 0
+    },
+    {
+      "index": 132,
+      "days": 0,
+      "parent_failure": "cligen: weather: day 32313: invalid weather domain"
+    },
+    {
+      "index": 133,
+      "days": 36524,
+      "distinct_donors": 9746,
+      "protected_sha256": "e1709f9e0039f9143f26972effe76cfcac4698b144e8e3fcbcc721af8f92a9d4",
+      "mismatches": 0
+    },
+    {
+      "index": 134,
+      "days": 36524,
+      "distinct_donors": 9665,
+      "protected_sha256": "f4123f9164b8bb6264a679a5f68b342ebc98bb055f5d2c7ee3571bfdb5eac565",
+      "mismatches": 0
+    },
+    {
+      "index": 135,
+      "days": 0,
+      "parent_failure": "cligen: weather: day 32313: invalid weather domain"
+    }
+  ]
+}
