@@ -84,3 +84,21 @@ A roster match cannot show daily assimilation. Keep scores reserved
 and obtain station-excluded predictors or qualify an independent network
 before calibrating. Do not relax screens or reuse reserved confirmation
 data to increase counts.
+
+## Handoff to B3a and B3b
+
+The [2027 roadmap](../../ROADMAP.md#first-priority--2027-us-station-database)
+calls for one development package. Use the [audit findings](artifacts/results.md)
+and [replay instructions](artifacts/replay.md) to distinguish two populations.
+
+* Develop and compare methods within the 298 fit candidates. Preserve the
+  76 calibration and 35 evaluation candidates for their assigned purposes.
+  Keep reserved observations, residuals and scores out of B3 development.
+* Apply frozen rules to the full inventory using eligible predictors. Account
+  for all 2,765 exact filename keys, including buffered, quarantined and
+  unresolved entries. Record poor fits, retained values and unresolved fields
+  separately. Preserve the original inputs, flags and geographic roles.
+
+Record descriptive uncertainty and independent validation status separately.
+The B1/B2 independence hold remains in force. B3 can complete the inventory
+and test corrections without claiming calibrated intervals or revising A4d.
