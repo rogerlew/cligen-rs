@@ -157,3 +157,32 @@ and previous dry counts separately. For a half record also require ten
 current wet depths. For uncertainty diagnostics take the absolute change
 in the blended estimate including any selected fixed correction. D, C, B,
 A precedence applies to eligible estimates. U and E take priority.
+
+## B3.1 evidence layout
+
+Use the exact filename as primary key throughout. The private station
+table carries the original digest and records 1–3 and 83 verbatim plus
+scope, grade and reason for their fields. The digest resolves the entire
+legacy file in B12-1. The historical field table indexes records 4–82
+and slots 1–12 by filename, record and slot. Slot is calendar month
+except for the time-to-peak CDF, where it is bin. Preserve 2015 values in
+declared file units. The original lexemes remain authoritative.
+
+The detailed table uses filename, field, threshold and month. Include the
+two P diagnostics and the entire mm1 sensitivity in addition to the 12
+candidate parameters. Store comparable history, each source statistic
+and adjustment, source and effective weights, first and selected estimates,
+complete year bits (bit 0 = 1991), days, denominators, separate scale
+components, flags and reasons. Join source cells, roles and location
+warnings to the pinned B1/B2 support and station tables by exact key.
+Absent estimates and diagnostics are null. Unsupported estimates have no
+active weights. E resolves to history via the record map and U has no
+usable value. Diagnostic-only rows with inadequate data have no historical
+fallback and use U. Suppress catalog estimates at unresolved locations.
+
+Only the primary 79 × 12 slots contribute to each station's grade counts.
+Scalar and interpolation metadata have their own station disposition.
+Summarize weakest contemporary fields separately from the always retained
+historical rows. Keep summaries and checksums public. Keep detailed values,
+fit comparisons and original bytes private. This research layout creates
+no generator or distribution contract.
