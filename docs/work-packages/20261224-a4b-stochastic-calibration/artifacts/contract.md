@@ -49,3 +49,17 @@ wet), centers and logical row digest. Each support record includes day,
 year and lag counts, singleton and constant components. Report counts
 at ≥1 mm, ≥10 mm and upper-tail wet rank ≥0.95. Unsupported states have
 no centers. No operational reader, generator profile or new weather law.
+
+## Development fit seal before temporal validation
+
+The two clean builds agree byte for byte. [Seal](dev-seal.json)
+binds the [reviewed input](dev-fit.json), companion, support and errors.
+The fit implementation and the X1 screen are frozen at this commit.
+Compare monthly and state-specific means, 5th/50th/95th percentiles
+(linear), Pearson correlations between wet depth and weather, lag-one
+correlations on eligible pairs by current month, and paired moisture
+endpoint quantiles, covariance or correlation and joint tail counts.
+Use null for undefined statistics. Include the New Meadows endpoint
+diagnostics in the specification on both partitions. No tuning.
+Preserve all eligible days for distributional summaries even in
+incomplete periods. No monthly or annual totals on incomplete periods.
