@@ -16,16 +16,20 @@ axes. A revision of one does not imply a revision of another.
 
 ## First priority — 2027 US station database
 
-**B1–B6 precede further stochastic v2 generator development and promotion.**
+**B3–B6 precede further stochastic v2 generator development and promotion.**
 Estimate contemporary station climate and quantify how well each monthly
 target is known. Keep the 2015 collection, production defaults and existing
 Parquet v2 interfaces unchanged. The 2027 designation identifies the release.
-Use 1991–2020 as the proposed normal period and verify coverage in B2.
+Keep 1991–2020 as the comparison window. The [B1 and B2 audit](work-packages/20261224-us-2027-b1-b2/package.md)
+supports development on explicitly eligible fields and dates. Independent
+uncertainty calibration remains on hold. All 111 geographically withheld
+candidates match PRISM normal input identifiers. Before calibration obtain
+field-specific exclusion evidence or an independent point network with
+documented location histories. Preserve the split and reserve evaluation
+outcomes for B5. Do not infer independence from product agreement.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B1 · Station inventory and elevation audit** | Start with all 2,765 [US 2015 catalog entries](specifications/SPEC-STATION-DB.md). Reconcile identifiers, station moves, record periods, coordinates and elevation units. Compare reported elevations with WEPPpy's 30 m NED VRT, the terrain range allowed by coordinate precision and each grid's effective elevation. | A reproducible crosswalk, terrain diagnostics and an explicit disposition for every station, including unresolved locations. Preserve reported values. |
-| **B2 · Comparable climate records** | Align PRISM, gridMET, Daymet and available point observations by period, calendar, units, variable definition and wet-day rule. Audit native spatial support, shared inputs and station assimilation. Treat 2015 parameters with unknown periods as historical references. | Before fitting, pin source versions, [Daymet calendar](specifications/SPEC-A10-CORPUS.md), masks, eligible months and years, field coverage and geographically separate fit, calibration and evaluation stations. Identify which observations are independent. |
 | **B3 · Reconciliation and uncertainty** | Fit residual terrain corrections and nonnegative weights summing to one by field, season and terrain, pooling sparse groups. Account for shared PRISM and gridMET information. Compare with 2015, single products and a simple median. | For each station, month and field, retain raw and adjusted estimates, weights, uncertainty bounds, support and reasons for exclusions. Freeze the method and discrepancy rules before B5. |
 | **B4 · Provisional database and explorer** | Build one versioned DuckDB file with sources, diagnostics, parameters and [station documents](specifications/SPEC-STATION-DOCUMENT.md). Generate a static map and search index with per-station views and optional DuckDB-Wasm queries over Parquet exports. | Trace any 2027 estimate to its inputs. Plot monthly normals, weights, uncertainty and differences from 2015 alongside elevations and quality flags. Check site exports against the database. |
 | **B5 · Independent validation** | Score withheld observations by region, terrain, month and field. Check bias, interval coverage and width, extreme events and unresolved sites. Run replicated 30- and 100-year simulations with the existing generator against both collections. | Report station estimation error separately from generator error and simulation variability. Record which fields and stations qualify, retain historical values with provenance where justified, and flag unsupported cases. |
