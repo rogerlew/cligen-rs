@@ -72,10 +72,17 @@ monthly PRISM and gridMET depth by the B3.5 wet-day count. Total errors
 fell at both thresholds. At ≥1 mm the count still exceeded observations
 and wet-day mean error rose 14.99%. [B3.7](work-packages/20261224-us-2027-b37/artifacts/results.md)
 then used PRISM wet frequency with B3.5 persistence. Error in rain after
-dry days increased at both thresholds. Retain B3.5 for development.
-Any new occurrence hypothesis should address persistence and frequency
-together. Prioritize qualified independent point evidence before making
-an accuracy claim.
+dry days increased at both thresholds.
+
+[B3.8](work-packages/20261224-us-2027-b38/artifacts/results.md) adjusted
+wet-day frequency and persistence together while preserving B3.6 monthly
+targets. Combined error fell 5.80% above zero and 28.05% at ≥1 mm against
+B3.5. All four development comparisons passed. Above zero, the wet-day
+mean error at the 95th percentile grew 6.76% and annual precipitation
+remained high by 12.21 mm on average. Retain B3.5 as the development
+baseline. For B3.8, identify independent point evidence and freeze a
+qualification protocol before accessing new observations. Preserve
+the reserved partitions and existing releases.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
