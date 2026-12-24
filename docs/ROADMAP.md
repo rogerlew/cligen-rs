@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## First priority — 2027 US station database
 
-**Complete B4 through B6 before further stochastic v2 generator
+**Complete B5 and B6 before further stochastic v2 generator
 development and promotion.**
 Estimate contemporary station climate and quantify how well each monthly
 target is known. Keep the 2015 collection, production defaults and existing
@@ -32,12 +32,19 @@ outcomes for B5. Do not infer independence from product agreement.
 [B3a and B3b](work-packages/20261224-us-2027-b3a-b3b/package.md) supply
 a complete provisional inventory and [two sets of flags](work-packages/20261224-us-2027-b3a-b3b/artifacts/flags.csv).
 The selected rain correction improved fit-block averages but worsened
-1,156 monthly B3 flags. B4 must expose both passes, 92 unresolved stations,
+1,156 monthly B3 flags. B4 exposes both passes, 92 unresolved stations,
 retentions and missing diagnostics. Follow the [B4 handoff](work-packages/20261224-us-2027-b3a-b3b/artifacts/replay.md).
+
+The [B4 archive and explorer](work-packages/20261224-us-2027-b4/package.md)
+are ready for local inspection. [Preview and replay](work-packages/20261224-us-2027-b4/artifacts/replay.md)
+preserve the provisional 2027.b4.1 station links. B5 should freeze
+transfer criteria and the simulation design before using evaluation
+evidence. The [paired comparison](work-packages/20261224-us-2027-b4/artifacts/results.md)
+shows 55 station promotions and 75 demotions on unchanged support.
+Agreement does not qualify the withheld gauges for independent testing.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B4 · Provisional database and explorer** | Build one versioned DuckDB with sources, diagnostics, parameters and [station documents](specifications/SPEC-STATION-DOCUMENT.md). Generate a static map, search and versioned station views from it. Apply the [fixed B3.1 grading reference](specifications/SPEC-US-2027-AGREEMENT.md) to both passes. | Verify deep links, database and site parity, all grade boundaries and revision comparisons. Plot monthly 2015, PRISM, gridMET, Daymet and 2027 values, elevations, effective weights and exclusions. |
 | **B5 · Validation** | Test geographic transfer on the reserved evaluation set. Separate it from any independently qualified comparison. Run replicated 30- and 100-year simulations with the existing generator against both collections. | Report station estimation error, generator error and simulation variability separately. Assess extremes and report which claims remain unsupported by field and region. |
 | **B6 · Publication and replay** | Package immutable releases with redistribution review, hashes and deterministic SQLite, `.par` and `.station.json` exports. Verify CLIGEN and WEPPpy readback, precision and project replay. Adapt Forest's Pages pipeline for trusted self-hosted builds and deployment from main. | Reopen an old project after an upgrade, regenerate with its original inputs and follow its original diagnostics link. Verify downloads and site-only builds without rebuilding climate. Keep selection opt-in. |
 
@@ -46,7 +53,7 @@ retentions and missing diagnostics. Follow the [B4 handoff](work-packages/202612
 Use only the 298 fit candidates for development, including comparisons
 across held-out blocks within fit. Freeze each method before applying it
 catalog-wide. Use eligible grid predictors and metadata for that application.
-Keep the 76 calibration and 35 evaluation point records sealed through B4. Never tune
+Keep the 76 calibration and 35 evaluation point records sealed until their authorized stages. Never tune
 from their results. Preserve [B1/B2 masks and roles](specifications/SPEC-US-2027-EVIDENCE.md).
 Catalog coverage confers no permission to fill missing observations.
 
@@ -80,8 +87,8 @@ absolute error criteria by field. Test them only on qualified evidence.
 
 ### Versioned replay and station links
 
-Follow the [B3 identity contract](specifications/SPEC-US-2027-B3.md#immutable-identities). Implement the explorer in B4 and
-project pinning in B6. Each release binds the collection, database revision
+Follow the [B3 identity contract](specifications/SPEC-US-2027-B3.md#immutable-identities). Preserve the B4 routes and
+implement project pinning in B6. Each release binds the collection, database revision
 and digest, exact station filename, parameter digest, reconciliation revision
 and source manifest. Preserve old releases. WEPPcloud links must resolve
 the project's original station view even after a newer revision ships.

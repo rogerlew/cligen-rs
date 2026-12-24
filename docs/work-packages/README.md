@@ -23,7 +23,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
-| [20261224-us-2027-b4](20261224-us-2027-b4/package.md) | SCAFFOLDED — Provisional US 2027 archive and explorer |
+| [20261224-us-2027-b4](20261224-us-2027-b4/package.md) | EXECUTED-COMPLETE — Private DuckDB, fixed agreement grades and static station explorer. B5 transfer design next. |
 | [20261224-us-2027-b3a-b3b](20261224-us-2027-b3a-b3b/package.md) | EXECUTED-COMPLETE — US station first pass, block tests and provisional grades. Independent calibration remains on hold. |
 | [20261224-us-2027-b1-b2](20261224-us-2027-b1-b2/package.md) | EXECUTED-HOLD-INDEPENDENCE — B1 inventory and B2 harmonization complete. B3 development only. |
 | [20261224-a4b-stochastic-calibration](20261224-a4b-stochastic-calibration/package.md) | SCAFFOLDED — A4b-STOCH offline station calibration with PRISM Daily and gridMET |
