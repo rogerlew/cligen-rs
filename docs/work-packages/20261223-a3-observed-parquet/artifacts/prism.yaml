@@ -1,0 +1,18 @@
+cligen_runspec: 1
+station: {par: station.par}
+mode: observed
+generation_profile: observed_parquet_v1
+simulation: {begin_year: 2021, years: 1, interpolation: fourier}
+observed:
+  parquet: prism.prn.parquet
+  source: prism_observed
+  calendar: gregorian_v1
+  humidity: paired_vpd_v1
+  columns:
+    date: date
+    precip_mm: "ppt(mm)"
+    tmin_c: "tmin(degc)"
+    tmax_c: "tmax(degc)"
+    vpdmin_pa: {column: "vpdmin(hPa)", unit: hPa}
+    vpdmax_pa: {column: "vpdmax(hPa)", unit: hPa}
+output: {cli: prism.cli, parquet: prism.cli.parquet}

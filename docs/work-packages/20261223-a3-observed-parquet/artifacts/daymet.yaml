@@ -1,0 +1,20 @@
+cligen_runspec: 1
+station: {par: station.par}
+mode: observed
+generation_profile: observed_parquet_v1
+simulation: {begin_year: 2021, years: 1, interpolation: fourier}
+observed:
+  parquet: daymet_2021-2021.parquet
+  source: daymet
+  calendar: wepppy_daymet_padded_v1
+  humidity: daily_tdew_v1
+  columns:
+    date: "__index_level_0__"
+    precip_mm: "prcp(mm/day)"
+    tmin_c: "tmin(degc)"
+    tmax_c: "tmax(degc)"
+    tdew_c: "tdew(degc)"
+    solar_langley_day: "srad(l/day)"
+    wind_velocity_m_s: "vs(m/s)"
+    wind_direction_deg: "th(DegreesClockwisefromnorth)"
+output: {cli: daymet.cli, parquet: daymet.cli.parquet}

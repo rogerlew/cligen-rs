@@ -16,10 +16,17 @@ axes. A revision of one does not imply a revision of another.
 
 ## Active queue
 
+**2026-12-23 · A3 observed weather interchange, scaffolded.** Freeze
+offline fixtures for [mapped Parquet input and humidity-aware output](work-packages/20261223-a3-observed-parquet/package.md)
+under the [proposed contract](specifications/SPEC-OBSERVED-PARQUET.md)
+and [ExecPlan](exec-plans/20261223-a3-observed-parquet.md). This bounded
+cligen-rs work reopens file I/O for observed climates only. Keep wepppy
+and WEPP Forest integration deferred.
+
 **Operator direction 2026-07-15: continue stochastic climate-generator
 development, retire the stopped A8c runtime first, and replace incremental
-candidate rescue with a calibration-first successor family.** File/I/O,
-openWEPP, WEPPcloud, PyO3, and other consumer-integration work remains deferred;
+candidate rescue with a calibration-first successor family.** Outside A3, file I/O,
+openWEPP, WEPPcloud, PyO3, and other consumer integration remain deferred;
 it is not a prerequisite for this research sequence.
 
 **Operator direction 2026-07-16: execute A10 as one cohesive package per
@@ -1297,7 +1304,7 @@ operator direction. Each lands behind a versioned profile or specification.
 | # | Item | Mechanism | Acceptance |
 |---|---|---|---|
 | A2 | **Native f64 mode** | Uniform-f64 engine; measured faithful↔native divergence characterization; the idiomatic destination architecture (faithful modules graduate to executable spec) | Divergence documented per variable; profile `native-f64-v1`; quality report ≥ faithful on groups A/B |
-| A3 | **Observed parquet input + single-pass substitution + leap-year imputation** (SPEC-OBSERVED-INPUT) | f64 parquet observed series; variable replacement in one pass; leap-day handling | Spec + fixtures; kills the flatfile→wepppyo3→flatfile round-trip |
+| A3 follow-up | **General observed calendar imputation** | Separate explicit fill policies from producer-supplied dates | Preserve source masks and disclose every generated value |
 | A4b | **Station mutation and localization utilities** | Provenance-stamped PRISM localization, future-climate deltas, and mean/CV scaling against the modern station schema; no mutation operation selects generation behavior. | Every mutation is explicit and deterministic, carries complete lineage into output provenance, and produces a schema-valid declared station model. |
 | A6 | **PyO3 surface** (SPEC-PYO3) | Python bindings, Arrow zero-copy hand-off | wepppy consumes without flatfiles |
 

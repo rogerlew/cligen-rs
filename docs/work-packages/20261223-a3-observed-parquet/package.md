@@ -1,0 +1,132 @@
+# A3 — Observed Parquet input and humidity-aware climate output
+
+Status: `SCAFFOLDED` · Date: 2026-12-23 · Evidence mode: Mixed
+(design review and offline fixture preflight only)
+
+[Flow contract](../../observed-weather-flow.md) · [Specification](../../specifications/SPEC-OBSERVED-PARQUET.md) · [Living ExecPlan](../../exec-plans/20261223-a3-observed-parquet.md) · [Design evidence](artifacts/review.md)
+
+## Objective
+
+Let `cligen run inp.yaml` produce an observed climate directly from
+a mapped daily Parquet series. Preserve the supplied weather at source
+precision, synthesize the storm once and deliver TDmin, TDmax and enough
+information to reconstruct hourly humidity on WEPP Forest's clock.
+Make archived wepppy files usable without a mandatory rewrite.
+
+## Scope and authority
+
+Implement only the cligen-rs side. The operator reopened the observed
+input and substitution portion of deferred A3. Keep general calendar
+imputation, native f64 engine, automatic station selection, PyO3,
+wepppy changes, WEPP reader changes, phase calibration and adoption out
+of scope. Existing station selection stays explicit. Use synthetic and
+redistributable fixtures, without research confirmation data or network
+dependencies for tests.
+
+[ADR-0001](../../decisions/0001-source-code-authority-port.md) governs
+faithful behavior. Preserve `reference/cligen532/cligen.f:3052–3083`
+(PRN), 3086–3176 (daily generation and output), 3189 (stop) and
+3524–3572 (year resolution) in legacy mode. A3 is an explicit extension
+under `observed_parquet_v1`. Apply
+[ADR-0002](../../decisions/0002-quality-metrics-authority.md) to quality
+reporting. No scientific promotion follows from file interoperability.
+
+## Plan
+
+1. **Freeze fixtures before code.** Use [gridMET](artifacts/gridmet.yaml),
+   [Daymet](artifacts/daymet.yaml) and [PRISM](artifacts/prism.yaml)
+   as proposed runspecs. Create small offline Parquet fixtures, hashes,
+   expected normalized rows, humidity reference vectors and rejection
+   fixtures. Include a real archived schema and an independent reader.
+   Freeze updated runspec, profile, provenance, mapped-input and v2
+   output contracts and field manifest. Keep v1 artifacts immutable.
+2. **Resolve input.** Add typed role bindings, explicit units and a
+   date-aware observed cursor. Check schema and semantic resolver agree.
+   Reject mixed sources, unknown mappings and invalid data before RNG
+   initialization or output creation.
+3. **Generate and publish.** Feed the existing observed storm seam,
+   retain mapped f64 values, calculate humidity once, and produce
+   `.cli.parquet` v2 and text with shared provenance. Cover quality,
+   staging, overwrite and failure cleanup. Keep unmapped generation
+   and the legacy route unchanged.
+4. **Verify the boundary.** Run the CLI and independent readback.
+   Reconstruct H4 at hourly test temperatures using only v2. Report
+   first differences, source retention and text rounding, masks,
+   quality and reproducibility. Publish usage and migration notes.
+   Update the registry, catalog and roadmap at disposition.
+
+## Data calendar and missingness preflight
+
+Before scientific execution freeze an offline verifier receipt under
+`artifacts/`. The [design preflight](artifacts/preflight.txt) checks
+producer layouts. The implementation must independently reproduce it
+and add negative cases. Use Gregorian [start, end) at midnight. Require
+all mapped values daily. Only complete source masks admit observational
+months or years. Count padded dates separately from usable forcing.
+
+| Case | Window | Axis / source / masked | Required observation |
+|---|---|---|---|
+| gridMET and synthetic leap fixture | 2020-01-01 to 2021-01-01 | 366 / 366 / 0 | Feb 29 and Dec 31 present |
+| Ordinary Daymet and synthetic PRISM | 2021-01-01 to 2022-01-01 | 365 / 365 / 0 | No leap day or year-end loss |
+| Producer-padded Daymet | 2020-01-01 to 2021-01-01 | 366 / 365 / 1 | Keep supplied Dec 31 forcing, exclude it from observed counts |
+| Raw official Daymet leap year | same leap window | 366 expected / 365 / 1 | Reject incomplete forcing without shifting Feb 29 |
+| Optional archival Daymet layout | 1980-01-01 to 2026-01-01 | 16802 / 16790 / 12 under padded convention | No VP or wind columns required for direct TD |
+
+Use `gregorian_v1` or `wepppy_daymet_padded_v1` as specified.
+[Official Daymet](../../specifications/SPEC-A10-CORPUS.md#daymet-calendar-contract)
+retains February 29 and omits December 31 in leap years. Test boundary
+duplicates across row groups, missing interior and last rows, and a
+missing humidity measure on a dry day. No implicit dates or imputation.
+
+## Execution and dispatch
+
+One cligen-rs implementation owner executes all four steps after
+dispatch. Repository `/workdir/cligen-rs`, start on `main` from current
+`origin/main` including this scaffold or its local unpushed continuation.
+Keep commits local. No push target is authorized for this assignment.
+Do not reset local work. Read `AGENTS.md`, the coding standard, spec,
+review and ExecPlan first.
+
+## Gates
+
+Run from the repository root. The production coverage and complexity
+gates apply to the implementation.
+
+```sh
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+cargo llvm-cov --workspace --lcov --output-path target/lcov.info
+cargo crap --workspace --lcov target/lcov.info --exclude 'tests/**' --fail-above
+```
+
+- All 12 faithful CLI goldens stay byte-identical. Preserve PRN
+  sentinel/EOF behavior, v1 Parquet, station parameter identity, profile
+  defaults and prior provenance vectors. Never regenerate old goldens
+  to clear a failure.
+- Test `.prn.parquet` and ordinary `.parquet`, renamed/reordered
+  physical columns, pandas timestamps, supplemental columns and
+  explicit unit conversions. Equivalent inputs produce equal normalized
+  weather. Distinct mappings and bytes retain distinct lineage.
+- Prove exact canonical source retention, including sub-PRN wet amounts,
+  dry days and unchanged supplied Daymet TD with conflicting unused VP.
+  Test equal temperatures, saturation, cold dry air, reversed dew-point
+  endpoints, an interior maximum, nonpositive vapor pressure, VPD
+  conversion and impossible pairs. Require agreement to the published
+  precision of the independent [vectors](artifacts/preflight.txt).
+- Read output with arrow-rs and a second implementation. Check schema,
+  dates, masks, projection, conditioning, humidity reconstruction and
+  lineage. Changing humidity alone must leave generated storm fields
+  and RNG state unchanged. Check invalid paths, collisions, bad columns,
+  nonfinite values and interrupted writes leave no new final artifacts
+  or damage to previous ones.
+
+## Exit criteria and artifacts
+
+`EXECUTED-COMPLETE` requires all gates and a reviewed offline end-to-end
+example for each method. Record fixture and artifact hashes, preflight,
+commands, tool versions, first divergences, reader comparison and
+disposition under `artifacts/`. For `EXECUTED-HOLD-<reason>` retain the
+smallest failing input, exact observation, violated contract and first
+corrective action. The current scaffold establishes design evidence
+only. Next action is implementation fixture freeze.
