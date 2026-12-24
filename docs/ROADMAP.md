@@ -16,8 +16,8 @@ axes. A revision of one does not imply a revision of another.
 
 ## First priority — 2027 US station database
 
-**B3a and B3b form one work package. Complete B3a through B6 before
-further stochastic v2 generator development and promotion.**
+**Complete B4 through B6 before further stochastic v2 generator
+development and promotion.**
 Estimate contemporary station climate and quantify how well each monthly
 target is known. Keep the 2015 collection, production defaults and existing
 Parquet v2 interfaces unchanged. The 2027 designation identifies the release.
@@ -29,10 +29,14 @@ field-specific exclusion evidence or an independent point network with
 documented location histories. Preserve the split and reserve evaluation
 outcomes for B5. Do not infer independence from product agreement.
 
+[B3a and B3b](work-packages/20261224-us-2027-b3a-b3b/package.md) supply
+a complete provisional inventory and [two sets of flags](work-packages/20261224-us-2027-b3a-b3b/artifacts/flags.csv).
+The selected rain correction improved fit-block averages but worsened
+1,156 monthly grades. B4 must expose both passes, 92 unresolved stations,
+retentions and missing diagnostics. Follow the [B4 handoff](work-packages/20261224-us-2027-b3a-b3b/artifacts/replay.md).
+
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B3a · Complete first pass** | Specify version identities and reconcile 1991–2020 fields across the catalog. Compare single products, a median, equal weights, terrain correction and conservative weights accounting for shared PRISM and gridMET inputs. Keep 2015 as the historical baseline. | Every one of the 2,765 case-sensitive filenames has a result or explicit disposition for every parameter and month. Preserve the first pass for comparison. |
-| **B3b · Quality and corrections** | Classify each result, quantify disagreement and identify recurring failures by field, season, terrain and support. Test targeted corrections against B3a on fit blocks. | Show before and after errors, regressions, grade counts, retained values and unresolved cases. Freeze the selected method and flag rules before validation. |
 | **B4 · Provisional database and explorer** | Build one versioned DuckDB with sources, diagnostics, parameters and [station documents](specifications/SPEC-STATION-DOCUMENT.md). Generate a static map, search and versioned station views from it. | Verify deep links and data parity. Plot monthly 2015, PRISM, gridMET, Daymet and 2027 values, raw and adjusted estimates, elevations, effective weights, quality flags and exclusions. |
 | **B5 · Validation** | Test geographic transfer on the reserved evaluation set. Separate it from any independently qualified comparison. Run replicated 30- and 100-year simulations with the existing generator against both collections. | Report station estimation error, generator error and simulation variability separately. Assess extremes and report which claims remain unsupported by field and region. |
 | **B6 · Publication and replay** | Package immutable releases with redistribution review, hashes and deterministic SQLite, `.par` and `.station.json` exports. Verify CLIGEN and WEPPpy readback, precision and project replay. Adapt Forest's Pages pipeline for trusted self-hosted builds and deployment from main. | Reopen an old project after an upgrade, regenerate with its original inputs and follow its original diagnostics link. Verify downloads and site-only builds without rebuilding climate. Keep selection opt-in. |
@@ -42,7 +46,7 @@ outcomes for B5. Do not infer independence from product agreement.
 Use only the 298 fit candidates for development, including comparisons
 across held-out blocks within fit. Freeze each method before applying it
 catalog-wide. Use eligible grid predictors and metadata for that application.
-Keep the 76 calibration and 35 evaluation point records sealed. Never tune
+Keep the 76 calibration and 35 evaluation point records sealed through B4. Never tune
 from their results. Preserve [B1/B2 masks and roles](specifications/SPEC-US-2027-EVIDENCE.md).
 Catalog coverage confers no permission to fill missing observations.
 
@@ -53,7 +57,7 @@ corroboration before excluding plausible extremes. Reconcile wet-day
 transitions and conditional depth together, including sensitivity to the
 wet threshold. Retain historical storm and wind fields where necessary.
 
-Freeze reproducible, field-specific criteria for these provisional flags.
+Preserve the [frozen field criteria](specifications/SPEC-US-2027-B3.md) for these provisional flags.
 Report grade counts and the weakest fields for each station. Keep poor
 fits visible through every revision.
 
@@ -76,7 +80,7 @@ absolute error criteria by field. Test them only on qualified evidence.
 
 ### Versioned replay and station links
 
-Define the identity contract in B3a. Implement the explorer in B4 and
+Follow the [B3 identity contract](specifications/SPEC-US-2027-B3.md#immutable-identities). Implement the explorer in B4 and
 project pinning in B6. Each release binds the collection, database revision
 and digest, exact station filename, parameter digest, reconciliation revision
 and source manifest. Preserve old releases. WEPPcloud links must resolve
