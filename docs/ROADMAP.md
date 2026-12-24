@@ -16,6 +16,13 @@ axes. A revision of one does not imply a revision of another.
 
 ## Active queue
 
+**Development and release infrastructure, 2026-12-23.** The
+[CI and Zenodo package](work-packages/20261223-ci-zenodo-governance/package.md)
+is scaffolded for operator review. It covers protected PRs, trusted runners,
+source archiving, citation, grant review and executable JSON sidecars.
+The [consumer review](work-packages/20261223-ci-zenodo-governance/artifacts/sidecars.md)
+leaves wepppy integration and production selection deferred.
+
 **Operator direction 2026-07-15: continue stochastic climate-generator
 development, retire the stopped A8c runtime first, and replace incremental
 candidate rescue with a calibration-first successor family.** Further file I/O,
