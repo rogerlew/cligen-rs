@@ -9,14 +9,14 @@
   <div class="notice">
     <strong>24 December 2026 · Current position</strong>
     <p>
-      B3.1 remains the provisional reference. Removing Daymet made the remaining
-      grids agree more closely, but at the primary wet-day threshold the
-      estimates moved farther from station observations.
-      <a href="#d07">See the test</a>.
+      B3.1 remains the provisional reference. The monthly depth constraint
+      improved average results at both thresholds, but too many wet days made
+      the estimated amount per wet day too small.
+      <a href="#d09">See the latest decision</a>.
     </p>
   </div>
   <p>
-    All eight decisions below were made on 24 December 2026. The first five
+    All nine decisions below were made on 24 December 2026. The first five
     entries reconstruct the sequence from the linked project records.
   </p>
   <article id="d01">
@@ -156,10 +156,30 @@
       It remains available as an experiment.
     </p>
     <h2>Daily totals improved while wet-day amounts got worse</h2>
-    <p>These are average absolute errors with each geographic block weighted equally. The arrows go from B3.1 to B3.2. Lower values are better. For the combined score above we divided each error by its fixed scale so that all seven measures contribute.</p>
-    <div class="scroll" role="region" aria-label="Average errors on common dates" tabindex="0">
-      <table><thead><tr><th>Measure</th><th>Above 0 mm</th><th>At least 1 mm</th></tr></thead>
-      <tbody>@ERRORS@</tbody></table>
+    <p>
+      These are average absolute errors with each geographic block weighted
+      equally. The arrows go from B3.1 to B3.2. Lower values are better. For the
+      combined score above we divided each error by its fixed scale so that all
+      seven measures contribute.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Average errors on common dates"
+      tabindex="0"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th>Measure</th>
+            <th>Above 0 mm</th>
+            <th>At least 1 mm</th>
+          </tr>
+        </thead>
+        <tbody>
+          @ERRORS@
+        </tbody>
+      </table>
     </div>
     <p>
       Across the catalog, 1,393 station grades rose and 20 fell. The set of
@@ -168,7 +188,8 @@
       of 4,006. See why
       <a href="daymet.html#interpretation">agreement can be misleading</a>.
     </p>
-    <a href="./#experiment">Compare the stations</a> · <a href="errors.json">Errors by field</a> ·
+    <a href="./#experiment">Compare the stations</a> ·
+    <a href="errors.json">Errors by field</a> ·
     <a href="comparison.json">Monthly changes</a> ·
     <a href="@REPO@/20261224-us-2027-b5a-b6/artifacts/results.md"
       >Methods and limitations</a
@@ -184,5 +205,23 @@
       still opens the version used for the project.
     </p>
     <a href="releases.html">Versions and replay</a>
+  </article>
+  <article id="d09">
+    <a href="#d09">09 · B3.3 · Development test failed</a>
+    <h2>Keep monthly totals and wet-day amounts under separate checks</h2>
+    <p>
+      The direct split took rain frequency from the original blend and amounts
+      from the blend without Daymet. At the primary threshold that increased
+      combined error by 8.09%. We then kept the original transitions and
+      calculated the wet-day mean needed to reach the monthly precipitation
+      target.
+    </p>
+    <p>
+      Average error fell 5.44% above zero and 4.22% at 1 mm. But the largest
+      wet-day mean errors grew too much at the primary threshold. At 1 mm,
+      errors in mean and skew exceeded the limits. Neither the full constraint
+      nor changing the mean alone passed. Both earlier snapshots stay unchanged.
+    </p>
+    <a href="balance.html">Explore the B3.3 results by threshold and field</a>
   </article>
 </main>
