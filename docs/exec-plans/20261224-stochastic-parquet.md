@@ -17,8 +17,10 @@ moisture variables together with precipitation produces better weather.
 - [x] 2026-12-24 11:30 UTC — Implement A4a-STOCH, verify both readers and compare all seven runs.
 - [x] 2026-12-24 11:33 UTC — Complete the local gates and record the supplemental 200-year row-group check.
 - [x] 2026-12-24 14:50 UTC — Scaffold [A4b-STOCH](../work-packages/20261224-a4b-stochastic-calibration/package.md) and verify synthetic calendar and unit controls.
-- [ ] 2026-12-24 — Qualify real PRISM Daily and gridMET inventories.
-- [ ] 2026-12-24 — Fit and reproduce station companions, then evaluate withheld dates and repeat at Fish Springs.
+- [x] 2026-12-24 15:18 UTC — Review development source masks, retain strict holds and freeze X1 exclusions.
+- [x] 2026-12-24 15:20 UTC — Seal development fits before validation and freeze comparison before replication.
+- [x] 2026-12-24 15:23 UTC — Repeat at Fish Springs and audit the six companions.
+- [x] 2026-12-24 15:25 UTC — Reproduce both phases from private source snapshots and verify local gates.
 - [ ] 2026-12-24 — A4c-STOCH experimental joint generator.
 - [ ] 2026-12-24 — A4d-STOCH evaluation and disposition.
 
@@ -41,7 +43,18 @@ The prepared Python checker represented cases as tuples in memory and
 lists on disk. Normalizing cases to lists made the final comparison
 type-consistent. The frozen control file remains unchanged.
 
+The 1984 Explorer header says AN91d. Checking all seven native
+grids resolved the sample at printed precision. The solar grid carries
+an91/r2112 and the remaining fields carry an81 identifiers. The pilot
+also exposed 14 reversed VPD days and one reversed temperature day.
+
 ## Decision Log
+
+- 2026-12-24 — Preserve S0 partition holds. The operator authorized
+  X1 to reject reversed days with both adjacent lags. Apply this rule
+  to both products, phases and periods before any fit. Preserve native
+  grid identifiers by field. Use fresh unfloored gridMET via the
+  isolated producer in the [replay record](../work-packages/20261224-a4b-stochastic-calibration/artifacts/replay.md).
 
 - 2026-12-24 — Preserve the released 6.0.1 capability and sidecar
   fixtures. Development builds advertise the two generated profiles
@@ -72,15 +85,16 @@ A4a established [continuous v2 interoperability](../specifications/SPEC-STOCHAST
 The [execution record](../work-packages/20261224-a4a-stochastic-parquet/artifacts/verification.md)
 covers 47,480 days with unchanged weather, process counts and 17 existing
 QC diagnostics. The generated RHmax cap applied on 20,561 days. This
-describes the seven synthetic runs only. A4b starts with PRISM Daily
-source qualification. Humidity skill and downstream adoption remain open.
+describes the seven synthetic runs only.
 
-A4b preparation exercised A3 synthetic inputs, including rejection of
-the five-field PRISM file. No real weather inventory has passed the
-study preflight. Older WEPPpy point and interpolated gridMET data can
-contain a Tmin floor. Require fresh, unfloored data. The separate WEPPpy
-package `20261224_gridmet_dewpoint` owns the legacy text adjustment.
-Quantify its effect only in a sensitivity diagnostic.
+A4b produced [six development companions](../work-packages/20261224-a4b-stochastic-calibration/artifacts/results.md)
+with 65,727 eligible fit days. All 21,918 validation rows had supported
+month and wet state. Twenty-three wet depths lay outside the historical
+monthly range. Strict pressure exceedance on fresh New Meadows gridMET
+was 85.1% in fit and 70.3% later. The historical Tmin floor moves
+below-Tmin days to equality. Keep native extrema and explicit scalar
+dew point. Start A4c with New Meadows PRISM and retain A4a controls.
+No release, downstream qualification or skill decision.
 
 ## Context and Orientation
 
@@ -150,7 +164,7 @@ or hold with the failed criterion and next bounded test.
 Use CONUS PRISM Daily at 30 arcseconds (about 800 m) as the first
 candidate. The [February 2026 PRISM dataset description](https://prism.oregonstate.edu/documents/PRISM_datasets.pdf#page=1)
 documents daily solar coverage from 1 January 1981. Pin the daily series
-(AN81d through 2020, AN91d thereafter), cell, release, extraction method,
+by field, cell, release, extraction method,
 units and input hashes. The existing monthly PRISM normals used for
 station localization cannot supply these daily relationships.
 
@@ -191,8 +205,8 @@ measurements before claiming physical skill.
 
 ## Concrete Steps
 
-For A4b execution use `research/a4b-stoch-calibration` from current
-`origin/main`. Reproduce the [synthetic checks](../work-packages/20261224-a4b-stochastic-calibration/package.md#execution),
+For A4b replay use the [snapshot protocol](../work-packages/20261224-a4b-stochastic-calibration/artifacts/replay.md).
+The research branch started at 329953b. Reproduce the [synthetic checks](../work-packages/20261224-a4b-stochastic-calibration/package.md#execution),
 then follow the [source audit](../work-packages/20261224-a4b-stochastic-calibration/artifacts/sources.md)
 for a seven-field New Meadows sample. Record actual source identities,
 counts and gaps before any fit. Preserve the fit hashes before evaluating
@@ -239,9 +253,8 @@ data.
 Use the existing [climate layout](../specifications/SPEC-CLI-PARQUET.md)
 and [A3 daily humidity rules](../specifications/SPEC-OBSERVED-PARQUET.md#daily-humidity-in-cligen-rs).
 The test oracle needs Python and PyArrow. A4a introduces no dataset or
-runtime model dependency. A4b needs a verified seven-field PRISM
-inventory and separate gridMET inputs. This planning revision involves
-no data acquisition or changes to WEPPpy or Forest.
+runtime model dependency. A4b uses a verified seven-field PRISM
+inventory and separate gridMET inputs. WEPPpy and Forest are unchanged.
 
 Revision 2026-12-24 — Opened the four-stage plan and prepared A4a.
 
@@ -254,3 +267,7 @@ Revision 2026-12-24 — Executed A4a and retained the PRISM-first A4b plan.
 Revision 2026-12-24 — Scaffolded A4b with separate product roles, a
 bounded date and site design, and executable synthetic preflight tests.
 Real source qualification and calibration remain open.
+
+Revision 2026-12-24 — Executed A4b. Recorded the operator-approved
+X1 handling, preserved strict holds, validated the replication and
+bounded the A4c handoff. All pilot weather is exposed development data.

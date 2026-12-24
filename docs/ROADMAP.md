@@ -22,8 +22,7 @@ station document and the queued A4b station utilities.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| [A4b-STOCH](work-packages/20261224-a4b-stochastic-calibration/package.md) · scaffolded | Qualify seven PRISM Daily fields at New Meadows first. Fit joint weather residuals by wet state, retaining precipitation amount and lagged weather. Compare gridMET separately. | Repeatable station companions, calendar and support receipts, temporal validation and a frozen site replication. |
-| A4c-STOCH | Test a declared joint generator conditioned on precipitation occurrence and amount, season and preceding weather. | Consistent thermal, solar and humidity vectors with retained storm synthesis and reproducible runs. |
+| A4c-STOCH | Start from [A4b support and limitations](work-packages/20261224-a4b-stochastic-calibration/artifacts/results.md#a4c-handoff). Test a declared joint generator conditioned on precipitation occurrence and amount, season and preceding weather. | Consistent thermal, solar and humidity vectors with retained storm synthesis and reproducible runs. |
 | A4d-STOCH | Evaluate against A4a and held-out weather at 30 and 100 years. | Quantify precipitation, persistence, compound events and downstream effects before considering promotion. |
 
 [WEPPpy K10 and release 6.0.1](work-packages/20261224-k10-release/package.md) — qualify, publish and verify.
