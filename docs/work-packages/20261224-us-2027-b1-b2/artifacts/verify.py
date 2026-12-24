@@ -113,6 +113,16 @@ def verify_product(name, stations):
             assert days + int(r["invalid"]) <= int(r["available"])
         counts[k, c, v] = days
     for r in quality:
+        if name == "ghcn":
+            assert int(r["p_measurement"]) == sum(
+                int(r["prcp_" + k]) for k in "ABCEHIP"
+            )
+            if stations[r["par"]]["role"] != "fit":
+                assert not any(
+                    v
+                    for k, v in r.items()
+                    if "wet" in k or "mm1" in k or k in ("trace", "td_above_low")
+                )
         p = counts[r["par"], r["cell"], "p"]
         assert int(r["pairs"]) <= max(p - 1, 0)
         if r["wet"]:
@@ -123,6 +133,49 @@ def verify_product(name, stations):
         else:
             assert name == "ghcn" and stations[r["par"]]["role"] != "fit"
     return {"status": Counter(r["status"] for r in support), "masks": len(records)}
+
+
+def joint_check(stations):
+    # Bound common support by each input and verify monthly bitmaps.
+    grids = ("prism", "daymet", "gridmet")
+    common = {}
+    maxima = {}
+    for source in (*grids, "ghcn"):
+        for r in read(source + "_coverage.csv"):
+            field = r["field"]
+            if source == "ghcn" and field == "joint":
+                continue
+            if field == "linked_joint":
+                field = "joint"
+            if field not in ("p", "low", "high", "solar", "joint"):
+                continue
+            k = (r["par"], r["cell"] if source == "ghcn" else "", field)
+            maxima[k] = min(maxima.get(k, 10950), int(r["days"]))
+    for r in read("common.csv"):
+        k = (r["par"], r["cell"], r["field"])
+        assert k not in common and (r["scope"] == "grids") == (not r["cell"])
+        mask = bits(r["month_bits"], 360)
+        years = bits(r["year_bits"], 30)
+        assert mask.sum() == int(r["months"]) and years.sum() == int(r["years"])
+        assert np.array_equal(mask.reshape(30, 12).all(axis=1), years)
+        assert 0 <= int(r["days"]) <= maxima[k]
+        if r["cell"]:
+            base = common[r["par"], "", r["field"]]
+            assert int(r["days"]) <= int(base["days"])
+            assert (mask <= bits(base["month_bits"], 360)).all()
+        common[k] = r
+    assert common.keys() == maxima.keys()
+    partitions = read("partitions.csv")
+    eligible = {r["par"] for r in stations.values() if r["role"] in ROLES}
+    assert (
+        len(eligible) == len(partitions) == 409
+        and {r["par"] for r in partitions} == eligible
+    )
+    for r in partitions:
+        assert all(r[k] == stations[r["par"]][k] for k in ("role", "block", "ghcn"))
+        assert r["independent"] == "unproven"
+        assert r["common_years"] == common[r["par"], r["ghcn"], "joint"]["years"]
+    return len(common)
 
 
 def main(sources):
@@ -156,6 +209,8 @@ def main(sources):
         "min_km": spatial(rows),
         "products": {s: verify_product(s, stations) for s in sources},
     }
+    if len(sources) == 4:
+        result["intersections"] = joint_check(stations)
     print(json.dumps(result, indent=2, sort_keys=True))
 
 
