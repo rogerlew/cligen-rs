@@ -1,7 +1,7 @@
 # SPEC-STOCHASTIC-PARQUET — Continuous climate v2
 
-**Draft for [A4a-STOCH](../work-packages/20261224-a4a-stochastic-parquet/package.md).**
-No released executable accepts these selectors. This draft defines the
+**Active for [A4a-STOCH](../work-packages/20261224-a4a-stochastic-parquet/package.md).**
+The development executable advertises these selectors. This contract defines the
 producer and standalone readback in cligen-rs. WEPPpy and WEPP Forest
 must explicitly qualify support before selecting it.
 
@@ -12,7 +12,7 @@ Use [runspec 1](SPEC-RUNSPEC.md), one existing fixed-monthly station
 and years, required `output.cli` and distinct `output.parquet` ending
 in `.cli.parquet`. Choose one of the following profiles explicitly.
 
-| Proposed YAML profile | Daily control | RNG scheme | Required command marker |
+| YAML profile | Daily control | RNG scheme | Required command marker |
 |---|---|---|---|
 | `stochastic_parquet_v1` | `faithful_5_32_3` | `cligen_randn_5_32_3` | `--generation-profile stochastic-parquet-v1` |
 | `stochastic_parquet_wepppy_k10_v1` | `wepppy_k10_v1` | `cligen_randn_wepppy_k10_v1` | `--generation-profile stochastic-parquet-wepppy-k10-v1` |
@@ -67,7 +67,8 @@ endpoints only. Hourly interpolation belongs to the downstream consumer.
 
 ## Identity and readback
 
-Propose provenance 5 for both new profiles and quality envelope 6 with
+Use [provenance 5](provenance-v5.schema.json) for both new profiles and
+[quality envelope 6](quality-report-s6-m3.schema.json) with
 metrics 3. Preserve envelopes 1–4 and quality 1–5. Extend the
 [continuous effective runspec](SPEC-PROVENANCE.md) in canonical order,
 keeping observed and storm null. Append `humidity` with ordered fields
@@ -75,11 +76,12 @@ keeping observed and storm null. Append `humidity` with ordered fields
 `method=melodist_h4_v1`. Hash the compact effective object as usual.
 Require generated origin, continuous mode, the matching profile/RNG
 pair and null `observed_input`. Keep station hashes and actual span.
-Record f32 weather and binary64 derived RH origins separately.
+Set `artifact.numeric_origin=generated_f32_derived_rh_f64` on both artifacts.
 
 Use the [standalone header](climate-header-v2.schema.json) with the
 actual donor geometry and record length, generated span and command.
-Include `diagnostics` with `generated_days` equal to row count,
+Include `diagnostics` with donor `station_id`, `station_location` and
+`station_observed_years` matching the header, `generated_days` equal to row count,
 `observed_days=0`, `saturated_at_tmin`, `saturated_at_tmax`,
 `typed_wet_days`, `text_wet_days` (strictly positive precipitation in
 each representation) and `climate_header_sha256` over the compact header.
@@ -92,11 +94,20 @@ unchanged metric groups and process, and the new text provenance.
 Quality opt-out never disables product validation. Publish the full set
 using [v2 staging and rollback](SPEC-OBSERVED-PARQUET.md#publication-and-recovery).
 
-Add a typed continuous producer and standalone reader alongside the
-mapped API. Preserve existing mapped return types. Share row encoding
-and header checks, dispatch on validated provenance and reject mismatched
-family, marker, metadata, identity, span, humidity, source flags or counts.
-Recompute derived endpoints at standalone intake. Require self-contained
-readback after removing all companions. Freeze exact public signatures,
-schemas and capability advertisement before implementation. Existing
-mapped v2 files retain their own provenance and calendar checks.
+## Public Rust API and discovery
+
+Use `runspec::PreparedRun::generate_stochastic_climate_v2(&self) ->
+Result<GeneratedStochasticClimateV2, RunspecError>` for one in-memory
+projection. Use `generate_and_write` for publication. The result has
+`legacy_cli`, `header`, `rows`, text `provenance` and `process`.
+Use `parquet_output::read_stochastic_cli_parquet_v2(path: &Path) ->
+Result<StochasticParquetReadbackV2, ParquetOutputError>` for a standalone
+copy with header, rows and embedded provenance. Both APIs use
+`runspec::ClimateRowV2` and `runspec::StochasticProvenanceV5`.
+Mapped and v1 APIs reject this family. Check the canonical footer,
+header, identities, complete dates, precision, counts and source flags.
+Recompute RH exactly and count printed wet days using F5.1 rounding.
+
+Require the [v3 probe](capabilities-v3.schema.json), including the
+exact profile, climate 2, provenance 5 and quality 6/3. The 6.0.1
+distribution and its frozen v2 sidecar remain separate.

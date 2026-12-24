@@ -1,8 +1,12 @@
 # SPEC-PROVENANCE — Generated Climate Artifact Provenance
 
-Status: active (K10 revisions 3 and 4, preserving A1 revision 1 and A3 revision 2)
+Status: active (continuous v2 revision 5, K10 revisions 3 and 4, preserving A1 revision 1 and A3 revision 2)
 Surface: deterministic provenance shared by text companions, Parquet metadata,
 and run-emitted quality reports.
+
+## [Continuous climate v2](SPEC-STOCHASTIC-PARQUET.md)
+
+[Version 5](provenance-v5.schema.json) binds the humidity derivation, donor header digest, generated coverage and the selected burn scheme.
 
 ## WEPPpy K10 extension in 6.0.1
 
@@ -12,7 +16,7 @@ command suffix, QC, burn and `cligen_randn_wepppy_k10_v1` scheme. Use the
 canonical field order and hash rules of revisions 1 and 2 respectively.
 A zero burn retains this identity. The Rust V1 and V2 structure names refer
 to the two climate families. Dispatch by the validated envelope version.
-The [combined schema](provenance.schema.json) accepts all four versions.
+The [combined schema](provenance.schema.json) accepts all five versions.
 
 ## Purpose
 

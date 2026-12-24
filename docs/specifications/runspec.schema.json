@@ -406,6 +406,40 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "required": [
+          "generation_profile"
+        ],
+        "properties": {
+          "generation_profile": {
+            "enum": [
+              "stochastic_parquet_v1",
+              "stochastic_parquet_wepppy_k10_v1"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "continuous"
+          },
+          "output": {
+            "required": [
+              "parquet"
+            ]
+          },
+          "rng": {
+            "properties": {
+              "burn": {
+                "maximum": 99999
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -461,7 +495,9 @@
         "fast_batch_v0",
         "observed_parquet_v1",
         "wepppy_k10_v1",
-        "observed_parquet_wepppy_k10_v1"
+        "observed_parquet_wepppy_k10_v1",
+        "stochastic_parquet_v1",
+        "stochastic_parquet_wepppy_k10_v1"
       ],
       "default": "faithful_5_32_3"
     },

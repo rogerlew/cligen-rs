@@ -1,6 +1,6 @@
 # SPEC-GENERATION-PROFILES — Declared Generator Behavior Profiles
 
-Status: active (rev 6 adds WEPPpy K10, rev 5 adds observed Parquet, rev 4; A1 distinguishes canonical structured profile IDs from
+Status: active (rev 7 adds continuous v2, rev 6 adds WEPPpy K10, rev 5 adds observed Parquet, rev 4; A1 distinguishes canonical structured profile IDs from
 legacy command-marker spelling; rev 3 adds the `qc_filter` policy knob under
 ADR-0002; v1 design draft linked below)
 Surface: the `generation_profile` and `qc_filter` selectors in a rev-1
@@ -26,13 +26,17 @@ values are:
 | `observed_parquet_v1` | [One mapped observed file](SPEC-OBSERVED-PARQUET.md), source RANDN storm engine and selectable QC. | Always append `--generation-profile observed-parquet-v1` and emit climate v2. |
 | `wepppy_k10_v1` | Continuous or PRN with K10 burn | See matrix below. |
 | `observed_parquet_wepppy_k10_v1` | Mapped weather with K10 burn | See matrix below. |
+| `stochastic_parquet_v1` | Continuous with original burn and derived RH | [Continuous v2](SPEC-STOCHASTIC-PARQUET.md) |
+| `stochastic_parquet_wepppy_k10_v1` | Continuous with K10 burn and derived RH | [Continuous v2](SPEC-STOCHASTIC-PARQUET.md) |
+
+Both require climate 2, burn 0–99999, provenance 5 and quality 6/3 when enabled.
 
 ## WEPPpy K10 (revision 6, cligen-rs 6.0.1)
 
 The [fork at f7f337b](https://github.com/rogerlew/jimf-cligen532/blob/f7f337b026dc2eee18e098a3c5de72cd0c601a2e/cligen532/cligen.f#L723-L739)
 adds one returned RANDN from K10 immediately after K9 in each burn iteration.
 Count that draw on stream 10. Preserve initial states, warmup, QC, precision,
-interpolation and every downstream operation. Only these two explicit
+interpolation and every downstream operation. In 6.0.1 only these two explicit
 selectors use RNG scheme `cligen_randn_wepppy_k10_v1` even at zero burn.
 
 | YAML profile | Valid input | Inclusive burn range | Climate Parquet | Provenance | Quality / metrics |

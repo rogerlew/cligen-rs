@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/rogerlew/cligen-rs/main/docs/specifications/quality-report-s6-m3.schema.json",
+  "type": "object",
+  "required": [
+    "quality_report_schema_version",
+    "metrics_version",
+    "identity",
+    "par_convergence",
+    "interannual",
+    "covariation",
+    "tails",
+    "process"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "quality_report_schema_version": {
+      "const": 6
+    },
+    "metrics_version": {
+      "const": 3
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "content",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "$ref": "quality-report-s2-m3.schema.json#/$defs/identity_content"
+        },
+        "provenance": {
+          "$ref": "provenance-v5.schema.json",
+          "properties": {
+            "artifact": {
+              "properties": {
+                "media_type": {
+                  "const": "text/plain; charset=utf-8"
+                }
+              }
+            },
+            "effective_runspec": {
+              "properties": {
+                "output": {
+                  "properties": {
+                    "quality": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "par_convergence": {
+      "$ref": "quality-report-s2-m3.schema.json#/$defs/par_convergence",
+      "properties": {
+        "observed_passthrough": {
+          "const": false
+        }
+      }
+    },
+    "interannual": {
+      "$ref": "quality-report-s2-m3.schema.json#/$defs/interannual"
+    },
+    "covariation": {
+      "$ref": "quality-report-s2-m3.schema.json#/$defs/covariation"
+    },
+    "tails": {
+      "$ref": "quality-report-s2-m3.schema.json#/$defs/tails"
+    },
+    "process": {
+      "$ref": "quality-report-s2-m3.schema.json#/$defs/process"
+    }
+  }
+}

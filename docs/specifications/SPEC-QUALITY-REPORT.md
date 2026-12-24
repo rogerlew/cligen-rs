@@ -1,6 +1,6 @@
 # SPEC-QUALITY-REPORT — Machine-Readable Climate Quality Report
 
-Status: active (rev 10 adds K10 envelopes, rev 9 adds envelope 3 for mapped weather, rev 8 — A5a advances only `metrics_version = 3`, adding
+Status: active (rev 11 adds continuous v2, rev 10 adds K10 envelopes, rev 9 adds envelope 3 for mapped weather, rev 8 — A5a advances only `metrics_version = 3`, adding
 complete-period monthly/annual dispersion and dependence, R1mm
 precipitation structure, corrected event-descriptor semantics, and explicit
 winter air-temperature proxies; the report envelope remains version 2. Rev 7 — A1 adds independent `quality_report_schema_version =
@@ -29,6 +29,10 @@ estimator pins)
 Surface: the `<output>.quality.json` sidecar emitted with every
 generated `.cli`, the `cligen quality <file.cli> --par <file.par>`
 standalone subcommand, and the metric definitions both share.
+
+## [Continuous climate v2](SPEC-STOCHASTIC-PARQUET.md)
+
+[Envelope 6](quality-report-s6-m3.schema.json) carries text provenance 5 with metrics 3, generated process counts and false observed passthrough. Post-hoc behavior is unchanged.
 
 ## WEPPpy K10 extension in 6.0.1
 

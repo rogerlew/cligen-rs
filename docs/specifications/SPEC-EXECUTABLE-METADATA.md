@@ -1,4 +1,14 @@
-# Executable metadata v2
+# Executable metadata
+
+## Development probe v3
+
+The [v3 fixture](../../crates/cligen/schemas/capabilities-v3.json) and
+[probe schema](capabilities-v3.schema.json) add the two [continuous
+v2 profiles](SPEC-STOCHASTIC-PARQUET.md), provenance 5 and quality 6.
+Require this full probe for generated humidity. Release metadata below
+remains pinned to the published feature set.
+
+## Executable metadata v2
 
 The release operator publishes one generator per target. Consumers first
 verify the distribution checksum against an independently trusted inventory.
