@@ -1,0 +1,11 @@
+group,threshold,reason,cells,stations
+H,native,eligible,59,5
+H,native,short_matched,361,31
+P,mm1,eligible,240,26
+P,mm1,event_count_or_variance,51,14
+P,mm1,short_matched,129,15
+P,positive,eligible,246,26
+P,positive,event_count_or_variance,45,14
+P,positive,short_matched,129,15
+T,native,eligible,326,31
+T,native,short_matched,94,14
