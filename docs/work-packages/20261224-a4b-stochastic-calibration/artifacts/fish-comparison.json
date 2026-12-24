@@ -9,7 +9,7 @@
     "midpoint_C",
     "solar_ratio"
   ],
-  "monthly_sha256": "4a60bf2212a40a7e5a8524b18643804728eddda87253eadc8a1f7cdc5c05ca00",
+  "monthly_sha256": "f6f1f9515551ed317de512a58ff373f3b0f9e8ab5bc2329aa46243fa1a15fb9c",
   "results": {
     "fish-springs-ut-gridmet": {
       "fit": {
@@ -26,7 +26,7 @@
               "mae": 30.345678561650086,
               "mean_implied": 100.0,
               "mean_native": 69.65432143834991,
-              "r": 0.0407974983977318
+              "r": null
             },
             "warm_eq": 0,
             "warm_gt": 0
@@ -73,7 +73,7 @@
               "mae": 31.60531070353134,
               "mean_implied": 100.0,
               "mean_native": 68.39468929646866,
-              "r": 0.06398555454629251
+              "r": null
             },
             "warm_eq": 0,
             "warm_gt": 0

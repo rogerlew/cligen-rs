@@ -82,7 +82,9 @@ def audit(phase):
                 "pressure partition",
             )
             check(p["floor"]["cold_eq"] == p["raw"]["cold_eq"] + p["below"], "floor")
-        rejects("wrong partition", lambda: fit_partition(*held[key], None))
+            if receipt["product"] == "gridmet":
+                check(p["floor"]["rhmax_pct"]["r"] is None, "constant floor")
+        rejects("wrong partition", lambda key=key: fit_partition(*held[key], None))
     # Change both the validation labels and values in an isolated synthetic role.
     # Use the actual input loader and companion writer for the before/after check.
     with TemporaryDirectory() as tmp, patch("review.BASE", Path(tmp)):

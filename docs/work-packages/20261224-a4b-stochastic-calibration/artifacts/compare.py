@@ -91,6 +91,10 @@ def compare_pressure(pressure, values, product):
         raw=diagnostic(vp),
         floor=diagnostic(np.where(td < low, cold, vp)),
     )
+    # Floor forces VP >= cold. A3 arithmetic can round equality a step
+    # below 100, which is not physical variation for a correlation.
+    if product == "gridmet":
+        result["floor"]["rhmax_pct"]["r"] = None
     if product == "prism":
         result.update(
             cold_nonpositive=int((cold <= a).sum()),

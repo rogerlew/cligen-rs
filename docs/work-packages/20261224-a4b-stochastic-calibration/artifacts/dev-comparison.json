@@ -9,7 +9,7 @@
     "midpoint_C",
     "solar_ratio"
   ],
-  "monthly_sha256": "d1cd94ed9553b89939f06ec6914d1b33c652e9c4b7590b7bec91ee28185b7119",
+  "monthly_sha256": "37c77259faba5e1c1fabd6e66ff83338e9084ee1081765393e6aa3d08fab4423",
   "results": {
     "mt-wilson-ca-gridmet": {
       "fit": {
@@ -26,7 +26,7 @@
               "mae": 42.36242241694048,
               "mean_implied": 100.0,
               "mean_native": 57.63757758305952,
-              "r": 0.016662238613282483
+              "r": null
             },
             "warm_eq": 0,
             "warm_gt": 0
@@ -73,7 +73,7 @@
               "mae": 47.47927730632357,
               "mean_implied": 100.0,
               "mean_native": 52.52072269367643,
-              "r": 0.037585963014006976
+              "r": null
             },
             "warm_eq": 0,
             "warm_gt": 0
@@ -240,7 +240,7 @@
               "mae": 7.5709865839189545,
               "mean_implied": 100.0,
               "mean_native": 92.42901341608103,
-              "r": 0.1141185835733435
+              "r": null
             },
             "warm_eq": 0,
             "warm_gt": 0
@@ -287,7 +287,7 @@
               "mae": 10.973090610457156,
               "mean_implied": 100.0,
               "mean_native": 89.02690938954285,
-              "r": 0.0910714205364635
+              "r": null
             },
             "warm_eq": 0,
             "warm_gt": 0
