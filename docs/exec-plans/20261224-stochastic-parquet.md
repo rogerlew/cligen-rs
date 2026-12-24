@@ -24,9 +24,13 @@ moisture variables together with precipitation produces better weather.
 - [x] 2026-12-24 15:36 UTC — Freeze [A4c-STOCH](../work-packages/20261224-a4c-stochastic-joint/package.md) and check calendar, fitted companion and A4a inputs.
 - [x] 2026-12-24 15:38 UTC — Seal original and K10 runs before scoring and verify the donor stream.
 - [x] 2026-12-24 15:43 UTC — Independently check diagnostics and reproduce A4c on the campaign worktree.
-- [ ] 2026-12-24 — A4d-STOCH evaluation and disposition.
+- [x] 2026-12-24 15:54 UTC — Freeze [A4d-STOCH](../work-packages/20261224-a4d-stochastic-evaluation/package.md) and the station-error criterion.
+- [x] 2026-12-24 15:56 UTC — Review calendar and actual masks before replication.
+- [x] 2026-12-24 15:59 UTC — Reproduce the paired matrix and diagnose the four rejected parents.
+- [x] 2026-12-24 16:04 UTC — Verify the scientific hold and close the evaluation campaign.
 
-Unchecked dates record planning, with no scheduled execution.
+The scientific evaluation is closed on hold. No production adoption
+or downstream change follows from campaign completion.
 
 ## Surprises & Discoveries
 
@@ -55,7 +59,20 @@ last-bit temperature equality. A3 pressure rounding can also collapse
 distinct values. Keep pressure comparisons and the original donor
 ordering separate.
 
+Two A4a wind directions just above 360° cause four rejected
+100-year parents across the two RNG families. Daily coverage can
+also be sparse within an apparently complete GHCN-D inventory span.
+
 ## Decision Log
+
+- 2026-12-24 — The operator set maximum increases in monthly station
+  MAE of 0.5 °C per direct temperature target and 0.5 MJ/m²/day solar.
+  Keep A4c unchanged. Defer the Tmin discrepancy investigation and
+  any versioned database work to a broader station effort.
+- 2026-12-24 — The operator authorized extending PR #10 for the
+  complete campaign and leaving it unmerged. This supersedes the
+  temporary instruction to keep the PR head at 6357c9f.
+
 
 - 2026-12-24 — The operator specified a single campaign worktree
   and PR at the end. Continue locally on research/a4b-stoch-calibration
@@ -119,6 +136,16 @@ station Tmin target error grew from 0.087 to 1.422 °C. Out-of-range
 wet depths were 7.26% of simulated wet days versus 0.32% in validation.
 Freeze independent roles and criteria for both objectives in A4d.
 No results here authorize a production selector or a physical skill claim.
+
+The [A4d evaluation](../work-packages/20261224-a4d-stochastic-evaluation/artifacts/results.md)
+preserved 708,562 paired days across 32 completed scenarios.
+Persistence improved against NASA POWER in all 12 groups, while all
+12 missed the station gate and the external mean-error rule. Keep
+the hold. The external product cannot establish independent point
+humidity or radiation skill. Mt Wilson also produced 80 sampled
+days with nonpositive implied endpoint pressure. No Forest or hourly
+qualification. The next bounded technical decision concerns the
+upper wind-direction limit for v2. No wind adjustment was applied.
 
 ## Context and Orientation
 
@@ -229,6 +256,11 @@ measurements before claiming physical skill.
 
 ## Concrete Steps
 
+Use the [A4d replay](../work-packages/20261224-a4d-stochastic-evaluation/artifacts/replay.md)
+for the final evaluation. Preserve the pinned program and history.
+Validate the input masks before running. Keep all failed cases and
+require exact source and replay matches. No reserved data access.
+
 For A4c use the [sealed replay](../work-packages/20261224-a4c-stochastic-joint/artifacts/replay.md)
 with the private A4b-X1 snapshot. Use unique output directories.
 Compare the source, process, candidate, selection and quality digests
@@ -273,6 +305,11 @@ data.
 
 ## Artifacts and Notes
 
+[A4d freeze](../work-packages/20261224-a4d-stochastic-evaluation/artifacts/freeze.md) ·
+[A4d decision](../work-packages/20261224-a4d-stochastic-evaluation/artifacts/decision.json) ·
+[A4d tables](../work-packages/20261224-a4d-stochastic-evaluation/artifacts/tables.md)
+
+
 [A4c comparison](../work-packages/20261224-a4c-stochastic-joint/artifacts/quality.json) ·
 [A4b pilot](../work-packages/20261224-a4b-stochastic-calibration/artifacts/pilot.json) ·
 [Synthetic receipt](../work-packages/20261224-a4b-stochastic-calibration/artifacts/synthetic.json) ·
@@ -307,3 +344,7 @@ bounded the A4c handoff. All pilot weather is exposed development data.
 Revision 2026-12-24 — Executed A4c locally in the campaign worktree.
 Recorded the PRISM and station-target tradeoff, frozen generator
 controls and pending independent evaluation.
+
+Revision 2026-12-24 — Closed A4d on scientific hold with the
+station criterion and the full rejection record. Present A4b through
+A4d together for operator review. Defer database attribution.

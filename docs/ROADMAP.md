@@ -16,13 +16,11 @@ axes. A revision of one does not imply a revision of another.
 
 ## Active queue
 
-**Stochastic climate Parquet v2.** [Living plan](exec-plans/20261224-stochastic-parquet.md).
-The STOCH suffix keeps this sequence distinct from the completed A4a
-station document and the queued A4b station utilities.
-
-| Stage | Work | Exit evidence |
-|---|---|---|
-| A4d-STOCH | Evaluate [A4c](work-packages/20261224-a4c-stochastic-joint/artifacts/results.md) against A4a and independent weather at 30 and 100 years. Resolve station fidelity and wet-depth support explicitly. | Quantify precipitation, persistence, compound events and downstream effects before considering promotion. |
+**Stochastic weather follow-up.** [A4d disposition](work-packages/20261224-a4d-stochastic-evaluation/artifacts/results.md)
+holds promotion. Resolve the v2 wind-direction boundary and obtain
+colocated hourly evidence before another physical qualification.
+Keep station-target attribution and any station database revision
+deferred to a broader, representative station study.
 
 [WEPPpy K10 and release 6.0.1](work-packages/20261224-k10-release/package.md) — qualify, publish and verify.
 

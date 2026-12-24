@@ -1,6 +1,14 @@
 # A4d-STOCH — Replicated evaluation of joint daily weather
 
-**SCAFFOLDED · 2026-12-24 · Scientific gate**
+**EXECUTED-HOLD-PROMOTION · 2026-12-24 · Scientific gate**
+
+[Decision and limitations](artifacts/results.md) ·
+[Score tables](artifacts/tables.md) · [Reproduction](artifacts/replay.md)
+
+32 of 36 requested cases completed twice. All 708,562 paired days
+preserved protected values. Every group missed at least one station
+limit. Preserve the scientific hold and unchanged A4c candidate.
+The operator authorized extending #10 at campaign close without merging.
 
 [ExecPlan](../../exec-plans/20261224-stochastic-parquet.md) ·
 [Frozen candidate](../../specifications/SPEC-STOCHASTIC-JOINT.md) ·

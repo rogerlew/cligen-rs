@@ -23,6 +23,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261224-a4d-stochastic-evaluation](20261224-a4d-stochastic-evaluation/package.md) | EXECUTED-HOLD-PROMOTION — A4d-STOCH three-station evaluation, immutable candidate and station gate |
 | [20261224-a4c-stochastic-joint](20261224-a4c-stochastic-joint/package.md) | EXECUTED-COMPLETE — A4c-STOCH New Meadows joint weather development experiment |
 | [20261224-a4b-stochastic-calibration](20261224-a4b-stochastic-calibration/package.md) | EXECUTED-COMPLETE — A4b-STOCH, six X1 development companions and three preserved S0 holds |
 | [20261224-a4a-stochastic-parquet](20261224-a4a-stochastic-parquet/package.md) | EXECUTED-COMPLETE — A4a-STOCH continuous climate v2, generated humidity baseline |
