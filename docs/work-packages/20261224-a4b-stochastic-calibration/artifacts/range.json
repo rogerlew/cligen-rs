@@ -1,0 +1,722 @@
+[
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 1,
+    "fit_wet": 269,
+    "validation_wet": 59,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 177.60000000000002,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 2,
+    "fit_wet": 293,
+    "validation_wet": 69,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 211.70000000000002,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 3,
+    "fit_wet": 283,
+    "validation_wet": 77,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 258.8,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 4,
+    "fit_wet": 182,
+    "validation_wet": 35,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 77.30000000000001,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 5,
+    "fit_wet": 102,
+    "validation_wet": 47,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 56.0,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 6,
+    "fit_wet": 56,
+    "validation_wet": 10,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 38.800000000000004,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 7,
+    "fit_wet": 28,
+    "validation_wet": 6,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 14.700000000000001,
+    "below": 0,
+    "above": 2
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 8,
+    "fit_wet": 36,
+    "validation_wet": 5,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 15.5,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 9,
+    "fit_wet": 83,
+    "validation_wet": 9,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 45.1,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 10,
+    "fit_wet": 131,
+    "validation_wet": 28,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 108.4,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 11,
+    "fit_wet": 172,
+    "validation_wet": 41,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 114.60000000000001,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-gridmet",
+    "month": 12,
+    "fit_wet": 247,
+    "validation_wet": 63,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 154.3,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 1,
+    "fit_wet": 276,
+    "validation_wet": 61,
+    "min_mm": 0.28,
+    "max_mm": 181.73,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 2,
+    "fit_wet": 301,
+    "validation_wet": 70,
+    "min_mm": 0.28,
+    "max_mm": 141.84,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 3,
+    "fit_wet": 296,
+    "validation_wet": 87,
+    "min_mm": 0.28,
+    "max_mm": 177.2,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 4,
+    "fit_wet": 184,
+    "validation_wet": 38,
+    "min_mm": 0.26,
+    "max_mm": 83.6,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 5,
+    "fit_wet": 103,
+    "validation_wet": 44,
+    "min_mm": 0.27,
+    "max_mm": 77.4,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 6,
+    "fit_wet": 62,
+    "validation_wet": 10,
+    "min_mm": 0.28,
+    "max_mm": 25.57,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 7,
+    "fit_wet": 27,
+    "validation_wet": 7,
+    "min_mm": 0.27,
+    "max_mm": 16.8,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 8,
+    "fit_wet": 27,
+    "validation_wet": 3,
+    "min_mm": 0.37,
+    "max_mm": 25.19,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 9,
+    "fit_wet": 66,
+    "validation_wet": 10,
+    "min_mm": 0.32,
+    "max_mm": 74.8,
+    "below": 1,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 10,
+    "fit_wet": 127,
+    "validation_wet": 21,
+    "min_mm": 0.25,
+    "max_mm": 119.15,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 11,
+    "fit_wet": 188,
+    "validation_wet": 47,
+    "min_mm": 0.26,
+    "max_mm": 128.49,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "mt-wilson-ca-prism",
+    "month": 12,
+    "fit_wet": 263,
+    "validation_wet": 72,
+    "min_mm": 0.28,
+    "max_mm": 139.0,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 1,
+    "fit_wet": 563,
+    "validation_wet": 153,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 41.900000000000006,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 2,
+    "fit_wet": 501,
+    "validation_wet": 143,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 21.5,
+    "below": 0,
+    "above": 3
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 3,
+    "fit_wet": 569,
+    "validation_wet": 163,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 34.4,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 4,
+    "fit_wet": 503,
+    "validation_wet": 130,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 22.5,
+    "below": 0,
+    "above": 2
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 5,
+    "fit_wet": 488,
+    "validation_wet": 138,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 32.2,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 6,
+    "fit_wet": 405,
+    "validation_wet": 93,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 35.4,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 7,
+    "fit_wet": 227,
+    "validation_wet": 37,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 20.5,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 8,
+    "fit_wet": 228,
+    "validation_wet": 30,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 20.900000000000002,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 9,
+    "fit_wet": 239,
+    "validation_wet": 65,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 24.900000000000002,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 10,
+    "fit_wet": 343,
+    "validation_wet": 105,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 39.300000000000004,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 11,
+    "fit_wet": 556,
+    "validation_wet": 131,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 23.3,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "new-meadows-id-gridmet",
+    "month": 12,
+    "fit_wet": 559,
+    "validation_wet": 163,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 36.1,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 1,
+    "fit_wet": 436,
+    "validation_wet": 137,
+    "min_mm": 0.26,
+    "max_mm": 35.82,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 2,
+    "fit_wet": 346,
+    "validation_wet": 122,
+    "min_mm": 0.26,
+    "max_mm": 36.71,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 3,
+    "fit_wet": 369,
+    "validation_wet": 149,
+    "min_mm": 0.26,
+    "max_mm": 30.41,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 4,
+    "fit_wet": 328,
+    "validation_wet": 123,
+    "min_mm": 0.29,
+    "max_mm": 28.77,
+    "below": 1,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 5,
+    "fit_wet": 359,
+    "validation_wet": 132,
+    "min_mm": 0.26,
+    "max_mm": 32.86,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 6,
+    "fit_wet": 282,
+    "validation_wet": 99,
+    "min_mm": 0.25,
+    "max_mm": 34.35,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 7,
+    "fit_wet": 133,
+    "validation_wet": 23,
+    "min_mm": 0.27,
+    "max_mm": 19.66,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 8,
+    "fit_wet": 128,
+    "validation_wet": 32,
+    "min_mm": 0.28,
+    "max_mm": 54.27,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 9,
+    "fit_wet": 161,
+    "validation_wet": 66,
+    "min_mm": 0.26,
+    "max_mm": 43.04,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 10,
+    "fit_wet": 216,
+    "validation_wet": 97,
+    "min_mm": 0.28,
+    "max_mm": 39.7,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 11,
+    "fit_wet": 369,
+    "validation_wet": 121,
+    "min_mm": 0.26,
+    "max_mm": 47.93,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "new-meadows-id-prism",
+    "month": 12,
+    "fit_wet": 421,
+    "validation_wet": 153,
+    "min_mm": 0.26,
+    "max_mm": 52.95,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 1,
+    "fit_wet": 188,
+    "validation_wet": 59,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 11.600000000000001,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 2,
+    "fit_wet": 217,
+    "validation_wet": 39,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 15.600000000000001,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 3,
+    "fit_wet": 246,
+    "validation_wet": 64,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 17.900000000000002,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 4,
+    "fit_wet": 269,
+    "validation_wet": 83,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 26.3,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 5,
+    "fit_wet": 252,
+    "validation_wet": 93,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 25.3,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 6,
+    "fit_wet": 159,
+    "validation_wet": 14,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 15.9,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 7,
+    "fit_wet": 166,
+    "validation_wet": 47,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 13.700000000000001,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 8,
+    "fit_wet": 175,
+    "validation_wet": 41,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 36.7,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 9,
+    "fit_wet": 162,
+    "validation_wet": 52,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 23.900000000000002,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 10,
+    "fit_wet": 202,
+    "validation_wet": 37,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 16.2,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 11,
+    "fit_wet": 185,
+    "validation_wet": 45,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 15.200000000000001,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-gridmet",
+    "month": 12,
+    "fit_wet": 167,
+    "validation_wet": 69,
+    "min_mm": 0.30000000000000004,
+    "max_mm": 17.400000000000002,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 1,
+    "fit_wet": 144,
+    "validation_wet": 50,
+    "min_mm": 0.26,
+    "max_mm": 15.07,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 2,
+    "fit_wet": 143,
+    "validation_wet": 34,
+    "min_mm": 0.26,
+    "max_mm": 19.1,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 3,
+    "fit_wet": 181,
+    "validation_wet": 58,
+    "min_mm": 0.26,
+    "max_mm": 26.14,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 4,
+    "fit_wet": 208,
+    "validation_wet": 69,
+    "min_mm": 0.27,
+    "max_mm": 23.15,
+    "below": 0,
+    "above": 1
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 5,
+    "fit_wet": 181,
+    "validation_wet": 95,
+    "min_mm": 0.27,
+    "max_mm": 32.8,
+    "below": 1,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 6,
+    "fit_wet": 119,
+    "validation_wet": 18,
+    "min_mm": 0.28,
+    "max_mm": 21.96,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 7,
+    "fit_wet": 117,
+    "validation_wet": 33,
+    "min_mm": 0.26,
+    "max_mm": 21.19,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 8,
+    "fit_wet": 118,
+    "validation_wet": 34,
+    "min_mm": 0.26,
+    "max_mm": 37.03,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 9,
+    "fit_wet": 119,
+    "validation_wet": 48,
+    "min_mm": 0.26,
+    "max_mm": 28.02,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 10,
+    "fit_wet": 156,
+    "validation_wet": 34,
+    "min_mm": 0.26,
+    "max_mm": 20.23,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 11,
+    "fit_wet": 139,
+    "validation_wet": 33,
+    "min_mm": 0.26,
+    "max_mm": 19.04,
+    "below": 0,
+    "above": 0
+  },
+  {
+    "key": "fish-springs-ut-prism",
+    "month": 12,
+    "fit_wet": 124,
+    "validation_wet": 64,
+    "min_mm": 0.27,
+    "max_mm": 27.34,
+    "below": 0,
+    "above": 0
+  }
+]
