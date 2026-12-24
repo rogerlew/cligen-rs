@@ -18,6 +18,7 @@ use cligen::stations::{cache_root_from_env, Manifests};
 #[derive(Debug, Parser)]
 #[command(
     name = "cligen",
+    version,
     about = "Run a schema-versioned CLIGEN inp.yaml document"
 )]
 struct Cli {
@@ -27,6 +28,12 @@ struct Cli {
 
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// Print machine-readable support for run files and climate products.
+    Capabilities {
+        /// Emit the versioned JSON capability contract.
+        #[arg(long, required = true)]
+        json: bool,
+    },
     /// Parse, validate, resolve, and open declared inputs without generating output.
     Validate { input: PathBuf },
     /// Validate the document, enforce overwrite policy, and write `.cli`, its
@@ -194,6 +201,10 @@ enum StationsCommand {
 fn main() -> ExitCode {
     let cli = Cli::parse();
     let result = match cli.command {
+        Command::Capabilities { .. } => std::io::stdout()
+            .lock()
+            .write_all(include_bytes!("../../schemas/capabilities-v1.json"))
+            .map_err(|error| error.to_string()),
         Command::Validate { input } => load_runspec_file(&input)
             .map(|_| ())
             .map_err(|error| error.to_string()),

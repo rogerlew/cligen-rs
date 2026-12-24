@@ -123,20 +123,27 @@ impl PreparedRun {
         }
         paths.extend(self.input_paths.iter().cloned().map(|p| ("input", p)));
         validate_unique_destinations(&paths)?;
-        #[cfg(unix)]
+        #[cfg(any(unix, windows))]
         reject_hardlinks(&paths)?;
         Ok(destinations)
     }
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 fn reject_hardlinks(paths: &[(&str, PathBuf)]) -> Result<(), RunspecError> {
-    use std::os::unix::fs::MetadataExt;
     let mut seen = std::collections::HashSet::new();
     for (_, path) in paths {
-        match fs::metadata(path) {
-            Ok(m) => {
-                if !seen.insert((m.dev(), m.ino())) {
+        #[cfg(unix)]
+        let identity = fs::metadata(path).map(|m| {
+            use std::os::unix::fs::MetadataExt;
+            (m.dev(), m.ino())
+        });
+        // Keep the NTFS identities live together until preflight is complete.
+        #[cfg(windows)]
+        let identity = same_file::Handle::from_path(path);
+        match identity {
+            Ok(id) => {
+                if !seen.insert(id) {
                     return Err(invalid(
                         "output",
                         "hard link aliases another input or destination",

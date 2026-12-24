@@ -314,7 +314,13 @@ fn suffix_only_parquet_basename_is_a_valid_declared_destination() {
 #[test]
 fn aliased_and_reserved_destinations_fail_before_text_publication() {
     let root = repo_root();
-    let work = root.join("target/a1-output-aliases");
+    // Windows canonical paths use a verbatim prefix. Joining ".." there
+    // collapses the alias before the runspec ever sees two distinct names.
+    let work = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .ancestors()
+        .nth(2)
+        .unwrap()
+        .join("target/a1-output-aliases");
     let nested = work.join("nested");
     std::fs::create_dir_all(&nested).unwrap();
     let cases = [
@@ -339,6 +345,7 @@ fn aliased_and_reserved_destinations_fail_before_text_publication() {
         (work.join("ﬀ.cli.parquet"), work.join("ff.cli.parquet")),
     ];
     for (cli, parquet) in cases {
+        assert_ne!(cli.as_os_str(), parquet.as_os_str());
         let _ = std::fs::remove_file(&cli);
         let _ = std::fs::remove_file(&parquet);
         let yaml = format!(
