@@ -1,0 +1,127 @@
+{
+  "new-meadows-id/id106388.par": {
+    "station_sha256": "63d7d5185480279d7160d1b7301c54cc2ab2396e6aac8218a5c28c89bd9f7b65",
+    "runs": [
+      {
+        "case": [
+          "continuous",
+          1,
+          31,
+          null,
+          11322
+        ],
+        "daily_sha256": "cc8c7065283fc62e8f717ad57ab48320359b7577a2dfb56592ed49d2506a8cb3",
+        "weather_sha256": "2a43e8b37caa01bf49179b2134df8020174fb941c53350c97f7399a90b192d32",
+        "process_sha256": "e152cb4a8ec5fbfeb284f662e7616188d55750d2b429edce42f7f7abd54a22a6",
+        "wet": 2411,
+        "saturated_at_tmin": 9784,
+        "saturated_at_tmax": 0
+      },
+      {
+        "case": [
+          "k10",
+          1,
+          4,
+          17,
+          1461
+        ],
+        "daily_sha256": "4da34918969d0a7c9df456b0e423dd94a5d3d65709b5ab72755e75af08cfed23",
+        "weather_sha256": "423fd0259d6ae272bbd8657f09528857f45c1619a5da8c9fa5dd1728a08db295",
+        "process_sha256": "c56dca5c178ee739392ea60050f0c64b1c1122b38c7e24b24f87fca8ac1663b9",
+        "wet": 299,
+        "saturated_at_tmin": 1252,
+        "saturated_at_tmax": 0
+      },
+      {
+        "case": [
+          "k10",
+          100,
+          1,
+          0,
+          365
+        ],
+        "daily_sha256": "2a4983a5d6b481a6c1a69989ed7db1d8b7b3d9cf43aa2fa62f558eb779ff9bb9",
+        "weather_sha256": "97562f75144ab97f1c17c408e79807a9159550825d5c66b679a05fb62457abbd",
+        "process_sha256": "308c3573d6326f131e6cb70e886e2877a62228b9a7b2d18191b2a3b54095675c",
+        "wet": 73,
+        "saturated_at_tmin": 310,
+        "saturated_at_tmax": 0
+      },
+      {
+        "case": [
+          "continuous",
+          400,
+          1,
+          null,
+          366
+        ],
+        "daily_sha256": "1eda8be8a7b586fa60d8ccc84ed2151fafce5c188825c838a886deae0faca769",
+        "weather_sha256": "2a60128d50f21f476950e1fe18d7411c5ec50e7c16975f39753df000de87b363",
+        "process_sha256": "0307939647b0e92acdac2998fcabdd380b162fb7a98ad5e3e938d6ee86252f25",
+        "wet": 74,
+        "saturated_at_tmin": 313,
+        "saturated_at_tmax": 0
+      }
+    ]
+  },
+  "mt-wilson-ca/ca046006.par": {
+    "station_sha256": "ca38c64beae76a87aab3a3b2c66c1ecc165a34c6a79b76b3d20b45180b255351",
+    "runs": [
+      {
+        "case": [
+          "continuous",
+          1,
+          31,
+          null,
+          11322
+        ],
+        "daily_sha256": "ab930ad9d1bc2b4599ddd05e10212e1368efdfe98ef6771e9a46fafab39696f0",
+        "weather_sha256": "eebe433c62301386bd3c3828a86527bad7ee6a619f6d2d6dda269d3dabba0097",
+        "process_sha256": "25f40e2f460fbed756ebec5eff3b7092e1387509740a50a9fd413ef682563cfb",
+        "wet": 1379,
+        "saturated_at_tmin": 2451,
+        "saturated_at_tmax": 0
+      }
+    ]
+  },
+  "fish-springs-ut/ut422852.par": {
+    "station_sha256": "2698ca16f3a765d82c8c04e96e1926d857d208617ede2247c6752e2f4ca1f198",
+    "runs": [
+      {
+        "case": [
+          "continuous",
+          1,
+          31,
+          null,
+          11322
+        ],
+        "daily_sha256": "87ff6368cfd0dbac3c4ee1f28cda37393e15235bfbe77643054b46e6ef54f697",
+        "weather_sha256": "ab90d9b270d27a260e5c523fc941c0e2b1582d5698c6fa617569ccc3fa89a4ae",
+        "process_sha256": "67c78495a77805313446a931586678fccb92677c9bcb006590f2a16de32a4437",
+        "wet": 1612,
+        "saturated_at_tmin": 2150,
+        "saturated_at_tmax": 0
+      }
+    ]
+  },
+  "jeogla-au/ASN00057011.par": {
+    "station_sha256": "297c8702af4581223eb3f147f650cdf634a78b36dbe5b6acc79bdb021133da75",
+    "runs": [
+      {
+        "case": [
+          "continuous",
+          1,
+          31,
+          null,
+          11322
+        ],
+        "daily_sha256": "9f68c2eeb82b2db187fe99fa18df91dd0483df0b40d25108e3fbd63d1133cfcb",
+        "weather_sha256": "db2e76aceb212328e4668010cc27b4fac8d3556521e32be03618e26cdb5296ca",
+        "process_sha256": "2c74881068e3283aeddad22a8432727b7b3e88d7a3df346bbec5d7534e4f2227",
+        "wet": 2473,
+        "saturated_at_tmin": 4301,
+        "saturated_at_tmax": 0
+      }
+    ]
+  }
+}

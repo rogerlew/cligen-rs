@@ -1,0 +1,7 @@
+cligen_runspec: 1
+station: {par: station.par}
+mode: continuous
+generation_profile: stochastic_parquet_wepppy_k10_v1
+rng: {burn: 17}
+simulation: {begin_year: 1, years: 4}
+output: {cli: weather.cli, parquet: weather.cli.parquet, quality: true}

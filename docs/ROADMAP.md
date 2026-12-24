@@ -16,6 +16,17 @@ axes. A revision of one does not imply a revision of another.
 
 ## Active queue
 
+**Stochastic climate Parquet v2.** [Living plan](exec-plans/20261224-stochastic-parquet.md).
+The STOCH suffix keeps this sequence distinct from the completed A4a
+station document and the queued A4b station utilities.
+
+| Stage | Work | Exit evidence |
+|---|---|---|
+| [A4a-STOCH](work-packages/20261224-a4a-stochastic-parquet/package.md) · prepared | Write continuous v2 with RH extrema derived from generated dew point and temperatures, for both original and K10 burn semantics. | Standalone readback, unchanged weather and RNG counts, saturation diagnostics. |
+| A4b-STOCH | Fit a versioned joint station parameter artifact from aligned daily precipitation, temperature, solar and moisture data. | Reproducible fit, wet/dry and amount dependence, persistence and independent validation split. |
+| A4c-STOCH | Test a declared joint generator conditioned on precipitation occurrence and amount, season and preceding weather. | Consistent thermal, solar and humidity vectors with retained storm synthesis and reproducible runs. |
+| A4d-STOCH | Evaluate against A4a and held-out weather at 30 and 100 years. | Quantify precipitation, persistence, compound events and downstream effects before considering promotion. |
+
 [WEPPpy K10 and release 6.0.1](work-packages/20261224-k10-release/package.md) — qualify, publish and verify.
 
 **Dedicated CLIGEN runners.** Keep activation off until the host owner
