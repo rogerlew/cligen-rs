@@ -48,9 +48,16 @@ Preserve both passes, retain unresolved exclusions and show the generator
 diagnostics separately from observed errors. Keep the 2027 collection
 provisional and opt-in. No default change or accuracy claim follows.
 
+The [B5a–B6 notebook and release package](work-packages/20261224-us-2027-b5a-b6/package.md)
+preserves B3.1 and the opt-in B3.2 experiment. Excluding Daymet from
+precipitation worsened scaled error by 15.6% above 0 mm and improved it
+by 12.0% at ≥1 mm. [Both tests failed](work-packages/20261224-us-2027-b5a-b6/artifacts/results.md).
+Keep the threshold and safeguards fixed. Update the chronological decision
+log with evidence and limitations for every future station revision.
+
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B6 · Publication and replay** | Package immutable releases with redistribution review, hashes and deterministic SQLite, `.par` and `.station.json` exports. Verify CLIGEN and WEPPpy readback, precision and project replay. Adapt Forest's Pages pipeline for trusted self-hosted builds and deployment from main. | Reopen an old project after an upgrade, regenerate with its original inputs and follow its original diagnostics link. Verify downloads and site-only builds without rebuilding climate. Keep selection opt-in. |
+| **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage the two verified bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, both station links and old project replay. Keep the provisional snapshots opt-in. |
 
 ### Complete coverage and visible quality
 
@@ -92,7 +99,7 @@ absolute error criteria by field. Test them only on qualified evidence.
 ### Versioned replay and station links
 
 Follow the [B3 identity contract](specifications/SPEC-US-2027-B3.md#immutable-identities). Preserve the B4 routes and
-implement project pinning in B6. Each release binds the collection, database revision
+use the [pinned project adapter](specifications/SPEC-US-2027-B6.md#local-project-cli). Each release binds the collection, database revision
 and digest, exact station filename, parameter digest, reconciliation revision
 and source manifest. Preserve old releases. WEPPcloud links must resolve
 the project's original station view even after a newer revision ships.

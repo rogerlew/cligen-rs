@@ -57,6 +57,7 @@ home="$HOME/.local/share/cligen-rs"
 work=$(mktemp -d "$home/B6-replay.XXXXXXXX")
 "$py" "$b/preflight.py" | cmp - "$a/preflight.json"
 "$py" "$t/revise.py" "$work/science"
+"$py" "$t/verify.py" "$work/science"
 for name in errors.json science.json; do cmp "$work/science/$name" "$a/$name"; done
 "$py" "$t/compare.py" "$work/science" "$work"
 for name in revision.csv comparison.json; do cmp "$work/$name" "$a/$name"; done
@@ -135,3 +136,13 @@ request runs only the hosted build. Before retrying, inspect the deployment
 and compare both downloaded hashes and station links against the receipts.
 An earlier site can be rebuilt from its original revision and original
 staged files. Keep the gate off if prerequisites are missing.
+
+The retained final preview and approval directories are
+`$HOME/.local/share/cligen-rs/B6-1/verified/staged` and
+`$HOME/.local/share/cligen-rs/B6-1/verified/approved`. To restart the
+preview when port 8046 is free, run the following from any directory.
+
+```bash
+python3 -B -m http.server 8046 --bind 127.0.0.1 \
+  --directory "$HOME/.local/share/cligen-rs/B6-1/verified/staged"
+```
