@@ -5,6 +5,11 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError(
+        "B1/B2 evidence requires assertions. Disable Python optimization."
+    )
+
 START, END = date(1991, 1, 1), date(2021, 1, 1)
 DATES = [START + timedelta(days=i) for i in range((END - START).days)]
 DAYMET = [d.timetuple().tm_yday <= 365 for d in DATES]
