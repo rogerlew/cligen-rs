@@ -31,6 +31,12 @@ without inferring a geodetic correction.
 
 ## Daily sources
 
+**B3.9 clarification, 24 December 2026.** AN91d below records the
+Explorer response label. PRISM documents the predictor transition in
+January 2021. See the [historical predictor and daily input audit](../../20261224-us-2027-b39/artifacts/results.md)
+for the 1991–2020 study window. This clarification preserves the
+original source bytes, release receipts and station estimates.
+
 | Source | Support, date and units | Version evidence |
 |---|---|---|
 | [PRISM Group, Oregon State University](https://prism.oregonstate.edu/explorer/bulk.php) | AN91d, containing NAD83 30″ cell, no interpolation. Day ends at 12 UTC on the given date. SI and horizontal solar. Preserve returned cell elevation. | Seven [release inventories](prism_releases.csv) and [annual jobs](prism_files.csv). Credit and [PRISM terms](https://prism.oregonstate.edu/terms/). |

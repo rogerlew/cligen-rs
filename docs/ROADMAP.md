@@ -24,7 +24,8 @@ Parquet v2 interfaces unchanged. The 2027 designation identifies the release.
 Keep 1991–2020 as the comparison window. The [B1 and B2 audit](work-packages/20261224-us-2027-b1-b2/package.md)
 supports development on explicitly eligible fields and dates. Independent
 uncertainty calibration remains on hold. All 111 geographically withheld
-candidates match PRISM normal input identifiers. Before calibration obtain
+candidates have potential PRISM exposure in the historical predictor
+inventories or sampled daily inputs. Before calibration obtain
 field-specific exclusion evidence or an independent point network with
 documented location histories. Preserve the split and restrict evaluation
 records to the authorized B5 comparison and exact replay. Do not infer independence from product agreement.
@@ -80,9 +81,16 @@ targets. Combined error fell 5.80% above zero and 28.05% at ≥1 mm against
 B3.5. All four development comparisons passed. Above zero, the wet-day
 mean error at the 95th percentile grew 6.76% and annual precipitation
 remained high by 12.21 mm on average. Retain B3.5 as the development
-baseline. For B3.8, identify independent point evidence and freeze a
-qualification protocol before accessing new observations. Preserve
-the reserved partitions and existing releases.
+baseline. Preserve the reserved partitions and existing releases.
+
+[B3.9](work-packages/20261224-us-2027-b39/artifacts/results.md) found 103
+of 111 withheld candidates on sampled PRISM daily precipitation rosters.
+All eight others matched 1981–2010 predictor inventories. Follow the
+[qualification protocol](work-packages/20261224-us-2027-b39/artifacts/design.md).
+Seek documented exclusion across inputs and at least ten eligible blocks
+per endpoint for national testing. Riesel offers one local comparison
+in a development block. Resolve [station histories and upstream feeds](work-packages/20261224-us-2027-b39/artifacts/request.md)
+before a local test using the existing B3.8 fold excluding that block.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
