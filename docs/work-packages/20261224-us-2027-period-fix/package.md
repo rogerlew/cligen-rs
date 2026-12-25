@@ -1,6 +1,6 @@
 # Remove the period difference from updated agreement
 
-In progress · 24 December 2026. Start at 9a58e21 on
+EXECUTED-COMPLETE · 24 December 2026. Start at 9a58e21 on
 research/us-2027-period-fix, the requested notebook before the
 selection redesign. The notebook stack is absent from main 329953b.
 
@@ -46,3 +46,32 @@ stay fixed. Missing split evidence still triggers the prior screening
 caution. With one source, a zero terrain effect alone can give a low
 score and cannot demonstrate agreement. Comparisons with earlier scores
 include a change of method and cannot establish an accuracy gain.
+
+## Station grid and verification
+
+The follow-up chart patch uses the [seasonal convention](../20261224-us-2027-seasonal/package.md)
+for the candidate. In private review an E month with a supplied historical
+value gets an open marker, thin dashed segments and H beside the numeric
+value. Keep the copied E grade. Across each period all 7,286 E cells had
+a corresponding historical value. Source gaps stay open. Historical
+inputs remain private.
+
+Where the review has twelve monthly values, show the resulting file
+summary and label the months from the 2015 collection. At Rye Patch Dam,
+July retains a wet-day mean of 3.81 mm. That contributes 6.22 mm to the
+file expectation of 206.5 mm over 51.8 wet days. The historical period is
+unknown. This mixed figure is unsuitable as a complete new period normal.
+Regional summaries and public missingness rules are unchanged.
+
+Follow the original station chart build, verification and browser commands
+with the original comparison bundle, B3.10 stage and this
+[manifest digest](artifacts/manifest.sha256). Repeat public builds matched.
+Checked public, staged, review and full builds at 1,366 and 390 pixels with
+Chromium and axe. Both seasonal readbacks checked 128,304 values each.
+The four downloads were unchanged. Passed the pages and model tests,
+Ruff, Prettier, Node syntax, actionlint, cargo fmt, Clippy with warnings
+denied and cargo test (256 passed, 10 ignored). No production Rust changes.
+
+Kept a rollback snapshot of the previous tailnet preview. Verified 2,726
+files over HTTPS on port 8040 and checked excluded routes. No public
+deployment or merge.

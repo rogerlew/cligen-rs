@@ -488,11 +488,44 @@ def exercise(page, base, mobile, full, path):
             return p === 62 && days === 31 / 3 && high === 9 && low === -2;
         }""")
     if (path / "2027.b6.2.tar.gz").exists():
-        assert page.locator("#chart svg g:last-of-type circle").count() == 8
+        assert page.locator("#chart svg g:last-of-type circle").count() == (
+            12 if review else 8
+        )
         assert "—" in page.inner_text("#chart tbody tr:nth-child(4)")
-    assert page.locator(".annual strong").all_text_contents()[:2] == ["—", "—"]
+    if review:
+        assert page.locator("#chart svg g:last-of-type circle[fill=white]").count() == 4
+        assert (
+            page.locator("#chart svg g:last-of-type path[stroke-dasharray]").count()
+            == 6
+        )
+        assert page.locator("#chart tbody td:last-child sup").count() == 4
+        assert "4 months from 2015" in tabs.first.inner_text()
+    else:
+        assert page.locator(".annual strong").all_text_contents()[:2] == ["—", "—"]
     tabs.last.click()
     assert page.locator("#season-panel-1 circle").count() == 12
+    if review:
+        page.goto(station.replace("2027.b6.2", "2027.b6.3") + "nv267192.par")
+        page.click('#heat button[data-index="6"]')
+        assert page.input_value("#cellCode") == "nv267192.par/p_mean/07@2027.b6.3=E"
+        assert "Jul from 2015" in tabs.first.inner_text()
+        assert page.locator(".annual strong").all_text_contents()[:2] == [
+            "206.5 mm",
+            "51.8 days",
+        ]
+        assert page.locator("#chart tr[aria-current] td").all_text_contents() == [
+            "3.81",
+            "—",
+            "—",
+            "—",
+            "3.81 H",
+        ]
+        assert page.locator("#chart svg g:last-of-type circle[fill=white]").count() == 1
+        assert (
+            page.locator("#chart svg g:last-of-type path[stroke-dasharray]").count()
+            == 2
+        )
+        audit(page, "retained July")
     page.goto(station + "ak500352.par")
     page.wait_for_selector("#seasonal")
     assert tabs.first.is_enabled() == review
@@ -505,7 +538,16 @@ def exercise(page, base, mobile, full, path):
         page.wait_for_selector("#heat button")
         if review and key == "ak505076.par":
             assert page.locator("#seasonal [fill=white]").count() == 48
-            assert page.locator(".annual strong").all_text_contents() == ["—"] * 4
+            assert "2015 only" in tabs.first.inner_text()
+            assert "2015 only" in tabs.last.inner_text()
+            assert (
+                page.locator("#chart svg g:last-of-type circle[fill=white]").count()
+                == 12
+            )
+            assert (
+                page.locator("#chart svg g:last-of-type path[stroke-dasharray]").count()
+                == 11
+            )
         else:
             assert message in page.inner_text("main")
             assert not page.locator("#seasonal").count()
