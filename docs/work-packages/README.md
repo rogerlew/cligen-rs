@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-us-2027-promotion-review](20261225-us-2027-promotion-review/package.md) | EXECUTED-COMPLETE — Review 2027.b6.7 for provisional opt-in use and identify outstanding publication conditions. |
 | [20261225-us-2027-full-whiskers](20261225-us-2027-full-whiskers/package.md) | EXECUTED-COMPLETE — Extend agreement whiskers to the full observed reference range. |
 | [20261225-us-2027-agreement-ticks](20261225-us-2027-agreement-ticks/package.md) | EXECUTED-COMPLETE — Draw grade-colored stems above the series and mark the B and D thresholds. |
 | [20261225-us-2027-agreement-whiskers](20261225-us-2027-agreement-whiskers/package.md) | EXECUTED-COMPLETE — Show stronger agreement higher on each whisker with grade-colored caps. |

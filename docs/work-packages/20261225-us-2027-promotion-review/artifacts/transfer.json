@@ -1,0 +1,22 @@
+{
+  "version": "2027.b6.7",
+  "stations": 2673,
+  "years": 30,
+  "precipitation_mm": {
+    "target": 870.4069803626307,
+    "generated": 853.2792904352164,
+    "signed": -17.127689927414373,
+    "mae": 18.822312482131384,
+    "p95_absolute": 56.82259723271655
+  },
+  "wet_days": {
+    "target": 101.00536937740493,
+    "generated": 100.27095647836389,
+    "signed": -0.7344128990410469,
+    "mae": 0.9523761018596462,
+    "p95_absolute": 2.3687921163322954
+  },
+  "stations_with_caps": 1582,
+  "cap_events": 18476,
+  "ordered_clis": "52f15490dea422be10ac6bb9ee37abb5dbb07c67011ba25c3a6098fc259c509a"
+}
