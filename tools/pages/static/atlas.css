@@ -752,6 +752,9 @@ summary {
   gap: 8px;
   margin-top: 12px;
 }
+.whisker-toggle {
+  margin-bottom: 12px;
+}
 .check input {
   accent-color: var(--teal);
   margin: 0;

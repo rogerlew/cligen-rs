@@ -257,6 +257,32 @@ without changing underlying values, agreement references or grades.
 Omit the numeric A–D thresholds from the selected cell note across versions.
 Keep its grade, support and exception explanations.
 
+### Disagreement whiskers on B3.8 review charts
+
+For the private station comparison only, allow build.py and check.py
+to use an optional `--disagreement` directory of pinned release scores
+with `--review`. No raw scores or reference observations enter the
+public build. Label the checkbox below Parameter and Month “Show typical
+disagreement across stations (P10–P90)” and leave it unchecked by default.
+Place “How to read the whiskers” immediately after the Monthly data table
+in an independently collapsible section, closed by default. Explain the
+caps, the candidate’s relative position and the limits of interpretation.
+
+Use the frozen B3.1 reference by field and month. For the plotted
+candidate value V, release discrepancy score S and B3 screening scale K,
+place the two caps at V + K × (P10 − S) and V + K × (P90 − S). Use the
+unrounded thresholds and score. Report the empirical percentage of
+reference scores at or below S, including ties. The rank describes
+disagreement. It says nothing about the direction of error. These translated
+positions are not weather limits or confidence intervals. The marker can
+fall outside the bar. Do not clip to physical bounds or force a midpoint.
+
+Draw one thin black I behind each graded candidate point. Omit missing,
+historical, single-source S, unresolved and ungraded cells. Keep the
+original historical grading policy for earlier snapshots. Hide bars with
+the candidate. Keep other lines, marker conventions, table values and
+grades unchanged.
+
 ### Updated period agreement correction
 
 For the 1996–2025 explorer only, omit the difference between the two

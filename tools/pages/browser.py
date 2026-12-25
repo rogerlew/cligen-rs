@@ -358,6 +358,38 @@ def notebook(page, base, path):
         )
 
 
+def whiskers(page):
+    toggle = page.get_by_label("Show typical disagreement across stations (P10–P90)")
+    hint = page.locator("#chart + details#whiskerHelp")
+    table = page.locator("#chart details")
+    bars = page.locator("#chart .whisker")
+    assert not toggle.is_checked() and bars.count() == 0
+    assert not hint.evaluate("el => el.open")
+    assert table.evaluate("el => el.open && el === el.parentNode.lastElementChild")
+    original = page.locator("#chart svg").evaluate("el => el.outerHTML")
+    toggle.check()
+    assert bars.count() == 12 and not hint.evaluate("el => el.open")
+    assert bars.first.get_attribute("stroke") == "black"
+    hint.locator("summary").click()
+    assert "81.2%" in hint.inner_text() and table.evaluate("el => el.open")
+    assert "not confidence intervals" in hint.inner_text()
+    table.locator("summary").click()
+    assert hint.evaluate("el => el.open")
+    candidate = page.locator('#chart [data-line="4"]')
+    candidate.click()
+    assert not bars.first.is_visible()
+    candidate.click()
+    assert bars.first.is_visible()
+    page.select_option("#month", "1")
+    assert "Feb" in hint.inner_text() and not table.evaluate("el => el.open")
+    audit(page, "disagreement whiskers")
+    page.select_option("#month", "0")
+    toggle.uncheck()
+    assert page.locator("#chart svg").evaluate("el => el.outerHTML") == original
+    hint.locator("summary").click()
+    table.locator("summary").click()
+
+
 def cell_codes(page, mobile, path):
     def copied(code):
         page.wait_for_function(
@@ -509,6 +541,8 @@ def exercise(page, base, mobile, full, path):
     page.wait_for_selector("#dots circle")
     assert page.locator("#dots circle").count() == 2757
     audit(page, "map")
+    sample = path / "comparisons/id106388.par.json"
+    has_bars = sample.exists() and b'"disagreement":' in sample.read_bytes()
     page.select_option("#grade", "S")
     assert page.inner_text("#results") == "51 results"
     assert page.locator("#dots circle.gS").count() == 51
@@ -523,6 +557,9 @@ def exercise(page, base, mobile, full, path):
     assert "Single source" in page.inner_text("#cellNote")
     assert "A–D" not in page.inner_text("#cellNote")
     assert page.locator(".station-normals tbody tr").count() == 12
+    if has_bars:
+        page.check("#whiskers")
+        assert page.locator("#chart .whisker").count() == 0
     audit(page, "single source")
     page.click(".back")
     page.wait_for_selector("#dots circle")
@@ -564,6 +601,10 @@ def exercise(page, base, mobile, full, path):
         page.wait_for_selector("#chart svg")
         assert page.locator("#chart tbody tr").count() == 12
     assert "upper bounds" not in page.inner_text("#cellNote")
+    if has_bars:
+        whiskers(page)
+    else:
+        assert page.locator("#whiskers, #whiskerHelp").count() == 0
     cell_codes(page, mobile, path)
     audit(page, "updated normals")
     page.click('[data-model="B3.8 · 1991–2020"]')
@@ -707,6 +748,9 @@ def exercise(page, base, mobile, full, path):
         )
         assert page.locator("#chart tbody td:last-child sup").count() == 4
         assert "4 months from 2015" in tabs.first.inner_text()
+        if has_bars:
+            page.check("#whiskers")
+            assert page.locator("#chart .whisker").count() == 8
     else:
         assert page.locator(".annual strong").all_text_contents()[:2] == ["—", "—"]
     tabs.last.click()

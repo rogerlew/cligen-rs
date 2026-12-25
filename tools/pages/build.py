@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import math
 import os
 import tarfile
 from pathlib import Path
@@ -250,11 +251,15 @@ def file_precipitation(normals, history):
     return total
 
 
-def comparison_files(data, bundle):
+def comparison_files(data, bundle, disagreement=None):
     """Bind the private monthly lines to the matching station on demand."""
     pin = (NATIVE / "comparisons.sha256").read_text().strip()
     rows = json.loads(verified(bundle, pin).read_bytes())
-    for station in data["stations"]:
+    if disagreement:
+        from disagreement import offsets
+
+        bars = offsets(disagreement, data["stations"])
+    for index, station in enumerate(data["stations"]):
         if station["current"]["normals"] is None:
             continue
         key = station["key"]
@@ -267,6 +272,14 @@ def comparison_files(data, bundle):
                 window["filePrecipMm"] = file_precipitation(
                     window["normals"], comparison["historical"]
                 )
+        if disagreement:
+            comparison["disagreement"] = {
+                period: [
+                    row if math.isfinite(row[0]) else None
+                    for row in matrix[index].tolist()
+                ]
+                for period, matrix in bars.items()
+            }
         payload = encode(comparison)
         station["comparison"] = sha(payload)
         yield f"comparisons/{key}.json", payload
@@ -282,7 +295,7 @@ def shell(h, base):
     )
 
 
-def main(out, folder=None, packages=None, review=None):
+def main(out, folder=None, packages=None, review=None, disagreement=None):
     os.umask(0o077)
     data = summary(packages)
     if folder or review:
@@ -291,7 +304,7 @@ def main(out, folder=None, packages=None, review=None):
         private_target(out)
         if review:
             (out / "comparisons").mkdir()
-            for path, payload in comparison_files(data, review):
+            for path, payload in comparison_files(data, review, disagreement):
                 (out / path).write_bytes(payload)
         else:
             local(out, data, folder)
@@ -316,7 +329,10 @@ def args():
     private.add_argument("--local", type=Path, metavar="ARCHIVE_DIRECTORY")
     p.add_argument("--packages", type=Path)
     private.add_argument("--review", type=Path, metavar="PRIVATE_COMPARISONS_JSON")
+    p.add_argument("--disagreement", type=Path, metavar="PRIVATE_SCORE_DIRECTORY")
     opts = p.parse_args()
+    if opts.disagreement and not opts.review:
+        p.error("--disagreement requires --review")
     if opts.review and not opts.packages:
         p.error("--review requires --packages")
     return opts
@@ -324,4 +340,4 @@ def args():
 
 if __name__ == "__main__":
     a = args()
-    main(a.out, a.local, a.packages, a.review)
+    main(a.out, a.local, a.packages, a.review, a.disagreement)

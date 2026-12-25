@@ -504,8 +504,11 @@ function monthlyPlot(
   styles = ["#006852"],
   labels = [],
   retained,
+  whiskers,
 ) {
   const all = values.flat().filter((v) => v !== null);
+  if (whiskers)
+    for (const bar of whiskers) if (bar) all.push(bar.low, bar.high);
   if (!all.length) return "<p>No monthly data available.</p>";
   const min = Math.min(...all),
     max = Math.max(...all),
@@ -533,7 +536,17 @@ function monthlyPlot(
           const source = retained[i] ? "2015 historical" : labels[k];
           markers += `<circle cx="${x(i)}" cy="${y(v)}" r="${i === m ? 5.5 : 4}" fill="${retained[i] ? "white" : styles[k]}" stroke-width="2"><title>${source} · ${months[i]} · ${fmt(v, 5)} ${unit}</title></circle>`;
         });
-        return `<g stroke="${styles[k]}" fill="none">${segments}${markers}</g>`;
+        const stems =
+          whiskers
+            ?.map((bar, i) => {
+              if (!bar) return "";
+              const a = y(bar.low),
+                b = y(bar.high),
+                cx = x(i);
+              return `<path class="whisker" stroke="black" stroke-width="1" vector-effect="non-scaling-stroke" d="M${cx - 6} ${a}h12 M${cx} ${a}V${b} M${cx - 6} ${b}h12"><title>${months[i]} · ${bar.description}</title></path>`;
+            })
+            .join("") ?? "";
+        return `<g stroke="${styles[k]}" fill="none">${stems}${segments}${markers}</g>`;
       }
       let path = "";
       series.forEach((v, i) => {
@@ -560,7 +573,16 @@ const twoDecimals = new Intl.NumberFormat("en-US", {
 });
 const parameterValue = (value) =>
   value == null ? "—" : twoDecimals.format(value);
-function comparisonPlot(field, m, labels, values, note, expanded, retained) {
+function comparisonPlot(
+  field,
+  m,
+  labels,
+  values,
+  note,
+  expanded,
+  retained,
+  whiskers,
+) {
   const mark = (i, k) =>
     retained?.[i] && k === values.length - 1 && values[k][i] != null
       ? ' <sup title="2015 historical">H</sup>'
@@ -577,7 +599,7 @@ function comparisonPlot(field, m, labels, values, note, expanded, retained) {
       .join(""),
   );
   return (
-    monthlyPlot(label, unit, values, m, styles, labels, retained) +
+    monthlyPlot(label, unit, values, m, styles, labels, retained, whiskers) +
     `<div class="series"><strong>${months[m]}</strong>${labels.map((name, k) => `<button type="button" data-line="${k}" aria-pressed="true" style="--series:${styles[k]}">${name} <b>${fmt(values[k][m])}${mark(m, k)}</b></button>`).join("")}</div>
     <p class="caption">Select a label to hide or show its line. ${note}</p>
     <details${expanded ? " open" : ""}><summary>Monthly data table · ${unit}</summary>${table}</details>`
@@ -800,7 +822,21 @@ function setupTabs(selector, activate) {
     };
   });
 }
-function parameterChart(s, field, month, comparison) {
+const whiskerHint = `<details id="whiskerHelp">
+  <summary>How to read the whiskers</summary>
+  <p>The black whiskers show the range of disagreement found across the middle 80% of reference stations for each parameter and month.</p>
+  <p>The candidate’s position relative to the whiskers indicates how closely its climate sources agree.</p>
+  <ul>
+    <li>Below the lower cap — unusually close agreement.</li>
+    <li>Near the middle — typical disagreement.</li>
+    <li>Above the upper cap — unusually large disagreement.</li>
+  </ul>
+  <p>The whiskers use the same reference distribution as the agreement grades. Their length reflects how much disagreement varies across stations.</p>
+  <p>These are not confidence intervals. They do not indicate how much the candidate might overestimate or underestimate actual climate conditions.</p>
+  <p id="whiskerReading"></p>
+</details>`;
+
+function parameterChart(s, field, month, comparison, offsets) {
   if (!s.normals) return "";
   if (!s.estimates)
     return '<p class="note">This preview has no B3.8 parameter download. See <a href="releases.html">Versions</a> for availability.</p>';
@@ -817,6 +853,23 @@ function parameterChart(s, field, month, comparison) {
       (_, i) => s.final.flags[12 * field + i] === "E",
     );
     const candidate = series.map((v, i) => (retained[i] ? historical[i] : v));
+    const whiskers =
+      offsets &&
+      monthly(offsets).map((offset, i) => {
+        if (!offset || series[i] == null) return null;
+        const [lower, upper, rank] = offset;
+        const low = series[i] + lower,
+          high = series[i] + upper;
+        return {
+          low,
+          high,
+          description: `Whisker caps at ${parameterValue(low)} and ${parameterValue(high)} ${unit}. ${fmt(rank, 1)}% of reference stations had equal or lower disagreement.`,
+        };
+      });
+    if ($("whiskerReading"))
+      $("whiskerReading").textContent = whiskers
+        ? `${fieldTitle(field, month)} · ${whiskers[month]?.description ?? "No agreement grade for this month."}`
+        : "";
     let omitted = false;
     if (field < 5 && s.final.sparse) {
       for (const month of Object.keys(s.final.sparse)) {
@@ -839,6 +892,7 @@ function parameterChart(s, field, month, comparison) {
       `The thick line shows B3.8 alongside unadjusted grids for ${normalPeriod()}. The dashed 2015 line covers an unknown period.${omitted ? " Gaps in the 2015 line mark months estimated from sparse wet days." : ""}${retained.includes(true) ? " Open markers, thin dashed segments and H show where B3.8 retains 2015 values." : ""}`,
       true,
       retained,
+      whiskers,
     );
   }
   if (series.every((v) => v == null))
@@ -878,6 +932,7 @@ async function stationView(s) {
     s.warning === "candidate"
       ? "No location warning"
       : s.warning.replaceAll("|", " · ").replaceAll("_", " ");
+  const offsets = comparison?.disagreement?.[revised];
   const home = versions.find(([k]) => k === revised)[2];
   const back = new URL(home, document.baseURI);
   back.searchParams.set("center", s.key);
@@ -902,7 +957,8 @@ async function stationView(s) {
     <div><div class="panel padded"><div class="panelhead"><h2 id="selected"></h2><span id="cellGrade"></span></div>
       <p id="cellNote" aria-live="polite" class="minor"></p>
       <div class="pickers"><label>Parameter<select id="field">${fieldOptions()}</select></label><label>Month<select id="month">${options(months.map((name, i) => [i, name]))}</select></label></div>
-      <div id="chart"></div>${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : isB38() ? "" : '<p class="note">Summary view · See Versions for snapshot availability. Detailed source charts are available for the reference in the local archive.</p>'}</div></div></div>
+      ${offsets ? '<label class="check whisker-toggle"><input id="whiskers" type="checkbox"> Show typical disagreement across stations (P10–P90)</label>' : ""}
+      <div id="chart"></div>${offsets ? whiskerHint : ""}${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : isB38() ? "" : '<p class="note">Summary view · See Versions for snapshot availability. Detailed source charts are available for the reference in the local archive.</p>'}</div></div></div>
     <div id="details"></div>
     <details class="panel padded versions"><summary>Station grade evidence · both passes</summary>
     ${wrapTable(["Pass", "Grade", "D counted", "Compared", "History", "Unresolved", ...(s.final.direct ? ["Single source", "No comparator"] : [])], ["first", "final"].map((v) => `<tr><th>${passName(v)}</th><td>${badge(s[v].grade)}</td>${[...s[v].counts, ...(s.final.direct ? [s[v].cells.split("S").length - 1, s[v].cells.split("-").length - 1] : [])].map((n) => "<td>" + n + "</td>").join("")}</tr>`).join(""))}
@@ -1012,7 +1068,13 @@ async function stationView(s) {
     });
     const tableOpen = $("chart").querySelector("details")?.open;
     if (isB38()) {
-      $("chart").innerHTML = parameterChart(s, field, m, comparison);
+      $("chart").innerHTML = parameterChart(
+        s,
+        field,
+        m,
+        comparison,
+        $("whiskers")?.checked ? offsets : null,
+      );
     } else if (doc) {
       $("chart").innerHTML = chart(
         rows.slice(field * 12, field * 12 + 12),
@@ -1104,6 +1166,7 @@ async function stationView(s) {
       detail(true);
     }
   };
+  if (offsets) $("whiskers").onchange = () => detail();
   $("field").onchange = () => {
     field = +$("field").value;
     detail();
