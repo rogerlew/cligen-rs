@@ -287,12 +287,16 @@ def comparison_files(data, bundle, disagreement=None):
 
 
 def shell(h, base):
-    return (
+    html = (
         (STATIC / "index.html")
         .read_text()
         .replace("@BASE@", base)
         .replace("@CATALOG@", h)
     )
+    for name in ("atlas.css", "map.js", "app.js"):
+        digest = sha((STATIC / name).read_bytes())
+        html = html.replace(f'"{name}"', f'"{name}?v={digest}"')
+    return html
 
 
 def main(out, folder=None, packages=None, review=None, disagreement=None):

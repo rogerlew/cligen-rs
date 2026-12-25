@@ -205,7 +205,7 @@ const overlayTabs = `<div class="tabs" role="tablist" aria-label="Station map">
   <button role="tab" id="precipTab" aria-selected="false" aria-controls="mapPanel" tabindex="-1">Annual precipitation</button>
 </div>`;
 async function resource(path, digest) {
-  const response = await fetch(path);
+  const response = await fetch(digest ? `${path}?v=${digest}` : path);
   if (!response.ok) throw Error("Missing resource");
   const bytes = await response.arrayBuffer();
   if (digest) {

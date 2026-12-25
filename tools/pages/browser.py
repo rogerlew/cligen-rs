@@ -1031,7 +1031,8 @@ def run(path, full):
             assert page.locator("h1").inner_text() == "Station archive unavailable"
         if full:
             page.route(
-                "**/private/*.json", lambda route: route.fulfill(status=200, body="{}")
+                "**/private/*.json?*",
+                lambda route: route.fulfill(status=200, body="{}"),
             )
             page.goto(base + "stations/?" + good)
             page.wait_for_selector("h1")

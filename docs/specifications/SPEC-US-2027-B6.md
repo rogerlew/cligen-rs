@@ -5,6 +5,14 @@ masks, denominator tests, scales and weighting. [B4](SPEC-US-2027-B4.md)
 governs the existing routes. Keep [agreement v1](SPEC-US-2027-AGREEMENT.md).
 No production profile or default change.
 
+## Explorer refresh
+
+Keep the explorer and station page URLs stable. In both entry pages
+key the script and stylesheet requests by their content hashes. Key
+catalog and station JSON requests by the expected digest and continue
+verifying the downloaded bytes. Changing the deployment must not mix
+a fresh entry page with previously cached code or comparison values.
+
 ## Notebook
 
 The primary Investigations link opens investigations.html. List the
