@@ -335,3 +335,31 @@ weights, positive-event support, grade thresholds and station keys fixed.
 The other 2,686 records retain their grade inputs. The prior five releases
 must still resolve with their own locations, comparisons and downloads.
 The current period comparison includes these location changes.
+
+### Available precipitation sources · 2027.b6.6
+
+Use the reviewed 1996–2025 inputs. For resolved sites lacking full spatial
+coverage, use the available precipitation grids over common complete native
+months. Preserve the 24-year rule, positive-event treatment and fitted
+odds multipliers. Normalize existing family weights over available sources
+for wet-after-dry and wet-day moments. For depth, use PRISM and gridMET
+in a 3 to 1 ratio where both exist, either alone if present and Daymet only
+where neither exists. For wet-after-wet, pool PRISM and Daymet predecessor
+counts with relative weights 3 and 4. Use gridMET if neither supplies
+wet predecessors. Derive the mean from depth and stationary wet fraction.
+Retain history when the tuple cannot be estimated. Preserve prior estimates,
+station headers, previous snapshots and generator behavior.
+
+### Full-series humidity investigation
+
+Independently summarize each source on its native 1996–2025 calendar.
+Never discard another estimator's valid dates to align the production
+normals. Record incomplete months and years, and use matched dates only
+for diagnostic comparisons. Preserve gridMET vintage flags and show
+the permanent-only sensitivity. Do not alter B1/B2 raw values or masks.
+This investigation derives dew point separately from Daymet daily vapor
+pressure and gridMET humidity for comparison with direct PRISM tdmean.
+Two gridMET estimates count as one product. Retain valid daily mean dew
+points above daily minimum air temperature. Compare only existing fit
+identities with dated, QC-passing NOAA ADPT. No substitution for missing
+observations, no recalibration and no change to the generator.

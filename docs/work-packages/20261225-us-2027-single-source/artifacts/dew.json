@@ -1,0 +1,95 @@
+{
+  "Daymet VP": {
+    "above_min": 6940799,
+    "days": 30134400,
+    "invert_monthly_minus_average_daily": {
+      "mae": 0.7628532864442178,
+      "mean": 0.7628532864442178,
+      "n": 33024,
+      "p95_abs": 1.590363694948002,
+      "rmse": 0.8840922578631225
+    },
+    "native_minus_matched_difference": {
+      "mae": 0.0008801560804691285,
+      "mean": 0.00012340944354211563,
+      "n": 31404,
+      "p95_abs": 0.00540898700814094,
+      "rmse": 0.006039558358497256
+    },
+    "resolved_complete": 2669,
+    "sites": 2752,
+    "years": {
+      "30": 33024
+    }
+  },
+  "PRISM": {
+    "above_min": 14497794,
+    "days": 29608516,
+    "resolved_complete": 2621,
+    "sites": 2702,
+    "years": {
+      "30": 32424
+    }
+  },
+  "fit": {
+    "extension_days": 59340,
+    "linked_days": 279278,
+    "matched_months": 492,
+    "matched_sites": 41,
+    "sites": 41
+  },
+  "gridMET RH": {
+    "above_min": 8255278,
+    "days": 29597421,
+    "full_minus_strict": {
+      "mae": 0.012736808904931613,
+      "mean": -0.007667071469210243,
+      "n": 32412,
+      "p95_abs": 0.09579537896177102,
+      "rmse": 0.04004908138841983
+    },
+    "inverted_rh": 0,
+    "inverted_temperature": 137,
+    "native_minus_matched_difference": {
+      "mae": 0.0009881972946073616,
+      "mean": 0.000303680577919731,
+      "n": 31404,
+      "p95_abs": 0.007123038367593403,
+      "rmse": 0.00583319337192024
+    },
+    "nonpermanent_dates": 120,
+    "resolved_complete": 2620,
+    "rh_out_of_range": 0,
+    "sites": 2701,
+    "years": {
+      "27": 1,
+      "28": 9,
+      "29": 104,
+      "30": 32298
+    }
+  },
+  "gridMET q": {
+    "above_min": 11520394,
+    "days": 29597558,
+    "full_minus_strict": {
+      "mae": 0.0,
+      "mean": 0.0,
+      "n": 32412,
+      "p95_abs": 0.0,
+      "rmse": 0.0
+    },
+    "native_minus_matched_difference": {
+      "mae": 0.0010323198233750856,
+      "mean": 0.00026681968181068957,
+      "n": 31404,
+      "p95_abs": 0.008077087762695483,
+      "rmse": 0.0044682305366840844
+    },
+    "nonpermanent_dates": 0,
+    "resolved_complete": 2620,
+    "sites": 2701,
+    "years": {
+      "30": 32412
+    }
+  }
+}
