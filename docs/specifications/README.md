@@ -97,6 +97,7 @@ machinery without an ADR.
 | [SPEC-STATION-DB](SPEC-STATION-DB.md) | Station collections, hash-pinned manifests, local cache, `cligen stations` (data outside the crate) | active (rev 2; A4a local converter) |
 | [SPEC-OBSERVED-INPUT](SPEC-OBSERVED-INPUT.md) | Observed-series input seam (legacy `.prn` compatibility surface) | active |
 | [SPEC-STOCHASTIC-CALIBRATION](SPEC-STOCHASTIC-CALIBRATION.md) | Offline daily station companion and fit qualification | offline v1, A4b-STOCH development |
+| [SPEC-A4E](SPEC-A4E.md) | Private station adjustment, pressure and phase experiment | study only, v1 |
 | [SPEC-STOCHASTIC-JOINT](SPEC-STOCHASTIC-JOINT.md) | Conditional empirical weather experiment at New Meadows | offline v1, A4c-STOCH development |
 | [SPEC-STOCHASTIC-PARQUET](SPEC-STOCHASTIC-PARQUET.md) | Continuous generated weather with derived RH in climate v2 | active, A4a-STOCH |
 | [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md) | One mapped observed Parquet file per series, daily RH or VPD extrema and climate Parquet v2 for WEPP Forest ([flow](../observed-weather-flow.md)) | active rev 6, [normalized input](observed-parquet-v1.schema.json) |

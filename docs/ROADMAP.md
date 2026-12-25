@@ -188,6 +188,8 @@ Verify hashes on replay and fail clearly on missing or mismatched inputs.
 An explicit upgrade creates a new record and preserves the old one.
 Test replay after defaults change, including missing and mismatched artifacts.
 
+[Active package](work-packages/20261225-a4e-stochastic-qualification/package.md) · [Execution plan](exec-plans/20261225-a4e.md)
+
 **A4e-STOCH · Prospective stochastic v2 qualification.** Freeze the qualified targets and
 uncertainty rules for a new prospective comparison. Preserve the original
 A4d-STOCH thresholds and HOLD. A revised station target cannot resolve
