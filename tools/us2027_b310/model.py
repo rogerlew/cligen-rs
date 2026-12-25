@@ -190,10 +190,10 @@ def station(i):
             scores = np.full(12, np.nan)
             values = hist[k].copy()
             if result is not None:
-                score = (
-                    np.fmax.reduce(np.abs([split[:, j], spread[:, j], terrain[:, j]]))
-                    / SCALE[k]
-                )
+                discrepancy = np.fmax(spread[:, j], np.abs(terrain[:, j]))
+                if not agreement_only:  # Replay the original release exactly.
+                    discrepancy = np.fmax(discrepancy, np.abs(split[:, j]))
+                score = discrepancy / SCALE[k]
                 limited = (
                     (len(st.ids) < 2)
                     | (site["location"] != "candidate")
@@ -232,15 +232,16 @@ def station(i):
 
 
 def run(task, out):
-    global snapshot, calendar, updated, extensions, baseline
+    global snapshot, calendar, updated, extensions, baseline, agreement_only
     assert preflight() == json.loads((PROOF / "preflight.json").read_bytes())
-    assert task in ("baseline", "update")
+    assert task in ("baseline", "update", "agreement")
     assert np.array_equal(AXIS[TAIL:], WINDOW[:-TAIL])
     assert np.array_equal(DAYS[TAIL:], DAYMET[:-TAIL])
     assert out.resolve().is_relative_to(STORE)
     out.mkdir()
     snapshot = Snapshot(False)
-    updated = task == "update"
+    agreement_only = task == "agreement"
+    updated = task != "baseline"
     calendar = Calendar(updated)
     baseline = json.loads(
         verified(

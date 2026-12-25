@@ -150,7 +150,7 @@ function explore() {
           : " · Comparison period"),
       "Station explorer",
       isB38()
-        ? `B3.8 · Explore 2,765 US records or <a href="regions.html">compare regional normals</a>. ${revised === "current" ? "Grade changes compare the two B3.8 periods." : "Grade changes compare B3.1 and B3.8."}`
+        ? `B3.8 · Explore 2,765 US records or <a href="regions.html">compare regional normals</a>. ${revised === "current" ? "Updated grades exclude changes between 15-year periods. <a href='decisions.html#d21'>Why grades changed</a>." : "Grade changes compare B3.1 and B3.8."}`
         : revised
           ? 'B3.2 excludes Daymet precipitation. <a href="decisions.html#d07">Read the experiment</a>.'
           : "B3.1 · Original reference. Compare the two early estimates.",
@@ -320,7 +320,7 @@ function guide() {
     <h2>Check the month you care about</h2>
     <p>In <strong>Monthly agreement</strong>, select a square or use the arrow keys. Try <strong>Wet-day mean</strong> under <strong>Jul</strong> to see how closely the estimates agree on the average amount of precipitation on wet days in July.</p>
     <p>To discuss a grade, right-click its square or a value in the monthly comparison table. You can also select a square and choose <strong>Copy cell code</strong>. For example, <code>id106388.par/p_mean/01@2027.b6.3=D</code> identifies January’s wet-day mean for that station and version. The letter is the agreement grade. A <code>#first</code> suffix on the version identifies the earlier pass.</p>
-    <p>Suppose you see <strong>Agreement D → C</strong>. The differences were larger than usual in the first calculation (D) and typical in the second (C). The comparison is always with the same measure and month at other stations. For the updated normals, the arrow runs from the earlier B3.8 period to the new one. The new grades have no local fit errors, so grade changes alone cannot show a gain in accuracy.</p>
+    <p>Suppose you see <strong>Agreement D → C</strong>. The differences were larger than usual in the first calculation (D) and typical in the second (C). The comparison is always with the same measure and month at other stations. For the updated normals, the arrow runs from the earlier B3.8 period to the new one. The new grades exclude changes between 15-year periods and local fit errors, so a better grade alone cannot show a gain in accuracy.</p>
     <p><strong>B3 screen</strong> is the original check for problems such as a large elevation mismatch or too little evidence. The station warning rate counts D flags here. A D in the heatmap alone doesn’t count.</p>
 
     <h2>How well do estimates match observations?</h2>
@@ -336,7 +336,7 @@ function guide() {
     <p>In the local charts, 2015 and 2027 identify station collections. The years behind the 2015 values are unknown. A dash or gap means data are unavailable. A zero terrain effect can mean no adjustment was made.</p></details>
 
     <details><summary>What can trigger a B3 warning?</summary>
-    <p>We check how far the weather grids differ, how much the terrain adjustment changes the estimate and how much the estimate shifts between the first and last 15 years of each period. For the updated normals these halves are 1996–2010 and 2011–2025. Only the 1991–2020 grades include comparisons with observations at development stations.</p>
+    <p>For 1996–2025 we check the range across grids and the size of the terrain adjustment. A shift between 1996–2010 and 2011–2025 carries no penalty. With only one grid, a zero terrain adjustment can yield an A even though agreement cannot be tested. Check the B3 screen and source count. The 1991–2020 grades still include period shifts and available development station errors.</p>
     <p>We divide each available difference by a scale for that measure and use the largest absolute result as the score. A score above 2 triggers a <strong>D</strong>. So does a difference of at least 100 m between the reported station elevation and the terrain map (NED).</p>
     <p>A <strong>C</strong> can flag a score above 1, a location concern, a missing comparison between periods or just one source. The remaining estimates receive <strong>B</strong>, or <strong>A</strong> for scores at or below 0.5 with at least 24 years of matched observations for that month.</p></details>
 
