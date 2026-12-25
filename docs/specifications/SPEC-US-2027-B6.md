@@ -192,3 +192,23 @@ fields. Read only the verified snapshot. Show the printed estimates in
 the existing display units and mask historical and unresolved slots.
 Without that snapshot, provide the four derived normals only. Never
 substitute B3.1 diagnostics, raw grids or observed series.
+
+## Updated 30-year normals
+
+For 2027.b6.3 (revision 4), apply B3.8 to 1996-01-01 through
+2025-12-31 inclusive. Keep 2027.b6.2 and earlier versions on
+1991–2020. Freeze the odds from 2027.b6.2 and all B3.8 methods,
+terrain, identity, wet-day definition, support and rounding rules.
+Recompute all twelve monthly parameters. Reuse the pinned 1996–2020
+grid inputs and append 2021–2025 at the same cells. Keep gridMET's
+declared nonpermanent days masked by field. Respect the Daymet profile
+and all missing dates before pooling or counting consecutive days.
+Preserve the historical tuple on insufficient support.
+
+Use B3 flags and agreement v1 with the new 1996–2010 and 2011–2025
+halves. No local fit errors or new point qualification for this window.
+Do not reuse earlier scores. Compare the same full-support locations
+in both periods with equal station weight in each region. Show the
+period on the explorer, station, regional and version views. Preserve
+the periods of all previous investigations. Describe the results as
+updated 30-year normals, with no independent validation or trend claim.
