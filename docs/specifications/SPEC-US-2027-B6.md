@@ -254,6 +254,8 @@ On the parameter comparison chart, toggle each line from its label.
 Preserve visibility across month and field changes and keep every table
 column. Format numeric monthly parameter cells to two decimal places
 without changing underlying values, agreement references or grades.
+Omit the numeric A–D thresholds from the selected cell note across versions.
+Keep its grade, support and exception explanations.
 
 ### Updated period agreement correction
 

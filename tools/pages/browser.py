@@ -563,6 +563,7 @@ def exercise(page, base, mobile, full, path):
     if (path / "2027.b6.7.tar.gz").exists():
         page.wait_for_selector("#chart svg")
         assert page.locator("#chart tbody tr").count() == 12
+    assert "upper bounds" not in page.inner_text("#cellNote")
     cell_codes(page, mobile, path)
     audit(page, "updated normals")
     page.click('[data-model="B3.8 · 1991–2020"]')

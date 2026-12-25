@@ -945,7 +945,6 @@ async function stationView(s) {
     const i = field * 12 + m,
       info = s[pass],
       code = info.cells[i];
-    const limits = data.limits[i];
     const sources = s.grids.filter(
       (g) =>
         (field !== 11 || g === "prism") &&
@@ -970,17 +969,13 @@ async function stationView(s) {
       ? Number(info.direct[i])
       : (support?.direct?.[field] ?? sources.length);
     $("cellNote").textContent =
-      `${count} ${support ? "comparable" : "direct"} grid(s) · B3 screen ${info.flags[i]} · Agreement ${s.first.cells[i]} → ${s.final.cells[i]} · ${names[code]}. ` +
-      (code === "E"
-        ? "Historical value retained."
-        : code === "U"
-          ? "Unresolved. No replacement."
-          : code === "S"
-            ? "No agreement grade. A second source is needed for comparison."
-            : code === "-"
-              ? "No agreement grade."
-              : "A–D upper bounds (rounded) " +
-                limits.map((x) => fmt(x, 4)).join(" / "));
+      `${count} ${support ? "comparable" : "direct"} grid(s) · B3 screen ${info.flags[i]} · Agreement ${s.first.cells[i]} → ${s.final.cells[i]} · ${names[code]}.`;
+    if (code === "E") $("cellNote").textContent += " Historical value retained.";
+    if (code === "U") $("cellNote").textContent += " Unresolved. No replacement.";
+    if (code === "S")
+      $("cellNote").textContent +=
+        " No agreement grade. A second source is needed for comparison.";
+    if (code === "-") $("cellNote").textContent += " No agreement grade.";
     if (
       revised === "current" &&
       field === 11 &&
