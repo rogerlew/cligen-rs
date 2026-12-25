@@ -21,6 +21,7 @@ development and promotion.**
 Estimate contemporary station climate and quantify how well each monthly
 target is known. Keep the 2015 collection, production defaults and existing
 Parquet v2 interfaces unchanged. The 2027 designation identifies the release.
+Use 1996–2025 for [updated 30-year normals](work-packages/20261224-us-2027-b310/package.md).
 Keep 1991–2020 as the comparison window. The [B1 and B2 audit](work-packages/20261224-us-2027-b1-b2/package.md)
 supports development on explicitly eligible fields and dates. Independent
 uncertainty calibration remains on hold. All 111 geographically withheld
@@ -101,9 +102,15 @@ Historical periods are unknown. No time trend follows from this contrast.
 Keep B3.1 for agreement cutoffs. The [new snapshot and replay](work-packages/20261224-us-2027-b38-promotion/artifacts/replay.md)
 preserve both earlier versions.
 
+The [updated normals](work-packages/20261224-us-2027-b310/artifacts/results.md)
+move B3.8 to 1996–2025 in 2027.b6.3. Use the 2,397 common stations
+for period differences. Keep original 1991–2020 investigations separate.
+The Southeast withheld locations show opposing precipitation changes
+between PRISM and both other grids.
+
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage all three reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all three station links and project replay. Keep the provisional snapshots opt-in. |
+| **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage all four reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all four station links and project replay. Keep the provisional snapshots opt-in. |
 
 ### Complete coverage and visible quality
 

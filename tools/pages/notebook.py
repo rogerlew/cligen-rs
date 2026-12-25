@@ -12,6 +12,7 @@ REPO = "https://github.com/rogerlew/cligen-rs/blob/32c9e713f9fb4fd0e9cf037a7640f
 STUDY = "fa5220f5cbdf21c6e09599832cc9b4f336ea3bb0572b70c3bc4256a5e764bc2b"
 
 
+UPDATED = WORK / "20261224-us-2027-b310/artifacts"
 PROMOTION = WORK / "20261224-us-2027-b38-promotion/artifacts"
 
 
@@ -106,6 +107,7 @@ def notebook(catalog, packages=None):
     files["independence.json"] = json.dumps(
         {k: report[k] for k in ("summary", "sites")}, sort_keys=True
     ).encode()
+    files["windows.json"] = (UPDATED / "windows.json").read_bytes()
     files["normals.json"] = (PROMOTION / "normals.json").read_bytes()
     files["changes38.json"] = (PROMOTION / "comparison.json").read_bytes()
     investigations = {
@@ -121,12 +123,14 @@ def notebook(catalog, packages=None):
     for script in sorted(set(investigations.values())):
         files[script + ".js"] = (STATIC / (script + ".js")).read_bytes()
     files["SOURCES.md"] = (A / "rights.md").read_bytes()
-    releases = json.loads((PROMOTION / "releases.json").read_bytes()) | json.loads(
-        files["releases.json"]
+    releases = (
+        json.loads((UPDATED / "releases.json").read_bytes())
+        | json.loads((PROMOTION / "releases.json").read_bytes())
+        | json.loads(files["releases.json"])
     )
     files["releases.json"] = json.dumps(releases, indent=2).encode()
     descriptions = {
-        "B3.8": "Current station model",
+        "B3.8": "Comparison baseline",
         "B3.1": "Reference with Daymet",
         "B3.2": "Experiment without Daymet precipitation",
     }
@@ -140,8 +144,14 @@ def notebook(catalog, packages=None):
         else:
             status = "Archive staged for review. Download unavailable in this build."
         link = f"stations/?collection=us-2027&amp;version={version}&amp;station=id106388.par"
+        period = r.get("normal_period", "1991-2020").replace("-", "–")
+        description = (
+            "Updated 30-year normals"
+            if version == "2027.b6.3"
+            else descriptions[r["reconciliation"]]
+        )
         downloads += f"""<article><h2>{version} · {r["reconciliation"]}</h2>
-        <p>{descriptions[r["reconciliation"]]} · <a href="{link}">View New Meadows</a></p>
+        <p>{period} · {description} · <a href="{link}">View New Meadows</a></p>
         <p>{status}</p><p>SHA-256<br><code>{r["archive"]}</code></p></article>"""
     template = (STATIC / "index.html").read_text()
     header = template[template.index("<header>") : template.index("</header>") + 9]
