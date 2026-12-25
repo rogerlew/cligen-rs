@@ -102,3 +102,18 @@ complete October–September years 1981–2025 first peak SWE, March 31
 stock, first subsequent ≤1 mm day (censor absent), surface runvol
 per hill area. Separate mixed forcing from scalar-only sensitivity,
 including melt effects. No observational skill claim.
+
+## Pre-outcome amendment · 15:34 PST
+
+The metadata review found one small public eligible series. Supersede
+the no-acquisition sentence only for the exact NOAA ISD Global Hourly
+72289093136 (KMWS, MMS 1877), public yearly CSVs 1996–2025, no alternate
+IDs. Distinct from reserved stations, near Mt Wilson, exposed through
+PRISM. No new fit input. Require same-report T and TD, QC 1/5,
+earliest eligible pair per UTC hour, conflicting duplicates masked.
+Report gross checks separately. Count one-hour precipitation support
+only. Check site and history, 262992 UTC bins, 00–23 daily, all 24
+needed. Compare monthly averages of eligible daily extrema of T,
+coincident E(T)−E(TD) and RH, plus daily mean TD, report complete
+periods separately. No direct radiation or phase assumption. Treat
+coverage and any comparison as descriptive even if complete.
