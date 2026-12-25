@@ -1,14 +1,15 @@
 """Private scalar forcing adapter and paired, pinned Blackwood decks."""
 
-from concurrent.futures import ProcessPoolExecutor
-from datetime import date, timedelta
 import shutil
 import subprocess
 import tomllib
+from concurrent.futures import ProcessPoolExecutor
+from datetime import date, timedelta
+
 import numpy as np
 import pyarrow.parquet as pq
-from common import X, HERE, STAGE, read, save, digest
-from probe import pinned, BIN, DECK
+from common import HERE, STAGE, X, digest, read, save
+from probe import BIN, DECK, pinned
 
 DAYS = 16802
 DATES = [date(1980, 1, 1) + timedelta(days=j) for j in range(DAYS)]
@@ -47,7 +48,12 @@ def adapt(root, idx, arm):
     assert digest(table) == expect
     data = pq.read_table(table)
     lines = original.read_text().splitlines(keepends=True)
-    profile = rec["scenario"][2]
+    family = rec["scenario"][2]
+    parent_profile = {
+        "continuous": "stochastic_parquet_v1",
+        "k10": "stochastic_parquet_wepppy_k10_v1",
+    }[family]
+    profile = parent_profile
     if arm != "control":
         profile = f"a4e_{arm}_v1"
         lines[4] = (
@@ -63,12 +69,10 @@ def adapt(root, idx, arm):
             day.month,
             day.day,
         )
+        assert row["generation_profile"] == profile and not row["source_observed"]
         line = orig
         if arm != "control":
-            assert (
-                row["generation_profile"] == profile
-                and 0 < row["rhmin_pct"] <= row["rhmax_pct"] <= 100
-            )
+            assert 0 < row["rhmin_pct"] <= row["rhmax_pct"] <= 100
             assert (
                 0 <= row["vpdmin_pa"] <= row["vpdmax_pa"]
                 and min(row["vp_warm_pa"], row["vp_cold_pa"]) > 0
@@ -100,20 +104,23 @@ def adapt(root, idx, arm):
     shutil.copy(STAGE / "SOURCES.md", folder)
     save(
         folder / "forcing.json",
-        dict(
-            profile=profile,
-            adapter="a4e_text_v1" if arm != "control" else None,
-            station=rec["station"],
-            parent=rec["parquet"],
-            control_text=rec["text"],
-            full_precision=expect,
-            cli=digest(path),
-            method=digest(HERE / "forest.py"),
-            trace_to_zero=count,
-            days=DAYS,
-            consumer="Forest 1.3.3 reads scalar TD only",
-            synthetic=True,
-        ),
+        {
+            "profile": profile,
+            "parent_profile": parent_profile,
+            "scenario": rec["scenario"],
+            "index": idx,
+            "adapter": "a4e_text_v1" if arm != "control" else None,
+            "station": rec["station"],
+            "parent": rec["parquet"],
+            "control_text": rec["text"],
+            "full_precision": expect,
+            "cli": digest(path),
+            "method": digest(HERE / "forest.py"),
+            "trace_to_zero": count,
+            "days": DAYS,
+            "consumer": "Forest 1.3.3 reads scalar TD only",
+            "synthetic": True,
+        },
     )
     return folder
 
@@ -142,7 +149,7 @@ def run(job):
         assert snow.pop("precipitation_phase", "legacy_rst") == (
             "harder_pomeroy_hourly" if mode.startswith("H") else "legacy_rst"
         )
-        assert snow == dict(rst=-1.5, newsnw=100.0, ssd=250.0)
+        assert snow == {"rst": -1.5, "newsnw": 100.0, "ssd": 250.0}
         (deck / f"p{h}.run.toml").write_text(text)
     save(deck / "deck.json", {p.name: digest(p) for p in deck.iterdir()})
     with (deck / "run.log").open("wb") as log:

@@ -1,18 +1,17 @@
 """A4e-X1 supplementary public NOAA ISD KMWS exposure and preflight. Run from repo root."""
 
-from collections import Counter, defaultdict
 import csv
-from datetime import datetime
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import sys
+from collections import Counter, defaultdict
+from datetime import datetime
+from pathlib import Path
 from urllib.request import urlopen
 
 import pandas as pd
-
 from station_screen import STATION, catalog, distance
 
 URL = "https://noaa-global-hourly-pds.s3.amazonaws.com"
@@ -41,9 +40,11 @@ def acquire(folder):
             len(data),
             hashlib.md5(data, usedforsecurity=False).hexdigest(),
         ] == heads[str(year)]
-        receipts[year] = dict(
-            url=uri, sha256=hashlib.sha256(data).hexdigest(), size=len(data)
-        )
+        receipts[year] = {
+            "url": uri,
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "size": len(data),
+        }
         if not path.exists():
             with path.open("xb") as out:
                 out.write(data)
@@ -100,15 +101,15 @@ def counts(mask):
     months = by_day.groupby([by_day.index.year, by_day.index.month]).all()
     years = by_day.groupby(by_day.index.year).all()
     assert len(months) == 360 and len(years) == 30
-    return dict(
-        hours=int(mask.sum()),
-        pairs=int((mask & mask.shift(fill_value=False)).sum()),
-        days=int(by_day.sum()),
-        day_pairs=int((by_day & by_day.shift(fill_value=False)).sum()),
-        months=int(months.sum()),
-        years=int(years.sum()),
-        mask_sha256=hashlib.sha256(mask.to_numpy().tobytes()).hexdigest(),
-    )
+    return {
+        "hours": int(mask.sum()),
+        "pairs": int((mask & mask.shift(fill_value=False)).sum()),
+        "days": int(by_day.sum()),
+        "day_pairs": int((by_day & by_day.shift(fill_value=False)).sum()),
+        "months": int(months.sum()),
+        "years": int(years.sum()),
+        "mask_sha256": hashlib.sha256(mask.to_numpy().tobytes()).hexdigest(),
+    }
 
 
 def preflight(folder, output):
@@ -170,7 +171,7 @@ def preflight(folder, output):
                 if {tflag, dflag} <= STRICT:
                     bins[hour].append((dt, (t, d)))
         if actual != expected:
-            mismatches[year] = dict(actual=actual, expected=expected)
+            mismatches[year] = {"actual": actual, "expected": expected}
     pairs = {}
     for hour, values in sorted(bins.items()):
         pair = earliest(values)
@@ -194,17 +195,17 @@ def preflight(folder, output):
         w.writerow(["utc_bin", "tmp_c", "dew_c"])
         for hour, (t, d) in pairs.items():
             w.writerow([hour.isoformat() + "Z", t / 10, d / 10])
-    return dict(
-        files=receipts,
-        inventory_discrepancy=mismatches,
-        inventory_total=sum(sum(c) for c in inv.values()),
-        locations=locations,
-        quality=quality,
-        excluded=excluded,
-        additional_reports=present,
-        masks=masks,
-        paired_sha256=hashlib.sha256(out.read_bytes()).hexdigest(),
-    )
+    return {
+        "files": receipts,
+        "inventory_discrepancy": mismatches,
+        "inventory_total": sum(sum(c) for c in inv.values()),
+        "locations": locations,
+        "quality": quality,
+        "excluded": excluded,
+        "additional_reports": present,
+        "masks": masks,
+        "paired_sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
+    }
 
 
 if __name__ == "__main__":

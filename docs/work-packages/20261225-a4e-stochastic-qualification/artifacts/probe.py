@@ -2,6 +2,7 @@
 
 import subprocess
 from pathlib import Path
+
 from common import X, digest, save
 
 W = Path("/home/workdir/wepp-forest-rs")
@@ -114,12 +115,12 @@ def build():
     subprocess.run(args, check=True)
     save(
         tmp / "build.json",
-        dict(
-            revision=REV,
-            forest=digest(BIN),
-            deps=libhash,
-            files={p.name: digest(p) for p in tmp.iterdir() if p.is_file()},
-        ),
+        {
+            "revision": REV,
+            "forest": digest(BIN),
+            "deps": libhash,
+            "files": {p.name: digest(p) for p in tmp.iterdir() if p.is_file()},
+        },
     )
 
 

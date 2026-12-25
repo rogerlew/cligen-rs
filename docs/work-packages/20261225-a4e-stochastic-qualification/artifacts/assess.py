@@ -1,12 +1,16 @@
 """Rebind the original A4d scorer. Its a4c key always means the tested arm."""
 
-from concurrent.futures import ProcessPoolExecutor
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from unittest.mock import patch
-from common import X, L, KERNEL, station, read, digest, save
+
+from common import KERNEL, L, X, digest, read, save, station
 from sample import bank
-import score, decide
+
+# isort: split
+import decide
 import evaluate as ev
+import score
 
 score.TMP = L / "a4d"
 ev.KERNEL = KERNEL

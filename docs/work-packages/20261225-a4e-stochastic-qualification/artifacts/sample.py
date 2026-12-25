@@ -1,15 +1,21 @@
 """A4c verbatim, varying only sealed bindings. Independent choice audit on repeat."""
 
 import json
-from concurrent.futures import ProcessPoolExecutor
-import sys
-from unittest.mock import patch
 import os
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from unittest.mock import patch
+
 import pyarrow.parquet as pq
-from common import X, HERE, D, L, KERNEL, read, digest, save, sha
+from common import HERE, KERNEL, D, X, digest, read, save, sha
 
 sys.path.insert(0, str(D))
-import matrix, inputs, joint, control, audit
+import inputs
+
+# isort: split
+import audit
+import control
+import joint
 
 inputs.KERNEL = KERNEL
 
@@ -40,19 +46,19 @@ def load_parent(folder, r):
     assert p["station"]["input_sha256"] == r["station"]
     rows = data.read().to_pylist()
     process = read(folder / "weather.cli.quality.json")["process"]
-    return rows, dict(
-        parent=p["effective_runspec_sha256"],
-        parent_sha256=r["parquet"],
-        process_sha256=sha(json.dumps(process, sort_keys=True).encode()),
-        protected_sha256=sha(b"".join(map(control.packed, rows))),
-    )
+    return rows, {
+        "parent": p["effective_runspec_sha256"],
+        "parent_sha256": r["parquet"],
+        "process_sha256": sha(json.dumps(process, sort_keys=True).encode()),
+        "protected_sha256": sha(b"".join(map(control.packed, rows))),
+    }
 
 
 def sample(job):
     root, arm, r = job
     idx = r["index"]
     i = r["scenario"][0]
-    record = dict(index=idx, scenario=r["scenario"])
+    record = {"index": idx, "scenario": r["scenario"]}
     if "parent_failure" in r:
         return dict(**record, parent_failure=r["parent_failure"])
     src = root / "parents" / str(idx)

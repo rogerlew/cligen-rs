@@ -1,13 +1,14 @@
 """Replay the phase decision before pack mixing and verify against Forest."""
 
-from concurrent.futures import ProcessPoolExecutor
-import subprocess
 import shutil
+import subprocess
+from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
-from common import X, save, digest, read
-from forest import DAYS, DATES, HILLS, MODES, ARMS, validate
+from common import X, digest, save
+from forest import ARMS, DATES, DAYS, HILLS, MODES, validate
 
 AXIS = pd.DatetimeIndex(DATES)
 WY = AXIS.year + (AXIS.month >= 10)
@@ -27,12 +28,12 @@ def tests():
     row = "  1  1  1980 130.6 13.56 0.00   1.01   3.7  -6.6 262.  0.2  176.  -8.1"
     validate(row, row, "control")
     table = pd.DataFrame(
-        dict(
-            year=AXIS.year,
-            julian=AXIS.dayofyear,
-            month=AXIS.month,
-            day_of_month=AXIS.day,
-        )
+        {
+            "year": AXIS.year,
+            "julian": AXIS.dayofyear,
+            "month": AXIS.month,
+            "day_of_month": AXIS.day,
+        }
     )
     for op in (
         lambda: calendar(table.iloc[1:]),
@@ -54,19 +55,19 @@ def annual(values, flow):
         peak = swe.argmax()
         depleted = np.flatnonzero(swe[peak + 1 :] <= 1.0)
         rows.append(
-            dict(
-                year=year,
-                peak=float(swe[peak]),
-                peak_day=int(peak + 1),
-                march=float(
+            {
+                "year": year,
+                "peak": float(swe[peak]),
+                "peak_day": int(peak + 1),
+                "march": float(
                     values[ix & (AXIS.month == 3) & (AXIS.day == 31), 1].item()
                 ),
-                depletion_day=int(peak + 2 + depleted[0])
+                "depletion_day": int(peak + 2 + depleted[0])
                 if len(depleted) and swe[peak] > 1
                 else None,
-                runoff=float(flow[ix].sum()),
-                snow=float(values[ix, 3].sum()),
-            )
+                "runoff": float(flow[ix].sum()),
+                "snow": float(values[ix, 3].sum()),
+            }
         )
     return rows
 
@@ -127,42 +128,41 @@ def results(job):
     )
     np.save(stem, a)
     total = sum(float(s[12:18]) for s in cli.read_text().splitlines()[15 : 15 + DAYS])
-    weighted = np.average(a, axis=0, weights=area)
+    # Normalize first to preserve exact ties for equal-area planes.
+    weighted = (a * (area / area.sum())[:, None, None, None]).sum(axis=0)
     out = []
     for j, (mode, v, flow) in enumerate(zip(MODES, weighted, flows, strict=True)):
-        p, swe, rm, snow, rain, trace, near_s, near_r, hours, sat, pending = a[
-            :, j
-        ].transpose(2, 0, 1)
-        errors = dict(
-            source=float(abs(total - p.sum(1) - pending[:, -1]).max()),
-            phase=float(abs(p - snow - rain - trace).max()),
-            pack=float(abs((p - trace - rm).sum(1) - swe[:, -1]).max()),
-        )
+        p, swe, rm, snow, rain, trace, *_, pending = a[:, j].transpose(2, 0, 1)
+        errors = {
+            "source": float(abs(total - p.sum(1) - pending[:, -1]).max()),
+            "phase": float(abs(p - snow - rain - trace).max()),
+            "pack": float(abs((p - trace - rm).sum(1) - swe[:, -1]).max()),
+        }
         years = annual(v, flow)
         save(folder / mode / f"years-{h}.json", years)
         mean = pd.DataFrame(years).drop(columns="year").mean().to_dict()
         out.append(
-            dict(
-                case=int(folder.parent.name),
-                arm=folder.name,
-                hill=h,
-                mode=mode,
-                errors=errors,
-                cli_mm=total,
-                received=float(v[:, 0].sum()),
-                rain=float(v[:, 4].sum()),
-                snow=float(v[:, 3].sum()),
-                omitted=float(v[:, 5].sum()),
-                near_snow=float(v[:, 6].sum()),
-                near_rain=float(v[:, 7].sum()),
-                near_hours=float(v[:, 8].sum()),
-                near_supersaturated=float(v[:, 9].sum()),
-                pending=float(v[-1, 10]),
-                mean=mean,
-                depletions=sum(y["depletion_day"] is not None for y in years),
-                annual=digest(folder / mode / f"years-{h}.json"),
-                probe=digest(stem.with_suffix(".npy")),
-            )
+            {
+                "case": int(folder.parent.name),
+                "arm": folder.name,
+                "hill": h,
+                "mode": mode,
+                "errors": errors,
+                "cli_mm": total,
+                "received": float(v[:, 0].sum()),
+                "rain": float(v[:, 4].sum()),
+                "snow": float(v[:, 3].sum()),
+                "omitted": float(v[:, 5].sum()),
+                "near_snow": float(v[:, 6].sum()),
+                "near_rain": float(v[:, 7].sum()),
+                "near_hours": float(v[:, 8].sum()),
+                "near_supersaturated": float(v[:, 9].sum()),
+                "pending": float(v[-1, 10]),
+                "mean": mean,
+                "depletions": sum(y["depletion_day"] is not None for y in years),
+                "annual": digest(folder / mode / f"years-{h}.json"),
+                "probe": digest(stem.with_suffix(".npy")),
+            }
         )
     return out
 

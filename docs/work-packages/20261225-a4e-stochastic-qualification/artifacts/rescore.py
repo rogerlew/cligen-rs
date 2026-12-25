@@ -1,8 +1,10 @@
 """Hold all A4d weather fixed. Change only the station targets."""
 
-import sys, json
+import json
+import sys
+
 import numpy as np
-from common import D, L, X, save, station, read, digest
+from common import D, L, X, digest, read, save, station
 
 sys.path.insert(0, str(D))
 import decide

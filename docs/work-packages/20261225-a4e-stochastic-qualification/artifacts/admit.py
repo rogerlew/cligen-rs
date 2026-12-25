@@ -3,10 +3,11 @@
 import csv
 import json
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
+
 import numpy as np
 import pyarrow.parquet as pq
-from common import WP, ROOT, R, X, KEYS, STAGE, B, read, digest, save, station, sha
+from common import KEYS, ROOT, STAGE, WP, B, R, X, digest, read, save, sha, station
 
 sys.path[:0] = [str(ROOT / "tools/us2027_b310"), str(ROOT / "tools/us2027_b6"), str(B)]
 import calendar_window as cal
@@ -66,20 +67,20 @@ def lineage(i):
                 abs(station(i)[f["month"] - 1, j] - f["final_value"])
                 <= identity["max_roundtrip_error"][f["field"]] + 1e-10
             )
-    return dict(
-        location=loc,
-        grids={
+    return {
+        "location": loc,
+        "grids": {
             k: lookup(B12 / (k + "_support.csv"), "par")[key]["cell"]
             for k in ["prism", "gridmet", "daymet"]
         },
-        legacy=source["par_sha256"],
-        role=source["role"],
-        par=sha(par),
-        document=sha(doc),
-        months_lt30=[
+        "legacy": source["par_sha256"],
+        "role": source["role"],
+        "par": sha(par),
+        "document": sha(doc),
+        "months_lt30": [
             [f["field"], f["month"], f["years"]] for f in fields if f["years"] < 30
         ],
-    )
+    }
 
 
 def screen(row):
@@ -98,9 +99,7 @@ def fixtures():
     assert screen([0, 1, 0, 1, 2, 0, 1]) is screen([0, 0, 1, 1, 2, 1, 0]) is None
     assert abs((32 - 32) * 5 / 9) == 0 and 100 * 0.04184 == 4.184
     local = datetime(2024, 12, 31, 23, tzinfo=timezone(timedelta(hours=-8)))
-    assert local.astimezone(timezone.utc) == datetime(
-        2025, 1, 1, 7, tzinfo=timezone.utc
-    )
+    assert local.astimezone(UTC) == datetime(2025, 1, 1, 7, tzinfo=UTC)
 
 
 def extract(i, geometry, files):
@@ -147,16 +146,16 @@ def extract(i, geometry, files):
     counts = coverage(cal.START, cal.STOP, dates, [v is not None for v in rows])
     out = X / "inputs" / str(i)
     save(out, [[str(day), v] for day, v in zip(dates, rows, strict=True)])
-    return dict(
-        observed=[len(rows)] * 7,
-        joint=counts[1],
-        pairs=counts[2],
-        months=counts[3],
-        years=counts[4],
-        rejected=rejected,
-        normalized=digest(out),
-        grid=geometry,
-    )
+    return {
+        "observed": [len(rows)] * 7,
+        "joint": counts[1],
+        "pairs": counts[2],
+        "months": counts[3],
+        "years": counts[4],
+        "rejected": rejected,
+        "normalized": digest(out),
+        "grid": geometry,
+    }
 
 
 if __name__ == "__main__":
@@ -172,15 +171,15 @@ if __name__ == "__main__":
         sites[i].update(extract(i, grid[key], files))
     save(
         X / "admission.json",
-        dict(
-            sites=sites,
-            calendar=cal.preflight(),
-            files={
+        {
+            "sites": sites,
+            "calendar": cal.preflight(),
+            "files": {
                 k: v
                 for k, v in files.items()
                 if k[:4].isdigit()
                 and int(k[:4]) >= 1996
                 and int(k.split("-")[1]) in (0, 1000, 2000)
             },
-        ),
+        },
     )

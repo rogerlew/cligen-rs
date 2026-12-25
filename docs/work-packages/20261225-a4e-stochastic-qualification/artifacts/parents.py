@@ -1,13 +1,15 @@
 """Generate strict parents first. Isolate failed traces, never substitute."""
 
-from concurrent.futures import ProcessPoolExecutor
-from datetime import date
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
+from datetime import date
+
 import numpy as np
 import pyarrow.parquet as pq
-from common import X, L, HERE, D, STAGE, KEYS, R, H, read, digest, save, sha
+from common import HERE, KEYS, STAGE, D, H, L, R, X, digest, read, save, sha
+
 from fixtures import wind_tests
 
 HAND = R / "harder-pomeroy-20261225/tahoe"
@@ -61,24 +63,27 @@ def trace(folder, stem, idx):
         [X / "reader", str(draws), north, str(bits)], text=True
     ).splitlines()
     assert len(hits) == 1, hits
-    return dict(
-        index=idx,
-        day=day,
-        raw=angle,
-        bits=hex(bits),
-        printed=360,
-        draw_fx_g_th_deg=hits[0],
-        draws=draws,
-        station=digest(par),
-        spec=digest(folder / "inp.yaml"),
-        diagnostic=digest(path),
-    )
+    return {
+        "index": idx,
+        "day": day,
+        "raw": angle,
+        "bits": hex(bits),
+        "printed": 360,
+        "draw_fx_g_th_deg": hits[0],
+        "draws": draws,
+        "station": digest(par),
+        "spec": digest(folder / "inp.yaml"),
+        "diagnostic": digest(path),
+    }
 
 
 def invoke(folder, spec):
     (folder / "inp.yaml").write_text(spec)
     run = subprocess.run(
-        [X / "station-cligen", "run", "inp.yaml"], cwd=folder, capture_output=True
+        [X / "station-cligen", "run", "inp.yaml"],
+        cwd=folder,
+        capture_output=True,
+        check=False,
     )
     log = run.stdout + run.stderr
     (folder / "messages").write_bytes(log)
@@ -118,13 +123,13 @@ def parent(job):
         spec = (L / "a4d/first" / str(idx) / "inp.yaml").read_text()
     status, log = invoke(folder, spec)
     path = folder / (stem + ".cli.parquet")
-    rec = dict(
-        index=idx,
-        scenario=[i, years, family, burn],
-        spec=sha(spec.encode()),
-        station=digest(par),
-        messages=digest(folder / "messages"),
-    )
+    rec = {
+        "index": idx,
+        "scenario": [i, years, family, burn],
+        "spec": sha(spec.encode()),
+        "station": digest(par),
+        "messages": digest(folder / "messages"),
+    }
     if status:
         assert not path.exists() and log[-1].endswith("invalid weather domain")
         rec.update(parent_failure=log[-1], warnings=log[:-1])
@@ -176,7 +181,7 @@ if __name__ == "__main__":
             if idx
         ]
         zero = parent((root, 0))
-        save(root / "wind.json", dict(legacy=old, tahoe=zero))
+        save(root / "wind.json", {"legacy": old, "tahoe": zero})
     else:
         assert read(root / "wind.json")["tahoe"]["wind"]["day"] == 15592
         with ProcessPoolExecutor(8) as pool:

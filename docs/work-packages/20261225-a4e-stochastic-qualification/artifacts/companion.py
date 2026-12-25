@@ -2,9 +2,10 @@
 
 import sys
 from datetime import date
+
 import pyarrow as pa
 import pyarrow.parquet as pq
-from common import X, B, HERE, L, KEYS, save, digest, read
+from common import HERE, KEYS, B, L, X, digest, read, save
 
 sys.path[:0] = [str(B), str(L / "study")]
 import contract
@@ -20,21 +21,21 @@ def prepare(root, i, site):
     cells, rows = fit.build(days, maxima)
     assert min(min(c["days"], c["lags"]) for c in cells) >= 2
     assert len(rows) == site["joint"] and sum(c["lags"] for c in cells) == site["pairs"]
-    meta = dict(
-        experiment="A4e-X1",
-        schema_version=1,
-        product="prism",
-        station=KEYS[i],
-        site=site,
-        admission=digest(HERE / "admission.json"),
-        window=["1996-01-01", "2026-01-01"],
-        components=contract.COMPONENTS,
-        units=["degC", "degC", "1", "degC", "Pa", "Pa"],
-        method="linear_vpd_v1",
-        support=cells,
-        solar_sha256=vector["sha256"],
-        logical_sha256=fit.row_hash(rows),
-    )
+    meta = {
+        "experiment": "A4e-X1",
+        "schema_version": 1,
+        "product": "prism",
+        "station": KEYS[i],
+        "site": site,
+        "admission": digest(HERE / "admission.json"),
+        "window": ["1996-01-01", "2026-01-01"],
+        "components": contract.COMPONENTS,
+        "units": ["degC", "degC", "1", "degC", "Pa", "Pa"],
+        "method": "linear_vpd_v1",
+        "support": cells,
+        "solar_sha256": vector["sha256"],
+        "logical_sha256": fit.row_hash(rows),
+    }
     out = root / str(i)
     out.mkdir(parents=True)
     path = out / "station.weather.parquet"
@@ -49,15 +50,15 @@ def prepare(root, i, site):
     save(side, meta)
     save(out / "solar.json", maxima)
     audit = fit.verify(path, days, read(side), maxima)
-    return dict(
-        logical=meta["logical_sha256"],
-        parquet=digest(path),
-        metadata=digest(side),
-        solar=digest(out / "solar.json"),
-        min_lags=min(c["lags"] for c in cells),
-        min_days=min(c["days"] for c in cells),
-        max_error=max(max(c["max_abs_error"]) for c in audit),
-    )
+    return {
+        "logical": meta["logical_sha256"],
+        "parquet": digest(path),
+        "metadata": digest(side),
+        "solar": digest(out / "solar.json"),
+        "min_lags": min(c["lags"] for c in cells),
+        "min_days": min(c["days"] for c in cells),
+        "max_error": max(max(c["max_abs_error"]) for c in audit),
+    }
 
 
 if __name__ == "__main__":

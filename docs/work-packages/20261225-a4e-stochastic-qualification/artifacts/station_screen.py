@@ -120,14 +120,14 @@ def screen(folder):
     assert len(matches) == 2
     print(
         json.dumps(
-            dict(
-                nearest_km=nearest,
-                colocation=matches,
-                history=loc,
-                counts=inv,
-                total=sum(map(sum, inv.values())),
-                pins=PIN,
-            ),
+            {
+                "nearest_km": nearest,
+                "colocation": matches,
+                "history": loc,
+                "counts": inv,
+                "total": sum(map(sum, inv.values())),
+                "pins": PIN,
+            },
             indent=2,
         )
     )

@@ -1,16 +1,18 @@
 """Study-only adjustment on sealed selections. Keep the original rows intact."""
 
-from concurrent.futures import ProcessPoolExecutor
-from datetime import date
 import os
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
+from datetime import date
+
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
-from common import X, HERE, KERNEL, station, read, digest, save, sha
+from common import HERE, KERNEL, X, digest, read, save, sha, station
+from sample import control, joint
+
 from fixtures import moisture_tests
-from sample import joint, control
 
 
 def pressures(*columns):
@@ -41,14 +43,14 @@ def endpoints(lo, hi, td):
         & (warm > q)
     ):
         raise ValueError("unordered or invalid pressure")
-    return dict(
-        rhmin_pct=low,
-        rhmax_pct=high,
-        vpdmin_pa=p,
-        vpdmax_pa=q,
-        vp_cold_pa=a,
-        vp_warm_pa=b,
-    )
+    return {
+        "rhmin_pct": low,
+        "rhmax_pct": high,
+        "vpdmin_pa": p,
+        "vpdmax_pa": q,
+        "vp_cold_pa": a,
+        "vp_warm_pa": b,
+    }
 
 
 def fraction(r, k):
@@ -167,17 +169,20 @@ def run(job):
     table = pq.read_table(path)
     rows = table.to_pylist()
     params, out = project(root, i, rows, arm, pq.read_table(par))
-    identity = dict(
-        profile=f"a4e_{arm}_v1",
-        input=digest(path),
-        target=station(i).tolist(),
-        coefficients=params,
-        algorithm=digest(HERE / "adjust.py"),
-        kernel=digest(KERNEL),
-        parent=digest(par),
-        seed=r["seal"]["seed"],
-        fit=r["seal"]["fit_sha256"],
-    )
+    identity = {
+        "profile": f"a4e_{arm}_v1",
+        "input": digest(path),
+        "target": station(i).tolist(),
+        "coefficients": params,
+        "algorithm": digest(HERE / "adjust.py"),
+        "kernel_vectors": digest(
+            HERE.parents[1]
+            / "20261224-a4b-stochastic-calibration/artifacts/vectors.json"
+        ),
+        "parent": digest(par),
+        "seed": r["seal"]["seed"],
+        "fit": r["seal"]["fit_sha256"],
+    }
     meta = joint.encode(identity)
     run_id = sha(meta)
     for j, row in enumerate(rows):
@@ -205,10 +210,10 @@ def run(job):
         sha(b"".join(map(control.packed, stored.to_pylist())))
         == r["seal"]["protected_sha256"]
     )
-    return dict(
-        index=idx,
-        scenario=r["scenario"],
-        seal=dict(
+    return {
+        "index": idx,
+        "scenario": r["scenario"],
+        "seal": dict(
             run_id=run_id,
             profile=identity["profile"],
             source_run=r["seal"]["run_id"],
@@ -224,7 +229,7 @@ def run(job):
                 ]
             },
         ),
-    )
+    }
 
 
 if __name__ == "__main__":
