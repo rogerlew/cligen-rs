@@ -1213,3 +1213,126 @@ nav a {
   background: #e5f3f0;
   font-weight: 650;
 }
+.model-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #e2edeb;
+  border-radius: 10px;
+  padding: 5px;
+  width: fit-content;
+}
+.model-tabs a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+  padding: 8px 12px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.model-tabs a[aria-current] {
+  background: var(--ink);
+  color: white;
+}
+.model-tabs a:hover {
+  text-decoration: underline;
+}
+.station-normals {
+  margin-bottom: 18px;
+}
+.regional {
+  max-width: 1160px;
+  padding-top: 32px;
+}
+.regional h1 {
+  margin: 6px 0 12px;
+}
+.regional p {
+  max-width: 85ch;
+  margin: 12px 0;
+}
+.regional section {
+  margin: 22px 0;
+}
+.region-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.region-controls label {
+  display: grid;
+  gap: 5px;
+  max-width: 100%;
+  font-weight: 640;
+}
+.region-controls select {
+  max-width: 100%;
+}
+.regional td,
+.regional th {
+  text-align: right;
+  white-space: nowrap;
+  padding: 10px 11px;
+  font-variant-numeric: tabular-nums;
+}
+.regional th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: white;
+  white-space: normal;
+  min-width: 108px;
+}
+#regional tr > :nth-child(3),
+#values tr > :nth-child(2) {
+  color: #104940;
+  background: #dff2eb;
+  font-weight: 720;
+}
+#regional tbody tr:first-child {
+  font-weight: 720;
+  background: #f2f7f6;
+}
+.regional #plot {
+  max-width: 740px;
+  margin: auto;
+}
+.regional svg {
+  width: 100%;
+  font-size: 13px;
+  fill: #244346;
+}
+.regional .series {
+  gap: 20px;
+  justify-content: center;
+}
+.regional .series strong:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 28px;
+  border-top: 3px solid #08675d;
+  margin-right: 8px;
+}
+.regional .series strong + strong:before {
+  border-top: 3px dashed #aa4c19;
+}
+.regional #caution {
+  font-weight: 650;
+  color: #914116;
+}
+@media (max-width: 600px) {
+  .model-tabs a {
+    padding: 9px 10px;
+    font-size: 0.9rem;
+  }
+  .regional td,
+  .regional th {
+    font-size: 0.875rem;
+    padding: 8px;
+  }
+  .regional .region-controls label {
+    width: 100%;
+  }
+}

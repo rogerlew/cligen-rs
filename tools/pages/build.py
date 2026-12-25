@@ -23,7 +23,7 @@ from agreement import (
     sha,
     verified,
 )
-from notebook import notebook, revisions
+from notebook import PROMOTION, notebook, revisions
 
 STATIC = Path(__file__).resolve().parent / "static"
 ASSETS = (
@@ -61,7 +61,10 @@ def summary():
     assert len(stations) == 2765 and stations.keys() == flags.keys() == grades.keys()
     support = {k: read(AUDIT / (k + "_support.csv")) for k in SOURCES}
     revision = revisions()
-    assert revision.keys() == stations.keys()
+    current = revisions(PROMOTION)
+    normals = json.loads((PROMOTION / "station_normals.json").read_bytes())
+    assert current.keys() == revision.keys() == stations.keys()
+    assert normals.keys() == {k for k, r in current.items() if r["grade"] != "U"}
     index = []
     for par, r in sorted(stations.items()):
         g = grades[par]
@@ -70,6 +73,8 @@ def summary():
         item = {
             "key": par,
             "revision": revision[par],
+            "current": current[par],
+            "normals": normals.get(par),
             "grids": [k for k in SOURCES if support[k][par]["status"] == "sampled"],
             "name": name,
             "state": place,
@@ -96,6 +101,10 @@ def summary():
     return {
         "collection": COLLECTION,
         "version": VERSION,
+        "primary": "2027.b6.2",
+        "movement": json.loads((PROMOTION / "comparison.json").read_bytes())[
+            "stations"
+        ],
         "policy": POLICY,
         "full": False,
         "stations": index,

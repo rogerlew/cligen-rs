@@ -2,18 +2,22 @@
   <div class="eyebrow">US 2027 &nbsp; / &nbsp; Research snapshots</div>
   <h1>Versions and replay</h1>
   <p class="lead">
-    Both versions are provisional. Neither changes the default database. Each
-    includes 2,673 usable stations. The explorer also shows 92 unresolved
-    stations that have no export.
+    B3.8 is the current explorer model. All three snapshots are provisional. The
+    generator default is unchanged. Each includes 2,673 usable stations. The
+    explorer also shows 92 unresolved stations that have no export.
   </p>
   <p>
     Choose a snapshot explicitly. Keep the archive and its SHA-256 digest with
     your project. Each archive contains a SQLite catalog, fixed-width .par
     files, version 1 station documents, a manifest and source credits.
   </p>
+  <p>
+    <a href="#downloads">Go to station downloads</a> ·
+    <a href="regions.html">Compare regional normals</a>
+  </p>
   <h2 id="weights">How much does each grid contribute?</h2>
   <p>
-    Only the precipitation weights changed between releases. These are the
+    B3.8 separates total precipitation from wet-day frequency. These are the
     starting shares when all three grids are available. The first row shows the
     earlier method called <strong>First</strong> in the explorer.
   </p>
@@ -52,13 +56,31 @@
           <td>0%</td>
         </tr>
         <tr>
-          <th scope="row">Both releases · Temperature and solar energy</th>
+          <th scope="row">B3.8 · Monthly depth</th>
+          <td>75%</td>
+          <td>25%</td>
+          <td>0%</td>
+        </tr>
+        <tr>
+          <th scope="row">B3.8 · Wet after wet</th>
+          <td>42.86%</td>
+          <td>0%</td>
+          <td>57.14%</td>
+        </tr>
+        <tr>
+          <th scope="row">B3.8 · Wet after dry, SD and skew</th>
+          <td>37.5%</td>
+          <td>12.5%</td>
+          <td>50%</td>
+        </tr>
+        <tr>
+          <th scope="row">All versions · Temperature and solar energy</th>
           <td>25%</td>
           <td>25%</td>
           <td>50%</td>
         </tr>
         <tr>
-          <th scope="row">Both releases · Dew point</th>
+          <th scope="row">All versions · Dew point</th>
           <td>100%</td>
           <td>0%</td>
           <td>0%</td>
@@ -67,11 +89,11 @@
     </table>
   </div>
   <p>
-    PRISM and gridMET share inputs, so the first two precipitation models give
-    them half the weight together. B3.2 drops Daymet precipitation and keeps the
-    3-to-1 ratio between PRISM and gridMET. Where coverage is incomplete, we
-    redistribute weight within the available groups. We retain historical values
-    when support is insufficient.
+    PRISM and gridMET share inputs, so B3a and B3.1 give them half the weight
+    together. B3.2 drops Daymet precipitation and keeps the 3-to-1 ratio between
+    PRISM and gridMET. For these earlier versions, where coverage is incomplete,
+    we redistribute weight within the available groups. We retain historical
+    values when support is insufficient.
   </p>
   <details>
     <summary>Why can the effective weights differ?</summary>
@@ -104,11 +126,25 @@
     <a href="observations.html">How we checked the estimates</a>
   </p>
   <p>
-    <a href="decisions.html#d12">B3.5 is now the development baseline.</a> The
-    <a href="monthly.html">B3.6 experiment</a> used its wet-day probabilities
-    with 75% PRISM and 25% gridMET for monthly totals. Neither is a downloadable
-    station release.
+    <a href="decisions.html#d12">B3.5 was the previous development baseline.</a>
+    The <a href="monthly.html">B3.6 experiment</a> used its wet-day
+    probabilities with 75% PRISM and 25% gridMET for monthly totals. Neither is
+    a downloadable station release.
   </p>
+  <h2>B3.8 · How we calculate the amount per wet day</h2>
+  <p>
+    We use PRISM and Daymet in a 3-to-4 ratio for rain after rain. We adjust the
+    odds of rain after wet and dry days by factors of 0.9097 and 1.0289
+    respectively. We divide the monthly depth by the expected wet-day count. We
+    keep all five historical rain fields together when any grid is missing or
+    the month has too little support.
+  </p>
+  <p>
+    <a href="joint.html">Development comparison</a> ·
+    <a href="regions.html">Regional normals</a> ·
+    <a href="changes38.json" download>B3.8 grade changes</a>
+  </p>
+  <h2 id="downloads">Station downloads</h2>
   @DOWNLOADS@
   <p>
     <a href="releases.json">All archive and catalog digests</a> ·
@@ -123,7 +159,8 @@
     source.
   </p>
   <p>
-    <a href="@REPO@/20261224-us-2027-b5a-b6/artifacts/replay.md"
+    <a
+      href="https://github.com/rogerlew/cligen-rs/blob/f26595c2238fba988e623c01f794e07b79134872/docs/work-packages/20261224-us-2027-b38-promotion/artifacts/replay.md"
       >Reproduction instructions</a
     >
     · <a href="decisions.html#d07">Why B3.2 remains experimental</a>
