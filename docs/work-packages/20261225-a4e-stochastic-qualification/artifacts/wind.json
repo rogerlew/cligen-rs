@@ -1,0 +1,80 @@
+{
+  "legacy": [
+    {
+      "bits": "0x43b40016",
+      "day": 36012,
+      "diagnostic": "662a69e012fd75c8ec097f6b0beff6b21538af924507719a68df1d22ec5e73ad",
+      "draw_fx_g_th_deg": "86202 0.033797845 0.49996808 6.2831726 360.00067",
+      "draws": 86714,
+      "index": 119,
+      "printed": 360,
+      "raw": 360.00067138671875,
+      "spec": "e4fe436ead7f8bf2bdb1332547f4888a6a4ef15d33cad37bbaec5a215d4871b4",
+      "station": "ca38c64beae76a87aab3a3b2c66c1ecc165a34c6a79b76b3d20b45180b255351"
+    },
+    {
+      "bits": "0x43b40016",
+      "day": 36012,
+      "diagnostic": "f67a0feff9dcfcedcb33d479633e1ec46b49da87a30e0ac1f14e6f6b9bcf5c2a",
+      "draw_fx_g_th_deg": "86202 0.033797845 0.49996808 6.2831726 360.00067",
+      "draws": 86714,
+      "index": 122,
+      "printed": 360,
+      "raw": 360.00067138671875,
+      "spec": "10da173118a558489d358be390ac98280e1da0d9db9a5815cdf1df3326d3c12e",
+      "station": "ca38c64beae76a87aab3a3b2c66c1ecc165a34c6a79b76b3d20b45180b255351"
+    },
+    {
+      "bits": "0x43b4002c",
+      "day": 32313,
+      "diagnostic": "92c46da8653435df0c5b4d4568eb236cc4e526a0e365ff76910eb5758d8768db",
+      "draw_fx_g_th_deg": "129495 0.033899944 0.49999917 6.2831845 360.00134",
+      "draws": 133736,
+      "index": 132,
+      "printed": 360,
+      "raw": 360.0013427734375,
+      "spec": "dcc25120832ea213a8260f7bd23f31980c292a9e7fb3e28d301c6b977fee74fd",
+      "station": "2698ca16f3a765d82c8c04e96e1926d857d208617ede2247c6752e2f4ca1f198"
+    },
+    {
+      "bits": "0x43b4002c",
+      "day": 32313,
+      "diagnostic": "0e9d428c0d1080e2ab49013c4aeee209f2be7f1e8394dcc0efec37a74de640d5",
+      "draw_fx_g_th_deg": "129495 0.033899944 0.49999917 6.2831845 360.00134",
+      "draws": 133736,
+      "index": 135,
+      "printed": 360,
+      "raw": 360.0013427734375,
+      "spec": "6ecd50ba7600a1fd129aaa2249aac53e9e65098e38b8c4f908865344c721e7c3",
+      "station": "2698ca16f3a765d82c8c04e96e1926d857d208617ede2247c6752e2f4ca1f198"
+    }
+  ],
+  "tahoe": {
+    "index": 0,
+    "messages": "97b723f36982894d04da4df26345659d97346519bc0cf5d7a5550779d5d858bd",
+    "parent_failure": "cligen: weather: day 15592: invalid weather domain",
+    "scenario": [
+      3,
+      46,
+      "continuous",
+      0
+    ],
+    "spec": "a246e6ac61ce571da7884929283d93b5246a0a7ce8433c6347c2183f8f436b3f",
+    "station": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b",
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 1995)."
+    ],
+    "wind": {
+      "bits": "0x43b4001c",
+      "day": 15592,
+      "diagnostic": "1e24db3fa05bdc524dbcea02334d3950a14e6a15e64ec964ea014780b1fb8e0b",
+      "draw_fx_g_th_deg": "16601 0.021149015 0.4999767 6.283176 360.00085",
+      "draws": 17841,
+      "index": 0,
+      "printed": 360,
+      "raw": 360.0008544921875,
+      "spec": "9212f72ffd2deb27f66aff271d0282ec6976b7f108d68a2aa89d4267956a8943",
+      "station": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b"
+    }
+  }
+}
