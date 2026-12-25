@@ -60,8 +60,9 @@ It cannot identify a single predictor's effect.
 
 **Fit and reconstruction.** The contemporary PRISM companion reduced
 dew and solar error at each site but increased Tmin error at two.
-Monthly fit-based centering reduced all four errors at all three sites
-relative to that refit. Compared with the current parent, group median
+Monthly fit-based centering reduced eleven of twelve site–field medians
+relative to that refit. Fish Springs Tmax increased from .359 to .560 °C.
+Compared with the current parent, group median
 Tmax error still increased by 0.191–0.597 °C. At Fish Springs, 30 years
 original, median parent and center errors were .059 and .657 °C and
 the median paired increase was .597 °C. The range by burn was .461–.618.
@@ -126,7 +127,7 @@ and Forest's scalar rule represent different assumptions.
 **Measured hours.** The [metadata screen](screen.json) found nearest
 hourly leads at 16.50, 0.48, 36.98 and 16.37 km in pilot then Tahoe
 order. Only KMWS met the spatial screen. Its elevation is 1,739.2 m,
-within one station rounding footprint near Mt Wilson. Its historical
+0.48 km from the Mt Wilson station file coordinates. Its historical
 ASOS identity appears in PRISM normals, including seven dew months.
 The [hourly receipt](hourly.json) has 58,930 same-report QC 1/5
 temperature and dew bins, 585 complete UTC days, 225 adjacent days
@@ -163,7 +164,7 @@ raw values, days and digests. North-sector interpolation wraps negative
 radians with f32 6.283185 and multiplies by 57.296. Their f32 product
 bounds this overshoot at 360.001373291015625°. The Mt Wilson, Fish
 Springs and Tahoe cases are 22, 44 and 28 f32 steps above 360. The
-same storms print direction 360 in F4.0. The strict writer and reader
+same rows print direction 360 in F4.0. The strict writer and reader
 require [0,360]. Keep all failures. The tested a4e_wind_v1 ledger
 isolates the discrepancy without repairing it. For broader use decide
 whether a **new** schema should retain the source angle and a distinct
