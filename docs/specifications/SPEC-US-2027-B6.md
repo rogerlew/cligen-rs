@@ -131,3 +131,11 @@ the decision against B3.5 from the later comparison with B3.6 holding
 monthly depth fixed. Report annual signed bias alongside absolute error,
 explain how geographic blocks separate fitting from scoring, and retain
 B3.5 as the provisional baseline pending independent qualification.
+
+### Investigation 08 · B3.9
+
+Serve independence.html with the [precipitation evidence screen](../work-packages/20261224-us-2027-b39/artifacts/design.md).
+Distinguish PRISM daily lists from each normal period and location checks
+from proof of independence. Offer paper and USDA coordinates for the
+Riesel comparison. Only publish aggregate counts and the public study
+crosswalk in the site payload. Preserve earlier routes and decisions.
