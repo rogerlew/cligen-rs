@@ -99,7 +99,7 @@ locations without their observations. Prioritize the seasonal and regional
 patterns in totals, wet days and temperature. Examine differences where
 PRISM moves in the opposite direction to the other grids relative to 2015.
 Historical periods are unknown. No time trend follows from this contrast.
-Keep B3.1 for agreement cutoffs. The [new snapshot and replay](work-packages/20261224-us-2027-b38-promotion/artifacts/replay.md)
+Keep B3.1 cutoffs for the research archive. The [new snapshot and replay](work-packages/20261224-us-2027-b38-promotion/artifacts/replay.md)
 preserve both earlier versions.
 
 The [updated normals](work-packages/20261224-us-2027-b310/artifacts/results.md)
@@ -108,6 +108,11 @@ for period differences. Keep original 1991–2020 investigations separate.
 The Southeast withheld locations show opposing precipitation changes
 between PRISM and both other grids. Keep the [station source charts](work-packages/20261224-us-2027-station-charts/package.md)
 in private review builds only.
+
+The [B3.11 selection display](work-packages/20261224-us-2027-b311/package.md)
+shows station coverage and location warnings. Compare monthly grid
+ranges and period shifts separately. Neither a large temporal change
+nor a narrow range establishes accuracy. No new fitting or release.
 
 | Stage | Work | Exit evidence |
 |---|---|---|

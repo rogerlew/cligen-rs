@@ -25,7 +25,8 @@ const fmt = (n, d = 3) =>
     ? "—"
     : Number(n).toLocaleString("en-US", { maximumFractionDigits: d });
 const pct = (n) => (n == null ? "—" : fmt(n * 100, 2) + "%");
-const badge = (g) => `<span class="badge g${g}">${g}</span>`;
+const badge = (g) =>
+  `<span class="badge g${g}">${g === "T" ? "All" : g === "R" ? "Mix" : g}</span>`;
 function denominator(info) {
   const [d, n, e, u] = info.counts;
   return `${d}/${n} D · ${e} E · ${u} U`;
@@ -105,6 +106,44 @@ document.querySelector(".skip").onclick = (e) => {
   $("main").focus();
   $("main").scrollIntoView();
 };
+const coverageLabels = {
+  T: "All estimated",
+  R: "Mixed",
+  E: "Historical only",
+  U: "Unresolved",
+};
+const spreadLabels = {
+  N: "Narrow",
+  M: "Moderate",
+  W: "Wide",
+  V: "Very wide",
+  S: "One grid",
+  E: "Historical",
+  U: "Unresolved",
+};
+const directionLabels = {
+  "+": "Higher",
+  "-": "Lower",
+  "=": "Unchanged",
+  "?": "Unavailable",
+};
+const arrows = { "+": "↑", "-": "↓", "=": "=", "?": "–" };
+function supportLegend(labels) {
+  return `<div class="legend">${Object.entries(labels)
+    .map(([key, label]) => `<span>${badge(key)} ${label}</span>`)
+    .join("")}</div>`;
+}
+function coverage(info) {
+  const [, estimated, history, unresolved] = info.counts;
+  const grade = unresolved ? "U" : !estimated ? "E" : history ? "R" : "T";
+  const text = unresolved
+    ? "Unresolved"
+    : `${estimated} estimated · ${history} historical`;
+  return { grade, text };
+}
+function locationStatus(s) {
+  return s.warning === "candidate" ? "clear" : "review";
+}
 function legend() {
   return `<div class="legend">${grades.map((g) => `<span>${badge(g)} ${names[g]}</span>`).join("")}</div>`;
 }
@@ -140,6 +179,16 @@ function experiment(s) {
 }
 function explore() {
   const stations = revised ? data.stations.map(experiment) : data.stations;
+  const modern = isB38();
+  if (modern) {
+    for (const s of stations) {
+      const info = coverage(s.final);
+      s.coverage = {
+        ...info,
+        label: `${s.name}, ${s.state} · ${info.text}${locationStatus(s) === "review" ? " · Check location" : ""}`,
+      };
+    }
+  }
   active("explore");
   const states = [...new Set(data.stations.map((s) => s.state))].sort();
   $("main").innerHTML =
@@ -150,7 +199,7 @@ function explore() {
           : " · Comparison period"),
       "Station explorer",
       isB38()
-        ? `B3.8 · Explore 2,765 US records or <a href="regions.html">compare regional normals</a>. ${revised === "current" ? "Grade changes compare the two B3.8 periods." : "Grade changes compare B3.1 and B3.8."}`
+        ? 'B3.8 · Explore 2,765 US records or <a href="regions.html">compare regional normals</a>. Choose a station near your site with similar terrain.'
         : revised
           ? 'B3.2 excludes Daymet precipitation. <a href="decisions.html#d07">Read the experiment</a>.'
           : "B3.1 · Original reference. Compare the two early estimates.",
@@ -160,17 +209,22 @@ function explore() {
     `<form id="filters" class="filters">
     <label class="search">Search stations<div>${icon("M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6")}<input id="search" type="search" placeholder="Station name, code or filename" autocomplete="off"></div></label>
     <label>State or territory<select id="state"><option value="">All locations</option>${options(states.map((s) => [s, s]))}</select></label>
-    <label>Agreement<select id="grade"><option value="">All grades</option>${options(grades.map((g) => [g, g + " · " + names[g]]))}</select></label>
-    <label>Grade change<select id="change"><option value="">All changes</option>${options(["promoted", "demoted", "unchanged", "retained"].map((s) => [s, s[0].toUpperCase() + s.slice(1)]))}</select></label>
+    ${
+      modern
+        ? `<label>Coverage<select id="grade"><option value="">All records</option>${options(Object.entries(coverageLabels))}</select></label>
+    <label>Location review<select id="change"><option value="">Any status</option><option value="clear">No warning</option><option value="review">Check location</option></select></label>`
+        : `<label>Agreement<select id="grade"><option value="">All grades</option>${options(grades.map((g) => [g, g + " · " + names[g]]))}</select></label>
+    <label>Grade change<select id="change"><option value="">All changes</option>${options(["promoted", "demoted", "unchanged", "retained"].map((s) => [s, s[0].toUpperCase() + s.slice(1)]))}</select></label>`
+    }
     <button type="button" class="plain" id="clear">Reset filters</button></form>
-    <div class="overview"><section class="panel mapcard"><div class="panelhead"><h2>Station agreement</h2><span class="minor" id="shown"></span></div>
-    <div class="map"><svg id="atlas" role="img" tabindex="0" aria-label="Station locations by agreement. Choose a marker or use the equivalent list. Arrow keys pan after zooming."></svg>
+    <div class="overview"><section class="panel mapcard"><div class="panelhead"><h2>${modern ? "Station coverage" : "Station agreement"}</h2><span class="minor" id="shown"></span></div>
+    <div class="map"><svg id="atlas" role="img" tabindex="0" aria-label="Station locations by ${modern ? "coverage" : "agreement"}. Choose a marker or use the equivalent list. Arrow keys pan after zooming."></svg>
     <div class="mapcontrols"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button>
     <button id="resetMap" aria-label="Restore map extent">${icon("M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6")}</button></div>
-    <div id="tip" hidden></div></div>${legend()}<p class="caption" id="coverage"></p></section>
+    <div id="tip" hidden></div></div>${modern ? supportLegend(coverageLabels) : legend()}<p class="caption" id="coverage"></p></section>
     <section class="panel directory"><div class="panelhead"><h2>Station list</h2><span class="count" id="results" role="status"></span></div>
     <div class="rows" id="rows"></div><div class="pager"><button id="prev" aria-label="Previous stations">←</button><span id="page"></span><button id="next" aria-label="Next stations">→</button></div></section></div>
-    <div class="strip"><div><strong>How to read agreement</strong><p>Lower discrepancy is better. C is typical for the fixed B3.1 reference. Agreement does not measure independent accuracy.</p></div><a href="./#guide">View methods ${forward}</a></div>`;
+    <div class="strip"><div>${modern ? "<strong>Choosing a climate</strong><p>Coverage counts estimated parameters. Check each month for grid spread, available years and changes between the two halves of the record. A warmer or cooler period carries no penalty.</p>" : "<strong>Archived agreement</strong><p>C is typical for the fixed B3.1 reference. Agreement does not measure independent accuracy.</p>"}</div><a href="./#guide">View methods ${forward}</a></div>`;
   let page = 0,
     items = [],
     size = 6;
@@ -189,7 +243,7 @@ function explore() {
         .slice(page * size, (page + 1) * size)
         .map(
           (s) =>
-            `<a class="row" href="${stationPath(s)}">${badge(s[pass].grade)}<span><strong>${esc(s.name)}, ${s.state}</strong><small>${s.key} &nbsp;·&nbsp; ${denominator(s[pass])}</small></span>${forward}</a>`,
+            `<a class="row" href="${stationPath(s)}">${badge(modern ? s.coverage.grade : s[pass].grade)}<span><strong>${esc(s.name)}, ${s.state}</strong><small>${s.key} &nbsp;·&nbsp; ${modern ? s.coverage.text : denominator(s[pass])}</small>${modern && locationStatus(s) === "review" ? "<small>Check location</small>" : ""}</span>${forward}</a>`,
         )
         .join("") ||
       '<p class="empty">No station matches. Try a different name or reset the filters.</p>';
@@ -199,14 +253,16 @@ function explore() {
     items = stations.filter(
       (s) =>
         (!$("state").value || s.state === $("state").value) &&
-        (!$("grade").value || s[pass].grade === $("grade").value) &&
-        (!$("change").value || s.change === $("change").value) &&
+        (!$("grade").value ||
+          (modern ? s.coverage : s[pass]).grade === $("grade").value) &&
+        (!$("change").value ||
+          (modern ? locationStatus(s) : s.change) === $("change").value) &&
         [s.name, s.key, s.state].join(" ").toLowerCase().includes(q),
     );
     page = 0;
     show();
     $("results").textContent = num(items.length) + " results";
-    const mapped = map(items, pass);
+    const mapped = map(items, modern ? "coverage" : pass);
     $("shown").textContent = num(mapped) + " mapped";
     $("coverage").textContent =
       (mapped < items.length
@@ -214,7 +270,9 @@ function explore() {
           mapped +
           " Pacific records with conflicting coordinates appear in the list only. "
         : "") +
-      "D is the original severe flag count over estimated months. E is historical and U unresolved.";
+      (modern
+        ? "Each record has 12 measures × 12 months. Mixed stations retain some 2015 values. Coverage alone cannot establish accuracy."
+        : "D is the original severe flag count over estimated months. E is historical and U unresolved.");
   }
   $("filters").onsubmit = (e) => {
     e.preventDefault();
@@ -270,6 +328,8 @@ function changes() {
         .join(""),
     )}
     <p class="minor">The two windows share 25 years. The sample can underrepresent dry areas. Each station counts equally, regardless of the area it represents.</p></section>
+    <h2>Why the map now shows coverage</h2>
+    <p>Of 37,722 monthly F grades in 1996–2025, 18,537 crossed the old limit solely because the estimate differed between the two halves of the record. The <a href="decisions.html#d19">new display</a> separates that change from grid spread. The comparisons below preserve the original grades for research.</p>
     <h2>Earlier comparison · B3.1 to B3.8 on 1991–2020</h2>
     <p>These results hold the period fixed and change the model. Promotions mean closer agreement under the original grading rules. They do not measure accuracy.</p>
     <div class="metrics panel padded" id="current-change">${["promoted", "demoted", "unchanged", "retained"].map((k) => `<div><b>${num(data.movement[k])}</b><small>${{ unchanged: "Same grade", retained: "Same E / U", promoted: "Promoted", demoted: "Demoted" }[k]}</small></div>`).join("")}</div>
@@ -303,7 +363,7 @@ function guide() {
   $("main").innerHTML =
     heading(
       "Methods &nbsp; / &nbsp; US 2027",
-      "How to read the station grades",
+      "Choosing a station for your site",
       "The atlas compares weather estimates across sources and time periods. Even close agreement can’t guarantee accuracy.",
     ) +
     `<article class="panel padded article">
@@ -311,18 +371,31 @@ function guide() {
     <p>The explorer opens on <strong>1996–2025</strong>, the latest 30 complete calendar years for this release. Choose <a href="./#baseline">B3.8 · 1991–2020</a> to see the earlier estimate for the same model. The two periods share 25 years. We replaced 1991–1995 with 2021–2025 and kept the model settings fixed. <a href="decisions.html#d18">Why we changed periods</a>.</p>
     <h2>Start with the regional picture</h2>
     <p><a href="regions.html">Compare regional normals</a> to see how much precipitation falls and how many days are wet. B3.8 estimates the total from PRISM and gridMET, adjusts how often wet spells start and continue, then divides the total by the expected wet days. Daymet still helps estimate occurrence and the spread and skew of wet-day amounts.</p>
-    <h2>Read a station</h2>
-    <p>Open a station on the <a href="./">map</a>. The letter beside <strong>Station agreement</strong> tells you how often its estimates raised a severe warning. Stations with an A have the lowest warning rates. C is typical, and F marks the highest rates.</p>
-    ${legend()}
-    <p>Each station has 144 squares, one for each of 12 weather measures in each month. <strong>E</strong> means we kept the historical value. <strong>U</strong> means we couldn’t resolve the station or supply a usable estimate. We leave both out of the warning rate.</p>
-    <p class="note"><strong>Example &nbsp; 12/120 D · 24 E · 0 U</strong><br>Of 120 new estimates, 12 had a severe warning (D). That’s 10%, which earns a <strong>B</strong>. The other 24 values come from the historical record.</p>
+    <h2>Check location and coverage</h2>
+    <p>For a recent fire, start with the updated period. On the <a href="./">map</a>, find nearby stations with similar elevation and terrain. The location filter flags problems such as an offset between the station coordinates and the observation site. Check the size of that offset and the local elevation range on the station page.</p>
+    ${supportLegend(coverageLabels)}
+    <p>Each station has 144 combinations of weather measure and month. Mixed stations use a value from the 2015 collection for at least one combination. Its period is unknown. Check the months important to your project, especially the wet season. A complete station can still be a poor geographic match.</p>
 
-    <h2>Check the month you care about</h2>
-    <p>In <strong>Monthly agreement</strong>, select a square or use the arrow keys. Try <strong>Wet-day mean</strong> under <strong>Jul</strong> to see how closely the estimates agree on the average amount of precipitation on wet days in July.</p>
-    <p>To discuss a grade, right-click its square or a value in the monthly comparison table. You can also select a square and choose <strong>Copy cell code</strong>. For example, <code>id106388.par/p_mean/01@2027.b6.3=D</code> identifies January’s wet-day mean for that station and version. The letter is the agreement grade. A <code>#first</code> suffix on the version identifies the earlier pass.</p>
-    <p>Suppose you see <strong>Agreement D → C</strong>. The differences were larger than usual in the first calculation (D) and typical in the second (C). The comparison is always with the same measure and month at other stations. For the updated normals, the arrow runs from the earlier B3.8 period to the new one. The new grades have no local fit errors, so grade changes alone cannot show a gain in accuracy.</p>
-    <p><strong>B3 screen</strong> is the original check for problems such as a large elevation mismatch or too little evidence. The station warning rate counts D flags here. A D in the heatmap alone doesn’t count.</p>
-
+    <h2>Read the monthly evidence</h2>
+    <p>Select a square in <strong>Grid spread</strong> to compare weather grids for the same years. The range runs from the lowest to the highest grid estimate. Bands use unrounded values. For daily highs and lows we first adjust for elevation. The comparison chart shows the original grid values. Some products are included for comparison even when the model gives them no weight for that calculation.</p>
+    ${supportLegend(spreadLabels)}
+    <p>We use fixed bands in each measure’s units. For example, a range of 0.37 °C in daily highs is narrow anywhere in the country. The products <a href="independence.html">share inputs</a>, so a narrow range cannot establish accuracy. One source leaves no range to measure.</p>
+    <details><summary>Spread limits in each measure’s units</summary>
+    <p>The table gives inclusive upper limits. Anything above the wide limit is very wide. The limits use half, one and two times the original B3 screening scale. They describe the size of a difference. We have no validated threshold for an acceptable error in a fire model.</p>
+    ${wrapTable(
+      ["Measure", "Unit", "Narrow", "Moderate", "Wide"],
+      data.fields
+        .slice(0, 11)
+        .map(
+          ([, label, unit], i) =>
+            `<tr><th scope="row">${label}</th><td>${unit}</td>${[0.5, 1, 2].map((f) => "<td>" + fmt(f * data.scales[i]) + "</td>").join("")}</tr>`,
+        )
+        .join(""),
+    )}
+    <p>For a probability, 0.05 means five percentage points. Dew point has one source, PRISM.</p></details>
+    <p><strong>Coverage</strong> counts years with a complete record for that calendar month across the grids used for the comparison. A B3.8 estimate requires at least 24 such years. Precipitation also needs enough wet days and wet and dry transitions.</p>
+    <p>Choose <strong>Period shift</strong> to see what changed. For 1996–2025 we subtract the 1996–2010 estimate from 2011–2025. For 1991–2020 we subtract 1991–2005 from 2006–2020. Each half needs at least eight complete instances of the month and enough precipitation samples where applicable. A shift can reflect changing climate, variability or changes in inputs. It never changes the spread band or station coverage.</p>
+    <p>Right-click a square to copy its reference. For example, <code>az027716.par/tmax/10@2027.b6.3=spread-N</code> identifies October’s mean daily high at Seligman, Arizona. The <a href="decisions.html#d19">original F</a> remains in the research archive on that station page.</p>
     <h2>How well do estimates match observations?</h2>
     <p>For 1991–2020 we could compare precipitation with gauges at 249 stations using the primary wet-day rule. <a href="observations.html">See which observations we used and how we calculated fit errors</a>, including a worked example.</p>
 
@@ -335,14 +408,17 @@ function guide() {
     <p>Maximum and minimum temperatures are averages of daily highs and lows. <strong>SD</strong> (standard deviation) describes how much daily values vary around the average. A high positive <strong>skew</strong> means a few unusually wet days stand out.</p>
     <p>In the local charts, 2015 and 2027 identify station collections. The years behind the 2015 values are unknown. A dash or gap means data are unavailable. A zero terrain effect can mean no adjustment was made.</p></details>
 
-    <details><summary>What can trigger a B3 warning?</summary>
+    <h2>Research archive · Original agreement grades</h2>
+    <p>Earlier experiments and the archive on each B3.8 station page preserve the old scale. A station grade counted severe B3 warnings. A cell grade compared the largest discrepancy with other stations. Both could penalize a shift over time. Use them to reproduce earlier work.</p>
+    ${legend()}
+    <details><summary>What could trigger a B3 warning?</summary>
     <p>We check how far the weather grids differ, how much the terrain adjustment changes the estimate and how much the estimate shifts between the first and last 15 years of each period. For the updated normals these halves are 1996–2010 and 2011–2025. Only the 1991–2020 grades include comparisons with observations at development stations.</p>
     <p>We divide each available difference by a scale for that measure and use the largest absolute result as the score. A score above 2 triggers a <strong>D</strong>. So does a difference of at least 100 m between the reported station elevation and the terrain map (NED).</p>
     <p>A <strong>C</strong> can flag a score above 1, a location concern, a missing comparison between periods or just one source. The remaining estimates receive <strong>B</strong>, or <strong>A</strong> for scores at or below 0.5 with at least 24 years of matched observations for that month.</p></details>
 
     <details><summary>Where are the grade cutoffs?</summary>
     <p>For stations, use the first limit that includes the share of severe warnings. The limits are <strong>A</strong> 1/16 (6.25%), <strong>B</strong> 1/9 (11.11%), <strong>C</strong> 29/144 (20.14%) and <strong>D</strong> 13/48 (27.08%). Anything higher earns <strong>F</strong>. Only the displayed percentages are rounded.</p>
-    <p>For each heatmap square, we compare the B3 score with the 10th, 30th, 70th and 90th percentiles for that measure and month in the selected version (B3.1). Lower scores mean closer agreement. A score exactly on a cutoff gets the better grade. All versions keep these cutoffs.</p></details>
+    <p>For each heatmap square, we compare the B3 score with the 10th, 30th, 70th and 90th percentiles for that measure and month in the selected version (B3.1). Lower scores mean closer agreement. A score exactly on a cutoff gets the better grade. These cutoffs apply only to archived grades.</p></details>
 
     <details><summary>How do the three weather grids contribute?</summary>
     <p>In B3a and B3.1, Daymet supplies half the starting weight for precipitation. PRISM and gridMET share some of their inputs, so they split the other half. Their shares change from 25% each in First (B3a) to 37.5% for PRISM and 12.5% for gridMET in Selected (B3.1).</p>
@@ -353,7 +429,7 @@ function guide() {
     <p>The <a href="daymet.html">Daymet investigation</a> shows why we tested another precipitation estimate. The <a href="decisions.html">decision log</a> explains what worked, what failed and why the releases remain provisional.</p>
     <h2>About this version</h2>
     <p>These estimates are provisional. Two sources can agree because they use the same observations. We still need independent checks to say how far an estimate might be from actual conditions. Those checks and the weather generator review (A4d) remain on hold.</p>
-    <p class="minor">US 2027 · ${data.primary} · ${data.policy}. Station links identify the exact collection, version and filename. Island maps use separate scales. Boundaries come from US Atlas 3.0.1, based on US Census geography. <a href="US-Atlas-LICENSE.txt">Map license</a>.</p></article>`;
+    <p class="minor">US 2027 · ${data.primary} · B3.11 station evidence. Station links identify the exact collection, version and filename. Island maps use separate scales. Boundaries come from US Atlas 3.0.1, based on US Census geography. <a href="US-Atlas-LICENSE.txt">Map license</a>.</p></article>`;
 }
 const fieldTitle = (i, m) => data.fields[i][1] + " · " + months[m];
 const wrapTable = (head, body) =>
@@ -647,6 +723,81 @@ function parameterChart(s, field, month, comparison) {
     <p class="minor">Printed B3.8 estimates in the units shown. A dash marks a retained historical value.</p>`
   );
 }
+const halves = () =>
+  revised === "current"
+    ? ["1996–2010", "2011–2025"]
+    : ["1991–2005", "2006–2020"];
+function stationSupport(s) {
+  const { grade, text } = coverage(s.final);
+  const codes = s.final.bands || "";
+  const comparable = (codes.match(/[NMWV]/g) || []).length;
+  const single = (codes.match(/S/g) || []).length;
+  const wide = (codes.match(/[WV]/g) || []).length;
+  return `<div id="ratio">${badge(grade)}<div><strong>${coverageLabels[grade]}</strong><small>${text}</small></div></div>
+  <div><span class="minor">Grid comparisons</span><strong>${comparable} comparable · ${single} single source</strong><small>${comparable ? wide + " wide or very wide" : "No grid ranges to compare"}</small></div>`;
+}
+function locationReview(s) {
+  const notes = {
+    offset: "Station coordinates differ",
+    elevation: "Elevation differs by at least 100 m",
+    duplicate: "Duplicate station",
+    identity: "Identity conflict",
+    header: "Header conflict",
+    terrain: "Terrain conflict",
+    no_epoch: "No matching location history",
+    candidate: "No location warning",
+  };
+  const warnings = s.warning
+    .split("|")
+    .map((k) => notes[k] || k.replaceAll("_", " "))
+    .join(" · ");
+  const offset =
+    s.offset == null ? "" : `Observation site offset ${fmt(s.offset, 2)} km`;
+  const terrain =
+    s.height == null || s.ned[0] == null
+      ? ""
+      : `Reported minus terrain ${fmt(s.height - s.ned[0], 1)} m`;
+  return `<div><span class="minor">Location and terrain</span><strong>${esc(warnings)}</strong>
+    <small>${[offset, terrain].filter(Boolean).join(" · ")}</small>
+    ${s.reason === "preserved_metadata" ? "" : `<small>${esc(s.reason.replaceAll("_", " "))}</small>`}</div>`;
+}
+function shiftLegend() {
+  return `<div class="legend">${Object.entries(directionLabels)
+    .map(([k, label]) => `<span>${arrows[k]} ${label}</span>`)
+    .join("")}<span>E Historical</span><span>U Unresolved</span></div>
+    <p class="minor">${halves().reverse().join(" minus ")}. The arrows show direction only. A difference between the two halves cannot establish a trend.</p>`;
+}
+function supportNote(s, comparison, field, m) {
+  const i = 12 * field + m,
+    info = s.final;
+  const band = info.bands?.[i] ?? "U";
+  if (band === "U")
+    return "Unresolved station. No replacement or grid comparison.";
+  if (band === "E")
+    return "The station file retains the 2015 value. This month has no B3.8 estimate or period comparison.";
+  const group = field < 5 ? 0 : field < 9 ? 1 : field < 11 ? 2 : 3;
+  const start = 2 * (group * 12 + m);
+  const years = Number(info.years.slice(start, start + 2));
+  const count = field === 11 ? 1 : s.grids.length;
+  const unit = data.fields[field][2];
+  const evidence = comparison?.support?.[versionId(revised)];
+  const spread = evidence?.range[i],
+    shift = evidence?.shift[i];
+  const scale = data.scales[field];
+  const cuts = [scale / 2, scale, 2 * scale].map((v) => fmt(v));
+  const direction = info.direction[i];
+  const change =
+    shift == null
+      ? directionLabels[direction]
+      : `${arrows[direction]} ${shift > 0 ? "+" : ""}${fmt(shift, Math.abs(shift) < 0.01 ? 5 : 2)} ${unit}`;
+  return `<span class="support-stats">
+    <span>Grid spread<b>${band === "S" ? "No comparison" : spread == null ? spreadLabels[band] : fmt(spread, spread < 0.01 ? 5 : 2) + " " + unit}</b></span>
+    <span>Coverage<b>${years}/30 years</b></span>
+    <span>Period shift<b>${change}</b></span></span>
+    ${count} grid${count === 1 ? "" : "s"} · ${halves().reverse().join(" minus ")}. ${band === "S" ? "One grid cannot show agreement." : `Narrow ≤ ${cuts[0]}, moderate ≤ ${cuts[1]}, wide ≤ ${cuts[2]} ${unit}. Larger ranges are very wide.`}
+    ${field === 5 || field === 6 ? "Spread uses elevation-adjusted temperatures." : ""}
+    ${field < 5 ? "All three grids are compared, even when the model uses fewer for a calculation." : ""}`;
+}
 async function stationView(s) {
   active("explore");
   let field = 0,
@@ -675,6 +826,9 @@ async function stationView(s) {
     s.warning === "candidate"
       ? "No B1 location warning"
       : s.warning.replaceAll("|", " · ").replaceAll("_", " ");
+  const modern = isB38();
+  const review = modern ? comparison?.support?.[versionId(revised)] : null;
+  let shifts = false;
   $("main").innerHTML =
     `<a class="back" href="${versions.find(([k]) => k === revised)[2]}">← All stations</a>
     <p class="note">${versionId(revised)} · ${isB38() ? "B3.8 provisional station model · " + normalPeriod() : revised ? "B3.2 experiment without Daymet precipitation" : "B3.1 provisional reference"}</p>` +
@@ -685,24 +839,30 @@ async function stationView(s) {
       versionsNav(s),
     ) +
     (isB38() ? currentNormals(s, comparison) : toggle()) +
-    `<div class="facts panel"><div id="ratio"></div><div><span class="minor">Location review</span><strong>${esc(warning)}</strong><small>${s.warning.split("|").includes("elevation") ? "Original elevation override · difference ≥100 m" : "No elevation override"}${s.reason === "preserved_metadata" ? "" : " · Unresolved · " + esc(s.reason)}</small></div>
-    <div><span class="minor">${revised === "current" ? "1991–2020 → 1996–2025" : isB38() ? "B3.1 → B3.8" : revised ? "Reference → experiment" : "First → selected"}</span><strong>${esc(s.change)}</strong><small>${revised === "current" ? "Fixed model · No new local fit errors" : revised ? "Rain inputs changed" : "Same support"} · independence unproven</small></div>
+    `<div class="facts panel">${
+      modern
+        ? stationSupport(s) + locationReview(s)
+        : `<div id="ratio"></div><div><span class="minor">Location review</span><strong>${esc(warning)}</strong><small>${s.warning.split("|").includes("elevation") ? "Original elevation override · difference ≥100 m" : "No elevation override"}${s.reason === "preserved_metadata" ? "" : " · Unresolved · " + esc(s.reason)}</small></div>
+    <div><span class="minor">${revised ? "Reference → experiment" : "First → selected"}</span><strong>${esc(s.change)}</strong><small>${revised ? "Rain inputs changed" : "Same support"} · independence unproven</small></div>`
+    }
     <button id="copy">Copy station link</button><span class="sr" id="copyStatus" role="status"></span></div>
-    <div class="stationgrid"><section class="panel padded"><div class="panelhead"><h2>Monthly agreement</h2><span class="minor">12 fields × 12 months</span></div>
-    <p class="minor">Select a grade or use the arrow keys. Right-click a grade or press Ctrl+C or ⌘C to copy its code.</p>
-    <div class="heatwrap" id="heat"></div>${legend()}
-    <div class="cell-copy"><input id="cellCode" aria-label="Agreement cell code" readonly><button id="copyCell">Copy cell code</button></div>
+    <div class="stationgrid"><section class="panel padded"><div class="panelhead"><h2>${modern ? "Monthly evidence" : "Monthly agreement"}</h2><span class="minor">12 fields × 12 months</span></div>
+    ${modern ? `<div class="tabs" role="group" aria-label="Monthly evidence"><button id="spreadView" aria-pressed="true">Grid spread</button><button id="shiftView" aria-pressed="false">Period shift</button></div>` : ""}
+    <p class="minor">Select a cell or use the arrow keys. Right-click or press Ctrl+C or ⌘C to copy its code.</p>
+    <div class="heatwrap" id="heat"></div><div id="heatLegend">${modern ? supportLegend(spreadLabels) : legend()}</div>
+    <div class="cell-copy"><input id="cellCode" aria-label="Station cell code" readonly><button id="copyCell">Copy cell code</button></div>
     <span class="minor" id="cellStatus" role="status"></span></section>
     <div><div class="panel padded"><div class="panelhead"><h2 id="selected"></h2><span id="cellGrade"></span></div>
       <p id="cellNote" aria-live="polite" class="minor"></p>
       <div class="pickers"><label>Parameter<select id="field">${fieldOptions()}</select></label><label>Month<select id="month">${options(months.map((name, i) => [i, name]))}</select></label></div>
       <div id="chart"></div>${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : isB38() ? "" : '<p class="note">Summary view · See Versions for snapshot availability. Detailed source charts are available for the reference in the local archive.</p>'}</div></div></div>
     <div id="details"></div>
-    <details class="panel padded versions"><summary>Station grade evidence · both passes</summary>
+    <details class="panel padded versions"><summary>${modern ? "Research archive · Original grades" : "Station grade evidence · both passes"}</summary>
+    ${modern ? '<p>The former screen counted period shifts alongside grid differences. Its grades are preserved for research. They can penalize real climate change.</p><p id="legacyNote"></p><code id="legacyCode"></code>' : ""}
     ${wrapTable(["Pass", "Grade", "Original D", "Estimates", "History", "Unresolved"], ["first", "final"].map((v) => `<tr><th>${passName(v)}</th><td>${badge(s[v].grade)}</td>${s[v].counts.map((n) => "<td>" + n + "</td>").join("")}</tr>`).join(""))}
     <p>Station grade uses the share of D flags in original estimated slots. E and U are outside the ratio. Version ${versionId(revised)} · ${data.policy}.</p>
     ${doc ? '<p class="digests">Parameter SHA-256 · ' + s.sha + "<br>Database SHA-256 · " + data.identity.database_sha256 + "</p>" : ""}</details>
-    <p class="note">Agreement is relative to B3.1. Original B3 screening warnings use a different scale. <a href="./#guide">Review the method</a>.</p>`;
+    <p class="note">${modern ? "Grid products share inputs. Even a narrow range cannot establish accuracy." : "Agreement is relative to B3.1. Original B3 screening warnings use a different scale."} <a href="./#guide">Review the method</a>.</p>`;
   if ($("seasonal")) setupNormals();
   $("copy").onclick = async () => {
     const url = new URL(stationPath(s), document.baseURI).href;
@@ -739,6 +899,7 @@ async function stationView(s) {
     const i = field * 12 + m,
       info = s[pass],
       code = info.cells[i];
+    const band = info.bands?.[i] ?? "U";
     const limits = data.limits[i];
     const sources = s.grids.filter(
       (g) =>
@@ -748,19 +909,22 @@ async function stationView(s) {
           pass === "final" &&
           field < 5 &&
           g === "daymet"
-        ) &&
-        !(isB38() && field === 3 && g === "gridmet"),
+        ),
     );
     const version = versionId(revised) + (pass === "first" ? "#first" : "");
-    $("cellCode").value =
-      `${s.key}/${data.fields[field][0]}/${String(m + 1).padStart(2, "0")}@${version}=${code}`;
+    const prefix = `${s.key}/${data.fields[field][0]}/${String(m + 1).padStart(2, "0")}@${version}=`;
+    $("cellCode").value = prefix + (modern ? "spread-" + band : code);
+    if (modern) $("legacyCode").textContent = prefix + code;
     $("cellStatus").textContent = "";
     $("field").value = field;
     $("month").value = m;
     $("selected").textContent = fieldTitle(field, m);
-    $("cellGrade").innerHTML = badge(code);
-    $("cellNote").textContent =
-      `${sources.length} direct grid(s) · B3 screen ${info.flags[i]} · Agreement ${s.first.cells[i]} → ${s.final.cells[i]} · ${names[code]}. ` +
+    $("cellGrade").innerHTML = modern
+      ? `<span class="minor">${spreadLabels[band]} ${badge(band)}</span>`
+      : badge(code);
+    if (modern) $("cellNote").innerHTML = supportNote(s, comparison, field, m);
+    $(modern ? "legacyNote" : "cellNote").textContent =
+      `${modern ? fieldTitle(field, m) : sources.length + " direct grid(s)"} · B3 screen ${info.flags[i]} · Agreement ${s.first.cells[i]} → ${s.final.cells[i]} · ${names[code]}. ` +
       (code === "E"
         ? "Historical value retained."
         : code === "U"
@@ -799,8 +963,9 @@ async function stationView(s) {
   function render() {
     const info = s[pass];
     history.replaceState(null, "", new URL(stationPath(s), document.baseURI));
-    $("ratio").innerHTML =
-      `${badge(info.grade)}<div><strong>Station agreement</strong><small>${denominator(info)}</small></div>`;
+    if (!modern)
+      $("ratio").innerHTML =
+        `${badge(info.grade)}<div><strong>Station agreement</strong><small>${denominator(info)}</small></div>`;
     $("heat").innerHTML =
       `<table><thead><tr><th>Field</th>${months.map((n) => `<th>${n}</th>`).join("")}</tr></thead><tbody>${data.fields
         .map(
@@ -809,12 +974,42 @@ async function stationView(s) {
               .map((n, k) => {
                 const i = j * 12 + k,
                   g = info.cells[i];
+                if (modern) {
+                  const band = info.bands?.[i] ?? "U";
+                  const direction = info.direction?.[i];
+                  const shifted = shifts && band !== "E" && band !== "U";
+                  const value = review?.shift[i];
+                  const label = shifted
+                    ? directionLabels[direction] +
+                      (value != null ? " " + fmt(value, 3) + " " + f[2] : "")
+                    : spreadLabels[band];
+                  const description = esc(
+                    fieldTitle(j, k) +
+                      ", " +
+                      (shifted ? "period shift " : "grid spread ") +
+                      label,
+                  );
+                  return `<td><button class="${shifted ? "shift " + directionLabels[direction] : "g" + band}" aria-label="${description}" title="${description}" data-index="${i}">${shifted ? arrows[direction] : band}</button></td>`;
+                }
                 return `<td><button class="g${g}" aria-label="${fieldTitle(j, k)}, agreement ${g}, B3 screen ${info.flags[i]}" data-index="${i}">${g}</button></td>`;
               })
               .join("")}</tr>`,
         )
         .join("")}</tbody></table>`;
     detail();
+  }
+  if (modern) {
+    for (const id of ["spreadView", "shiftView"]) {
+      $(id).onclick = () => {
+        shifts = id === "shiftView";
+        $("spreadView").setAttribute("aria-pressed", !shifts);
+        $("shiftView").setAttribute("aria-pressed", shifts);
+        $("heatLegend").innerHTML = shifts
+          ? shiftLegend()
+          : supportLegend(spreadLabels);
+        render();
+      };
+    }
   }
   async function copyCell() {
     const input = $("cellCode"),

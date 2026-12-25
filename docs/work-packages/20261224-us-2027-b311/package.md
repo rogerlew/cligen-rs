@@ -1,6 +1,6 @@
 # B3.11 · Choosing a climate for a recent fire
 
-In progress · 24 December 2026 · [ExecPlan](../../exec-plans/20261224-us-2027-b311.md)
+EXECUTED-COMPLETE · 24 December 2026 · [ExecPlan](../../exec-plans/20261224-us-2027-b311.md)
 
 Replace the B3.8 selection grades with separate indicators for input
 agreement, station location and terrain, data coverage and signed period
@@ -66,3 +66,30 @@ group in precipitation, temperature, solar and dew-point order.
 Banding precedes display rounding. Review-only files include six-decimal
 magnitudes. The original chart bundle remains accepted without these
 extra magnitudes. No daily series or point errors are exposed.
+
+## Verification
+
+Ran [the replay](artifacts/replay.md). The [readback](artifacts/readback.py)
+verified 755,252 estimated cells across both windows, including 685,004
+multi-grid comparisons. The previous comparison data, original grades,
+estimated values, seasonal normals and four downloads matched. The
+unresolved records carry no extra evidence. The old station grade,
+screen, cell grade and reference remain in an expandable archive.
+Decision 19 documents the change. B3.1 and B3.2 retain their original
+research interfaces.
+
+Public and repeated builds matched. The 49-asset public, 53-asset
+staged, 2,726-asset private review and 2,818-asset full modes passed
+their complete file allowlists and route checks. Chromium 147.0.7727.15
+and axe passed at 1,366 and 390 pixels in all four modes after updating
+the decision log fixture for entry 19. Ran the six model and evidence
+tests, four pages tests, Ruff, Prettier, Node syntax, actionlint, cargo
+fmt, Clippy with warnings denied and cargo test (256 passed, 10 ignored).
+No production crate changes.
+
+The previous private preview matched the seasonal manifest. Kept a
+rollback copy and exchanged only the directory served over tailnet
+port 8040. All 2,726 files matched the [manifest digest](artifacts/manifest.sha256)
+over HTTPS. Checked missing private routes, the Seligman cell in both
+windows at both widths, clipboard, all parameter tables and E/U cases.
+No public deployment. Hosted publication remains a separate B6 step.

@@ -1460,3 +1460,73 @@ nav a {
     font-size: 0.76rem;
   }
 }
+.gT,
+.gN {
+  --color: #12665c;
+  --fg: white;
+}
+.gR,
+.gM {
+  --color: #a2d7ca;
+  --fg: #0e3637;
+}
+.gW {
+  --color: #f4c368;
+  --fg: #482b06;
+}
+.gV {
+  --color: #983e21;
+  --fg: white;
+}
+.gS,
+.shift {
+  --color: #e3ebef;
+  --fg: #224651;
+}
+#dots .gR {
+  stroke: #456976;
+  stroke-width: 0.5px;
+}
+.support-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.support-stats > span {
+  padding: 8px;
+  background: #f1f6f6;
+  border-radius: 6px;
+}
+.support-stats b {
+  display: block;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+}
+#legacyCode {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .support-stats b {
+    font-size: 0.86rem;
+  }
+}
+
+.heatwrap button.shift {
+  font-size: 1.05rem;
+  padding: 1px;
+}
+.shift.Higher {
+  --color: #e3dbf3;
+  --fg: #493478;
+}
+.shift.Lower {
+  --color: #cee5f1;
+  --fg: #13486b;
+}
+.badge.gT,
+.badge.gR {
+  font-size: 0.76rem;
+  min-width: 30px;
+}

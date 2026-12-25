@@ -135,6 +135,15 @@ def check(out, folder, packages=None, review=None):
                 assert "estimates" not in window
             if window["normals"] is not None:
                 assert len(window["normals"]) == 12
+                assert len(window["bands"]) == len(window["direction"]) == 144
+                assert len(window["years"]) == 96 and window["years"].isdigit()
+                for band, direction, flag in zip(
+                    window["bands"], window["direction"], window["flags"], strict=True
+                ):
+                    assert band in "NMWVSE" and direction in "+-=?"
+                    assert (flag == "E") == (band == "E")
+                    if band == "E":
+                        assert direction == "?"
                 for i, month in enumerate(window["normals"]):
                     assert len(month) == 4
                     for value, slot in zip(month, [0, 0, 60, 72], strict=True):

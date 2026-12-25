@@ -18,6 +18,7 @@ from agreement import (
     POLICY,
     SOURCES,
     VERSION,
+    WORK,
     boundaries,
     encode,
     inputs,
@@ -26,6 +27,8 @@ from agreement import (
 )
 from notebook import PROMOTION, UPDATED, notebook, revisions
 
+SUPPORT = WORK / "20261224-us-2027-b311/artifacts"
+PINS = json.loads((SUPPORT / "pins.json").read_bytes())
 STATIC = Path(__file__).resolve().parent / "static"
 ASSETS = (
     "states.json",
@@ -93,6 +96,12 @@ def window(folder, packages):
     assert normals.keys() == {k for k, r in stations.items() if r["grade"] != "U"}
     for key, station in stations.items():
         station["normals"] = normals.get(key)
+    name = "current.csv" if folder == UPDATED else "baseline.csv"
+    evidence = read(verified(SUPPORT / name, PINS[name]))
+    assert evidence.keys() == normals.keys()
+    for key, row in evidence.items():
+        row.pop("par")
+        stations[key].update(row)
     if packages:
         estimates(packages, folder, stations)
     return stations
@@ -129,6 +138,7 @@ def summary(packages=None):
             "lat": float(r["latitude"]),
             "lon": float(r["longitude"]),
             "warning": r["location"],
+            "offset": round(float(r["ghcn_max_km"]), 2) if r["ghcn_max_km"] else None,
             "reason": dispositions[par]["reason"],
             "url": route(par),
             "change": g["change"],
@@ -149,7 +159,11 @@ def summary(packages=None):
     matched = json.loads((UPDATED / "windows.json").read_bytes())["regions"][
         "All regions"
     ]["all"]
+    audit = json.loads(
+        verified(SUPPORT / "audit.json", PINS["audit.json"]).read_bytes()
+    )
     return {
+        "scales": [audit["current"]["sensitivity"][k]["scale"] for k in FIELDS],
         "windows": {
             "sites": matched["count"],
             "annual": [row[0] for row in matched["normals"][0]],
@@ -194,7 +208,13 @@ def local(out, data, folder):
 def comparison_files(data, bundle):
     """Bind the private monthly lines to the matching station on demand."""
     pin = "40897f5815c6d940c450a005506439886948bf95d79126c03ba5077a27434648"
-    rows = json.loads(verified(bundle, pin).read_bytes())
+    raw = bundle.read_bytes()
+    if bundle.resolve() != bundle.absolute() or sha(raw) not in (
+        pin,
+        PINS["review.json"],
+    ):
+        raise ValueError("Input identity failed for review bundle")
+    rows = json.loads(raw)
     for station in data["stations"]:
         if station["current"]["normals"] is None:
             continue

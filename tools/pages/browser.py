@@ -3,6 +3,7 @@
 import argparse
 import functools
 import http.server
+import json
 import os
 import threading
 from pathlib import Path
@@ -79,7 +80,8 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 18
+    assert page.locator("article").count() == 19
+    assert "18,537" in page.inner_text("#d19")
     audit(page, "decisions")
     page.click("#d09 a[href='balance.html']")
     page.wait_for_selector("#fields tr")
@@ -302,17 +304,17 @@ def cell_codes(page, mobile, path):
 
     page.context.grant_permissions(["clipboard-read", "clipboard-write"])
     page.locator('#heat button[data-index="13"]').click(button="right")
-    copied("id106388.par/p_sd/02@2027.b6.3=C")
+    copied("id106388.par/p_sd/02@2027.b6.3=spread-M")
     page.keyboard.press("ArrowRight")
     page.keyboard.press("Control+c")
-    copied("id106388.par/p_sd/03@2027.b6.3=C")
+    copied("id106388.par/p_sd/03@2027.b6.3=spread-M")
     page.select_option("#field", "0")
     page.select_option("#month", "0")
     if mobile:
         page.tap("#copyCell")
     else:
         page.click("#copyCell")
-    copied("id106388.par/p_mean/01@2027.b6.3=D")
+    copied("id106388.par/p_mean/01@2027.b6.3=spread-V")
     if (path / "comparisons").exists():
         assert page.locator("#chart thead th").all_text_contents() == [
             "Month",
@@ -349,7 +351,7 @@ def cell_codes(page, mobile, path):
             buttons.nth(index).press("Enter")
         assert page.locator("#chart svg g:visible").count() == 5
         page.locator("#chart tbody tr:last-child td").first.click(button="right")
-        copied("id106388.par/p_mean/12@2027.b6.3=D")
+        copied("id106388.par/p_mean/12@2027.b6.3=spread-V")
         assert page.locator("#chart tr[aria-current] th").inner_text() == "Dec"
         page.select_option("#field", "11")
         assert page.locator("#chart svg circle").count() == 36
@@ -368,6 +370,42 @@ def exercise(page, base, mobile, full, path):
     audit(page, "map")
     assert page.locator(".model-tabs [aria-current]").inner_text() == "B3.8 · 1996–2025"
     assert "Updated 30-year normals" in page.locator(".eyebrow").text_content()
+    assert "Station coverage" in page.inner_text(".mapcard")
+    assert "grade" not in page.inner_text("#filters").lower()
+    page.select_option("#grade", "T")
+    assert page.inner_text("#results") == "2,409 results"
+    page.click("#clear")
+    page.select_option("#change", "review")
+    page.fill("#search", "az027716.par")
+    page.click(".row")
+    page.wait_for_selector("#heat button")
+    page.locator('#heat button[data-index="69"]').click()
+    assert "Narrow" in page.inner_text("#cellGrade")
+    assert "30/30 years" in page.inner_text("#cellNote")
+    assert "1.32 km" in page.inner_text(".facts")
+    assert "Agreement" not in page.inner_text(".stationgrid")
+    payload = path / "comparisons/az027716.par.json"
+    if payload.exists() and "support" in json.loads(payload.read_bytes()):
+        evidence = json.loads(payload.read_bytes())["support"]["2027.b6.3"]
+        assert f"{evidence['range'][69]:.2f} °C" in page.inner_text("#cellNote")
+        assert f"{evidence['shift'][69]:+.2f} °C" in page.inner_text("#cellNote")
+    else:
+        assert "Higher" in page.inner_text("#cellNote")
+    assert page.input_value("#cellCode") == "az027716.par/tmax/10@2027.b6.3=spread-N"
+    assert not page.locator("#legacyNote").is_visible()
+    page.click(".versions summary")
+    assert "B → F" in page.inner_text("#legacyNote")
+    assert page.inner_text("#legacyCode") == "az027716.par/tmax/10@2027.b6.3=F"
+    page.click("#shiftView")
+    assert page.inner_text('#heat button[data-index="69"]') == "↑"
+    assert page.locator("#heat [aria-pressed=true]").get_attribute("data-index") == "69"
+    audit(page, "separate period shift")
+    page.click("#spreadView")
+    page.select_option("#field", "11")
+    assert page.locator("#heat button.gS").count() == 12
+    assert "No comparison" in page.inner_text("#cellNote")
+    page.click(".back")
+    page.wait_for_selector("#dots circle")
     page.fill("#search", "id106388.par")
     page.click(".row")
     page.wait_for_selector(".station-normals")
@@ -387,8 +425,8 @@ def exercise(page, base, mobile, full, path):
     page.click(".back")
     page.wait_for_selector("#dots circle")
     assert page.url == base + "#baseline"
-    page.select_option("#change", "promoted")
-    assert page.locator("#results").inner_text() == "47 results"
+    page.select_option("#grade", "R")
+    assert page.locator("#results").inner_text() == "256 results"
     page.click("#clear")
     page.fill("#search", "id106388.par")
     page.click(".row")
