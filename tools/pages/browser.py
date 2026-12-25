@@ -79,7 +79,7 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 15
+    assert page.locator("article").count() == 16
     audit(page, "decisions")
     page.click("#d09 a[href='balance.html']")
     page.wait_for_selector("#fields tr")
@@ -236,6 +236,24 @@ def notebook(page, base, path):
     page.click("a[href='decisions.html#d15']")
     page.click("#d15 a[href='joint.html']")
     page.wait_for_selector("#averages tr")
+    page.click("a[href='independence.html']")
+    page.get_by_text("7 PRISM cells, 7 Daymet cells and 3 gridMET cells").wait_for()
+    assert page.locator("#matches tr").all_inner_texts() == [
+        "Development\t298\t296\t269",
+        "Calibration\t76\t76\t72",
+        "Evaluation\t35\t34\t31",
+    ]
+    page.select_option("#positions", "ars_cells")
+    assert "8 PRISM cells, 8 Daymet cells and 2 gridMET cells" in page.inner_text(
+        "#support"
+    )
+    page.click("details summary")
+    assert page.locator("#locations tr").count() == 15
+    assert "538.4" in page.inner_text("#locations")
+    audit(page, "independent gauge evidence")
+    page.click("a[href='decisions.html#d16']")
+    page.click("#d16 a[href='independence.html']")
+    page.wait_for_selector("#matches tr")
     page.goto(base + "daymet.html")
     page.locator("a[href='balance.html']").first.click()
     page.wait_for_selector("#fields tr")

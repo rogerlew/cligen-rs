@@ -49,6 +49,33 @@ def error_rows(report):
     return "".join(rows)
 
 
+def inventory_tables(report):
+    groups = []
+    for role in ("fit", "calibration", "evaluation"):
+        summary = report["summary"][role]
+        count = sum(summary["daily"].values())
+        normal = count - summary["norm81"].get("0", 0)
+        daily = count - summary["daily"].get("0", 0)
+        label = "Development" if role == "fit" else role.title()
+        groups.append(
+            f'<tr><th scope="row">{label}</th><td>{count}</td><td>{normal}</td><td>{daily}</td></tr>'
+        )
+    locations = []
+    for name, site in report["sites"].items():
+        changed = (
+            ", ".join(
+                grid
+                for grid in ("PRISM", "Daymet", "gridMET")
+                if site["cells"][grid.lower()] != site["ars_cells"][grid.lower()]
+            )
+            or "None"
+        )
+        locations.append(
+            f'<tr><th scope="row">{name}</th><td>{site["ars"].upper()}</td><td>{site["offset_m"]:.1f}</td><td>{changed}</td></tr>'
+        )
+    return "".join(groups), "".join(locations)
+
+
 def notebook(catalog, packages=None):
     verified(STATIC / "daymet.json", STUDY)
     files = {
@@ -69,7 +96,15 @@ def notebook(catalog, packages=None):
     files["onset.json"] = (study37 / "diagnosis.json").read_bytes()
     for asset in ("joint.json", "contrast.json"):
         files[asset] = (WORK / "20261224-us-2027-b38/artifacts" / asset).read_bytes()
+    report = json.loads(
+        (WORK / "20261224-us-2027-b39/artifacts/screen.json").read_bytes()
+    )
+    matches, locations = inventory_tables(report)
+    files["independence.json"] = json.dumps(
+        {k: report[k] for k in ("summary", "sites")}, sort_keys=True
+    ).encode()
     investigations = {
+        "independence": "independence",
         "joint": "balance",
         "balance": "balance",
         "persistence": "persistence",
@@ -104,6 +139,7 @@ def notebook(catalog, packages=None):
         ("monthly", "Monthly precipitation and wet days"),
         ("frequency", "Wet-day frequency and persistence"),
         ("joint", "Wet-day frequency and persistence together"),
+        ("independence", "Independent precipitation evidence"),
         ("observations", "Observations and fit errors"),
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
@@ -144,6 +180,12 @@ def notebook(catalog, packages=None):
                 "@B38@",
                 "https://github.com/rogerlew/cligen-rs/blob/fe237a271641425734dff908db0eb8d631a0b9be/docs/work-packages/20261224-us-2027-b38/artifacts",
             )
+            .replace(
+                "@B39@",
+                "https://github.com/rogerlew/cligen-rs/blob/3cb2c873e6ec09b7799ee8f1686d16518a3919a5/docs/work-packages/20261224-us-2027-b39/artifacts",
+            )
+            .replace("@MATCHES@", matches)
+            .replace("@LOCATIONS@", locations)
             .replace("@DOWNLOADS@", downloads)
             .replace("@ERRORS@", error_rows(json.loads(files["errors.json"])))
         )
