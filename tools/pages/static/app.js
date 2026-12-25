@@ -654,9 +654,10 @@ function seasonalPlot(tab, rows, normals) {
     return (
       `<path d="M58 ${tick} H532" stroke="#dce4e5"/>` +
       highs
+        .filter((_, k) => k === 0 || i === 0 || i === 4)
         .map(
           (high, k) =>
-            `<text x="${k ? 540 : 50}" y="${tick + 5}" text-anchor="${k ? "start" : "end"}" fill="${tab ? "#394e54" : seasonalColors[k]}">${fmt(low + ((high - low) * i) / 4, k ? 2 : 1)}</text>`,
+            `<text x="${k ? 540 : 50}" y="${tick + 5}" text-anchor="${k ? "start" : "end"}" fill="${tab ? "#394e54" : seasonalColors[k]}">${fmt(low + ((high - low) * i) / 4, 1)}</text>`,
         )
         .join("")
     );

@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-us-2027-wet-days-endpoints](20261225-us-2027-wet-days-endpoints/package.md) | EXECUTED-COMPLETE — Label only 0 and 31 on the wet-day axis. |
 | [20261225-us-2027-wet-days-axis](20261225-us-2027-wet-days-axis/package.md) | EXECUTED-COMPLETE — Fix the wet-day axis at 0–31 days across stations. |
 | [20261225-us-2027-wet-days-line](20261225-us-2027-wet-days-line/package.md) | EXECUTED-COMPLETE — Keep precipitation visible over the wet-day line in station normals. |
 | [20261225-us-2027-release-table](20261225-us-2027-release-table/package.md) | EXECUTED-COMPLETE — Show the model and principal change for each station release. |
