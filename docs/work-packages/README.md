@@ -4,8 +4,9 @@ The execution record. One directory per unit of work:
 `YYYYMMDD-<slug>/` containing `package.md` (scope, plan, gates, exit
 criteria) and `artifacts/` (evidence produced during execution). The
 convention is inherited from openWEPP, deliberately slimmed (ADR-0001):
-single review pass, no dual-verification apparatus, no line-count
-governance.
+one independent review pass when required or requested under the
+[review and disposition policy](../../AGENTS.md#independent-agent-review-and-disposition),
+no line-count governance.
 
 Rules that are not slimmed:
 
@@ -23,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-agent-review-policy](20261225-agent-review-policy/package.md) | EXECUTED-COMPLETE — Specify when independent review is required and how to resolve findings. |
 | [20261225-us-2015-elevations](20261225-us-2015-elevations/package.md) | EXECUTED-COMPLETE — Verify 79 US 2015 stations and publish the corrected 2026.07.1 collection. |
 | [20261224-a4b-stochastic-calibration](20261224-a4b-stochastic-calibration/package.md) | SCAFFOLDED — A4b-STOCH offline station calibration with PRISM Daily and gridMET |
 | [20261224-a4a-stochastic-parquet](20261224-a4a-stochastic-parquet/package.md) | EXECUTED-COMPLETE — A4a-STOCH continuous climate v2, generated humidity baseline |
