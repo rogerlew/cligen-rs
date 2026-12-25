@@ -25,6 +25,7 @@ from agreement import (
     verified,
 )
 from notebook import (
+    DEW,
     LOCATIONS,
     NATIVE,
     POSITIVE,
@@ -95,9 +96,11 @@ def estimates(packages, folder, stations):
     assert not pending
 
 
-def window(folder, packages):
+def window(folder, packages, normals_folder=None):
     stations = revisions(folder)
-    normals = json.loads((folder / "station_normals.json").read_bytes())
+    normals = json.loads(
+        ((normals_folder or folder) / "station_normals.json").read_bytes()
+    )
     assert normals.keys() == {k for k, r in stations.items() if r["grade"] != "U"}
     for key, station in stations.items():
         station["normals"] = normals.get(key)
@@ -118,7 +121,8 @@ def summary(packages=None):
     assert len(stations) == 2765 and stations.keys() == flags.keys() == grades.keys()
     support = {k: read(AUDIT / (k + "_support.csv")) for k in SOURCES}
     revision = revisions()
-    current = window(NATIVE, packages)
+    native = window(NATIVE, packages)
+    current = window(DEW, packages, NATIVE)
     previous = window(LOCATIONS, packages)
     reviewed = json.loads((LOCATIONS / "locations.json").read_bytes())
     prior = window(POSITIVE, packages)
@@ -137,6 +141,7 @@ def summary(packages=None):
             "key": par,
             "revision": revision[par],
             "current": current[par],
+            "native": native[par],
             "baseline": baseline[par],
             "grids": [k for k in SOURCES if support[k][par]["status"] == "sampled"],
             "name": name,
@@ -169,11 +174,13 @@ def summary(packages=None):
         if par in previous_sparse:
             previous[par]["sparse"] = previous_sparse[par]
         if par in current_sparse:
-            current[par]["sparse"] = current_sparse[par]
+            native[par]["sparse"] = current[par]["sparse"] = current_sparse[par]
         if par in reviewed:
             item["reviewed"] = previous[par]
             loc = reviewed[par]
-            current[par]["location"] = previous[par]["location"] = {
+            native[par]["location"] = current[par]["location"] = previous[par][
+                "location"
+            ] = {
                 "lat": loc["latitude"],
                 "lon": loc["longitude"],
                 "height": loc["reported_m"],
@@ -193,7 +200,7 @@ def summary(packages=None):
         },
         "collection": COLLECTION,
         "version": VERSION,
-        "primary": "2027.b6.6",
+        "primary": "2027.b6.7",
         "movement": json.loads((PROMOTION / "comparison.json").read_bytes())[
             "stations"
         ],
@@ -252,7 +259,7 @@ def comparison_files(data, bundle):
             continue
         key = station["key"]
         comparison = rows.pop(key)
-        for period in ("current", "reviewed", "prior", "baseline", "archive"):
+        for period in ("current", "native", "reviewed", "prior", "baseline", "archive"):
             if period not in station:
                 continue
             window = station[period]

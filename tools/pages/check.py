@@ -122,9 +122,10 @@ def check(out, folder, packages=None, review=None):
             ("version", VERSION),
             ("station", station["key"]),
         ]
-        assert data["primary"] == "2027.b6.6"
+        assert data["primary"] == "2027.b6.7"
         for window in (
             station["current"],
+            station["native"],
             station["baseline"],
             station.get("reviewed", station["prior"]),
             station["prior"],
@@ -145,10 +146,10 @@ def check(out, folder, packages=None, review=None):
                     assert len(month) == 4
                     for value, slot in zip(month, [0, 0, 60, 72], strict=True):
                         assert (value is None) == (window["flags"][slot + i] == "E")
-        for v in (*PASSES, "revision", "baseline", "current"):
+        for v in (*PASSES, "revision", "baseline", "current", "native"):
             s = station[v]
             assert len(s["cells"]) == len(s["flags"]) == 144
-            if v == "current":
+            if v in ("current", "native"):
                 eligible = [
                     f
                     for f, c in zip(s["flags"], s["cells"], strict=True)

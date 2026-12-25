@@ -2,14 +2,21 @@
   <div class="eyebrow">US 2027 &nbsp; / &nbsp; Research snapshots</div>
   <h1>Versions and replay</h1>
   <p class="lead">
-    B3.8 now covers 1996–2025. All seven snapshots are provisional. The
+    B3.8 now covers 1996–2025. All eight snapshots are provisional. The
     generator default is unchanged. Each includes 2,673 usable stations. The
     explorer also shows 92 unresolved stations that have no export.
   </p>
   <p>
-    Use <strong>2027.b6.6</strong> for updated 30-year normals. Choose
+    Use <strong>2027.b6.7</strong> for updated 30-year normals. Choose
     <strong>2027.b6.2</strong> for the earlier B3.8 model on 1991–2020.
     <a href="decisions.html#d18">Read the period decision</a>.
+  </p>
+  <p>
+    In 2027.b6.7 we changed only dew point and its grades. Where both grids are
+    available, we use 75% PRISM and 25% gridMET. We use either alone where
+    necessary and Daymet where neither is present.
+    <a href="dewpoint.html">See the investigation</a> or
+    <a href="./#native">open 2027.b6.6</a>.
   </p>
   <p>
     In 2027.b6.6 each source uses its own full 1996–2025 record. We added
@@ -123,6 +130,12 @@
           <td>25%</td>
           <td>25%</td>
           <td>50%</td>
+        </tr>
+        <tr>
+          <th scope="row">2027.b6.7 · Dew point</th>
+          <td>75%</td>
+          <td>25%</td>
+          <td>0%</td>
         </tr>
       </tbody>
     </table>

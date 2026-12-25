@@ -1,0 +1,176 @@
+<main class="wrap notebook balance dew-study" id="main" tabindex="-1">
+  @STUDY_LINKS@
+  <div class="eyebrow">Investigation 09 · 25 December 2026</div>
+  <h1>Why did Daymet make summers look drier?</h1>
+  <p class="lead">
+    A lower dew point means less moisture in the air. In California and Nevada,
+    Daymet put summer dew points about 5 °C below the other two grids. Giving it
+    half the weight pulled our estimate down too.
+  </p>
+  <p>
+    We changed how we estimate dew point for 1996–2025.
+    <a href="#noaa">See the test at 41 NOAA stations</a> or
+    <a href="decisions.html#d25">read the decision</a>.
+  </p>
+  <article>
+    <h2>Where the grids disagree</h2>
+    <p>
+      Each comparison pairs two estimates for the same station and calendar
+      month. The diagonal marks equal estimates. Points below it show where
+      Daymet gives a lower dew point. Darker marks mean more pairs overlap.
+    </p>
+    <label
+      >Compare grids<select id="grid-sample">
+        <option value="all">All months · 2,617 stations</option>
+        <option value="west">California and Nevada · June–August</option>
+      </select></label
+    >
+    <p class="sample" id="grid-summary" aria-live="polite"></p>
+    <div id="grid-plots" class="plots"></div>
+    <p>
+      The gap is especially large in the dry summer months. At 198 California
+      and Nevada stations, Daymet averaged 5.24 °C below PRISM and 4.80 °C below
+      gridMET. The same locations had slightly <em>warmer</em> nighttime lows in
+      Daymet than in PRISM.
+    </p>
+    <h3>How Daymet estimates moisture</h3>
+    <p>
+      <a href="https://daymet.ornl.gov/overview">Daymet</a> estimates vapor
+      pressure from temperature and precipitation. Its
+      <a href="https://doi.org/10.1038/s41597-021-00973-0"
+        >humidity calculation</a
+      >
+      starts with nighttime minimum temperature as a guide to dew point. It then
+      accounts for how dry the climate is, using estimates of sunlight and
+      potential evaporation.
+    </p>
+    <p>
+      The
+      <a
+        href="https://climatedataguide.ucar.edu/climate-data/daymet-daily-surface-weather-and-climatological-summaries"
+        >NCAR Climate Data Guide</a
+      >
+      describes biases in this calculation in dry climates. That could help
+      explain our summer results. The plots alone cannot tell us which part of
+      the calculation caused the gap or which grid is closest to the true dew
+      point.
+    </p>
+  </article>
+  <article id="noaa">
+    <h2>How close were the estimates to NOAA?</h2>
+    <p>
+      We found usable daily mean dew points at 41 of the 298 stations set aside
+      for model development. We compared each estimate with NOAA on the same
+      days. The closer the dots sit to the diagonal, the better the match.
+    </p>
+    <label
+      >Show NOAA comparisons<select id="gauge-sample">
+        <option value="stations">41 station averages</option>
+        <option value="months">492 monthly averages</option>
+      </select></label
+    >
+    <p class="sample" id="gauge-summary" aria-live="polite"></p>
+    <div id="gauge-plots" class="plots"></div>
+    <p>
+      Each station average gives equal weight to its twelve monthly averages.
+      Switch to monthly averages to see differences that can cancel out over a
+      year. Plot positions are grouped to the nearest 0.25 °C. All statistics
+      use the unrounded pairs.
+    </p>
+    <h3>Errors across the 492 monthly comparisons</h3>
+    <p>
+      Bias is the average estimate minus NOAA. A negative value means the
+      estimate is too dry on average. Mean absolute error (MAE) measures the
+      average size of a miss. Root mean square error (RMSE) gives larger misses
+      more weight.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Monthly errors in degrees Celsius"
+      tabindex="0"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Estimate</th>
+            <th scope="col">Bias (°C)</th>
+            <th scope="col">MAE (°C)</th>
+            <th scope="col">RMSE (°C)</th>
+          </tr>
+        </thead>
+        <tbody id="dew-errors">
+          @DEW_ERRORS@
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The new blend reduced monthly MAE at 40 of 41 stations compared with the
+      previous blend. Against PRISM alone it improved MAE at only 12 stations.
+      PRISM had the smallest average absolute error. The new blend had the
+      smallest overall bias and RMSE.
+    </p>
+    <p>
+      The blend’s small bias hides a seasonal pattern. It averaged 0.11 °C below
+      NOAA in winter and 0.07 °C above NOAA in summer.
+    </p>
+  </article>
+  <article>
+    <h2>What changed in the station files?</h2>
+    <p>
+      In <a href="./#native">2027.b6.6</a> we gave Daymet half the weight
+      because
+      <a href="https://www.climatologylab.org/gridmet.html"
+        >gridMET shares information with PRISM</a
+      >. That rule applied to several measures. We had little evidence for
+      giving Daymet so much influence on dew point.
+    </p>
+    <p>
+      In <a href="./">2027.b6.7</a> we use
+      <strong>75% PRISM and 25% gridMET</strong> where both are present. We use
+      either alone if necessary. Daymet still supplies dew point at 51 locations
+      where neither is available. Only sources used in the estimate count toward
+      the grade. With one source the grade is S.
+    </p>
+    <details>
+      <summary>Data, matching and limitations</summary>
+      <p>
+        PRISM supplies mean daily dew point. We convert gridMET specific
+        humidity using pressure estimated at grid elevation. We also convert
+        Daymet vapor pressure daily before averaging. The gridded normals use
+        each product’s complete native months for all 30 years. The Daymet
+        calendar omits December 31 in leap years.
+      </p>
+      <p>
+        The NOAA comparison uses quality-screened GHCN daily mean dew point
+        (ADPT) during documented station links. We required complete months
+        across the observations and all methods in the previous comparison,
+        including the relative humidity alternative. Then we used only shared
+        dates. Each calendar month had 10 to 19 matched years within 1996–2025.
+        We tested the weights on that overlap, so these errors describe a
+        shorter record than the station files.
+      </p>
+      <p>
+        These stations helped us choose the method. The grids may use some of
+        the same observations, and the sites are unevenly distributed. The
+        results cannot establish independent accuracy or validate the 51
+        Daymet-only locations.
+      </p>
+      <p>
+        <a
+          href="https://github.com/rogerlew/cligen-rs/blob/cd415184ffcf36a81d988ccfa89b7ad79decd049/docs/work-packages/20261225-us-2027-single-source/artifacts/dew.md"
+          >Daily conversions and coverage</a
+        >
+        ·
+        <a
+          href="https://github.com/rogerlew/cligen-rs/blob/cd415184ffcf36a81d988ccfa89b7ad79decd049/docs/work-packages/20261225-us-2027-dew-point/artifacts/study.json"
+          >Seasonal results</a
+        >
+      </p>
+    </details>
+  </article>
+  <noscript
+    >Enable JavaScript to explore the scatter plots. The error table and
+    findings are available above.</noscript
+  >
+</main>

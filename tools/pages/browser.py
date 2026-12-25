@@ -54,8 +54,36 @@ def notebook(page, base, path):
     assert page.locator('header [aria-current="page"]').inner_text() == "Investigations"
     studies = page.locator("article h2 a")
     urls = studies.evaluate_all("links => links.map(a => a.href)")
-    assert len(set(urls)) == len(urls) == 8
+    assert len(set(urls)) == len(urls) == 9
     audit(page, "investigations")
+    studies.last.press("Enter")
+    check_study(9)
+    page.wait_for_selector("#grid-plots circle")
+
+    def pairs(name, n, size):
+        charts = page.locator("#" + name + "-plots svg")
+        assert charts.count() == n
+        assert (
+            charts.evaluate_all(
+                "els=>els.map(el=>[...el.querySelectorAll('circle')].reduce((s,c)=>s+Number(c.dataset.count),0))"
+            )
+            == [size] * n
+        )
+
+    pairs("grid", 2, 31404)
+    pairs("gauge", 3, 41)
+    assert page.locator("#dew-errors tr").last.locator("td").all_text_contents() == [
+        "−0.023",
+        "0.236",
+        "0.449",
+    ]
+    audit(page, "dew-point comparison")
+    page.select_option("#grid-sample", "west")
+    page.select_option("#gauge-sample", "months")
+    pairs("grid", 2, 594)
+    pairs("gauge", 3, 492)
+    audit(page, "monthly dew point")
+    page.click('.study-links a[href="investigations.html"]')
     studies.first.press("Enter")
     check_study(1)
     page.wait_for_selector("#body a")
@@ -104,7 +132,8 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 24
+    assert page.locator("article").count() == 25
+    assert "75%" in page.inner_text("#d25")
     assert "Daymet" in page.inner_text("#d24")
     assert "Seligman" in page.inner_text("#d21")
     audit(page, "decisions")
@@ -316,6 +345,7 @@ def notebook(page, base, path):
         [25, 25, 50],
         [100, 0, 0],
         [25, 25, 50],
+        [75, 25, 0],
     ]
     audit(page, "versions")
     for link in page.locator("a[download]").all():
@@ -339,17 +369,17 @@ def cell_codes(page, mobile, path):
 
     page.context.grant_permissions(["clipboard-read", "clipboard-write"])
     page.locator('#heat button[data-index="13"]').click(button="right")
-    copied("id106388.par/p_sd/02@2027.b6.6=C")
+    copied("id106388.par/p_sd/02@2027.b6.7=C")
     page.keyboard.press("ArrowRight")
     page.keyboard.press("Control+c")
-    copied("id106388.par/p_sd/03@2027.b6.6=C")
+    copied("id106388.par/p_sd/03@2027.b6.7=C")
     page.select_option("#field", "0")
     page.select_option("#month", "0")
     if mobile:
         page.tap("#copyCell")
     else:
         page.click("#copyCell")
-    copied("id106388.par/p_mean/01@2027.b6.6=D")
+    copied("id106388.par/p_mean/01@2027.b6.7=D")
     if (path / "comparisons").exists():
         assert page.locator("#chart thead th").all_text_contents() == [
             "Month",
@@ -361,6 +391,7 @@ def cell_codes(page, mobile, path):
         ]
         assert page.locator("#chart svg g").count() == 5
         assert page.locator("#chart svg circle").count() == 60
+        assert "Daymet is shown for comparison only" in page.inner_text("#cellNote")
         assert (
             page.locator("#chart svg g:first-of-type path").get_attribute(
                 "stroke-dasharray"
@@ -386,10 +417,11 @@ def cell_codes(page, mobile, path):
             buttons.nth(index).press("Enter")
         assert page.locator("#chart svg g:visible").count() == 5
         page.locator("#chart tbody tr:last-child td").first.click(button="right")
-        copied("id106388.par/p_mean/12@2027.b6.6=D")
+        copied("id106388.par/p_mean/12@2027.b6.7=D")
         assert page.locator("#chart tr[aria-current] th").inner_text() == "Dec"
         page.select_option("#field", "11")
         assert page.locator("#chart svg circle").count() == 60
+        assert "Daymet is shown for comparison only" in page.inner_text("#cellNote")
     page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: undefined})")
     page.click("#copyCell")
     page.wait_for_selector("#cellStatus:text('Clipboard unavailable')")
@@ -487,7 +519,7 @@ def exercise(page, base, mobile, full, path):
     assert page.locator("#heat button.gS").count() == 144
     assert "0/0" not in page.inner_text("#ratio")
     page.click('#heat button[data-index="132"]')
-    assert page.input_value("#cellCode") == "ak500352.par/dew/01@2027.b6.6=S"
+    assert page.input_value("#cellCode") == "ak500352.par/dew/01@2027.b6.7=S"
     assert "Single source" in page.inner_text("#cellNote")
     assert "A–D" not in page.inner_text("#cellNote")
     assert page.locator(".station-normals tbody tr").count() == 12
@@ -503,18 +535,18 @@ def exercise(page, base, mobile, full, path):
     assert page.locator("#dots circle.gB").count() == 1
     page.click(".row")
     page.click('#heat button[data-index="69"]')
-    assert page.input_value("#cellCode") == "az027716.par/tmax/10@2027.b6.6=B"
+    assert page.input_value("#cellCode") == "az027716.par/tmax/10@2027.b6.7=B"
     assert "Agreement B → B" in page.inner_text("#cellNote")
     page.click(".back")
     page.wait_for_selector("#dots circle")
     page.fill("#search", "id106388.par")
     page.click(".row")
     page.wait_for_selector(".station-normals")
-    assert "version=2027.b6.6&station=id106388.par" in page.url
+    assert "version=2027.b6.7&station=id106388.par" in page.url
     assert "1996–2025" in page.inner_text(".station-normals")
     observed = page.locator(".annual strong").all_text_contents()
     assert page.locator(".station-normals tbody tr").count() == 12
-    if (path / "2027.b6.6.tar.gz").exists():
+    if (path / "2027.b6.7.tar.gz").exists():
         page.wait_for_selector("#chart svg")
         assert page.locator("#chart tbody tr").count() == 12
     cell_codes(page, mobile, path)
@@ -603,6 +635,7 @@ def exercise(page, base, mobile, full, path):
         ("2027.b6.4", "46.42°, -95.57°", "298.7", "F"),
         ("2027.b6.5", "46.41°, -95.55°", "411.2", "A"),
         ("2027.b6.6", "46.41°, -95.55°", "411.2", "B"),
+        ("2027.b6.7", "46.41°, -95.55°", "411.2", "A"),
     ):
         page.goto(station.replace("2027.b6.2", version) + "mn216276.par")
         page.wait_for_selector("#ratio .badge")
@@ -670,7 +703,7 @@ def exercise(page, base, mobile, full, path):
             == 2
         )
         audit(page, "retained July")
-        updated = station.replace("2027.b6.2", "2027.b6.6")
+        updated = station.replace("2027.b6.2", "2027.b6.7")
         for key, counts, amount in [
             ("ca048351.par", "2 / 4 / 1", "2.28"),
             ("ca049035.par", "35 / 40 / 16", "3.06"),

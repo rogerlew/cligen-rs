@@ -12,7 +12,7 @@
       B3.8 now uses 1996–2025 in the <a href="./">station explorer</a>. Compare
       <a href="regions.html">regional normals</a> or select an earlier snapshot.
       The collection remains provisional.
-      <a href="#d24">See the latest decision</a>.
+      <a href="#d25">See the latest decision</a>.
     </p>
   </div>
   <p>
@@ -592,6 +592,29 @@
         href="https://github.com/rogerlew/cligen-rs/blob/b9c36cc/docs/work-packages/20261225-us-2027-single-source/artifacts/dew.md"
         >Review the methods and regional evidence</a
       >.
+    </p>
+  </article>
+  <article id="d25">
+    <a href="#d25">25 · 25 December 2026 · Adopted in 2027.b6.7</a>
+    <h2>Use PRISM and gridMET for dew point where available</h2>
+    <p>
+      Daymet estimated much lower summer dew points in California and Nevada. At
+      41 development stations, replacing the three-grid blend with 75% PRISM and
+      25% gridMET cut the mean absolute error from 0.93 °C to 0.24 °C. PRISM
+      alone had a lower mean absolute error of 0.21 °C. We chose the blend for
+      its small average bias and lower root mean square error.
+    </p>
+    <p>
+      Use either selected grid alone where necessary. Daymet remains the only
+      source at 51 stations. We keep its line for comparison everywhere it is
+      available. Only grids used in the estimate count toward agreement. This
+      change raised 825 station grades because the contributing grids agree more
+      closely. A higher grade alone cannot establish greater accuracy.
+    </p>
+    <p>
+      This replaces the dew-point choice in <a href="#d24">decision 24</a>. No
+      other parameter changed.
+      <a href="dewpoint.html">See the scatter plots and NOAA comparison</a>.
     </p>
   </article>
 </main>

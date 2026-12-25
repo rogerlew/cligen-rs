@@ -12,6 +12,7 @@ REPO = "https://github.com/rogerlew/cligen-rs/blob/32c9e713f9fb4fd0e9cf037a7640f
 STUDY = "fa5220f5cbdf21c6e09599832cc9b4f336ea3bb0572b70c3bc4256a5e764bc2b"
 
 
+DEW = WORK / "20261225-us-2027-dew-point/artifacts"
 NATIVE = WORK / "20261225-us-2027-single-source/artifacts"
 LOCATIONS = WORK / "20261225-us-2027-elevations/artifacts"
 POSITIVE = WORK / "20261225-us-2027-positive-events/artifacts"
@@ -59,6 +60,11 @@ STUDIES = (
         "independence",
         "Independent gauges",
         "Could gauges we set aside for testing have helped create the grids? See which stations appeared in PRISM’s records.",
+    ),
+    (
+        "dewpoint",
+        "Dew point and summer dryness",
+        "Why does Daymet look so dry in the West? Compare the grids, then test two dew-point estimates and their blend against 41 NOAA stations.",
     ),
 )
 
@@ -146,6 +152,25 @@ def inventory_tables(report):
     return "".join(groups), "".join(locations)
 
 
+def dew_errors():
+    stats = json.loads((DEW / "study.json").read_bytes())["monthly"]["Annual"]
+    labels = {
+        "PRISM": "PRISM",
+        "gridMET q": "gridMET",
+        "Daymet VP": "Daymet",
+        "B3.8 blend": "Previous blend",
+        "Selected": "75/25 blend",
+    }
+    rows = []
+    for key, label in labels.items():
+        row = stats[key]
+        assert row["n"] == 492
+        values = [f"{row['mean']:+.3f}", f"{row['mae']:.3f}", f"{row['rmse']:.3f}"]
+        cells = "".join(f"<td>{v.replace('-', '−')}</td>" for v in values)
+        rows.append(f'<tr><th scope="row">{label}</th>{cells}</tr>')
+    return "".join(rows)
+
+
 def notebook(catalog, packages=None):
     verified(STATIC / "daymet.json", STUDY)
     files = {
@@ -176,7 +201,10 @@ def notebook(catalog, packages=None):
     files["windows.json"] = (NATIVE / "windows.json").read_bytes()
     files["normals.json"] = (PROMOTION / "normals.json").read_bytes()
     files["changes38.json"] = (PROMOTION / "comparison.json").read_bytes()
+    files["dewpoint.json"] = (DEW / "plots.json").read_bytes()
+    files["dewpoint.css"] = (STATIC / "dewpoint.css").read_bytes()
     scripts = {
+        "dewpoint": "dewpoint",
         "regions": "regions",
         "independence": "independence",
         "joint": "balance",
@@ -190,7 +218,8 @@ def notebook(catalog, packages=None):
         files[script + ".js"] = (STATIC / (script + ".js")).read_bytes()
     files["SOURCES.md"] = (A / "rights.md").read_bytes()
     releases = (
-        json.loads((NATIVE / "releases.json").read_bytes())
+        json.loads((DEW / "releases.json").read_bytes())
+        | json.loads((NATIVE / "releases.json").read_bytes())
         | json.loads((LOCATIONS / "releases.json").read_bytes())
         | json.loads((POSITIVE / "releases.json").read_bytes())
         | json.loads((UPDATED / "releases.json").read_bytes())
@@ -216,6 +245,8 @@ def notebook(catalog, packages=None):
         period = r.get("normal_period", "1991-2020").replace("-", "–")
         description = (
             "Updated 30-year normals"
+            if version == "2027.b6.7"
+            else "Three-source dew point"
             if version == "2027.b6.6"
             else "Reviewed station locations, before single-source grading"
             if version == "2027.b6.5"
@@ -235,6 +266,7 @@ def notebook(catalog, packages=None):
         for number, (slug, title, summary) in enumerate(STUDIES, 1)
     )
     study_pages = {slug for slug, _, _ in STUDIES}
+    dew_table = dew_errors()
     for page, title in [
         ("regions", "Regional climate normals"),
         ("investigations", "Investigations"),
@@ -255,6 +287,7 @@ def notebook(catalog, packages=None):
             (STATIC / name)
             .read_text()
             .replace("@REPO@", REPO)
+            .replace("@DEW_ERRORS@", dew_table)
             .replace(
                 "@B33@",
                 "https://github.com/rogerlew/cligen-rs/blob/80b38871f5c0c8a6018a7a3b5d52769cd5645752/docs/work-packages/20261224-us-2027-b33/artifacts",
@@ -299,6 +332,8 @@ def notebook(catalog, packages=None):
         )
         if page in scripts:
             extra = f'<script defer src="{scripts[page]}.js"></script>'
+        if page == "dewpoint":
+            extra += '<link rel="stylesheet" href="dewpoint.css">'
         if page in ("monthly", "frequency"):
             extra += '<script defer src="balance.js"></script>'
         files[name] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
