@@ -761,10 +761,6 @@ summary {
   width: 18px;
   min-height: 18px;
 }
-.article {
-  max-width: 900px;
-  padding: 32px;
-}
 .article .legend {
   margin: 16px 0;
 }
@@ -1000,9 +996,6 @@ summary {
   .heading h1 {
     overflow-wrap: anywhere;
   }
-  .article {
-    padding: 16px;
-  }
 }
 
 .legend .badge {
@@ -1059,9 +1052,11 @@ nav a {
   min-height: 42px;
 }
 .notebook {
-  max-width: 810px;
-  padding: 38px 0 70px;
   line-height: 1.6;
+}
+:is(.notebook, .regional, .inquiry) :is(p, ul, ol, .notice, .reading),
+.inquiry aside {
+  max-width: 52rem;
 }
 .study-links {
   display: flex;
@@ -1134,6 +1129,11 @@ nav a {
 .notebook td {
   padding: 9px 12px;
   white-space: nowrap;
+}
+@media (min-width: 971px) and (max-width: 1120px) {
+  nav {
+    column-gap: 13px;
+  }
 }
 @media (max-width: 970px) {
   nav {
@@ -1306,15 +1306,10 @@ nav a {
 .station-normals {
   margin-bottom: 18px;
 }
-.regional {
-  max-width: 1160px;
-  padding-top: 32px;
-}
 .regional h1 {
   margin: 6px 0 12px;
 }
 .regional p {
-  max-width: 85ch;
   margin: 12px 0;
 }
 .regional section {

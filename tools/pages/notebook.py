@@ -282,7 +282,11 @@ def notebook(catalog, packages=None):
     )
     study_pages = {slug for slug, _, _ in STUDIES}
     dew_table = dew_errors()
+    stylesheet = sha((STATIC / "atlas.css").read_bytes())
+    daymet_style = sha((STATIC / "daymet.css").read_bytes())
     for page, title in [
+        ("about", "About the US 2027 station collection"),
+        ("guide", "Station guide"),
         ("regions", "Regional climate normals"),
         ("investigations", "Investigations"),
         *((slug, title) for slug, title, _ in STUDIES),
@@ -290,10 +294,10 @@ def notebook(catalog, packages=None):
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
     ]:
-        name = page + ".html"
+        name = "guide.htm" if page == "guide" else page + ".html"
         active = "investigations.html" if page in study_pages else name
         if page == "observations":
-            active = "./#guide"
+            active = "guide.htm"
         current = "page" if active == name else "location"
         nav = header.replace(
             f'href="{active}"', f'aria-current="{current}" href="{active}"'
@@ -342,7 +346,7 @@ def notebook(catalog, packages=None):
         elif page == "investigations":
             body = body.replace("@STUDIES@", studies)
         extra = (
-            '<link rel="stylesheet" href="daymet.css"><script defer src="map.js"></script><script defer src="daymet.js"></script>'
+            f'<link rel="stylesheet" href="daymet.css?v={daymet_style}"><script defer src="map.js"></script><script defer src="daymet.js"></script>'
             if page == "daymet"
             else ""
         )
@@ -354,7 +358,7 @@ def notebook(catalog, packages=None):
             extra += '<script defer src="balance.js"></script>'
         files[name] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · CLIGEN</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="atlas.css">{extra}</head>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="atlas.css?v={stylesheet}">{extra}</head>
 <body data-study="{STUDY}" data-catalog="{catalog}"><a class="skip" href="#main">Skip to content</a>
 {nav}{body}</body></html>""".encode()
     return files

@@ -17,6 +17,13 @@ class Silent(http.server.SimpleHTTPRequestHandler):
 
 def audit(page, name):
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), name
+    assert page.evaluate(
+        """() => {
+          const header = document.querySelector("header .wrap").getBoundingClientRect();
+          const main = document.querySelector("main").getBoundingClientRect();
+          return header.left === main.left && header.right === main.right;
+        }"""
+    ), name
     if not page.evaluate("!!window.axe"):
         page.add_script_tag(path=os.environ["AXE_JS"])
     problems = page.evaluate(
@@ -324,10 +331,12 @@ def notebook(page, base, path):
     page.locator("a[href='balance.html']").first.click()
     page.wait_for_selector("#fields tr")
     page.goto(base + "#guide")
+    page.wait_for_url(base + "guide.htm")
+    assert page.locator("nav [aria-current=page]").inner_text() == "Guide"
     page.click('.article a[href="observations.html"]')
     assert (
         page.locator('nav [aria-current="location"]').get_attribute("href")
-        == "./#guide"
+        == "guide.htm"
     )
     assert page.locator("main table").first.locator("tbody tr").evaluate_all(
         "rows => rows.map(row => [...row.cells].slice(1).map(cell => cell.textContent))"
@@ -980,26 +989,29 @@ def exercise(page, base, mobile, full, path):
         or page.locator("#pair table").count() == 2
     )
     audit(page, "national")
-    # Exercise both hash routes from within the same document.
-    for link, first_control in [
-        ("#guide", ".article a"),
-        ("#compare", 'main a[href="decisions.html#d22"]'),
-    ]:
-        page.focus(link)
-        page.keyboard.press("Enter")
-        page.wait_for_selector(first_control)
-        assert page.locator("main:focus").evaluate(
-            "el => getComputedStyle(el).outlineStyle === 'none'"
-        )
-        page.keyboard.press("Tab")
-        assert page.locator(first_control).first.evaluate(
-            "el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none'"
-        )
-        if link == "#guide":
-            audit(page, "methods")
-            for summary in page.locator(".article summary").all():
-                summary.click()
-            audit(page, "expanded methods")
+    page.press("#guide", "Enter")
+    page.wait_for_url(base + "guide.htm")
+    assert page.locator("nav [aria-current=page]").inner_text() == "Guide"
+    audit(page, "guide")
+    for summary in page.locator(".article summary").all():
+        summary.click()
+    audit(page, "expanded guide")
+    page.click('nav a[href="about.html"]')
+    assert page.locator("nav [aria-current=page]").inner_text() == "About"
+    audit(page, "about")
+    page.click("#explore")
+    page.wait_for_selector("#atlas")
+    # Changes still switches views within the same document.
+    page.press("#compare", "Enter")
+    first = page.locator('main a[href="decisions.html#d22"]').first
+    first.wait_for()
+    assert page.locator("main:focus").evaluate(
+        "el => getComputedStyle(el).outlineStyle === 'none'"
+    )
+    page.keyboard.press("Tab")
+    assert first.evaluate(
+        "el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none'"
+    )
     page.click("#explore")
     page.wait_for_selector("#atlas")
 

@@ -15,6 +15,16 @@ a fresh entry page with previously cached code or comparison values.
 
 ## Notebook
 
+Serve about.html and guide.htm directly with relative links from every
+primary navigation bar. Both pages must be readable without JavaScript.
+Keep old explorer #guide bookmarks working by replacing that history
+entry with guide.htm. Identify observations.html as part of Guide.
+Explain the purpose of the collection on About. Keep selection guidance
+in Guide and discuss limitations alongside each relevant comparison.
+Use the same outer margins, width and top padding for all main regions,
+including the explorer. Keep a readable line length for prose and
+allow tables and interactive displays to use the full available width.
+
 The primary Investigations link opens investigations.html. List the
 numbered studies in order with a short explanation of each. Give each
 study direct links to the index and the other studies, indicate the

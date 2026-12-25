@@ -4,6 +4,7 @@
   <p class="lead">
     A release identifies the station files. The model describes how we
     estimate precipitation. Six releases use the same model, B3.8.
+    CLIGEN uses those files to <a href="#weather">generate daily weather</a>.
   </p>
   <div class="scroll">
     <table class="balance" aria-label="Station releases and precipitation models">
@@ -67,6 +68,28 @@
   <p>
     <a href="#downloads">Go to station downloads</a> ·
     <a href="regions.html">Compare regional normals</a>
+  </p>
+  <h2 id="weather">From station averages to daily weather</h2>
+  <p>
+    A station file describes the climate of a place. The generator uses those
+    parameters to produce a possible sequence of storms, dry spells and
+    temperatures. Save both the station release and the generator settings
+    to reproduce a simulation.
+  </p>
+  <p>
+    We generated one 30-year sequence for each of the 2,673 stations in
+    2027.b6.7. Annual precipitation averaged 853.28 mm across stations,
+    1.97% below the 870.41 mm expected from the station files. We counted
+    100.27 wet days per year against an expected 101.01. This checks how
+    closely the generator reproduces its inputs. The
+    <a href="observations.html">gauge comparisons</a> ask a different
+    question about how well the estimates fit observed weather.
+  </p>
+  <p>
+    The <a href="decisions.html#d26">decision to proceed</a> applies to the
+    collection as a whole. For a watershed sensitive to intense rainfall,
+    check the simulated storms across several runs. Short bursts of rain
+    can drive erosion even in a month with typical total precipitation.
   </p>
   <h2 id="sparse">Dry months in 2027.b6.4</h2>
   <p>

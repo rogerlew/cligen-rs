@@ -9,7 +9,7 @@ const esc = (v) =>
 const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const grades = "ABCDFEU".split("");
 const activeGrades = () =>
-  ["current", "native"].includes(revised) || location.hash === "#guide"
+  ["current", "native"].includes(revised)
     ? [...grades.slice(0, 5), "S", "E", "U"]
     : grades;
 const names = {
@@ -274,7 +274,7 @@ function explore(center) {
     <div id="tip" hidden></div></div><div id="mapLegend">${legend()}</div><p class="caption" id="coverage"></p></section>
     <section class="panel directory"><div class="panelhead"><h2>Station list</h2><span class="count" id="results" role="status"></span></div>
     <div class="rows" id="rows"></div><div class="pager"><button id="prev" aria-label="Previous stations">←</button><span id="page"></span><button id="next" aria-label="Next stations">→</button></div></section></div>
-    <div class="strip"><div><strong>How to read agreement</strong><p>Lower discrepancy is better. C is typical for the fixed B3.1 reference. Agreement does not measure independent accuracy.</p></div><a href="./#guide">View methods ${forward}</a></div>`;
+    <div class="strip"><div><strong>How to read agreement</strong><p>Lower discrepancy is better. C is typical for the fixed B3.1 reference. Agreement does not measure independent accuracy.</p></div><a href="guide.htm">View guide ${forward}</a></div>`;
   let rain = false;
   let page = 0,
     items = [],
@@ -431,65 +431,6 @@ function changes() {
 }
 function fieldOptions() {
   return options(data.fields.map((f, i) => [i, f[1]]));
-}
-function guide() {
-  active("guide");
-  $("main").innerHTML =
-    heading(
-      "Methods &nbsp; / &nbsp; US 2027",
-      "How to read the station grades",
-      "The atlas compares weather estimates across sources and time periods. Even close agreement can’t guarantee accuracy.",
-    ) +
-    `<article class="panel padded article">
-    <h2>Which years do the estimates represent?</h2>
-    <p>The explorer opens on <strong>1996–2025</strong>, the latest 30 complete calendar years for this release. Choose <a href="./#baseline">B3.8 · 1991–2020</a> to see the earlier estimate for the same model. The two periods share 25 years. We replaced 1991–1995 with 2021–2025 and updated <a href="decisions.html#d22">how we handle rare precipitation</a>. The <a href="decisions.html#d23">location review</a> also changed where we sampled the grids at 65 stations. <a href="decisions.html#d18">Why we changed periods</a>.</p>
-    <h2>Start with the regional picture</h2>
-    <p><a href="regions.html">Compare regional normals</a> to see how much precipitation falls and how many days are wet. B3.8 estimates the total from PRISM and gridMET, adjusts how often wet spells start and continue, then divides the total by the expected wet days. Daymet helps estimate occurrence and the spread and skew of wet-day amounts. We also use it for the total where it’s the only grid.</p>
-    <h2>Read a station</h2>
-    <p>Open a station on the <a href="./">map</a>. The letter beside <strong>Station agreement</strong> tells you how often its estimates raised a severe warning. Stations with an A have the lowest warning rates. C is typical, and F marks the highest rates.</p>
-    ${legend()}
-    <p>Each square represents one measure in one month. <strong>S</strong> means a single source provided the estimate. A station marked S has estimates but no comparisons. At other stations, only squares with at least two comparable sources count toward the warning rate.</p>
-    <p><strong>E</strong> means we kept the historical value. <strong>U</strong> means the station identity or location is unresolved. A dash means no grid supplied a directly comparable statistic. We exclude all three from the warning rate.</p>
-    <p class="note"><strong>Example &nbsp; 12/120 D · 12 S · 12 E · 0 U</strong><br>Of 120 comparable estimates, 12 had a severe warning (D). That’s 10%, which earns a <strong>B</strong>. Twelve other estimates have a single source and 12 retain historical values.</p>
-
-    <h2>Check the month you care about</h2>
-    <p>In 2027.b6.7, 1,160 of the 1,251 stations graded A have at least one F among the 144 monthly estimates. For a recent fire, check the station location and the months when rain or snow matters at your site. The <a href="releases.html">station files</a> still use historical storm intensity, timing and wind.</p>
-    <p>In <strong>Monthly agreement</strong>, select a square or use the arrow keys. Try <strong>Wet-day mean</strong> under <strong>Jul</strong> to see how closely the estimates agree on the average amount of precipitation on wet days in July.</p>
-    <p>To discuss a grade, right-click its square or a value in the monthly comparison table. You can also select a square and choose <strong>Copy cell code</strong>. For example, <code>id106388.par/p_mean/01@2027.b6.7=D</code> identifies January’s wet-day mean for that station and version. The letter is the agreement grade. A <code>#first</code> suffix on the version identifies the earlier pass.</p>
-    <p>Suppose you see <strong>Agreement D → C</strong>. The differences were larger than usual in the first calculation (D) and typical in the second (C). The comparison is always with the same measure and month at other stations. For the updated normals, the arrow runs from the earlier B3.8 period to the new one. The new grades exclude changes between 15-year periods and local fit errors, so a better grade alone cannot show a gain in accuracy.</p>
-    <p><strong>B3 screen</strong> is the original check for problems such as a large elevation mismatch or too little evidence. The station warning rate counts D flags here. A D in the heatmap alone doesn’t count.</p>
-
-    <h2>How well do estimates match observations?</h2>
-    <p>For 1991–2020 we could compare precipitation with gauges at 249 stations using the primary wet-day rule. <a href="observations.html">See which observations we used and how we calculated fit errors</a>, including a worked example.</p>
-
-    <h2>What changed between estimates?</h2>
-    <p>The explorer opens on B3.8. Switch to B3.1 for the original reference or B3.2 for the experiment excluding Daymet precipitation. On the reference page, First and Selected refer to B3a and B3.1. <a href="releases.html#weights">Compare source weights by version</a>.</p>
-    <p>On <a href="./#changes">National changes</a>, a promotion means a move toward A and a demotion means a move toward F. Changes involving E or U appear separately because they describe which estimates are available.</p>
-
-    <details><summary>What do the weather measures mean?</summary>
-    <p>A <strong>wet day</strong> has more than 0 mm of precipitation. The wet-day mean averages amounts on those days only. <strong>Wet after dry</strong> is the chance of a wet day following a dry one. A value of 0.30 means 30%. <strong>Wet after wet</strong> asks the same question after a wet day.</p>
-    <p>Maximum and minimum temperatures are averages of daily highs and lows. <strong>SD</strong> (standard deviation) describes how much daily values vary around the average. A high positive <strong>skew</strong> means a few unusually wet days stand out.</p>
-    <p>In the local charts, 2015 and 2027 identify station collections. The years behind the 2015 values are unknown. A dash or gap means data are unavailable. A zero terrain effect can mean no adjustment was made.</p></details>
-
-    <details><summary>What can trigger a B3 warning?</summary>
-    <p>For 1996–2025 we check the range across grids and the size of the terrain adjustment. A shift between 1996–2010 and 2011–2025 carries no penalty. Starting with 2027.b6.6, a single source gets S. Earlier snapshots keep their original grades and could show A with only one grid. The 1991–2020 grades still include period shifts and available development station errors.</p>
-    <p>We divide each available difference by a scale for that measure and use the largest absolute result as the score. A score above 2 triggers a <strong>D</strong>. So does a difference of at least 100 m between the reported station elevation and the terrain map (NED).</p>
-    <p>A <strong>C</strong> can flag a score above 1, a location concern, a missing comparison between periods or just one source. The remaining estimates receive <strong>B</strong>, or <strong>A</strong> for scores at or below 0.5 with at least 24 years of matched observations for that month.</p></details>
-
-    <details><summary>Where are the grade cutoffs?</summary>
-    <p>For stations, use the first limit that includes the share of severe warnings. The limits are <strong>A</strong> 1/16 (6.25%), <strong>B</strong> 1/9 (11.11%), <strong>C</strong> 29/144 (20.14%) and <strong>D</strong> 13/48 (27.08%). Anything higher earns <strong>F</strong>. Only the displayed percentages are rounded.</p>
-    <p>For each heatmap square, we compare the B3 score with the 10th, 30th, 70th and 90th percentiles for that measure and month in the selected version (B3.1). Lower scores mean closer agreement. A score exactly on a cutoff gets the better grade. All versions keep these cutoffs.</p></details>
-
-    <details><summary>How do the three weather grids contribute?</summary>
-    <p>In B3a and B3.1, Daymet supplies half the starting weight for precipitation. PRISM and gridMET share some of their inputs, so they split the other half. Their shares change from 25% each in First (B3a) to 37.5% for PRISM and 12.5% for gridMET in Selected (B3.1).</p>
-    <p>In the local view, <strong>Mass</strong> is the starting weight. The <strong>Effective</strong> share also accounts for how often each grid recorded the relevant event, such as a wet day or a day following a dry one.</p>
-    <p>Elevation adjustments change average highs and lows by at most 0.6 °C per grid. For dew point we combine 75% PRISM and 25% gridMET. We use either grid alone where necessary and Daymet where neither is available. <a href="dewpoint.html">Compare these estimates with NOAA measurements</a>. We use each grid’s own 1996–2025 series. Daymet keeps February 29 and omits December 31 in leap years.</p></details>
-
-    <h2>Follow the research</h2>
-    <p>The <a href="daymet.html">Daymet investigation</a> shows why we tested another precipitation estimate. The <a href="decisions.html">decision log</a> explains what worked, what failed and why the releases remain provisional.</p>
-    <h2>About this version</h2>
-    <p>These estimates are provisional. Two sources can agree because they use the same observations. We still need independent checks to say how far an estimate might be from actual conditions. Those checks and the weather generator review (A4d) remain on hold.</p>
-    <p class="minor">US 2027 · ${data.primary} · ${data.policy}. Station links identify the exact collection, version and filename. Island maps use separate scales. Boundaries come from US Atlas 3.0.1, based on US Census geography. <a href="US-Atlas-LICENSE.txt">Map license</a>.</p></article>`;
 }
 const fieldTitle = (i, m) => data.fields[i][1] + " · " + months[m];
 const wrapTable = (head, body) =>
@@ -982,7 +923,7 @@ async function stationView(s) {
     ${wrapTable(["Pass", "Grade", "D counted", "Compared", "History", "Unresolved", ...(s.final.direct ? ["Single source", "No comparator"] : [])], ["first", "final"].map((v) => `<tr><th>${passName(v)}</th><td>${badge(s[v].grade)}</td>${[...s[v].counts, ...(s.final.direct ? [s[v].cells.split("S").length - 1, s[v].cells.split("-").length - 1] : [])].map((n) => "<td>" + n + "</td>").join("")}</tr>`).join(""))}
     <p>The station grade uses the share of D flags among eligible estimates. Starting with 2027.b6.6 only estimates with two or more sources count. Version ${versionId(revised)} · ${data.policy}.</p>
     ${doc ? '<p class="digests">Parameter SHA-256 · ' + s.sha + "<br>Database SHA-256 · " + data.identity.database_sha256 + "</p>" : ""}</details>
-    <p class="note">Agreement is relative to B3.1. Original B3 screening warnings use a different scale. <a href="./#guide">Review the method</a>.</p>`;
+    <p class="note">Agreement is relative to B3.1. Original B3 screening warnings use a different scale. <a href="guide.htm#grades">Review the method</a>.</p>`;
   if ($("seasonal")) setupTabs(".annual");
   $("copy").onclick = async () => {
     const url = new URL(stationPath(s), document.baseURI).href;
@@ -1202,6 +1143,10 @@ async function stationView(s) {
   render();
 }
 async function route() {
+  if (location.hash === "#guide" && !location.search) {
+    location.replace("guide.htm");
+    return;
+  }
   try {
     if (!data)
       data = await resource("catalog.json", document.body.dataset.catalog);
@@ -1251,10 +1196,6 @@ async function route() {
       document.title = "National changes · CLIGEN";
       $("mode").textContent = "B3.8 · 1996–2025 and 1991–2020";
       changes();
-    } else if (location.hash === "#guide") {
-      document.title = "Methods · CLIGEN";
-      $("mode").textContent = "Methods · " + data.primary;
-      guide();
     } else {
       document.title = "Station explorer · CLIGEN";
       revised =
