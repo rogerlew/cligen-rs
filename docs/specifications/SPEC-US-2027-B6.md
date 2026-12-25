@@ -273,29 +273,27 @@ For the private station comparison only, allow build.py and check.py
 to use an optional `--disagreement` directory of pinned release scores
 with `--review`. No raw scores or reference observations enter the
 public build. Label the checkbox below Parameter and Month “Show typical
-agreement across stations (P10–P90)” and leave it unchecked by default.
+agreement across stations” and leave it unchecked by default.
 Place “How to read the whiskers” immediately after the Monthly data table
 in an independently collapsible section, closed by default. Explain the
 caps, the candidate’s relative position and the limits of interpretation.
 
-Use the frozen B3.1 reference by field and month. For the plotted
-candidate value V, release discrepancy score S and B3 screening scale K,
-place the upper cap at V + K × (S − P10) and the lower cap at
-V + K × (S − P90), using unrounded discrepancy thresholds. A lower
-discrepancy means stronger agreement. The upper cap marks the A boundary
-and the lower cap marks the D/F boundary. Equality earns the better grade.
+Use the same frozen B3.1 reference by field and month as the grades.
+For the private review only, store the minimum and maximum observed
+reference discrepancy and the display scale K in that order for each
+field and month. For candidate value V and discrepancy S, the position
+of reference discrepancy Q is V + K × (S − Q). The strongest agreement
+is at the top. Use the actual minimum for the upper cap and maximum
+for the lower cap. Keep P10, P30, P70 and P90 of discrepancy as grade
+ticks in A, B, D and F colors. Exact ties earn A, B, C and D respectively.
 Report the share of reference scores strictly above S as the percentage
-of stations with weaker agreement. Reuse the stored offsets and rank.
-These translated positions are not weather limits or confidence intervals.
-Do not clip to physical bounds or force the marker to the midpoint.
+of stations with weaker agreement. Preserve positions outside the
+reference range and outside physical bounds. Explain that these are
+display positions rather than weather limits or confidence intervals.
 
-Draw a thin stem in the color of the selected release’s grade for that
-parameter and month. Keep the grade A green upper cap and grade F red
-lower cap in front of the lines and candidate markers. Place shorter
-ticks in the B and D colors at the B/C and C/D boundaries respectively.
-Use the unrounded P30 and P70 discrepancy cutoffs on the same scale as
-the caps. Exact ties earn B and C respectively. Omit missing, historical,
-single-source S, unresolved and ungraded cells. Keep the
+Draw the thin stem in the selected monthly grade color in front of the
+series and candidate. Keep green and red end caps. Omit missing,
+historical, single-source S, unresolved and ungraded cells. Keep the
 original historical grading policy for earlier snapshots. Hide bars with
 the candidate. Keep other lines, marker conventions, table values and
 grades unchanged.

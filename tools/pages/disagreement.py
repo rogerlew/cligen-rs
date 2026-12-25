@@ -47,7 +47,7 @@ def scores(path, pin, column, reference=False):
 
 
 def offsets(root, stations):
-    """Return per-release arrays of lower offset, upper offset and empirical rank."""
+    """Return per-release offsets and ranks, plus shared field-month extrema and scales."""
     receipt = json.loads((B3 / "coverage.json").read_bytes())
     reference = scores(
         root / "details.parquet",
@@ -102,4 +102,5 @@ def offsets(root, stations):
                 np.searchsorted(values, score, side="right") * 100 / len(values)
             )
         result[period] = rows
-    return result
+    ranges = [[values[0], values[-1], scale] for values, _, scale in distributions]
+    return result, ranges

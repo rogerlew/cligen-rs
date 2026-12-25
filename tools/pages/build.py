@@ -258,7 +258,7 @@ def comparison_files(data, bundle, disagreement=None):
     if disagreement:
         from disagreement import offsets
 
-        bars = offsets(disagreement, data["stations"])
+        bars, data["agreementRanges"] = offsets(disagreement, data["stations"])
     for index, station in enumerate(data["stations"]):
         if station["current"]["normals"] is None:
             continue

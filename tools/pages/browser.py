@@ -359,7 +359,7 @@ def notebook(page, base, path):
 
 
 def whiskers(page):
-    toggle = page.get_by_label("Show typical agreement across stations (P10–P90)")
+    toggle = page.get_by_label("Show typical agreement across stations", exact=True)
     hint = page.locator("#chart + details#whiskerHelp")
     table = page.locator("#chart details")
     bars = page.locator("#chart .whisker")
@@ -376,18 +376,20 @@ def whiskers(page):
     assert bars.first.evaluate("""bar => {
         const marker = bar.parentNode.querySelector("circle");
         const candidate = marker.cy.baseVal.value;
-        const ticks = ["gA", "gB", "gD", "gF"].map(grade => bar.querySelector("." + grade));
-        const [top, b, d, bottom] = ticks.map(path => path.getPointAtLength(0).y);
-        const [q10, q30, q70, q90] = data.limits[0];
-        const at = q => top + (bottom - top) * (q - q10) / (q90 - q10);
-        return ticks.every(tick => getComputedStyle(tick).stroke ===
-                getComputedStyle(document.querySelector("#heat ." + tick.getAttribute("class"))).backgroundColor)
+        const marks = Array.from(bar.querySelectorAll("path[class]"));
+        const [top, a, b, d, f, bottom] = marks.map(path => path.getPointAtLength(0).y);
+        const [min, max] = data.agreementRanges[0];
+        const at = q => top + (bottom - top) * (q - min) / (max - min);
+        return marks.map(mark => mark.getAttribute("class")).join() === "gA,gA,gB,gD,gF,gF"
+            && marks.every(mark => getComputedStyle(mark).stroke ===
+                getComputedStyle(document.querySelector("#heat ." + mark.getAttribute("class"))).backgroundColor)
             && bar.previousElementSibling.tagName === "circle"
-            && Math.abs(b - at(q30)) < 0.0001 && Math.abs(d - at(q70)) < 0.0001
-            && top < b && b < d && d < candidate && candidate < bottom;
+            && [a, b, d, f].every((y, i) => Math.abs(y - at(data.limits[0][i])) < 0.0001)
+            && top < a && a < b && b < d && d < candidate && candidate < f && f < bottom;
     }""")
     hint.locator("summary").click()
     assert "18.8%" in hint.inner_text() and table.evaluate("el => el.open")
+    assert "full range" in hint.inner_text() and "outside the caps" in hint.inner_text()
     assert "not confidence intervals" in hint.inner_text()
     table.locator("summary").click()
     assert hint.evaluate("el => el.open")
