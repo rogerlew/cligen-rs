@@ -291,6 +291,58 @@ def notebook(page, base, path):
         )
 
 
+def cell_codes(page, mobile, path):
+    def copied(code):
+        page.wait_for_function(
+            "value => document.querySelector('#cellStatus').textContent === 'Copied ' + value",
+            arg=code,
+        )
+        assert page.evaluate("navigator.clipboard.readText()") == code
+        assert page.input_value("#cellCode") == code
+
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    page.locator('#heat button[data-index="13"]').click(button="right")
+    copied("id106388.par/p_sd/02@2027.b6.3=C")
+    page.keyboard.press("ArrowRight")
+    page.keyboard.press("Control+c")
+    copied("id106388.par/p_sd/03@2027.b6.3=C")
+    page.select_option("#field", "0")
+    page.select_option("#month", "0")
+    if mobile:
+        page.tap("#copyCell")
+    else:
+        page.click("#copyCell")
+    copied("id106388.par/p_mean/01@2027.b6.3=D")
+    if (path / "comparisons").exists():
+        assert page.locator("#chart thead th").all_text_contents() == [
+            "Month",
+            "2015",
+            "Daymet",
+            "gridMET",
+            "PRISM",
+            "B3.8",
+        ]
+        assert page.locator("#chart svg g").count() == 5
+        assert page.locator("#chart svg circle").count() == 60
+        assert (
+            page.locator("#chart svg g:first-of-type path").get_attribute(
+                "stroke-dasharray"
+            )
+            == "6 4"
+        )
+        page.locator("#chart tbody tr:last-child td").first.click(button="right")
+        copied("id106388.par/p_mean/12@2027.b6.3=D")
+        assert page.locator("#chart tr[aria-current] th").inner_text() == "Dec"
+        page.select_option("#field", "11")
+        assert page.locator("#chart svg circle").count() == 36
+    page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: undefined})")
+    page.click("#copyCell")
+    page.wait_for_selector("#cellStatus:text('Clipboard unavailable')")
+    assert page.evaluate(
+        "() => {const e=document.querySelector('#cellCode'); return e.selectionStart===0 && e.selectionEnd===e.value.length;}"
+    )
+
+
 def exercise(page, base, mobile, full, path):
     page.goto(base)
     page.wait_for_selector("#dots circle")
@@ -308,6 +360,7 @@ def exercise(page, base, mobile, full, path):
     if (path / "2027.b6.3.tar.gz").exists():
         page.wait_for_selector("#chart svg")
         assert page.locator("#chart tbody tr").count() == 12
+    cell_codes(page, mobile, path)
     audit(page, "updated normals")
     page.click('[data-model="B3.8 · 1991–2020"]')
     page.wait_for_selector(".station-normals")
@@ -344,6 +397,11 @@ def exercise(page, base, mobile, full, path):
         assert "Dec" in page.inner_text("#chart .series")
         page.locator('#heat button[data-index="60"]').click()
         assert "0.80556" in page.inner_text("#chart tbody tr:first-child")
+        if (path / "comparisons").exists():
+            for i in range(12):
+                page.select_option("#field", str(i))
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                assert page.locator("#chart tbody tr").count() == 12
     else:
         assert "Versions" in page.inner_text("#chart")
     assert page.locator(".station-normals tbody tr").count() == 12
@@ -359,7 +417,7 @@ def exercise(page, base, mobile, full, path):
     page.wait_for_selector("#seasonal")
     assert page.locator("#seasonal svg circle").count() == 8
     if (path / "2027.b6.2.tar.gz").exists():
-        assert page.locator("#chart svg circle").count() == 8
+        assert page.locator("#chart svg g:last-of-type circle").count() == 8
         assert "—" in page.inner_text("#chart tbody tr:nth-child(4)")
     assert page.locator(".annual strong").all_text_contents()[:2] == ["—", "—"]
     page.get_by_role("button", name="Mean daily high").click()
@@ -466,6 +524,9 @@ def exercise(page, base, mobile, full, path):
     assert (
         page.locator("#heat button[aria-pressed=true]").get_attribute("data-index")
         == "71"
+    )
+    assert page.input_value("#cellCode").startswith(
+        "id106388.par/tmax/12@2027.b4.1#first="
     )
     if full:
         page.check("#adjusted")

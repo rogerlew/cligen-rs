@@ -759,7 +759,7 @@ summary {
   }
   .two,
   .stationgrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .facts {
     flex-wrap: wrap;
@@ -1375,5 +1375,41 @@ nav a {
   .station-normals .plot svg,
   #chart .plot svg {
     font-size: 18px;
+  }
+}
+.cell-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 6px;
+}
+.cell-copy input {
+  flex: 1 1 20rem;
+  margin: 0;
+  padding-inline: 8px;
+  font:
+    0.82rem ui-monospace,
+    monospace;
+}
+#cellStatus,
+.article code {
+  overflow-wrap: anywhere;
+}
+#chart tbody th {
+  position: sticky;
+  left: 0;
+  background: white;
+}
+#chart tr[aria-current="true"] th {
+  background: inherit;
+}
+@media (max-width: 600px) {
+  #chart .series {
+    column-gap: 6px;
+    font-size: 0.75rem;
+  }
+  #chart .series span {
+    padding-left: 4px;
   }
 }
