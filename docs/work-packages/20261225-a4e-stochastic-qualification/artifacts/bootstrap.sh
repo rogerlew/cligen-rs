@@ -20,6 +20,8 @@ for s in A4{b,c,d}-X1 harder-pomeroy-20261225/tahoe; do (cd "$s" && sha256sum --
 # Historical harnesses hard-code root/target and git show. Use a source export.
 repo=$(git rev-parse --absolute-git-dir)
 mkdir "$X/legacy"
+git diff --exit-code 81544d3 -- docs/work-packages/20261224-a4[a-d]*
+git ls-files -z docs/work-packages/20261224-a4[a-d]* | tar -cf - --null -T - | tar -xf - -C "$X/legacy"
 git archive 81544d3 -- Cargo.toml Cargo.lock rust-toolchain.toml crates fixtures docs/work-packages/20261224-a4* docs/work-packages/20261223-a3-observed-parquet | tar -xf - -C "$X/legacy"
 cd "$X/legacy"
 export CARGO_TARGET_DIR=$PWD/target
@@ -29,6 +31,7 @@ cp "$r/A4c-X1/cligen" target/a4c/
 export GIT_DIR=$repo GIT_WORK_TREE=$PWD
 PYTHONPATH=target/study "$py" "$b/preflight.py" > target/study/synthetic.json
 cmp "$b/synthetic.json" target/study/synthetic.json
+cp -a "$r/A4b-X1/sample" target/study/
 PYTHONPATH=target/study "$py" "$b/contract.py" > target/study/vectors.json
 cmp "$b/vectors.json" target/study/vectors.json
 mkdir target/a4d

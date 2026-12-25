@@ -25,3 +25,21 @@ readback. No production changes. A failure retains the affected hold.
 
 See [protocol](artifacts/freeze.md) for expected counts and eligibility.
 Seal actual counts before fit. Keep all weather and run decks private.
+
+[PRISM](artifacts/admission.json) and [KMWS](artifacts/hourly.json)
+preflight complete. The [screen](artifacts/screen.json) supports one
+exposed comparison. Inventory exceeded the pinned S3 object by 24
+reports in April 2008. Mask by actual available observations. Preserve
+the mismatch and require that exact discrepancy on replay. Both passes
+agree, with 585 complete UTC days and no complete month. No infill.
+PRISM has 10958 supplied values per field and 4/10/0/1 reversed VPD
+pairs excluded per X1. A4b fixtures, solar/pressure vectors and A4d
+inputs.json reproduced. No other point reads.
+
+## Independent review before simulation
+
+science, numerics and consumer reviewed a85f515. No numerics or
+consumer blocker. science required explicit KMWS authority in the
+protocol, cleared at e16e629 after checking identity and exposure.
+science prepared metadata and hourly scripts. Author reviewed, executed
+and pinned the inventory deviation. Added Tahoe retained-field checks.

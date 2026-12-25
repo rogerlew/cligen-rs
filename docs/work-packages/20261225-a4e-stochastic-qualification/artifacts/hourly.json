@@ -1,0 +1,223 @@
+{
+  "additional_reports": {
+    "AT1": 294,
+    "AT2": 66,
+    "AT3": 8,
+    "MW1": 5188,
+    "MW2": 129,
+    "MW3": 6
+  },
+  "excluded": {
+    "missing_or_out_of_range": 27555
+  },
+  "files": {
+    "1996": {
+      "sha256": "13eb3a551ae47326d4d1bfed087ca5b95e0d8bfaaaad42acfc0ee21bb03cff1a",
+      "size": 453066,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/1996/72289093136.csv"
+    },
+    "1997": {
+      "sha256": "d4a33a36b35c23a7bb64e68f26f9a230322fa9eb7d76396281cf3fc2c79124d4",
+      "size": 513238,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/1997/72289093136.csv"
+    },
+    "1998": {
+      "sha256": "51edae92f5f4e91a5d1f0b6c55321e9c091b3f49055c0496bfaf44a68d8507f5",
+      "size": 516029,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/1998/72289093136.csv"
+    },
+    "1999": {
+      "sha256": "62e483279efe21b7e96415d7a7c6b30ce349f092859b51e2fe7330c636954fb7",
+      "size": 387499,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/1999/72289093136.csv"
+    },
+    "2004": {
+      "sha256": "68d947ccb3a9947462f2a08ccc58feee119b4a93035d6a0e2a3ca128255ba48f",
+      "size": 77342,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2004/72289093136.csv"
+    },
+    "2005": {
+      "sha256": "ca99a8bdbf644b62791e26ff9e05e79904c3dc3a2d9207fc2478e174c201a2ef",
+      "size": 1650809,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2005/72289093136.csv"
+    },
+    "2006": {
+      "sha256": "6b336d9adb2999088c263080d0ac3531d1d5d17e1655661df75635460e9ee918",
+      "size": 2078227,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2006/72289093136.csv"
+    },
+    "2007": {
+      "sha256": "bbce4d11f5a277b92c3ef1aa4f0a8d0a8bcb5748493a6b7cc180a6639b04e1d5",
+      "size": 2150516,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2007/72289093136.csv"
+    },
+    "2008": {
+      "sha256": "60b335ed9b1651be66c9130f7fc1c0007e4166d3c6ff0363769a9426c15182fb",
+      "size": 3243613,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2008/72289093136.csv"
+    },
+    "2009": {
+      "sha256": "c0d76b427e12ee3727c0495ce1ed8b0609ce05ec7e87a4ed570eb012c1df2ce7",
+      "size": 5726974,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2009/72289093136.csv"
+    },
+    "2010": {
+      "sha256": "22c6602cd13b9db06abb4227186db357e50185a0a11aecb1e4a1790772811acc",
+      "size": 5257394,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2010/72289093136.csv"
+    },
+    "2011": {
+      "sha256": "592a663785282481f8d90fc324ad69949c1579a6a5fdc0fd1817f4822346aeb6",
+      "size": 5030699,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2011/72289093136.csv"
+    },
+    "2012": {
+      "sha256": "6ea6ff72be90d11ce05a71a88e920e3d3e5e982e39e1cbcc42ed8885d7a60536",
+      "size": 5801042,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2012/72289093136.csv"
+    },
+    "2013": {
+      "sha256": "2664754d0114c4059295e8cda3e8ac1067c0db48f04d491bc8e68b981d84ee05",
+      "size": 5829925,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2013/72289093136.csv"
+    },
+    "2014": {
+      "sha256": "579b3425031b1a778b720dad7959e6973bf9ef612eeb3e20e636a562a26a4e7c",
+      "size": 8038251,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2014/72289093136.csv"
+    },
+    "2015": {
+      "sha256": "38f95cf56b6af1673874160923b1b1c07415747d6a2747a691badca29084c13b",
+      "size": 2855219,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2015/72289093136.csv"
+    },
+    "2024": {
+      "sha256": "4d1fc67541befafb51e263ea330b92cfdc116aa734d78271b3a2c311bf062002",
+      "size": 199536,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/72289093136.csv"
+    },
+    "2025": {
+      "sha256": "c89927103b6e060dc23f970f23ba4b1903e9a64a3aaa3b28df15896790d7bfcc",
+      "size": 1358586,
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72289093136.csv"
+    }
+  },
+  "inventory_discrepancy": {
+    "2008": {
+      "actual": [
+        663,
+        619,
+        718,
+        828,
+        692,
+        698,
+        699,
+        901,
+        1397,
+        1309,
+        601,
+        726
+      ],
+      "expected": [
+        663,
+        619,
+        718,
+        852,
+        692,
+        698,
+        699,
+        901,
+        1397,
+        1309,
+        601,
+        726
+      ]
+    }
+  },
+  "inventory_total": 151508,
+  "locations": {
+    "34.23333,-118.06667,1739.2": 151484
+  },
+  "masks": {
+    "dew": {
+      "day_pairs": 405,
+      "days": 815,
+      "hours": 60147,
+      "mask_sha256": "08acbe395f3d6906a2a30ace5033d4e2ad96cff67be015f3ee05dd7e791d8a02",
+      "months": 0,
+      "pairs": 51067,
+      "years": 0
+    },
+    "gross_pair": {
+      "day_pairs": 225,
+      "days": 585,
+      "hours": 58930,
+      "mask_sha256": "213e59a921328c69c5032c7b2a45ae2c5f63aed64036977400f6858d52402701",
+      "months": 0,
+      "pairs": 49143,
+      "years": 0
+    },
+    "pair": {
+      "day_pairs": 225,
+      "days": 585,
+      "hours": 58930,
+      "mask_sha256": "213e59a921328c69c5032c7b2a45ae2c5f63aed64036977400f6858d52402701",
+      "months": 0,
+      "pairs": 49143,
+      "years": 0
+    },
+    "precip": {
+      "day_pairs": 0,
+      "days": 0,
+      "hours": 28,
+      "mask_sha256": "ee90cebacef89d52d18ceca6680cafb55d19e84a89cc15510d81afb706b2ecaf",
+      "months": 0,
+      "pairs": 19,
+      "years": 0
+    },
+    "reports": {
+      "day_pairs": 2292,
+      "days": 2691,
+      "hours": 89990,
+      "mask_sha256": "27dea5ff3302765aa04a57444e41b19dc7c4fc598b3f52c87ec8ab18ade794c6",
+      "months": 11,
+      "pairs": 82513,
+      "years": 0
+    },
+    "tmp": {
+      "day_pairs": 462,
+      "days": 908,
+      "hours": 61476,
+      "mask_sha256": "39e1dbc0b7439ae586e8e856ec3641dffa64fbcfec56d5f63dc4c0e545417ce9",
+      "months": 0,
+      "pairs": 52783,
+      "years": 0
+    },
+    "trace": {
+      "day_pairs": 0,
+      "days": 0,
+      "hours": 0,
+      "mask_sha256": "0330001d290414afca6c5a439ad07ed9815514cb93233c664793e3fb8c01f8c3",
+      "months": 0,
+      "pairs": 0,
+      "years": 0
+    }
+  },
+  "paired_sha256": "f40c8bb59c568a626317729e44263824762e9f50d450240c5551aa28ecb407b6",
+  "quality": {
+    "DEW_1": 17945,
+    "DEW_2": 280,
+    "DEW_5": 51797,
+    "DEW_6": 4234,
+    "DEW_7": 11870,
+    "DEW_9": 15088,
+    "DEW_C": 50270,
+    "TMP_1": 19047,
+    "TMP_2": 11,
+    "TMP_5": 45133,
+    "TMP_6": 2302,
+    "TMP_7": 13077,
+    "TMP_9": 19315,
+    "TMP_C": 52599
+  }
+}
