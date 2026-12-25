@@ -191,6 +191,21 @@ def local(out, data, folder):
     db.close()
 
 
+def file_precipitation(normals, history):
+    """Include retained rain only in review, matching seasonalRows in app.js."""
+    offsets = {field: i * 12 for i, field in enumerate(FIELDS)}
+    days = (31, 28 + 8 / 30, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+    total = 0
+    for i, (rain, *_) in enumerate(normals):
+        if rain is None:
+            wd = history[offsets["wd"] + i]
+            ww = history[offsets["ww"] + i]
+            wet = days[i] * wd / (1 - ww + wd)
+            rain = wet * history[offsets["p_mean"] + i]
+        total += rain
+    return total
+
+
 def comparison_files(data, bundle):
     """Bind the private monthly lines to the matching station on demand."""
     pin = "40897f5815c6d940c450a005506439886948bf95d79126c03ba5077a27434648"
@@ -199,7 +214,14 @@ def comparison_files(data, bundle):
         if station["current"]["normals"] is None:
             continue
         key = station["key"]
-        payload = encode(rows.pop(key))
+        comparison = rows.pop(key)
+        for period in ("current", "baseline"):
+            window = station[period]
+            if any(row[0] is None for row in window["normals"]):
+                window["filePrecipMm"] = file_precipitation(
+                    window["normals"], comparison["historical"]
+                )
+        payload = encode(comparison)
         station["comparison"] = sha(payload)
         yield f"comparisons/{key}.json", payload
     assert not rows

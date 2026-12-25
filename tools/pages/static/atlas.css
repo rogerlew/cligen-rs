@@ -1460,3 +1460,95 @@ nav a {
     font-size: 0.76rem;
   }
 }
+
+/* Match the original map heading's line box and padding. */
+.mapcard .overlay-head {
+  --heading-line: 1.3575rem;
+  min-height: calc(var(--heading-line) + 34px);
+  padding-block: 0;
+}
+.overlay-head .tabs button[aria-selected="true"] {
+  color: white;
+  background: var(--teal);
+  box-shadow: 0 2px 4px #10383920;
+}
+#dots .precip {
+  stroke: #344d56;
+  stroke-width: 0.46px;
+}
+.rain-key {
+  padding: 10px 20px 6px;
+  color: #394e54;
+  font-size: 0.79rem;
+}
+.rain-key > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rain-key > div:first-child span::before {
+  display: inline-block;
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--color);
+}
+.rain-scale {
+  display: flex;
+  margin: 5px 0 23px;
+  border: 1px solid var(--line);
+}
+.rain-scale > span {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  background: var(--color);
+}
+.rain-scale span span {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+}
+.rain-scale > span:first-child span {
+  transform: none;
+}
+.rain-scale > span:last-child span {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.rain-scale > span:nth-child(even) span {
+  display: none;
+}
+@media (max-width: 580px) {
+  .mapcard .overlay-head {
+    min-height: calc(var(--heading-line) + 28px);
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .overlay-head .tabs button {
+    padding: 1px 4px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .overlay-head #shown {
+    text-align: right;
+  }
+  .rain-key {
+    padding-inline: 13px;
+  }
+  .rain-scale > span:nth-child(4n + 3):not(:last-child) span,
+  .rain-scale > span:nth-child(17) span {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .mapcard .overlay-head {
+    min-height: calc(2 * var(--heading-line) + 28px);
+  }
+}

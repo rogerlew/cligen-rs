@@ -108,6 +108,65 @@ document.querySelector(".skip").onclick = (e) => {
 function legend() {
   return `<div class="legend">${grades.map((g) => `<span>${badge(g)} ${names[g]}</span>`).join("")}</div>`;
 }
+// FSWEPP2 rockclim-control.js PRISM_PPT_LEGEND_BINS, inclusive lower limits in inches.
+const prismScale = [
+  [0, "#660000"],
+  [4, "#B33000"],
+  [8, "#E65C00"],
+  [12, "#FF9900"],
+  [16, "#FFCC00"],
+  [20, "#FFFF00"],
+  [24, "#CCFF00"],
+  [28, "#80FF00"],
+  [32, "#00FF00"],
+  [36, "#00FF80"],
+  [40, "#00FFFF"],
+  [50, "#33CCFF"],
+  [60, "#3366FF"],
+  [70, "#0000FF"],
+  [80, "#7F00FF"],
+  [100, "#FF00FF"],
+  [120, "#FF66FF"],
+  [140, "#FFB3FF"],
+  [160, "#FFE6FF"],
+];
+const noRainData = "#78858b";
+function precipColor(mm) {
+  if (mm == null) return noRainData;
+  return prismScale.findLast(([inch]) => mm >= inch * 25.4)[1];
+}
+function stationPrecipitation(s) {
+  const fileTotal = s.final.filePrecipMm;
+  const mm =
+    fileTotal ??
+    (s.normals?.every((row) => row[0] != null)
+      ? s.normals.reduce((sum, row) => sum + row[0], 0)
+      : null);
+  const text =
+    mm == null
+      ? "No annual total"
+      : fmt(mm, 1) + " mm" + (fileTotal != null ? " H" : "");
+  return {
+    color: precipColor(mm),
+    text,
+    label: `${s.name} · ${s.state} · ${text}`,
+  };
+}
+function precipLegend() {
+  const stops = prismScale.map(([inch, color], i) => {
+    const next = prismScale[i + 1];
+    const limit = fmt(inch * 25.4, 1);
+    const range = next
+      ? limit + " to under " + fmt(next[0] * 25.4, 1)
+      : limit + " or more";
+    return `<span style="--color:${color}" title="${range} mm"><span>${limit}${next ? "" : "+"}</span></span>`;
+  });
+  return `<div class="rain-key"><div>Annual total (mm) · PRISM colors <span style="--color:${noRainData}">No data</span></div><div class="rain-scale" aria-hidden="true">${stops.join("")}</div></div>`;
+}
+const overlayTabs = `<div class="tabs" role="tablist" aria-label="Station map">
+  <button role="tab" id="agreementTab" aria-selected="true" aria-controls="mapPanel">Station agreement</button>
+  <button role="tab" id="precipTab" aria-selected="false" aria-controls="mapPanel" tabindex="-1">Annual precipitation</button>
+</div>`;
 async function resource(path, digest) {
   const response = await fetch(path);
   if (!response.ok) throw Error("Missing resource");
@@ -163,14 +222,15 @@ function explore() {
     <label>Agreement<select id="grade"><option value="">All grades</option>${options(grades.map((g) => [g, g + " · " + names[g]]))}</select></label>
     <label>Grade change<select id="change"><option value="">All changes</option>${options(["promoted", "demoted", "unchanged", "retained"].map((s) => [s, s[0].toUpperCase() + s.slice(1)]))}</select></label>
     <button type="button" class="plain" id="clear">Reset filters</button></form>
-    <div class="overview"><section class="panel mapcard"><div class="panelhead"><h2>Station agreement</h2><span class="minor" id="shown"></span></div>
-    <div class="map"><svg id="atlas" role="img" tabindex="0" aria-label="Station locations by agreement. Choose a marker or use the equivalent list. Arrow keys pan after zooming."></svg>
+    <div class="overview"><section class="panel mapcard"><div class="panelhead${isB38() ? " overlay-head" : ""}">${isB38() ? overlayTabs : "<h2>Station agreement</h2>"}<span class="minor" id="shown"></span></div>
+    <div class="map" ${isB38() ? 'id="mapPanel" role="tabpanel" aria-labelledby="agreementTab"' : ""}><svg id="atlas" role="img" tabindex="0" aria-label="Station locations by agreement. Choose a marker or use the equivalent list. Arrow keys pan after zooming."></svg>
     <div class="mapcontrols"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button>
     <button id="resetMap" aria-label="Restore map extent">${icon("M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6")}</button></div>
-    <div id="tip" hidden></div></div>${legend()}<p class="caption" id="coverage"></p></section>
+    <div id="tip" hidden></div></div><div id="mapLegend">${legend()}</div><p class="caption" id="coverage"></p></section>
     <section class="panel directory"><div class="panelhead"><h2>Station list</h2><span class="count" id="results" role="status"></span></div>
     <div class="rows" id="rows"></div><div class="pager"><button id="prev" aria-label="Previous stations">←</button><span id="page"></span><button id="next" aria-label="Next stations">→</button></div></section></div>
     <div class="strip"><div><strong>How to read agreement</strong><p>Lower discrepancy is better. C is typical for the fixed B3.1 reference. Agreement does not measure independent accuracy.</p></div><a href="./#guide">View methods ${forward}</a></div>`;
+  let rain = false;
   let page = 0,
     items = [],
     size = 6;
@@ -189,7 +249,7 @@ function explore() {
         .slice(page * size, (page + 1) * size)
         .map(
           (s) =>
-            `<a class="row" href="${stationPath(s)}">${badge(s[pass].grade)}<span><strong>${esc(s.name)}, ${s.state}</strong><small>${s.key} &nbsp;·&nbsp; ${denominator(s[pass])}</small></span>${forward}</a>`,
+            `<a class="row" href="${stationPath(s)}">${badge(s[pass].grade)}<span><strong>${esc(s.name)}, ${s.state}</strong><small>${s.key} &nbsp;·&nbsp; ${rain ? s.precip.text : denominator(s[pass])}</small></span>${forward}</a>`,
         )
         .join("") ||
       '<p class="empty">No station matches. Try a different name or reset the filters.</p>';
@@ -206,7 +266,10 @@ function explore() {
     page = 0;
     show();
     $("results").textContent = num(items.length) + " results";
-    const mapped = map(items, pass);
+    draw(false);
+  }
+  function draw(preserveView) {
+    const mapped = map(items, rain ? "precip" : pass, preserveView);
     $("shown").textContent = num(mapped) + " mapped";
     $("coverage").textContent =
       (mapped < items.length
@@ -214,8 +277,23 @@ function explore() {
           mapped +
           " Pacific records with conflicting coordinates appear in the list only. "
         : "") +
-      "D is the original severe flag count over estimated months. E is historical and U unresolved.";
+      (rain
+        ? "Totals require 12 months. H marks totals that include months from the 2015 collection."
+        : "D is the original severe flag count over estimated months. E is historical and U unresolved.");
   }
+  if (isB38())
+    setupTabs(".overlay-head", (button) => {
+      rain = button.id === "precipTab";
+      if (rain) for (const s of stations) s.precip ??= stationPrecipitation(s);
+      $("mapPanel").setAttribute("aria-labelledby", button.id);
+      $("atlas").setAttribute(
+        "aria-label",
+        `Station locations by ${rain ? "annual precipitation" : "agreement"}. Choose a marker or use the equivalent list. Arrow keys pan after zooming.`,
+      );
+      $("mapLegend").innerHTML = rain ? precipLegend() : legend();
+      show();
+      draw(true);
+    });
   $("filters").onsubmit = (e) => {
     e.preventDefault();
     if (items.length === 1) $("rows").querySelector("a").click();
@@ -632,17 +710,18 @@ function currentNormals(s, comparison) {
   <div>${wrapTable(["Month", "Precip. (mm)", "Wet days", "High (°C)", "Low (°C)"], rows.map((row, i) => `<tr><th scope="row">${months[i]}</th>${row.map((x, f) => `<td>${fmt(x, 1)}${x != null && s.normals[i][f] == null ? ' <sup title="2015 historical">H</sup>' : ""}</td>`).join("")}</tr>`).join(""))}
   <p class="minor">Wet days have more than 0 mm of precipitation. Annual temperatures are weighted by days in each month. ${revised === "current" ? '<a href="decisions.html#d18">Years used</a>.' : ""}</p></div></div></section>`;
 }
-function setupNormals() {
+function setupTabs(selector, activate) {
   const tabs = Array.from(
-    document.querySelectorAll(".annual [role=tab]:enabled"),
+    document.querySelectorAll(selector + " [role=tab]:enabled"),
   );
   function select(button) {
     for (const tab of tabs) {
       const selected = tab === button;
       tab.tabIndex = selected ? 0 : -1;
       tab.setAttribute("aria-selected", selected);
-      $(tab.getAttribute("aria-controls")).hidden = !selected;
+      if (!activate) $(tab.getAttribute("aria-controls")).hidden = !selected;
     }
+    activate?.(button);
   }
   tabs.forEach((tab, i) => {
     tab.onclick = () => select(tab);
@@ -755,7 +834,7 @@ async function stationView(s) {
     <p>Station grade uses the share of D flags in original estimated slots. E and U are outside the ratio. Version ${versionId(revised)} · ${data.policy}.</p>
     ${doc ? '<p class="digests">Parameter SHA-256 · ' + s.sha + "<br>Database SHA-256 · " + data.identity.database_sha256 + "</p>" : ""}</details>
     <p class="note">Agreement is relative to B3.1. Original B3 screening warnings use a different scale. <a href="./#guide">Review the method</a>.</p>`;
-  if ($("seasonal")) setupNormals();
+  if ($("seasonal")) setupTabs(".annual");
   $("copy").onclick = async () => {
     const url = new URL(stationPath(s), document.baseURI).href;
     try {

@@ -205,7 +205,8 @@ function drawAtlas(topology, select) {
   svg.onpointercancel = () => {
     drag = null;
   };
-  return function update(list, pass) {
+  return function update(list, pass, preserveView = false) {
+    tip.hidden = true;
     points = list
       .filter((s) => s.state !== "PI")
       .map((station) => {
@@ -218,6 +219,7 @@ function drawAtlas(topology, select) {
           x,
           y,
           grade: info.grade,
+          color: info.color,
           label:
             info.label ||
             station.name +
@@ -230,9 +232,13 @@ function drawAtlas(topology, select) {
         };
       });
     group.innerHTML = points
-      .map((p) => `<circle cx="${p.x}" cy="${p.y}" class="g${p.grade}"/>`)
+      .map(
+        (p) =>
+          `<circle cx="${p.x}" cy="${p.y}" ${p.color ? `class="precip" style="--color:${p.color}"` : `class="g${p.grade}"`}/>`,
+      )
       .join("");
-    magnify(1);
+    if (preserveView) view();
+    else magnify(1);
     return points.length;
   };
 }
