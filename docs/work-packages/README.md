@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-research-integration](20261225-research-integration/package.md) | EXECUTED-COMPLETE — Verify the combined station, stochastic, policy and GHCN changes. |
 | [20261225-us-2027-dew-point](20261225-us-2027-dew-point/package.md) | EXECUTED-COMPLETE — Compare dew point with 41 NOAA sites and apply 75% PRISM and 25% gridMET in 2027.b6.7. |
 | [20261225-us-2027-single-source](20261225-us-2027-single-source/package.md) | EXECUTED-COMPLETE — Use full native series, blend dew points and distinguish single-source estimates in 2027.b6.6. |
 | [20261225-us-2027-elevations](20261225-us-2027-elevations/package.md) | EXECUTED-COMPLETE — Recalculate normals and agreement for 79 reviewed stations in 2027.b6.5. |
@@ -66,7 +67,7 @@ Start from [templates/package.md](templates/package.md).
 | [20260709-par-monthlies-port](20260709-par-monthlies-port/package.md) | SCAFFOLDED |
 | [20260710-q1-quality-report](20260710-q1-quality-report/package.md) | EXECUTED-COMPLETE |
 | [20260710-q2-station-db](20260710-q2-station-db/package.md) | EXECUTED-COMPLETE |
-| [20261224-ghcn-headers](20261224-ghcn-headers/package.md) | EXECUTED-HOLD-PUBLICATION — 43 GHCN names corrected and verified offline. |
+| [20261224-ghcn-headers](20261224-ghcn-headers/package.md) | EXECUTED-COMPLETE — Correct 43 GHCN names and verify the published 2026.12 data by anonymous sync. |
 | [20260710-q3-qc-filter-dissection](20260710-q3-qc-filter-dissection/package.md) | EXECUTED-COMPLETE |
 | [20260710-q4-fast-batch-adjudication](20260710-q4-fast-batch-adjudication/package.md) | EXECUTED-COMPLETE |
 | [20260710-changelog-history-doc](20260710-changelog-history-doc/package.md) | EXECUTED-COMPLETE |

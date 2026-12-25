@@ -12,7 +12,8 @@ entry. Preserve every source name and all climate parameter bytes.
 - [x] 2026-12-24 10:02 UTC. Matched independent builds and synced offline.
 - [x] 2026-12-24 10:04 UTC. Verified all 12,704 entries and paired 43 runs.
 - [x] 2026-12-24 10:05 UTC. Formatting, Clippy and the full Rust suite passed.
-- [ ] Publish only when the operator lifts the hold.
+- [x] 2026-12-25. Operator approved data publication. Merged the source,
+  added the archive to station-db-2026.07 and verified anonymous sync.
 
 ## Surprises & Discoveries
 
@@ -29,7 +30,8 @@ origin/master and cligen-rs data/ghcn-2026.12 from origin/main.
 
 The revised export passed the complete five-collection conversion gate.
 The silent overflow now fails tests at production and consumption boundaries.
-Public integration remains on hold. The K10 worktree is independent.
+The published payload matches the qualified archive byte for byte.
+The K10 worktree is independent.
 
 ## Context and Orientation
 
@@ -76,3 +78,5 @@ Use Python with SQLite, GNU tar, gzip, Cargo and the existing stations sync
 Revision 1 records the operator hold and fixes the acceptance criteria.
 
 Revision 2 records the local gates and the outstanding public sync.
+
+Revision 3 records the authorized data-only upload and public sync.

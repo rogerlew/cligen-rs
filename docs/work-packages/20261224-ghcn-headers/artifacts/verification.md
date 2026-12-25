@@ -93,3 +93,32 @@ compared model bits through a JSON round trip, retained 120 negative
 zeros and reported aggregate SHA-256
 `b22cacbaa71e7c596c394c1f4a4b732bc3a315179ab21c87076983218f430c88`.
 No production functions changed.
+
+## 25 December 2026 · public data verification
+
+At cligen-rs 8075208 the manifest points to
+[asset 941467208](https://api.github.com/repos/rogerlew/cligen-rs/releases/assets/941467208)
+on station-db-2026.07. The producer tests passed at 3a88ee67. Independent
+review confirmed identical GHCN source files on merged master 2b3e9837.
+The original archive, the new rebuild and the published
+payload matched their respective SHA-256 values above.
+
+With a fresh CLIGEN_DATA_DIR and both GH_TOKEN and GITHUB_TOKEN unset,
+run `cligen stations sync ghcn-intl`, then repeat the nearest query and
+verify.py command above. The downloaded tree matched the offline
+2026.12 tree. The nearest query found ASN00026058.par at 0 km. All
+25,414 files passed verification against the July archive and all 43
+paired weather hashes matched weather-sha256.txt.
+
+The Fortran compiler, flags, sources and executable hashes match the
+24 December controlled build above. The linked libm.so.6 SHA-256 was
+`9741a2484ff6349e54c4ad74eae707c59f8e3e8b1cc690154b0100bb04dc0bf4`.
+The integrated Rust debug binary SHA-256 was
+`7daa908aaa4f9b042af8912f6cb125cd5623cb6576bcf55eb6c087f888539ed5`.
+
+The combined five-collection scan converted 18,119 of 18,119 rows,
+including all 12,704 GHCN rows, with 120 negative zeros preserved. Its
+aggregate SHA-256 was
+`da918dffc6a6a06724a80bb1e42c39d8581037ebfe030d3c78906245681821f6`.
+This run includes the us-2015 elevation corrections in 2026.07.1. The
+earlier offline record above used us-2015 2026.07.

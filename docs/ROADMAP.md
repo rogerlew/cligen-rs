@@ -122,7 +122,7 @@ in private review builds only.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage all eight reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all eight station links and project replay. Keep the provisional snapshots opt-in. |
+| **B6 · Hosted publication** | Provision an isolated runner, stage all eight reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all eight station links and project replay. Keep the provisional snapshots opt-in. |
 
 ### Complete coverage and visible quality
 
