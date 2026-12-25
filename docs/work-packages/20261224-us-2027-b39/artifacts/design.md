@@ -55,3 +55,13 @@ blocks improved and no increases above 5% MAE or 10% p95 per endpoint.
 One watershed can support a local diagnostic only. It cannot yield a
 national pass. No tuning, station promotion or threshold changes based
 on any qualifying outcomes. This screen cannot authorize data access.
+
+## Supplemental metadata check
+
+After reading the 30 package headers and before counting overlaps,
+all 30 .info.txt files reported an81 and D2. The [provider's account,
+AN daily](https://www.prism.oregonstate.edu/documents/PRISM_datasets.pdf)
+places the switch to Norm91m predictors in January 2021. Check all
+twelve archived [Norm81m precipitation inventories](https://data.prism.oregonstate.edu/archive/normals/us/1981-2010/800m/ppt/monthly/)
+with the same criteria. Keep these separate from the original M4 check.
+Do not change sampled dates or infer the exact vintage used in any cell.
