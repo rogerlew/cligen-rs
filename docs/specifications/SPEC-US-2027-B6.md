@@ -248,3 +248,31 @@ On the parameter comparison chart, toggle each line from its label.
 Preserve visibility across month and field changes and keep every table
 column. Format numeric monthly parameter cells to two decimal places
 without changing underlying values, agreement references or grades.
+
+### B3.11 · Station selection
+
+For both B3.8 windows replace the selection letter and promotion filters
+with coverage (all 144 estimated, mixed, historical only or unresolved)
+and B1 location warnings. Count estimated, comparable, single-grid and
+retained parameter-months separately. Show the location offset and
+terrain context. No station ranking. Preserve the original grade evidence
+in an explicitly historical notebook section, including old cell codes.
+
+Compare all available grid estimates on common support for the selected
+field, even comparison-only products. Use the B3 terrain correction on
+mean temperatures. Compare the full-window maximum minus minimum to
+0.5, 1 and 2 times the field scale in SPEC-US-2027-B3, inclusive at the
+upper bound. Label N narrow, M moderate, W wide, V very wide. Single
+source S has no comparison. Retained E and unresolved U take precedence.
+The descriptive bands do not establish accuracy, independence, suitability
+or a calibrated probability. No percentile quotas. Do not include time,
+terrain adjustment magnitude, location flags or fit errors in the bands.
+
+Show matched years, grid count and signed later minus earlier 15-year
+change independently. Preserve unavailable halves. Public builds may
+carry categorical spread, change direction and coverage counts only.
+Private review may include numerical spread and signed change. Keep
+daily data, point records and errors out. Copy B3.8 references with
+the existing station/field/month/version prefix and an explicit
+spread- suffix code. Preserve A–F references in the archive. Leave
+prior experimental routes, release data and generator behavior intact.

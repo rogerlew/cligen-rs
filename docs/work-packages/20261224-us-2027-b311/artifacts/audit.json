@@ -1,0 +1,124 @@
+{
+  "baseline": {
+    "counts": {
+      "E": 7286,
+      "M": 93225,
+      "N": 109142,
+      "S": 35124,
+      "V": 48986,
+      "W": 91149
+    },
+    "missing_halves": 55
+  },
+  "current": {
+    "counts": {
+      "E": 7286,
+      "M": 95193,
+      "N": 123750,
+      "S": 35124,
+      "V": 36414,
+      "W": 87145
+    },
+    "legacy": {
+      "October high": {
+        "F": 565,
+        "shift_only": 437
+      },
+      "all": {
+        "F": 37722,
+        "shift_only": 18537
+      },
+      "multiple": {
+        "F": 32986,
+        "shift_only": 13801
+      }
+    },
+    "missing_halves": 70,
+    "sensitivity": {
+      "dew": {
+        "comparisons": 0,
+        "over_half": 0,
+        "over_one": 0,
+        "over_two": 0,
+        "scale": 1
+      },
+      "p_mean": {
+        "comparisons": 30758,
+        "over_half": 28057,
+        "over_one": 20786,
+        "over_two": 8376,
+        "scale": 1.5
+      },
+      "p_sd": {
+        "comparisons": 30758,
+        "over_half": 17510,
+        "over_one": 7173,
+        "over_two": 1094,
+        "scale": 2
+      },
+      "p_skew": {
+        "comparisons": 30758,
+        "over_half": 22874,
+        "over_one": 12486,
+        "over_two": 3117,
+        "scale": 0.75
+      },
+      "sdmax": {
+        "comparisons": 31452,
+        "over_half": 6972,
+        "over_one": 375,
+        "over_two": 2,
+        "scale": 1
+      },
+      "sdmin": {
+        "comparisons": 31452,
+        "over_half": 4890,
+        "over_one": 399,
+        "over_two": 11,
+        "scale": 1
+      },
+      "solar": {
+        "comparisons": 31452,
+        "over_half": 27810,
+        "over_one": 18074,
+        "over_two": 7111,
+        "scale": 1.5
+      },
+      "solar_sd": {
+        "comparisons": 31452,
+        "over_half": 29931,
+        "over_one": 22851,
+        "over_two": 4652,
+        "scale": 1
+      },
+      "tmax": {
+        "comparisons": 31452,
+        "over_half": 13574,
+        "over_one": 3030,
+        "over_two": 376,
+        "scale": 1
+      },
+      "tmin": {
+        "comparisons": 31452,
+        "over_half": 15397,
+        "over_one": 5186,
+        "over_two": 907,
+        "scale": 1
+      },
+      "wd": {
+        "comparisons": 30758,
+        "over_half": 23628,
+        "over_one": 11761,
+        "over_two": 2387,
+        "scale": 0.05
+      },
+      "ww": {
+        "comparisons": 30758,
+        "over_half": 28109,
+        "over_one": 21438,
+        "over_two": 8381,
+        "scale": 0.05
+      }
+    }
+  }
+}
