@@ -1,0 +1,12 @@
+{
+  "by_month": {
+    "estimate": 30758,
+    "retain": 1318,
+    "unresolved": 1104
+  },
+  "grid_reads.json": "f7ce11d1f5111a8ee68394b71ccc49fd7aa706d44d1b49f810a11c559a7620df",
+  "odds_wd": 1.0288614116006884,
+  "odds_ww": 0.9096949346317971,
+  "rain.parquet": "50b4057283b4bfa4326735c83d225f272b0f41c0cb4bbfe04ca27fb9f6293001",
+  "training_blocks": 42
+}

@@ -1,0 +1,46 @@
+{
+  "2027.b6.2": {
+    "archive": "7c7258db6bb5c85463ca360caa194e155fd5a710e7e4998999a6bbb8c7d57e88",
+    "binary": "9dbe725b74f69000608e58f602e034673af1acd9c99e95097d27f0d79599b719",
+    "collection": "us-2027",
+    "database": "dac5cf55ec6e71882a6f34b9fb15c7eefebca3fb1b823cb8929d9f94dd6fa10c",
+    "document_schema": 1,
+    "excluded": 92,
+    "manifest": "835db1e513815a273ef9ae74b2762dc1dd6f9300a1ecb386267bb484dc80542c",
+    "max_roundtrip_error": {
+      "dew": 0.0002785576714394722,
+      "p_mean": 0.0012700599730823825,
+      "p_sd": 0.001270541975012307,
+      "p_skew": 0.00029436437207941424,
+      "sdmax": 0.000277882553322506,
+      "sdmin": 0.0002778884324419195,
+      "solar": 0.00021010254792486194,
+      "solar_sd": 0.00020943822728991535,
+      "tmax": 0.0027742017196530355,
+      "tmin": 0.002746871134881701,
+      "wd": 5.000847391778418e-05,
+      "ww": 5.002278218579903e-05
+    },
+    "par_format": "cligen_par_5_32_3",
+    "provisional": true,
+    "recipe": {
+      "by_month": {
+        "estimate": 30758,
+        "retain": 1318,
+        "unresolved": 1104
+      },
+      "grid_reads.json": "f7ce11d1f5111a8ee68394b71ccc49fd7aa706d44d1b49f810a11c559a7620df",
+      "odds_wd": 1.0288614116006884,
+      "odds_ww": 0.9096949346317971,
+      "rain.parquet": "50b4057283b4bfa4326735c83d225f272b0f41c0cb4bbfe04ca27fb9f6293001",
+      "training_blocks": 42
+    },
+    "reconciliation": "B3.8",
+    "revision": 3,
+    "source_manifest": "1a1b11ea8330158811c3b61ec670d46b9c52af17b5bc7042f791539449c91e70",
+    "sources": "98db7e7ee0942e307cfde062950694e1a34209ed6d987bfb339801da3e875e66",
+    "stations": 2673,
+    "updated": 377626,
+    "version": "2027.b6.2"
+  }
+}

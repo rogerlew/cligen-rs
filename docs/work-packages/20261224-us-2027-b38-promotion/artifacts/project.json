@@ -1,0 +1,17 @@
+{
+  "2027.b4.1": {
+    "cli": "60f7130fd20dc96dc7504865d73f0259bf66ae5eff7ac0d66d7d7cba34775e60",
+    "link": "stations/?collection=us-2027&version=2027.b4.1&station=id106388.par",
+    "project": "5bc192086f81fc6d6aa619a133ba7d45cd9621abde3cb1dd03b109af4b17acea"
+  },
+  "2027.b6.1": {
+    "cli": "8e157f3b34d80732e70ead86f376dd0883e8fb04f7c94a0abbb9a7062afd1ac2",
+    "link": "stations/?collection=us-2027&version=2027.b6.1&station=id106388.par",
+    "project": "99bcec5a74fec7b178c5b11756149fc5eddc66c58c4fd47535f814d5ff1b2459"
+  },
+  "2027.b6.2": {
+    "cli": "147ded67f6f86c9f778e13601e2cba206253e32ccf77e60d98158240c9776740",
+    "link": "stations/?collection=us-2027&version=2027.b6.2&station=id106388.par",
+    "project": "0bdbdd4540bf49ef42aa9f247ec87f63e92abcc8fc562fb3cbfc448eae5df6c2"
+  }
+}

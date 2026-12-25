@@ -13,6 +13,8 @@ from urllib.parse import urlencode
 ROOT = Path(__file__).resolve().parents[2]
 A = ROOT / "docs/work-packages/20261224-us-2027-b5a-b6/artifacts"
 RELEASES = json.loads((A / "releases.json").read_bytes())
+PROMOTION = A.parents[1] / "20261224-us-2027-b38-promotion/artifacts"
+RELEASES.update(json.loads((PROMOTION / "releases.json").read_bytes()))
 BINARY = ROOT / "target/release/cligen"
 
 
