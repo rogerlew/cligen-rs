@@ -362,6 +362,41 @@ def cell_codes(page, mobile, path):
     )
 
 
+def annual_overlay(page, review):
+    assert page.get_attribute("#agreementTab", "aria-selected") == "true"
+    page.select_option("#state", "AZ")
+    page.click("#next")
+    before = page.inner_text("#rows")
+    page.click("#plus")
+    zoom = page.get_attribute("#atlas", "viewBox")
+    page.press("#agreementTab", "ArrowRight")
+    assert page.get_attribute("#precipTab", "aria-selected") == "true"
+    assert page.input_value("#state") == "AZ"
+    assert page.inner_text("#page").startswith("Page 2 ")
+    assert page.get_attribute("#atlas", "viewBox") == zoom
+    assert "mm" in page.inner_text("#rows")
+    assert page.locator(".rain-scale > span").count() == 19
+    assert page.evaluate("""() => precipColor(null) === noRainData &&
+        prismScale.every(([lo, color], i) => precipColor(lo * 25.4) === color &&
+          (!i || precipColor(lo * 25.4 - 0.00001) === prismScale[i-1][1]))""")
+    page.press("#precipTab", "ArrowLeft")
+    assert page.inner_text("#rows") == before
+    assert page.get_attribute("#atlas", "viewBox") == zoom
+    page.click("#clear")
+    page.click("#precipTab")
+    assert page.locator("#dots circle.precip").count() == 2757
+    audit(page, "precipitation overlay")
+    page.fill("#search", "nv267192.par")
+    assert ("206.5 mm H" if review else "No annual total") in page.inner_text("#rows")
+    assert page.locator("#dots circle").evaluate("c=>getComputedStyle(c).fill") == (
+        "rgb(230, 92, 0)" if review else "rgb(120, 133, 139)"
+    )
+    page.fill("#search", "ak500657.par")
+    assert "No annual total" in page.inner_text("#rows")
+    page.click("#clear")
+    page.click("#agreementTab")
+
+
 def exercise(page, base, mobile, full, path):
     page.goto(base)
     page.wait_for_selector("#dots circle")
@@ -369,6 +404,7 @@ def exercise(page, base, mobile, full, path):
     audit(page, "map")
     assert page.locator(".model-tabs [aria-current]").inner_text() == "B3.8 · 1996–2025"
     assert "Updated 30-year normals" in page.locator(".eyebrow").text_content()
+    annual_overlay(page, (path / "comparisons").exists())
     page.fill("#search", "az027716.par")
     assert page.inner_text(".row .badge") == "B"
     assert page.locator("#dots circle.gB").count() == 1
@@ -397,6 +433,11 @@ def exercise(page, base, mobile, full, path):
     page.click(".back")
     page.wait_for_selector("#dots circle")
     assert page.url == base + "#baseline"
+    page.click("#precipTab")
+    page.fill("#search", "id106388.par")
+    assert "584 mm" in page.inner_text("#rows")
+    page.click("#clear")
+    page.click("#agreementTab")
     page.select_option("#change", "promoted")
     assert page.locator("#results").inner_text() == "47 results"
     page.click("#clear")

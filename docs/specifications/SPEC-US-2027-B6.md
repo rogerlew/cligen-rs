@@ -267,3 +267,14 @@ Keep its E grade and distinguish it from all new estimates. Leave missing
 source values blank. With twelve displayed values, the review can show
 an annual station-file indicator labeled with the historical contribution.
 A period normal still requires twelve estimates.
+
+### Annual precipitation overlay
+
+In each B3.8 index map header, offer Station agreement (default)
+and Annual precipitation. Retain filters, pagination, zoom and
+station links across tab changes. Use the same twelve monthly values
+as the station summary. Include known retained months only in private
+review and disclose their use. Keep unavailable totals distinct from
+zero. Apply FSWEPP2's PRISM precipitation colors and inclusive lower
+limits in inches to unrounded totals using 25.4 mm per inch. Provide
+a discrete colorbar and readable values in millimeters.
