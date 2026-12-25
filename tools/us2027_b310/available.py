@@ -1,7 +1,7 @@
 """Extend the reviewed snapshot over the available native precipitation grids."""
 
+import argparse
 import json
-import sys
 from pathlib import Path
 
 import model as m
@@ -67,7 +67,16 @@ def ranges(values):
     return count, np.where(count >= 2, high - low, np.nan)
 
 
-def station(values, days, counts, delta):
+def select_dew(ids, contributors):
+    """Limit agreement to the chosen inputs, leaving the raw chart data intact."""
+    if len(ids) > 1 and 2 in ids:
+        contributors[ids.index(2)] = np.nan
+    if 0 in ids and 1 in ids:
+        return 0.75 * contributors[ids.index(0)] + 0.25 * contributors[ids.index(1)]
+    return contributors[0]
+
+
+def station(values, days, counts, delta, paired_dew=False):
     ids = np.flatnonzero(np.isfinite(delta)).tolist()
     if not ids:
         return None
@@ -84,6 +93,8 @@ def station(values, days, counts, delta):
     fallback = ~np.isfinite(primary).any(0)
     if 1 in ids:
         adjusted[ids.index(1), 3, ~fallback] = np.nan
+    if paired_dew:
+        candidate[-1] = select_dew(ids, adjusted[:, -1])
     direct, spread = ranges(adjusted)
     spread[5:7] = np.maximum(spread[5:7], np.abs(terrain))
     score = spread / np.array([m.SCALE[k] for k in m.RECORD])[:, None]
@@ -106,7 +117,7 @@ def station(values, days, counts, delta):
     return candidate, direct, score, native, sparse
 
 
-def run(parent, out):
+def run(parent, out, paired_dew=False):
     assert m.preflight() == json.loads((m.PROOF / "preflight.json").read_bytes())
     assert out.resolve().is_relative_to(m.STORE) and __debug__
     science = out / "science"
@@ -147,7 +158,7 @@ def run(parent, out):
             continue
         site = loc.get(key, snap.stations[key])
         inputs = {k: x[i] for k, x in arrays.items()}
-        data = station(**inputs)
+        data = station(**inputs, paired_dew=paired_dew)
         chart = inputs["values"].copy()
         if data is not None:
             candidate, n, score, native[i], sparse = data
@@ -190,6 +201,11 @@ def run(parent, out):
     frame.to_parquet(science / "parameters.parquet", index=False, compression="zstd")
     np.save(science / "native.npy", native)
     save_json(science / "support.json", support)
+    if paired_dew:
+        save_json(
+            science / "dew.json",
+            {"prism": 0.75, "gridmet_sph": 0.25, "fallback": "daymet_vp"},
+        )
     save_json(science / "available.json", evidence)
     save_json(
         science / "grid_reads.json",
@@ -205,4 +221,8 @@ def run(parent, out):
 
 
 if __name__ == "__main__":
-    run(*map(Path, sys.argv[1:]))
+    cli = argparse.ArgumentParser()
+    cli.add_argument("parent", type=Path)
+    cli.add_argument("out", type=Path)
+    cli.add_argument("--paired-dew", action="store_true")
+    run(**vars(cli.parse_args()))

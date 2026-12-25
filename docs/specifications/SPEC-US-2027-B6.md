@@ -382,3 +382,19 @@ pressure at grid elevation. Keep RH as a diagnostic. Convert before
 averaging as specified in the [method](../work-packages/20261225-us-2027-single-source/artifacts/dew.md).
 Apply the [single-source rule](SPEC-US-2027-AGREEMENT.md#single-source-disposition-from-2027b66)
 to all measures. Keep the historical screen flags separate from agreement.
+
+### Dew-point selection · 2027.b6.7
+
+For the 1996–2025 mean dew point use 75% PRISM and 25% gridMET specific
+humidity when both are available. Use either alone with its full weight.
+Only use Daymet vapor pressure if neither is present. Keep the same
+daily conversion and complete native month rules. Compare the contributing
+sources before weighting. Exclude S from both station counts. Preserve
+historical and unresolved dispositions, all other fields and earlier routes.
+
+Investigation 09 at dewpoint.html compares Daymet to both grids at
+2,617 common stations and the two selected estimators and their blend
+to NOAA at the 41 original development sites. Show the paired scatter
+distributions, windows, counts, signs and error magnitudes. Use anonymous
+binned counts and aggregate summaries. Keep individual observations,
+identities, residuals and exact paired values out of the published data.

@@ -1,0 +1,53 @@
+{
+  "2027.b6.7": {
+    "archive": "fa921d2dc6073f45c74d1cacc369acc39800557f79537bdbd215f11dc5c83a71",
+    "binary": "9dbe725b74f69000608e58f602e034673af1acd9c99e95097d27f0d79599b719",
+    "collection": "us-2027",
+    "database": "28b6e556333a1ba83caff17d282063ba55399bcdb650afefc0772d30a6829eeb",
+    "document_schema": 1,
+    "excluded": 92,
+    "manifest": "2d6d85875c568e041f5d672ebcca521d62e4268a5c0d787270636a6c22f026f4",
+    "max_roundtrip_error": {
+      "dew": 0.0025051610836470672,
+      "p_mean": 0.0012702458683175877,
+      "p_sd": 0.0012699300267602354,
+      "p_skew": 0.00045505038813331566,
+      "sdmax": 0.00027789124837074297,
+      "sdmin": 0.0002778838486090507,
+      "solar": 0.00021037765897702343,
+      "solar_sd": 0.00020942874243257137,
+      "tmax": 0.00277142368811667,
+      "tmin": 0.002704867674491851,
+      "wd": 5.000414080341686e-05,
+      "ww": 5.000800479465495e-05
+    },
+    "normal_period": "1996-2025",
+    "par_format": "cligen_par_5_32_3",
+    "provisional": true,
+    "recipe": {
+      "availability_sha256": "4304d81784d974c5436e5de98c3b586e619bbb53317079299bb638a031b90550",
+      "dew_point": {
+        "fallback": "daymet_vp",
+        "gridmet_sph": 0.25,
+        "prism": 0.75
+      },
+      "fit_period": "1991-2020",
+      "grid_reads": "898bb52845f6f145556665ed039debec65e6da8aec19a66e43223488ceb88480",
+      "odds_wd": 1.0288614116006884,
+      "odds_ww": 0.9096949346317971,
+      "parameters": "3f1ed0ad10b108677063d418d66891f9e5aae9211e8d441f93b87deb6a4b4aec",
+      "precipitation_support": "available_grids",
+      "series": "1996-2025_native_full",
+      "station_revision": "us-2015@2026.07.1",
+      "support_sha256": "c5e67ce728d17d36f40fb07e67c15c89990c050af04b8f19839b64e607ff03aa",
+      "training_blocks": 42
+    },
+    "reconciliation": "B3.8",
+    "revision": 8,
+    "source_manifest": "fef3ada481d6b736f26429b4f3641f1295c6e5f931de9a691fbda07da7478960",
+    "sources": "98db7e7ee0942e307cfde062950694e1a34209ed6d987bfb339801da3e875e66",
+    "stations": 2673,
+    "updated": 384753,
+    "version": "2027.b6.7"
+  }
+}

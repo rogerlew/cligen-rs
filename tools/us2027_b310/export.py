@@ -23,8 +23,12 @@ def run(science, out):
     reviewed = json.loads(locations.read_bytes()) if locations.exists() else {}
     available = science / "available.json"
     extended = available.exists()
+    dew = science / "dew.json"
+    paired = dew.exists()
     version = (
-        "2027.b6.6"
+        "2027.b6.7"
+        if paired
+        else "2027.b6.6"
         if extended
         else "2027.b6.5"
         if reviewed
@@ -85,10 +89,20 @@ def run(science, out):
             dew_point="prism_gridmet_sph_daymet_vp_family",
             availability_sha256=sha(available),
         )
+    if paired:
+        recipe["dew_point"] = json.loads(dew.read_bytes())
     identity = {
         "collection": "us-2027",
         "version": version,
-        "revision": 7 if extended else 6 if reviewed else 5 if positive else 4,
+        "revision": 8
+        if paired
+        else 7
+        if extended
+        else 6
+        if reviewed
+        else 5
+        if positive
+        else 4,
         "reconciliation": "B3.8",
         "normal_period": "1996-2025",
         "recipe": recipe,

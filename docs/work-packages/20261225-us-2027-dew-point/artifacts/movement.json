@@ -1,0 +1,172 @@
+{
+  "denominator_changes": 1,
+  "dew": {
+    "grades": {
+      "B to S": 1,
+      "C to S": 3,
+      "D to S": 3,
+      "E to E": 12,
+      "F to S": 5,
+      "S to S": 612,
+      "U to U": 1104,
+      "promoted": 17688,
+      "same": 13752
+    },
+    "mean_discrepancy_in_measure_units": [
+      2.04927,
+      0.754596
+    ],
+    "paired_scores": 31440
+  },
+  "p_mean": {
+    "grades": {
+      "E to E": 15,
+      "S to S": 619,
+      "U to U": 1104,
+      "same": 31442
+    },
+    "mean_discrepancy_in_measure_units": [
+      2.36582,
+      2.36582
+    ],
+    "paired_scores": 31442
+  },
+  "p_sd": {
+    "grades": {
+      "E to E": 15,
+      "S to S": 619,
+      "U to U": 1104,
+      "same": 31442
+    },
+    "mean_discrepancy_in_measure_units": [
+      1.465273,
+      1.465273
+    ],
+    "paired_scores": 31442
+  },
+  "p_skew": {
+    "grades": {
+      "- to -": 8,
+      "E to E": 15,
+      "S to S": 623,
+      "U to U": 1104,
+      "same": 31430
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.791227,
+      0.791227
+    ],
+    "paired_scores": 31430
+  },
+  "sdmax": {
+    "grades": {
+      "E to E": 12,
+      "S to S": 612,
+      "U to U": 1104,
+      "same": 31452
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.375409,
+      0.375409
+    ],
+    "paired_scores": 31452
+  },
+  "sdmin": {
+    "grades": {
+      "E to E": 12,
+      "S to S": 612,
+      "U to U": 1104,
+      "same": 31452
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.331237,
+      0.331237
+    ],
+    "paired_scores": 31452
+  },
+  "solar": {
+    "grades": {
+      "E to E": 12,
+      "S to S": 612,
+      "U to U": 1104,
+      "same": 31452
+    },
+    "mean_discrepancy_in_measure_units": [
+      2.124316,
+      2.124316
+    ],
+    "paired_scores": 31452
+  },
+  "solar_sd": {
+    "grades": {
+      "E to E": 12,
+      "S to S": 612,
+      "U to U": 1104,
+      "same": 31452
+    },
+    "mean_discrepancy_in_measure_units": [
+      1.37904,
+      1.37904
+    ],
+    "paired_scores": 31452
+  },
+  "station": {
+    "E to E": 1,
+    "S to S": 51,
+    "U to U": 92,
+    "promoted": 825,
+    "same": 1796
+  },
+  "tmax": {
+    "grades": {
+      "E to E": 12,
+      "S to S": 612,
+      "U to U": 1104,
+      "same": 31452
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.542883,
+      0.542883
+    ],
+    "paired_scores": 31452
+  },
+  "tmin": {
+    "grades": {
+      "E to E": 12,
+      "S to S": 612,
+      "U to U": 1104,
+      "same": 31452
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.639186,
+      0.639186
+    ],
+    "paired_scores": 31452
+  },
+  "wd": {
+    "grades": {
+      "E to E": 15,
+      "S to S": 612,
+      "U to U": 1104,
+      "same": 31449
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.048236,
+      0.048236
+    ],
+    "paired_scores": 31449
+  },
+  "ww": {
+    "grades": {
+      "E to E": 15,
+      "S to S": 663,
+      "U to U": 1104,
+      "same": 31398
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.037001,
+      0.037001
+    ],
+    "paired_scores": 31398
+  }
+}

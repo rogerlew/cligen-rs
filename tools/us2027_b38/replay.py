@@ -44,7 +44,8 @@ def run(packages, out):
     assert results["2027.b6.3"]["cli"] == results["2027.b6.4"]["cli"]
     assert results["2027.b6.4"]["cli"] == results["2027.b6.5"]["cli"]
     assert results["2027.b6.5"]["cli"] != results["2027.b6.6"]["cli"]
-    assert len({r["cli"] for r in results.values()}) == 5
+    assert results["2027.b6.6"]["cli"] != results["2027.b6.7"]["cli"]
+    assert len({r["cli"] for r in results.values()}) == 6
     for station in ("ca048351.par", "ca049035.par", "ca045123.par"):
         outputs = []
         for version in ("2027.b6.3", "2027.b6.4"):

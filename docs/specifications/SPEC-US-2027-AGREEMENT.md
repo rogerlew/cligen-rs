@@ -110,3 +110,10 @@ estimates. Mixed stations use comparable slots only. Keep E for retained
 historical values and U only for unresolved identity or location. S is
 a coverage change in a comparison with an earlier grade. Preserve earlier
 published grades, the fixed B3.1 reference and station boundaries.
+
+### Dew point from 2027.b6.7
+
+The two contributing sources are PRISM and gridMET. Use their absolute
+difference on the existing scale. A single contributing source, including
+a Daymet fallback, receives S. A displayed comparison line alone does not
+make a source eligible. Keep all other fields and thresholds unchanged.

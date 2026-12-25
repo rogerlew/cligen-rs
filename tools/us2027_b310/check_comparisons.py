@@ -41,10 +41,11 @@ def check(site, science):
             s["key"] for s, keep in zip(stations, selected, strict=True) if keep
         ] == names
         expected = np.load(native / "native.npy")[selected]
+        chart_version = "2027.b6.6" if version == "2027.b6.7" else version
         charts = np.array(
             [
                 [
-                    r.get(version, r.get("2027.b6.4", r["2027.b6.3"]))[source]
+                    r.get(chart_version, r.get("2027.b6.4", r["2027.b6.3"]))[source]
                     for source in model.SOURCES
                 ]
                 for r in rows
@@ -59,7 +60,7 @@ def check(site, science):
             ]
         )
         expected_mask = masks.copy()
-        if version in ("2027.b6.4", "2027.b6.5", "2027.b6.6"):
+        if chart_version in ("2027.b6.4", "2027.b6.5", "2027.b6.6"):
             for i, station in enumerate(s for s in stations if "comparison" in s):
                 for key, entry in station[window].get("sparse", {}).items():
                     if "direct" in entry:

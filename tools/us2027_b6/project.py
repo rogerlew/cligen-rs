@@ -23,6 +23,8 @@ LOCATIONS = A.parents[1] / "20261225-us-2027-elevations/artifacts"
 RELEASES.update(json.loads((LOCATIONS / "releases.json").read_bytes()))
 NATIVE = A.parents[1] / "20261225-us-2027-single-source/artifacts"
 RELEASES.update(json.loads((NATIVE / "releases.json").read_bytes()))
+DEW = A.parents[1] / "20261225-us-2027-dew-point/artifacts"
+RELEASES.update(json.loads((DEW / "releases.json").read_bytes()))
 BINARY = ROOT / "target/release/cligen"
 
 
