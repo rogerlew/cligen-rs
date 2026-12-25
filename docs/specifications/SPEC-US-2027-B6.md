@@ -322,3 +322,16 @@ the positive-event rule. Show a dash in the table and selected value,
 break the historical line and exclude those values from the scale.
 Keep historical values where B3.8 still uses them. Preserve the other
 comparisons, earlier versions and source data.
+
+### Reviewed station locations · 2027.b6.5
+
+Use the US 2015 revision 2026.07.1 header and catalog for the 79 reviewed
+records. Sample terrain at the stored coordinate. Recompute the existing
+100 m elevation check, retaining warnings for large residuals. Recheck
+the 1 km offset against the inventory and each linked historical position.
+Use fresh native grid cells for all 65 moves and recompute terrain
+adjustments at every reviewed site. Keep the 1996–2025 rules, source
+weights, positive-event support, grade thresholds and station keys fixed.
+The other 2,686 records retain their grade inputs. The prior five releases
+must still resolve with their own locations, comparisons and downloads.
+The current period comparison includes these location changes.

@@ -73,8 +73,8 @@ def frames(science, receipt=A):
         yield df
 
 
-def transport(folder, par, slots, site, loss):
-    raw = verified(SOURCE, "us/" + par, site["par_sha256"])
+def transport(folder, par, slots, site, loss, *, source=SOURCE):
+    raw = verified(source, "us/" + par, site["par_sha256"])
     data, changes = render(raw, slots)
     (folder / par).write_bytes(data)
     doc = par[:-4] + ".station.json"

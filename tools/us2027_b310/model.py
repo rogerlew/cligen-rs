@@ -159,6 +159,12 @@ def station(i):
     assert point is None
     if updated:
         shift_window(grids, extensions, i)
+    slots, native = calculate(site, raw, grids, delta)
+    return par, reads, slots, native
+
+
+def calculate(site, raw, grids, delta):
+    par = site["par"]
     unresolved = bool(catalog.unresolved(site))
     hist = legacy(raw)
     slots = []
@@ -228,7 +234,7 @@ def station(i):
             data, _ = render(raw, slots)
             assert digest(data) == baseline[par]["par"], par
         slots = []
-    return par, reads, slots, native
+    return slots, native
 
 
 def run(task, out):

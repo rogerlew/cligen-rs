@@ -19,6 +19,8 @@ UPDATED = A.parents[1] / "20261224-us-2027-b310/artifacts"
 RELEASES.update(json.loads((UPDATED / "releases.json").read_bytes()))
 POSITIVE = A.parents[1] / "20261225-us-2027-positive-events/artifacts"
 RELEASES.update(json.loads((POSITIVE / "releases.json").read_bytes()))
+LOCATIONS = A.parents[1] / "20261225-us-2027-elevations/artifacts"
+RELEASES.update(json.loads((LOCATIONS / "releases.json").read_bytes()))
 BINARY = ROOT / "target/release/cligen"
 
 

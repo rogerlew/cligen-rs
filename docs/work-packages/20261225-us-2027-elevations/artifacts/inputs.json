@@ -1,0 +1,53 @@
+{
+  "B12-1": "1a1b11ea8330158811c3b61ec670d46b9c52af17b5bc7042f791539449c91e70",
+  "daymet": {
+    "input_manifest": "f4391d7e8705d09880641e90619c2278ee90104880ea717b3d083315d8617f89",
+    "inputs": 2772,
+    "inversions": 0,
+    "sha256": "73301ca2df5c4bc34ada79d5c8e6cef8b25fc6db05f871e05bca6e7cfbcdb897",
+    "sites": 2752,
+    "source": "daymet",
+    "valid_days": {
+      "high": 5022400,
+      "low": 5022400,
+      "p": 5022400,
+      "solar": 5016925
+    }
+  },
+  "grid_replacements": "a643f8e9c7f3b907d4c7f109ade76649870e2f0113751d78e48992581b477d68",
+  "gridmet": {
+    "input_manifest": "fbab02bc250c547fc8503991f298939ce283eee39fdab25aec49b783d6f3a662",
+    "inputs": 20,
+    "inversions": 33,
+    "permanent_cutoffs": {
+      "pr_2022.nc": "305",
+      "tmmn_2022.nc": "305",
+      "tmmx_2022.nc": "305"
+    },
+    "sha256": "a326c44dc396e9add25a461102bdae3e0053e93a0b69424c397da72fe14c74f3",
+    "sites": 2701,
+    "source": "gridmet",
+    "valid_days": {
+      "high": 4769933,
+      "low": 4769933,
+      "p": 4769966,
+      "solar": 4932026
+    }
+  },
+  "prism": {
+    "input_manifest": "0662ddcfb0e62c9168ec4ad5ee3e17857c0be06d135977ff0c44c38152b5521a",
+    "inputs": 37,
+    "inversions": 0,
+    "sha256": "a6b870535c597fed99eb69788be31ec60449c63e5c3ac0db1de42d6297794b55",
+    "sites": 2702,
+    "source": "prism",
+    "valid_days": {
+      "high": 4933852,
+      "low": 4933852,
+      "p": 4933852,
+      "solar": 4933852,
+      "td": 4933852
+    }
+  },
+  "reviewed_locations": "579140ff99cbcfbf1ab2dc763aa3e4230b3fc27a2863ec1b948b0c75c8e35e97"
+}

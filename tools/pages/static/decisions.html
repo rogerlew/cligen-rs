@@ -12,7 +12,7 @@
       B3.8 now uses 1996–2025 in the <a href="./">station explorer</a>. Compare
       <a href="regions.html">regional normals</a> or select an earlier snapshot.
       The collection remains provisional.
-      <a href="#d22">See the latest decision</a>.
+      <a href="#d23">See the latest decision</a>.
     </p>
   </div>
   <p>
@@ -480,6 +480,49 @@
       provide little evidence about extreme storms.
       <a href="releases.html#sparse">Read how we handle sparse months</a>
       or <a href="./#archive">open the previous version</a>.
+    </p>
+  </article>
+  <article id="d23">
+    <a href="#d23">23 · 25 December 2026 · Station locations</a>
+    <h2>Check station heights and coordinates against NOAA</h2>
+    <p>
+      All 79 stations with a large elevation discrepancy and a resolved identity
+      had an F. In steep terrain, rounding a coordinate can move the point to
+      another slope. A gauge can also move during its lifetime.
+    </p>
+    <p>
+      For 2027.b6.5 we used NOAA’s station inventory. We updated 68 elevations
+      and 65 coordinate pairs. We sampled the grids again at the new locations
+      and recalculated all 79 stations with the same grading rules.
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.4&amp;station=mn216276.par"
+        >Ottertail, Minnesota</a
+      >
+      moved from F to
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.5&amp;station=mn216276.par"
+        >A</a
+      >.
+    </p>
+    <p>
+      The revised grades are 16 A, 14 B, 15 C, 9 D and 25 F. At 20 sites the
+      terrain at the stored coordinates still differs from the station height by
+      at least 100 m. At the other five, enough monthly estimates disagree to
+      give the station an F.
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.5&amp;station=az021001.par"
+        >Bright Angel, Arizona</a
+      >
+      is one example.
+    </p>
+    <p>
+      An offset warning can remain when a historical gauge position was at least
+      1 km away. That warning alone does not lower the station grade.
+      <a
+        href="https://github.com/rogerlew/cligen-rs/blob/57a9216/docs/work-packages/20261225-us-2015-elevations/artifacts/offset-review.csv"
+        >Review the coordinates and elevations</a
+      >
+      or <a href="./#prior">browse the previous release</a>.
     </p>
   </article>
 </main>
