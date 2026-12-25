@@ -17,6 +17,9 @@ PROMOTION = WORK / "20261224-us-2027-b38-promotion/artifacts"
 
 
 def revisions(folder=A):
+    # Keep the as-released B3.10 evidence intact. Only explorer grades change.
+    if folder == UPDATED:
+        folder = WORK / "20261224-us-2027-period-fix/artifacts"
     with (folder / "revision.csv").open() as f:
         rows = list(csv.DictReader(f))
     summaries = {

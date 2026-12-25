@@ -132,7 +132,8 @@ wet threshold. Retain historical storm and wind fields where necessary.
 Use [agreement v1](specifications/SPEC-US-2027-AGREEMENT.md) for the map
 and the 12-parameter by 12-month station heatmap. C is typical for B3.1.
 Keep its exact station boundaries and all 144 field-month boundaries fixed
-throughout the 2027 series. Never refit the curve to a new version, region
+throughout the 2027 series. The [1996–2025 correction](work-packages/20261224-us-2027-period-fix/package.md)
+excludes the period difference from the score. Never refit the curve to a new version, region
 or map selection. Show E (historical only) and U (unresolved) separately.
 Retain the [original B3 flags](specifications/SPEC-US-2027-B3.md#descriptive-flags),
 reasons, raw and adjusted values and discrepancy measurements for inspection.

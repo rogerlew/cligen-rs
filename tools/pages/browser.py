@@ -79,7 +79,8 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 18
+    assert page.locator("article").count() == 21
+    assert "Seligman" in page.inner_text("#d21")
     audit(page, "decisions")
     page.click("#d09 a[href='balance.html']")
     page.wait_for_selector("#fields tr")
@@ -368,6 +369,15 @@ def exercise(page, base, mobile, full, path):
     audit(page, "map")
     assert page.locator(".model-tabs [aria-current]").inner_text() == "B3.8 · 1996–2025"
     assert "Updated 30-year normals" in page.locator(".eyebrow").text_content()
+    page.fill("#search", "az027716.par")
+    assert page.inner_text(".row .badge") == "B"
+    assert page.locator("#dots circle.gB").count() == 1
+    page.click(".row")
+    page.click('#heat button[data-index="69"]')
+    assert page.input_value("#cellCode") == "az027716.par/tmax/10@2027.b6.3=B"
+    assert "Agreement B → B" in page.inner_text("#cellNote")
+    page.click(".back")
+    page.wait_for_selector("#dots circle")
     page.fill("#search", "id106388.par")
     page.click(".row")
     page.wait_for_selector(".station-normals")

@@ -248,3 +248,12 @@ On the parameter comparison chart, toggle each line from its label.
 Preserve visibility across month and field changes and keep every table
 column. Format numeric monthly parameter cells to two decimal places
 without changing underlying values, agreement references or grades.
+
+### Updated period agreement correction
+
+For the 1996–2025 explorer only, omit the difference between the two
+15-year halves from the discrepancy score. Keep the absolute grid range
+and terrain effect on the existing scale. Use this score in the B3
+screen and monthly letters. Keep the original coverage cautions, fixed
+B3.1 boundaries, D fraction and reference grades. Preserve the as-built
+release and its original grade evidence. Do not change station files.
