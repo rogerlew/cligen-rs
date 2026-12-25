@@ -139,3 +139,40 @@ Distinguish PRISM daily lists from each normal period and location checks
 from proof of independence. Offer paper and USDA coordinates for the
 Riesel comparison. Only publish aggregate counts and the public study
 crosswalk in the site payload. Preserve earlier routes and decisions.
+
+## B3.8 promotion
+
+[Package](../work-packages/20261224-us-2027-b38-promotion/package.md).
+Assign us-2027 snapshot 2027.b6.2, revision 3, reconciliation B3.8.
+Make this the initial explorer selection. Keep 2027.b4.1 and 2027.b6.1
+and all explicit URLs immutable. Allow switching versions for the same
+station. Show all 2,765 dispositions and stage only 2,673 resolved keys.
+Use the existing document adapter, manifest, replay and approval boundary.
+Carry credits forward. No generator, historical database or runtime change.
+
+Apply the [B3.8 estimator](../work-packages/20261224-us-2027-b38/artifacts/design.md)
+at >0 mm using the two odds multipliers fitted on all 42 eligible
+development blocks. Keep ≥1 mm as a separate sensitivity experiment.
+For the B3 local error diagnostic use the original out-of-block
+predictions. Apply the same fixed full-fit multipliers to both halves
+for split discrepancy. Preserve the B3.1 grade scale, location rules,
+spread, masks and all non-precipitation fields. Require all three
+grids and B3 support (≥24 instances, ≥30 wet days and ≥30 pairs for
+each prior state per grid, positive variance). Otherwise retain the
+five historical rain fields together. Preserve U. No substitution of
+Daymet for depth. Use PRISM and Daymet 3:4 weighted by prior-wet counts
+for persistence, B3.1 for onset, SD and skew. Adjust the two odds,
+then divide the 3:1 PRISM and gridMET daily depth by the implied wet
+fraction. Reject invalid probabilities or unsupported rounding.
+
+Compare precipitation, wet days, daily highs and lows by month and year
+in the [nine NOAA climate regions](https://www.epa.gov/system/files/documents/2023-12/epa-454_r-23-007.pdf#page=31).
+Use identical sites with twelve estimated months and support on all three
+grids, equal site weights, Gregorian mean month lengths, native grid
+means and the actual printed station parameters. Use stationary wet
+fraction within month for parameter summaries. Legacy periods vary.
+Do not label differences trends or validation. Include a separate
+descriptive view of the geographically withheld station locations
+where supported. Never use reserved observations or infer calibration.
+Expose only regional aggregates and derived B3.8 normals for estimated
+months. Keep historical station parameters and local errors private.
