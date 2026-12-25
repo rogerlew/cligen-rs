@@ -16,6 +16,65 @@ UPDATED = WORK / "20261224-us-2027-b310/artifacts"
 PROMOTION = WORK / "20261224-us-2027-b38-promotion/artifacts"
 
 
+STUDIES = (
+    (
+        "daymet",
+        "Daymet precipitation",
+        "Where does Daymet differ most from PRISM and gridMET? Map the annual differences and compare monthly estimates in the chart.",
+    ),
+    (
+        "balance",
+        "Monthly totals and wet days",
+        "B3.3 brought monthly totals closer to gauge measurements. Why did the model still predict too many wet days?",
+    ),
+    (
+        "persistence",
+        "Rain after wet and dry days",
+        "Which grids make wet spells last too long? See how the answer changes when a wet day requires at least 1 mm of rain.",
+    ),
+    (
+        "continuation",
+        "Shorter wet spells",
+        "What happens if we leave gridMET out of just one estimate, the chance of rain after a wet day?",
+    ),
+    (
+        "monthly",
+        "Rainfall per wet day",
+        "What changes when we estimate monthly rainfall from PRISM and gridMET, then divide by the number of wet days predicted by B3.5?",
+    ),
+    (
+        "frequency",
+        "How wet spells start",
+        "Can PRISM improve the wet-day count if we keep the same chance of rain continuing?",
+    ),
+    (
+        "joint",
+        "Wet-day counts and spell length",
+        "B3.8 changed both how often wet spells start and how long they last. Compare its estimates with the gauges.",
+    ),
+    (
+        "independence",
+        "Independent gauges",
+        "Could gauges we set aside for testing have helped create the grids? See which stations appeared in PRISM’s records.",
+    ),
+)
+
+
+def study_links(page):
+    links = ['<a href="investigations.html">All investigations</a>']
+    for number, (slug, title, _) in enumerate(STUDIES, 1):
+        label = f"{number:02} · {title}"
+        current = ' aria-current="page"' if slug == page else ""
+        links.append(
+            f'<a href="{slug}.html" aria-label="{label}" title="{label}"{current}>{number:02}</a>'
+        )
+    return (
+        '<div class="study-links" role="navigation" aria-label="Investigations">'
+        + "".join(links)
+        + "</div>"
+    )
+
+
 def revisions(folder=A):
     # Keep the as-released B3.10 evidence intact. Only explorer grades change.
     if folder == UPDATED:
@@ -113,7 +172,7 @@ def notebook(catalog, packages=None):
     files["windows.json"] = (UPDATED / "windows.json").read_bytes()
     files["normals.json"] = (PROMOTION / "normals.json").read_bytes()
     files["changes38.json"] = (PROMOTION / "comparison.json").read_bytes()
-    investigations = {
+    scripts = {
         "regions": "regions",
         "independence": "independence",
         "joint": "balance",
@@ -123,7 +182,7 @@ def notebook(catalog, packages=None):
         "monthly": "monthly",
         "frequency": "frequency",
     }
-    for script in sorted(set(investigations.values())):
+    for script in sorted(set(scripts.values())):
         files[script + ".js"] = (STATIC / (script + ".js")).read_bytes()
     files["SOURCES.md"] = (A / "rights.md").read_bytes()
     releases = (
@@ -158,22 +217,21 @@ def notebook(catalog, packages=None):
         <p>{status}</p><p>SHA-256<br><code>{r["archive"]}</code></p></article>"""
     template = (STATIC / "index.html").read_text()
     header = template[template.index("<header>") : template.index("</header>") + 9]
+    studies = "".join(
+        f'<article><h2><a href="{slug}.html">{number:02} · {title}</a></h2><p>{summary}</p></article>'
+        for number, (slug, title, summary) in enumerate(STUDIES, 1)
+    )
+    study_pages = {slug for slug, _, _ in STUDIES}
     for page, title in [
         ("regions", "Regional climate normals"),
-        ("daymet", "Daymet precipitation"),
-        ("balance", "Monthly precipitation constraint"),
-        ("persistence", "Rain after wet and dry days"),
-        ("continuation", "Changing rain after a wet day"),
-        ("monthly", "Monthly precipitation and wet days"),
-        ("frequency", "Wet-day frequency and persistence"),
-        ("joint", "Wet-day frequency and persistence together"),
-        ("independence", "Independent precipitation evidence"),
+        ("investigations", "Investigations"),
+        *((slug, title) for slug, title, _ in STUDIES),
         ("observations", "Observations and fit errors"),
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
     ]:
         name = page + ".html"
-        active = "daymet.html" if page in investigations and page != "regions" else name
+        active = "investigations.html" if page in study_pages else name
         if page == "observations":
             active = "./#guide"
         current = "page" if active == name else "location"
@@ -217,13 +275,17 @@ def notebook(catalog, packages=None):
             .replace("@DOWNLOADS@", downloads)
             .replace("@ERRORS@", error_rows(json.loads(files["errors.json"])))
         )
+        if page in study_pages:
+            body = body.replace("@STUDY_LINKS@", study_links(page))
+        elif page == "investigations":
+            body = body.replace("@STUDIES@", studies)
         extra = (
             '<link rel="stylesheet" href="daymet.css"><script defer src="map.js"></script><script defer src="daymet.js"></script>'
             if page == "daymet"
             else ""
         )
-        if page in investigations:
-            extra = f'<script defer src="{investigations[page]}.js"></script>'
+        if page in scripts:
+            extra = f'<script defer src="{scripts[page]}.js"></script>'
         if page in ("monthly", "frequency"):
             extra += '<script defer src="balance.js"></script>'
         files[name] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">

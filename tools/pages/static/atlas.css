@@ -1045,6 +1045,32 @@ nav a {
   padding: 38px 0 70px;
   line-height: 1.6;
 }
+.study-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.study-links a {
+  padding: 6px 8px;
+  font-size: 0.95rem;
+}
+.study-links a:first-child {
+  padding-left: 0;
+  margin-right: 8px;
+}
+.study-links a[aria-current] {
+  background: var(--ink);
+  color: white;
+  border-radius: 5px;
+  font-weight: 650;
+  text-decoration: none;
+}
+@media (max-width: 500px) {
+  .study-links a:first-child {
+    flex-basis: 100%;
+  }
+}
 .notebook h1 {
   margin: 6px 0 12px;
 }

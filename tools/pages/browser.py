@@ -32,7 +32,32 @@ def notebook(page, base, path):
     page.select_option("#change", "promoted")
     assert page.locator("#results").inner_text() == "1,393 results"
     audit(page, "revision explorer")
-    page.goto(base + "daymet.html")
+
+    def check_study(number):
+        assert page.url == urls[number - 1]
+        assert (
+            page.locator('header [aria-current="location"]').inner_text()
+            == "Investigations"
+        )
+        links = page.locator(".study-links a")
+        assert links.evaluate_all("items => items.map(a => a.href)") == [
+            base + "investigations.html",
+            *urls,
+        ]
+        assert (
+            page.locator('.study-links [aria-current="page"]').inner_text()
+            == f"{number:02}"
+        )
+
+    page.click('header a[href="investigations.html"]')
+    assert page.url == base + "investigations.html"
+    assert page.locator('header [aria-current="page"]').inner_text() == "Investigations"
+    studies = page.locator("article h2 a")
+    urls = studies.evaluate_all("links => links.map(a => a.href)")
+    assert len(set(urls)) == len(urls) == 8
+    audit(page, "investigations")
+    studies.first.press("Enter")
+    check_study(1)
     page.wait_for_selector("#body a")
     assert "2,617" in page.locator("#stats").inner_text()
     assert page.locator("#dots circle").count() == 2617
@@ -83,6 +108,7 @@ def notebook(page, base, path):
     assert "Seligman" in page.inner_text("#d21")
     audit(page, "decisions")
     page.click("#d09 a[href='balance.html']")
+    check_study(2)
     page.wait_for_selector("#fields tr")
     assert page.locator("#fields tr").count() == 7
     assert "5.44% lower" in page.inner_text("#verdict")
@@ -100,6 +126,7 @@ def notebook(page, base, path):
     assert "0.58% lower" in page.inner_text("#verdict")
     audit(page, "monthly constraint")
     page.click("a[href='persistence.html']")
+    check_study(3)
     page.wait_for_selector("#ww tbody tr")
     assert "+1.18" in page.inner_text("#ww") and "-1.36" in page.inner_text("#ww")
     assert "+0.13" in page.inner_text("#wd")
@@ -121,6 +148,7 @@ def notebook(page, base, path):
     page.click("#d10 a[href='persistence.html']")
     page.wait_for_selector("#wd tbody tr")
     page.click("a[href='continuation.html']")
+    check_study(4)
     page.wait_for_selector("#annual tr")
     assert page.locator("#fields tr").count() == 7
     assert "4.88% lower" in page.inner_text("#verdict")
@@ -145,6 +173,7 @@ def notebook(page, base, path):
     page.click("#d11 a[href='continuation.html']")
     page.wait_for_selector("#annual tr")
     page.click("a[href='monthly.html']")
+    check_study(5)
     page.wait_for_selector("#sources tbody tr")
     page.wait_for_selector("#fields tr")
     assert page.locator("#sources tbody tr").count() == 6
@@ -186,6 +215,7 @@ def notebook(page, base, path):
     page.click("#d13 a[href='monthly.html']")
     page.wait_for_selector("#sources tbody tr")
     page.click("a[href='frequency.html']")
+    check_study(6)
     page.wait_for_selector("#averages tr")
     assert "2.61% higher" in page.inner_text("#verdict")
     assert "113.91" in page.inner_text("#annual")
@@ -215,6 +245,7 @@ def notebook(page, base, path):
     page.click("#d14 a[href='frequency.html']")
     page.wait_for_selector("#averages tr")
     page.click("a[href='joint.html']")
+    check_study(7)
     page.wait_for_selector("#averages tr")
     assert page.locator("#averages tr").count() == 4
     assert "5.80% lower" in page.inner_text("#verdict")
@@ -238,6 +269,7 @@ def notebook(page, base, path):
     page.click("#d15 a[href='joint.html']")
     page.wait_for_selector("#averages tr")
     page.click("a[href='independence.html']")
+    check_study(8)
     page.get_by_text("7 PRISM cells, 7 Daymet cells and 3 gridMET cells").wait_for()
     assert page.locator("#matches tr").all_inner_texts() == [
         "Development\t298\t296\t269",
@@ -255,7 +287,9 @@ def notebook(page, base, path):
     page.click("a[href='decisions.html#d16']")
     page.click("#d16 a[href='independence.html']")
     page.wait_for_selector("#matches tr")
-    page.goto(base + "daymet.html")
+    page.click('.study-links a[href="investigations.html"]')
+    studies.last.click()
+    page.click('.study-links a[href="daymet.html"]')
     page.locator("a[href='balance.html']").first.click()
     page.wait_for_selector("#fields tr")
     page.goto(base + "#guide")
