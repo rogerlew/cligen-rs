@@ -315,3 +315,10 @@ Encode zero SD and a neutral skew placeholder in that case. Label these
 cases and do not treat the placeholder as measured skew. Compare only
 finite individual estimates and display a dash with fewer than two.
 No support change to the original releases or non-rain fields.
+
+In the 2027.b6.4 stationgrid, omit the 2015 comparison for all five
+precipitation fields in the 643 station-months newly estimated under
+the positive-event rule. Show a dash in the table and selected value,
+break the historical line and exclude those values from the scale.
+Keep historical values where B3.8 still uses them. Preserve the other
+comparisons, earlier versions and source data.

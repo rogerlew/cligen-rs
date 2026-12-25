@@ -649,8 +649,27 @@ def exercise(page, base, mobile, full, path):
             page.goto(updated + key)
             page.click('#heat button[data-index="6"]')
             assert counts in page.inner_text("#cellNote")
+            assert page.inner_text("#chart tr[aria-current] td:first-of-type") == "—"
+            assert page.inner_text('#chart [data-line="0"] b') == "—"
+            line = page.locator("#chart svg g").first
+            assert line.locator("path").get_attribute("d").count("M") == 2
             assert page.inner_text("#chart tr[aria-current] td:last-child") == amount
             assert "2015" not in page.inner_text("#cellNote")
+        page.goto(updated + "ca045118.par")
+        page.click('#heat button[data-index="6"]')
+        for field in range(5):
+            page.select_option("#field", str(field))
+            history = page.locator("#chart tbody td:first-of-type").all_text_contents()
+            assert history[5] == history[7] == "—"
+            assert history[6] != "—"
+            assert (
+                page.inner_text("#chart tr[aria-current] td:last-child")
+                == history[6] + " H"
+            )
+        page.select_option("#field", "5")
+        assert (
+            "—" not in page.locator("#chart tbody td:first-of-type").all_text_contents()
+        )
         page.goto(updated + "ca045123.par")
         page.click('#heat button[data-index="30"]')
         assert "No agreement grade" in page.inner_text("#cellNote")
