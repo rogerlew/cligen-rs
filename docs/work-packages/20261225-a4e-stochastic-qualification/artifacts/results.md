@@ -139,7 +139,7 @@ were within ±2 °C. These isolated reports cannot measure phase fractions.
 
 Using available complete days by calendar month, median control → center
 MAE against KMWS changed from 3.15 → 3.28 °C for daily mean dew,
-8.04 → 14.97 and 5.45 → 3.31 percentage points for RHmin and RHmax,
+8.03 → 14.97 and 5.45 → 3.31 percentage points for RHmin and RHmax,
 225 → 150 and 314 → 379 Pa for VPDmin and VPDmax. Derive measured-side
 extrema using coincident T and TD. Daily generated proxies lack those
 timestamps. These are descriptive differences with uneven sampling,
@@ -153,7 +153,7 @@ four rejections, 80 pressure failures and original decision. All new
 core arms also have 32 of 36 strict pairs. Their 708,562 days each
 retain the exact four date/index and six weather columns, including
 precipitation, duration, time to peak, intensity ratio and both wind
-fields. The regenerated matrix logged 466 warning lines across all
+fields. The regenerated matrix logged 466 warning lines across all 36 core
 requests and 261 cap events on completed parents. Every control runs
 to completion or rejection before sampling. Process hashes, unaltered
 controls and independent PCG64 replay cover the stream boundary.
@@ -200,7 +200,7 @@ All 45 dates were observed in each simulation.
 The two controls differ in time to peak on 3,946 typed days. The
 conditioned runs also use different sampler seeds. Family contrasts
 cannot isolate K10. For original HP, near-freezing winter arrivals
-on hill 195 included 8,420 mm snow and 633 mm rain on control, 11,939
+over all 46 years on hill 195 included 8,420 mm snow and 633 mm rain on control, 11,939
 and 2,470 on center, 7,344 and 1,663 on dew only. Daily dew exceeded
 air in 267 of 6,160 such control wet hours and 1,709 of 6,121 on dew
 only. HP caps the ratio at saturation. Dispatch and receiving hours
@@ -212,7 +212,7 @@ On hill 417 distributed the original HP peak moved from 381.1 to
 374.1 mm on center and 286.5 mm on dew only. [All modes](snow.csv)
 include legacy RST, HP, standard, distributed and both hills. Surface
 runvol was zero throughout. This says nothing about subsurface or
-outlet flow. No watershed parameters changed. Across both executions
+outlet flow. No watershed parameters changed. In each execution,
 1,209,744 element-days matched incoming water, SWE and liquid release
 exactly in the probe. Maximum absolute errors in mm were 0.000098
 for cumulative input including pending arrivals, 0.000011 for daily

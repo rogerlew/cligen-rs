@@ -35,13 +35,16 @@ def printed(path):
         ]
     )
     assert rows.shape == (DAYS, 13)
-    return normals(
+    result = normals(
         pd.DataFrame(
             rows[:, [1, 8, 7, 12, 9]],
             columns=["month", "tmin_c", "tmax_c", "tdew_c", "solar_langley_day"],
         ),
         3,
     )
+
+    result["td_above_tmin"] = int((rows[:, 12] > rows[:, 8]).sum())
+    return result
 
 
 def lines(q):
@@ -92,11 +95,11 @@ def lines(q):
     rows.extend(
         [
             "",
-            f"Daily scalar pressure exceeded saturation at Tmin on {stats['above_tmin']} days and at Tmax on {stats['above_tmax']}. The text lost {p['trace_to_zero']} wet occurrences to rounding.",
+            f"At full precision, scalar pressure exceeded saturation at Tmin on {stats['above_tmin']} days and at Tmax on {stats['above_tmax']}. After printing, TD exceeded Tmin on {q['text']['td_above_tmin']} days. The text lost {p['trace_to_zero']} wet occurrences to rounding.",
             "",
             "## Blackwood test results",
             "",
-            "Means over 45 complete water years. D and S denote distributed and standard hydrology. H adds hourly Harder–Pomeroy. Other runs use legacy RST. Day 1 is October 1.",
+            "Means over 45 complete water years. Near-freezing totals in quality.json cover the full 46 years. D and S denote distributed and standard hydrology. H adds hourly Harder–Pomeroy. Other runs use legacy RST. Day 1 is October 1.",
             "",
             "| Hill | Mode | Snow mm | Peak SWE mm | March 31 SWE mm | Depletion day | Surface export mm |",
             "|---|---|---:|---:|---:|---:|---:|",
@@ -122,7 +125,20 @@ def precipitation(root, idx, parent):
     assert digest(path) == parent["quality"]
     control = read(path)
     fields = control["par_convergence"]
-    months = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+    months = [
+        "jan",
+        "feb",
+        "mar",
+        "apr",
+        "may",
+        "jun",
+        "jul",
+        "aug",
+        "sep",
+        "oct",
+        "nov",
+        "dec",
+    ]
     wet = {k: fields["wet_day_fraction"][k] for k in months}
     depth = {k: fields["precip_wet_mean_mm"][k] for k in months}
     expectation = (
