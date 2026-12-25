@@ -227,6 +227,12 @@ period on the explorer, station, regional and version views. Preserve
 the periods of all previous investigations. Describe the results as
 updated 30-year normals, with no independent validation or trend claim.
 
+For the [2027.b6.7 review](../work-packages/20261225-us-2027-handoff/package.md),
+describe the paired sample separately from all current stations. Report
+each grid's complete months and exceptions to 30-year overlap. Distinguish
+generator departures from station targets, errors against gauges and
+agreement between sources. Disclose retained storm and wind inputs.
+
 ### Private B3.8 chart review and cell references
 
 An explicit private review build with the approved downloads may add

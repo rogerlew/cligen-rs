@@ -132,7 +132,8 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 25
+    assert page.locator("article").count() == 26
+    assert "1.97%" in page.inner_text("#d26")
     assert "75%" in page.inner_text("#d25")
     assert "Daymet" in page.inner_text("#d24")
     assert "Seligman" in page.inner_text("#d21")
@@ -347,6 +348,8 @@ def notebook(page, base, path):
         [25, 25, 50],
         [75, 25, 0],
     ]
+    assert "27 to 29 years" in page.inner_text("#main")
+    assert "project.py replay my-run PIN" in page.inner_text("#main")
     audit(page, "versions")
     for link in page.locator("a[download]").all():
         with page.expect_download() as download:
@@ -863,6 +866,8 @@ def exercise(page, base, mobile, full, path):
     assert "896.7" in page.inner_text("#regional")
     assert page.locator("#plot svg").count() == 1
     assert "1991–2020" in page.inner_text("#plot")
+    assert "30 of the 196" in page.inner_text("#main")
+    assert "each grid contributes its own complete months" in page.inner_text("#main")
     audit(page, "paired windows")
     page.select_option("#window", "change")
     assert "Δ PRISM" in page.inner_text("#regional")

@@ -30,6 +30,14 @@
     <a href="decisions.html#d18">Read the period decision</a>.
   </p>
   <p>
+    <strong>For post-fire modeling,</strong> check the location and the
+    monthly grades for the season you plan to simulate. The update covers
+    12 monthly climate parameters. Half-hour rainfall intensity, storm
+    time to peak and wind still come from the 2015 files. A station’s
+    agreement grade cannot tell you how well it reproduces an erosive storm.
+    <a href="decisions.html#d26">Read the review and limitations</a>.
+  </p>
+  <p>
     In 2027.b6.7 we changed only dew point and its grades. Where both grids are
     available, we use 75% PRISM and 25% gridMET. We use either alone where
     necessary and Daymet where neither is present.
@@ -37,8 +45,11 @@
     <a href="./#native">open 2027.b6.6</a>.
   </p>
   <p>
-    In 2027.b6.6 each source uses its own full 1996–2025 record. We added
-    precipitation at 55 stations and dew point at 51.
+    Starting with 2027.b6.6, each grid contributes its own complete months
+    within 1996–2025. That revision added precipitation at 55 stations and
+    dew point at 51. In 2027.b6.7 the contributing records overlap for
+    all 30 years in 383,945 of 384,753 monthly estimates. The other 808
+    temperature and solar estimates have 27 to 29 years of overlap.
     <a href="decisions.html#d24">Read about single-source estimates</a> or
     <a href="./#reviewed">open 2027.b6.5</a>.
   </p>
@@ -225,17 +236,24 @@
   </p>
   <h2>Replaying a project</h2>
   <p>
-    Verify the archive before extracting it into a folder named for its version.
-    Create a project with the exact filename, run length and burn. Store the
-    returned project digest separately. Replay verifies the record and its
-    inputs before running the retained executable. Only run files from a trusted
-    source.
+    Use the
+    <a href="https://github.com/rogerlew/cligen-rs/blob/5866257307e5e55417a006399f2a81221f874535/tools/us2027_b6/project.py">project tool for all eight versions</a>
+    from that repository checkout. Use Linux x86-64 and the trusted executable
+    at <code>target/release/cligen</code> whose SHA-256 matches the
+    <code>binary</code> entry in <a href="releases.json">the release record</a>.
+    Station downloads do not include the executable.
   </p>
   <p>
-    <a
-      href="https://github.com/rogerlew/cligen-rs/blob/f26595c2238fba988e623c01f794e07b79134872/docs/work-packages/20261224-us-2027-b38-promotion/artifacts/replay.md"
-      >Reproduction instructions</a
-    >
-    · <a href="decisions.html#d07">Why B3.2 remains experimental</a>
+    Check the archive SHA-256 before extracting. For example, unpack
+    2027.b6.7 into <code>packages/2027.b6.7/</code>. From the repository root,
+    create a 30-year New Meadows project in a new directory with
+    <code>python3 tools/us2027_b6/project.py create packages my-run 2027.b6.7 id106388.par --years 30 --burn 0</code>.
   </p>
+  <p>
+    Keep the printed project digest separately. Replace PIN with that digest in
+    <code>python3 tools/us2027_b6/project.py replay my-run PIN</code>.
+    Replay verifies the inputs before running the retained executable.
+    Only run files from a trusted source.
+  </p>
+  <p><a href="decisions.html#d07">Why B3.2 remains experimental</a></p>
 </main>
