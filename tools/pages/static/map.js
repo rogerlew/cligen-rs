@@ -1,6 +1,6 @@
 "use strict";
 // Decode the local TopoJSON once. Albers conic projection with separate island insets.
-function drawAtlas(topology, select) {
+function drawAtlas(topology, select, { showNames = false, centerKey } = {}) {
   const svg = document.querySelector("#atlas"),
     tip = document.querySelector("#tip");
   const { scale, translate } = topology.transform;
@@ -112,32 +112,127 @@ function drawAtlas(topology, select) {
   let zoom = 1,
     x = 0,
     y = 0,
+    initial = true,
     points = [],
     drag = null;
+  const maxZoom = 8;
+  const radius = () => 4.6 / Math.pow(zoom, 0.7);
+  const labels = document.createElementNS(svg.namespaceURI, "g");
+  labels.id = "station-labels";
+  labels.setAttribute("aria-hidden", "true");
+  if (showNames) svg.append(labels);
+
+  // Lay out just the on-screen names in CSS pixels, independent of map size.
+  function labelStations() {
+    labels.replaceChildren();
+    if (zoom !== maxZoom) return;
+    const box = svg.getBoundingClientRect();
+    const scale = (box.width * zoom) / 1000;
+    const gap = radius() * scale + 3;
+    labels.setAttribute(
+      "transform",
+      `translate(${x} ${y}) scale(${1 / scale})`,
+    );
+    const visible = [];
+    const controls = svg.parentNode
+      .querySelector(".mapcontrols")
+      .getBoundingClientRect();
+    const occupied = [
+      [
+        controls.left - box.left,
+        controls.top - box.top,
+        controls.right - box.left,
+        controls.bottom - box.top,
+      ],
+    ];
+    for (const point of points) {
+      const cx = (point.x - x) * scale,
+        cy = (point.y - y) * scale;
+      if (cx < 0 || cx > box.width || cy < 0 || cy > box.height) continue;
+      const text = document.createElementNS(svg.namespaceURI, "text");
+      text.textContent = point.station.name;
+      labels.append(text);
+      const item = { text, cx, cy, priority: point.station.key === centerKey };
+      if (item.priority) visible.unshift(item);
+      else visible.push(item);
+      occupied.push([cx - gap + 1, cy - gap + 1, cx + gap - 1, cy + gap - 1]);
+    }
+    // Measure together before positioning to avoid repeated layout on drag.
+    const widths = visible.map(({ text }) => text.getComputedTextLength());
+    visible.forEach(({ text, cx, cy, priority }, i) => {
+      const w = widths[i];
+      const positions = [
+        [cx + gap, cy],
+        [cx - gap - w, cy],
+        [cx - w / 2, cy - gap - 7],
+        [cx - w / 2, cy + gap + 7],
+      ];
+      // Keep the returning name near its marker even in a dense cluster.
+      // All other names need a clear space.
+      if (priority) {
+        for (const left of [cx - 4, cx + 4 - w]) {
+          positions.push([left, cy - gap - 7], [left, cy + gap + 7]);
+        }
+      }
+      let place,
+        best = priority ? Infinity : 1;
+      for (const [left, mid] of positions) {
+        if (
+          left < 1 ||
+          left + w > box.width - 1 ||
+          mid < 7 ||
+          mid > box.height - 7
+        )
+          continue;
+        let hits = 0;
+        for (const [a, b, c, d] of occupied) {
+          if (left < c && left + w > a && mid - 6 < d && mid + 6 > b) hits++;
+          if (hits >= best) break;
+        }
+        if (hits < best) {
+          best = hits;
+          place = [left, mid];
+          if (!hits) break;
+        }
+      }
+      if (!place) {
+        text.remove();
+        return;
+      }
+      const [left, mid] = place;
+      text.setAttribute("x", left);
+      text.setAttribute("y", mid);
+      occupied.push([left - 3, mid - 8, left + w + 3, mid + 8]);
+    });
+  }
+  if (showNames) {
+    const resize = new ResizeObserver(() => {
+      if (!svg.isConnected) resize.disconnect();
+      else if (zoom === maxZoom) labelStations();
+    });
+    resize.observe(svg);
+  }
   function pan() {
-    // At full extent let the user center any part of the map.
-    x =
-      zoom === 1
-        ? Math.max(-500, Math.min(500, x))
-        : Math.max(0, Math.min(1000 - 1000 / zoom, x));
-    y =
-      zoom === 1
-        ? Math.max(-305, Math.min(305, y))
-        : Math.max(0, Math.min(610 - 610 / zoom, y));
+    // Allow a station on the edge of the atlas to sit in the center.
+    const margin =
+      zoom === 1 || (showNames && zoom === maxZoom) ? 0.5 / zoom : 0;
+    x = Math.max(-1000 * margin, Math.min(1000 * (1 - 1 / zoom + margin), x));
+    y = Math.max(-610 * margin, Math.min(610 * (1 - 1 / zoom + margin), y));
     svg.setAttribute("viewBox", `${x} ${y} ${1000 / zoom} ${610 / zoom}`);
     tip.hidden = true;
+    if (showNames) labelStations();
   }
   function view() {
     pan();
     svg.style.touchAction = zoom > 1 ? "none" : "pinch-zoom";
     group
       .querySelectorAll("circle")
-      .forEach((c) => c.setAttribute("r", 4.6 / Math.pow(zoom, 0.7)));
-    document.querySelector("#plus").disabled = zoom >= 8;
+      .forEach((c) => c.setAttribute("r", radius()));
+    document.querySelector("#plus").disabled = zoom >= maxZoom;
     document.querySelector("#minus").disabled = zoom <= 1;
   }
   function magnify(z) {
-    const factor = Math.max(1, Math.min(z, 8));
+    const factor = Math.max(1, Math.min(z, maxZoom));
     x += 500 / zoom - 500 / factor;
     y += 305 / zoom - 305 / factor;
     if (factor === 1) x = y = 0;
@@ -255,7 +350,15 @@ function drawAtlas(topology, select) {
           `<circle cx="${p.x}" cy="${p.y}" ${p.color ? `class="precip" style="--color:${p.color}"` : `class="g${p.grade}"`}/>`,
       )
       .join("");
-    if (preserveView) view();
+    const center =
+      initial && centerKey && points.find((p) => p.station.key === centerKey);
+    initial = false;
+    if (center) {
+      zoom = maxZoom;
+      x = center.x - 500 / zoom;
+      y = center.y - 305 / zoom;
+      view();
+    } else if (preserveView) view();
     else magnify(1);
     return points.length;
   };

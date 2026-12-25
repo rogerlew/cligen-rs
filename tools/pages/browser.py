@@ -526,6 +526,20 @@ def exercise(page, base, mobile, full, path):
     audit(page, "single source")
     page.click(".back")
     page.wait_for_selector("#dots circle")
+    assert page.is_disabled("#plus")
+    labels = page.locator("#station-labels text")
+    assert "ANNETTE WSO AP" in labels.all_text_contents()
+    assert page.locator("#atlas").evaluate("""svg => {
+        const box = svg.viewBox.baseVal;
+        const dot = svg.querySelector("#dots circle");
+        return box.width === 125 &&
+          Math.abs(dot.cx.baseVal.value - box.x - box.width / 2) < 0.001 &&
+          Math.abs(dot.cy.baseVal.value - box.y - box.height / 2) < 0.001;
+    }""")
+    assert page.locator("#dots circle").count() == 2757
+    page.click("#minus")
+    assert labels.count() == 0
+    page.click("#resetMap")
     map_navigation(page)
     assert page.locator(".model-tabs [aria-current]").inner_text() == "B3.8 · 1996–2025"
     assert "Updated 30-year normals" in page.locator(".eyebrow").text_content()
@@ -558,6 +572,8 @@ def exercise(page, base, mobile, full, path):
     page.click(".back")
     page.wait_for_selector("#dots circle")
     assert page.url == base + "#baseline"
+    assert page.is_disabled("#plus")
+    assert labels.count() > 0
     page.click("#precipTab")
     page.fill("#search", "id106388.par")
     assert "584 mm" in page.inner_text("#rows")

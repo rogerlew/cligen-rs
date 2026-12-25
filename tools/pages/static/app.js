@@ -244,7 +244,7 @@ function experiment(s) {
     change: selected.change,
   };
 }
-function explore() {
+function explore(center) {
   const stations = revised ? data.stations.map(experiment) : data.stations;
   active("explore");
   const states = [...new Set(data.stations.map((s) => s.state))].sort();
@@ -279,8 +279,10 @@ function explore() {
   let page = 0,
     items = [],
     size = 6;
-  const map = drawAtlas(mapData, (s) =>
-    location.assign(new URL(stationPath(s), document.baseURI)),
+  const map = drawAtlas(
+    mapData,
+    (s) => location.assign(new URL(stationPath(s), document.baseURI)),
+    { showNames: true, centerKey: center?.key },
   );
   function show() {
     const total = Math.ceil(items.length / size);
@@ -360,6 +362,15 @@ function explore() {
   };
   switchPass(filter);
   filter();
+  if (center) {
+    const missing = center.state === "PI";
+    if (missing) {
+      page = Math.floor(items.findIndex((s) => s.key === center.key) / size);
+      show();
+    }
+    const target = missing ? $("rows") : $("atlas");
+    target.scrollIntoView({ block: "center" });
+  }
 }
 function changes() {
   active("compare");
@@ -867,8 +878,11 @@ async function stationView(s) {
     s.warning === "candidate"
       ? "No location warning"
       : s.warning.replaceAll("|", " · ").replaceAll("_", " ");
+  const home = versions.find(([k]) => k === revised)[2];
+  const back = new URL(home, document.baseURI);
+  back.searchParams.set("center", s.key);
   $("main").innerHTML =
-    `<a class="back" href="${versions.find(([k]) => k === revised)[2]}">← All stations</a>
+    `<a class="back" href="${esc(back.href)}">← All stations</a>
     <p class="note">${versionId(revised)} · ${isB38() ? "B3.8 provisional station model · " + normalPeriod() : revised ? "B3.2 experiment without Daymet precipitation" : "B3.1 provisional reference"}</p>` +
     heading(
       '<span class="filename">' + s.key + "</span>",
@@ -1151,8 +1165,13 @@ async function route() {
         $("mode").textContent = "Summary view · " + versionId(revised);
         await stationView(experiment(s));
       } else await stationView(s);
-    } else if (q.size) throw Error("Unknown route");
-    else if (location.hash === "#changes") {
+    } else if (
+      q.size &&
+      (q.size !== 1 || !q.has("center") ||
+        !versions.some(([, , home]) => home === "./" + location.hash))
+    ) {
+      throw Error("Unknown route");
+    } else if (location.hash === "#changes") {
       document.title = "National changes · CLIGEN";
       $("mode").textContent = "B3.8 · 1996–2025 and 1991–2020";
       changes();
@@ -1182,7 +1201,14 @@ async function route() {
         $("mode").textContent = "Summary view · " + versionId(revised);
       pass = !isB38() && location.hash === "#first" ? "first" : "final";
       if (!mapData) mapData = await resource("states.json");
-      explore();
+      let center;
+      if (q.has("center")) {
+        const key = q.get("center");
+        center = data.stations.find((s) => s.key === key);
+        if (!center) throw Error("Unknown station");
+        history.replaceState(null, "", location.pathname + location.hash);
+      }
+      explore(center);
     }
   } catch {
     $("main").innerHTML =

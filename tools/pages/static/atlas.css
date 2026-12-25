@@ -346,6 +346,16 @@ footer {
   stroke: none;
   font-weight: 700;
 }
+#station-labels {
+  pointer-events: none;
+  font: 500 10px system-ui, sans-serif;
+  dominant-baseline: central;
+  fill: #405458;
+  stroke: #fffdf7;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
 #dots circle {
   fill: var(--color);
   stroke: #fff;

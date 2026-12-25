@@ -292,6 +292,15 @@ A drag must not activate a station, even when the pointer returns to
 its starting point. Keep marker clicks and taps, keyboard focus
 indication and the control to restore the full centered map.
 
+The station page’s All stations link opens the same release in the
+explorer. The index consumes a single `center` query value matching an
+exact catalog filename and restores the release URL. Show all stations
+and center the selected marker at maximum zoom, including inset stations.
+For list-only Pacific records show the corresponding list page instead.
+At maximum zoom only, label visible markers with small station names on
+either explorer overlay. Give the returning station priority in crowds.
+Keep marker selection and panning available through the label layer.
+
 ### Positive precipitation events · 2027.b6.4
 
 Apply B3.8 to every supported 1996–2025 precipitation month without
