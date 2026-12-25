@@ -369,16 +369,22 @@ def whiskers(page):
     original = page.locator("#chart svg").evaluate("el => el.outerHTML")
     toggle.check()
     assert bars.count() == 12 and not hint.evaluate("el => el.open")
-    assert bars.first.get_attribute("stroke") == "black"
+    assert bars.evaluate_all("""bars => bars.every((bar, i) =>
+        getComputedStyle(bar.querySelector("path")).stroke ===
+        getComputedStyle(document.querySelector(`#heat button[data-index="${i}"]`)).backgroundColor
+    )""")
     assert bars.first.evaluate("""bar => {
-        const candidate = bar.parentNode.querySelector("circle").cy.baseVal.value;
-        const top = bar.querySelector(".gA"), bottom = bar.querySelector(".gF");
-        const y = path => path.getPointAtLength(0).y;
-        const color = grade => getComputedStyle(document.querySelector("#heat ." + grade)).backgroundColor;
-        return getComputedStyle(top).stroke === color("gA")
-            && getComputedStyle(bottom).stroke === color("gF")
-            && y(top) < candidate && candidate < y(bottom)
-            && candidate - y(top) > y(bottom) - candidate;
+        const marker = bar.parentNode.querySelector("circle");
+        const candidate = marker.cy.baseVal.value;
+        const ticks = ["gA", "gB", "gD", "gF"].map(grade => bar.querySelector("." + grade));
+        const [top, b, d, bottom] = ticks.map(path => path.getPointAtLength(0).y);
+        const [q10, q30, q70, q90] = data.limits[0];
+        const at = q => top + (bottom - top) * (q - q10) / (q90 - q10);
+        return ticks.every(tick => getComputedStyle(tick).stroke ===
+                getComputedStyle(document.querySelector("#heat ." + tick.getAttribute("class"))).backgroundColor)
+            && bar.previousElementSibling.tagName === "circle"
+            && Math.abs(b - at(q30)) < 0.0001 && Math.abs(d - at(q70)) < 0.0001
+            && top < b && b < d && d < candidate && candidate < bottom;
     }""")
     hint.locator("summary").click()
     assert "18.8%" in hint.inner_text() and table.evaluate("el => el.open")

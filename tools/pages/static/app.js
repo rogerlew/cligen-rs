@@ -543,15 +543,19 @@ function monthlyPlot(
               const top = y(bar.high),
                 bottom = y(bar.low),
                 cx = x(i);
-              return `<g class="whisker" stroke="black" stroke-width="1">
+              const tick = (grade, yPos, halfWidth) =>
+                `<path class="g${grade}" stroke="var(--color)" vector-effect="non-scaling-stroke" d="M${cx - halfWidth} ${yPos}h${2 * halfWidth}"/>`;
+              return `<g class="whisker g${bar.grade}" stroke="var(--color)" stroke-width="1">
                 <title>${months[i]} · ${bar.description}</title>
                 <path vector-effect="non-scaling-stroke" d="M${cx} ${top}V${bottom}"/>
-                <path class="gA" stroke="var(--color)" vector-effect="non-scaling-stroke" d="M${cx - 6} ${top}h12"/>
-                <path class="gF" stroke="var(--color)" vector-effect="non-scaling-stroke" d="M${cx - 6} ${bottom}h12"/>
+                ${tick("A", top, 6)}
+                ${tick("B", y(bar.bc), 4)}
+                ${tick("D", y(bar.cd), 4)}
+                ${tick("F", bottom, 6)}
               </g>`;
             })
             .join("") ?? "";
-        return `<g stroke="${styles[k]}" fill="none">${stems}${segments}${markers}</g>`;
+        return `<g stroke="${styles[k]}" fill="none">${segments}${markers}${stems}</g>`;
       }
       let path = "";
       series.forEach((v, i) => {
@@ -829,10 +833,12 @@ function setupTabs(selector, activate) {
 }
 const whiskerHint = `<details id="whiskerHelp">
   <summary>How to read the whiskers</summary>
-  <p>For each month, compare the candidate marker with its own whisker. The higher the marker sits relative to the caps, the more closely the climate sources agree.</p>
+  <p>Each vertical stem matches the grade color in the monthly agreement table. Compare the candidate marker with its own whisker. The higher the marker sits relative to the caps, the more closely the climate sources agree.</p>
   <ul>
     <li>At or above the green top cap — unusually close agreement (A).</li>
-    <li>Between the caps, including the red cap — typical agreement (B, C or D).</li>
+    <li>From the teal tick up to the green cap — close agreement (B).</li>
+    <li>Between the two ticks, including the orange tick — typical agreement (C).</li>
+    <li>From the red cap up to the orange tick — weaker agreement (D).</li>
     <li>Below the red bottom cap — unusually weak agreement (F).</li>
   </ul>
   <p>The whisker spans the middle 80% of reference stations for this parameter and month. Its caps use the same cutoffs as the agreement grades. Longer whiskers mean agreement varies more across stations.</p>
@@ -865,9 +871,15 @@ function parameterChart(s, field, month, comparison, offsets) {
         const [lower, upper, rank] = offset;
         const low = series[i] - upper,
           high = series[i] - lower;
+        // Use the actual spacing of the four discrepancy cutoffs for this month.
+        const [p10, p30, p70, p90] = data.limits[12 * field + i];
+        const scale = (upper - lower) / (p90 - p10);
         return {
           low,
           high,
+          grade: s.final.cells[12 * field + i],
+          bc: high - (p30 - p10) * scale,
+          cd: low + (p90 - p70) * scale,
           description: `Whisker caps at ${parameterValue(low)} and ${parameterValue(high)} ${unit}. ${fmt(100 - rank, 1)}% of reference stations had weaker agreement.`,
         };
       });

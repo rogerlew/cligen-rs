@@ -289,9 +289,13 @@ of stations with weaker agreement. Reuse the stored offsets and rank.
 These translated positions are not weather limits or confidence intervals.
 Do not clip to physical bounds or force the marker to the midpoint.
 
-Draw a thin black stem with a grade A green upper cap and a grade F red
-lower cap behind each graded candidate point. Omit missing,
-historical, single-source S, unresolved and ungraded cells. Keep the
+Draw a thin stem in the color of the selected release’s grade for that
+parameter and month. Keep the grade A green upper cap and grade F red
+lower cap in front of the lines and candidate markers. Place shorter
+ticks in the B and D colors at the B/C and C/D boundaries respectively.
+Use the unrounded P30 and P70 discrepancy cutoffs on the same scale as
+the caps. Exact ties earn B and C respectively. Omit missing, historical,
+single-source S, unresolved and ungraded cells. Keep the
 original historical grading policy for earlier snapshots. Hide bars with
 the candidate. Keep other lines, marker conventions, table values and
 grades unchanged.
