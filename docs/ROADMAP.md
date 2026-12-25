@@ -105,6 +105,9 @@ preserve both earlier versions.
 The [updated normals](work-packages/20261224-us-2027-b310/artifacts/results.md)
 move B3.8 to 1996–2025 in 2027.b6.3. The [positive-event revision](work-packages/20261225-us-2027-positive-events/package.md)
 in 2027.b6.4 removes the event count cutoff in the current window.
+The [location review](work-packages/20261225-us-2027-elevations/package.md)
+in 2027.b6.5 recalculates 79 stations using the reviewed US 2015 catalog.
+The weights and agreement thresholds are unchanged.
 Use the 2,416 common stations for the updated period comparison. Keep original 1991–2020 investigations separate.
 The Southeast withheld locations show opposing precipitation changes
 between PRISM and both other grids. Keep the [station source charts](work-packages/20261224-us-2027-station-charts/package.md)
@@ -112,7 +115,7 @@ in private review builds only.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage all five reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all five station links and project replay. Keep the provisional snapshots opt-in. |
+| **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage all six reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all six station links and project replay. Keep the provisional snapshots opt-in. |
 
 ### Complete coverage and visible quality
 
