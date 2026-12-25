@@ -291,3 +291,27 @@ Allow pointer drags and arrow keys to pan from the initial extent.
 A drag must not activate a station, even when the pointer returns to
 its starting point. Keep marker clicks and taps, keyboard focus
 indication and the control to restore the full centered map.
+
+### Positive precipitation events · 2027.b6.4
+
+Apply B3.8 to every supported 1996–2025 precipitation month without
+a minimum event count per grid. Keep all complete dry days in exposure
+and count each positive amount. Pool counts and raw moments with the
+existing weights before checking that the five generated parameters
+are defined. An undefined individual skew does not veto the pool.
+Keep three-grid coverage, 24 complete years and identity rules. Preserve
+the five historical fields together only where coverage or the joint
+calculation fails. Retain unresolved status. Keep the older release
+bytes and station routes intact. Report sparse support and distinguish
+an undefined source statistic from zero. Never give a single source
+a perfect agreement grade on the strength of missing comparisons.
+
+On complete calendars with no wet days in any product, retain the
+historical tuple. With wet days, include dry exposure from all three.
+Where the PRISM and Daymet pool has no preceding wet day, use the
+observed gridMET continuation ratio if defined, with the same odds
+correction. A single pooled wet amount has zero empirical dispersion.
+Encode zero SD and a neutral skew placeholder in that case. Label these
+cases and do not treat the placeholder as measured skew. Compare only
+finite individual estimates and display a dash with fewer than two.
+No support change to the original releases or non-rain fields.

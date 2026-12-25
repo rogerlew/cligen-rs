@@ -23,7 +23,7 @@ def check(site, packages, science):
     days = np.array([31, 28 + 8 / 30, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
     assert list(RECORD) == [row[0] for row in data["fields"]]
     printed = {}
-    for version, key in [("2027.b6.2", "baseline"), ("2027.b6.3", "current")]:
+    for version, key in [("2027.b6.2", "baseline"), (data["primary"], "current")]:
         resolved = 0
         fields = 0
         for row in data["stations"]:
@@ -61,7 +61,9 @@ def check(site, packages, science):
                     if values[j + 2] is not None:
                         assert abs(params[name][m] - values[j + 2]) <= 0.000051
         printed[version] = {"resolved": resolved, "estimated": fields}
-    assert printed["2027.b6.3"]["estimated"] == int(frame.score.notna().sum())
+    assert printed[data["primary"]]["estimated"] == int(
+        (~frame.final_flag.isin(["E", "U"])).sum()
+    )
     print(json.dumps(printed, indent=2))
 
 

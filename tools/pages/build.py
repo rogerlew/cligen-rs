@@ -24,7 +24,7 @@ from agreement import (
     sha,
     verified,
 )
-from notebook import PROMOTION, UPDATED, notebook, revisions
+from notebook import POSITIVE, PROMOTION, UPDATED, notebook, revisions
 
 STATIC = Path(__file__).resolve().parent / "static"
 ASSETS = (
@@ -110,7 +110,9 @@ def summary(packages=None):
     assert len(stations) == 2765 and stations.keys() == flags.keys() == grades.keys()
     support = {k: read(AUDIT / (k + "_support.csv")) for k in SOURCES}
     revision = revisions()
-    current = window(UPDATED, packages)
+    current = window(POSITIVE, packages)
+    archived = window(UPDATED, packages)
+    sparse = json.loads((POSITIVE / "sparse.json").read_bytes())
     baseline = window(PROMOTION, packages)
     assert current.keys() == baseline.keys() == revision.keys() == stations.keys()
     index = []
@@ -145,8 +147,13 @@ def summary(packages=None):
                 "cells": g[v + "_cells"],
                 "flags": "".join(flags[par][v + "_" + k] for k in FIELDS),
             }
+        if par in sparse:
+            item["archive"] = archived[par]
+            item["current"]["sparse"] = sparse[par]
+        else:
+            assert current[par] == archived[par]
         index.append(item)
-    matched = json.loads((UPDATED / "windows.json").read_bytes())["regions"][
+    matched = json.loads((POSITIVE / "windows.json").read_bytes())["regions"][
         "All regions"
     ]["all"]
     return {
@@ -156,7 +163,7 @@ def summary(packages=None):
         },
         "collection": COLLECTION,
         "version": VERSION,
-        "primary": "2027.b6.3",
+        "primary": "2027.b6.4",
         "movement": json.loads((PROMOTION / "comparison.json").read_bytes())[
             "stations"
         ],
@@ -208,14 +215,16 @@ def file_precipitation(normals, history):
 
 def comparison_files(data, bundle):
     """Bind the private monthly lines to the matching station on demand."""
-    pin = "40897f5815c6d940c450a005506439886948bf95d79126c03ba5077a27434648"
+    pin = "629fa9b47d9350eac121bf5273a979a037af7306154f66baaaa9eaea938a6b99"
     rows = json.loads(verified(bundle, pin).read_bytes())
     for station in data["stations"]:
         if station["current"]["normals"] is None:
             continue
         key = station["key"]
         comparison = rows.pop(key)
-        for period in ("current", "baseline"):
+        for period in ("current", "baseline", "archive"):
+            if period not in station:
+                continue
             window = station[period]
             if any(row[0] is None for row in window["normals"]):
                 window["filePrecipMm"] = file_precipitation(

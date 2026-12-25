@@ -12,6 +12,7 @@ REPO = "https://github.com/rogerlew/cligen-rs/blob/32c9e713f9fb4fd0e9cf037a7640f
 STUDY = "fa5220f5cbdf21c6e09599832cc9b4f336ea3bb0572b70c3bc4256a5e764bc2b"
 
 
+POSITIVE = WORK / "20261225-us-2027-positive-events/artifacts"
 UPDATED = WORK / "20261224-us-2027-b310/artifacts"
 PROMOTION = WORK / "20261224-us-2027-b38-promotion/artifacts"
 
@@ -169,7 +170,7 @@ def notebook(catalog, packages=None):
     files["independence.json"] = json.dumps(
         {k: report[k] for k in ("summary", "sites")}, sort_keys=True
     ).encode()
-    files["windows.json"] = (UPDATED / "windows.json").read_bytes()
+    files["windows.json"] = (POSITIVE / "windows.json").read_bytes()
     files["normals.json"] = (PROMOTION / "normals.json").read_bytes()
     files["changes38.json"] = (PROMOTION / "comparison.json").read_bytes()
     scripts = {
@@ -186,7 +187,8 @@ def notebook(catalog, packages=None):
         files[script + ".js"] = (STATIC / (script + ".js")).read_bytes()
     files["SOURCES.md"] = (A / "rights.md").read_bytes()
     releases = (
-        json.loads((UPDATED / "releases.json").read_bytes())
+        json.loads((POSITIVE / "releases.json").read_bytes())
+        | json.loads((UPDATED / "releases.json").read_bytes())
         | json.loads((PROMOTION / "releases.json").read_bytes())
         | json.loads(files["releases.json"])
     )
@@ -209,6 +211,8 @@ def notebook(catalog, packages=None):
         period = r.get("normal_period", "1991-2020").replace("-", "–")
         description = (
             "Updated 30-year normals"
+            if version == "2027.b6.4"
+            else "Earlier 1996–2025 snapshot with the 30-event cutoff"
             if version == "2027.b6.3"
             else descriptions[r["reconciliation"]]
         )

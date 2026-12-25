@@ -1,4 +1,4 @@
-"""Verify all four pinned selections after switching to B3.8."""
+"""Verify all pinned selections after switching to B3.8."""
 
 import json
 import sys
@@ -14,7 +14,7 @@ def run(packages, out):
     pins = {
         v: project.create(packages, out / v, v, key, 30, 0) for v in project.RELEASES
     }
-    assert len(set(pins.values())) == 4
+    assert len(set(pins.values())) == len(project.RELEASES)
     results = {}
     for version, pin in reversed(pins.items()):
         path = out / version
@@ -40,7 +40,18 @@ def run(packages, out):
             "cli": result["outputs"]["run.cli"],
             "link": result["link"],
         }
+    # New Meadows already had full coverage. Its climate must replay unchanged.
+    assert results["2027.b6.3"]["cli"] == results["2027.b6.4"]["cli"]
     assert len({r["cli"] for r in results.values()}) == 4
+    for station in ("ca048351.par", "ca049035.par", "ca045123.par"):
+        outputs = []
+        for version in ("2027.b6.3", "2027.b6.4"):
+            folder = out / (version + "-" + station)
+            pin = project.create(packages, folder, version, station, 30, 0)
+            digest = project.replay(folder, pin)["outputs"]["run.cli"]
+            results[version][station] = digest
+            outputs.append(digest)
+        assert len(set(outputs)) == 2
     print(json.dumps(results, indent=2, sort_keys=True))
 
 
