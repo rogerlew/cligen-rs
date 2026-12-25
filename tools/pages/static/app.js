@@ -540,10 +540,15 @@ function monthlyPlot(
           whiskers
             ?.map((bar, i) => {
               if (!bar) return "";
-              const a = y(bar.low),
-                b = y(bar.high),
+              const top = y(bar.high),
+                bottom = y(bar.low),
                 cx = x(i);
-              return `<path class="whisker" stroke="black" stroke-width="1" vector-effect="non-scaling-stroke" d="M${cx - 6} ${a}h12 M${cx} ${a}V${b} M${cx - 6} ${b}h12"><title>${months[i]} · ${bar.description}</title></path>`;
+              return `<g class="whisker" stroke="black" stroke-width="1">
+                <title>${months[i]} · ${bar.description}</title>
+                <path vector-effect="non-scaling-stroke" d="M${cx} ${top}V${bottom}"/>
+                <path class="gA" stroke="var(--color)" vector-effect="non-scaling-stroke" d="M${cx - 6} ${top}h12"/>
+                <path class="gF" stroke="var(--color)" vector-effect="non-scaling-stroke" d="M${cx - 6} ${bottom}h12"/>
+              </g>`;
             })
             .join("") ?? "";
         return `<g stroke="${styles[k]}" fill="none">${stems}${segments}${markers}</g>`;
@@ -824,15 +829,14 @@ function setupTabs(selector, activate) {
 }
 const whiskerHint = `<details id="whiskerHelp">
   <summary>How to read the whiskers</summary>
-  <p>The black whiskers show the range of disagreement found across the middle 80% of reference stations for each parameter and month.</p>
-  <p>The candidate’s position relative to the whiskers indicates how closely its climate sources agree.</p>
+  <p>For each month, compare the candidate marker with its own whisker. The higher the marker sits relative to the caps, the more closely the climate sources agree.</p>
   <ul>
-    <li>Below the lower cap — unusually close agreement.</li>
-    <li>Near the middle — typical disagreement.</li>
-    <li>Above the upper cap — unusually large disagreement.</li>
+    <li>At or above the green top cap — unusually close agreement (A).</li>
+    <li>Between the caps, including the red cap — typical agreement (B, C or D).</li>
+    <li>Below the red bottom cap — unusually weak agreement (F).</li>
   </ul>
-  <p>The whiskers use the same reference distribution as the agreement grades. Their length reflects how much disagreement varies across stations.</p>
-  <p>These are not confidence intervals. They do not indicate how much the candidate might overestimate or underestimate actual climate conditions.</p>
+  <p>The whisker spans the middle 80% of reference stations for this parameter and month. Its caps use the same cutoffs as the agreement grades. Longer whiskers mean agreement varies more across stations.</p>
+  <p>These are not confidence intervals. They do not show whether the candidate overestimates or underestimates actual climate conditions.</p>
   <p id="whiskerReading"></p>
 </details>`;
 
@@ -857,13 +861,14 @@ function parameterChart(s, field, month, comparison, offsets) {
       offsets &&
       monthly(offsets).map((offset, i) => {
         if (!offset || series[i] == null) return null;
+        // Reflect the discrepancy offsets around the candidate so agreement increases upward.
         const [lower, upper, rank] = offset;
-        const low = series[i] + lower,
-          high = series[i] + upper;
+        const low = series[i] - upper,
+          high = series[i] - lower;
         return {
           low,
           high,
-          description: `Whisker caps at ${parameterValue(low)} and ${parameterValue(high)} ${unit}. ${fmt(rank, 1)}% of reference stations had equal or lower disagreement.`,
+          description: `Whisker caps at ${parameterValue(low)} and ${parameterValue(high)} ${unit}. ${fmt(100 - rank, 1)}% of reference stations had weaker agreement.`,
         };
       });
     if ($("whiskerReading"))
@@ -957,7 +962,7 @@ async function stationView(s) {
     <div><div class="panel padded"><div class="panelhead"><h2 id="selected"></h2><span id="cellGrade"></span></div>
       <p id="cellNote" aria-live="polite" class="minor"></p>
       <div class="pickers"><label>Parameter<select id="field">${fieldOptions()}</select></label><label>Month<select id="month">${options(months.map((name, i) => [i, name]))}</select></label></div>
-      ${offsets ? '<label class="check whisker-toggle"><input id="whiskers" type="checkbox"> Show typical disagreement across stations (P10–P90)</label>' : ""}
+      ${offsets ? '<label class="check whisker-toggle"><input id="whiskers" type="checkbox"> <span>Show typical agreement across stations <span style="white-space:nowrap">(P10–P90)</span></span></label>' : ""}
       <div id="chart"></div>${offsets ? whiskerHint : ""}${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : isB38() ? "" : '<p class="note">Summary view · See Versions for snapshot availability. Detailed source charts are available for the reference in the local archive.</p>'}</div></div></div>
     <div id="details"></div>
     <details class="panel padded versions"><summary>Station grade evidence · both passes</summary>

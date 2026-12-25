@@ -265,27 +265,32 @@ without changing underlying values, agreement references or grades.
 Omit the numeric A–D thresholds from the selected cell note across versions.
 Keep its grade, support and exception explanations.
 
-### Disagreement whiskers on B3.8 review charts
+<a id="disagreement-whiskers-on-b38-review-charts"></a>
+
+### Agreement whiskers on B3.8 review charts
 
 For the private station comparison only, allow build.py and check.py
 to use an optional `--disagreement` directory of pinned release scores
 with `--review`. No raw scores or reference observations enter the
 public build. Label the checkbox below Parameter and Month “Show typical
-disagreement across stations (P10–P90)” and leave it unchecked by default.
+agreement across stations (P10–P90)” and leave it unchecked by default.
 Place “How to read the whiskers” immediately after the Monthly data table
 in an independently collapsible section, closed by default. Explain the
 caps, the candidate’s relative position and the limits of interpretation.
 
 Use the frozen B3.1 reference by field and month. For the plotted
 candidate value V, release discrepancy score S and B3 screening scale K,
-place the two caps at V + K × (P10 − S) and V + K × (P90 − S). Use the
-unrounded thresholds and score. Report the empirical percentage of
-reference scores at or below S, including ties. The rank describes
-disagreement. It says nothing about the direction of error. These translated
-positions are not weather limits or confidence intervals. The marker can
-fall outside the bar. Do not clip to physical bounds or force a midpoint.
+place the upper cap at V + K × (S − P10) and the lower cap at
+V + K × (S − P90), using unrounded discrepancy thresholds. A lower
+discrepancy means stronger agreement. The upper cap marks the A boundary
+and the lower cap marks the D/F boundary. Equality earns the better grade.
+Report the share of reference scores strictly above S as the percentage
+of stations with weaker agreement. Reuse the stored offsets and rank.
+These translated positions are not weather limits or confidence intervals.
+Do not clip to physical bounds or force the marker to the midpoint.
 
-Draw one thin black I behind each graded candidate point. Omit missing,
+Draw a thin black stem with a grade A green upper cap and a grade F red
+lower cap behind each graded candidate point. Omit missing,
 historical, single-source S, unresolved and ungraded cells. Keep the
 original historical grading policy for earlier snapshots. Hide bars with
 the candidate. Keep other lines, marker conventions, table values and

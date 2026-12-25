@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-us-2027-agreement-whiskers](20261225-us-2027-agreement-whiskers/package.md) | EXECUTED-COMPLETE — Show stronger agreement higher on each whisker with grade-colored caps. |
 | [20261225-us-2027-station-cache](20261225-us-2027-station-cache/package.md) | EXECUTED-COMPLETE — Refresh explorer resources when a new build changes their content. |
 | [20261225-us-2027-disagreement-whiskers](20261225-us-2027-disagreement-whiskers/package.md) | EXECUTED-COMPLETE — Show optional disagreement whiskers and simplify station cell notes. |
 | [20261225-us-2027-map-station-return](20261225-us-2027-map-station-return/package.md) | EXECUTED-COMPLETE — Center the returning station and show names at maximum explorer zoom. |

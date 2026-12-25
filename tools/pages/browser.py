@@ -359,7 +359,7 @@ def notebook(page, base, path):
 
 
 def whiskers(page):
-    toggle = page.get_by_label("Show typical disagreement across stations (P10–P90)")
+    toggle = page.get_by_label("Show typical agreement across stations (P10–P90)")
     hint = page.locator("#chart + details#whiskerHelp")
     table = page.locator("#chart details")
     bars = page.locator("#chart .whisker")
@@ -370,8 +370,18 @@ def whiskers(page):
     toggle.check()
     assert bars.count() == 12 and not hint.evaluate("el => el.open")
     assert bars.first.get_attribute("stroke") == "black"
+    assert bars.first.evaluate("""bar => {
+        const candidate = bar.parentNode.querySelector("circle").cy.baseVal.value;
+        const top = bar.querySelector(".gA"), bottom = bar.querySelector(".gF");
+        const y = path => path.getPointAtLength(0).y;
+        const color = grade => getComputedStyle(document.querySelector("#heat ." + grade)).backgroundColor;
+        return getComputedStyle(top).stroke === color("gA")
+            && getComputedStyle(bottom).stroke === color("gF")
+            && y(top) < candidate && candidate < y(bottom)
+            && candidate - y(top) > y(bottom) - candidate;
+    }""")
     hint.locator("summary").click()
-    assert "81.2%" in hint.inner_text() and table.evaluate("el => el.open")
+    assert "18.8%" in hint.inner_text() and table.evaluate("el => el.open")
     assert "not confidence intervals" in hint.inner_text()
     table.locator("summary").click()
     assert hint.evaluate("el => el.open")
