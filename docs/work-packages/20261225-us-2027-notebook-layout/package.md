@@ -66,3 +66,12 @@ navigation gap needed tightening at small desktop widths.
   On repeat, all 38 private HTTPS viewport screenshots matched the staged
   build exactly. Verified both new pages byte for byte over HTTPS.
   Public hosting, station selection and production defaults are unchanged.
+
+## About follow-up
+
+Added two paragraphs on station checks, monthly estimates and retained
+2015 inputs. The 60 mm example is illustrative. Repeated the public build,
+checked both builds and ran the six notebook tests. Only about.html changed
+in the preview. Compared About and Guide at 1366 and 390 px before and
+after the edit. Guide was unchanged. Both pages matched over HTTPS and
+the About accessibility checks passed at both widths.
