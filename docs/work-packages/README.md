@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261224-us-2027-map-pan](20261224-us-2027-map-pan/package.md) | EXECUTED-COMPLETE — Pan the station map at its starting zoom and retain keyboard focus indication. |
 | [20261224-us-2027-precip-map](20261224-us-2027-precip-map/package.md) | EXECUTED-COMPLETE — Add annual precipitation beside station agreement using the FSWEPP2 PRISM palette. |
 | [20261224-us-2027-period-fix](20261224-us-2027-period-fix/package.md) | EXECUTED-COMPLETE — Restore the seasonal explorer and exclude the period difference from 1996–2025 grades. |
 | [20261224-us-2027-seasonal](20261224-us-2027-seasonal/package.md) | EXECUTED-COMPLETE — Paired seasonal tabs, historical markers, interactive station series and two-decimal tables. |

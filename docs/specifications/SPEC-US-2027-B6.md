@@ -278,3 +278,10 @@ review and disclose their use. Keep unavailable totals distinct from
 zero. Apply FSWEPP2's PRISM precipitation colors and inclusive lower
 limits in inches to unrounded totals using 25.4 mm per inch. Provide
 a discrete colorbar and readable values in millimeters.
+
+### Station map navigation
+
+Allow pointer drags and arrow keys to pan from the initial extent.
+A drag must not activate a station, even when the pointer returns to
+its starting point. Keep marker clicks and taps, keyboard focus
+indication and the control to restore the full centered map.

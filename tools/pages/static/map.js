@@ -114,11 +114,22 @@ function drawAtlas(topology, select) {
     y = 0,
     points = [],
     drag = null;
-  function view() {
-    x = Math.max(0, Math.min(1000 - 1000 / zoom, x));
-    y = Math.max(0, Math.min(610 - 610 / zoom, y));
-    svg.style.touchAction = zoom > 1 ? "none" : "pan-y pinch-zoom";
+  function pan() {
+    // At full extent let the user center any part of the map.
+    x =
+      zoom === 1
+        ? Math.max(-500, Math.min(500, x))
+        : Math.max(0, Math.min(1000 - 1000 / zoom, x));
+    y =
+      zoom === 1
+        ? Math.max(-305, Math.min(305, y))
+        : Math.max(0, Math.min(610 - 610 / zoom, y));
     svg.setAttribute("viewBox", `${x} ${y} ${1000 / zoom} ${610 / zoom}`);
+    tip.hidden = true;
+  }
+  function view() {
+    pan();
+    svg.style.touchAction = zoom > 1 ? "none" : "pinch-zoom";
     group
       .querySelectorAll("circle")
       .forEach((c) => c.setAttribute("r", 4.6 / Math.pow(zoom, 0.7)));
@@ -129,6 +140,7 @@ function drawAtlas(topology, select) {
     const factor = Math.max(1, Math.min(z, 8));
     x += 500 / zoom - 500 / factor;
     y += 305 / zoom - 305 / factor;
+    if (factor === 1) x = y = 0;
     zoom = factor;
     view();
   }
@@ -146,7 +158,7 @@ function drawAtlas(topology, select) {
       e.preventDefault();
       x += (move[0] * 150) / zoom;
       y += (move[1] * 150) / zoom;
-      view();
+      pan();
     }
     if (e.key === "Escape") tip.hidden = true;
   };
@@ -166,16 +178,21 @@ function drawAtlas(topology, select) {
     return near;
   }
   svg.onpointerdown = (e) => {
-    if (zoom > 1) svg.setPointerCapture(e.pointerId);
-    drag = { a: e.clientX, b: e.clientY, x, y };
+    if (e.button !== 0 || !e.isPrimary) return;
+    svg.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, a: e.clientX, b: e.clientY, x, y, moved: false };
   };
   svg.onpointermove = (e) => {
-    if (drag && zoom > 1) {
-      const s = 1000 / svg.clientWidth / zoom;
-      x = drag.x + (drag.a - e.clientX) * s;
-      y = drag.y + (drag.b - e.clientY) * s;
-      view();
-      tip.hidden = true;
+    if (drag) {
+      if (e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.a,
+        dy = e.clientY - drag.b;
+      if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+      drag.moved = true;
+      const scale = 1000 / svg.clientWidth / zoom;
+      x = drag.x - dx * scale;
+      y = drag.y - dy * scale;
+      pan();
       return;
     }
     const p = closest(e);
@@ -193,7 +210,8 @@ function drawAtlas(topology, select) {
     }
   };
   svg.onpointerup = (e) => {
-    if (drag && Math.hypot(e.clientX - drag.a, e.clientY - drag.b) < 6) {
+    if (drag?.id !== e.pointerId) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.a, e.clientY - drag.b) < 6) {
       const p = closest(e);
       if (p) select(p.station);
     }
@@ -202,8 +220,8 @@ function drawAtlas(topology, select) {
   svg.onpointerleave = () => {
     tip.hidden = true;
   };
-  svg.onpointercancel = () => {
-    drag = null;
+  svg.onlostpointercapture = svg.onpointercancel = (e) => {
+    if (drag?.id === e.pointerId) drag = null;
   };
   return function update(list, pass, preserveView = false) {
     tip.hidden = true;
