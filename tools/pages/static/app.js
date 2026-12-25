@@ -330,6 +330,37 @@ function guide() {
 const fieldTitle = (i, m) => data.fields[i][1] + " · " + months[m];
 const wrapTable = (head, body) =>
   `<div class="scroll" tabindex="0" role="region" aria-label="${head.join(" · ")}"><table><thead><tr>${head.map((x) => "<th>" + x + "</th>").join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+function monthlyPlot(label, unit, values, m = null, styles = ["#006852"]) {
+  const all = values.flat().filter((v) => v !== null);
+  if (!all.length) return "<p>No monthly data available.</p>";
+  const min = Math.min(...all),
+    max = Math.max(...all),
+    pad = (max - min || 1) * 0.1;
+  const low = m == null && unit !== "°C" ? 0 : min - pad,
+    high = max + pad;
+  const x = (i) => 87 + i * 43,
+    y = (v) => 22 + (174 * (high - v)) / (high - low);
+  const points = values
+    .map((series, k) => {
+      let path = "";
+      series.forEach((v, i) => {
+        if (v != null)
+          path += (series[i - 1] == null ? "M" : "L") + x(i) + " " + y(v);
+      });
+      return `<g stroke="${styles[k]}" stroke-width="${k === values.length - 1 ? 3.5 : 2}" fill="none"><path d="${path}" stroke-dasharray="${k === 0 && values.length > 1 ? "6 4" : "none"}"/>${series.map((v, i) => (v === null ? "" : `<circle cx="${x(i)}" cy="${y(v)}" r="${i === m ? 4 : 2.5}" fill="white"><title>${months[i]} · ${fmt(v, 5)} ${unit}</title></circle>`)).join("")}</g>`;
+    })
+    .join("");
+  return `<div class="panelhead"><h2>${label}</h2><span class="minor">${unit}</span></div>
+    <div class="plot"><svg viewBox="0 0 590 232" role="img" aria-label="Monthly ${label}. Numeric equivalents follow.">
+    ${[0, 1, 2, 3, 4]
+      .map((i) => {
+        const v = low + (i * (high - low)) / 4;
+        return `<path d="M69 ${y(v)} H575" stroke="#dce4e5"/><text x="62" y="${y(v) + 4}" text-anchor="end">${fmt(v, m == null ? 1 : 2)}</text>`;
+      })
+      .join("")}
+    ${m == null ? "" : `<rect x="${x(m) - 16}" y="14" width="32" height="191" fill="#e4f5ee"/>`}
+    ${points}${months.map((name, i) => `<text x="${x(i)}" y="222" text-anchor="middle">${name}</text>`).join("")}</svg></div>`;
+}
 function chart(rows, field, m, adjusted) {
   const [, label, unit] = data.fields[field];
   const styles = ["#5c677c", "#ae510a", "#7844b6", "#1974bb", "#006852"];
@@ -340,39 +371,14 @@ function chart(rows, field, m, adjusted) {
     pass + "_value",
   ];
   const values = keys.map((k) => rows.map((r) => r[k]));
-  const all = values.flat().filter((v) => v !== null);
-  if (!all.length) return "<p>No monthly data available.</p>";
-  const min = Math.min(...all),
-    max = Math.max(...all),
-    pad = (max - min || 1) * 0.1;
-  const low = min - pad,
-    high = max + pad;
-  const x = (i) => 56 + i * 43,
-    y = (v) => 22 + (174 * (high - v)) / (high - low);
   const color = (i) => `style="--series:${styles[i]}"`;
-  const points = values
-    .map((series, k) => {
-      let path = "";
-      series.forEach((v, i) => {
-        if (v != null)
-          path += (series[i - 1] == null ? "M" : "L") + x(i) + " " + y(v);
-      });
-      return `<g stroke="${styles[k]}" stroke-width="${k === 4 ? 3.5 : 2}" fill="none"><path d="${path}" stroke-dasharray="${k === 0 ? "6 4" : "none"}"/>${series.map((v, i) => (v === null ? "" : `<circle cx="${x(i)}" cy="${y(v)}" r="${i === m ? 4 : 2.5}" fill="white"/>`)).join("")}</g>`;
-    })
-    .join("");
-  return `<div class="panelhead"><h2>${label}</h2><span class="minor">${unit}</span></div>
-    <div class="plot"><svg viewBox="0 0 560 232" role="img" aria-label="Monthly ${label}. Numeric equivalents follow.">
-    ${[4]
-      .map((i) => {
-        const v = low + (i * (high - low)) / 4;
-        return `<path d="M50 ${y(v)} H538" stroke="#dce4e5"/><text x="44" y="${y(v) + 4}" text-anchor="end">${fmt(v, 2)}</text>`;
-      })
-      .join("")}
-    <rect x="${x(m) - 16}" y="14" width="32" height="191" fill="#e4f5ee"/>
-    ${points}${months.map((name, i) => `<text x="${x(i)}" y="222" text-anchor="middle">${name}</text>`).join("")}</svg></div>
+  return (
+    monthlyPlot(label, unit, values, m, styles) +
+    `
     <div class="series">${labels.map((name, k) => `<span ${color(k)}>${name} <b>${fmt(values[k][m])}</b></span>`).join("")}</div>
     <p class="caption">${months[m]} · ${passName(pass)} · ${adjusted ? "Adjusted" : "Raw"} grid values. Gaps indicate missing data. E uses 2015.</p>
-    <details><summary>Monthly data table</summary>${wrapTable(["Month", ...labels], months.map((n, i) => `<tr><th>${n}</th>${values.map((s) => "<td>" + fmt(s[i], 5) + "</td>").join("")}</tr>`).join(""))}</details>`;
+    <details><summary>Monthly data table</summary>${wrapTable(["Month", ...labels], months.map((n, i) => `<tr><th>${n}</th>${values.map((s) => "<td>" + fmt(s[i], 5) + "</td>").join("")}</tr>`).join(""))}</details>`
+  );
 }
 function diagnostics(r, doc, unit) {
   const terms = ["score", "error", "split", "terrain"];
@@ -386,21 +392,72 @@ function diagnostics(r, doc, unit) {
     ${wrapTable(["Measure", "First", "Selected"], [["value", "Value (" + unit + ")"], ["grade", "Agreement"], ["flag", "B3 screen"], ...terms.map((t, i) => [t, ["Score", "Fit error", "Period shift", "Terrain effect"][i]])].map(([k, n]) => `<tr><th>${n}</th>${["first", "final"].map((v) => "<td>" + (["flag", "grade"].includes(k) ? r[v + "_" + k] : fmt(r[v + "_" + k], 5)) + "</td>").join("")}</tr>`).join(""))}
     <p class="minor">Grid range ${fmt(r.spread)} ${unit} · matched fit instances ${fmt(r.fit_years)}. Score is dimensionless. — means unavailable. A zero adjustment does not establish agreement.</p></section></div>`;
 }
+const normalLabels = [
+  "Precipitation",
+  "Wet days",
+  "Mean daily high",
+  "Mean daily low",
+];
+const normalUnits = ["mm", "days", "°C", "°C"];
+
+function annual(values, field) {
+  if (values.includes(null)) return "—";
+  // Mean month lengths over 1991–2020, including eight February 29s.
+  const days = [31, 28 + 8 / 30, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const value =
+    field < 2
+      ? values.reduce((sum, v) => sum + v, 0)
+      : values.reduce((sum, v, i) => sum + v * days[i], 0) / (365 + 8 / 30);
+  return fmt(value, 1) + " " + normalUnits[field];
+}
 function currentNormals(s) {
-  if (revised !== "current") return "";
   if (!s.normals)
-    return '<p class="notice">No B3.8 station file is available for this unresolved record.</p>';
-  const total = (i) =>
-    s.normals.every((m) => m[i] != null)
-      ? s.normals.reduce((t, m) => t + m[i], 0)
-      : null;
-  const title =
-    total(0) == null
-      ? "Some months retain historical values"
-      : `${fmt(total(0), 1)} mm on ${fmt(total(1), 1)} wet days per year`;
-  return `<details class="panel padded station-normals"><summary>B3.8 normals · ${title}</summary>
-  ${wrapTable(["Month", "Precip. (mm)", "Wet days", "High (°C)", "Low (°C)"], s.normals.map((row, i) => `<tr><th>${months[i]}</th>${row.map((x) => `<td>${fmt(x, 1)}</td>`).join("")}</tr>`).join(""))}
-  <p class="minor">Expected from the printed station parameters. A dash marks a retained historical field. <a href="regions.html">Compare regions</a></p></details>`;
+    return '<p class="note">No B3.8 station file is available for this unresolved record.</p>';
+  const columns = normalLabels.map((_, i) => s.normals.map((row) => row[i]));
+  const available = columns.map((series) => series.some((v) => v != null));
+  const first = available.indexOf(true);
+  if (first < 0)
+    return '<p class="note">This station retains historical values for all four measures. No B3.8 normals are available.</p>';
+  return `<section class="panel padded station-normals">
+  <div class="panelhead"><h2>B3.8 station summary · 1991–2020</h2><a href="regions.html">Compare regions</a></div>
+  <div class="two"><div><p class="minor">Choose a measure to see how it varies by month.</p>
+  <div class="annual" role="group" aria-label="Annual normals">${normalLabels
+    .map(
+      (name, i) =>
+        `<button aria-pressed="${i === first}" ${available[i] ? "" : "disabled"}>${name}<strong>${annual(columns[i], i)}</strong></button>`,
+    )
+    .join("")}</div>
+  <div id="seasonal" aria-live="polite"></div></div>
+  <div>${wrapTable(["Month", "Precip. (mm)", "Wet days", "High (°C)", "Low (°C)"], s.normals.map((row, i) => `<tr><th scope="row">${months[i]}</th>${row.map((x) => `<td>${fmt(x, 1)}</td>`).join("")}</tr>`).join(""))}
+  <p class="minor">Wet days have more than 0 mm of precipitation. These are expected values from the station file. ${columns.some((c) => c.includes(null)) ? "A dash marks a retained historical month. Annual values require all 12 estimated months." : "Annual temperatures are weighted by days in each month."}</p></div></div></section>`;
+}
+function setupNormals(rows) {
+  const buttons = Array.from(document.querySelectorAll(".annual button"));
+  function show(i) {
+    buttons.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    $("seasonal").innerHTML = monthlyPlot(normalLabels[i], normalUnits[i], [
+      rows.map((r) => r[i]),
+    ]);
+  }
+  buttons.forEach((b, i) => {
+    b.onclick = () => show(i);
+    if (b.getAttribute("aria-pressed") === "true") show(i);
+  });
+}
+function parameterChart(s, field, month) {
+  if (!s.normals) return "";
+  if (!s.estimates)
+    return '<p class="note">This preview has no B3.8 parameter download. See <a href="releases.html">Versions</a> for availability.</p>';
+  const [, label, unit] = data.fields[field];
+  const series = s.estimates.slice(12 * field, 12 * field + 12);
+  if (series.every((v) => v == null))
+    return '<p class="note">This parameter retains historical values in all 12 months.</p>';
+  return (
+    monthlyPlot(label, unit, [series], month) +
+    `<div class="series"><strong>${months[month]} · B3.8</strong> ${series[month] == null ? "Historical value retained" : fmt(series[month], 5) + " " + unit}</div>
+    ${wrapTable(["Month", label + " (" + unit + ")"], months.map((name, i) => `<tr${i === month ? ' aria-current="true"' : ""}><th scope="row">${name}</th><td>${fmt(series[i], 5)}</td></tr>`).join(""))}
+    <p class="minor">Printed B3.8 estimates in the units shown. A dash marks a retained historical value.</p>`
+  );
 }
 async function stationView(s) {
   active("explore");
@@ -445,13 +502,14 @@ async function stationView(s) {
     <div><div class="panel padded"><div class="panelhead"><h2 id="selected"></h2><span id="cellGrade"></span></div>
       <p id="cellNote" aria-live="polite" class="minor"></p>
       <div class="pickers"><label>Parameter<select id="field">${fieldOptions()}</select></label><label>Month<select id="month">${options(months.map((name, i) => [i, name]))}</select></label></div>
-      <div id="chart"></div>${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : '<p class="note">Summary view · See Versions for snapshot availability. Detailed source charts are available for the reference in the local archive.</p>'}</div></div></div>
+      <div id="chart"></div>${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : revised === "current" ? "" : '<p class="note">Summary view · See Versions for snapshot availability. Detailed source charts are available for the reference in the local archive.</p>'}</div></div></div>
     <div id="details"></div>
     <details class="panel padded versions"><summary>Station grade evidence · both passes</summary>
     ${wrapTable(["Pass", "Grade", "Original D", "Estimates", "History", "Unresolved"], ["first", "final"].map((v) => `<tr><th>${passName(v)}</th><td>${badge(s[v].grade)}</td>${s[v].counts.map((n) => "<td>" + n + "</td>").join("")}</tr>`).join(""))}
     <p>Station grade uses the share of D flags in original estimated slots. E and U are outside the ratio. Version ${versionId(revised)} · ${data.policy}.</p>
     ${doc ? '<p class="digests">Parameter SHA-256 · ' + s.sha + "<br>Database SHA-256 · " + data.identity.database_sha256 + "</p>" : ""}</details>
     <p class="note">Agreement is relative to B3.1. Original B3 screening warnings use a different scale. <a href="./#guide">Review the method</a>.</p>`;
+  if ($("seasonal")) setupNormals(s.normals);
   $("copy").onclick = async () => {
     const url = new URL(stationPath(s), document.baseURI).href;
     try {
@@ -508,7 +566,9 @@ async function stationView(s) {
         if (rect.right > right) $("heat").scrollLeft += rect.right - right;
       }
     });
-    if (doc) {
+    if (revised === "current") {
+      $("chart").innerHTML = parameterChart(s, field, m);
+    } else if (doc) {
       $("chart").innerHTML = chart(
         rows.slice(field * 12, field * 12 + 12),
         field,

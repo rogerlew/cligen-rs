@@ -176,3 +176,19 @@ descriptive view of the geographically withheld station locations
 where supported. Never use reserved observations or infer calibration.
 Expose only regional aggregates and derived B3.8 normals for estimated
 months. Keep historical station parameters and local errors private.
+
+### B3.8 station summary
+
+Show expected precipitation, wet days (>0 mm), and mean daily highs
+and lows for 1991–2020 on the B3.8 station route. Use the published
+monthly normals. Sum precipitation and wet days and average temperatures
+by calendar day (eight leap days in 30 years). Require all twelve months
+separately for each annual value. Mark retained months as gaps in the
+chart and table and keep unresolved records distinct.
+
+In builds with the approved 2027.b6.2 download, link the agreement
+selector to a monthly curve and numeric table for each of the twelve
+fields. Read only the verified snapshot. Show the printed estimates in
+the existing display units and mask historical and unresolved slots.
+Without that snapshot, provide the four derived normals only. Never
+substitute B3.1 diagnostics, raw grids or observed series.

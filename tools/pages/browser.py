@@ -291,7 +291,7 @@ def notebook(page, base, path):
         )
 
 
-def exercise(page, base, mobile, full):
+def exercise(page, base, mobile, full, path):
     page.goto(base)
     page.wait_for_selector("#dots circle")
     assert page.locator("#dots circle").count() == 2757
@@ -304,14 +304,58 @@ def exercise(page, base, mobile, full):
     page.click(".row")
     page.wait_for_selector("#heat button")
     assert "version=2027.b6.2&station=id106388.par" in page.url
-    page.click(".station-normals summary")
+    assert page.locator(".annual strong").all_text_contents() == [
+        "584 mm",
+        "111.7 days",
+        "14.3 °C",
+        "-0.8 °C",
+    ]
+    assert page.locator("#seasonal svg circle").count() == 12
+    page.get_by_role("button", name="Mean daily low").click()
+    assert "Mean daily low" in page.inner_text("#seasonal")
+    assert "-9.4" in page.locator("#seasonal circle title").first.text_content()
+    assert page.locator(".station-normals table").is_visible()
+    if (path / "2027.b6.2.tar.gz").exists():
+        assert page.locator("#chart svg").count() == 1
+        assert page.locator("#chart tbody tr").count() == 12
+        assert "5.81914" in page.inner_text("#chart")
+        page.select_option("#field", "3")
+        page.select_option("#month", "11")
+        assert "0.66" in page.inner_text("#chart tbody tr:last-child")
+        assert "Dec" in page.inner_text("#chart .series")
+        page.locator('#heat button[data-index="60"]').click()
+        assert "0.80556" in page.inner_text("#chart tbody tr:first-child")
+    else:
+        assert "Versions" in page.inner_text("#chart")
     assert page.locator(".station-normals tbody tr").count() == 12
     audit(page, "B3.8 station")
     page.click('[data-model="B3.2"]')
     page.wait_for_selector("#heat button")
+    assert not page.locator(".station-normals").count()
     assert "version=2027.b6.1&station=id106388.par" in page.url
     page.click('[data-model="B3.8"]')
     page.wait_for_selector(".station-normals")
+    station = base + "stations/?collection=us-2027&version=2027.b6.2&station="
+    page.goto(station + "az024702.par")
+    page.wait_for_selector("#seasonal")
+    assert page.locator("#seasonal svg circle").count() == 8
+    if (path / "2027.b6.2.tar.gz").exists():
+        assert page.locator("#chart svg circle").count() == 8
+        assert "—" in page.inner_text("#chart tbody tr:nth-child(4)")
+    assert page.locator(".annual strong").all_text_contents()[:2] == ["—", "—"]
+    page.get_by_role("button", name="Mean daily high").click()
+    assert page.locator("#seasonal svg circle").count() == 12
+    page.goto(station + "ak500352.par")
+    page.wait_for_selector("#seasonal")
+    assert "Mean daily high" in page.inner_text("#seasonal")
+    for key, message in [
+        ("ak505076.par", "historical values for all"),
+        ("pi914229.par", "unresolved record"),
+    ]:
+        page.goto(station + key)
+        page.wait_for_selector("#heat button")
+        assert message in page.inner_text("main")
+        assert not page.locator("#seasonal").count()
     page.click('nav [href="regions.html"]')
     page.wait_for_selector("#regional tbody tr")
     assert page.locator("#regional tbody tr").count() == 10
@@ -467,7 +511,7 @@ def run(path, full):
                     errors.append("external") if not r.url.startswith(base) else None
                 ),
             )
-            exercise(page, base, mobile, full)
+            exercise(page, base, mobile, full, path)
             notebook(page, base, path)
             print("passed", width, "pixels")
         good = "collection=us-2027&version=2027.b4.1&station=id106388.par"

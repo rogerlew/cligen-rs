@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import os
+import tarfile
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -49,7 +50,44 @@ def read(path):
         return {r["par"]: r for r in csv.DictReader(f)}
 
 
-def summary():
+def display_value(field, x):
+    """Convert printed .par units to the units in FIELDS."""
+    if field in ("p_mean", "p_sd"):
+        return x * 25.4
+    if field in ("tmax", "tmin", "dew"):
+        return (x - 32) * 5 / 9
+    if field in ("sdmax", "sdmin"):
+        return x * 5 / 9
+    if field in ("solar", "solar_sd"):
+        return x * 0.04184
+    return x
+
+
+def estimates(packages, version, stations):
+    receipt = json.loads((PROMOTION / "releases.json").read_bytes())[version]
+    archive = verified(packages / (version + ".tar.gz"), receipt["archive"])
+    pending = {s["key"]: s for s in stations if s["normals"] is not None}
+    with tarfile.open(archive, "r|gz") as bundle:
+        for member in bundle:
+            if not member.name.endswith(".par"):
+                continue
+            station = pending.pop(member.name)
+            flags = station["current"]["flags"]
+            lines = bundle.extractfile(member).read().splitlines()
+            values = []
+            for field, (_, _, record) in FIELDS.items():
+                line = lines[record - 1]
+                for j in range(8, 80, 6):
+                    values.append(
+                        None
+                        if flags[len(values)] in "EU"
+                        else round(display_value(field, float(line[j : j + 6])), 6)
+                    )
+            station["estimates"] = values
+    assert not pending
+
+
+def summary(packages=None):
     inputs()
     receipt = json.loads((B4 / "verification.json").read_bytes())
     for name, h in receipt["reports"].items():
@@ -98,10 +136,13 @@ def summary():
                 "flags": "".join(flags[par][v + "_" + k] for k in FIELDS),
             }
         index.append(item)
+    primary = "2027.b6.2"
+    if packages:
+        estimates(packages, primary, index)
     return {
         "collection": COLLECTION,
         "version": VERSION,
-        "primary": "2027.b6.2",
+        "primary": primary,
         "movement": json.loads((PROMOTION / "comparison.json").read_bytes())[
             "stations"
         ],
@@ -147,7 +188,7 @@ def shell(h, base):
 
 def main(out, folder=None, packages=None):
     os.umask(0o077)
-    data = summary()
+    data = summary(packages)
     if folder:
         from archive import private_target
 

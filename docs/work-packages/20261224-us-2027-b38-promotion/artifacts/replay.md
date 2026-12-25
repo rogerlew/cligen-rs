@@ -69,6 +69,10 @@ for file in normals.json station_normals.json; do cmp "$w/regional/$file" "$a/$f
 
 ## Notebook
 
+For the original site checksums use the promotion checkout at 6507cce.
+The [station summary update](../../20261224-us-2027-b38-summary/package.md)
+has separate preview hashes and uses the same immutable releases.
+
 Use the [B6 browser environment](../../20261224-us-2027-b5a-b6/artifacts/replay.md#verify-downloads-and-the-full-view)
 including CHROMIUM and AXE_JS. The public build requires only Python
 and the repository. The staged build also needs all three bundles.

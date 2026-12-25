@@ -103,7 +103,7 @@ def check(out, folder, packages=None):
     for base, path in (("./", out), ("../", out / "stations")):
         assert (path / "index.html").read_text() == shell(sha(raw), base)
     data = json.loads(raw)
-    public = summary()
+    public = summary(packages)
     assert len(data["stations"]) == 2765 and data["full"] == bool(folder)
     for station in data["stations"]:
         url = urlsplit(station["url"])
@@ -119,6 +119,15 @@ def check(out, folder, packages=None):
             ("station", station["key"]),
         ]
         assert data["primary"] == "2027.b6.2"
+        if packages and station["normals"] is not None:
+            assert all(
+                (value is None) == (flag in "EU")
+                for value, flag in zip(
+                    station["estimates"], station["current"]["flags"], strict=True
+                )
+            )
+        else:
+            assert "estimates" not in station
         if station["normals"] is not None:
             assert len(station["normals"]) == 12
             for i, month in enumerate(station["normals"]):
