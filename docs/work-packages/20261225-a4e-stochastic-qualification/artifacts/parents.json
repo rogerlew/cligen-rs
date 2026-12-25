@@ -1,0 +1,752 @@
+{
+  "100": {
+    "days": 10957,
+    "index": 100,
+    "messages": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "310d28a19515ec0b69c345b96519234a5c4c563c197c7b27a9079e5ed909263b",
+    "quality": "56c437ff2813081298f0e4f012628a17e04c9e44d6488d3d9b67feb8857e32ee",
+    "retries": 0,
+    "scenario": [
+      0,
+      30,
+      "continuous",
+      1234
+    ],
+    "spec": "821eba92dc99763f01d53219883505ce1c206f753be734a9dd54dc5b19bbe45c",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "120d0c989dfc8cedcfdd976fa97676bd34c584374cd1faee33b545039924af06",
+    "warning_count": 0
+  },
+  "101": {
+    "days": 10957,
+    "index": 101,
+    "messages": "6b127587e26d9eb15e64bba2ac1b90fefabf8393423e1ae68dcc0630548fc007",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "7cf95a74fdad3c750928a997126ecab5beebc36aa765cf7f3d8505c313d0cc04",
+    "quality": "3ca6f19cefe748d9d0a8a73e5f7f3deaef1f4e7ccce21070fd81046226061643",
+    "retries": 1,
+    "scenario": [
+      0,
+      30,
+      "continuous",
+      48000
+    ],
+    "spec": "f1f964741b20686051a951cd07c662140095d0dd03e78a35db5da3393685c52b",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "77424cf6aebcb4ab52d9e0659a07ae6941727834645c5c2e8725bfd3f79d6f5c",
+    "warning_count": 1
+  },
+  "102": {
+    "days": 10957,
+    "index": 102,
+    "messages": "1e44f6513887c8473335d35f3c891d1ad6c25ce582e38b8ab0d6cceef67c8744",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "fe10b2c3a8aa5634833a617736c8b1a8c4b844b120a4d5c8e9f69b8e4dc59931",
+    "quality": "88af0bc72e34c3f7e63d3a046680843c83382f5986d1b8a44cc0625154ad12ad",
+    "retries": 1,
+    "scenario": [
+      0,
+      30,
+      "continuous",
+      95000
+    ],
+    "spec": "9375d4f43bd7c5a95dcb92dc990b50a6f7f21f8b0a0bd657768eb90c3ded822f",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "dccf7decc680fc15bd3e7ce46a089869e90bff2a9684e7a2b8e75baed937bad3",
+    "warning_count": 1
+  },
+  "103": {
+    "days": 10957,
+    "index": 103,
+    "messages": "fd7704c36900fe043bbc754a37882e7fd36a78cc728ecffccf9c7103499c33b4",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "d0e11bd5739e4cad4e44fa7a709ddb3039bdac84a65bc06a56296ea610accc35",
+    "quality": "33f9a05a122cac72cbfa3da095fb454f59d393a4606339a47ead78a789db6a6e",
+    "retries": 8,
+    "scenario": [
+      0,
+      30,
+      "k10",
+      1234
+    ],
+    "spec": "d5edb45a1ce6b0be731a33528d8699bf833eb616be8109de54a90a60910400bb",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "9c7f67e8e218bf241e0e6157ca9a7dd1b346f2e98ec189c93300f4d8aa4c0d2e",
+    "warning_count": 8
+  },
+  "104": {
+    "days": 10957,
+    "index": 104,
+    "messages": "dc4699a0bd16946303590f45a07f186c4731d959f2155a4fdd7b34ec8898c4fa",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "5ef4a8d32c552b18a70e22b38d09fa75f1befda18d0592b0f182038830c5d30d",
+    "quality": "c5794640a4d23b8331e353417ad8e8c7c12e7a1955866130d9990709f49c9b42",
+    "retries": 3,
+    "scenario": [
+      0,
+      30,
+      "k10",
+      48000
+    ],
+    "spec": "6813dfb2cefd073dd1f7aec3fabec65a25cb063d98d85c28a6ddb2301e119ad9",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "c68127e6fc9c5ee17ad93ec76fcc0e20af981ec1c1632fe4f3e6625c1689027f",
+    "warning_count": 3
+  },
+  "105": {
+    "days": 10957,
+    "index": 105,
+    "messages": "1e44f6513887c8473335d35f3c891d1ad6c25ce582e38b8ab0d6cceef67c8744",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "c7793608880ac9f06feb8e29b59d187c9234249719fd65d5819aba4388f33806",
+    "quality": "89bfe5af47a98d04154252ae69cf3970e54cd6ab1e4ee5d4ae0933827ba976fe",
+    "retries": 2,
+    "scenario": [
+      0,
+      30,
+      "k10",
+      95000
+    ],
+    "spec": "a8707a61cd8a3b18c9c1942d4089a68febccce7dcaea6eb8900d72ac07f754f2",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "82cab100e7fab364095054233b3f65740d2089a243d86d01721024ba8b49edcb",
+    "warning_count": 1
+  },
+  "106": {
+    "days": 36524,
+    "index": 106,
+    "messages": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "7274fdd0a57b6d02ee58e21c824979f516117fda504e12370dd2855b15fc4bfb",
+    "quality": "579764b760030c6c41f7dbbd876245fb6060c12b9d32d9ccf10b93e500ca551d",
+    "retries": 0,
+    "scenario": [
+      0,
+      100,
+      "continuous",
+      1234
+    ],
+    "spec": "4cc828850470f922c5132c5205ac34968c47a4303d4be59e5c446255cb88c39f",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "50f6690488955e0a22d582ac968568c15b30d984a60637e2a3e497c6514dd023",
+    "warning_count": 0
+  },
+  "107": {
+    "days": 36524,
+    "index": 107,
+    "messages": "6b127587e26d9eb15e64bba2ac1b90fefabf8393423e1ae68dcc0630548fc007",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "e2ad22146863bdec863475a2869029d29200de2bbe688a52ac7b0a9201e6a130",
+    "quality": "3fbccc7ac479acbd249189bb76042bdc69adef6ef22354ef113e8cb085c10e98",
+    "retries": 1,
+    "scenario": [
+      0,
+      100,
+      "continuous",
+      48000
+    ],
+    "spec": "00f8b031f71c5f508171a17caf2223fbe4538197def1d6a42eee9cd259eaf707",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "23184bd88fa938c7d4e4a3793c704a6c06b44f04910e2b01b12c78bb30ccc8a6",
+    "warning_count": 1
+  },
+  "108": {
+    "days": 36524,
+    "index": 108,
+    "messages": "a0efee0ca990f71c98510d705087f47e95e7f0732c30c88c9f1f7e4c7b6ccd4c",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "1e07bb8c06854593ce5206d5b4285d0d4ff4ebb3ee147a550f74c70b82c8e461",
+    "quality": "a37fa84ad55cfe8975cac773b2669e3e0348ae0c999de030a2761e224f27c0f1",
+    "retries": 6,
+    "scenario": [
+      0,
+      100,
+      "continuous",
+      95000
+    ],
+    "spec": "738e8c74be722f4301803bcfa18c3d714474f0578cd5f671ea58e5002cc90b11",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "2533d9c863b462ccedd086adc5dc2d95457f09a30aada203ebbfe9b8ada5fc3d",
+    "warning_count": 6
+  },
+  "109": {
+    "days": 36524,
+    "index": 109,
+    "messages": "310ef8cfe69d5f3862f4ce9e94ea01b89c32dbced276560bd7f34571e1a94af8",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "85bf31b137b674ee7f1fe82421150532aa3839e93035afa3cbed68b0d3328b0f",
+    "quality": "feca8d60c594808ee14e38562e4a18c720e6b1fb21dc40c24989a8dd281f20fa",
+    "retries": 18,
+    "scenario": [
+      0,
+      100,
+      "k10",
+      1234
+    ],
+    "spec": "53f289326e3dcf6391497b7864c3dde498d72efbf72488485533143d38f469a4",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "e4c1d7eb6e8bed02fd38bc22c5bb3fb370d5e1106a2c7c20507975d38ccf2140",
+    "warning_count": 18
+  },
+  "110": {
+    "days": 36524,
+    "index": 110,
+    "messages": "dc4699a0bd16946303590f45a07f186c4731d959f2155a4fdd7b34ec8898c4fa",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "73a4b2f2b67b1cdb4ace8b628bd0e3c101368642cac87c487632cee6b518a81a",
+    "quality": "3af4d10dd4e5cb038410362ec3a9ea917a66b0e45adef29d17d29d6e890974d6",
+    "retries": 3,
+    "scenario": [
+      0,
+      100,
+      "k10",
+      48000
+    ],
+    "spec": "182cfa2a8ed6cb6e2bdf047c866801d442d477eae9f585bc69b523ffddb35921",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "94b04e477e2be6cbedba5840ab181175117f06b665e540fd60c2b211a3ac8f75",
+    "warning_count": 3
+  },
+  "111": {
+    "days": 36524,
+    "index": 111,
+    "messages": "1e44f6513887c8473335d35f3c891d1ad6c25ce582e38b8ab0d6cceef67c8744",
+    "parameter_set": "733856b7840c23282d1903e50d047b3912cd609fdfeb1d9c7cca2d3c595bed9e",
+    "parquet": "5d806d954c6b3c14a91dd68b506bda9779ae6a88093c97fa195103fa7b595f22",
+    "quality": "4f436167b88c3121ba76dde02f60619267b7a158cc209d8346f281af2b3b6878",
+    "retries": 2,
+    "scenario": [
+      0,
+      100,
+      "k10",
+      95000
+    ],
+    "spec": "b1ef2e8da5645e341278087bd2de4eec60117af3f5ca60a3e49961498d325bc9",
+    "station": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+    "text": "ddff6e932bdd03cbde18c7d54547098e42ca1fa959fb4143f4e2b648bd204598",
+    "warning_count": 1
+  },
+  "112": {
+    "days": 10957,
+    "index": 112,
+    "messages": "072aafa1bef67cf9eb14b99c0be35ed9eb4f6042112b71649be9ee51997c0d4a",
+    "parameter_set": "089feb64b4cb7024245d9e7569f04d72dee4cc420956cf01ba585e71f7cf3435",
+    "parquet": "2ba10f34775c4bc8a50c0b8f1ea57055c8523e7c5be91cca76601cda6c85f63f",
+    "quality": "c210ddc1e64b0459f3cef8217fc3a48fcb11a12496f0994a221b790ae202df8f",
+    "retries": 3,
+    "scenario": [
+      1,
+      30,
+      "continuous",
+      1234
+    ],
+    "spec": "821eba92dc99763f01d53219883505ce1c206f753be734a9dd54dc5b19bbe45c",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "text": "16e5aace35110a2f9fb7e3a107613470c5fd94089866a89da2ef4b6a7a4291cd",
+    "warning_count": 3
+  },
+  "113": {
+    "days": 10957,
+    "index": 113,
+    "messages": "e5c668f55140e25f7d8570e39ec7a0d47ae5a9a4be349707e91691a1dcc3b09b",
+    "parameter_set": "089feb64b4cb7024245d9e7569f04d72dee4cc420956cf01ba585e71f7cf3435",
+    "parquet": "547fda0b6a69df826052094e0b5f823321ad3c1eb41f3ca8edfade308994d74a",
+    "quality": "95964537721b7e2c5e08d70438ed3e3e05a2fc18208189783b4c5e079cd98193",
+    "retries": 3,
+    "scenario": [
+      1,
+      30,
+      "continuous",
+      48000
+    ],
+    "spec": "f1f964741b20686051a951cd07c662140095d0dd03e78a35db5da3393685c52b",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "text": "d5061e24c9f0248d309540c5f740b14023b58f3bdedefa58dff0e936f767ac0a",
+    "warning_count": 2
+  },
+  "114": {
+    "days": 10957,
+    "index": 114,
+    "messages": "cd024241326fc37ebc11567428b3e0d1dec9de4b712504e01038f2f0a99de412",
+    "parameter_set": "089feb64b4cb7024245d9e7569f04d72dee4cc420956cf01ba585e71f7cf3435",
+    "parquet": "548312a8bee2dfac01ef8608b796c53acc0347d220949df208ecd3e8f6f49ce9",
+    "quality": "f82a289e7a2ee1287a814a52b41ba90c031f3e4620525c81fa621911f4f03ce6",
+    "retries": 2,
+    "scenario": [
+      1,
+      30,
+      "continuous",
+      95000
+    ],
+    "spec": "9375d4f43bd7c5a95dcb92dc990b50a6f7f21f8b0a0bd657768eb90c3ded822f",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "text": "3bab43f176b950612f85a1b0e88fa31f773c01f16bbe0e09accb8e9f781cf944",
+    "warning_count": 1
+  },
+  "115": {
+    "days": 10957,
+    "index": 115,
+    "messages": "072aafa1bef67cf9eb14b99c0be35ed9eb4f6042112b71649be9ee51997c0d4a",
+    "parameter_set": "089feb64b4cb7024245d9e7569f04d72dee4cc420956cf01ba585e71f7cf3435",
+    "parquet": "6566e5d4074ceab2fd6635f6cc99a2da1c8557d87febccaef42a6f82c961e6ac",
+    "quality": "04b6ba125935537b1317eeaceb7b60e452db77929a4f769ad98d44a064c51f08",
+    "retries": 3,
+    "scenario": [
+      1,
+      30,
+      "k10",
+      1234
+    ],
+    "spec": "d5edb45a1ce6b0be731a33528d8699bf833eb616be8109de54a90a60910400bb",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "text": "f8ec62f89ec3876d5b51708e709fe20810cb7039bdc44cd33dfec04cdc6c99ba",
+    "warning_count": 3
+  },
+  "116": {
+    "days": 10957,
+    "index": 116,
+    "messages": "e5c668f55140e25f7d8570e39ec7a0d47ae5a9a4be349707e91691a1dcc3b09b",
+    "parameter_set": "089feb64b4cb7024245d9e7569f04d72dee4cc420956cf01ba585e71f7cf3435",
+    "parquet": "b5c002a68688fdbf0755b64cf6c2d79525a8a5cf37a1ff20c38d36d4a077fe9c",
+    "quality": "88deb275e0ea581149c4e0229a7b2897deaf652e48ef233eca6dead463ab270c",
+    "retries": 4,
+    "scenario": [
+      1,
+      30,
+      "k10",
+      48000
+    ],
+    "spec": "6813dfb2cefd073dd1f7aec3fabec65a25cb063d98d85c28a6ddb2301e119ad9",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "text": "147cea55ac3009aae4cf7bae1d48624e4dd6787a968392ffe19438145af15261",
+    "warning_count": 2
+  },
+  "117": {
+    "days": 10957,
+    "index": 117,
+    "messages": "927dc7b2007647869f07c674d1e0c10b3611e0bd1c31fdc8c8304d77e4b07184",
+    "parameter_set": "089feb64b4cb7024245d9e7569f04d72dee4cc420956cf01ba585e71f7cf3435",
+    "parquet": "2198903d6e03f77341da943ff1b12865f86ffa199e501b5005da2762363f6f54",
+    "quality": "6e0ea6352b8b3607148c9bb9aac9fbdea33d951de4c561952ba18df09617a49f",
+    "retries": 4,
+    "scenario": [
+      1,
+      30,
+      "k10",
+      95000
+    ],
+    "spec": "a8707a61cd8a3b18c9c1942d4089a68febccce7dcaea6eb8900d72ac07f754f2",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "text": "c9f6d05febb66f7b81b2df1eea73e54970c3f1d2be996b6730705f4a1a7934e9",
+    "warning_count": 3
+  },
+  "118": {
+    "days": 36524,
+    "index": 118,
+    "messages": "fea4d017a3943112e07aaa13676c19a54aac6c7ca48ef4dbabffda0410e6bc8f",
+    "parameter_set": "089feb64b4cb7024245d9e7569f04d72dee4cc420956cf01ba585e71f7cf3435",
+    "parquet": "03c8e1e5c60518de1e15ed2205e82cbcce993d92d1d9e7443689d0391e52045f",
+    "quality": "ddc73146c09cf56a0445a9e9e6b0e86d69064513ac491c3d0045e7c087424c0c",
+    "retries": 15,
+    "scenario": [
+      1,
+      100,
+      "continuous",
+      1234
+    ],
+    "spec": "4cc828850470f922c5132c5205ac34968c47a4303d4be59e5c446255cb88c39f",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "text": "72408c8f51f80900742a2ca5de7432e683c5992bceb6956336b96e578ab8f80c",
+    "warning_count": 11
+  },
+  "119": {
+    "index": 119,
+    "messages": "511772b81a4c98bfdaabd1b45dd8bc9b5315fe2b4883e5ea7da3aeef465c934c",
+    "parent_failure": "cligen: weather: day 36012: invalid weather domain",
+    "scenario": [
+      1,
+      100,
+      "continuous",
+      48000
+    ],
+    "spec": "00f8b031f71c5f508171a17caf2223fbe4538197def1d6a42eee9cd259eaf707",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "warning_count": 5,
+    "wind": {
+      "bits": "0x43b40016",
+      "day": 36012,
+      "diagnostic": "97812984e74b5689cb91f9b34552a2471bf1f75890b727f7e6d68ced05419d26",
+      "draw_fx_g_th_deg": "86202 0.033797845 0.49996808 6.2831726 360.00067",
+      "draws": 86714,
+      "index": 119,
+      "printed": 360,
+      "raw": 360.00067138671875,
+      "spec": "e4fe436ead7f8bf2bdb1332547f4888a6a4ef15d33cad37bbaec5a215d4871b4",
+      "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59"
+    }
+  },
+  "120": {
+    "days": 36524,
+    "index": 120,
+    "messages": "c625ac03d84ad353ba85ad8408492679eae0219ea8fa31f73014a1140db2600f",
+    "parameter_set": "089feb64b4cb7024245d9e7569f04d72dee4cc420956cf01ba585e71f7cf3435",
+    "parquet": "5d10c7a7e54847350a52a282190f4cdb5a9ecabd364652de975324f367c61f7f",
+    "quality": "b5ae5021401c441da786eae2cc6543f7aa15ce063e7bf3ad7f6fa06f94b41744",
+    "retries": 20,
+    "scenario": [
+      1,
+      100,
+      "continuous",
+      95000
+    ],
+    "spec": "738e8c74be722f4301803bcfa18c3d714474f0578cd5f671ea58e5002cc90b11",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "text": "4e88c68181fda8f2ff7363731392aeb004ae55f5a458042b08fd508b1c88e8a9",
+    "warning_count": 19
+  },
+  "121": {
+    "days": 36524,
+    "index": 121,
+    "messages": "fea4d017a3943112e07aaa13676c19a54aac6c7ca48ef4dbabffda0410e6bc8f",
+    "parameter_set": "089feb64b4cb7024245d9e7569f04d72dee4cc420956cf01ba585e71f7cf3435",
+    "parquet": "6196f1e850d81f27007a894f124e3a158267f091663f7bc317237c659fe4a943",
+    "quality": "f85d04bf7bab692355a9d1d80e9766d6f5b988c38f4572f7e70eb1ec5ac6fcf9",
+    "retries": 15,
+    "scenario": [
+      1,
+      100,
+      "k10",
+      1234
+    ],
+    "spec": "53f289326e3dcf6391497b7864c3dde498d72efbf72488485533143d38f469a4",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "text": "f56eafaa2b842f8bb76421e8004d2a8e6a36c2ab4e9bdf33683023d44361b024",
+    "warning_count": 11
+  },
+  "122": {
+    "index": 122,
+    "messages": "0aadc48000102c4fa16ed7a29929ecc52a17fadd3fc65c9458a9560f36b4efbd",
+    "parent_failure": "cligen: weather: day 36012: invalid weather domain",
+    "scenario": [
+      1,
+      100,
+      "k10",
+      48000
+    ],
+    "spec": "182cfa2a8ed6cb6e2bdf047c866801d442d477eae9f585bc69b523ffddb35921",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "warning_count": 68,
+    "wind": {
+      "bits": "0x43b40016",
+      "day": 36012,
+      "diagnostic": "b831f4729c119077f1809caa015fb7c1273d52097667158bad6018ff28f5598a",
+      "draw_fx_g_th_deg": "86202 0.033797845 0.49996808 6.2831726 360.00067",
+      "draws": 86714,
+      "index": 122,
+      "printed": 360,
+      "raw": 360.00067138671875,
+      "spec": "10da173118a558489d358be390ac98280e1da0d9db9a5815cdf1df3326d3c12e",
+      "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59"
+    }
+  },
+  "123": {
+    "days": 36524,
+    "index": 123,
+    "messages": "927dc7b2007647869f07c674d1e0c10b3611e0bd1c31fdc8c8304d77e4b07184",
+    "parameter_set": "089feb64b4cb7024245d9e7569f04d72dee4cc420956cf01ba585e71f7cf3435",
+    "parquet": "f5b4c33092ab396ea831c1db27f20ceafe861bae036b8d3ad9e300efa740f741",
+    "quality": "6becff26b3e86ce2393c382da814e0ace56194572364a6402bfdfa919724b0a3",
+    "retries": 4,
+    "scenario": [
+      1,
+      100,
+      "k10",
+      95000
+    ],
+    "spec": "b1ef2e8da5645e341278087bd2de4eec60117af3f5ca60a3e49961498d325bc9",
+    "station": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+    "text": "0b8862fb480b2db14470ca58e407ff1502a6fb024a330073252a018c6dbb1472",
+    "warning_count": 3
+  },
+  "124": {
+    "days": 10957,
+    "index": 124,
+    "messages": "d2cc46f02357190c96be7562c4edcab9e94e67094111121b0186b873c6c02488",
+    "parameter_set": "70e681085818036ff3cddeacc2409a1b89ada03227d6b92c91eaba52512e5498",
+    "parquet": "1cf1db49f0d58c1d603f4d814c7ead71a737a84788a17feac73ce434cbf85871",
+    "quality": "cf457550b2a5441d7fa3d5ab4abfdbf71c2294c1dd6b2b7f3e7e86b614c07dc6",
+    "retries": 3,
+    "scenario": [
+      2,
+      30,
+      "continuous",
+      1234
+    ],
+    "spec": "821eba92dc99763f01d53219883505ce1c206f753be734a9dd54dc5b19bbe45c",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "text": "eebe41589b743602273ed09381833faeee4a4b278cc5c462a1beb0f7dce33067",
+    "warning_count": 3
+  },
+  "125": {
+    "days": 10957,
+    "index": 125,
+    "messages": "3f712a65afc4597910cff29be1859e51425526184bd894dbebead4a8d1aae6f0",
+    "parameter_set": "70e681085818036ff3cddeacc2409a1b89ada03227d6b92c91eaba52512e5498",
+    "parquet": "d6bfe9db96c23c82dcb127f11b5bd4bc91cf71e41a4216ff9b6eada408417028",
+    "quality": "0050f80c0c75c9aa0ae2e186ba0bb33e501b1b8a13fc0c2772537067ebc7cecc",
+    "retries": 10,
+    "scenario": [
+      2,
+      30,
+      "continuous",
+      48000
+    ],
+    "spec": "f1f964741b20686051a951cd07c662140095d0dd03e78a35db5da3393685c52b",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "text": "1795b12880f60a6ca1ad5f2ba65f40c9a01aed8105c2e1738368563dfdcb5c63",
+    "warning_count": 10
+  },
+  "126": {
+    "days": 10957,
+    "index": 126,
+    "messages": "d2dc9ba836f5ba6709ac63fb12d16b8903f34030e5c90aedaf48a7cd887c6005",
+    "parameter_set": "70e681085818036ff3cddeacc2409a1b89ada03227d6b92c91eaba52512e5498",
+    "parquet": "ad2f86fde58667a7a443c0755a36688b60fa60fa26e3104b87ae1eab34a7786d",
+    "quality": "2e4f391846e8f3d3b6b2595baf40ea70f91aee184959226438892180f674ed10",
+    "retries": 1,
+    "scenario": [
+      2,
+      30,
+      "continuous",
+      95000
+    ],
+    "spec": "9375d4f43bd7c5a95dcb92dc990b50a6f7f21f8b0a0bd657768eb90c3ded822f",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "text": "d9605b109c9464e8cb294f6e738fbc1f07fed06f4480a8658343dde8434677c2",
+    "warning_count": 1
+  },
+  "127": {
+    "days": 10957,
+    "index": 127,
+    "messages": "1d28799e9cb70db887abb7085960c93f000876ef99a38ac7a50d3ad6c557b2cb",
+    "parameter_set": "70e681085818036ff3cddeacc2409a1b89ada03227d6b92c91eaba52512e5498",
+    "parquet": "3a359451a2fa01fffadd9b4805c1a895103293af749f439bd0aac080e125e085",
+    "quality": "4bbb88fd1da9cf45b1d3c013ddd2af731cc2c8fd09d0fabdfef8c1079a6c6b73",
+    "retries": 9,
+    "scenario": [
+      2,
+      30,
+      "k10",
+      1234
+    ],
+    "spec": "d5edb45a1ce6b0be731a33528d8699bf833eb616be8109de54a90a60910400bb",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "text": "a6707934f86af7b8a77520f418cc3b42514cebf73755b7e61b80816faa87258c",
+    "warning_count": 9
+  },
+  "128": {
+    "days": 10957,
+    "index": 128,
+    "messages": "4455707b196519bda70be10ddf95a3ca1a8f065684cd6685e36c31ab59515cb1",
+    "parameter_set": "70e681085818036ff3cddeacc2409a1b89ada03227d6b92c91eaba52512e5498",
+    "parquet": "45e245db7430e16a2cf16a1d83256c32041430c3526b07f58d5931bfa660fd55",
+    "quality": "05586a7220cb18ae66855f382d9b0b38068c90b49b5bf4e1237d13d2b600100b",
+    "retries": 7,
+    "scenario": [
+      2,
+      30,
+      "k10",
+      48000
+    ],
+    "spec": "6813dfb2cefd073dd1f7aec3fabec65a25cb063d98d85c28a6ddb2301e119ad9",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "text": "fb591d7e174ec0436c30b09e80b9e48c20f77c7ee1d46c570d1be3b1c8c8466d",
+    "warning_count": 7
+  },
+  "129": {
+    "days": 10957,
+    "index": 129,
+    "messages": "e847343ce193d83d6f6762b1170cad42f1fc7fd2c30ce96f4abffbf1044222fd",
+    "parameter_set": "70e681085818036ff3cddeacc2409a1b89ada03227d6b92c91eaba52512e5498",
+    "parquet": "7635e7a0b4482942e2f2c9d3c5b13a24ea379d2f71f6f4cd54956d456c85f3af",
+    "quality": "b6f294dae6a5d51385cf6801bc0a22742f39df3510bdd1ba449a16d5c6374236",
+    "retries": 5,
+    "scenario": [
+      2,
+      30,
+      "k10",
+      95000
+    ],
+    "spec": "a8707a61cd8a3b18c9c1942d4089a68febccce7dcaea6eb8900d72ac07f754f2",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "text": "3198f9255a5957f529cf6c0a86f0f829b59ba8ac0e028c19abedccf72bb9c127",
+    "warning_count": 4
+  },
+  "130": {
+    "days": 36524,
+    "index": 130,
+    "messages": "c83b1a0885a9098c24ac69f77f848089e2eceaabecf4a306ffdca997e2af562d",
+    "parameter_set": "70e681085818036ff3cddeacc2409a1b89ada03227d6b92c91eaba52512e5498",
+    "parquet": "d0d4385bbda8c8cac0d1b659c53ddabe9f3154a74a426328bc736369ff17f1e0",
+    "quality": "bfe682b18fddd6dd15ea9c8b976aa5ac3efef3e742e982f187d763b6b483a05e",
+    "retries": 5,
+    "scenario": [
+      2,
+      100,
+      "continuous",
+      1234
+    ],
+    "spec": "4cc828850470f922c5132c5205ac34968c47a4303d4be59e5c446255cb88c39f",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "text": "e7e462483887fc516524c3b0fe74d2ca39309884873c8a193d830a3822f9f3c2",
+    "warning_count": 4
+  },
+  "131": {
+    "days": 36524,
+    "index": 131,
+    "messages": "54d4f01000094c2d68367d3b056d6606841faca5f318a7246c1e61b85ea5b682",
+    "parameter_set": "70e681085818036ff3cddeacc2409a1b89ada03227d6b92c91eaba52512e5498",
+    "parquet": "eca8bdd44507fae9312e301bdee498a0ac892fd254c2c29a5a7003a55b7502db",
+    "quality": "39fbf6445adaa9bf9f9920c5707bc8499067a44a004fd2c10945746b0c17dc6e",
+    "retries": 41,
+    "scenario": [
+      2,
+      100,
+      "continuous",
+      48000
+    ],
+    "spec": "00f8b031f71c5f508171a17caf2223fbe4538197def1d6a42eee9cd259eaf707",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "text": "df80f38eb3050a7cb57f1e6a985f1ffb78486fd3cfa0c31bb68f43730ac945ad",
+    "warning_count": 41
+  },
+  "132": {
+    "index": 132,
+    "messages": "8be7b4b24657c195dafe74699660bda2a5a83c82f9e11e3ca60903361b038e65",
+    "parent_failure": "cligen: weather: day 32313: invalid weather domain",
+    "scenario": [
+      2,
+      100,
+      "continuous",
+      95000
+    ],
+    "spec": "738e8c74be722f4301803bcfa18c3d714474f0578cd5f671ea58e5002cc90b11",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "warning_count": 63,
+    "wind": {
+      "bits": "0x43b4002c",
+      "day": 32313,
+      "diagnostic": "5a1a2971140d112c828c13aef5933e33360b7546dbf1df217328002f080a0d66",
+      "draw_fx_g_th_deg": "129495 0.033899944 0.49999917 6.2831845 360.00134",
+      "draws": 133736,
+      "index": 132,
+      "printed": 360,
+      "raw": 360.0013427734375,
+      "spec": "dcc25120832ea213a8260f7bd23f31980c292a9e7fb3e28d301c6b977fee74fd",
+      "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e"
+    }
+  },
+  "133": {
+    "days": 36524,
+    "index": 133,
+    "messages": "4b96d2aebc219ad2439c213ae29bef727b3e1e44ed195eff329dd0a75c4f0a73",
+    "parameter_set": "70e681085818036ff3cddeacc2409a1b89ada03227d6b92c91eaba52512e5498",
+    "parquet": "b5a90be9d0b25e74b79dc82d0ceeb57daacb1fb27e1d6b666b3e8101868b6a64",
+    "quality": "527ccd0c89866851b885b2303414281fe4ddfc243459d589ba30c4fb177e7cb0",
+    "retries": 44,
+    "scenario": [
+      2,
+      100,
+      "k10",
+      1234
+    ],
+    "spec": "53f289326e3dcf6391497b7864c3dde498d72efbf72488485533143d38f469a4",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "text": "e637b9ccb866298233deee11ca1e7c54778f1ee37fdaa4ade1bcc2502230e0be",
+    "warning_count": 43
+  },
+  "134": {
+    "days": 36524,
+    "index": 134,
+    "messages": "634b20d05fa58f77181d0505baa3244d7a76a2ceaecc5d60617911d577f927b9",
+    "parameter_set": "70e681085818036ff3cddeacc2409a1b89ada03227d6b92c91eaba52512e5498",
+    "parquet": "b8659a9fb4b1175f1f240534068a1a5dceb1de27d4dade7d8f24f63cbc132449",
+    "quality": "b3757ab7a774008ace73ac154c001ebcd46952959f18018e1c22b6cc2b09c7c5",
+    "retries": 18,
+    "scenario": [
+      2,
+      100,
+      "k10",
+      48000
+    ],
+    "spec": "182cfa2a8ed6cb6e2bdf047c866801d442d477eae9f585bc69b523ffddb35921",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "text": "a241a4c270a305ebba25a2daee00795d72ecda7d6d36ea209bfafede5d96eda4",
+    "warning_count": 18
+  },
+  "135": {
+    "index": 135,
+    "messages": "555a60e337c5a3a61f70c56c8eaa386ac21f2bfd883428aa39ba1149f458bd63",
+    "parent_failure": "cligen: weather: day 32313: invalid weather domain",
+    "scenario": [
+      2,
+      100,
+      "k10",
+      95000
+    ],
+    "spec": "b1ef2e8da5645e341278087bd2de4eec60117af3f5ca60a3e49961498d325bc9",
+    "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+    "warning_count": 89,
+    "wind": {
+      "bits": "0x43b4002c",
+      "day": 32313,
+      "diagnostic": "3982c91ac86c28835a0d27465ba6515adb2355016546a48808cfbe1a15543452",
+      "draw_fx_g_th_deg": "129495 0.033899944 0.49999917 6.2831845 360.00134",
+      "draws": 133736,
+      "index": 135,
+      "printed": 360,
+      "raw": 360.0013427734375,
+      "spec": "6ecd50ba7600a1fd129aaa2249aac53e9e65098e38b8c4f908865344c721e7c3",
+      "station": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e"
+    }
+  },
+  "136": {
+    "days": 16802,
+    "index": 136,
+    "messages": "b28c551d58401b4ffa4b6d7262cbcbd28c2ff9d11aeeb7b95b986aa27e4a326a",
+    "parameter_set": "c963c04a82e0b2688aaec4e3a30e7c05f53627e80a08849531b89badcd358738",
+    "parquet": "68186cdf08e6fc2089d8bdad2d84a460906b2319297d7e9d75f1f07234b598a9",
+    "quality": "be5dbf2dd1153ca34b3be907369aab3279d2b22e16656605079d4b891b9d2d97",
+    "retries": 66,
+    "scenario": [
+      3,
+      46,
+      "continuous",
+      17
+    ],
+    "spec": "38bd3306ba508abff39f7e7ffda97d2d4c4b4d4a89c8b41fcb5e57d04273f71a",
+    "station": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b",
+    "text": "1838fcc2075e5d469dfb38cde2d7acdff0b24927a7c07654ac14ed85a1fe204a",
+    "warning_count": 50
+  },
+  "137": {
+    "days": 16802,
+    "index": 137,
+    "messages": "722a7f0d766c8da47d03077cbc1c11e92d8cb949ebdc764084e3f4d17118709d",
+    "parameter_set": "c963c04a82e0b2688aaec4e3a30e7c05f53627e80a08849531b89badcd358738",
+    "parquet": "4abb9b2d0db37a7a1394400d58fff9eaf38f5e1f13d220c0efe5cdbc3588472e",
+    "quality": "2ec81e0859051b2da5f593d76f59f5ad2ef4d5fdde78b59c9ce7b68a56e1428e",
+    "retries": 59,
+    "scenario": [
+      3,
+      46,
+      "k10",
+      17
+    ],
+    "spec": "5dd23593127316fc3e060509bf7098fb40cc8813ac23c3d76eb6c6d5bca41694",
+    "station": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b",
+    "text": "31ba3090cc80fec1ebc0fb0305bf71ad11a014745d38baece73d47dd8e68efb6",
+    "warning_count": 52
+  }
+}
