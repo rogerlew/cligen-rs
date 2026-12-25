@@ -132,6 +132,27 @@
       where neither is available. Only sources used in the estimate count toward
       the grade. With one source the grade is S.
     </p>
+    <h2>What can daily dew point tell us about humidity?</h2>
+    <p>
+      A daily mean dew point can exceed the day's minimum temperature.
+      The average covers the whole day, while the low may last only a few
+      minutes. We retain these values.
+    </p>
+    <p>
+      The stochastic Parquet profiles estimate daily minimum and maximum
+      relative humidity from dew point and the day's high and low
+      temperatures. They assume constant vapor pressure through the day.
+      Near freezing, the humidity when precipitation falls matters for
+      predicting rain or snow. Daily averages alone cannot tell us what the
+      humidity was at that hour.
+    </p>
+    <p>
+      We are testing a separate method that samples temperature, sunlight,
+      dew point and vapor pressure deficit together, given the season,
+      precipitation and previous day's weather. It remains experimental.
+      In our first tests it improved day-to-day persistence but missed
+      station targets and produced some physically impossible humidity values.
+    </p>
     <details>
       <summary>Data, matching and limitations</summary>
       <p>

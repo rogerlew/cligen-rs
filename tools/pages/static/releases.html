@@ -2,7 +2,26 @@
   <div class="eyebrow">US 2027 &nbsp; / &nbsp; Research snapshots</div>
   <h1>Versions and replay</h1>
   <p class="lead">
-    B3.8 now covers 1996–2025. All eight snapshots are provisional. The
+    A release identifies the station files. The model describes how we
+    estimate precipitation. Six releases use the same model, B3.8.
+    CLIGEN uses those files to <a href="#weather">generate daily weather</a>.
+  </p>
+  <div class="scroll">
+    <table class="balance" aria-label="Station releases and precipitation models">
+      <thead>
+        <tr>
+          <th scope="col">Release</th>
+          <th scope="col">Model</th>
+          <th scope="col">Principal change</th>
+        </tr>
+      </thead>
+      <tbody>
+        @RELEASE_ROWS@
+      </tbody>
+    </table>
+  </div>
+  <p>
+    All eight snapshots are provisional. The
     generator default is unchanged. Each includes 2,673 usable stations. The
     explorer also shows 92 unresolved stations that have no export.
   </p>
@@ -12,6 +31,14 @@
     <a href="decisions.html#d18">Read the period decision</a>.
   </p>
   <p>
+    <strong>For post-fire modeling,</strong> check the location and the
+    monthly grades for the season you plan to simulate. The update covers
+    12 monthly climate parameters. Half-hour rainfall intensity, storm
+    time to peak and wind still come from the 2015 files. A station’s
+    agreement grade cannot tell you how well it reproduces an erosive storm.
+    <a href="decisions.html#d26">Read the review and limitations</a>.
+  </p>
+  <p>
     In 2027.b6.7 we changed only dew point and its grades. Where both grids are
     available, we use 75% PRISM and 25% gridMET. We use either alone where
     necessary and Daymet where neither is present.
@@ -19,8 +46,11 @@
     <a href="./#native">open 2027.b6.6</a>.
   </p>
   <p>
-    In 2027.b6.6 each source uses its own full 1996–2025 record. We added
-    precipitation at 55 stations and dew point at 51.
+    Starting with 2027.b6.6, each grid contributes its own complete months
+    within 1996–2025. That revision added precipitation at 55 stations and
+    dew point at 51. In 2027.b6.7 the contributing records overlap for
+    all 30 years in 383,945 of 384,753 monthly estimates. The other 808
+    temperature and solar estimates have 27 to 29 years of overlap.
     <a href="decisions.html#d24">Read about single-source estimates</a> or
     <a href="./#reviewed">open 2027.b6.5</a>.
   </p>
@@ -38,6 +68,28 @@
   <p>
     <a href="#downloads">Go to station downloads</a> ·
     <a href="regions.html">Compare regional normals</a>
+  </p>
+  <h2 id="weather">From station averages to daily weather</h2>
+  <p>
+    A station file describes the climate of a place. The generator uses those
+    parameters to produce a possible sequence of storms, dry spells and
+    temperatures. Save both the station release and the generator settings
+    to reproduce a simulation.
+  </p>
+  <p>
+    We generated one 30-year sequence for each of the 2,673 stations in
+    2027.b6.7. Annual precipitation averaged 853.28 mm across stations,
+    1.97% below the 870.41 mm expected from the station files. We counted
+    100.27 wet days per year against an expected 101.01. This checks how
+    closely the generator reproduces its inputs. The
+    <a href="observations.html">gauge comparisons</a> ask a different
+    question about how well the estimates fit observed weather.
+  </p>
+  <p>
+    The <a href="decisions.html#d26">decision to proceed</a> applies to the
+    collection as a whole. For a watershed sensitive to intense rainfall,
+    check the simulated storms across several runs. Short bursts of rain
+    can drive erosion even in a month with typical total precipitation.
   </p>
   <h2 id="sparse">Dry months in 2027.b6.4</h2>
   <p>
@@ -207,17 +259,24 @@
   </p>
   <h2>Replaying a project</h2>
   <p>
-    Verify the archive before extracting it into a folder named for its version.
-    Create a project with the exact filename, run length and burn. Store the
-    returned project digest separately. Replay verifies the record and its
-    inputs before running the retained executable. Only run files from a trusted
-    source.
+    Use the
+    <a href="https://github.com/rogerlew/cligen-rs/blob/5866257307e5e55417a006399f2a81221f874535/tools/us2027_b6/project.py">project tool for all eight versions</a>
+    from that repository checkout. Use Linux x86-64 and the trusted executable
+    at <code>target/release/cligen</code> whose SHA-256 matches the
+    <code>binary</code> entry in <a href="releases.json">the release record</a>.
+    Station downloads do not include the executable.
   </p>
   <p>
-    <a
-      href="https://github.com/rogerlew/cligen-rs/blob/f26595c2238fba988e623c01f794e07b79134872/docs/work-packages/20261224-us-2027-b38-promotion/artifacts/replay.md"
-      >Reproduction instructions</a
-    >
-    · <a href="decisions.html#d07">Why B3.2 remains experimental</a>
+    Check the archive SHA-256 before extracting. For example, unpack
+    2027.b6.7 into <code>packages/2027.b6.7/</code>. From the repository root,
+    create a 30-year New Meadows project in a new directory with
+    <code>python3 tools/us2027_b6/project.py create packages my-run 2027.b6.7 id106388.par --years 30 --burn 0</code>.
   </p>
+  <p>
+    Keep the printed project digest separately. Replace PIN with that digest in
+    <code>python3 tools/us2027_b6/project.py replay my-run PIN</code>.
+    Replay verifies the inputs before running the retained executable.
+    Only run files from a trusted source.
+  </p>
+  <p><a href="decisions.html#d07">Why B3.2 remains experimental</a></p>
 </main>

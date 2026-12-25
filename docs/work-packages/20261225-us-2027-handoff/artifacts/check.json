@@ -1,0 +1,14 @@
+{
+  "stochastic_parquet_v1": {
+    "text": "1838fcc2075e5d469dfb38cde2d7acdff0b24927a7c07654ac14ed85a1fe204a",
+    "parquet": "68186cdf08e6fc2089d8bdad2d84a460906b2319297d7e9d75f1f07234b598a9",
+    "generated_days": 16802,
+    "retry_cap_events": 66
+  },
+  "stochastic_parquet_wepppy_k10_v1": {
+    "text": "31ba3090cc80fec1ebc0fb0305bf71ad11a014745d38baece73d47dd8e68efb6",
+    "parquet": "4abb9b2d0db37a7a1394400d58fff9eaf38f5e1f13d220c0efe5cdbc3588472e",
+    "generated_days": 16802,
+    "retry_cap_events": 59
+  }
+}

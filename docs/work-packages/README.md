@@ -24,6 +24,19 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-us-2027-notebook-layout](20261225-us-2027-notebook-layout/package.md) | EXECUTED-COMPLETE — Add About and a standalone Guide, explain limitations in context and align notebook margins. |
+| [20261225-us-2027-handoff](20261225-us-2027-handoff/package.md) | EXECUTED-COMPLETE — Document provisional 2027.b6.7 limits and verify Tahoe climate pairs with WEPP-Forest Harder–Pomeroy. |
+| [20261225-us-2027-promotion-review](20261225-us-2027-promotion-review/package.md) | EXECUTED-COMPLETE — Review 2027.b6.7 for provisional opt-in use and identify outstanding publication conditions. |
+| [20261225-us-2027-full-whiskers](20261225-us-2027-full-whiskers/package.md) | EXECUTED-COMPLETE — Extend agreement whiskers to the full observed reference range. |
+| [20261225-us-2027-agreement-ticks](20261225-us-2027-agreement-ticks/package.md) | EXECUTED-COMPLETE — Draw grade-colored stems above the series and mark the B and D thresholds. |
+| [20261225-us-2027-agreement-whiskers](20261225-us-2027-agreement-whiskers/package.md) | EXECUTED-COMPLETE — Show stronger agreement higher on each whisker with grade-colored caps. |
+| [20261225-us-2027-station-cache](20261225-us-2027-station-cache/package.md) | EXECUTED-COMPLETE — Refresh explorer resources when a new build changes their content. |
+| [20261225-us-2027-disagreement-whiskers](20261225-us-2027-disagreement-whiskers/package.md) | EXECUTED-COMPLETE — Show optional disagreement whiskers and simplify station cell notes. |
+| [20261225-us-2027-map-station-return](20261225-us-2027-map-station-return/package.md) | EXECUTED-COMPLETE — Center the returning station and show names at maximum explorer zoom. |
+| [20261225-us-2027-wet-days-endpoints](20261225-us-2027-wet-days-endpoints/package.md) | EXECUTED-COMPLETE — Label only 0 and 31 on the wet-day axis. |
+| [20261225-us-2027-wet-days-axis](20261225-us-2027-wet-days-axis/package.md) | EXECUTED-COMPLETE — Fix the wet-day axis at 0–31 days across stations. |
+| [20261225-us-2027-wet-days-line](20261225-us-2027-wet-days-line/package.md) | EXECUTED-COMPLETE — Keep precipitation visible over the wet-day line in station normals. |
+| [20261225-us-2027-release-table](20261225-us-2027-release-table/package.md) | EXECUTED-COMPLETE — Show the model and principal change for each station release. |
 | [20261225-research-integration](20261225-research-integration/package.md) | EXECUTED-COMPLETE — Verify the combined station, stochastic, policy and GHCN changes. |
 | [20261225-us-2027-dew-point](20261225-us-2027-dew-point/package.md) | EXECUTED-COMPLETE — Compare dew point with 41 NOAA sites and apply 75% PRISM and 25% gridMET in 2027.b6.7. |
 | [20261225-us-2027-single-source](20261225-us-2027-single-source/package.md) | EXECUTED-COMPLETE — Use full native series, blend dew points and distinguish single-source estimates in 2027.b6.6. |

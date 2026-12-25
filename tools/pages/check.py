@@ -74,7 +74,7 @@ def check_local(out, folder, data):
     db.close()
 
 
-def check(out, folder, packages=None, review=None):
+def check(out, folder, packages=None, review=None, disagreement=None):
     extra = notebook(sha((out / "catalog.json").read_bytes()), packages)
     for name, content in extra.items():
         assert (out / name).read_bytes() == content
@@ -92,7 +92,7 @@ def check(out, folder, packages=None, review=None):
         expected |= {f"private/{i}.json" for i in range(2765)}
     public = summary(packages)
     if review:
-        for name, content in comparison_files(public, review):
+        for name, content in comparison_files(public, review, disagreement):
             assert (out / name).read_bytes() == content
             expected.add(name)
     files = set()
@@ -194,4 +194,4 @@ def check(out, folder, packages=None, review=None):
 
 if __name__ == "__main__":
     opt = args()
-    check(opt.out, opt.local, opt.packages, opt.review)
+    check(opt.out, opt.local, opt.packages, opt.review, opt.disagreement)

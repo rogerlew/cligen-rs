@@ -14,10 +14,15 @@ The station-file schema version, station-model identifier, generation
 profile, and typed-output schema version are independent compatibility
 axes. A revision of one does not imply a revision of another.
 
-## First priority — 2027 US station database
+## 2027 US station database and stochastic forcing
 
-**Complete B6 before further stochastic v2 generator
-development and promotion.**
+**Prioritize WEPP-Forest Harder–Pomeroy experiments with the existing
+[stochastic v2 controls](work-packages/20261225-us-2027-handoff/package.md).**
+Use 2027.b6.7 provisionally. The operator accepts the measured 30-year
+precipitation departure and regional sample for this stage. Document
+coverage limits and revisit NOAA partial duration series for storm
+intensity later. B6 hosting and A4d physical qualification remain separate.
+
 Estimate contemporary station climate and quantify how well each monthly
 target is known. Keep the 2015 collection, production defaults and existing
 Parquet v2 interfaces unchanged. The 2027 designation identifies the release.
@@ -122,7 +127,7 @@ in private review builds only.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B6 · Hosted publication** | Provision an isolated runner, stage all eight reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all eight station links and project replay. Keep the provisional snapshots opt-in. |
+| **B6 · Hosted publication** | Provision an isolated runner, stage all eight reviewed bundles and [deploy from main](work-packages/20261225-us-2027-handoff/artifacts/publication.md). | Verify hosted downloads against pinned digests, all eight station links and project replay. Keep the provisional snapshots opt-in. |
 
 ### Complete coverage and visible quality
 
@@ -183,7 +188,7 @@ Verify hashes on replay and fail clearly on missing or mismatched inputs.
 An explicit upgrade creates a new record and preserves the old one.
 Test replay after defaults change, including missing and mismatched artifacts.
 
-**A4e-STOCH · Return to stochastic v2 after B6.** Freeze the qualified targets and
+**A4e-STOCH · Prospective stochastic v2 qualification.** Freeze the qualified targets and
 uncertainty rules for a new prospective comparison. Preserve the original
 A4d-STOCH thresholds and HOLD. A revised station target cannot resolve
 wind-direction readback failures or establish physical humidity consistency.

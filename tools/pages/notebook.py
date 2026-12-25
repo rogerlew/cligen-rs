@@ -227,6 +227,21 @@ def notebook(catalog, packages=None):
         | json.loads(files["releases.json"])
     )
     files["releases.json"] = json.dumps(releases, indent=2).encode()
+    changes = {
+        "2027.b6.7": "Switched dew point to 75% PRISM and 25% gridMET, with Daymet as a fallback.",
+        "2027.b6.6": "Used full grid records and labeled single-source estimates S.",
+        "2027.b6.5": "Corrected elevations and resampled the grids at 65 revised locations.",
+        "2027.b6.4": "Removed the 30-event minimum for dry months.",
+        "2027.b6.3": "Updated the 30-year normals from 1991–2020 to 1996–2025.",
+        "2027.b6.2": "Estimated monthly precipitation totals and wet-day frequency separately.",
+        "2027.b6.1": "Excluded Daymet from precipitation estimates.",
+        "2027.b4.1": "Established the 1991–2020 reference using all three precipitation grids.",
+    }
+    release_rows = "".join(
+        f'<tr><th scope="row">{version}</th><td>{r["reconciliation"]}</td>'
+        f"<td>{changes[version]}</td></tr>"
+        for version, r in sorted(releases.items(), key=lambda item: -item[1]["revision"])
+    )
     descriptions = {
         "B3.8": "Comparison baseline",
         "B3.1": "Reference with Daymet",
@@ -267,7 +282,11 @@ def notebook(catalog, packages=None):
     )
     study_pages = {slug for slug, _, _ in STUDIES}
     dew_table = dew_errors()
+    stylesheet = sha((STATIC / "atlas.css").read_bytes())
+    daymet_style = sha((STATIC / "daymet.css").read_bytes())
     for page, title in [
+        ("about", "About the US 2027 station collection"),
+        ("guide", "Station guide"),
         ("regions", "Regional climate normals"),
         ("investigations", "Investigations"),
         *((slug, title) for slug, title, _ in STUDIES),
@@ -275,10 +294,10 @@ def notebook(catalog, packages=None):
         ("decisions", "Decision log"),
         ("releases", "Versions and replay"),
     ]:
-        name = page + ".html"
+        name = "guide.htm" if page == "guide" else page + ".html"
         active = "investigations.html" if page in study_pages else name
         if page == "observations":
-            active = "./#guide"
+            active = "guide.htm"
         current = "page" if active == name else "location"
         nav = header.replace(
             f'href="{active}"', f'aria-current="{current}" href="{active}"'
@@ -318,6 +337,7 @@ def notebook(catalog, packages=None):
             )
             .replace("@MATCHES@", matches)
             .replace("@LOCATIONS@", locations)
+            .replace("@RELEASE_ROWS@", release_rows)
             .replace("@DOWNLOADS@", downloads)
             .replace("@ERRORS@", error_rows(json.loads(files["errors.json"])))
         )
@@ -326,7 +346,7 @@ def notebook(catalog, packages=None):
         elif page == "investigations":
             body = body.replace("@STUDIES@", studies)
         extra = (
-            '<link rel="stylesheet" href="daymet.css"><script defer src="map.js"></script><script defer src="daymet.js"></script>'
+            f'<link rel="stylesheet" href="daymet.css?v={daymet_style}"><script defer src="map.js"></script><script defer src="daymet.js"></script>'
             if page == "daymet"
             else ""
         )
@@ -338,7 +358,7 @@ def notebook(catalog, packages=None):
             extra += '<script defer src="balance.js"></script>'
         files[name] = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · CLIGEN</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="atlas.css">{extra}</head>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="atlas.css?v={stylesheet}">{extra}</head>
 <body data-study="{STUDY}" data-catalog="{catalog}"><a class="skip" href="#main">Skip to content</a>
 {nav}{body}</body></html>""".encode()
     return files

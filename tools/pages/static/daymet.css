@@ -199,16 +199,8 @@ aside {
   flex-wrap: wrap;
   gap: 10px;
 }
-.inquiry {
-  max-width: 1120px;
-  padding-block: 26px 60px;
-}
 .inquiry h2 {
   margin: 8px 0;
-}
-.inquiry aside,
-.reading {
-  max-width: 78ch;
 }
 .inquiry .glow {
   --color: #963700;

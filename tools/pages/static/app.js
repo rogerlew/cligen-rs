@@ -9,7 +9,7 @@ const esc = (v) =>
 const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const grades = "ABCDFEU".split("");
 const activeGrades = () =>
-  ["current", "native"].includes(revised) || location.hash === "#guide"
+  ["current", "native"].includes(revised)
     ? [...grades.slice(0, 5), "S", "E", "U"]
     : grades;
 const names = {
@@ -205,7 +205,7 @@ const overlayTabs = `<div class="tabs" role="tablist" aria-label="Station map">
   <button role="tab" id="precipTab" aria-selected="false" aria-controls="mapPanel" tabindex="-1">Annual precipitation</button>
 </div>`;
 async function resource(path, digest) {
-  const response = await fetch(path);
+  const response = await fetch(digest ? `${path}?v=${digest}` : path);
   if (!response.ok) throw Error("Missing resource");
   const bytes = await response.arrayBuffer();
   if (digest) {
@@ -244,7 +244,7 @@ function experiment(s) {
     change: selected.change,
   };
 }
-function explore() {
+function explore(center) {
   const stations = revised ? data.stations.map(experiment) : data.stations;
   active("explore");
   const states = [...new Set(data.stations.map((s) => s.state))].sort();
@@ -274,13 +274,15 @@ function explore() {
     <div id="tip" hidden></div></div><div id="mapLegend">${legend()}</div><p class="caption" id="coverage"></p></section>
     <section class="panel directory"><div class="panelhead"><h2>Station list</h2><span class="count" id="results" role="status"></span></div>
     <div class="rows" id="rows"></div><div class="pager"><button id="prev" aria-label="Previous stations">←</button><span id="page"></span><button id="next" aria-label="Next stations">→</button></div></section></div>
-    <div class="strip"><div><strong>How to read agreement</strong><p>Lower discrepancy is better. C is typical for the fixed B3.1 reference. Agreement does not measure independent accuracy.</p></div><a href="./#guide">View methods ${forward}</a></div>`;
+    <div class="strip"><div><strong>How to read agreement</strong><p>Lower discrepancy is better. C is typical for the fixed B3.1 reference. Agreement does not measure independent accuracy.</p></div><a href="guide.htm">View guide ${forward}</a></div>`;
   let rain = false;
   let page = 0,
     items = [],
     size = 6;
-  const map = drawAtlas(mapData, (s) =>
-    location.assign(new URL(stationPath(s), document.baseURI)),
+  const map = drawAtlas(
+    mapData,
+    (s) => location.assign(new URL(stationPath(s), document.baseURI)),
+    { showNames: true, centerKey: center?.key },
   );
   function show() {
     const total = Math.ceil(items.length / size);
@@ -360,6 +362,15 @@ function explore() {
   };
   switchPass(filter);
   filter();
+  if (center) {
+    const missing = center.state === "PI";
+    if (missing) {
+      page = Math.floor(items.findIndex((s) => s.key === center.key) / size);
+      show();
+    }
+    const target = missing ? $("rows") : $("atlas");
+    target.scrollIntoView({ block: "center" });
+  }
 }
 function changes() {
   active("compare");
@@ -421,64 +432,6 @@ function changes() {
 function fieldOptions() {
   return options(data.fields.map((f, i) => [i, f[1]]));
 }
-function guide() {
-  active("guide");
-  $("main").innerHTML =
-    heading(
-      "Methods &nbsp; / &nbsp; US 2027",
-      "How to read the station grades",
-      "The atlas compares weather estimates across sources and time periods. Even close agreement can’t guarantee accuracy.",
-    ) +
-    `<article class="panel padded article">
-    <h2>Which years do the estimates represent?</h2>
-    <p>The explorer opens on <strong>1996–2025</strong>, the latest 30 complete calendar years for this release. Choose <a href="./#baseline">B3.8 · 1991–2020</a> to see the earlier estimate for the same model. The two periods share 25 years. We replaced 1991–1995 with 2021–2025 and updated <a href="decisions.html#d22">how we handle rare precipitation</a>. The <a href="decisions.html#d23">location review</a> also changed where we sampled the grids at 65 stations. <a href="decisions.html#d18">Why we changed periods</a>.</p>
-    <h2>Start with the regional picture</h2>
-    <p><a href="regions.html">Compare regional normals</a> to see how much precipitation falls and how many days are wet. B3.8 estimates the total from PRISM and gridMET, adjusts how often wet spells start and continue, then divides the total by the expected wet days. Daymet helps estimate occurrence and the spread and skew of wet-day amounts. We also use it for the total where it’s the only grid.</p>
-    <h2>Read a station</h2>
-    <p>Open a station on the <a href="./">map</a>. The letter beside <strong>Station agreement</strong> tells you how often its estimates raised a severe warning. Stations with an A have the lowest warning rates. C is typical, and F marks the highest rates.</p>
-    ${legend()}
-    <p>Each square represents one measure in one month. <strong>S</strong> means a single source provided the estimate. A station marked S has estimates but no comparisons. At other stations, only squares with at least two comparable sources count toward the warning rate.</p>
-    <p><strong>E</strong> means we kept the historical value. <strong>U</strong> means the station identity or location is unresolved. A dash means no grid supplied a directly comparable statistic. We exclude all three from the warning rate.</p>
-    <p class="note"><strong>Example &nbsp; 12/120 D · 12 S · 12 E · 0 U</strong><br>Of 120 comparable estimates, 12 had a severe warning (D). That’s 10%, which earns a <strong>B</strong>. Twelve other estimates have a single source and 12 retain historical values.</p>
-
-    <h2>Check the month you care about</h2>
-    <p>In <strong>Monthly agreement</strong>, select a square or use the arrow keys. Try <strong>Wet-day mean</strong> under <strong>Jul</strong> to see how closely the estimates agree on the average amount of precipitation on wet days in July.</p>
-    <p>To discuss a grade, right-click its square or a value in the monthly comparison table. You can also select a square and choose <strong>Copy cell code</strong>. For example, <code>id106388.par/p_mean/01@2027.b6.7=D</code> identifies January’s wet-day mean for that station and version. The letter is the agreement grade. A <code>#first</code> suffix on the version identifies the earlier pass.</p>
-    <p>Suppose you see <strong>Agreement D → C</strong>. The differences were larger than usual in the first calculation (D) and typical in the second (C). The comparison is always with the same measure and month at other stations. For the updated normals, the arrow runs from the earlier B3.8 period to the new one. The new grades exclude changes between 15-year periods and local fit errors, so a better grade alone cannot show a gain in accuracy.</p>
-    <p><strong>B3 screen</strong> is the original check for problems such as a large elevation mismatch or too little evidence. The station warning rate counts D flags here. A D in the heatmap alone doesn’t count.</p>
-
-    <h2>How well do estimates match observations?</h2>
-    <p>For 1991–2020 we could compare precipitation with gauges at 249 stations using the primary wet-day rule. <a href="observations.html">See which observations we used and how we calculated fit errors</a>, including a worked example.</p>
-
-    <h2>What changed between estimates?</h2>
-    <p>The explorer opens on B3.8. Switch to B3.1 for the original reference or B3.2 for the experiment excluding Daymet precipitation. On the reference page, First and Selected refer to B3a and B3.1. <a href="releases.html#weights">Compare source weights by version</a>.</p>
-    <p>On <a href="./#changes">National changes</a>, a promotion means a move toward A and a demotion means a move toward F. Changes involving E or U appear separately because they describe which estimates are available.</p>
-
-    <details><summary>What do the weather measures mean?</summary>
-    <p>A <strong>wet day</strong> has more than 0 mm of precipitation. The wet-day mean averages amounts on those days only. <strong>Wet after dry</strong> is the chance of a wet day following a dry one. A value of 0.30 means 30%. <strong>Wet after wet</strong> asks the same question after a wet day.</p>
-    <p>Maximum and minimum temperatures are averages of daily highs and lows. <strong>SD</strong> (standard deviation) describes how much daily values vary around the average. A high positive <strong>skew</strong> means a few unusually wet days stand out.</p>
-    <p>In the local charts, 2015 and 2027 identify station collections. The years behind the 2015 values are unknown. A dash or gap means data are unavailable. A zero terrain effect can mean no adjustment was made.</p></details>
-
-    <details><summary>What can trigger a B3 warning?</summary>
-    <p>For 1996–2025 we check the range across grids and the size of the terrain adjustment. A shift between 1996–2010 and 2011–2025 carries no penalty. Starting with 2027.b6.6, a single source gets S. Earlier snapshots keep their original grades and could show A with only one grid. The 1991–2020 grades still include period shifts and available development station errors.</p>
-    <p>We divide each available difference by a scale for that measure and use the largest absolute result as the score. A score above 2 triggers a <strong>D</strong>. So does a difference of at least 100 m between the reported station elevation and the terrain map (NED).</p>
-    <p>A <strong>C</strong> can flag a score above 1, a location concern, a missing comparison between periods or just one source. The remaining estimates receive <strong>B</strong>, or <strong>A</strong> for scores at or below 0.5 with at least 24 years of matched observations for that month.</p></details>
-
-    <details><summary>Where are the grade cutoffs?</summary>
-    <p>For stations, use the first limit that includes the share of severe warnings. The limits are <strong>A</strong> 1/16 (6.25%), <strong>B</strong> 1/9 (11.11%), <strong>C</strong> 29/144 (20.14%) and <strong>D</strong> 13/48 (27.08%). Anything higher earns <strong>F</strong>. Only the displayed percentages are rounded.</p>
-    <p>For each heatmap square, we compare the B3 score with the 10th, 30th, 70th and 90th percentiles for that measure and month in the selected version (B3.1). Lower scores mean closer agreement. A score exactly on a cutoff gets the better grade. All versions keep these cutoffs.</p></details>
-
-    <details><summary>How do the three weather grids contribute?</summary>
-    <p>In B3a and B3.1, Daymet supplies half the starting weight for precipitation. PRISM and gridMET share some of their inputs, so they split the other half. Their shares change from 25% each in First (B3a) to 37.5% for PRISM and 12.5% for gridMET in Selected (B3.1).</p>
-    <p>In the local view, <strong>Mass</strong> is the starting weight. The <strong>Effective</strong> share also accounts for how often each grid recorded the relevant event, such as a wet day or a day following a dry one.</p>
-    <p>Elevation adjustments change average highs and lows by at most 0.6 °C per grid. For dew point we combine 75% PRISM and 25% gridMET. We use either grid alone where necessary and Daymet where neither is available. <a href="dewpoint.html">Compare these estimates with NOAA measurements</a>. We use each grid’s own 1996–2025 series. Daymet keeps February 29 and omits December 31 in leap years.</p></details>
-
-    <h2>Follow the research</h2>
-    <p>The <a href="daymet.html">Daymet investigation</a> shows why we tested another precipitation estimate. The <a href="decisions.html">decision log</a> explains what worked, what failed and why the releases remain provisional.</p>
-    <h2>About this version</h2>
-    <p>These estimates are provisional. Two sources can agree because they use the same observations. We still need independent checks to say how far an estimate might be from actual conditions. Those checks and the weather generator review (A4d) remain on hold.</p>
-    <p class="minor">US 2027 · ${data.primary} · ${data.policy}. Station links identify the exact collection, version and filename. Island maps use separate scales. Boundaries come from US Atlas 3.0.1, based on US Census geography. <a href="US-Atlas-LICENSE.txt">Map license</a>.</p></article>`;
-}
 const fieldTitle = (i, m) => data.fields[i][1] + " · " + months[m];
 const wrapTable = (head, body) =>
   `<div class="scroll" tabindex="0" role="region" aria-label="${head.join(" · ")}"><table><thead><tr>${head.map((x) => "<th>" + x + "</th>").join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
@@ -493,8 +446,11 @@ function monthlyPlot(
   styles = ["#006852"],
   labels = [],
   retained,
+  whiskers,
 ) {
   const all = values.flat().filter((v) => v !== null);
+  if (whiskers)
+    for (const bar of whiskers) if (bar) all.push(bar.low, bar.high);
   if (!all.length) return "<p>No monthly data available.</p>";
   const min = Math.min(...all),
     max = Math.max(...all),
@@ -522,7 +478,28 @@ function monthlyPlot(
           const source = retained[i] ? "2015 historical" : labels[k];
           markers += `<circle cx="${x(i)}" cy="${y(v)}" r="${i === m ? 5.5 : 4}" fill="${retained[i] ? "white" : styles[k]}" stroke-width="2"><title>${source} · ${months[i]} · ${fmt(v, 5)} ${unit}</title></circle>`;
         });
-        return `<g stroke="${styles[k]}" fill="none">${segments}${markers}</g>`;
+        const stems =
+          whiskers
+            ?.map((bar, i) => {
+              if (!bar) return "";
+              const top = y(bar.high),
+                bottom = y(bar.low),
+                cx = x(i);
+              const tick = (grade, yPos, halfWidth) =>
+                `<path class="g${grade}" stroke="var(--color)" vector-effect="non-scaling-stroke" d="M${cx - halfWidth} ${yPos}h${2 * halfWidth}"/>`;
+              return `<g class="whisker g${bar.grade}" stroke="var(--color)" stroke-width="1">
+                <title>${months[i]} · ${bar.description}</title>
+                <path vector-effect="non-scaling-stroke" d="M${cx} ${top}V${bottom}"/>
+                ${tick("A", top, 6)}
+                ${tick("A", y(bar.ab), 4)}
+                ${tick("B", y(bar.bc), 4)}
+                ${tick("D", y(bar.cd), 4)}
+                ${tick("F", y(bar.df), 4)}
+                ${tick("F", bottom, 6)}
+              </g>`;
+            })
+            .join("") ?? "";
+        return `<g stroke="${styles[k]}" fill="none">${segments}${markers}${stems}</g>`;
       }
       let path = "";
       series.forEach((v, i) => {
@@ -549,7 +526,16 @@ const twoDecimals = new Intl.NumberFormat("en-US", {
 });
 const parameterValue = (value) =>
   value == null ? "—" : twoDecimals.format(value);
-function comparisonPlot(field, m, labels, values, note, expanded, retained) {
+function comparisonPlot(
+  field,
+  m,
+  labels,
+  values,
+  note,
+  expanded,
+  retained,
+  whiskers,
+) {
   const mark = (i, k) =>
     retained?.[i] && k === values.length - 1 && values[k][i] != null
       ? ' <sup title="2015 historical">H</sup>'
@@ -566,7 +552,7 @@ function comparisonPlot(field, m, labels, values, note, expanded, retained) {
       .join(""),
   );
   return (
-    monthlyPlot(label, unit, values, m, styles, labels, retained) +
+    monthlyPlot(label, unit, values, m, styles, labels, retained, whiskers) +
     `<div class="series"><strong>${months[m]}</strong>${labels.map((name, k) => `<button type="button" data-line="${k}" aria-pressed="true" style="--series:${styles[k]}">${name} <b>${fmt(values[k][m])}${mark(m, k)}</b></button>`).join("")}</div>
     <p class="caption">Select a label to hide or show its line. ${note}</p>
     <details${expanded ? " open" : ""}><summary>Monthly data table · ${unit}</summary>${table}</details>`
@@ -646,9 +632,7 @@ function seasonalPlot(tab, rows, normals) {
   const upper = (max) => low + 4 * Math.max(1, Math.ceil((max - low) / 4));
   const highs = tab
     ? [upper(Math.max(...extent))]
-    : series.map((values) =>
-        upper(Math.max(...values.filter((v) => v != null))),
-      );
+    : [upper(Math.max(...series[0].filter((v) => v != null))), 31];
   const x = (i) => 75 + 40 * i;
   const y = (fraction) => 220 - 195 * fraction;
   const axes = Array.from({ length: 5 }, (_, i) => {
@@ -656,6 +640,7 @@ function seasonalPlot(tab, rows, normals) {
     return (
       `<path d="M58 ${tick} H532" stroke="#dce4e5"/>` +
       highs
+        .filter((_, k) => k === 0 || i === 0 || i === 4)
         .map(
           (high, k) =>
             `<text x="${k ? 540 : 50}" y="${tick + 5}" text-anchor="${k ? "start" : "end"}" fill="${tab ? "#394e54" : seasonalColors[k]}">${fmt(low + ((high - low) * i) / 4, 1)}</text>`,
@@ -663,10 +648,15 @@ function seasonalPlot(tab, rows, normals) {
         .join("")
     );
   }).join("");
-  const lines = series
-    .map((values, k) => {
-      const field = fields[k],
-        color = seasonalColors[field];
+  // Paint wet days first so precipitation stays visible at crossings.
+  const layers = tab ? [0, 1] : [1, 0];
+  const lines = layers
+    .map((k) => {
+      const values = series[k],
+        field = fields[k],
+        color = seasonalColors[field],
+        wetDays = field === 1,
+        halfSize = wetDays ? 3 : 4;
       const height = (v) => y((v - low) / (highs[tab ? 0 : k] - low));
       let segments = "",
         markers = "";
@@ -681,13 +671,13 @@ function seasonalPlot(tab, rows, normals) {
             x(i),
             height(v),
             dashed,
-            3,
+            wetDays ? 1.8 : 3,
           );
         }
         const marker = k
-          ? `rect x="${x(i) - 4}" y="${height(v) - 4}" width="8" height="8"`
+          ? `rect x="${x(i) - halfSize}" y="${height(v) - halfSize}" width="${2 * halfSize}" height="${2 * halfSize}"`
           : `circle cx="${x(i)}" cy="${height(v)}" r="4.5"`;
-        markers += `<${marker} fill="${retained ? "white" : color}" stroke-width="2"><title>${months[i]} · ${normalLabels[field]} · ${fmt(v, 1)} ${normalUnits[field]} · ${retained ? "2015 historical" : "B3.8"}</title></${k ? "rect" : "circle"}>`;
+        markers += `<${marker} fill="${wetDays || retained ? "white" : color}" stroke-width="${wetDays ? 1.5 : 2}"><title>${months[i]} · ${normalLabels[field]} · ${fmt(v, 1)} ${normalUnits[field]} · ${retained ? "2015 historical" : "B3.8"}</title></${k ? "rect" : "circle"}>`;
       });
       return `<g stroke="${color}">${segments}${markers}</g>`;
     })
@@ -695,7 +685,7 @@ function seasonalPlot(tab, rows, normals) {
   const keys = fields
     .map(
       (field, k) =>
-        `<span style="color:${seasonalColors[field]}"><span aria-hidden="true">${k ? "■" : "●"}</span> ${normalLabels[field]}${field === 1 ? "" : " (" + normalUnits[field] + ")"}</span>`,
+        `<span style="color:${seasonalColors[field]}"><span aria-hidden="true">${field === 1 ? "□" : k ? "■" : "●"}</span> ${normalLabels[field]}${field === 1 ? "" : " (" + normalUnits[field] + ")"}</span>`,
     )
     .join("");
   return `<div class="axis-keys">${keys}</div><div class="plot"><svg viewBox="0 0 590 260" role="img" aria-label="${tab ? "Mean daily high and low in degrees Celsius" : "Precipitation in mm on the left and wet days on the right"}. Monthly values follow in the table.">
@@ -746,7 +736,7 @@ function currentNormals(s, comparison) {
     )
     .join("");
   const historyNote = comparison
-    ? "Open markers, thin dashed lines and H mark retained 2015 values. Their period is unknown. Station file figures include those months."
+    ? "Dashed lines and H mark retained 2015 values. Their period is unknown. Station file figures include those months."
     : "A dash marks a retained historical month. Annual values require all 12 estimated months.";
   return `<section class="panel padded station-normals">
   <div class="panelhead"><h2>B3.8 station summary · ${normalPeriod()}</h2><a href="regions.html">Compare regions</a></div>
@@ -785,7 +775,16 @@ function setupTabs(selector, activate) {
     };
   });
 }
-function parameterChart(s, field, month, comparison) {
+const whiskerHint = `<details id="whiskerHelp">
+  <summary>How to read the whiskers</summary>
+  <p>Each whisker shows the full range of agreement among reference stations for that parameter and month. The green top cap marks the strongest agreement and the red bottom cap marks the weakest.</p>
+  <p>Compare the candidate marker with its own whisker. Higher means closer agreement. A candidate can fall outside the caps if its sources agree more or less closely than at any reference station.</p>
+  <p>The stem matches the monthly grade. The four short ticks separate the grades, from A at the top to F at the bottom. A marker exactly on a tick gets the better grade.</p>
+  <p>These are not confidence intervals. The caps show agreement on the chart’s scale. They do not predict a range of weather values or the size of an error.</p>
+  <p id="whiskerReading"></p>
+</details>`;
+
+function parameterChart(s, field, month, comparison, offsets) {
   if (!s.normals) return "";
   if (!s.estimates)
     return '<p class="note">This preview has no B3.8 parameter download. See <a href="releases.html">Versions</a> for availability.</p>';
@@ -802,6 +801,34 @@ function parameterChart(s, field, month, comparison) {
       (_, i) => s.final.flags[12 * field + i] === "E",
     );
     const candidate = series.map((v, i) => (retained[i] ? historical[i] : v));
+    const whiskers =
+      offsets &&
+      monthly(offsets).map((offset, i) => {
+        if (!offset || series[i] == null) return null;
+        // Reflect the discrepancy offsets around the candidate so agreement increases upward.
+        const [lower, upper, rank] = offset;
+        const index = 12 * field + i;
+        const [min, max, scale] = data.agreementRanges[index];
+        const [p10, p30, p70, p90] = data.limits[index];
+        const ab = series[i] - lower,
+          df = series[i] - upper;
+        const high = ab + (p10 - min) * scale,
+          low = df - (max - p90) * scale;
+        return {
+          low,
+          high,
+          grade: s.final.cells[index],
+          ab,
+          bc: ab - (p30 - p10) * scale,
+          cd: df + (p90 - p70) * scale,
+          df,
+          description: `Whisker caps at ${parameterValue(low)} and ${parameterValue(high)} ${unit}. ${fmt(100 - rank, 1)}% of reference stations had weaker agreement.`,
+        };
+      });
+    if ($("whiskerReading"))
+      $("whiskerReading").textContent = whiskers
+        ? `${fieldTitle(field, month)} · ${whiskers[month]?.description ?? "No agreement grade for this month."}`
+        : "";
     let omitted = false;
     if (field < 5 && s.final.sparse) {
       for (const month of Object.keys(s.final.sparse)) {
@@ -824,6 +851,7 @@ function parameterChart(s, field, month, comparison) {
       `The thick line shows B3.8 alongside unadjusted grids for ${normalPeriod()}. The dashed 2015 line covers an unknown period.${omitted ? " Gaps in the 2015 line mark months estimated from sparse wet days." : ""}${retained.includes(true) ? " Open markers, thin dashed segments and H show where B3.8 retains 2015 values." : ""}`,
       true,
       retained,
+      whiskers,
     );
   }
   if (series.every((v) => v == null))
@@ -863,8 +891,12 @@ async function stationView(s) {
     s.warning === "candidate"
       ? "No location warning"
       : s.warning.replaceAll("|", " · ").replaceAll("_", " ");
+  const offsets = comparison?.disagreement?.[revised];
+  const home = versions.find(([k]) => k === revised)[2];
+  const back = new URL(home, document.baseURI);
+  back.searchParams.set("center", s.key);
   $("main").innerHTML =
-    `<a class="back" href="${versions.find(([k]) => k === revised)[2]}">← All stations</a>
+    `<a class="back" href="${esc(back.href)}">← All stations</a>
     <p class="note">${versionId(revised)} · ${isB38() ? "B3.8 provisional station model · " + normalPeriod() : revised ? "B3.2 experiment without Daymet precipitation" : "B3.1 provisional reference"}</p>` +
     heading(
       '<span class="filename">' + s.key + "</span>",
@@ -884,13 +916,14 @@ async function stationView(s) {
     <div><div class="panel padded"><div class="panelhead"><h2 id="selected"></h2><span id="cellGrade"></span></div>
       <p id="cellNote" aria-live="polite" class="minor"></p>
       <div class="pickers"><label>Parameter<select id="field">${fieldOptions()}</select></label><label>Month<select id="month">${options(months.map((name, i) => [i, name]))}</select></label></div>
-      <div id="chart"></div>${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : isB38() ? "" : '<p class="note">Summary view · See Versions for snapshot availability. Detailed source charts are available for the reference in the local archive.</p>'}</div></div></div>
+      ${offsets ? '<label class="check whisker-toggle"><input id="whiskers" type="checkbox"> Show typical agreement across stations</label>' : ""}
+      <div id="chart"></div>${offsets ? whiskerHint : ""}${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : isB38() ? "" : '<p class="note">Summary view · See Versions for snapshot availability. Detailed source charts are available for the reference in the local archive.</p>'}</div></div></div>
     <div id="details"></div>
     <details class="panel padded versions"><summary>Station grade evidence · both passes</summary>
     ${wrapTable(["Pass", "Grade", "D counted", "Compared", "History", "Unresolved", ...(s.final.direct ? ["Single source", "No comparator"] : [])], ["first", "final"].map((v) => `<tr><th>${passName(v)}</th><td>${badge(s[v].grade)}</td>${[...s[v].counts, ...(s.final.direct ? [s[v].cells.split("S").length - 1, s[v].cells.split("-").length - 1] : [])].map((n) => "<td>" + n + "</td>").join("")}</tr>`).join(""))}
     <p>The station grade uses the share of D flags among eligible estimates. Starting with 2027.b6.6 only estimates with two or more sources count. Version ${versionId(revised)} · ${data.policy}.</p>
     ${doc ? '<p class="digests">Parameter SHA-256 · ' + s.sha + "<br>Database SHA-256 · " + data.identity.database_sha256 + "</p>" : ""}</details>
-    <p class="note">Agreement is relative to B3.1. Original B3 screening warnings use a different scale. <a href="./#guide">Review the method</a>.</p>`;
+    <p class="note">Agreement is relative to B3.1. Original B3 screening warnings use a different scale. <a href="guide.htm#grades">Review the method</a>.</p>`;
   if ($("seasonal")) setupTabs(".annual");
   $("copy").onclick = async () => {
     const url = new URL(stationPath(s), document.baseURI).href;
@@ -927,7 +960,6 @@ async function stationView(s) {
     const i = field * 12 + m,
       info = s[pass],
       code = info.cells[i];
-    const limits = data.limits[i];
     const sources = s.grids.filter(
       (g) =>
         (field !== 11 || g === "prism") &&
@@ -952,17 +984,13 @@ async function stationView(s) {
       ? Number(info.direct[i])
       : (support?.direct?.[field] ?? sources.length);
     $("cellNote").textContent =
-      `${count} ${support ? "comparable" : "direct"} grid(s) · B3 screen ${info.flags[i]} · Agreement ${s.first.cells[i]} → ${s.final.cells[i]} · ${names[code]}. ` +
-      (code === "E"
-        ? "Historical value retained."
-        : code === "U"
-          ? "Unresolved. No replacement."
-          : code === "S"
-            ? "No agreement grade. A second source is needed for comparison."
-            : code === "-"
-              ? "No agreement grade."
-              : "A–D upper bounds (rounded) " +
-                limits.map((x) => fmt(x, 4)).join(" / "));
+      `${count} ${support ? "comparable" : "direct"} grid(s) · B3 screen ${info.flags[i]} · Agreement ${s.first.cells[i]} → ${s.final.cells[i]} · ${names[code]}.`;
+    if (code === "E") $("cellNote").textContent += " Historical value retained.";
+    if (code === "U") $("cellNote").textContent += " Unresolved. No replacement.";
+    if (code === "S")
+      $("cellNote").textContent +=
+        " No agreement grade. A second source is needed for comparison.";
+    if (code === "-") $("cellNote").textContent += " No agreement grade.";
     if (
       revised === "current" &&
       field === 11 &&
@@ -999,7 +1027,13 @@ async function stationView(s) {
     });
     const tableOpen = $("chart").querySelector("details")?.open;
     if (isB38()) {
-      $("chart").innerHTML = parameterChart(s, field, m, comparison);
+      $("chart").innerHTML = parameterChart(
+        s,
+        field,
+        m,
+        comparison,
+        $("whiskers")?.checked ? offsets : null,
+      );
     } else if (doc) {
       $("chart").innerHTML = chart(
         rows.slice(field * 12, field * 12 + 12),
@@ -1091,6 +1125,7 @@ async function stationView(s) {
       detail(true);
     }
   };
+  if (offsets) $("whiskers").onchange = () => detail();
   $("field").onchange = () => {
     field = +$("field").value;
     detail();
@@ -1108,6 +1143,10 @@ async function stationView(s) {
   render();
 }
 async function route() {
+  if (location.hash === "#guide" && !location.search) {
+    location.replace("guide.htm");
+    return;
+  }
   try {
     if (!data)
       data = await resource("catalog.json", document.body.dataset.catalog);
@@ -1147,15 +1186,16 @@ async function route() {
         $("mode").textContent = "Summary view · " + versionId(revised);
         await stationView(experiment(s));
       } else await stationView(s);
-    } else if (q.size) throw Error("Unknown route");
-    else if (location.hash === "#changes") {
+    } else if (
+      q.size &&
+      (q.size !== 1 || !q.has("center") ||
+        !versions.some(([, , home]) => home === "./" + location.hash))
+    ) {
+      throw Error("Unknown route");
+    } else if (location.hash === "#changes") {
       document.title = "National changes · CLIGEN";
       $("mode").textContent = "B3.8 · 1996–2025 and 1991–2020";
       changes();
-    } else if (location.hash === "#guide") {
-      document.title = "Methods · CLIGEN";
-      $("mode").textContent = "Methods · " + data.primary;
-      guide();
     } else {
       document.title = "Station explorer · CLIGEN";
       revised =
@@ -1178,7 +1218,14 @@ async function route() {
         $("mode").textContent = "Summary view · " + versionId(revised);
       pass = !isB38() && location.hash === "#first" ? "first" : "final";
       if (!mapData) mapData = await resource("states.json");
-      explore();
+      let center;
+      if (q.has("center")) {
+        const key = q.get("center");
+        center = data.stations.find((s) => s.key === key);
+        if (!center) throw Error("Unknown station");
+        history.replaceState(null, "", location.pathname + location.hash);
+      }
+      explore(center);
     }
   } catch {
     $("main").innerHTML =

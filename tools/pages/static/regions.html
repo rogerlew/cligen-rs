@@ -83,7 +83,7 @@
       <a href="decisions.html#d22">sparse wet days</a> in the updated estimates.
       The <a href="decisions.html#d23">station location review</a> also changed
       which grid cells we sampled. We now use
-      <a href="decisions.html#d24">each grid’s full series</a>. The windows
+      <a href="decisions.html#d24">each grid’s available record</a>. The windows
       overlap for 25 years. Their difference alone cannot establish a trend.
       Across the matched sites, gridMET shows 7.8 fewer wet days per year. PRISM
       and Daymet both show small increases. Wet-day counts depend on how each
@@ -95,12 +95,24 @@
       decrease. Treat the direction of change there as uncertain.
     </p>
     <p>
-      Each station counts once. These averages describe stations with 12
-      estimated months on all three grids. They can underrepresent dry climates,
-      especially in the West. The earlier comparison uses all sites eligible for
-      that window alone. The withheld sample uses grid and model values at those
-      locations. No withheld gauge observations enter this comparison. We hide
-      averages for fewer than three sites.
+      Each station counts once. For the updated normals and the change
+      between windows, we use the same 2,416 stations with estimates for all
+      12 months in both periods. The earlier comparison uses stations eligible
+      in that window alone. These averages describe the selected stations.
+      They give no extra weight to a station that represents a larger area.
+    </p>
+    <p>
+      <strong>California and Nevada illustrate why the sample matters.</strong>
+      Only 30 of the 196 stations with complete current precipitation and
+      temperature estimates qualify for the paired comparison. Those 30
+      average 397 mm of precipitation and 72 wet days a year. All 196 average
+      507 mm and 57 wet days in the same period. The difference comes from
+      which stations we include.
+    </p>
+    <p>
+      At withheld locations we compare the grids and the model without using
+      the withheld gauge measurements. We hide averages for fewer than three
+      sites.
     </p>
     <p>
       2015 identifies the historical collection. Its observation periods vary or
@@ -112,9 +124,14 @@
       A wet day has more than 0 mm. For station files we use printed
       probabilities to calculate the expected wet fraction within each month.
       Multiplying by calendar days and the mean amount per wet day gives
-      precipitation. Grid values use their daily records on common dates. Annual
-      highs and lows weight months by length. A monthly estimate requires at
-      least 24 years of usable data in the 30-year window.
+      precipitation. Annual highs and lows weight months by length.
+    </p>
+    <p>
+      The earlier comparison used dates shared by the grids. For 1996–2025,
+      each grid contributes its own complete months. We account for calendar
+      differences when converting daily rates to monthly totals. Matching
+      stations across periods does not require every grid to cover the same
+      days.
       <a href="decisions.html#d18">Read about the missing dates</a>.
     </p>
     <p>

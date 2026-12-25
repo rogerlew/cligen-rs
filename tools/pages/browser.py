@@ -17,6 +17,13 @@ class Silent(http.server.SimpleHTTPRequestHandler):
 
 def audit(page, name):
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), name
+    assert page.evaluate(
+        """() => {
+          const header = document.querySelector("header .wrap").getBoundingClientRect();
+          const main = document.querySelector("main").getBoundingClientRect();
+          return header.left === main.left && header.right === main.right;
+        }"""
+    ), name
     if not page.evaluate("!!window.axe"):
         page.add_script_tag(path=os.environ["AXE_JS"])
     problems = page.evaluate(
@@ -132,7 +139,8 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 25
+    assert page.locator("article").count() == 26
+    assert "1.97%" in page.inner_text("#d26")
     assert "75%" in page.inner_text("#d25")
     assert "Daymet" in page.inner_text("#d24")
     assert "Seligman" in page.inner_text("#d21")
@@ -323,10 +331,12 @@ def notebook(page, base, path):
     page.locator("a[href='balance.html']").first.click()
     page.wait_for_selector("#fields tr")
     page.goto(base + "#guide")
+    page.wait_for_url(base + "guide.htm")
+    assert page.locator("nav [aria-current=page]").inner_text() == "Guide"
     page.click('.article a[href="observations.html"]')
     assert (
         page.locator('nav [aria-current="location"]').get_attribute("href")
-        == "./#guide"
+        == "guide.htm"
     )
     assert page.locator("main table").first.locator("tbody tr").evaluate_all(
         "rows => rows.map(row => [...row.cells].slice(1).map(cell => cell.textContent))"
@@ -347,6 +357,8 @@ def notebook(page, base, path):
         [25, 25, 50],
         [75, 25, 0],
     ]
+    assert "27 to 29 years" in page.inner_text("#main")
+    assert "project.py replay my-run PIN" in page.inner_text("#main")
     audit(page, "versions")
     for link in page.locator("a[download]").all():
         with page.expect_download() as download:
@@ -356,6 +368,56 @@ def notebook(page, base, path):
             item.path().read_bytes()
             == (Path(path) / item.suggested_filename).read_bytes()
         )
+
+
+def whiskers(page):
+    toggle = page.get_by_label("Show typical agreement across stations", exact=True)
+    hint = page.locator("#chart + details#whiskerHelp")
+    table = page.locator("#chart details")
+    bars = page.locator("#chart .whisker")
+    assert not toggle.is_checked() and bars.count() == 0
+    assert not hint.evaluate("el => el.open")
+    assert table.evaluate("el => el.open && el === el.parentNode.lastElementChild")
+    original = page.locator("#chart svg").evaluate("el => el.outerHTML")
+    toggle.check()
+    assert bars.count() == 12 and not hint.evaluate("el => el.open")
+    assert bars.evaluate_all("""bars => bars.every((bar, i) =>
+        getComputedStyle(bar.querySelector("path")).stroke ===
+        getComputedStyle(document.querySelector(`#heat button[data-index="${i}"]`)).backgroundColor
+    )""")
+    assert bars.first.evaluate("""bar => {
+        const marker = bar.parentNode.querySelector("circle");
+        const candidate = marker.cy.baseVal.value;
+        const marks = Array.from(bar.querySelectorAll("path[class]"));
+        const [top, a, b, d, f, bottom] = marks.map(path => path.getPointAtLength(0).y);
+        const [min, max] = data.agreementRanges[0];
+        const at = q => top + (bottom - top) * (q - min) / (max - min);
+        return marks.map(mark => mark.getAttribute("class")).join() === "gA,gA,gB,gD,gF,gF"
+            && marks.every(mark => getComputedStyle(mark).stroke ===
+                getComputedStyle(document.querySelector("#heat ." + mark.getAttribute("class"))).backgroundColor)
+            && bar.previousElementSibling.tagName === "circle"
+            && [a, b, d, f].every((y, i) => Math.abs(y - at(data.limits[0][i])) < 0.0001)
+            && top < a && a < b && b < d && d < candidate && candidate < f && f < bottom;
+    }""")
+    hint.locator("summary").click()
+    assert "18.8%" in hint.inner_text() and table.evaluate("el => el.open")
+    assert "full range" in hint.inner_text() and "outside the caps" in hint.inner_text()
+    assert "not confidence intervals" in hint.inner_text()
+    table.locator("summary").click()
+    assert hint.evaluate("el => el.open")
+    candidate = page.locator('#chart [data-line="4"]')
+    candidate.click()
+    assert not bars.first.is_visible()
+    candidate.click()
+    assert bars.first.is_visible()
+    page.select_option("#month", "1")
+    assert "Feb" in hint.inner_text() and not table.evaluate("el => el.open")
+    audit(page, "disagreement whiskers")
+    page.select_option("#month", "0")
+    toggle.uncheck()
+    assert page.locator("#chart svg").evaluate("el => el.outerHTML") == original
+    hint.locator("summary").click()
+    table.locator("summary").click()
 
 
 def cell_codes(page, mobile, path):
@@ -509,6 +571,8 @@ def exercise(page, base, mobile, full, path):
     page.wait_for_selector("#dots circle")
     assert page.locator("#dots circle").count() == 2757
     audit(page, "map")
+    sample = path / "comparisons/id106388.par.json"
+    has_bars = sample.exists() and b'"disagreement":' in sample.read_bytes()
     page.select_option("#grade", "S")
     assert page.inner_text("#results") == "51 results"
     assert page.locator("#dots circle.gS").count() == 51
@@ -523,9 +587,26 @@ def exercise(page, base, mobile, full, path):
     assert "Single source" in page.inner_text("#cellNote")
     assert "A–D" not in page.inner_text("#cellNote")
     assert page.locator(".station-normals tbody tr").count() == 12
+    if has_bars:
+        page.check("#whiskers")
+        assert page.locator("#chart .whisker").count() == 0
     audit(page, "single source")
     page.click(".back")
     page.wait_for_selector("#dots circle")
+    assert page.is_disabled("#plus")
+    labels = page.locator("#station-labels text")
+    assert "ANNETTE WSO AP" in labels.all_text_contents()
+    assert page.locator("#atlas").evaluate("""svg => {
+        const box = svg.viewBox.baseVal;
+        const dot = svg.querySelector("#dots circle");
+        return box.width === 125 &&
+          Math.abs(dot.cx.baseVal.value - box.x - box.width / 2) < 0.001 &&
+          Math.abs(dot.cy.baseVal.value - box.y - box.height / 2) < 0.001;
+    }""")
+    assert page.locator("#dots circle").count() == 2757
+    page.click("#minus")
+    assert labels.count() == 0
+    page.click("#resetMap")
     map_navigation(page)
     assert page.locator(".model-tabs [aria-current]").inner_text() == "B3.8 · 1996–2025"
     assert "Updated 30-year normals" in page.locator(".eyebrow").text_content()
@@ -549,6 +630,11 @@ def exercise(page, base, mobile, full, path):
     if (path / "2027.b6.7.tar.gz").exists():
         page.wait_for_selector("#chart svg")
         assert page.locator("#chart tbody tr").count() == 12
+    assert "upper bounds" not in page.inner_text("#cellNote")
+    if has_bars:
+        whiskers(page)
+    else:
+        assert page.locator("#whiskers, #whiskerHelp").count() == 0
     cell_codes(page, mobile, path)
     audit(page, "updated normals")
     page.click('[data-model="B3.8 · 1991–2020"]')
@@ -558,6 +644,8 @@ def exercise(page, base, mobile, full, path):
     page.click(".back")
     page.wait_for_selector("#dots circle")
     assert page.url == base + "#baseline"
+    assert page.is_disabled("#plus")
+    assert labels.count() > 0
     page.click("#precipTab")
     page.fill("#search", "id106388.par")
     assert "584 mm" in page.inner_text("#rows")
@@ -586,8 +674,15 @@ def exercise(page, base, mobile, full, path):
         "Mean daily high" in tabs.last.inner_text()
         and "Mean daily low" in tabs.last.inner_text()
     )
-    assert page.locator("#season-panel-0 svg text").count() == 22
+    assert page.locator('#season-panel-0 svg text[text-anchor="end"]').count() == 5
     assert page.locator("#season-panel-0 circle, #season-panel-0 rect").count() == 24
+    wet_axis = page.locator('#season-panel-0 svg text[text-anchor="start"]')
+    assert wet_axis.all_text_contents() == ["0", "31"]
+    layers = page.locator("#season-panel-0 svg > g")
+    assert layers.first.locator('rect[fill="white"][width="6"]').count() == 12
+    assert layers.first.locator('path[stroke-width="1.8"]').count() == 11
+    assert layers.last.locator("circle").count() == 12
+    assert layers.last.locator('path[stroke-width="3"]').count() == 11
     tabs.first.press("ArrowRight")
     assert tabs.last.get_attribute("aria-selected") == "true"
     assert page.locator("#season-panel-1").is_visible()
@@ -645,8 +740,14 @@ def exercise(page, base, mobile, full, path):
     page.goto(station + "az024702.par")
     page.wait_for_selector("#seasonal")
     review = (path / "comparisons").exists()
+    assert wet_axis.all_text_contents() == ["0", "31"]
     assert page.locator("#season-panel-0 circle").count() == (12 if review else 8)
-    assert page.locator("#season-panel-0 [fill=white]").count() == (8 if review else 0)
+    assert page.locator("#season-panel-0 circle[fill=white]").count() == (
+        4 if review else 0
+    )
+    assert page.locator("#season-panel-0 rect[fill=white]").count() == (
+        12 if review else 8
+    )
     assert page.locator("#season-panel-0 path[stroke-dasharray]").count() == (
         12 if review else 0
     )
@@ -677,6 +778,9 @@ def exercise(page, base, mobile, full, path):
         )
         assert page.locator("#chart tbody td:last-child sup").count() == 4
         assert "4 months from 2015" in tabs.first.inner_text()
+        if has_bars:
+            page.check("#whiskers")
+            assert page.locator("#chart .whisker").count() == 8
     else:
         assert page.locator(".annual strong").all_text_contents()[:2] == ["—", "—"]
     tabs.last.click()
@@ -771,6 +875,8 @@ def exercise(page, base, mobile, full, path):
     assert "896.7" in page.inner_text("#regional")
     assert page.locator("#plot svg").count() == 1
     assert "1991–2020" in page.inner_text("#plot")
+    assert "30 of the 196" in page.inner_text("#main")
+    assert "each grid contributes its own complete months" in page.inner_text("#main")
     audit(page, "paired windows")
     page.select_option("#window", "change")
     assert "Δ PRISM" in page.inner_text("#regional")
@@ -883,26 +989,29 @@ def exercise(page, base, mobile, full, path):
         or page.locator("#pair table").count() == 2
     )
     audit(page, "national")
-    # Exercise both hash routes from within the same document.
-    for link, first_control in [
-        ("#guide", ".article a"),
-        ("#compare", 'main a[href="decisions.html#d22"]'),
-    ]:
-        page.focus(link)
-        page.keyboard.press("Enter")
-        page.wait_for_selector(first_control)
-        assert page.locator("main:focus").evaluate(
-            "el => getComputedStyle(el).outlineStyle === 'none'"
-        )
-        page.keyboard.press("Tab")
-        assert page.locator(first_control).first.evaluate(
-            "el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none'"
-        )
-        if link == "#guide":
-            audit(page, "methods")
-            for summary in page.locator(".article summary").all():
-                summary.click()
-            audit(page, "expanded methods")
+    page.press("#guide", "Enter")
+    page.wait_for_url(base + "guide.htm")
+    assert page.locator("nav [aria-current=page]").inner_text() == "Guide"
+    audit(page, "guide")
+    for summary in page.locator(".article summary").all():
+        summary.click()
+    audit(page, "expanded guide")
+    page.click('nav a[href="about.html"]')
+    assert page.locator("nav [aria-current=page]").inner_text() == "About"
+    audit(page, "about")
+    page.click("#explore")
+    page.wait_for_selector("#atlas")
+    # Changes still switches views within the same document.
+    page.press("#compare", "Enter")
+    first = page.locator('main a[href="decisions.html#d22"]').first
+    first.wait_for()
+    assert page.locator("main:focus").evaluate(
+        "el => getComputedStyle(el).outlineStyle === 'none'"
+    )
+    page.keyboard.press("Tab")
+    assert first.evaluate(
+        "el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none'"
+    )
     page.click("#explore")
     page.wait_for_selector("#atlas")
 
@@ -957,7 +1066,8 @@ def run(path, full):
             assert page.locator("h1").inner_text() == "Station archive unavailable"
         if full:
             page.route(
-                "**/private/*.json", lambda route: route.fulfill(status=200, body="{}")
+                "**/private/*.json?*",
+                lambda route: route.fulfill(status=200, body="{}"),
             )
             page.goto(base + "stations/?" + good)
             page.wait_for_selector("h1")

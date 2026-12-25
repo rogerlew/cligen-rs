@@ -5,7 +5,25 @@ masks, denominator tests, scales and weighting. [B4](SPEC-US-2027-B4.md)
 governs the existing routes. Keep [agreement v1](SPEC-US-2027-AGREEMENT.md).
 No production profile or default change.
 
+## Explorer refresh
+
+Keep the explorer and station page URLs stable. In both entry pages
+key the script and stylesheet requests by their content hashes. Key
+catalog and station JSON requests by the expected digest and continue
+verifying the downloaded bytes. Changing the deployment must not mix
+a fresh entry page with previously cached code or comparison values.
+
 ## Notebook
+
+Serve about.html and guide.htm directly with relative links from every
+primary navigation bar. Both pages must be readable without JavaScript.
+Keep old explorer #guide bookmarks working by replacing that history
+entry with guide.htm. Identify observations.html as part of Guide.
+Explain the purpose of the collection on About. Keep selection guidance
+in Guide and discuss limitations alongside each relevant comparison.
+Use the same outer margins, width and top padding for all main regions,
+including the explorer. Keep a readable line length for prose and
+allow tables and interactive displays to use the full available width.
 
 The primary Investigations link opens investigations.html. List the
 numbered studies in order with a short explanation of each. Give each
@@ -219,6 +237,12 @@ period on the explorer, station, regional and version views. Preserve
 the periods of all previous investigations. Describe the results as
 updated 30-year normals, with no independent validation or trend claim.
 
+For the [2027.b6.7 review](../work-packages/20261225-us-2027-handoff/package.md),
+describe the paired sample separately from all current stations. Report
+each grid's complete months and exceptions to 30-year overlap. Distinguish
+generator departures from station targets, errors against gauges and
+agreement between sources. Disclose retained storm and wind inputs.
+
 ### Private B3.8 chart review and cell references
 
 An explicit private review build with the approved downloads may add
@@ -254,6 +278,41 @@ On the parameter comparison chart, toggle each line from its label.
 Preserve visibility across month and field changes and keep every table
 column. Format numeric monthly parameter cells to two decimal places
 without changing underlying values, agreement references or grades.
+Omit the numeric A–D thresholds from the selected cell note across versions.
+Keep its grade, support and exception explanations.
+
+<a id="disagreement-whiskers-on-b38-review-charts"></a>
+
+### Agreement whiskers on B3.8 review charts
+
+For the private station comparison only, allow build.py and check.py
+to use an optional `--disagreement` directory of pinned release scores
+with `--review`. No raw scores or reference observations enter the
+public build. Label the checkbox below Parameter and Month “Show typical
+agreement across stations” and leave it unchecked by default.
+Place “How to read the whiskers” immediately after the Monthly data table
+in an independently collapsible section, closed by default. Explain the
+caps, the candidate’s relative position and the limits of interpretation.
+
+Use the same frozen B3.1 reference by field and month as the grades.
+For the private review only, store the minimum and maximum observed
+reference discrepancy and the display scale K in that order for each
+field and month. For candidate value V and discrepancy S, the position
+of reference discrepancy Q is V + K × (S − Q). The strongest agreement
+is at the top. Use the actual minimum for the upper cap and maximum
+for the lower cap. Keep P10, P30, P70 and P90 of discrepancy as grade
+ticks in A, B, D and F colors. Exact ties earn A, B, C and D respectively.
+Report the share of reference scores strictly above S as the percentage
+of stations with weaker agreement. Preserve positions outside the
+reference range and outside physical bounds. Explain that these are
+display positions rather than weather limits or confidence intervals.
+
+Draw the thin stem in the selected monthly grade color in front of the
+series and candidate. Keep green and red end caps. Omit missing,
+historical, single-source S, unresolved and ungraded cells. Keep the
+original historical grading policy for earlier snapshots. Hide bars with
+the candidate. Keep other lines, marker conventions, table values and
+grades unchanged.
 
 ### Updated period agreement correction
 
@@ -291,6 +350,15 @@ Allow pointer drags and arrow keys to pan from the initial extent.
 A drag must not activate a station, even when the pointer returns to
 its starting point. Keep marker clicks and taps, keyboard focus
 indication and the control to restore the full centered map.
+
+The station page’s All stations link opens the same release in the
+explorer. The index consumes a single `center` query value matching an
+exact catalog filename and restores the release URL. Show all stations
+and center the selected marker at maximum zoom, including inset stations.
+For list-only Pacific records show the corresponding list page instead.
+At maximum zoom only, label visible markers with small station names on
+either explorer overlay. Give the returning station priority in crowds.
+Keep marker selection and panning available through the label layer.
 
 ### Positive precipitation events · 2027.b6.4
 
