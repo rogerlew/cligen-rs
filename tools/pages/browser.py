@@ -391,7 +391,7 @@ def cell_codes(page, mobile, path):
         ]
         assert page.locator("#chart svg g").count() == 5
         assert page.locator("#chart svg circle").count() == 60
-        assert "Daymet is shown for comparison only" in page.inner_text("#cellNote")
+        assert "Daymet is shown for comparison only" not in page.inner_text("#cellNote")
         assert (
             page.locator("#chart svg g:first-of-type path").get_attribute(
                 "stroke-dasharray"

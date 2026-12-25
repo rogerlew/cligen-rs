@@ -111,6 +111,10 @@ The [full-series revision](work-packages/20261225-us-2027-single-source/package.
 in 2027.b6.6 uses the available grids for precipitation, blends three
 dew-point estimates and marks single-source estimates S. Only comparable
 months enter the warning rate. Agreement thresholds remain fixed.
+The [dew-point investigation](work-packages/20261225-us-2027-dew-point/package.md)
+in 2027.b6.7 replaces the three-grid dew-point blend with 75% PRISM and
+25% gridMET. Either source can stand alone. Daymet supplies dew point
+where both are absent. Earlier snapshots remain available.
 Use the 2,416 common stations for the updated period comparison. Keep original 1991–2020 investigations separate.
 The Southeast withheld locations show small precipitation increases
 in PRISM and gridMET and a decrease in Daymet. Keep the [station source charts](work-packages/20261224-us-2027-station-charts/package.md)
@@ -118,7 +122,7 @@ in private review builds only.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage all seven reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all seven station links and project replay. Keep the provisional snapshots opt-in. |
+| **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage all eight reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all eight station links and project replay. Keep the provisional snapshots opt-in. |
 
 ### Complete coverage and visible quality
 
