@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261224-us-2027-b38-promotion](20261224-us-2027-b38-promotion/package.md) | EXECUTED-COMPLETE — B3.8 opens by default in the explorer. Three snapshots, 2,765 dispositions, 2,673 exports and nine-region comparisons on 2,416 sites. |
 | [20261224-us-2027-b39](20261224-us-2027-b39/package.md) | EXECUTED-COMPLETE — PRISM historical and daily lists flag all 111 withheld candidates. Riesel could support a local comparison. National qualification remains open. |
 | [20261224-us-2027-b38](20261224-us-2027-b38/package.md) | EXECUTED-COMPLETE — Joint correction of wet frequency and persistence passed both development thresholds. Advance to independent testing. Annual precipitation bias remains. |
 | [20261224-us-2027-b37](20261224-us-2027-b37/package.md) | EXECUTED-COMPLETE — PRISM frequency with fixed B3.5 persistence worsened rain after dry days at both thresholds. Retain B3.5. |
