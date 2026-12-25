@@ -15,6 +15,8 @@ A = ROOT / "docs/work-packages/20261224-us-2027-b5a-b6/artifacts"
 RELEASES = json.loads((A / "releases.json").read_bytes())
 PROMOTION = A.parents[1] / "20261224-us-2027-b38-promotion/artifacts"
 RELEASES.update(json.loads((PROMOTION / "releases.json").read_bytes()))
+UPDATED = A.parents[1] / "20261224-us-2027-b310/artifacts"
+RELEASES.update(json.loads((UPDATED / "releases.json").read_bytes()))
 BINARY = ROOT / "target/release/cligen"
 
 

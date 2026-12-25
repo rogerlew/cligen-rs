@@ -119,7 +119,11 @@ def run(stage, out):
     out.mkdir()
     archive = details()
     archive = archive[archive.threshold != "mm1"]
-    models = {r["reconciliation"]: table(stage, v) for v, r in project.RELEASES.items()}
+    models = {
+        r["reconciliation"]: table(stage, v)
+        for v, r in project.RELEASES.items()
+        if v != "2027.b6.3"
+    }
     latest = models["B3.8"]
     drift = check_parameters(archive, latest)
     with (project.PROMOTION / "revision.csv").open() as f:
