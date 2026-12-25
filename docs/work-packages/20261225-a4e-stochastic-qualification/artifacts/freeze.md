@@ -117,3 +117,11 @@ needed. Compare monthly averages of eligible daily extrema of T,
 coincident E(T)−E(TD) and RH, plus daily mean TD, report complete
 periods separately. No direct radiation or phase assumption. Treat
 coverage and any comparison as descriptive even if complete.
+
+## Supplement after metadata preflight, before hourly summaries
+
+The pinned headers contain MW manual present-weather codes. Count
+coverage of unambiguous QC 1/5 MW1 rain (60–65, 80–82), snow (70–75,
+85–86), mixed (68–69, 83–84) with concurrent QC 1/5 T and dew, including
+|T| ≤2 °C. Use the ISD format p.106. Count reports, not water amounts
+or a validation sample. No modification of gates or forcing.
