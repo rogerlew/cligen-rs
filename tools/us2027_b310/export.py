@@ -19,7 +19,9 @@ import release
 def run(science, out):
     assert out.resolve().is_relative_to(STORE)
     positive = (science / "support.json").exists()
-    version = VERSION if positive else PRIOR
+    locations = science / "locations.json"
+    reviewed = json.loads(locations.read_bytes()) if locations.exists() else {}
+    version = "2027.b6.5" if reviewed else VERSION if positive else PRIOR
     folder = out / version
     folder.mkdir(parents=True)
     sites = selector("stations.csv")
@@ -29,9 +31,14 @@ def run(science, out):
     for par, part in df.groupby("par"):
         if part.final_flag.eq("U").all():
             continue
-        site = sites[par]
+        site = sites[par] | reviewed.get(par, {})
         inputs[par], annual = release.transport(
-            folder, par, part.to_dict("records"), site, loss
+            folder,
+            par,
+            part.to_dict("records"),
+            site,
+            loss,
+            source=STORE / "elevations" if par in reviewed else release.SOURCE,
         )
         row = [site[k] for k in release.FIELDS]
         row[0] = par[:2].upper()
@@ -44,6 +51,9 @@ def run(science, out):
         "B12-1": OLD["source_manifest"],
         **{s: json.loads((PROOF / (s + ".json")).read_bytes()) for s in SOURCES},
     }
+    if reviewed:
+        sources["reviewed_locations"] = sha(locations)
+        sources["grid_replacements"] = sha(science / "grid_reads.json")
     save_json(out / "inputs.json", sources)
     recipe = {k: OLD["recipe"][k] for k in ("odds_ww", "odds_wd", "training_blocks")}
     recipe.update(
@@ -56,10 +66,12 @@ def run(science, out):
             precipitation_support="positive_events",
             support_sha256=sha(science / "support.json"),
         )
+    if reviewed:
+        recipe.update(station_revision="us-2015@2026.07.1")
     identity = {
         "collection": "us-2027",
         "version": version,
-        "revision": 5 if positive else 4,
+        "revision": 6 if reviewed else 5 if positive else 4,
         "reconciliation": "B3.8",
         "normal_period": "1996-2025",
         "recipe": recipe,

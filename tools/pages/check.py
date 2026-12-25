@@ -122,11 +122,12 @@ def check(out, folder, packages=None, review=None):
             ("version", VERSION),
             ("station", station["key"]),
         ]
-        assert data["primary"] == "2027.b6.4"
+        assert data["primary"] == "2027.b6.5"
         for window in (
             station["current"],
             station["baseline"],
-            station.get("archive", station["current"]),
+            station.get("prior", station["current"]),
+            station.get("archive", station.get("prior", station["current"])),
         ):
             if packages and window["normals"] is not None:
                 assert all(

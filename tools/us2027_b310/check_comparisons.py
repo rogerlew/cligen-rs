@@ -43,7 +43,10 @@ def check(site, science):
         expected = np.load(native / "native.npy")[selected]
         charts = np.array(
             [
-                [r.get(version, r["2027.b6.3"])[source] for source in model.SOURCES]
+                [
+                    r.get(version, r.get("2027.b6.4", r["2027.b6.3"]))[source]
+                    for source in model.SOURCES
+                ]
                 for r in rows
             ],
             dtype=float,
@@ -56,7 +59,7 @@ def check(site, science):
             ]
         )
         expected_mask = masks.copy()
-        if version == "2027.b6.4":
+        if version in ("2027.b6.4", "2027.b6.5"):
             for i, station in enumerate(s for s in stations if "comparison" in s):
                 for key, entry in station[window].get("sparse", {}).items():
                     if "direct" in entry:

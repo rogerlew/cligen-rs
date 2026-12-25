@@ -24,7 +24,7 @@ from agreement import (
     sha,
     verified,
 )
-from notebook import POSITIVE, PROMOTION, UPDATED, notebook, revisions
+from notebook import LOCATIONS, POSITIVE, PROMOTION, UPDATED, notebook, revisions
 
 STATIC = Path(__file__).resolve().parent / "static"
 ASSETS = (
@@ -110,7 +110,10 @@ def summary(packages=None):
     assert len(stations) == 2765 and stations.keys() == flags.keys() == grades.keys()
     support = {k: read(AUDIT / (k + "_support.csv")) for k in SOURCES}
     revision = revisions()
-    current = window(POSITIVE, packages)
+    current = window(LOCATIONS, packages)
+    reviewed = json.loads((LOCATIONS / "locations.json").read_bytes())
+    prior = window(POSITIVE, packages)
+    current_sparse = json.loads((LOCATIONS / "sparse.json").read_bytes())
     archived = window(UPDATED, packages)
     sparse = json.loads((POSITIVE / "sparse.json").read_bytes())
     baseline = window(PROMOTION, packages)
@@ -149,11 +152,25 @@ def summary(packages=None):
             }
         if par in sparse:
             item["archive"] = archived[par]
-            item["current"]["sparse"] = sparse[par]
+            prior[par]["sparse"] = sparse[par]
         else:
-            assert current[par] == archived[par]
+            assert prior[par] == archived[par]
+        if par in current_sparse:
+            current[par]["sparse"] = current_sparse[par]
+        if par in reviewed:
+            item["prior"] = prior[par]
+            loc = reviewed[par]
+            current[par]["location"] = {
+                "lat": loc["latitude"],
+                "lon": loc["longitude"],
+                "height": loc["reported_m"],
+                "ned": [loc["ned_center_m"], loc["ned_min_m"], loc["ned_max_m"]],
+                "warning": loc["location"],
+            }
+        else:
+            assert current[par] == prior[par]
         index.append(item)
-    matched = json.loads((POSITIVE / "windows.json").read_bytes())["regions"][
+    matched = json.loads((LOCATIONS / "windows.json").read_bytes())["regions"][
         "All regions"
     ]["all"]
     return {
@@ -163,7 +180,7 @@ def summary(packages=None):
         },
         "collection": COLLECTION,
         "version": VERSION,
-        "primary": "2027.b6.4",
+        "primary": "2027.b6.5",
         "movement": json.loads((PROMOTION / "comparison.json").read_bytes())[
             "stations"
         ],
@@ -215,14 +232,14 @@ def file_precipitation(normals, history):
 
 def comparison_files(data, bundle):
     """Bind the private monthly lines to the matching station on demand."""
-    pin = "629fa9b47d9350eac121bf5273a979a037af7306154f66baaaa9eaea938a6b99"
+    pin = (LOCATIONS / "comparisons.sha256").read_text().strip()
     rows = json.loads(verified(bundle, pin).read_bytes())
     for station in data["stations"]:
         if station["current"]["normals"] is None:
             continue
         key = station["key"]
         comparison = rows.pop(key)
-        for period in ("current", "baseline", "archive"):
+        for period in ("current", "prior", "baseline", "archive"):
             if period not in station:
                 continue
             window = station[period]
