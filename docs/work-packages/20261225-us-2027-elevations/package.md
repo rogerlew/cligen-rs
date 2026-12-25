@@ -1,6 +1,6 @@
 # Apply reviewed station locations to the US 2027 preview
 
-In progress · research/us-2027-station-locations · 25 December 2026
+EXECUTED-COMPLETE · research/us-2027-station-locations · 25 December 2026
 
 Build 2027.b6.5 from 2027.b6.4. Use the 79 reviewed US 2015 catalog
 entries at their stored coordinates and heights. Recheck NED, offset
@@ -68,3 +68,19 @@ four page tests, release readback, chart comparisons, PRISM colors,
 Ruff, Prettier, Node syntax, actionlint, cargo fmt, Clippy with warnings
 denied and cargo test (256 passed, 10 ignored). No production crate changes.
 Public builds repeated exactly. See the [ExecPlan](../../exec-plans/20261225-us-2027-elevations.md).
+
+## Private preview
+
+Chromium and axe passed at 1,366 and 390 pixels on public, staged, review
+and full builds. The full diagnostic build stayed on loopback. On forest,
+exchanged the review tree on port 8040 with a retained rollback copy.
+All 2,729 files matched the [manifest](artifacts/manifest.sha256) over
+HTTPS. Five probes for diagnostic and unavailable data returned 404.
+The live sparse-month check reproduced 3,215 omissions, 11,761 visible
+values and 15 retained precipitation values at the 208 affected sites.
+All 26 desktop and mobile captures matched the local build, including
+Ottertail before and after, Bright Angel and the Sonoma historical gap.
+
+The preview remains provisional. Hosted publication still depends on
+integrating the earlier notebook branches. No public deployment or
+production default changed.
