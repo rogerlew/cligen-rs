@@ -16,15 +16,15 @@
     },
     {
       "name": "us-2015",
-      "version": "2026.07",
+      "version": "2026.07.1",
       "description": "US stations, 2015 update (Anurag Srivastava)",
-      "lineage": "Anurag Srivastava 2015; jimf-cligen532/db '2015_par_files' tree + 2015_stations.db (python-produced catalog)",
+      "lineage": "Anurag Srivastava 2015; jimf-cligen532/db '2015_par_files' tree + 2015_stations.db (python-produced catalog); 2026.07.1: NOAA GHCN-Daily elevations and coordinates for reviewed stations (jimf-cligen532 2b5f9215)",
       "catalog": "2015_stations.db",
       "catalog_rows": 2765,
       "archive": {
-        "url": "https://api.github.com/repos/rogerlew/cligen-rs/releases/assets/472864208",
-        "sha256": "f3bf68bb39e65378c1eefc9a956b514fc7cf0fb8e3377e868852f7b3f7b25ab9",
-        "bytes": 5907330
+        "url": "https://api.github.com/repos/rogerlew/cligen-rs/releases/assets/939521992",
+        "sha256": "9de995df0fad23eb90cba02119147c7e4fd716155d41128d460bc7820c377d59",
+        "bytes": 5907792
       }
     },
     {

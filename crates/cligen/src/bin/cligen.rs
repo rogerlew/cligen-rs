@@ -99,7 +99,7 @@ enum PrismCommand {
         /// Automatic donor selector; defaults to closest-localizable.
         #[arg(long, value_enum, conflicts_with_all = ["station_id", "station_par"])]
         station_selection: Option<StationSelectionArg>,
-        /// Exact case-sensitive station ID in us-2015@2026.07.
+        /// Exact case-sensitive station ID in the registered us-2015 collection.
         #[arg(long, conflicts_with_all = ["station_selection", "station_par"])]
         station_id: Option<String>,
         /// Exact legacy .par source; symlinks are resolved and receipted.
