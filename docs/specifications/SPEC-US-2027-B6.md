@@ -257,3 +257,13 @@ and terrain effect on the existing scale. Use this score in the B3
 screen and monthly letters. Keep the original coverage cautions, fixed
 B3.1 boundaries, D fraction and reference grades. Preserve the as-built
 release and its original grade evidence. Do not change station files.
+
+### Retained months in the private station grid
+
+When the review supplies a retained 2015 month, plot it on the B3.8
+candidate with an open marker and thin dashed segments on both sides
+where adjacent values exist. Mark that month H in the comparison table.
+Keep its E grade and distinguish it from all new estimates. Leave missing
+source values blank. With twelve displayed values, the review can show
+an annual station-file indicator labeled with the historical contribution.
+A period normal still requires twelve estimates.

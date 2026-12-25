@@ -358,6 +358,9 @@ function guide() {
 const fieldTitle = (i, m) => data.fields[i][1] + " · " + months[m];
 const wrapTable = (head, body) =>
   `<div class="scroll" tabindex="0" role="region" aria-label="${head.join(" · ")}"><table><thead><tr>${head.map((x) => "<th>" + x + "</th>").join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+function trendSegment(x1, y1, x2, y2, historical, width) {
+  return `<path d="M${x1} ${y1} L${x2} ${y2}" ${historical ? 'stroke-width="1.6" stroke-dasharray="5 4"' : 'stroke-width="' + width + '"'} />`;
+}
 function monthlyPlot(
   label,
   unit,
@@ -365,6 +368,7 @@ function monthlyPlot(
   m,
   styles = ["#006852"],
   labels = [],
+  retained,
 ) {
   const all = values.flat().filter((v) => v !== null);
   if (!all.length) return "<p>No monthly data available.</p>";
@@ -377,6 +381,25 @@ function monthlyPlot(
     y = (v) => 22 + (174 * (high - v)) / (high - low);
   const points = values
     .map((series, k) => {
+      if (retained && k === values.length - 1) {
+        let segments = "",
+          markers = "";
+        series.forEach((v, i) => {
+          if (v == null) return;
+          if (series[i - 1] != null)
+            segments += trendSegment(
+              x(i - 1),
+              y(series[i - 1]),
+              x(i),
+              y(v),
+              retained[i] || retained[i - 1],
+              3.5,
+            );
+          const source = retained[i] ? "2015 historical" : labels[k];
+          markers += `<circle cx="${x(i)}" cy="${y(v)}" r="${i === m ? 5.5 : 4}" fill="${retained[i] ? "white" : styles[k]}" stroke-width="2"><title>${source} · ${months[i]} · ${fmt(v, 5)} ${unit}</title></circle>`;
+        });
+        return `<g stroke="${styles[k]}" fill="none">${segments}${markers}</g>`;
+      }
       let path = "";
       series.forEach((v, i) => {
         if (v != null)
@@ -402,7 +425,11 @@ const twoDecimals = new Intl.NumberFormat("en-US", {
 });
 const parameterValue = (value) =>
   value == null ? "—" : twoDecimals.format(value);
-function comparisonPlot(field, m, labels, values, note, expanded) {
+function comparisonPlot(field, m, labels, values, note, expanded, retained) {
+  const mark = (i, k) =>
+    retained?.[i] && k === values.length - 1 && values[k][i] != null
+      ? ' <sup title="2015 historical">H</sup>'
+      : "";
   const [, label, unit] = data.fields[field];
   const styles = ["#5c677c", "#1974bb", "#7844b6", "#ae510a", "#006852"];
   const table = wrapTable(
@@ -410,13 +437,13 @@ function comparisonPlot(field, m, labels, values, note, expanded) {
     months
       .map(
         (name, i) =>
-          `<tr${i === m ? ' aria-current="true"' : ""}><th scope="row">${name}</th>${values.map((v) => "<td>" + parameterValue(v[i]) + "</td>").join("")}</tr>`,
+          `<tr${i === m ? ' aria-current="true"' : ""}><th scope="row">${name}</th>${values.map((v, k) => "<td>" + parameterValue(v[i]) + mark(i, k) + "</td>").join("")}</tr>`,
       )
       .join(""),
   );
   return (
-    monthlyPlot(label, unit, values, m, styles, labels) +
-    `<div class="series"><strong>${months[m]}</strong>${labels.map((name, k) => `<button type="button" data-line="${k}" aria-pressed="true" style="--series:${styles[k]}">${name} <b>${fmt(values[k][m])}</b></button>`).join("")}</div>
+    monthlyPlot(label, unit, values, m, styles, labels, retained) +
+    `<div class="series"><strong>${months[m]}</strong>${labels.map((name, k) => `<button type="button" data-line="${k}" aria-pressed="true" style="--series:${styles[k]}">${name} <b>${fmt(values[k][m])}${mark(m, k)}</b></button>`).join("")}</div>
     <p class="caption">Select a label to hide or show its line. ${note}</p>
     <details${expanded ? " open" : ""}><summary>Monthly data table · ${unit}</summary>${table}</details>`
   );
@@ -524,7 +551,14 @@ function seasonalPlot(tab, rows, normals) {
         const retained = normals[i][field] == null;
         if (i && values[i - 1] != null) {
           const dashed = retained || normals[i - 1][field] == null;
-          segments += `<path d="M${x(i - 1)} ${height(values[i - 1])} L${x(i)} ${height(v)}" ${dashed ? 'stroke-width="1.6" stroke-dasharray="5 4"' : 'stroke-width="3"'}/>`;
+          segments += trendSegment(
+            x(i - 1),
+            height(values[i - 1]),
+            x(i),
+            height(v),
+            dashed,
+            3,
+          );
         }
         const marker = k
           ? `rect x="${x(i) - 4}" y="${height(v) - 4}" width="8" height="8"`
@@ -557,16 +591,28 @@ function currentNormals(s, comparison) {
     return '<p class="note">This station retains historical values for all four measures. No B3.8 normals are available.</p>';
   const tabs = seasonalTabs
     .map((name, i) => {
+      const history = months.filter(
+        (_, m) => s.normals[m][2 * i] == null && rows[m][2 * i] != null,
+      );
+      const source =
+        history.length === 12
+          ? "2015 only"
+          : history.length === 1
+            ? history[0] + " from 2015"
+            : history.length + " months from 2015";
+      const file = history.length
+        ? `<span class="indicators">Station file · ${source}</span>`
+        : "";
       const indicators = [2 * i, 2 * i + 1]
         .map(
           (field) =>
             `<span>${normalLabels[field]}<strong>${annual(
-              s.normals.map((r) => r[field]),
+              rows.map((r) => r[field]),
               field,
             )}</strong></span>`,
         )
         .join("");
-      return `<button role="tab" id="season-tab-${i}" aria-controls="season-panel-${i}" aria-selected="${i === first}" tabindex="${i === first ? 0 : -1}" ${available[i] ? "" : "disabled"}>${name}<span class="indicators">${indicators}</span></button>`;
+      return `<button role="tab" id="season-tab-${i}" aria-controls="season-panel-${i}" aria-selected="${i === first}" tabindex="${i === first ? 0 : -1}" ${available[i] ? "" : "disabled"}>${name}<span class="indicators">${indicators}</span>${file}</button>`;
     })
     .join("");
   const panels = seasonalTabs
@@ -576,13 +622,13 @@ function currentNormals(s, comparison) {
     )
     .join("");
   const historyNote = comparison
-    ? "Open markers, thin dashed lines and H in the table mark values from the 2015 collection. Its period is unknown."
-    : "A dash in the table marks a retained historical month.";
+    ? "Open markers, thin dashed lines and H mark retained 2015 values. Their period is unknown. Station file figures include those months."
+    : "A dash marks a retained historical month. Annual values require all 12 estimated months.";
   return `<section class="panel padded station-normals">
   <div class="panelhead"><h2>B3.8 station summary · ${normalPeriod()}</h2><a href="regions.html">Compare regions</a></div>
-  <div class="two"><div><div class="annual" role="tablist" aria-label="Annual normals">${tabs}</div>
+  <div class="two"><div><div class="annual" role="tablist" aria-label="Annual station values">${tabs}</div>
   <div id="seasonal">${panels}</div>
-  ${missing ? `<p class="minor">${historyNote} Annual values require all 12 estimated months.</p>` : ""}</div>
+  ${missing ? `<p class="minor">${historyNote}</p>` : ""}</div>
   <div>${wrapTable(["Month", "Precip. (mm)", "Wet days", "High (°C)", "Low (°C)"], rows.map((row, i) => `<tr><th scope="row">${months[i]}</th>${row.map((x, f) => `<td>${fmt(x, 1)}${x != null && s.normals[i][f] == null ? ' <sup title="2015 historical">H</sup>' : ""}</td>`).join("")}</tr>`).join(""))}
   <p class="minor">Wet days have more than 0 mm of precipitation. Annual temperatures are weighted by days in each month. ${revised === "current" ? '<a href="decisions.html#d18">Years used</a>.' : ""}</p></div></div></section>`;
 }
@@ -623,19 +669,25 @@ function parameterChart(s, field, month, comparison) {
   const series = monthly(s.estimates);
   if (comparison) {
     const grids = comparison[versionId(revised)];
+    const historical = monthly(comparison.historical);
+    const retained = series.map(
+      (_, i) => s.final.flags[12 * field + i] === "E",
+    );
+    const candidate = series.map((v, i) => (retained[i] ? historical[i] : v));
     return comparisonPlot(
       field,
       month,
       ["2015", "Daymet", "gridMET", "PRISM", "B3.8"],
       [
-        comparison.historical,
-        grids.daymet,
-        grids.gridmet,
-        grids.prism,
-        s.estimates,
-      ].map(monthly),
-      `The thick line shows the B3.8 candidate alongside unadjusted grids for ${normalPeriod()}. The dashed 2015 line covers an unknown period. Gaps mark missing data or retained months.`,
+        historical,
+        monthly(grids.daymet),
+        monthly(grids.gridmet),
+        monthly(grids.prism),
+        candidate,
+      ],
+      `The thick line shows B3.8 alongside unadjusted grids for ${normalPeriod()}. The dashed 2015 line covers an unknown period.${retained.includes(true) ? " Open markers, thin dashed segments and H show where B3.8 retains 2015 values." : ""}`,
       true,
+      retained,
     );
   }
   if (series.every((v) => v == null))
