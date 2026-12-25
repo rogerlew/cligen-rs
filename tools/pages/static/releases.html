@@ -2,12 +2,12 @@
   <div class="eyebrow">US 2027 &nbsp; / &nbsp; Research snapshots</div>
   <h1>Versions and replay</h1>
   <p class="lead">
-    B3.8 now covers 1996–2025. All four snapshots are provisional. The generator
+    B3.8 now covers 1996–2025. All five snapshots are provisional. The generator
     default is unchanged. Each includes 2,673 usable stations. The explorer also
     shows 92 unresolved stations that have no export.
   </p>
   <p>
-    Use <strong>2027.b6.3</strong> for updated 30-year normals. Choose
+    Use <strong>2027.b6.4</strong> for updated 30-year normals. Choose
     <strong>2027.b6.2</strong> for the same B3.8 model on 1991–2020. The weights
     below apply to both periods.
     <a href="decisions.html#d18">Read the period decision</a>.
@@ -20,6 +20,22 @@
   <p>
     <a href="#downloads">Go to station downloads</a> ·
     <a href="regions.html">Compare regional normals</a>
+  </p>
+  <h2 id="sparse">Dry months in 2027.b6.4</h2>
+  <p>
+    The <a href="./#archive">previous snapshot</a> required 30 events per grid.
+    We now pool positive amounts and count dry days across complete months even
+    when an individual grid has very few wet days. Select a precipitation cell
+    to see the counts in affected months. A dash in the agreement table means
+    fewer than two grids can provide that statistic.
+  </p>
+  <p>
+    In four months only gridMET had a day following a wet day. We used its
+    continuation rate with the same odds correction. In five months we had just
+    one wet amount across all grids. Those files use zero spread and zero as a
+    placeholder for undefined skew. Such months cannot tell us how large an
+    extreme storm might be.
+    <a href="decisions.html#d22">Read the decision</a>.
   </p>
   <h2 id="weights">How much does each grid contribute?</h2>
   <p>

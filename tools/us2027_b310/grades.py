@@ -20,13 +20,17 @@ def run(folder):
     )
     frame = pd.read_parquet(folder / "parameters.parquet")
     estimated = ~frame.final_flag.isin(["E", "U"])
-    assert (
-        estimated.equals(frame.score.notna())
-        and frame.loc[estimated, "years"].min() >= 24
-    )
+    missing = estimated & frame.score.isna()
+    assert frame.loc[estimated, "years"].min() >= 24
+    if missing.any():
+        support = json.loads((folder / "support.json").read_bytes())
+        for row in frame[missing].itertuples():
+            assert support[row.par][str(row.month)]["direct"][row.record - 4] < 2
     assert not frame.final_flag.eq("A").any()
     cells = [
-        ag.cell(flag, None if pd.isna(score) else score, limits[k, m][1:])
+        "-"
+        if flag not in "EU" and pd.isna(score)
+        else ag.cell(flag, None if pd.isna(score) else score, limits[k, m][1:])
         for k, m, flag, score in frame[
             ["field", "month", "final_flag", "score"]
         ].itertuples(index=False, name=None)
@@ -50,6 +54,8 @@ def run(folder):
         "changes_vs_b38": result.change.value_counts().to_dict(),
         "instances": frame[estimated].years.value_counts().sort_index().to_dict(),
     }
+    if missing.any():
+        report["without_comparison"] = int(missing.sum())
     (folder / "coverage.json").write_text(json.dumps(report, indent=2) + "\n")
     print(report)
 

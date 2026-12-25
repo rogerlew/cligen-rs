@@ -12,8 +12,6 @@ from model import HOME, LENGTHS, PROMOTION, STORE, legacy, sha, verified
 from inputs import selector
 from normals import DAYS, REGIONS, expected, summary, table
 
-VERSION = "2027.b6.3"
-
 
 def flags(folder):
     with (folder / "revision.csv").open() as f:
@@ -33,9 +31,9 @@ def comparison(science, release, out):
     assert names == list(old) == list(new)
     assert np.array_equal(LENGTHS, DAYS)
     prior = table(HOME / "B38-promotion/stage", "2027.b6.2")
-    receipt = json.loads((release / "releases.json").read_bytes())[VERSION]
+    [(version, receipt)] = json.loads((release / "releases.json").read_bytes()).items()
     assert sha(science / "parameters.parquet") == receipt["recipe"]["parameters"]
-    folder = release / VERSION
+    folder = release / version
     manifest = json.loads(verified(folder, "manifest.json", receipt["manifest"]))
     assert (
         prior.keys()

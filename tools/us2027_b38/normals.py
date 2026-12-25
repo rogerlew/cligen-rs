@@ -122,7 +122,7 @@ def run(stage, out):
     models = {
         r["reconciliation"]: table(stage, v)
         for v, r in project.RELEASES.items()
-        if v != "2027.b6.3"
+        if r.get("normal_period", "1991-2020") == "1991-2020"
     }
     latest = models["B3.8"]
     drift = check_parameters(archive, latest)

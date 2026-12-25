@@ -104,7 +104,7 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 21
+    assert page.locator("article").count() == 22
     assert "Seligman" in page.inner_text("#d21")
     audit(page, "decisions")
     page.click("#d09 a[href='balance.html']")
@@ -337,17 +337,17 @@ def cell_codes(page, mobile, path):
 
     page.context.grant_permissions(["clipboard-read", "clipboard-write"])
     page.locator('#heat button[data-index="13"]').click(button="right")
-    copied("id106388.par/p_sd/02@2027.b6.3=C")
+    copied("id106388.par/p_sd/02@2027.b6.4=C")
     page.keyboard.press("ArrowRight")
     page.keyboard.press("Control+c")
-    copied("id106388.par/p_sd/03@2027.b6.3=C")
+    copied("id106388.par/p_sd/03@2027.b6.4=C")
     page.select_option("#field", "0")
     page.select_option("#month", "0")
     if mobile:
         page.tap("#copyCell")
     else:
         page.click("#copyCell")
-    copied("id106388.par/p_mean/01@2027.b6.3=D")
+    copied("id106388.par/p_mean/01@2027.b6.4=D")
     if (path / "comparisons").exists():
         assert page.locator("#chart thead th").all_text_contents() == [
             "Month",
@@ -384,7 +384,7 @@ def cell_codes(page, mobile, path):
             buttons.nth(index).press("Enter")
         assert page.locator("#chart svg g:visible").count() == 5
         page.locator("#chart tbody tr:last-child td").first.click(button="right")
-        copied("id106388.par/p_mean/12@2027.b6.3=D")
+        copied("id106388.par/p_mean/12@2027.b6.4=D")
         assert page.locator("#chart tr[aria-current] th").inner_text() == "Dec"
         page.select_option("#field", "11")
         assert page.locator("#chart svg circle").count() == 36
@@ -460,9 +460,9 @@ def annual_overlay(page, review):
     assert page.locator("#dots circle.precip").count() == 2757
     audit(page, "precipitation overlay")
     page.fill("#search", "nv267192.par")
-    assert ("206.5 mm H" if review else "No annual total") in page.inner_text("#rows")
+    assert "205.4 mm" in page.inner_text("#rows")
     assert page.locator("#dots circle").evaluate("c=>getComputedStyle(c).fill") == (
-        "rgb(230, 92, 0)" if review else "rgb(120, 133, 139)"
+        "rgb(230, 92, 0)"
     )
     page.fill("#search", "ak500657.par")
     assert "No annual total" in page.inner_text("#rows")
@@ -484,18 +484,18 @@ def exercise(page, base, mobile, full, path):
     assert page.locator("#dots circle.gB").count() == 1
     page.click(".row")
     page.click('#heat button[data-index="69"]')
-    assert page.input_value("#cellCode") == "az027716.par/tmax/10@2027.b6.3=B"
+    assert page.input_value("#cellCode") == "az027716.par/tmax/10@2027.b6.4=B"
     assert "Agreement B → B" in page.inner_text("#cellNote")
     page.click(".back")
     page.wait_for_selector("#dots circle")
     page.fill("#search", "id106388.par")
     page.click(".row")
     page.wait_for_selector(".station-normals")
-    assert "version=2027.b6.3&station=id106388.par" in page.url
+    assert "version=2027.b6.4&station=id106388.par" in page.url
     assert "1996–2025" in page.inner_text(".station-normals")
     observed = page.locator(".annual strong").all_text_contents()
     assert page.locator(".station-normals tbody tr").count() == 12
-    if (path / "2027.b6.3.tar.gz").exists():
+    if (path / "2027.b6.4.tar.gz").exists():
         page.wait_for_selector("#chart svg")
         assert page.locator("#chart tbody tr").count() == 12
     cell_codes(page, mobile, path)
@@ -641,6 +641,20 @@ def exercise(page, base, mobile, full, path):
             == 2
         )
         audit(page, "retained July")
+        updated = station.replace("2027.b6.2", "2027.b6.4")
+        for key, counts, amount in [
+            ("ca048351.par", "2 / 4 / 1", "2.28"),
+            ("ca049035.par", "35 / 40 / 16", "3.06"),
+        ]:
+            page.goto(updated + key)
+            page.click('#heat button[data-index="6"]')
+            assert counts in page.inner_text("#cellNote")
+            assert page.inner_text("#chart tr[aria-current] td:last-child") == amount
+            assert "2015" not in page.inner_text("#cellNote")
+        page.goto(updated + "ca045123.par")
+        page.click('#heat button[data-index="30"]')
+        assert "No agreement grade" in page.inner_text("#cellNote")
+        audit(page, "one wet event")
     page.goto(station + "ak500352.par")
     page.wait_for_selector("#seasonal")
     assert tabs.first.is_enabled() == review
@@ -671,9 +685,9 @@ def exercise(page, base, mobile, full, path):
     assert page.locator("#regional tbody tr").count() == 10
     assert page.input_value("#window") == "current"
     assert "1996–2025" in page.inner_text("#regional")
-    assert "2,397 sites" in page.inner_text("#caption")
-    assert "898.3" in page.inner_text("#regional")
-    assert "900.7" in page.inner_text("#regional")
+    assert "2,416 sites" in page.inner_text("#caption")
+    assert "894.2" in page.inner_text("#regional")
+    assert "896.7" in page.inner_text("#regional")
     assert page.locator("#plot svg").count() == 1
     assert "1991–2020" in page.inner_text("#plot")
     audit(page, "paired windows")
@@ -681,7 +695,7 @@ def exercise(page, base, mobile, full, path):
     assert "Δ PRISM" in page.inner_text("#regional")
     page.select_option("#scope", "withheld")
     assert "Location comparison" in page.inner_text("#caption")
-    assert "92 sites" in page.inner_text("#caption")
+    assert "93 sites" in page.inner_text("#caption")
     assert "Southeast" in page.inner_text("#caution")
     page.select_option("#scope", "all")
     page.select_option("#window", "archive")
@@ -791,7 +805,7 @@ def exercise(page, base, mobile, full, path):
     # Exercise both hash routes from within the same document.
     for link, first_control in [
         ("#guide", ".article a"),
-        ("#compare", 'main a[href="regions.html"]'),
+        ("#compare", 'main a[href="decisions.html#d22"]'),
     ]:
         page.focus(link)
         page.keyboard.press("Enter")

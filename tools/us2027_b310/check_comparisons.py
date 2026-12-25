@@ -34,7 +34,7 @@ def check(site, science):
     report = {"stations": len(rows), "historical": history.size}
     for window, version, native in (
         ("baseline", "2027.b6.2", model.STORE / "control"),
-        ("current", "2027.b6.3", science),
+        ("current", catalog["primary"], science),
     ):
         selected = np.array([s[window]["normals"] is not None for s in stations])
         assert [
@@ -42,7 +42,10 @@ def check(site, science):
         ] == names
         expected = np.load(native / "native.npy")[selected]
         charts = np.array(
-            [[r[version][source] for source in model.SOURCES] for r in rows],
+            [
+                [r.get(version, r["2027.b6.3"])[source] for source in model.SOURCES]
+                for r in rows
+            ],
             dtype=float,
         )
         masks = np.array(
@@ -52,7 +55,16 @@ def check(site, science):
                 if "comparison" in s
             ]
         )
-        np.testing.assert_array_equal(np.isfinite(charts).any(axis=1), masks)
+        expected_mask = masks.copy()
+        if version == "2027.b6.4":
+            for i, station in enumerate(s for s in stations if "comparison" in s):
+                for key, entry in station[window].get("sparse", {}).items():
+                    if "direct" in entry:
+                        j = int(key) - 1
+                        count = np.isfinite(charts[i, :, j:60:12]).sum(0)
+                        np.testing.assert_array_equal(count, entry["direct"])
+                        expected_mask[i, j:60:12] = count > 0
+        np.testing.assert_array_equal(np.isfinite(charts).any(axis=1), expected_mask)
         if window == "baseline":
             ref = baseline[list(model.SOURCES)].to_numpy().reshape(len(names), 144, 3)
             ref[~masks] = np.nan

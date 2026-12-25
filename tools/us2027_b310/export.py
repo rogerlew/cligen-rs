@@ -11,15 +11,16 @@ from model import OLD, PROOF, SOURCES, STORE, digest, sha
 # isort: split
 from develop import save_json
 from inputs import selector
+from positive import PRIOR, VERSION
 
 import release
-
-VERSION = "2027.b6.3"
 
 
 def run(science, out):
     assert out.resolve().is_relative_to(STORE)
-    folder = out / VERSION
+    positive = (science / "support.json").exists()
+    version = VERSION if positive else PRIOR
+    folder = out / version
     folder.mkdir(parents=True)
     sites = selector("stations.csv")
     df = pd.read_parquet(science / "parameters.parquet")
@@ -50,10 +51,15 @@ def run(science, out):
         parameters=sha(science / "parameters.parquet"),
         grid_reads=sha(science / "grid_reads.json"),
     )
+    if positive:
+        recipe.update(
+            precipitation_support="positive_events",
+            support_sha256=sha(science / "support.json"),
+        )
     identity = {
         "collection": "us-2027",
-        "version": VERSION,
-        "revision": 4,
+        "version": version,
+        "revision": 5 if positive else 4,
         "reconciliation": "B3.8",
         "normal_period": "1996-2025",
         "recipe": recipe,
@@ -79,8 +85,8 @@ def run(science, out):
         receipt["updated"]
         == json.loads((science / "coverage.json").read_bytes())["graded"]
     )
-    save_json(out / "releases.json", {VERSION: receipt})
-    print(VERSION, receipt["updated"], receipt["archive"])
+    save_json(out / "releases.json", {version: receipt})
+    print(version, receipt["updated"], receipt["archive"])
 
 
 if __name__ == "__main__":

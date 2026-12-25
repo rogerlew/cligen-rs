@@ -122,8 +122,12 @@ def check(out, folder, packages=None, review=None):
             ("version", VERSION),
             ("station", station["key"]),
         ]
-        assert data["primary"] == "2027.b6.3"
-        for window in (station["current"], station["baseline"]):
+        assert data["primary"] == "2027.b6.4"
+        for window in (
+            station["current"],
+            station["baseline"],
+            station.get("archive", station["current"]),
+        ):
             if packages and window["normals"] is not None:
                 assert all(
                     (value is None) == (flag in "EU")
@@ -142,10 +146,20 @@ def check(out, folder, packages=None, review=None):
         for v in (*PASSES, "revision", "baseline", "current"):
             s = station[v]
             assert len(s["cells"]) == len(s["flags"]) == 144
-            assert set(s["cells"]) <= set("ABCDFEU")
+            assert set(s["cells"]) <= set("ABCDFEU-")
             assert all(
-                y == x if x in "EU" else y in "ABCDF"
-                for x, y in zip(s["flags"], s["cells"])
+                y == x
+                if x in "EU"
+                else (
+                    y in "ABCDF"
+                    or (
+                        y == "-"
+                        and v == "current"
+                        and i < 60
+                        and s["sparse"][str(i % 12 + 1)]["direct"][i // 12] < 2
+                    )
+                )
+                for i, (x, y) in enumerate(zip(s["flags"], s["cells"], strict=True))
             )
     if folder:
         check_local(out, folder, data)
