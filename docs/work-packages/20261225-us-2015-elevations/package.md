@@ -58,3 +58,36 @@ score above 2. One has no comparison score. Counting only scores above
 2 in the numerator of tools/pages/agreement.py station() gives 18 A,
 17 B, 23 C, 13 D and 8 F. These are not revised grades. Replacing
 elevations also changes temperature adjustments and requires recalculation.
+
+## Correction rule
+
+Use operator-selected NOAA GHCN-Daily inventory elevation for the matched
+station, falling back to NED at the existing coordinates only if the NOAA
+elevation is unavailable. Round once to the nearest whole foot for both
+surfaces. Preserve station keys, coordinates, weather parameters and the
+entire unrelated US legacy collection. Check for changes by comparing
+each file byte and all database fields against each repository's baseline.
+Verify propagation into WEPPpy and cligen-rs generated climates.
+
+## Coordinate follow-up
+
+The operator added coordinate offsets to the scope. The [initial
+review](artifacts/offset-review.csv) covers the 79 original elevation
+warnings, 65 of which also carry the offset flag. Check the matched
+NOAA coordinate against the original 2026.07 catalog and round to the
+nearest 0.01 degree with ties away from zero. Apply only to offset
+warnings. Each catalog point and its parameter header must agree.
+
+All 79 heights are present in NOAA GHCN-Daily 3.35-upd-2026122318
+(ghcnd-stations.txt SHA-256
+c0269123866a93632092b211a78aa8263a48ebcf8636e361b80351d1b6822056).
+The initial pass changes 68 elevations and 65 coordinates in 78 records.
+For each of the 79 the final inventory separation is below 1 km.
+35 of the 65 are still at least 1 km from a historical site. This is
+a different check from distance to the inventory point.
+
+Verified the original group through WEPPpy and the Rust CLI. In paired
+one-year faithful Rust simulations starting at year 1 with burn zero
+and no interpolation, six daily solar radiation entries changed across
+five stations. All other daily fields matched. The latitude is a model
+input even when the monthly parameter arrays stay byte-identical.
