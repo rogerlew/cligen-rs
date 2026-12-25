@@ -362,6 +362,45 @@ def cell_codes(page, mobile, path):
     )
 
 
+def map_navigation(page):
+    atlas = page.locator("#atlas")
+
+    def extent():
+        return list(map(float, atlas.get_attribute("viewBox").split()))
+
+    page.fill("#search", "az027716.par")
+    atlas.evaluate("s => s.scrollIntoView({block:'center'})")
+    marker = page.locator("#dots circle").bounding_box()
+    x = marker["x"] + marker["width"] / 2
+    y = marker["y"] + marker["height"] / 2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 60, y - 24, steps=4)
+    left, top, width, height = extent()
+    assert left < 0 < top and (width, height) == (1000, 610)
+    assert atlas.evaluate("s => getComputedStyle(s).outlineStyle") == "none"
+    # A drag back to its starting marker must not open the station.
+    page.mouse.move(x, y, steps=4)
+    page.mouse.up()
+    assert extent() == [0, 0, 1000, 610]
+    page.press("#agreementTab", "Tab")
+    assert atlas.evaluate(
+        "s => s.matches(':focus-visible') && getComputedStyle(s).outlineStyle !== 'none'"
+    )
+    page.keyboard.press("ArrowRight")
+    assert extent() == [150, 0, 1000, 610]
+    page.click("#resetMap")
+    assert extent() == [0, 0, 1000, 610]
+    page.click("#plus")
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 60, y - 24, steps=4)
+    page.mouse.up()
+    left, top, width, height = extent()
+    assert 0 <= left < 250 and 152.5 < top <= 305 and (width, height) == (500, 305)
+    page.click("#clear")
+
+
 def annual_overlay(page, review):
     assert page.get_attribute("#agreementTab", "aria-selected") == "true"
     page.select_option("#state", "AZ")
@@ -402,6 +441,7 @@ def exercise(page, base, mobile, full, path):
     page.wait_for_selector("#dots circle")
     assert page.locator("#dots circle").count() == 2757
     audit(page, "map")
+    map_navigation(page)
     assert page.locator(".model-tabs [aria-current]").inner_text() == "B3.8 · 1996–2025"
     assert "Updated 30-year normals" in page.locator(".eyebrow").text_content()
     annual_overlay(page, (path / "comparisons").exists())

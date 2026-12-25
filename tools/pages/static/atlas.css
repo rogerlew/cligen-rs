@@ -320,8 +320,17 @@ footer {
   display: block;
   width: 100%;
   aspect-ratio: 1000/610;
-  cursor: crosshair;
-  touch-action: pinch-zoom pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: pinch-zoom;
+}
+#atlas:active,
+#atlas:active #dots circle {
+  cursor: grabbing;
+}
+#atlas:focus:not(:focus-visible) {
+  outline: none;
 }
 #atlas:focus-visible {
   outline-offset: -4px;

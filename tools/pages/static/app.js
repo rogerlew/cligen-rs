@@ -223,7 +223,7 @@ function explore() {
     <label>Grade change<select id="change"><option value="">All changes</option>${options(["promoted", "demoted", "unchanged", "retained"].map((s) => [s, s[0].toUpperCase() + s.slice(1)]))}</select></label>
     <button type="button" class="plain" id="clear">Reset filters</button></form>
     <div class="overview"><section class="panel mapcard"><div class="panelhead${isB38() ? " overlay-head" : ""}">${isB38() ? overlayTabs : "<h2>Station agreement</h2>"}<span class="minor" id="shown"></span></div>
-    <div class="map" ${isB38() ? 'id="mapPanel" role="tabpanel" aria-labelledby="agreementTab"' : ""}><svg id="atlas" role="img" tabindex="0" aria-label="Station locations by agreement. Choose a marker or use the equivalent list. Arrow keys pan after zooming."></svg>
+    <div class="map" ${isB38() ? 'id="mapPanel" role="tabpanel" aria-labelledby="agreementTab"' : ""}><svg id="atlas" role="img" tabindex="0" aria-label="Station locations by agreement. Choose a marker or use the equivalent list. Drag or use arrow keys to pan."></svg>
     <div class="mapcontrols"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button>
     <button id="resetMap" aria-label="Restore map extent">${icon("M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6")}</button></div>
     <div id="tip" hidden></div></div><div id="mapLegend">${legend()}</div><p class="caption" id="coverage"></p></section>
@@ -288,7 +288,7 @@ function explore() {
       $("mapPanel").setAttribute("aria-labelledby", button.id);
       $("atlas").setAttribute(
         "aria-label",
-        `Station locations by ${rain ? "annual precipitation" : "agreement"}. Choose a marker or use the equivalent list. Arrow keys pan after zooming.`,
+        `Station locations by ${rain ? "annual precipitation" : "agreement"}. Choose a marker or use the equivalent list. Drag or use arrow keys to pan.`,
       );
       $("mapLegend").innerHTML = rain ? precipLegend() : legend();
       show();
