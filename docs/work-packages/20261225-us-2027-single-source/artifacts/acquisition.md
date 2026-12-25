@@ -32,6 +32,7 @@ cmp "$dest/summary/dew.csv" "$a/dew.csv"
 cmp "$dest/summary/dew.json" "$a/dew.json"
 (cd "$r" && sha256sum --check "$OLDPWD/$a/daily.sha256")
 "$py" "$t/native_series.py"
+"$py" "$a/periods.py" "$r" | cmp - "$a/periods.csv"
 cmp "$r/native.json" "$a/native.json"
 ```
 
@@ -50,3 +51,26 @@ at one affected coordinate on tile 11392. All 15 affected sites still have
 For gridMET, 137 inverted temperature pairs affect 114 station-months,
 leaving 27 to 29 complete instances there. These masks do not propagate to
 unrelated variables or products.
+
+## Source fields by period
+
+The [field audit](periods.csv) covers all sampled locations before applying
+the station identity filter. It separates the retained 1996–2020 years
+from the 2021–2025 extension. It counts finite daily values, valid values
+and values in full native months, before matching to any development
+gauges. For relative humidity, validity here includes the required
+temperature pair. Source identities and domains are unchanged by the
+individual humidity methods.
+
+| Source | 1996–2020 | 2021–2025 | Included in the candidate |
+|---|---|---|---|
+| PRISM | Cached | Cached | Rain, daily low and high, solar energy and mean dew point |
+| gridMET | Cached weather and RH, new specific humidity | Cached weather, new RH and specific humidity | Rain, daily low and high, solar energy and specific humidity. Both RH extremes are diagnostic only. |
+| Daymet | Cached including vapor pressure | Recovered vapor pressure from raw responses | Rain, daily low and high, solar energy and vapor pressure |
+
+Of the 137 inverted gridMET temperature pairs, 101 fall in the retained
+years and 36 in the extension. Daymet lacks 5,475 daily solar values in
+the extension. No date affected by those issues removes another grid's
+valid data. Each estimator uses all of its own complete months. All
+estimates meet the 24-year floor. The intersection in coverage.json
+records overlapping years for each measure, separate from estimation.
