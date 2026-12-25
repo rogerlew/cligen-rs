@@ -1460,32 +1460,51 @@ nav a {
     font-size: 0.76rem;
   }
 }
-.gT,
-.gN {
-  --color: #12665c;
+.spread-grades .gB {
+  --color: #77c7e3;
+  --fg: #092e44;
+}
+.spread-grades .gC {
+  --color: #f6c254;
+  --fg: #432e00;
+}
+.spread-grades .gD {
+  --color: #aa4329;
   --fg: white;
 }
-.gR,
-.gM {
-  --color: #a2d7ca;
-  --fg: #0e3637;
+.map-metric {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  padding: 0 20px 6px;
 }
-.gW {
-  --color: #f4c368;
-  --fg: #482b06;
+#mapLegend .caption {
+  padding-block: 3px 0;
 }
-.gV {
-  --color: #983e21;
-  --fg: white;
+#mapLegend .legend {
+  padding-block: 10px;
+}
+#mapLegend b {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .map-metric {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding-inline: 14px;
+  }
+  .map-metric label:first-child {
+    grid-column: 1/-1;
+  }
 }
 .gS,
 .shift {
   --color: #e3ebef;
   --fg: #224651;
 }
-#dots .gR {
+#dots .gS {
   stroke: #456976;
-  stroke-width: 0.5px;
+  stroke-width: 0.6px;
 }
 .support-stats {
   display: grid;
@@ -1524,9 +1543,4 @@ nav a {
 .shift.Lower {
   --color: #cee5f1;
   --fg: #13486b;
-}
-.badge.gT,
-.badge.gR {
-  font-size: 0.76rem;
-  min-width: 30px;
 }

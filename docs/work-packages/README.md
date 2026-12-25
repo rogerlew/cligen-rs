@@ -23,6 +23,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261224-us-2027-b312](20261224-us-2027-b312/package.md) | EXECUTED-COMPLETE — Map A–D grid agreement across stations or for one measure and month. Keep time shifts separate. |
 | [20261224-us-2027-b311](20261224-us-2027-b311/package.md) | EXECUTED-COMPLETE — Separate source spread, coverage, location and period shifts for B3.8. Preserve original grades in the notebook. |
 | [20261224-us-2027-seasonal](20261224-us-2027-seasonal/package.md) | EXECUTED-COMPLETE — Paired seasonal tabs, historical markers, interactive station series and two-decimal tables. |
 | [20261224-us-2027-station-charts](20261224-us-2027-station-charts/package.md) | EXECUTED-COMPLETE — Private B3.8 monthly source charts and copyable agreement references. |

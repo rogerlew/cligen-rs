@@ -80,7 +80,8 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 19
+    assert page.locator("article").count() == 20
+    assert "A–D grades" in page.inner_text("#d20")
     assert "18,537" in page.inner_text("#d19")
     audit(page, "decisions")
     page.click("#d09 a[href='balance.html']")
@@ -304,17 +305,17 @@ def cell_codes(page, mobile, path):
 
     page.context.grant_permissions(["clipboard-read", "clipboard-write"])
     page.locator('#heat button[data-index="13"]').click(button="right")
-    copied("id106388.par/p_sd/02@2027.b6.3=spread-M")
+    copied("id106388.par/p_sd/02@2027.b6.3=spread-B")
     page.keyboard.press("ArrowRight")
     page.keyboard.press("Control+c")
-    copied("id106388.par/p_sd/03@2027.b6.3=spread-M")
+    copied("id106388.par/p_sd/03@2027.b6.3=spread-B")
     page.select_option("#field", "0")
     page.select_option("#month", "0")
     if mobile:
         page.tap("#copyCell")
     else:
         page.click("#copyCell")
-    copied("id106388.par/p_mean/01@2027.b6.3=spread-V")
+    copied("id106388.par/p_mean/01@2027.b6.3=spread-D")
     if (path / "comparisons").exists():
         assert page.locator("#chart thead th").all_text_contents() == [
             "Month",
@@ -351,7 +352,7 @@ def cell_codes(page, mobile, path):
             buttons.nth(index).press("Enter")
         assert page.locator("#chart svg g:visible").count() == 5
         page.locator("#chart tbody tr:last-child td").first.click(button="right")
-        copied("id106388.par/p_mean/12@2027.b6.3=spread-V")
+        copied("id106388.par/p_mean/12@2027.b6.3=spread-D")
         assert page.locator("#chart tr[aria-current] th").inner_text() == "Dec"
         page.select_option("#field", "11")
         assert page.locator("#chart svg circle").count() == 36
@@ -370,16 +371,33 @@ def exercise(page, base, mobile, full, path):
     audit(page, "map")
     assert page.locator(".model-tabs [aria-current]").inner_text() == "B3.8 · 1996–2025"
     assert "Updated 30-year normals" in page.locator(".eyebrow").text_content()
-    assert "Station coverage" in page.inner_text(".mapcard")
-    assert "grade" not in page.inner_text("#filters").lower()
-    page.select_option("#grade", "T")
+    assert "Grid agreement" in page.inner_text(".mapcard")
+    assert page.locator("#mapLegend b").all_text_contents() == [
+        "718",
+        "954",
+        "764",
+        "185",
+        "51",
+        "1",
+        "92",
+    ]
+    page.select_option("#grade", "A")
+    assert page.inner_text("#results") == "718 results"
+    page.click("#clear")
+    page.select_option("#coverageFilter", "T")
     assert page.inner_text("#results") == "2,409 results"
     page.click("#clear")
     page.select_option("#change", "review")
     page.fill("#search", "az027716.par")
+    page.select_option("#mapField", "5")
+    page.select_option("#mapMonth", "9")
+    assert page.locator("#dots circle.gA").count() == 1
+    assert page.inner_text(".row .badge") == "A"
     page.click(".row")
     page.wait_for_selector("#heat button")
-    page.locator('#heat button[data-index="69"]').click()
+    assert page.url.endswith("#tmax-10")
+    assert page.locator("#heat [aria-pressed=true]").get_attribute("data-index") == "69"
+    assert page.inner_text('#heat button[data-index="69"]') == "A"
     assert "Narrow" in page.inner_text("#cellGrade")
     assert "30/30 years" in page.inner_text("#cellNote")
     assert "1.32 km" in page.inner_text(".facts")
@@ -391,7 +409,7 @@ def exercise(page, base, mobile, full, path):
         assert f"{evidence['shift'][69]:+.2f} °C" in page.inner_text("#cellNote")
     else:
         assert "Higher" in page.inner_text("#cellNote")
-    assert page.input_value("#cellCode") == "az027716.par/tmax/10@2027.b6.3=spread-N"
+    assert page.input_value("#cellCode") == "az027716.par/tmax/10@2027.b6.3=spread-A"
     assert not page.locator("#legacyNote").is_visible()
     page.click(".versions summary")
     assert "B → F" in page.inner_text("#legacyNote")
@@ -425,7 +443,7 @@ def exercise(page, base, mobile, full, path):
     page.click(".back")
     page.wait_for_selector("#dots circle")
     assert page.url == base + "#baseline"
-    page.select_option("#grade", "R")
+    page.select_option("#coverageFilter", "R")
     assert page.locator("#results").inner_text() == "256 results"
     page.click("#clear")
     page.fill("#search", "id106388.par")

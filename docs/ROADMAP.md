@@ -109,10 +109,12 @@ The Southeast withheld locations show opposing precipitation changes
 between PRISM and both other grids. Keep the [station source charts](work-packages/20261224-us-2027-station-charts/package.md)
 in private review builds only.
 
-The [B3.11 selection display](work-packages/20261224-us-2027-b311/package.md)
-shows station coverage and location warnings. Compare monthly grid
-ranges and period shifts separately. Neither a large temporal change
-nor a narrow range establishes accuracy. No new fitting or release.
+The [station map](work-packages/20261224-us-2027-b312/package.md)
+shows A–D grid agreement overall or for one measure and month. The
+[B3.11 evidence](work-packages/20261224-us-2027-b311/package.md)
+keeps coverage, location and period shifts separate. Neither a large
+temporal change nor a narrow range establishes accuracy. No new
+fitting or release.
 
 | Stage | Work | Exit evidence |
 |---|---|---|

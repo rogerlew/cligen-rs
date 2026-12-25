@@ -276,3 +276,24 @@ daily data, point records and errors out. Copy B3.8 references with
 the existing station/field/month/version prefix and an explicit
 spread- suffix code. Preserve A–F references in the archive. Leave
 prior experimental routes, release data and generator behavior intact.
+
+### B3.12 · Map and monthly agreement letters
+
+For B3.8, display the B3.11 grid ranges in order as A through D.
+Preserve the stored categories, thresholds and archived research codes.
+Use a dash for one grid, H for retained history and a question mark for
+unresolved records. Give each a text explanation. Use spread-A through
+spread-D in copied comparable references. Label other states explicitly.
+
+Default the explorer to station agreement. Count A and B cells divided
+by all A–D cells. Grade A at 70% or more, B at 60%, C at 50% and D
+below half. Use exact counts. Exclude single-grid and retained values.
+Give no station grade with zero comparisons. These are fixed display
+breaks chosen to differentiate this collection, with no guarantee of
+accuracy or suitability. Use the same thresholds for both periods and
+all map extents. Keep coverage, location warnings and shifts separate.
+
+Allow selecting one comparable field and month to see the corresponding
+cell across stations. Use the same grade in markers, filters and list.
+A selected map cell may use a station fragment such as #tmax-10 while
+keeping the exact collection, version and filename query intact.
