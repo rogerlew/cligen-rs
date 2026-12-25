@@ -116,7 +116,14 @@ at every level.
 - **Always require independent review for any change to grades.** This
   includes grading rules, eligibility, thresholds, aggregation, grade
   meanings and changes to assigned or displayed grades caused by data,
-  model or UI edits. This rule takes precedence regardless of patch size.
+  model or UI edits.
+- **Always require independent review for changes to numerical calculations,
+  stochastic behavior, random number generator (RNG) sequencing or scientific
+  parameter estimation.** This applies to Rust and other implementations,
+  including one-line changes to precision, operation order or RNG draws.
+
+These requirements take precedence over the size guidelines below.
+
 - **Large changes** require independent review. Examples include extending
   a climate record, changing scientific methods or generator behavior,
   and rebuilding a published dataset.

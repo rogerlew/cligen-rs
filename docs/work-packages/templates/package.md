@@ -61,8 +61,9 @@ merge at review time (item-4 R2 precedent).
 ## Independent agent review and disposition
 
 Apply the [review policy](../../../AGENTS.md#independent-agent-review-and-disposition).
-Record impact, whether grades change and whether review is required or
-requested. For author-only verification, a short note with the checks suffices.
+Record impact and check the mandatory triggers for grades, calculations,
+stochastic behavior, RNG sequencing and parameter estimation. State whether
+review is required or requested. For author verification alone, list the checks.
 Otherwise link or record the reviewer, revision, evidence checked, findings
 and their dispositions, including verification of blocking fixes. State
 whether the review is clear or on hold.
