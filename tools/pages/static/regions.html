@@ -1,13 +1,22 @@
 <main id="main" class="wrap regional" tabindex="-1">
-  <div class="eyebrow">US 2027 &nbsp; / &nbsp; 1991–2020</div>
+  <div class="eyebrow">
+    US 2027 &nbsp; / &nbsp; 1996–2025 &nbsp; / &nbsp; Updated 30-year normals
+  </div>
   <h1>Regional climate normals</h1>
   <p class="lead">
-    How much precipitation falls, and how often? Compare the same stations
-    across the historical collection, three weather grids and three station
-    models.
+    Across 2,397 matched stations, annual precipitation fell 2.4 mm between the
+    two B3.8 windows. The Northeast gained 18.7 mm and the South lost 11.0 mm.
+    Average daily highs and lows increased in all nine regions.
   </p>
   <section class="panel padded" aria-labelledby="regional-heading">
     <div class="region-controls">
+      <label
+        >Comparison<select id="window">
+          <option value="current">1996–2025 · Updated 30-year normals</option>
+          <option value="change">Change between windows</option>
+          <option value="archive">1991–2020 · Earlier comparison</option>
+        </select></label
+      >
       <label
         >Measure<select id="metric">
           <option>Precipitation</option>
@@ -17,7 +26,7 @@
         </select></label
       >
       <label
-        >Period<select id="period">
+        >Time of year<select id="period">
           <option>Annual</option>
         </select></label
       >
@@ -37,27 +46,11 @@
       aria-label="Regional averages by source"
     >
       <table id="regional">
-        <thead>
-          <tr>
-            <th scope="col">Region</th>
-            <th scope="col">Sites</th>
-            <th scope="col">B3.8</th>
-            <th scope="col">2015</th>
-            <th scope="col">PRISM</th>
-            <th scope="col">gridMET</th>
-            <th scope="col">Daymet</th>
-            <th scope="col">B3.1</th>
-            <th scope="col">B3.2</th>
-          </tr>
-        </thead>
+        <thead></thead>
         <tbody></tbody>
       </table>
     </div>
-    <p class="minor">
-      Select a region for its monthly pattern. A † marks a PRISM difference from
-      2015 in the opposite direction to both other grids. Check the size of the
-      differences before drawing conclusions.
-    </p>
+    <p class="minor" id="reading"></p>
     <p id="caution"></p>
   </section>
   <section class="panel padded" aria-labelledby="season">
@@ -86,12 +79,24 @@
   <section class="panel padded">
     <h2>Reading the differences</h2>
     <p>
+      We kept B3.8 fixed and replaced 1991–1995 with 2021–2025. The windows
+      overlap for 25 years. Their difference alone cannot establish a trend.
+      Across the matched sites, gridMET shows 7.7 fewer wet days per year. PRISM
+      and Daymet both show small increases. Wet-day counts depend on how each
+      grid handles very small amounts of precipitation.
+    </p>
+    <p>
+      At the 11 withheld locations in the Southeast, PRISM shows a small
+      increase in annual precipitation while both other grids show decreases.
+      Treat the direction of change there as uncertain.
+    </p>
+    <p>
       Each station counts once. These averages describe stations with 12
       estimated months on all three grids. They can underrepresent dry climates,
-      especially in the West, where only 30 sites qualify. The withheld sample
-      uses grid and model values at those locations. No withheld gauge
-      observations enter this comparison. We hide averages for fewer than three
-      sites.
+      especially in the West. The earlier comparison uses all sites eligible for
+      that window alone. The withheld sample uses grid and model values at those
+      locations. No withheld gauge observations enter this comparison. We hide
+      averages for fewer than three sites.
     </p>
     <p>
       2015 identifies the historical collection. Its observation periods vary or
@@ -104,21 +109,24 @@
       probabilities to calculate the expected wet fraction within each month.
       Multiplying by calendar days and the mean amount per wet day gives
       precipitation. Grid values use their daily records on common dates. Annual
-      highs and lows weight months by length.
+      highs and lows weight months by length. A monthly estimate requires at
+      least 24 years of usable data in the 30-year window.
+      <a href="decisions.html#d18">Read about the missing dates</a>.
     </p>
     <p>
       <a href="releases.html#weights">Source weights</a> ·
-      <a href="decisions.html#d17">Decision 17</a> ·
+      <a href="decisions.html#d18">Decision 18</a> ·
       <a
         href="https://github.com/rogerlew/cligen-rs/blob/f26595c2238fba988e623c01f794e07b79134872/docs/work-packages/20261224-us-2027-b38-promotion/artifacts/results.md"
-        >Full results</a
+        >1991–2020 results</a
       >
       ·
       <a
         href="https://www.epa.gov/system/files/documents/2023-12/epa-454_r-23-007.pdf#page=31"
         >Climate region map</a
       >
-      · <a href="normals.json" download>Download regional data</a>
+      · <a href="windows.json" download>Two-period data</a> ·
+      <a href="normals.json" download>1991–2020 data</a>
     </p>
   </section>
 </main>

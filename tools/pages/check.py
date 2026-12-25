@@ -118,25 +118,24 @@ def check(out, folder, packages=None):
             ("version", VERSION),
             ("station", station["key"]),
         ]
-        assert data["primary"] == "2027.b6.2"
-        if packages and station["normals"] is not None:
-            assert all(
-                (value is None) == (flag in "EU")
-                for value, flag in zip(
-                    station["estimates"], station["current"]["flags"], strict=True
-                )
-            )
-        else:
-            assert "estimates" not in station
-        if station["normals"] is not None:
-            assert len(station["normals"]) == 12
-            for i, month in enumerate(station["normals"]):
-                assert len(month) == 4
-                for value, slot in zip(month, [0, 0, 60, 72], strict=True):
-                    assert (value is None) == (
-                        station["current"]["flags"][slot + i] == "E"
+        assert data["primary"] == "2027.b6.3"
+        for window in (station["current"], station["baseline"]):
+            if packages and window["normals"] is not None:
+                assert all(
+                    (value is None) == (flag in "EU")
+                    for value, flag in zip(
+                        window["estimates"], window["flags"], strict=True
                     )
-        for v in (*PASSES, "revision", "current"):
+                )
+            else:
+                assert "estimates" not in window
+            if window["normals"] is not None:
+                assert len(window["normals"]) == 12
+                for i, month in enumerate(window["normals"]):
+                    assert len(month) == 4
+                    for value, slot in zip(month, [0, 0, 60, 72], strict=True):
+                        assert (value is None) == (window["flags"][slot + i] == "E")
+        for v in (*PASSES, "revision", "baseline", "current"):
             s = station[v]
             assert len(s["cells"]) == len(s["flags"]) == 144
             assert set(s["cells"]) <= set("ABCDFEU")

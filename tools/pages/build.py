@@ -24,7 +24,7 @@ from agreement import (
     sha,
     verified,
 )
-from notebook import PROMOTION, notebook, revisions
+from notebook import PROMOTION, UPDATED, notebook, revisions
 
 STATIC = Path(__file__).resolve().parent / "static"
 ASSETS = (
@@ -63,16 +63,16 @@ def display_value(field, x):
     return x
 
 
-def estimates(packages, version, stations):
-    receipt = json.loads((PROMOTION / "releases.json").read_bytes())[version]
+def estimates(packages, folder, stations):
+    [(version, receipt)] = json.loads((folder / "releases.json").read_bytes()).items()
     archive = verified(packages / (version + ".tar.gz"), receipt["archive"])
-    pending = {s["key"]: s for s in stations if s["normals"] is not None}
+    pending = {k: s for k, s in stations.items() if s["normals"] is not None}
     with tarfile.open(archive, "r|gz") as bundle:
         for member in bundle:
             if not member.name.endswith(".par"):
                 continue
             station = pending.pop(member.name)
-            flags = station["current"]["flags"]
+            flags = station["flags"]
             lines = bundle.extractfile(member).read().splitlines()
             values = []
             for field, (_, _, record) in FIELDS.items():
@@ -87,6 +87,17 @@ def estimates(packages, version, stations):
     assert not pending
 
 
+def window(folder, packages):
+    stations = revisions(folder)
+    normals = json.loads((folder / "station_normals.json").read_bytes())
+    assert normals.keys() == {k for k, r in stations.items() if r["grade"] != "U"}
+    for key, station in stations.items():
+        station["normals"] = normals.get(key)
+    if packages:
+        estimates(packages, folder, stations)
+    return stations
+
+
 def summary(packages=None):
     inputs()
     receipt = json.loads((B4 / "verification.json").read_bytes())
@@ -99,10 +110,9 @@ def summary(packages=None):
     assert len(stations) == 2765 and stations.keys() == flags.keys() == grades.keys()
     support = {k: read(AUDIT / (k + "_support.csv")) for k in SOURCES}
     revision = revisions()
-    current = revisions(PROMOTION)
-    normals = json.loads((PROMOTION / "station_normals.json").read_bytes())
-    assert current.keys() == revision.keys() == stations.keys()
-    assert normals.keys() == {k for k, r in current.items() if r["grade"] != "U"}
+    current = window(UPDATED, packages)
+    baseline = window(PROMOTION, packages)
+    assert current.keys() == baseline.keys() == revision.keys() == stations.keys()
     index = []
     for par, r in sorted(stations.items()):
         g = grades[par]
@@ -112,7 +122,7 @@ def summary(packages=None):
             "key": par,
             "revision": revision[par],
             "current": current[par],
-            "normals": normals.get(par),
+            "baseline": baseline[par],
             "grids": [k for k in SOURCES if support[k][par]["status"] == "sampled"],
             "name": name,
             "state": place,
@@ -136,13 +146,17 @@ def summary(packages=None):
                 "flags": "".join(flags[par][v + "_" + k] for k in FIELDS),
             }
         index.append(item)
-    primary = "2027.b6.2"
-    if packages:
-        estimates(packages, primary, index)
+    matched = json.loads((UPDATED / "windows.json").read_bytes())["regions"][
+        "All regions"
+    ]["all"]
     return {
+        "windows": {
+            "sites": matched["count"],
+            "annual": [row[0] for row in matched["normals"][0]],
+        },
         "collection": COLLECTION,
         "version": VERSION,
-        "primary": primary,
+        "primary": "2027.b6.3",
         "movement": json.loads((PROMOTION / "comparison.json").read_bytes())[
             "stations"
         ],

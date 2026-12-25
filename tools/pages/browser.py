@@ -79,7 +79,7 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 17
+    assert page.locator("article").count() == 18
     audit(page, "decisions")
     page.click("#d09 a[href='balance.html']")
     page.wait_for_selector("#fields tr")
@@ -296,7 +296,26 @@ def exercise(page, base, mobile, full, path):
     page.wait_for_selector("#dots circle")
     assert page.locator("#dots circle").count() == 2757
     audit(page, "map")
-    assert page.locator(".model-tabs [aria-current]").inner_text() == "B3.8 · Current"
+    assert page.locator(".model-tabs [aria-current]").inner_text() == "B3.8 · 1996–2025"
+    assert "Updated 30-year normals" in page.locator(".eyebrow").text_content()
+    page.fill("#search", "id106388.par")
+    page.click(".row")
+    page.wait_for_selector(".station-normals")
+    assert "version=2027.b6.3&station=id106388.par" in page.url
+    assert "1996–2025" in page.inner_text(".station-normals")
+    observed = page.locator(".annual strong").all_text_contents()
+    assert page.locator(".station-normals tbody tr").count() == 12
+    if (path / "2027.b6.3.tar.gz").exists():
+        page.wait_for_selector("#chart svg")
+        assert page.locator("#chart tbody tr").count() == 12
+    audit(page, "updated normals")
+    page.click('[data-model="B3.8 · 1991–2020"]')
+    page.wait_for_selector(".station-normals")
+    assert page.locator(".annual strong").all_text_contents() != observed
+    assert "1991–2020" in page.inner_text(".station-normals")
+    page.click(".back")
+    page.wait_for_selector("#dots circle")
+    assert page.url == base + "#baseline"
     page.select_option("#change", "promoted")
     assert page.locator("#results").inner_text() == "47 results"
     page.click("#clear")
@@ -333,7 +352,7 @@ def exercise(page, base, mobile, full, path):
     page.wait_for_selector("#heat button")
     assert not page.locator(".station-normals").count()
     assert "version=2027.b6.1&station=id106388.par" in page.url
-    page.click('[data-model="B3.8"]')
+    page.click('[data-model="B3.8 · 1991–2020"]')
     page.wait_for_selector(".station-normals")
     station = base + "stations/?collection=us-2027&version=2027.b6.2&station="
     page.goto(station + "az024702.par")
@@ -359,6 +378,22 @@ def exercise(page, base, mobile, full, path):
     page.click('nav [href="regions.html"]')
     page.wait_for_selector("#regional tbody tr")
     assert page.locator("#regional tbody tr").count() == 10
+    assert page.input_value("#window") == "current"
+    assert "1996–2025" in page.inner_text("#regional")
+    assert "2,397 sites" in page.inner_text("#caption")
+    assert "898.3" in page.inner_text("#regional")
+    assert "900.7" in page.inner_text("#regional")
+    assert page.locator("#plot svg").count() == 1
+    assert "1991–2020" in page.inner_text("#plot")
+    audit(page, "paired windows")
+    page.select_option("#window", "change")
+    assert "Δ PRISM" in page.inner_text("#regional")
+    page.select_option("#scope", "withheld")
+    assert "Location comparison" in page.inner_text("#caption")
+    assert "92 sites" in page.inner_text("#caption")
+    assert "Southeast" in page.inner_text("#caution")
+    page.select_option("#scope", "all")
+    page.select_option("#window", "archive")
     assert "896.7" in page.inner_text("#regional")
     page.select_option("#scope", "withheld")
     assert "93 sites" in page.inner_text("#caption")
@@ -460,7 +495,10 @@ def exercise(page, base, mobile, full, path):
     )
     audit(page, "national")
     # Exercise both hash routes from within the same document.
-    for link, first_control in [("#guide", ".article a"), ("#compare", "#field")]:
+    for link, first_control in [
+        ("#guide", ".article a"),
+        ("#compare", 'main a[href="regions.html"]'),
+    ]:
         page.focus(link)
         page.keyboard.press("Enter")
         page.wait_for_selector(first_control)
