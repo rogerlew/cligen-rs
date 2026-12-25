@@ -47,8 +47,8 @@ FIELDS = [
 ]
 
 
-def frames(science):
-    receipt = json.loads((A / "science.json").read_bytes())
+def frames(science, receipt=A):
+    receipt = json.loads((receipt / "science.json").read_bytes())
     rain = pd.read_parquet(
         io.BytesIO(verified(science, "rain.parquet", receipt["rain.parquet"]))
     )
@@ -163,7 +163,7 @@ def bundle(folder):
     return digest(path.read_bytes())
 
 
-def run(out, science):
+def run(out, science, promotion=None):
     if not out.resolve().is_relative_to(HOME):
         raise ValueError("private root required")
     out.mkdir(mode=0o700)
@@ -178,9 +178,17 @@ def run(out, science):
     exe = binary()
     assert exe == index["binary"]
     result = {}
-    for i, (version, df) in enumerate(
-        zip(FIX["upgrade"], frames(science), strict=True), 1
-    ):
+    if promotion:
+        _, candidate = frames(science, promotion)
+        versions = [(3, "2027.b6.2", "B3.8", candidate)]
+    else:
+        versions = [
+            (i, version, f"B3.{i}", df)
+            for i, (version, df) in enumerate(
+                zip(FIX["upgrade"], frames(science), strict=True), 1
+            )
+        ]
+    for i, version, model, df in versions:
         folder = out / version
         folder.mkdir()
         inputs = {}
@@ -207,7 +215,7 @@ def run(out, science):
             "collection": "us-2027",
             "version": version,
             "revision": i,
-            "reconciliation": f"B3.{i}",
+            "reconciliation": model,
             "database": db,
             "source_manifest": COVER["manifest"],
             "binary": exe,
@@ -216,6 +224,8 @@ def run(out, science):
             "sources": digest((folder / "SOURCES.md").read_bytes()),
             "provisional": True,
         }
+        if promotion:
+            identity["recipe"] = json.loads((promotion / "science.json").read_bytes())
         save_json(folder / "manifest.json", {**identity, "stations": inputs})
         result[version] = {
             **identity,

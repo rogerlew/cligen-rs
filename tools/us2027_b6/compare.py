@@ -1,4 +1,4 @@
-"""Fixed-cutoff comparison of B3.1 and B3.2 including changes in support."""
+"""Fixed-cutoff comparison of B3.1 and later snapshots including changes in support."""
 
 import json
 import sys
@@ -14,7 +14,7 @@ import agreement as ag
 A = ag.WORK / "20261224-us-2027-b5a-b6/artifacts"
 
 
-def compare(folder, out):
+def compare(folder, out, receipt=A):
     hashes = ag.inputs()["files"]
     old = pd.read_parquet(
         ag.verified(
@@ -25,7 +25,7 @@ def compare(folder, out):
     rain = pd.read_parquet(
         ag.verified(
             folder / "rain.parquet",
-            json.loads((A / "science.json").read_bytes())["rain.parquet"],
+            json.loads((receipt / "science.json").read_bytes())["rain.parquet"],
         )
     )
     keys = ["par", "record", "month"]
