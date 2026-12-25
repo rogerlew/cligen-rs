@@ -3,7 +3,7 @@
 
 use std::path::{Path, PathBuf};
 
-use cligen::par::{ParError, ParFile};
+use cligen::par::ParFile;
 use cligen::station::{FixedMonthly5323, StationDocumentV1};
 use cligen::stations::{resolve_par, Manifests};
 use sha2::{Digest, Sha256};
@@ -12,7 +12,6 @@ use sha2::{Digest, Sha256};
 struct CollectionResult {
     rows: u64,
     converted: u64,
-    inherited_invalid: u64,
     negative_zero_fields: u64,
 }
 
@@ -47,41 +46,27 @@ fn all_q2_catalog_stations_convert_bit_identically() {
             "{} catalog rows",
             collection.name
         );
-        let expected_invalid = u64::from(collection.name == "ghcn-intl") * 42;
         assert_eq!(
-            result.inherited_invalid, expected_invalid,
-            "{} inherited malformed rows",
-            collection.name
-        );
-        assert_eq!(
-            result.converted + result.inherited_invalid,
-            result.rows,
+            result.converted, result.rows,
             "{} accounted rows",
             collection.name
         );
         println!(
-            "A4A_SCAN collection={} rows={} converted={} inherited_invalid={} negative_zero_fields={}",
-            collection.name,
-            result.rows,
-            result.converted,
-            result.inherited_invalid,
-            result.negative_zero_fields
+            "A4A_SCAN collection={} rows={} converted={} negative_zero_fields={}",
+            collection.name, result.rows, result.converted, result.negative_zero_fields
         );
         total.rows += result.rows;
         total.converted += result.converted;
-        total.inherited_invalid += result.inherited_invalid;
         total.negative_zero_fields += result.negative_zero_fields;
     }
 
     assert_eq!(total.rows, 18_119);
-    assert_eq!(total.converted, 18_077);
-    assert_eq!(total.inherited_invalid, 42);
+    assert_eq!(total.converted, total.rows);
     assert_eq!(total.negative_zero_fields, 120);
     println!(
-        "A4A_SCAN total_rows={} converted={} inherited_invalid={} negative_zero_fields={} aggregate_sha256={:x}",
+        "A4A_SCAN total_rows={} converted={} negative_zero_fields={} aggregate_sha256={:x}",
         total.rows,
         total.converted,
-        total.inherited_invalid,
         total.negative_zero_fields,
         aggregate.finalize()
     );
@@ -105,14 +90,13 @@ fn scan_collection(
         let path = resolve_par(payload, &par_id)
             .unwrap_or_else(|| panic!("{collection_name}/{par_id}: unresolved catalog row"));
         let bytes = std::fs::read(&path).unwrap();
-        let par = match ParFile::parse(&bytes) {
-            Ok(par) => par,
-            Err(error) if inherited_long_name_failure(collection_name, &error) => {
-                result.inherited_invalid += 1;
-                continue;
-            }
-            Err(error) => panic!("{collection_name}/{par_id}: unexpected legacy failure: {error}"),
-        };
+        if collection_name == "ghcn-intl" {
+            // This export leaves all three numeric fields blank. In the old
+            // ASN00026058 header the final digit parsed as a valid state code.
+            assert_eq!(&bytes[41..49], b"        ", "{par_id}: GHCN label overflow");
+        }
+        let par = ParFile::parse(&bytes)
+            .unwrap_or_else(|error| panic!("{collection_name}/{par_id}: {error}"));
         let document = StationDocumentV1::from_legacy_par(&par)
             .unwrap_or_else(|error| panic!("{collection_name}/{par_id}: convert: {error}"));
         let json = document.to_json_bytes().unwrap();
@@ -143,18 +127,6 @@ fn scan_collection(
         result.negative_zero_fields += negative_zeros;
     }
     result
-}
-
-fn inherited_long_name_failure(collection: &str, error: &ParError) -> bool {
-    collection == "ghcn-intl"
-        && matches!(
-            error,
-            ParError::Field {
-                record: 1,
-                cols: (42, 43),
-                ..
-            }
-        )
 }
 
 fn model_digest(model: &FixedMonthly5323) -> ([u8; 32], u64) {

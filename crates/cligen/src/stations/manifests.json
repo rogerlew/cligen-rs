@@ -29,15 +29,15 @@
     },
     {
       "name": "ghcn-intl",
-      "version": "2026.07",
+      "version": "2026.12",
       "description": "GHCN-Daily-derived international stations",
-      "lineage": "GHCN-Daily derivation; jimf-cligen532/db 'GHCN_Intl_Stations' tree (verbatim, incl. 10/20/30-year duplicate tiers and docs files) + ghcn_stations.db (python-produced catalog referencing all_years/)",
+      "lineage": "GHCN-Daily derivation from jimf-cligen532 3a88ee67, db/GHCN_Intl_Stations with tier copies and ghcn_stations.db. Restores 43 Australian labels to A41 without changing climate parameters or catalog rows.",
       "catalog": "ghcn_stations.db",
       "catalog_rows": 12704,
       "archive": {
-        "url": "https://api.github.com/repos/rogerlew/cligen-rs/releases/assets/472864204",
-        "sha256": "119053deacd1ff8b51cece29bd7e400611ad5da04a1ce72f67ef0fc7274eac21",
-        "bytes": 46934522
+        "url": "https://api.github.com/repos/rogerlew/cligen-rs/releases/assets/941467208",
+        "sha256": "4a9599770ad243d506df87e1da16fc6c35fee350b2a5362410469d767b2c309a",
+        "bytes": 46934656
       }
     },
     {
