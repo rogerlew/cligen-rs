@@ -91,3 +91,44 @@ one-year faithful Rust simulations starting at year 1 with burn zero
 and no interpolation, six daily solar radiation entries changed across
 five stations. All other daily fields matched. The latitude is a model
 input even when the monthly parameter arrays stay byte-identical.
+
+## US 2015 revision 2026.07.1
+
+[Producer 2b5f9215](https://github.com/rogerlew/jimf-cligen532/commit/2b5f9215)
+and [WEPPpy PR 891](https://github.com/rogerlew/wepppy/pull/891) use the same
+coordinates and heights on the 79 reviewed stations. Verified WEPPpy
+b7ef9151829ab8e2dad7626cd7ec06499d8efd01 is an ancestor of master
+43e2081d7654e1611847945c013cbfe1904d8017 at 08:40 UTC on 25 December.
+The station paths match the tested head. The isolated tests passed again
+(18 passed) and documentation lint passed.
+
+For the US 2015 archive, use the Q2 recipe with the producer commit's
+2015_par_files contents and 2015_stations.db at the root. Run GNU tar
+with --sort=name --owner=0 --group=0 --numeric-owner
+--mode='u=rwX,g=rwX,o=rX' --mtime='2026-07-10 00:00Z' -cf - .
+inside the staging directory and pipe into gzip -n. Two builds matched.
+The original tree rebuilt with these flags also matched its published hash.
+Download both us-2015 versions from the [station
+release](https://github.com/rogerlew/cligen-rs/releases/tag/station-db-2026.07)
+and run the following from the repository root with Python 3.12.
+
+```bash
+python3 docs/work-packages/20261225-us-2015-elevations/artifacts/verify.py \
+    us-2015-2026.07.tar.gz us-2015-2026.07.1.tar.gz
+```
+
+Verified 2,765 rows and files. No other columns or parameter bytes
+changed. Installed into empty caches with tokenless stations sync us-2015
+and with --from. Both trees matched. Checked all 79 nearest queries at
+the final catalog coordinates and generated one-year climate files with
+the expected headers, input and output hashes. The updated PRISM
+selection receipt takes the registered source version from the same
+manifest as the catalog. The previous hard-coded version first surfaced
+in five failing cache and selection tests. No generator change.
+
+The archived 2027.b6.4 research estimates and grades were produced at
+their original coordinates. They remain frozen. A new model release
+must resample moved grid cells before using new location metadata.
+The comparison table's residual_m uses the original terrain pixel.
+The offset review reports NED at the precise and rounded NOAA points,
+which may differ from the retained catalog point for unflagged coordinates.

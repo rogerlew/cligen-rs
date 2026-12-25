@@ -807,9 +807,9 @@ fn build_selection_receipt(
     source: &StationSource,
 ) -> Result<SelectionReceipt, PrismError> {
     let source_par_sha256 = crate::quality::sha256_hex(&selected.bytes);
-    let selected_source_identity = match source {
-        StationSource::ExactParFile { .. } => format!("external-par:{source_par_sha256}"),
-        _ => format!("registered:us-2015@2026.07:{}", selected.row.id),
+    let selected_source_identity = match collection {
+        None => format!("external-par:{source_par_sha256}"),
+        Some(c) => format!("registered:{}@{}:{}", c.name, c.version, selected.row.id),
     };
     let method_id = source.method_id().to_owned();
     Ok(SelectionReceipt {
@@ -1342,6 +1342,7 @@ mod tests {
     use crate::par::ParFile;
     use crate::prism::grid::NormalsReceipt;
     use crate::prism::PROFILE_ID;
+    use crate::stations::Manifests;
 
     const PAR: &[u8] = include_bytes!("../../../../fixtures/new-meadows-id/id106388.par");
 
@@ -1355,7 +1356,10 @@ mod tests {
 
     fn station_cache(label: &str, station_bytes: &[Vec<u8>]) -> std::path::PathBuf {
         let root = test_root(label);
-        let payload = root.join("stations/us-2015/2026.07");
+        let payload = Manifests::embedded()
+            .get("us-2015")
+            .unwrap()
+            .cache_dir(&root);
         std::fs::create_dir_all(&payload).unwrap();
         let database = payload.join("2015_stations.db");
         let connection = rusqlite::Connection::open(database).unwrap();
@@ -1689,7 +1693,10 @@ mod tests {
         assert!(receipt.candidates.is_empty());
         assert_eq!(
             receipt.selected_source_identity,
-            "registered:us-2015@2026.07:test-00.par"
+            format!(
+                "registered:us-2015@{}:test-00.par",
+                Manifests::embedded().get("us-2015").unwrap().version
+            )
         );
 
         let missing = StationSource::ExactStationId {
@@ -1699,7 +1706,11 @@ mod tests {
             select_station(&root, &targets, &"1".repeat(64), PROFILE_ID, &missing).unwrap_err();
         assert!(error.to_string().contains("zero exact matches"));
 
-        let database = root.join("stations/us-2015/2026.07/2015_stations.db");
+        let database = Manifests::embedded()
+            .get("us-2015")
+            .unwrap()
+            .cache_dir(&root)
+            .join("2015_stations.db");
         let connection = rusqlite::Connection::open(database).unwrap();
         connection
             .execute(

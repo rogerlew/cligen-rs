@@ -25,8 +25,8 @@ and decision SHA-256
 - `--station-selection prism-rank-sum-localizable`;
 - `--station-selection elevation-prism-reference-localizable
   --target-elevation-m <metres>`;
-- `--station-id <exact-id>`: exact case-sensitive ID in registered
-  `us-2015@2026.07`; or
+- `--station-id <exact-id>`: exact case-sensitive ID in the registered
+  `us-2015` collection; or
 - `--station-par <path>`: exact legacy `.par` bytes at that path.
 
 The three source axes are mutually exclusive. `--target-elevation-m` is finite
@@ -78,7 +78,8 @@ failure. Exact sources do not synthesize an automatic candidate pool.
 Station ID matching is byte-for-byte, case-sensitive equality against the
 catalog `par` column. Zero or more than one matching row is an error, even if
 multiple rows would resolve to the same bytes. Its stable source identity is
-`registered:us-2015@2026.07:<id>`.
+`registered:us-2015@<version>:<id>`. The version comes from the same
+manifest entry as the selected catalog and archive digest.
 
 An exact `.par` request may name a symlink. The receipt retains the lexical
 requested path and the canonical resolved path. After canonicalization, read
