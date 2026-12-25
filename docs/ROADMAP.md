@@ -80,21 +80,28 @@ wet-day frequency and persistence together while preserving B3.6 monthly
 targets. Combined error fell 5.80% above zero and 28.05% at ≥1 mm against
 B3.5. All four development comparisons passed. Above zero, the wet-day
 mean error at the 95th percentile grew 6.76% and annual precipitation
-remained high by 12.21 mm on average. Retain B3.5 as the development
-baseline. Preserve the reserved partitions and existing releases.
+remained high by 12.21 mm on average. The [operator promotion](work-packages/20261224-us-2027-b38-promotion/package.md)
+now makes B3.8 the provisional explorer model. Preserve all reserved partitions.
 
 [B3.9](work-packages/20261224-us-2027-b39/artifacts/results.md) found 103
 of 111 withheld candidates on sampled PRISM daily precipitation rosters.
-All eight others matched 1981–2010 predictor inventories. Follow the
-[qualification protocol](work-packages/20261224-us-2027-b39/artifacts/design.md).
-Seek documented exclusion across inputs and at least ten eligible blocks
-per endpoint for national testing. Riesel offers one local comparison
-in a development block. Resolve [station histories and upstream feeds](work-packages/20261224-us-2027-b39/artifacts/request.md)
-before a local test using the existing B3.8 fold excluding that block.
+All eight others matched 1981–2010 predictor inventories. The operator accepts shared inputs
+for provisional analysis. Retain the [qualification protocol](work-packages/20261224-us-2027-b39/artifacts/design.md)
+for future independent claims. No additional gauge work is required
+for regional comparisons.
+
+The [regional comparison](work-packages/20261224-us-2027-b38-promotion/artifacts/results.md)
+uses 2,416 matched locations, including a separate view of 93 withheld
+locations without their observations. Prioritize the seasonal and regional
+patterns in totals, wet days and temperature. Examine differences where
+PRISM moves in the opposite direction to the other grids relative to 2015.
+Historical periods are unknown. No time trend follows from this contrast.
+Keep B3.1 for agreement cutoffs. The [new snapshot and replay](work-packages/20261224-us-2027-b38-promotion/artifacts/replay.md)
+preserve both earlier versions.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage the two verified bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, both station links and old project replay. Keep the provisional snapshots opt-in. |
+| **B6 · Hosted publication** | Integrate the dependency stack through reviewed PRs. Provision an isolated runner, stage all three reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all three station links and project replay. Keep the provisional snapshots opt-in. |
 
 ### Complete coverage and visible quality
 
