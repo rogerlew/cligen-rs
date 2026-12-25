@@ -12,7 +12,7 @@
       B3.8 now uses 1996–2025 in the <a href="./">station explorer</a>. Compare
       <a href="regions.html">regional normals</a> or select an earlier snapshot.
       The collection remains provisional.
-      <a href="#d23">See the latest decision</a>.
+      <a href="#d24">See the latest decision</a>.
     </p>
   </div>
   <p>
@@ -523,6 +523,75 @@
         >Review the coordinates and elevations</a
       >
       or <a href="./#prior">browse the previous release</a>.
+    </p>
+  </article>
+  <article id="d24">
+    <a href="#d24">24 · 25 December 2026 · Full weather records</a>
+    <h2>Use available grids and mark single-source estimates with S</h2>
+    <p>
+      Previously we required all three grids for precipitation. That excluded
+      every month at 55 stations with usable weather data. In 2027.b6.6 each
+      grid contributes its own complete months from 1996–2025. One grid’s
+      missing date no longer removes another’s reading. We include available
+      early and provisional gridMET dates. We keep 29 years of Daymet solar data
+      at 15 locations where 2025 was missing.
+    </p>
+    <p>
+      The 51 resolved stations with only Daymet all showed A in 2027.b6.5. At
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.6&amp;station=ak500352.par"
+        >Annette, Alaska</a
+      >
+      and the other 50, S means we have an estimate from a single source. Only
+      measures and months with at least two comparable sources enter either
+      count in the station warning rate. U is reserved for unresolved identity
+      or location.
+    </p>
+    <h3>Why grades changed</h3>
+    <p>
+      Earlier snapshots gave PRISM alone a dew-point spread of zero. When we
+      compared products, 31,362 of 31,452 previously graded dew-point months
+      received a lower grade. Their average spread was 2.05 °C. A lower grade
+      here tells us that the products differ. It does not show that the climate
+      changed or that the estimate got worse.
+    </p>
+    <p>
+      For rain after rain, earlier grades included gridMET even when the
+      estimate used only PRISM and Daymet. We now compare the grids used in that
+      estimate. We still show gridMET in the chart and use it when neither other
+      grid has a wet predecessor. Across all measures, 244 stations moved to a
+      better grade and 491 to a worse grade. The cutoffs stayed fixed.
+    </p>
+    <h3>How we estimated dew point</h3>
+    <p>
+      We use PRISM’s daily mean directly. We convert
+      <a href="https://daymet.ornl.gov/overview">Daymet vapor pressure</a> and
+      <a href="https://www.climatologylab.org/gridmet.html"
+        >gridMET specific humidity</a
+      >
+      to daily dew point before averaging. For gridMET we estimate pressure at
+      the grid elevation. All three estimates use 30 years of data wherever
+      available. Where all three overlap, the weights are 25% PRISM, 25% gridMET
+      and 50% Daymet.
+    </p>
+    <p>
+      At 41 development stations, 492 monthly averages could be compared with
+      NOAA measurements on matching days. The mean absolute difference was 0.21
+      °C for PRISM, 0.66 °C for gridMET specific humidity and 1.67 °C for
+      Daymet. The blend differed by 0.93 °C. We chose specific humidity over
+      <a href="https://www.fao.org/4/X0490E/x0490e07.htm"
+        >relative humidity and temperature extremes</a
+      >, which differed by 1.53 °C.
+    </p>
+    <p>
+      In California and Nevada, Daymet averaged 5.24 °C below PRISM in summer.
+      The sources can share input stations. This comparison cannot establish
+      independent accuracy or tell us how well Daymet works where it is the only
+      source.
+      <a
+        href="https://github.com/rogerlew/cligen-rs/blob/b9c36cc/docs/work-packages/20261225-us-2027-single-source/artifacts/dew.md"
+        >Review the methods and regional evidence</a
+      >.
     </p>
   </article>
 </main>

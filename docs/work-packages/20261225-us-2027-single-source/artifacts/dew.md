@@ -50,6 +50,12 @@ intersecting dates, then at least ten occurrences of that month. The
 | gridMET specific humidity | −0.52 | 0.66 | 0.78 |
 | gridMET RH extrema | −1.51 | 1.53 | 1.71 |
 | Daymet vapor pressure | −0.81 | 1.67 | 2.52 |
+| B3.8 blend | −0.50 | 0.93 | 1.35 |
+
+The operator selected the existing family weights of 25% PRISM, 25%
+gridMET specific humidity and 50% Daymet. The blend had a larger mean
+absolute difference than either PRISM or gridMET alone in this sample.
+We use all three estimates for the agreement range before weighting.
 
 The products may share stations with NOAA. The sample is geographically
 uneven and cannot establish independent accuracy or validate transfer to

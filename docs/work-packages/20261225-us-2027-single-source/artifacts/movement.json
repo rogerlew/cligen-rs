@@ -1,0 +1,226 @@
+{
+  "denominator_changes": 77,
+  "dew": {
+    "grades": {
+      "E to E": 12,
+      "E to S": 612,
+      "U to U": 1104,
+      "demoted": 31362,
+      "same": 90
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.0,
+      2.049004
+    ],
+    "paired_scores": 31452
+  },
+  "p_mean": {
+    "grades": {
+      "- to S": 7,
+      "E to A": 28,
+      "E to B": 4,
+      "E to C": 9,
+      "E to D": 5,
+      "E to E": 15,
+      "E to F": 2,
+      "E to S": 612,
+      "U to U": 1104,
+      "demoted": 107,
+      "promoted": 337,
+      "same": 30950
+    },
+    "mean_discrepancy_in_measure_units": [
+      2.374642,
+      2.367028
+    ],
+    "paired_scores": 31394
+  },
+  "p_sd": {
+    "grades": {
+      "- to S": 7,
+      "E to A": 25,
+      "E to B": 5,
+      "E to C": 11,
+      "E to D": 5,
+      "E to E": 15,
+      "E to F": 2,
+      "E to S": 612,
+      "U to U": 1104,
+      "demoted": 142,
+      "promoted": 379,
+      "same": 30873
+    },
+    "mean_discrepancy_in_measure_units": [
+      1.472514,
+      1.465313
+    ],
+    "paired_scores": 31394
+  },
+  "p_skew": {
+    "grades": {
+      "- to -": 8,
+      "- to S": 11,
+      "E to A": 24,
+      "E to B": 9,
+      "E to C": 7,
+      "E to D": 4,
+      "E to E": 15,
+      "E to F": 4,
+      "E to S": 612,
+      "U to U": 1104,
+      "demoted": 183,
+      "promoted": 509,
+      "same": 30690
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.795675,
+      0.791481
+    ],
+    "paired_scores": 31382
+  },
+  "sdmax": {
+    "grades": {
+      "A to S": 612,
+      "E to E": 12,
+      "U to U": 1104,
+      "demoted": 116,
+      "promoted": 505,
+      "same": 30831
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.377876,
+      0.375409
+    ],
+    "paired_scores": 31452
+  },
+  "sdmin": {
+    "grades": {
+      "A to S": 612,
+      "E to E": 12,
+      "U to U": 1104,
+      "demoted": 128,
+      "promoted": 482,
+      "same": 30842
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.333508,
+      0.331237
+    ],
+    "paired_scores": 31452
+  },
+  "solar": {
+    "grades": {
+      "A to S": 612,
+      "E to E": 12,
+      "U to U": 1104,
+      "demoted": 24,
+      "promoted": 26,
+      "same": 31402
+    },
+    "mean_discrepancy_in_measure_units": [
+      2.124445,
+      2.124316
+    ],
+    "paired_scores": 31452
+  },
+  "solar_sd": {
+    "grades": {
+      "A to S": 612,
+      "E to E": 12,
+      "U to U": 1104,
+      "demoted": 19,
+      "promoted": 35,
+      "same": 31398
+    },
+    "mean_discrepancy_in_measure_units": [
+      1.379177,
+      1.37904
+    ],
+    "paired_scores": 31452
+  },
+  "station": {
+    "A to S": 51,
+    "E to E": 1,
+    "U to U": 92,
+    "demoted": 491,
+    "promoted": 244,
+    "same": 1886
+  },
+  "tmax": {
+    "grades": {
+      "A to S": 590,
+      "B to S": 16,
+      "C to S": 6,
+      "E to E": 12,
+      "U to U": 1104,
+      "demoted": 156,
+      "promoted": 166,
+      "same": 31130
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.543085,
+      0.542883
+    ],
+    "paired_scores": 31452
+  },
+  "tmin": {
+    "grades": {
+      "A to S": 592,
+      "B to S": 14,
+      "C to S": 6,
+      "E to E": 12,
+      "U to U": 1104,
+      "demoted": 161,
+      "promoted": 148,
+      "same": 31143
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.638731,
+      0.639186
+    ],
+    "paired_scores": 31452
+  },
+  "wd": {
+    "grades": {
+      "E to A": 31,
+      "E to B": 4,
+      "E to C": 8,
+      "E to D": 2,
+      "E to E": 15,
+      "E to F": 3,
+      "E to S": 612,
+      "U to U": 1104,
+      "demoted": 244,
+      "promoted": 619,
+      "same": 30538
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.048474,
+      0.048266
+    ],
+    "paired_scores": 31401
+  },
+  "ww": {
+    "grades": {
+      "- to S": 4,
+      "A to S": 9,
+      "E to A": 2,
+      "E to B": 1,
+      "E to C": 5,
+      "E to D": 3,
+      "E to E": 15,
+      "E to F": 1,
+      "E to S": 648,
+      "F to S": 2,
+      "U to U": 1104,
+      "demoted": 91,
+      "promoted": 16846,
+      "same": 14449
+    },
+    "mean_discrepancy_in_measure_units": [
+      0.079653,
+      0.036972
+    ],
+    "paired_scores": 31386
+  }
+}

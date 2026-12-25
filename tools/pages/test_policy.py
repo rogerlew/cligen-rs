@@ -57,3 +57,25 @@ class Reference(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SingleSource(unittest.TestCase):
+    def test_no_comparison(self):
+        from agreement import comparable
+
+        self.assertEqual(
+            comparable("D" * 132 + "E" * 12, "S" * 132 + "E" * 12), ["S", 0, 0, 12, 0]
+        )
+        self.assertEqual(comparable("U" * 144, "U" * 144), ["U", 0, 0, 0, 144])
+        self.assertEqual(comparable("E" * 144, "E" * 144), ["E", 0, 0, 144, 0])
+        self.assertEqual(movement("A", "S"), "coverage")
+
+    def test_both_counts(self):
+        from agreement import comparable
+
+        self.assertEqual(
+            comparable("DD" + "B" * 142, "S-" + "A" * 142), ["A", 0, 142, 0, 0]
+        )
+        self.assertEqual(
+            comparable("D" + "B" * 143, "B" * 15 + "S" * 129), ["B", 1, 15, 0, 0]
+        )

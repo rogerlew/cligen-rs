@@ -151,6 +151,9 @@ def report(out):
     common = resolved[:, None] & np.isfinite(list(normal.values())).all(axis=0)
     assert common.all(1).sum() == 2617
     sets = list(groups(stations, pr))
+    normal["B3.8 blend"] = (
+        0.25 * normal["PRISM"] + 0.25 * normal["gridMET q"] + 0.5 * normal["Daymet VP"]
+    )
     stats = compare(
         {k: x - normal["PRISM"] for k, x in normal.items() if k != "PRISM"},
         common,
@@ -169,6 +172,11 @@ def report(out):
     ids = np.array([i for i, s in enumerate(stations) if s["par"] in points.files])
     obs = np.stack([points[stations[i]["par"]] for i in ids])
     residuals, years = matched({k: x[ids] for k, x in daily.items()}, obs)
+    residuals["B3.8 blend"] = (
+        0.25 * residuals["PRISM"]
+        + 0.25 * residuals["gridMET q"]
+        + 0.5 * residuals["Daymet VP"]
+    )
     evidence["fit"] = {
         "sites": len(ids),
         "linked_days": int(np.isfinite(obs).sum()),

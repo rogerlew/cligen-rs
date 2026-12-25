@@ -40,9 +40,11 @@ def run(packages, out):
             "cli": result["outputs"]["run.cli"],
             "link": result["link"],
         }
-    # New Meadows already had full coverage. Its climate must replay unchanged.
+    # New Meadows retained its original inputs until the native-series revision.
     assert results["2027.b6.3"]["cli"] == results["2027.b6.4"]["cli"]
-    assert len({r["cli"] for r in results.values()}) == 4
+    assert results["2027.b6.4"]["cli"] == results["2027.b6.5"]["cli"]
+    assert results["2027.b6.5"]["cli"] != results["2027.b6.6"]["cli"]
+    assert len({r["cli"] for r in results.values()}) == 5
     for station in ("ca048351.par", "ca049035.par", "ca045123.par"):
         outputs = []
         for version in ("2027.b6.3", "2027.b6.4"):

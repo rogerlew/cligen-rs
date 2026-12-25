@@ -132,3 +132,13 @@ def summarize(flags, unresolved):
     if len(flags) != 144 or (not n and not unresolved and e != 144):
         raise ValueError("Incomplete station disposition")
     return [station(d, n, unresolved), d, n, e, u]
+
+
+def comparable(flags, cells):
+    """Count severe screens only where the field-month has an agreement grade."""
+    eligible = [f for f, c in zip(flags, cells, strict=True) if c in ORDER]
+    n, d = len(eligible), eligible.count("D")
+    grade = station(d, n, "U" in flags)
+    if grade == "E" and "S" in cells:
+        grade = "S"
+    return [grade, d, n, flags.count("E"), flags.count("U")]

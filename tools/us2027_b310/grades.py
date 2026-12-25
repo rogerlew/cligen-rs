@@ -22,7 +22,10 @@ def run(folder):
     estimated = ~frame.final_flag.isin(["E", "U"])
     missing = estimated & frame.score.isna()
     assert frame.loc[estimated, "years"].min() >= 24
-    if missing.any():
+    current = "direct" in frame
+    if current:
+        assert missing.equals(estimated & (frame.direct < 2))
+    elif missing.any():
         support = json.loads((folder / "support.json").read_bytes())
         for row in frame[missing].itertuples():
             assert support[row.par][str(row.month)]["direct"][row.record - 4] < 2
@@ -35,16 +38,27 @@ def run(folder):
             ["field", "month", "final_flag", "score"]
         ].itertuples(index=False, name=None)
     ]
+    if current:
+        for i in frame.index[frame.direct.eq(1)]:
+            cells[i] = "S"
     records = []
     for par, part in frame.assign(cell=cells).groupby("par"):
         flags = "".join(part.final_flag)
-        grade = ag.summarize(flags, "U" in flags)
+        grade = (
+            ag.comparable(flags, "".join(part.cell))
+            if current
+            else ag.summarize(flags, "U" in flags)
+        )
         move = ag.movement(reference.loc[par, "grade"], grade[0])
         records.append([par, *grade, "".join(part.cell), flags, move])
     result = pd.DataFrame(
         records,
         columns=["par", "grade", "d", "n", "e", "u", "cells", "flags", "change"],
     )
+    if current:
+        result["direct"] = [
+            "".join(map(str, x)) for x in frame.direct.to_numpy().reshape(-1, 144)
+        ]
     result.to_csv(folder / "revision.csv", index=False)
     report = {
         "graded": int(result.n.sum()),
@@ -54,6 +68,12 @@ def run(folder):
         "changes_vs_b38": result.change.value_counts().to_dict(),
         "instances": frame[estimated].years.value_counts().sort_index().to_dict(),
     }
+    if current:
+        report.update(
+            estimated=int(estimated.sum()),
+            single=int(frame.direct.eq(1).sum()),
+            no_direct=int((estimated & frame.direct.eq(0)).sum()),
+        )
     if missing.any():
         report["without_comparison"] = int(missing.sum())
     (folder / "coverage.json").write_text(json.dumps(report, indent=2) + "\n")

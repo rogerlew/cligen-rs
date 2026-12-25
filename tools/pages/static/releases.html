@@ -2,15 +2,20 @@
   <div class="eyebrow">US 2027 &nbsp; / &nbsp; Research snapshots</div>
   <h1>Versions and replay</h1>
   <p class="lead">
-    B3.8 now covers 1996–2025. All six snapshots are provisional. The generator
-    default is unchanged. Each includes 2,673 usable stations. The explorer also
-    shows 92 unresolved stations that have no export.
+    B3.8 now covers 1996–2025. All seven snapshots are provisional. The
+    generator default is unchanged. Each includes 2,673 usable stations. The
+    explorer also shows 92 unresolved stations that have no export.
   </p>
   <p>
-    Use <strong>2027.b6.5</strong> for updated 30-year normals. Choose
-    <strong>2027.b6.2</strong> for the same B3.8 model on 1991–2020. The weights
-    below apply to both periods.
+    Use <strong>2027.b6.6</strong> for updated 30-year normals. Choose
+    <strong>2027.b6.2</strong> for the earlier B3.8 model on 1991–2020.
     <a href="decisions.html#d18">Read the period decision</a>.
+  </p>
+  <p>
+    In 2027.b6.6 each source uses its own full 1996–2025 record. We added
+    precipitation at 55 stations and dew point at 51.
+    <a href="decisions.html#d24">Read about single-source estimates</a> or
+    <a href="./#reviewed">open 2027.b6.5</a>.
   </p>
   <p>
     In 2027.b6.5 we checked 79 stations against NOAA records and sampled the
@@ -108,10 +113,16 @@
           <td>50%</td>
         </tr>
         <tr>
-          <th scope="row">All versions · Dew point</th>
+          <th scope="row">Through 2027.b6.5 · Dew point</th>
           <td>100%</td>
           <td>0%</td>
           <td>0%</td>
+        </tr>
+        <tr>
+          <th scope="row">2027.b6.6 · Dew point</th>
+          <td>25%</td>
+          <td>25%</td>
+          <td>50%</td>
         </tr>
       </tbody>
     </table>
@@ -163,9 +174,12 @@
   <p>
     We use PRISM and Daymet in a 3-to-4 ratio for rain after rain. We adjust the
     odds of rain after wet and dry days by factors of 0.9097 and 1.0289
-    respectively. We divide the monthly depth by the expected wet-day count. We
-    keep all five historical rain fields together when any grid is missing or
-    the month has too little support.
+    respectively. We divide the monthly depth by the expected wet-day count. In
+    2027.b6.6, we use the available grids. For monthly totals we use either
+    PRISM or gridMET alone when only one of them is present. We use Daymet for
+    totals only where both are absent. For other fields we redistribute weights
+    within each source family, then between families. We retain historical
+    precipitation when the five parameters cannot be estimated together.
   </p>
   <p>
     <a href="joint.html">Development comparison</a> ·

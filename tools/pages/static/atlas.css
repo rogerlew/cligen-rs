@@ -418,6 +418,10 @@ footer {
   --color: #ac3547;
   --fg: white;
 }
+.gS {
+  --color: #376298;
+  --fg: white;
+}
 .gE {
   --color: #aba4d4;
   --fg: #201a3b;

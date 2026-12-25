@@ -7,7 +7,8 @@ agreement between sources. Count only comparisons.
 ## Progress
 - [x] 2026-12-25. Reviewed the current catalog and completed preflight.
 - [x] 2026-12-25 15:16 UTC. Verified all grid inputs, reran the NOAA comparison and reproduced native summaries.
-- [ ] Verify support, apply the policy and check the private preview.
+- [x] 2026-12-25 15:29 UTC. Reproduced the estimates and compared every displayed grade.
+- [ ] Complete required independent scientific and grading review before private deployment.
 
 ## Surprises & Discoveries
 All 51 resolved Daymet-only stations now show A following the location review.

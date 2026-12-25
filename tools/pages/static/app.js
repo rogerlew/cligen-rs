@@ -8,12 +8,17 @@ const esc = (v) =>
     .replaceAll('"', "&quot;");
 const months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const grades = "ABCDFEU".split("");
+const activeGrades = () =>
+  revised === "current" || location.hash === "#guide"
+    ? [...grades.slice(0, 5), "S", "E", "U"]
+    : grades;
 const names = {
   A: "Closest",
   B: "Close",
   C: "Typical",
   D: "Elevated",
   F: "Highest",
+  S: "Single source",
   E: "Historical",
   U: "Unresolved",
   "-": "Too few grids to compare",
@@ -29,14 +34,26 @@ const pct = (n) => (n == null ? "—" : fmt(n * 100, 2) + "%");
 const badge = (g) => `<span class="badge g${g}">${g}</span>`;
 function denominator(info) {
   const [d, n, e, u] = info.counts;
-  return `${d}/${n} D · ${e} E · ${u} U`;
+  const single = info.cells.split("S").length - 1;
+  const missing = info.cells.split("-").length - 1;
+  return [
+    n ? `${d}/${n} D` : null,
+    single ? `${single} S` : null,
+    missing ? `${missing} —` : null,
+    `${e} E`,
+    `${u} U`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 let revised = "";
-const updated = () => ["current", "prior", "archive"].includes(revised);
+const updated = () =>
+  ["current", "reviewed", "prior", "archive"].includes(revised);
 const isB38 = () => updated() || revised === "baseline";
 const normalPeriod = () => (updated() ? "1996–2025" : "1991–2020");
 const versions = [
   ["current", "B3.8 · 1996–2025", "./"],
+  ["reviewed", "B3.8 · before single-source grading", "./#reviewed"],
   ["prior", "B3.8 · before location review", "./#prior"],
   ["archive", "B3.8 · prior 1996–2025", "./#archive"],
   ["baseline", "B3.8 · 1991–2020", "./#baseline"],
@@ -46,20 +63,25 @@ const versions = [
 const versionId = (key) =>
   key === "current"
     ? data.primary
-    : key === "prior"
-      ? "2027.b6.4"
-      : key === "archive"
-        ? "2027.b6.3"
-        : key === "baseline"
-          ? "2027.b6.2"
-          : key === "revision"
-            ? "2027.b6.1"
-            : data.version;
+    : key === "reviewed"
+      ? "2027.b6.5"
+      : key === "prior"
+        ? "2027.b6.4"
+        : key === "archive"
+          ? "2027.b6.3"
+          : key === "baseline"
+            ? "2027.b6.2"
+            : key === "revision"
+              ? "2027.b6.1"
+              : data.version;
 function versionsNav(s) {
   return (
     '<div class="model-tabs" role="group" aria-label="Station model">' +
     versions
-      .filter(([key]) => !["archive", "prior"].includes(key) || revised === key)
+      .filter(
+        ([key]) =>
+          !["archive", "prior", "reviewed"].includes(key) || revised === key,
+      )
       .map(([key, label, home]) => {
         const href = s
           ? s.url.replace(versionId(revised), versionId(key))
@@ -115,7 +137,9 @@ document.querySelector(".skip").onclick = (e) => {
   $("main").scrollIntoView();
 };
 function legend() {
-  return `<div class="legend">${grades.map((g) => `<span>${badge(g)} ${names[g]}</span>`).join("")}</div>`;
+  return `<div class="legend">${activeGrades()
+    .map((g) => `<span>${badge(g)} ${names[g]}</span>`)
+    .join("")}</div>`;
 }
 // FSWEPP2 rockclim-control.js PRISM_PPT_LEGEND_BINS, inclusive lower limits in inches.
 const prismScale = [
@@ -196,13 +220,15 @@ const active = (id) => $(id).setAttribute("aria-current", "page");
 const options = (entries) =>
   entries.map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
 function experiment(s) {
-  const prior = s.prior ?? s.current;
+  const prior = s.prior;
   const selected =
     revised === "archive"
       ? (s.archive ?? prior)
-      : revised === "prior"
-        ? prior
-        : s[revised];
+      : revised === "reviewed"
+        ? (s.reviewed ?? prior)
+        : revised === "prior"
+          ? prior
+          : s[revised];
   return {
     ...s,
     ...selected.location,
@@ -234,8 +260,8 @@ function explore() {
     `<form id="filters" class="filters">
     <label class="search">Search stations<div>${icon("M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6")}<input id="search" type="search" placeholder="Station name, code or filename" autocomplete="off"></div></label>
     <label>State or territory<select id="state"><option value="">All locations</option>${options(states.map((s) => [s, s]))}</select></label>
-    <label>Agreement<select id="grade"><option value="">All grades</option>${options(grades.map((g) => [g, g + " · " + names[g]]))}</select></label>
-    <label>Grade change<select id="change"><option value="">All changes</option>${options(["promoted", "demoted", "unchanged", "retained"].map((s) => [s, s[0].toUpperCase() + s.slice(1)]))}</select></label>
+    <label>Agreement<select id="grade"><option value="">All grades</option>${options(activeGrades().map((g) => [g, g + " · " + names[g]]))}</select></label>
+    <label>Grade change<select id="change"><option value="">All changes</option>${options(["promoted", "demoted", "unchanged", "retained", ...(revised === "current" ? ["coverage"] : [])].map((s) => [s, s[0].toUpperCase() + s.slice(1)]))}</select></label>
     <button type="button" class="plain" id="clear">Reset filters</button></form>
     <div class="overview"><section class="panel mapcard"><div class="panelhead${isB38() ? " overlay-head" : ""}">${isB38() ? overlayTabs : "<h2>Station agreement</h2>"}<span class="minor" id="shown"></span></div>
     <div class="map" ${isB38() ? 'id="mapPanel" role="tabpanel" aria-labelledby="agreementTab"' : ""}><svg id="atlas" role="img" tabindex="0" aria-label="Station locations by agreement. Choose a marker or use the equivalent list. Drag or use arrow keys to pan."></svg>
@@ -294,7 +320,7 @@ function explore() {
         : "") +
       (rain
         ? "Totals require 12 months. H marks totals that include months from the 2015 collection."
-        : "D is the original severe flag count over estimated months. E is historical and U unresolved.");
+        : "D counts severe warnings. S means one source, E historical and U unresolved.");
   }
   if (isB38())
     setupTabs(".overlay-head", (button) => {
@@ -350,7 +376,7 @@ function changes() {
     heading(
       "B3.8 · Updated 30-year normals",
       "National changes",
-      `We moved the window forward five years and included <a href="decisions.html#d22">sparse wet days</a> in the updated normals. We also <a href="decisions.html#d23">reviewed station locations</a>. These averages give equal weight to ${num(data.windows.sites)} stations with all 12 months estimated in both periods. <a href="regions.html">Compare regions and individual grids</a>.`,
+      `We moved the window forward five years and included <a href="decisions.html#d22">sparse wet days</a> in the updated normals. We also <a href="decisions.html#d23">reviewed station locations</a> and <a href="decisions.html#d24">used each grid’s full record</a>. These averages give equal weight to ${num(data.windows.sites)} stations with all 12 months estimated in both periods. <a href="regions.html">Compare regions and individual grids</a>.`,
     ) +
     `<section class="panel padded"><h2>Annual climate at matched stations</h2>
     ${wrapTable(
@@ -366,7 +392,7 @@ function changes() {
     <h2>Earlier comparison · B3.1 to B3.8 on 1991–2020</h2>
     <p>These results hold the period fixed and change the model. Promotions mean closer agreement under the original grading rules. They do not measure accuracy.</p>
     <div class="metrics panel padded" id="current-change">${["promoted", "demoted", "unchanged", "retained"].map((k) => `<div><b>${num(data.movement[k])}</b><small>${{ unchanged: "Same grade", retained: "Same E / U", promoted: "Promoted", demoted: "Demoted" }[k]}</small></div>`).join("")}</div>
-    <p class="note">B3.8 requires all three grids for precipitation. At 55 stations more months now use historical values. The Versions page has the complete B3.8 comparison file.</p>
+    <p class="note">The 1991–2020 B3.8 snapshot required all three grids for precipitation. At 55 stations more months now use historical values. The Versions page has the complete B3.8 comparison file.</p>
     <h2>Earlier comparison · B3a to B3.1</h2>
     <div class="two">${card(n.stations, "Stations")}${card(n.slots, "Parameter-months")}</div>
     <p class="note">Shared evidence across both passes. ${n.changed_denominators} station denominators changed. Promotions and demotions exclude E and U. Map filters never affect this report.</p>
@@ -403,16 +429,17 @@ function guide() {
     <h2>Which years do the estimates represent?</h2>
     <p>The explorer opens on <strong>1996–2025</strong>, the latest 30 complete calendar years for this release. Choose <a href="./#baseline">B3.8 · 1991–2020</a> to see the earlier estimate for the same model. The two periods share 25 years. We replaced 1991–1995 with 2021–2025 and updated <a href="decisions.html#d22">how we handle rare precipitation</a>. The <a href="decisions.html#d23">location review</a> also changed where we sampled the grids at 65 stations. <a href="decisions.html#d18">Why we changed periods</a>.</p>
     <h2>Start with the regional picture</h2>
-    <p><a href="regions.html">Compare regional normals</a> to see how much precipitation falls and how many days are wet. B3.8 estimates the total from PRISM and gridMET, adjusts how often wet spells start and continue, then divides the total by the expected wet days. Daymet still helps estimate occurrence and the spread and skew of wet-day amounts.</p>
+    <p><a href="regions.html">Compare regional normals</a> to see how much precipitation falls and how many days are wet. B3.8 estimates the total from PRISM and gridMET, adjusts how often wet spells start and continue, then divides the total by the expected wet days. Daymet helps estimate occurrence and the spread and skew of wet-day amounts. We also use it for the total where it’s the only grid.</p>
     <h2>Read a station</h2>
     <p>Open a station on the <a href="./">map</a>. The letter beside <strong>Station agreement</strong> tells you how often its estimates raised a severe warning. Stations with an A have the lowest warning rates. C is typical, and F marks the highest rates.</p>
     ${legend()}
-    <p>Each station has 144 squares, one for each of 12 weather measures in each month. <strong>E</strong> means we kept the historical value. <strong>U</strong> means we couldn’t resolve the station or supply a usable estimate. We leave both out of the warning rate. A dash means a parameter was estimated but fewer than two grids could be compared.</p>
-    <p class="note"><strong>Example &nbsp; 12/120 D · 24 E · 0 U</strong><br>Of 120 new estimates, 12 had a severe warning (D). That’s 10%, which earns a <strong>B</strong>. The other 24 values come from the historical record.</p>
+    <p>Each square represents one measure in one month. <strong>S</strong> means a single source provided the estimate. A station marked S has estimates but no comparisons. At other stations, only squares with at least two comparable sources count toward the warning rate.</p>
+    <p><strong>E</strong> means we kept the historical value. <strong>U</strong> means the station identity or location is unresolved. A dash means no grid supplied a directly comparable statistic. We exclude all three from the warning rate.</p>
+    <p class="note"><strong>Example &nbsp; 12/120 D · 12 S · 12 E · 0 U</strong><br>Of 120 comparable estimates, 12 had a severe warning (D). That’s 10%, which earns a <strong>B</strong>. Twelve other estimates have a single source and 12 retain historical values.</p>
 
     <h2>Check the month you care about</h2>
     <p>In <strong>Monthly agreement</strong>, select a square or use the arrow keys. Try <strong>Wet-day mean</strong> under <strong>Jul</strong> to see how closely the estimates agree on the average amount of precipitation on wet days in July.</p>
-    <p>To discuss a grade, right-click its square or a value in the monthly comparison table. You can also select a square and choose <strong>Copy cell code</strong>. For example, <code>id106388.par/p_mean/01@2027.b6.5=D</code> identifies January’s wet-day mean for that station and version. The letter is the agreement grade. A <code>#first</code> suffix on the version identifies the earlier pass.</p>
+    <p>To discuss a grade, right-click its square or a value in the monthly comparison table. You can also select a square and choose <strong>Copy cell code</strong>. For example, <code>id106388.par/p_mean/01@2027.b6.6=D</code> identifies January’s wet-day mean for that station and version. The letter is the agreement grade. A <code>#first</code> suffix on the version identifies the earlier pass.</p>
     <p>Suppose you see <strong>Agreement D → C</strong>. The differences were larger than usual in the first calculation (D) and typical in the second (C). The comparison is always with the same measure and month at other stations. For the updated normals, the arrow runs from the earlier B3.8 period to the new one. The new grades exclude changes between 15-year periods and local fit errors, so a better grade alone cannot show a gain in accuracy.</p>
     <p><strong>B3 screen</strong> is the original check for problems such as a large elevation mismatch or too little evidence. The station warning rate counts D flags here. A D in the heatmap alone doesn’t count.</p>
 
@@ -429,7 +456,7 @@ function guide() {
     <p>In the local charts, 2015 and 2027 identify station collections. The years behind the 2015 values are unknown. A dash or gap means data are unavailable. A zero terrain effect can mean no adjustment was made.</p></details>
 
     <details><summary>What can trigger a B3 warning?</summary>
-    <p>For 1996–2025 we check the range across grids and the size of the terrain adjustment. A shift between 1996–2010 and 2011–2025 carries no penalty. With only one grid, a zero terrain adjustment can yield an A even though agreement cannot be tested. Check the B3 screen and source count. The 1991–2020 grades still include period shifts and available development station errors.</p>
+    <p>For 1996–2025 we check the range across grids and the size of the terrain adjustment. A shift between 1996–2010 and 2011–2025 carries no penalty. Starting with 2027.b6.6, a single source gets S. Earlier snapshots keep their original grades and could show A with only one grid. The 1991–2020 grades still include period shifts and available development station errors.</p>
     <p>We divide each available difference by a scale for that measure and use the largest absolute result as the score. A score above 2 triggers a <strong>D</strong>. So does a difference of at least 100 m between the reported station elevation and the terrain map (NED).</p>
     <p>A <strong>C</strong> can flag a score above 1, a location concern, a missing comparison between periods or just one source. The remaining estimates receive <strong>B</strong>, or <strong>A</strong> for scores at or below 0.5 with at least 24 years of matched observations for that month.</p></details>
 
@@ -440,7 +467,7 @@ function guide() {
     <details><summary>How do the three weather grids contribute?</summary>
     <p>In B3a and B3.1, Daymet supplies half the starting weight for precipitation. PRISM and gridMET share some of their inputs, so they split the other half. Their shares change from 25% each in First (B3a) to 37.5% for PRISM and 12.5% for gridMET in Selected (B3.1).</p>
     <p>In the local view, <strong>Mass</strong> is the starting weight. The <strong>Effective</strong> share also accounts for how often each grid recorded the relevant event, such as a wet day or a day following a dry one.</p>
-    <p>Elevation adjustments change average highs and lows by at most 0.6 °C per grid. Dew point comes from PRISM alone. To match Daymet’s calendar in leap years, we keep February 29 and omit December 31.</p></details>
+    <p>Elevation adjustments change average highs and lows by at most 0.6 °C per grid. For dew point we combine 25% PRISM, 25% gridMET and 50% Daymet where all three are available. <a href="decisions.html#d24">See how they compare with gauges</a>. We use each grid’s own 1996–2025 series. Daymet keeps February 29 and omits December 31 in leap years.</p></details>
 
     <h2>Follow the research</h2>
     <p>The <a href="daymet.html">Daymet investigation</a> shows why we tested another precipitation estimate. The <a href="decisions.html">decision log</a> explains what worked, what failed and why the releases remain provisional.</p>
@@ -764,7 +791,7 @@ function parameterChart(s, field, month, comparison) {
   if (comparison) {
     const grids =
       comparison[versionId(revised)] ??
-      (revised === "current" ? comparison["2027.b6.4"] : null) ??
+      (revised === "reviewed" ? comparison["2027.b6.4"] : null) ??
       comparison["2027.b6.3"];
     const historical = monthly(comparison.historical);
     const retained = series.map(
@@ -843,7 +870,7 @@ async function stationView(s) {
     ) +
     (isB38() ? currentNormals(s, comparison) : toggle()) +
     `<div class="facts panel"><div id="ratio"></div><div><span class="minor">Location review</span><strong>${esc(warning)}</strong><small>${s.warning.split("|").includes("elevation") ? "Elevation override · difference ≥100 m" : "No elevation override"}${s.reason === "preserved_metadata" ? "" : " · Unresolved · " + esc(s.reason)}</small></div>
-    <div><span class="minor">${updated() ? "1991–2020 → 1996–2025" : isB38() ? "B3.1 → B3.8" : revised ? "Reference → experiment" : "First → selected"}</span><strong>${esc(s.change)}</strong><small>${updated() ? "No new local fit errors" : revised ? "Rain inputs changed" : "Same support"} · independence unproven</small></div>
+    <div><span class="minor">${updated() ? "1991–2020 → 1996–2025" : isB38() ? "B3.1 → B3.8" : revised ? "Reference → experiment" : "First → selected"}</span><strong>${esc(s.change)}</strong><small>${updated() ? "No station-specific fit errors" : revised ? "Rain inputs changed" : "Same support"} · independence unproven</small></div>
     <button id="copy">Copy station link</button><span class="sr" id="copyStatus" role="status"></span></div>
     <div class="stationgrid"><section class="panel padded"><div class="panelhead"><h2>Monthly agreement</h2><span class="minor">12 fields × 12 months</span></div>
     <p class="minor">Select a grade or use the arrow keys. Right-click a grade or press Ctrl+C or ⌘C to copy its code.</p>
@@ -856,8 +883,8 @@ async function stationView(s) {
       <div id="chart"></div>${doc ? '<label class="check"><input type="checkbox" id="adjusted"> Show terrain-adjusted grids</label>' : isB38() ? "" : '<p class="note">Summary view · See Versions for snapshot availability. Detailed source charts are available for the reference in the local archive.</p>'}</div></div></div>
     <div id="details"></div>
     <details class="panel padded versions"><summary>Station grade evidence · both passes</summary>
-    ${wrapTable(["Pass", "Grade", "Original D", "Estimates", "History", "Unresolved"], ["first", "final"].map((v) => `<tr><th>${passName(v)}</th><td>${badge(s[v].grade)}</td>${s[v].counts.map((n) => "<td>" + n + "</td>").join("")}</tr>`).join(""))}
-    <p>Station grade uses the share of D flags in original estimated slots. E and U are outside the ratio. Version ${versionId(revised)} · ${data.policy}.</p>
+    ${wrapTable(["Pass", "Grade", "D counted", "Compared", "History", "Unresolved", ...(s.final.direct ? ["Single source", "No comparator"] : [])], ["first", "final"].map((v) => `<tr><th>${passName(v)}</th><td>${badge(s[v].grade)}</td>${[...s[v].counts, ...(s.final.direct ? [s[v].cells.split("S").length - 1, s[v].cells.split("-").length - 1] : [])].map((n) => "<td>" + n + "</td>").join("")}</tr>`).join(""))}
+    <p>The station grade uses the share of D flags among eligible estimates. In 2027.b6.6 only estimates with two or more sources count. Version ${versionId(revised)} · ${data.policy}.</p>
     ${doc ? '<p class="digests">Parameter SHA-256 · ' + s.sha + "<br>Database SHA-256 · " + data.identity.database_sha256 + "</p>" : ""}</details>
     <p class="note">Agreement is relative to B3.1. Original B3 screening warnings use a different scale. <a href="./#guide">Review the method</a>.</p>`;
   if ($("seasonal")) setupTabs(".annual");
@@ -917,21 +944,27 @@ async function stationView(s) {
     $("selected").textContent = fieldTitle(field, m);
     $("cellGrade").innerHTML = badge(code);
     const support = field < 5 ? info.sparse?.[m + 1] : null;
-    const count = support?.direct?.[field] ?? sources.length;
+    const count = info.direct
+      ? Number(info.direct[i])
+      : (support?.direct?.[field] ?? sources.length);
     $("cellNote").textContent =
       `${count} ${support ? "comparable" : "direct"} grid(s) · B3 screen ${info.flags[i]} · Agreement ${s.first.cells[i]} → ${s.final.cells[i]} · ${names[code]}. ` +
       (code === "E"
         ? "Historical value retained."
         : code === "U"
           ? "Unresolved. No replacement."
-          : code === "-"
-            ? "No agreement grade."
-            : "A–D upper bounds (rounded) " +
-              limits.map((x) => fmt(x, 4)).join(" / "));
+          : code === "S"
+            ? "No agreement grade. A second source is needed for comparison."
+            : code === "-"
+              ? "No agreement grade."
+              : "A–D upper bounds (rounded) " +
+                limits.map((x) => fmt(x, 4)).join(" / "));
     if (support) {
       $("cellNote").textContent +=
         " Sparse wet days (PRISM / gridMET / Daymet) " +
-        support.counts.join(" / ") +
+        support.counts
+          .map((n, j) => (s.grids.includes(src[j]) ? n : "—"))
+          .join(" / ") +
         ".";
       if (support.constant)
         $("cellNote").textContent +=
@@ -1075,15 +1108,17 @@ async function route() {
     revised =
       q.get("version") === data.primary
         ? "current"
-        : q.get("version") === "2027.b6.4"
-          ? "prior"
-          : q.get("version") === "2027.b6.3"
-            ? "archive"
-            : q.get("version") === "2027.b6.2"
-              ? "baseline"
-              : q.get("version") === "2027.b6.1"
-                ? "revision"
-                : "";
+        : q.get("version") === "2027.b6.5"
+          ? "reviewed"
+          : q.get("version") === "2027.b6.4"
+            ? "prior"
+            : q.get("version") === "2027.b6.3"
+              ? "archive"
+              : q.get("version") === "2027.b6.2"
+                ? "baseline"
+                : q.get("version") === "2027.b6.1"
+                  ? "revision"
+                  : "";
     if (/\/stations\/(index\.html)?$/.test(location.pathname)) {
       pass = !isB38() && location.hash === "#first" ? "first" : "final";
       if (
@@ -1112,15 +1147,17 @@ async function route() {
       revised =
         location.hash === "#experiment"
           ? "revision"
-          : location.hash === "#prior"
-            ? "prior"
-            : location.hash === "#archive"
-              ? "archive"
-              : location.hash === "#baseline"
-                ? "baseline"
-                : ["#reference", "#first"].includes(location.hash)
-                  ? ""
-                  : "current";
+          : location.hash === "#reviewed"
+            ? "reviewed"
+            : location.hash === "#prior"
+              ? "prior"
+              : location.hash === "#archive"
+                ? "archive"
+                : location.hash === "#baseline"
+                  ? "baseline"
+                  : ["#reference", "#first"].includes(location.hash)
+                    ? ""
+                    : "current";
       if (revised)
         $("mode").textContent = "Summary view · " + versionId(revised);
       pass = !isB38() && location.hash === "#first" ? "first" : "final";

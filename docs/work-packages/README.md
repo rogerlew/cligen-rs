@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-us-2027-single-source](20261225-us-2027-single-source/package.md) | IN REVIEW — Use full native series, blend dew points and distinguish single-source estimates in 2027.b6.6. |
 | [20261225-us-2027-elevations](20261225-us-2027-elevations/package.md) | EXECUTED-COMPLETE — Recalculate normals and agreement for 79 reviewed stations in 2027.b6.5. |
 | [20261225-us-2027-stationgrid-omissions](20261225-us-2027-stationgrid-omissions/package.md) | EXECUTED-COMPLETE — Hide the 2015 precipitation comparisons for the 643 months newly estimated in 2027.b6.4. |
 | [20261225-us-2027-positive-events](20261225-us-2027-positive-events/package.md) | EXECUTED-COMPLETE — Use positive precipitation events in 643 previously retained months across 208 stations. |

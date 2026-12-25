@@ -339,7 +339,7 @@ The current period comparison includes these location changes.
 ### Available precipitation sources · 2027.b6.6
 
 Use the reviewed 1996–2025 inputs. For resolved sites lacking full spatial
-coverage, use the available precipitation grids over common complete native
+coverage, use the available precipitation grids over their own complete native
 months. Preserve the 24-year rule, positive-event treatment and fitted
 odds multipliers. Normalize existing family weights over available sources
 for wet-after-dry and wet-day moments. For depth, use PRISM and gridMET
@@ -363,3 +363,22 @@ Two gridMET estimates count as one product. Retain valid daily mean dew
 points above daily minimum air temperature. Compare only existing fit
 identities with dated, QC-passing NOAA ADPT. No substitution for missing
 observations, no recalibration and no change to the generator.
+
+### Estimate and compare the full native series · 2027.b6.6
+
+Compute each of the twelve measures from each available product over its
+own complete native months in 1996–2025. Include provisional gridMET dates
+where otherwise valid. Keep the native exposure when computing rates.
+Before pooling precipitation counts and sums, rescale them to the same
+exposure of 30 average calendar months for the given month of year.
+Keep raw positive counts for the one-event case. Use overlapping year
+masks for coverage reporting only.
+
+Blend monthly mean dew point using the existing family rule. Split half
+between PRISM and gridMET and assign half to Daymet. Split equally among
+present members of a family and give the full share to the remaining
+family when the other is absent. Use gridMET specific humidity with
+pressure at grid elevation. Keep RH as a diagnostic. Convert before
+averaging as specified in the [method](../work-packages/20261225-us-2027-single-source/artifacts/dew.md).
+Apply the [single-source rule](SPEC-US-2027-AGREEMENT.md#single-source-disposition-from-2027b66)
+to all measures. Keep the historical screen flags separate from agreement.

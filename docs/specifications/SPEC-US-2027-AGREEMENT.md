@@ -92,3 +92,21 @@ The 93 E/U dispositions remain unchanged. Independently regenerate the
 144 reference rows from the pinned source for verification only. Confirm
 that an improved future fixture can promote multiple stations without
 demoting others. Versions and filters must leave the boundary bytes intact.
+
+## Single-source disposition from 2027.b6.6
+
+An estimate with only one direct source receives S (Single source).
+Count available finite field-month estimates, using the direct continuation
+inputs for wet after wet. Dew point compares direct PRISM dew point,
+gridMET specific-humidity and Daymet vapor-pressure estimates. Use the
+range of the available products before weighting. Only A, B, C, D and F
+enter the original D-flag numerator and denominator. Preserve screening
+flags for inspection. A derived placeholder without a direct comparator
+gets a dash and stays outside both counts. Never interpret a missing range
+or a zero terrain adjustment as evidence of agreement.
+
+Use S for a resolved station with single-source estimates and no comparable
+estimates. Mixed stations use comparable slots only. Keep E for retained
+historical values and U only for unresolved identity or location. S is
+a coverage change in a comparison with an earlier grade. Preserve earlier
+published grades, the fixed B3.1 reference and station boundaries.

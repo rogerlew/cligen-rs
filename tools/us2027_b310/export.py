@@ -21,7 +21,17 @@ def run(science, out):
     positive = (science / "support.json").exists()
     locations = science / "locations.json"
     reviewed = json.loads(locations.read_bytes()) if locations.exists() else {}
-    version = "2027.b6.5" if reviewed else VERSION if positive else PRIOR
+    available = science / "available.json"
+    extended = available.exists()
+    version = (
+        "2027.b6.6"
+        if extended
+        else "2027.b6.5"
+        if reviewed
+        else VERSION
+        if positive
+        else PRIOR
+    )
     folder = out / version
     folder.mkdir(parents=True)
     sites = selector("stations.csv")
@@ -68,10 +78,17 @@ def run(science, out):
         )
     if reviewed:
         recipe.update(station_revision="us-2015@2026.07.1")
+    if extended:
+        recipe.update(
+            precipitation_support="available_grids",
+            series="1996-2025_native_full",
+            dew_point="prism_gridmet_sph_daymet_vp_family",
+            availability_sha256=sha(available),
+        )
     identity = {
         "collection": "us-2027",
         "version": version,
-        "revision": 6 if reviewed else 5 if positive else 4,
+        "revision": 7 if extended else 6 if reviewed else 5 if positive else 4,
         "reconciliation": "B3.8",
         "normal_period": "1996-2025",
         "recipe": recipe,
@@ -95,7 +112,9 @@ def run(science, out):
     }
     assert (
         receipt["updated"]
-        == json.loads((science / "coverage.json").read_bytes())["graded"]
+        == json.loads((science / "coverage.json").read_bytes())[
+            "estimated" if extended else "graded"
+        ]
     )
     save_json(out / "releases.json", {version: receipt})
     print(version, receipt["updated"], receipt["archive"])

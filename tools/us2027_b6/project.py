@@ -21,6 +21,8 @@ POSITIVE = A.parents[1] / "20261225-us-2027-positive-events/artifacts"
 RELEASES.update(json.loads((POSITIVE / "releases.json").read_bytes()))
 LOCATIONS = A.parents[1] / "20261225-us-2027-elevations/artifacts"
 RELEASES.update(json.loads((LOCATIONS / "releases.json").read_bytes()))
+NATIVE = A.parents[1] / "20261225-us-2027-single-source/artifacts"
+RELEASES.update(json.loads((NATIVE / "releases.json").read_bytes()))
 BINARY = ROOT / "target/release/cligen"
 
 

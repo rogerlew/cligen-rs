@@ -68,6 +68,13 @@ def comparison(science, release, out):
     assert np.isfinite(periods[paired]).all()
     rain = np.array([[v not in "EU" for v in new[p][:12]] for p in names])
     depth = (3 * latest[:, :, 0, 0] + latest[:, :, 0, 1]) / 4
+    if (science / "available.json").exists():
+        p, g, d = latest[:, :, 0].transpose(2, 0, 1)
+        depth = np.where(
+            np.isfinite(depth),
+            depth,
+            np.where(np.isfinite(p), p, np.where(np.isfinite(g), g, d)),
+        )
     residual = np.abs(model[:, :, 0, 1] - depth)[rain]
     assert np.isfinite(residual).all()
     data = np.concatenate([model[:, :, :, None, :], periods], axis=3)

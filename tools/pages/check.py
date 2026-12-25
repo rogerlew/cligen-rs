@@ -122,12 +122,13 @@ def check(out, folder, packages=None, review=None):
             ("version", VERSION),
             ("station", station["key"]),
         ]
-        assert data["primary"] == "2027.b6.5"
+        assert data["primary"] == "2027.b6.6"
         for window in (
             station["current"],
             station["baseline"],
-            station.get("prior", station["current"]),
-            station.get("archive", station.get("prior", station["current"])),
+            station.get("reviewed", station["prior"]),
+            station["prior"],
+            station.get("archive", station["prior"]),
         ):
             if packages and window["normals"] is not None:
                 assert all(
@@ -147,20 +148,27 @@ def check(out, folder, packages=None, review=None):
         for v in (*PASSES, "revision", "baseline", "current"):
             s = station[v]
             assert len(s["cells"]) == len(s["flags"]) == 144
+            if v == "current":
+                eligible = [
+                    f
+                    for f, c in zip(s["flags"], s["cells"], strict=True)
+                    if c in "ABCDF"
+                ]
+                assert s["counts"][:2] == [eligible.count("D"), len(eligible)]
+                for flag, cell, n in zip(
+                    s["flags"], s["cells"], s["direct"], strict=True
+                ):
+                    if flag in "EU":
+                        assert cell == flag and n == "0"
+                    elif n in "01":
+                        assert cell == "-S"[int(n)]
+                    else:
+                        assert n in "23" and cell in "ABCDF"
+                continue
             assert set(s["cells"]) <= set("ABCDFEU-")
             assert all(
-                y == x
-                if x in "EU"
-                else (
-                    y in "ABCDF"
-                    or (
-                        y == "-"
-                        and v == "current"
-                        and i < 60
-                        and s["sparse"][str(i % 12 + 1)]["direct"][i // 12] < 2
-                    )
-                )
-                for i, (x, y) in enumerate(zip(s["flags"], s["cells"], strict=True))
+                y == x if x in "EU" else y in "ABCDF"
+                for x, y in zip(s["flags"], s["cells"], strict=True)
             )
     if folder:
         check_local(out, folder, data)
