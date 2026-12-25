@@ -212,3 +212,22 @@ in both periods with equal station weight in each region. Show the
 period on the explorer, station, regional and version views. Preserve
 the periods of all previous investigations. Describe the results as
 updated 30-year normals, with no independent validation or trend claim.
+
+### Private B3.8 chart review and cell references
+
+An explicit private review build with the approved downloads may add
+monthly 2015 station parameters and unadjusted Daymet, gridMET and PRISM
+summaries beside each B3.8 candidate on the operator's tailnet preview.
+Use the selected version's common days and B3.8 eligibility per field
+group. Leave missing sources and retained candidate months as gaps.
+The 2015 period is unknown. Exclude unresolved stations, daily series,
+point observations, errors and private archive documents. Keep these
+additional values out of Git, public builds and normal download builds.
+The full diagnostics build remains loopback only.
+
+On any version, copy the selected agreement square as
+`filename/field/MM@version=grade` with a one-based two-digit month,
+the exact field key and agreement letter. Append `#first` to the version
+for the earlier pass. Right-click uses the targeted square or chart
+table month. Provide a keyboard action and touch control with a manual
+copy fallback.

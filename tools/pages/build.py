@@ -1,4 +1,4 @@
-"""Build a relocatable summary-only site, or a separate local full site."""
+"""Build a portable summary, private chart review or local full site."""
 
 import argparse
 import csv
@@ -191,6 +191,20 @@ def local(out, data, folder):
     db.close()
 
 
+def comparison_files(data, bundle):
+    """Bind the private monthly lines to the matching station on demand."""
+    pin = "40897f5815c6d940c450a005506439886948bf95d79126c03ba5077a27434648"
+    rows = json.loads(verified(bundle, pin).read_bytes())
+    for station in data["stations"]:
+        if station["current"]["normals"] is None:
+            continue
+        key = station["key"]
+        payload = encode(rows.pop(key))
+        station["comparison"] = sha(payload)
+        yield f"comparisons/{key}.json", payload
+    assert not rows
+
+
 def shell(h, base):
     return (
         (STATIC / "index.html")
@@ -200,14 +214,19 @@ def shell(h, base):
     )
 
 
-def main(out, folder=None, packages=None):
+def main(out, folder=None, packages=None, review=None):
     os.umask(0o077)
     data = summary(packages)
-    if folder:
+    if folder or review:
         from archive import private_target
 
         private_target(out)
-        local(out, data, folder)
+        if review:
+            (out / "comparisons").mkdir()
+            for path, payload in comparison_files(data, review):
+                (out / path).write_bytes(payload)
+        else:
+            local(out, data, folder)
     else:
         out.mkdir(exist_ok=False)
     (out / "stations").mkdir()
@@ -225,11 +244,16 @@ def main(out, folder=None, packages=None):
 def args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
-    p.add_argument("--local", type=Path, metavar="ARCHIVE_DIRECTORY")
+    private = p.add_mutually_exclusive_group()
+    private.add_argument("--local", type=Path, metavar="ARCHIVE_DIRECTORY")
     p.add_argument("--packages", type=Path)
-    return p.parse_args()
+    private.add_argument("--review", type=Path, metavar="PRIVATE_COMPARISONS_JSON")
+    opts = p.parse_args()
+    if opts.review and not opts.packages:
+        p.error("--review requires --packages")
+    return opts
 
 
 if __name__ == "__main__":
     a = args()
-    main(a.out, a.local, a.packages)
+    main(a.out, a.local, a.packages, a.review)

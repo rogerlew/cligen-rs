@@ -319,6 +319,7 @@ function guide() {
 
     <h2>Check the month you care about</h2>
     <p>In <strong>Monthly agreement</strong>, select a square or use the arrow keys. Try <strong>Wet-day mean</strong> under <strong>Jul</strong> to see how closely the estimates agree on the average amount of precipitation on wet days in July.</p>
+    <p>To discuss a grade, right-click its square or a value in the monthly comparison table. You can also select a square and choose <strong>Copy cell code</strong>. For example, <code>id106388.par/p_mean/01@2027.b6.3=D</code> identifies January’s wet-day mean for that station and version. The letter is the agreement grade. A <code>#first</code> suffix on the version identifies the earlier pass.</p>
     <p>Suppose you see <strong>Agreement D → C</strong>. The differences were larger than usual in the first calculation (D) and typical in the second (C). The comparison is always with the same measure and month at other stations. For the updated normals, the arrow runs from the earlier B3.8 period to the new one. The new grades have no local fit errors, so grade changes alone cannot show a gain in accuracy.</p>
     <p><strong>B3 screen</strong> is the original check for problems such as a large elevation mismatch or too little evidence. The station warning rate counts D flags here. A D in the heatmap alone doesn’t count.</p>
 
@@ -357,7 +358,14 @@ function guide() {
 const fieldTitle = (i, m) => data.fields[i][1] + " · " + months[m];
 const wrapTable = (head, body) =>
   `<div class="scroll" tabindex="0" role="region" aria-label="${head.join(" · ")}"><table><thead><tr>${head.map((x) => "<th>" + x + "</th>").join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
-function monthlyPlot(label, unit, values, m = null, styles = ["#006852"]) {
+function monthlyPlot(
+  label,
+  unit,
+  values,
+  m = null,
+  styles = ["#006852"],
+  labels = [],
+) {
   const all = values.flat().filter((v) => v !== null);
   if (!all.length) return "<p>No monthly data available.</p>";
   const min = Math.min(...all),
@@ -374,7 +382,7 @@ function monthlyPlot(label, unit, values, m = null, styles = ["#006852"]) {
         if (v != null)
           path += (series[i - 1] == null ? "M" : "L") + x(i) + " " + y(v);
       });
-      return `<g stroke="${styles[k]}" stroke-width="${k === values.length - 1 ? 3.5 : 2}" fill="none"><path d="${path}" stroke-dasharray="${k === 0 && values.length > 1 ? "6 4" : "none"}"/>${series.map((v, i) => (v === null ? "" : `<circle cx="${x(i)}" cy="${y(v)}" r="${i === m ? 4 : 2.5}" fill="white"><title>${months[i]} · ${fmt(v, 5)} ${unit}</title></circle>`)).join("")}</g>`;
+      return `<g stroke="${styles[k]}" stroke-width="${k === values.length - 1 ? 3.5 : 2}" fill="none"><path d="${path}" stroke-dasharray="${k === 0 && values.length > 1 ? "6 4" : "none"}"/>${series.map((v, i) => (v === null ? "" : `<circle cx="${x(i)}" cy="${y(v)}" r="${i === m ? 4 : 2.5}" fill="white"><title>${labels[k] ? labels[k] + " · " : ""}${months[i]} · ${fmt(v, 5)} ${unit}</title></circle>`)).join("")}</g>`;
     })
     .join("");
   return `<div class="panelhead"><h2>${label}</h2><span class="minor">${unit}</span></div>
@@ -388,23 +396,38 @@ function monthlyPlot(label, unit, values, m = null, styles = ["#006852"]) {
     ${m == null ? "" : `<rect x="${x(m) - 16}" y="14" width="32" height="191" fill="#e4f5ee"/>`}
     ${points}${months.map((name, i) => `<text x="${x(i)}" y="222" text-anchor="middle">${name}</text>`).join("")}</svg></div>`;
 }
-function chart(rows, field, m, adjusted) {
+function comparisonPlot(field, m, labels, values, note, expanded) {
   const [, label, unit] = data.fields[field];
-  const styles = ["#5c677c", "#ae510a", "#7844b6", "#1974bb", "#006852"];
-  const labels = ["2015", ...products, "2027"];
+  const styles = ["#5c677c", "#1974bb", "#7844b6", "#ae510a", "#006852"];
+  const table = wrapTable(
+    ["Month", ...labels],
+    months
+      .map(
+        (name, i) =>
+          `<tr${i === m ? ' aria-current="true"' : ""}><th scope="row">${name}</th>${values.map((v) => "<td>" + fmt(v[i], 5) + "</td>").join("")}</tr>`,
+      )
+      .join(""),
+  );
+  return (
+    monthlyPlot(label, unit, values, m, styles, labels) +
+    `<div class="series"><strong>${months[m]}</strong>${labels.map((name, k) => `<span style="--series:${styles[k]}">${name} <b>${fmt(values[k][m])}</b></span>`).join("")}</div>
+    <p class="caption">${note}</p>
+    <details${expanded ? " open" : ""}><summary>Monthly data table · ${unit}</summary>${table}</details>`
+  );
+}
+function chart(rows, field, m, adjusted) {
   const keys = [
     "historical",
     ...src.map((s) => (adjusted ? s + "_adjusted" : s)),
     pass + "_value",
   ];
-  const values = keys.map((k) => rows.map((r) => r[k]));
-  const color = (i) => `style="--series:${styles[i]}"`;
-  return (
-    monthlyPlot(label, unit, values, m, styles) +
-    `
-    <div class="series">${labels.map((name, k) => `<span ${color(k)}>${name} <b>${fmt(values[k][m])}</b></span>`).join("")}</div>
-    <p class="caption">${months[m]} · ${passName(pass)} · ${adjusted ? "Adjusted" : "Raw"} grid values. Gaps indicate missing data. E uses 2015.</p>
-    <details><summary>Monthly data table</summary>${wrapTable(["Month", ...labels], months.map((n, i) => `<tr><th>${n}</th>${values.map((s) => "<td>" + fmt(s[i], 5) + "</td>").join("")}</tr>`).join(""))}</details>`
+  return comparisonPlot(
+    field,
+    m,
+    ["2015", ...products, "2027"],
+    keys.map((k) => rows.map((r) => r[k])),
+    `${passName(pass)} · ${adjusted ? "Adjusted" : "Raw"} grid values. Gaps indicate missing data. E uses 2015.`,
+    false,
   );
 }
 function diagnostics(r, doc, unit) {
@@ -471,12 +494,30 @@ function setupNormals(rows) {
     if (b.getAttribute("aria-pressed") === "true") show(i);
   });
 }
-function parameterChart(s, field, month) {
+function parameterChart(s, field, month, comparison) {
   if (!s.normals) return "";
   if (!s.estimates)
     return '<p class="note">This preview has no B3.8 parameter download. See <a href="releases.html">Versions</a> for availability.</p>';
   const [, label, unit] = data.fields[field];
-  const series = s.estimates.slice(12 * field, 12 * field + 12);
+  const monthly = (values) => values.slice(12 * field, 12 * field + 12);
+  const series = monthly(s.estimates);
+  if (comparison) {
+    const grids = comparison[versionId(revised)];
+    return comparisonPlot(
+      field,
+      month,
+      ["2015", "Daymet", "gridMET", "PRISM", "B3.8"],
+      [
+        comparison.historical,
+        grids.daymet,
+        grids.gridmet,
+        grids.prism,
+        s.estimates,
+      ].map(monthly),
+      `The thick line shows the B3.8 candidate alongside unadjusted grids for ${normalPeriod()}. The dashed 2015 line covers an unknown period. Gaps mark missing data or retained months.`,
+      true,
+    );
+  }
   if (series.every((v) => v == null))
     return '<p class="note">This parameter retains historical values in all 12 months.</p>';
   return (
@@ -493,6 +534,10 @@ async function stationView(s) {
     adjusted = false,
     doc = null,
     rows = [];
+  const comparison =
+    isB38() && s.comparison
+      ? await resource("comparisons/" + s.key + ".json", s.comparison)
+      : null;
   if (data.full && !revised) {
     doc = await resource("private/" + s.id + ".json", s.sha);
     if (
@@ -524,8 +569,10 @@ async function stationView(s) {
     <div><span class="minor">${revised === "current" ? "1991–2020 → 1996–2025" : isB38() ? "B3.1 → B3.8" : revised ? "Reference → experiment" : "First → selected"}</span><strong>${esc(s.change)}</strong><small>${revised === "current" ? "Fixed model · No new local fit errors" : revised ? "Rain inputs changed" : "Same support"} · independence unproven</small></div>
     <button id="copy">Copy station link</button><span class="sr" id="copyStatus" role="status"></span></div>
     <div class="stationgrid"><section class="panel padded"><div class="panelhead"><h2>Monthly agreement</h2><span class="minor">12 fields × 12 months</span></div>
-    <p class="minor">Select a cell or move with the arrow keys.</p>
-    <div class="heatwrap" id="heat"></div>${legend()}</section>
+    <p class="minor">Select a grade or use the arrow keys. Right-click a grade or press Ctrl+C or ⌘C to copy its code.</p>
+    <div class="heatwrap" id="heat"></div>${legend()}
+    <div class="cell-copy"><input id="cellCode" aria-label="Agreement cell code" readonly><button id="copyCell">Copy cell code</button></div>
+    <span class="minor" id="cellStatus" role="status"></span></section>
     <div><div class="panel padded"><div class="panelhead"><h2 id="selected"></h2><span id="cellGrade"></span></div>
       <p id="cellNote" aria-live="polite" class="minor"></p>
       <div class="pickers"><label>Parameter<select id="field">${fieldOptions()}</select></label><label>Month<select id="month">${options(months.map((name, i) => [i, name]))}</select></label></div>
@@ -568,6 +615,10 @@ async function stationView(s) {
         ) &&
         !(isB38() && field === 3 && g === "gridmet"),
     );
+    const version = versionId(revised) + (pass === "first" ? "#first" : "");
+    $("cellCode").value =
+      `${s.key}/${data.fields[field][0]}/${String(m + 1).padStart(2, "0")}@${version}=${code}`;
+    $("cellStatus").textContent = "";
     $("field").value = field;
     $("month").value = m;
     $("selected").textContent = fieldTitle(field, m);
@@ -593,8 +644,9 @@ async function stationView(s) {
         if (rect.right > right) $("heat").scrollLeft += rect.right - right;
       }
     });
+    const tableOpen = $("chart").querySelector("details")?.open;
     if (isB38()) {
-      $("chart").innerHTML = parameterChart(s, field, m);
+      $("chart").innerHTML = parameterChart(s, field, m, comparison);
     } else if (doc) {
       $("chart").innerHTML = chart(
         rows.slice(field * 12, field * 12 + 12),
@@ -604,6 +656,8 @@ async function stationView(s) {
       );
       $("details").innerHTML = diagnostics(rows[i], doc, data.fields[field][2]);
     }
+    const table = $("chart").querySelector("details");
+    if (table && tableOpen !== undefined) table.open = tableOpen;
   }
   function render() {
     const info = s[pass];
@@ -625,16 +679,51 @@ async function stationView(s) {
         .join("")}</tbody></table>`;
     detail();
   }
-  $("heat").onclick = (e) => {
-    const b = e.target.closest("button");
-    if (b) {
-      field = Math.floor(+b.dataset.index / 12);
-      m = +b.dataset.index % 12;
-      detail(true);
+  async function copyCell() {
+    const input = $("cellCode"),
+      status = $("cellStatus"),
+      value = input.value;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (input.value === value) status.textContent = "Copied " + value;
+    } catch {
+      if (input.value !== value) return;
+      input.select();
+      status.textContent =
+        "Clipboard unavailable. Copy the selected code manually.";
     }
+  }
+  $("copyCell").onclick = copyCell;
+  function selectGrade(e) {
+    const b = e.target.closest("button[data-index]");
+    if (!b) return;
+    field = Math.floor(+b.dataset.index / 12);
+    m = +b.dataset.index % 12;
+    detail(true);
+    if (e.type === "contextmenu") {
+      e.preventDefault();
+      copyCell();
+    }
+  }
+  $("heat").onclick = selectGrade;
+  $("heat").oncontextmenu = selectGrade;
+  $("chart").oncontextmenu = (e) => {
+    const row = e.target.closest("tbody tr");
+    if (!row) return;
+    e.preventDefault();
+    const scroll = row.closest(".scroll").scrollLeft;
+    m = row.sectionRowIndex;
+    detail();
+    $("chart").querySelector(".scroll").scrollLeft = scroll;
+    copyCell();
   };
   $("heat").onkeydown = (e) => {
     if (!e.target.closest("button")) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "c") {
+      e.preventDefault();
+      copyCell();
+      return;
+    }
     const delta = {
       ArrowDown: [1, 0],
       ArrowUp: [-1, 0],

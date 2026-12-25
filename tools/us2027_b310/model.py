@@ -98,7 +98,7 @@ def sample(inputs, good, group):
     return Stats(ids, years.sum(axis=0), bits, days, values, counts)
 
 
-def estimate(grids, delta, group):
+def common_sample(grids, group):
     columns = GROUPS[group]
     inputs = {i: [r[x] for x in columns] for i, r in grids.items() if columns[0] in r}
     if not inputs or (group == "P" and len(inputs) != 3):
@@ -106,7 +106,14 @@ def estimate(grids, delta, group):
     good = np.logical_and.reduce(
         [calendar.complete(v, i == 2) for i, v in inputs.items()]
     )
-    main = sample(inputs, good, group)
+    return inputs, good, sample(inputs, good, group)
+
+
+def estimate(grids, delta, group):
+    result = common_sample(grids, group)
+    if result is None:
+        return None
+    inputs, good, main = result
 
     def predict(st):
         if group != "P":
@@ -128,17 +135,30 @@ def estimate(grids, delta, group):
     return main, target, split
 
 
+def load_extensions():
+    extensions = []
+    for source in SOURCES:
+        path = STORE / (source + ".npy")
+        assert (
+            sha(path) == json.loads((PROOF / (source + ".json")).read_bytes())["sha256"]
+        )
+        extensions.append(np.load(path, mmap_mode="r"))
+    return extensions
+
+
+def shift_window(grids, extensions, i):
+    for j, row in grids.items():
+        for key, x in row.items():
+            row[key] = np.concatenate((x[TAIL:], extensions[j][i, FIELDS.index(key)]))
+
+
 def station(i):
     par = snapshot.keys[i]
     site = snapshot.stations[par]
     raw, grids, delta, point, reads = snapshot.load(par)
     assert point is None
     if updated:
-        for j, row in grids.items():
-            for key, x in row.items():
-                row[key] = np.concatenate(
-                    (x[TAIL:], extensions[j][i, FIELDS.index(key)])
-                )
+        shift_window(grids, extensions, i)
     unresolved = bool(catalog.unresolved(site))
     hist = legacy(raw)
     slots = []
@@ -228,14 +248,7 @@ def run(task, out):
         )
     )["stations"]
     if updated:
-        extensions = []
-        for source in SOURCES:
-            path = STORE / (source + ".npy")
-            assert (
-                sha(path)
-                == json.loads((PROOF / (source + ".json")).read_bytes())["sha256"]
-            )
-            extensions.append(np.load(path, mmap_mode="r"))
+        extensions = load_extensions()
     reads = {}
     native = []
     rows = []

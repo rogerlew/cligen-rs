@@ -106,7 +106,8 @@ The [updated normals](work-packages/20261224-us-2027-b310/artifacts/results.md)
 move B3.8 to 1996–2025 in 2027.b6.3. Use the 2,397 common stations
 for period differences. Keep original 1991–2020 investigations separate.
 The Southeast withheld locations show opposing precipitation changes
-between PRISM and both other grids.
+between PRISM and both other grids. Keep the [station source charts](work-packages/20261224-us-2027-station-charts/package.md)
+in private review builds only.
 
 | Stage | Work | Exit evidence |
 |---|---|---|

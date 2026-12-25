@@ -4,7 +4,7 @@ import json
 from urllib.parse import parse_qsl, urlsplit
 
 from agreement import B4, COLLECTION, FIELDS, PASSES, VERSION, encode, sha
-from build import ASSETS, STATIC, args, shell, summary
+from build import ASSETS, STATIC, args, comparison_files, shell, summary
 from notebook import notebook
 
 
@@ -74,7 +74,7 @@ def check_local(out, folder, data):
     db.close()
 
 
-def check(out, folder, packages=None):
+def check(out, folder, packages=None, review=None):
     extra = notebook(sha((out / "catalog.json").read_bytes()), packages)
     for name, content in extra.items():
         assert (out / name).read_bytes() == content
@@ -90,6 +90,11 @@ def check(out, folder, packages=None):
     )
     if folder:
         expected |= {f"private/{i}.json" for i in range(2765)}
+    public = summary(packages)
+    if review:
+        for name, content in comparison_files(public, review):
+            assert (out / name).read_bytes() == content
+            expected.add(name)
     files = set()
     for p in out.rglob("*"):
         assert not p.is_symlink()
@@ -103,7 +108,6 @@ def check(out, folder, packages=None):
     for base, path in (("./", out), ("../", out / "stations")):
         assert (path / "index.html").read_text() == shell(sha(raw), base)
     data = json.loads(raw)
-    public = summary(packages)
     assert len(data["stations"]) == 2765 and data["full"] == bool(folder)
     for station in data["stations"]:
         url = urlsplit(station["url"])
@@ -156,10 +160,14 @@ def check(out, folder, packages=None):
         "checked",
         len(files),
         "assets and 2765 routes",
-        "with 398160 private comparisons" if folder else "without private payloads",
+        "with private monthly charts"
+        if review
+        else "with 398160 private comparisons"
+        if folder
+        else "without private payloads",
     )
 
 
 if __name__ == "__main__":
     opt = args()
-    check(opt.out, opt.local, opt.packages)
+    check(opt.out, opt.local, opt.packages, opt.review)
