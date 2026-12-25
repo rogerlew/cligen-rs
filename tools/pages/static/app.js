@@ -759,6 +759,14 @@ function parameterChart(s, field, month, comparison) {
       (_, i) => s.final.flags[12 * field + i] === "E",
     );
     const candidate = series.map((v, i) => (retained[i] ? historical[i] : v));
+    let omitted = false;
+    if (field < 5 && s.final.sparse) {
+      for (const month of Object.keys(s.final.sparse)) {
+        if (retained[month - 1]) continue;
+        historical[month - 1] = null;
+        omitted = true;
+      }
+    }
     return comparisonPlot(
       field,
       month,
@@ -770,7 +778,7 @@ function parameterChart(s, field, month, comparison) {
         monthly(grids.prism),
         candidate,
       ],
-      `The thick line shows B3.8 alongside unadjusted grids for ${normalPeriod()}. The dashed 2015 line covers an unknown period.${retained.includes(true) ? " Open markers, thin dashed segments and H show where B3.8 retains 2015 values." : ""}`,
+      `The thick line shows B3.8 alongside unadjusted grids for ${normalPeriod()}. The dashed 2015 line covers an unknown period.${omitted ? " Gaps in the 2015 line mark months newly estimated in 2027.b6.4." : ""}${retained.includes(true) ? " Open markers, thin dashed segments and H show where B3.8 retains 2015 values." : ""}`,
       true,
       retained,
     );

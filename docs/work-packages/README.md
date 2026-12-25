@@ -23,6 +23,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-us-2027-stationgrid-omissions](20261225-us-2027-stationgrid-omissions/package.md) | EXECUTED-COMPLETE — Hide the 2015 precipitation comparisons for the 643 months newly estimated in 2027.b6.4. |
 | [20261225-us-2027-positive-events](20261225-us-2027-positive-events/package.md) | EXECUTED-COMPLETE — Use positive precipitation events in 643 previously retained months across 208 stations. |
 | [20261224-us-2027-investigations](20261224-us-2027-investigations/package.md) | EXECUTED-COMPLETE — Index the eight investigations and link them from each study. |
 | [20261224-us-2027-map-pan](20261224-us-2027-map-pan/package.md) | EXECUTED-COMPLETE — Pan the station map at its starting zoom and retain keyboard focus indication. |
