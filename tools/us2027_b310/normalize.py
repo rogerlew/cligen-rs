@@ -22,29 +22,50 @@ assert len(TAIL) == 1826
 
 
 def daymet(rows, support, data):
-    receipts = {}
+    solar = json.loads((OUT / "solar.json").read_bytes())
+    receipts = {"solar.json": fetch.digest(OUT / "solar.json")}
+    assert len(solar) == 15 and all(r["status"] == 500 for r in solar.values())
     for i, r in enumerate(rows):
         if r["par"].startswith("pi"):
             continue
         key = f"{r['latitude']}_{r['longitude']}.csv"
         path = OUT / "day" / key
-        meta = json.loads(path.with_suffix(".csv.json").read_bytes())
-        sha = fetch.digest(path)
-        assert sha == meta["sha256"]
-        receipts[key] = sha
-        body = path.read_bytes()
         old = BASE / "day" / key
         assert fetch.digest(old) == support[i]["sha256"]
+
+        def read(file):
+            meta = json.loads(file.with_suffix(".csv.json").read_bytes())
+            sha = fetch.digest(file)
+            assert sha == meta["sha256"]
+            receipts[file.name] = sha
+            return meta["status"], file.read_bytes()
+
         if support[i]["status"] != "sampled":
-            assert meta["status"] == 400 and b"Daymet Tile was not found" in body
+            code, body = read(path)
+            assert code == 400 and b"Daymet Tile was not found" in body
             continue
-        assert meta["status"] == 200
         with old.open("rb") as f:
-            assert body.splitlines()[:7] == [next(f).rstrip() for _ in range(7)], key
-        a = np.loadtxt(BytesIO(body), skiprows=7, delimiter=",")
+            header = [next(f).rstrip() for _ in range(7)]
+
+        def parse(file, header, skip_solar=False):
+            code, body = read(file)
+            labels = list(header)
+            if skip_solar:
+                labels[-1] = labels[-1].replace(b"srad (W/m^2),", b"")
+            assert code == 200 and body.splitlines()[:7] == labels, file.name
+            x = np.loadtxt(BytesIO(body), skiprows=7, delimiter=",")
+            assert np.isfinite(x).all() and not (x == -9999).any()
+            return x
+
+        if key in solar:
+            assert b"Tile: 11392" in header
+            early = parse(path.with_suffix(".2021-24.csv"), header)
+            last = parse(path.with_suffix(".2025.csv"), header, True)
+            a = np.vstack((early, np.insert(last, 4, np.nan, axis=1)))
+        else:
+            a = parse(path, header)
         assert np.array_equal(a[:, 0], np.repeat(list(YEARS), 365))
         assert np.array_equal(a[:, 1], np.tile(np.arange(1, 366), 5))
-        assert np.isfinite(a).all() and not (a == -9999).any()
         assert ((a[:, 2] >= 0) & (a[:, 2] <= 86400)).all()
         data[i][:, DAYMET[-len(TAIL) :]] = np.array(
             [a[:, 3], a[:, 6], a[:, 5], a[:, 4] * a[:, 2] / 1e6]
