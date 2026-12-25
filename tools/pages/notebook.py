@@ -227,6 +227,21 @@ def notebook(catalog, packages=None):
         | json.loads(files["releases.json"])
     )
     files["releases.json"] = json.dumps(releases, indent=2).encode()
+    changes = {
+        "2027.b6.7": "Switched dew point to 75% PRISM and 25% gridMET, with Daymet as a fallback.",
+        "2027.b6.6": "Used full grid records and labeled single-source estimates S.",
+        "2027.b6.5": "Corrected elevations and resampled the grids at 65 revised locations.",
+        "2027.b6.4": "Removed the 30-event minimum for dry months.",
+        "2027.b6.3": "Updated the 30-year normals from 1991–2020 to 1996–2025.",
+        "2027.b6.2": "Estimated monthly precipitation totals and wet-day frequency separately.",
+        "2027.b6.1": "Excluded Daymet from precipitation estimates.",
+        "2027.b4.1": "Established the 1991–2020 reference using all three precipitation grids.",
+    }
+    release_rows = "".join(
+        f'<tr><th scope="row">{version}</th><td>{r["reconciliation"]}</td>'
+        f"<td>{changes[version]}</td></tr>"
+        for version, r in sorted(releases.items(), key=lambda item: -item[1]["revision"])
+    )
     descriptions = {
         "B3.8": "Comparison baseline",
         "B3.1": "Reference with Daymet",
@@ -318,6 +333,7 @@ def notebook(catalog, packages=None):
             )
             .replace("@MATCHES@", matches)
             .replace("@LOCATIONS@", locations)
+            .replace("@RELEASE_ROWS@", release_rows)
             .replace("@DOWNLOADS@", downloads)
             .replace("@ERRORS@", error_rows(json.loads(files["errors.json"])))
         )
