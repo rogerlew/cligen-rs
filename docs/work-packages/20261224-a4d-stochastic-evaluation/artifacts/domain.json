@@ -1,0 +1,90 @@
+[
+  {
+    "index": 119,
+    "v1_sha256": "662a69e012fd75c8ec097f6b0beff6b21538af924507719a68df1d22ec5e73ad",
+    "violations": [
+      {
+        "sim_day_index": 36012,
+        "year": 99,
+        "month": 8,
+        "day_of_month": 6,
+        "precip_mm": 0.0,
+        "duration_h": 0.0,
+        "time_to_peak_fraction": 0.0,
+        "peak_intensity_ratio": 0.0,
+        "tmax_c": 28.557655334472656,
+        "tmin_c": 17.823644638061523,
+        "solar_langley_day": 563.1633911132812,
+        "wind_velocity_m_s": 4.444690227508545,
+        "wind_direction_deg": 360.00067138671875,
+        "tdew_c": 11.84111499786377
+      }
+    ]
+  },
+  {
+    "index": 122,
+    "v1_sha256": "f67a0feff9dcfcedcb33d479633e1ec46b49da87a30e0ac1f14e6f6b9bcf5c2a",
+    "violations": [
+      {
+        "sim_day_index": 36012,
+        "year": 99,
+        "month": 8,
+        "day_of_month": 6,
+        "precip_mm": 0.0,
+        "duration_h": 0.0,
+        "time_to_peak_fraction": 0.0,
+        "peak_intensity_ratio": 0.0,
+        "tmax_c": 28.557655334472656,
+        "tmin_c": 17.823644638061523,
+        "solar_langley_day": 563.1633911132812,
+        "wind_velocity_m_s": 4.444690227508545,
+        "wind_direction_deg": 360.00067138671875,
+        "tdew_c": 11.84111499786377
+      }
+    ]
+  },
+  {
+    "index": 132,
+    "v1_sha256": "92c46da8653435df0c5b4d4568eb236cc4e526a0e365ff76910eb5758d8768db",
+    "violations": [
+      {
+        "sim_day_index": 32313,
+        "year": 89,
+        "month": 6,
+        "day_of_month": 20,
+        "precip_mm": 0.0,
+        "duration_h": 0.0,
+        "time_to_peak_fraction": 0.0,
+        "peak_intensity_ratio": 0.0,
+        "tmax_c": 35.86430740356445,
+        "tmin_c": 19.45281219482422,
+        "solar_langley_day": 572.6595458984375,
+        "wind_velocity_m_s": 4.737785339355469,
+        "wind_direction_deg": 360.0013427734375,
+        "tdew_c": 7.006906032562256
+      }
+    ]
+  },
+  {
+    "index": 135,
+    "v1_sha256": "0e9d428c0d1080e2ab49013c4aeee209f2be7f1e8394dcc0efec37a74de640d5",
+    "violations": [
+      {
+        "sim_day_index": 32313,
+        "year": 89,
+        "month": 6,
+        "day_of_month": 20,
+        "precip_mm": 0.0,
+        "duration_h": 0.0,
+        "time_to_peak_fraction": 0.0,
+        "peak_intensity_ratio": 0.0,
+        "tmax_c": 35.86430740356445,
+        "tmin_c": 19.45281219482422,
+        "solar_langley_day": 572.6595458984375,
+        "wind_velocity_m_s": 4.737785339355469,
+        "wind_direction_deg": 360.0013427734375,
+        "tdew_c": 7.006906032562256
+      }
+    ]
+  }
+]

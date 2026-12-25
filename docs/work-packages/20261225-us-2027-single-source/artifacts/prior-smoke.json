@@ -1,0 +1,8 @@
+{
+  "version": "2027.b6.5",
+  "stations_with_retry_caps": 559,
+  "runs": 2673,
+  "daily_records": 9761796,
+  "cap_give_ups": 1532,
+  "ordered_results_sha256": "2d1e1cd22b643223c2d6783f29d1d9a260698011cecca1ef15c6e1fa28b608cc"
+}

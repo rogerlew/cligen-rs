@@ -1,7 +1,8 @@
 # Daily source qualification
 
-**Static review, 2026-12-24.** The first real-data task is to verify a
-complete PRISM Daily extract. No records have been downloaded or fitted.
+**Pre-access review, 2026-12-24.** Retained as the acquisition design.
+See the [observed identifiers](contract.md), [source receipts and
+decisions](results.md) and [reproduction record](replay.md) for execution.
 
 ## Primary source
 

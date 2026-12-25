@@ -1,0 +1,162 @@
+<main
+  class="wrap notebook balance"
+  id="main"
+  tabindex="-1"
+  data-report="continuation.json"
+>
+  @STUDY_LINKS@
+  <div class="eyebrow">Investigation 04 · 24 December 2026</div>
+  <h1>Can one change shorten wet spells?</h1>
+  <p class="lead">
+    We left gridMET out of one calculation, the chance of rain after a wet day.
+    The model predicted fewer wet days and came closer to the gauges. The
+    improvement fell just short of our target when a wet day required at least 1
+    mm of rain.
+  </p>
+  <p>
+    <a href="persistence.html">03 · Rain after wet and dry days</a> &nbsp; /
+    &nbsp;
+    <a href="decisions.html#d11">Decision 11 · Original test</a>
+  </p>
+  <p>
+    After this test the operator
+    <a href="decisions.html#d12">adopted B3.5 for development</a>.
+    <a href="monthly.html">Investigation 05</a> uses its wet days.
+  </p>
+  <div class="notice">
+    <strong
+      >We required at least 2% lower combined error at both thresholds.</strong
+    >
+    <p>
+      With any rain counting, the improvement was 4.88%. At 1 mm or more, it was
+      1.92%. We kept the original rule and both station releases.
+    </p>
+  </div>
+  <section aria-labelledby="compare-title" class="panel padded">
+    <h2 id="compare-title">Compare B3.1 with the one change in B3.5</h2>
+    <div class="controls">
+      <label
+        >Count a wet day<select id="threshold">
+          <option value="positive">Above 0 mm</option>
+          <option value="mm1">At least 1 mm</option>
+        </select></label
+      >
+      <label
+        >Comparison<select id="basis">
+          <option value="implied">Both use rain probabilities</option>
+          <option value="original">Original B3.1 baseline</option>
+          <option value="readback">Both after rounding</option>
+        </select></label
+      >
+      <label
+        >Error measure<select id="stat">
+          <option value="mae">Mean absolute error</option>
+          <option value="p95">95th percentile of absolute error</option>
+        </select></label
+      >
+    </div>
+    <p class="minor" id="sample"></p>
+    <div role="status" class="notice" id="verdict">Loading results…</div>
+    <p id="legend"></p>
+    <div
+      class="scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Field errors and percentage changes"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col">B3.1</th>
+            <th scope="col" id="version">B3.5</th>
+            <th scope="col">Change in error</th>
+          </tr>
+        </thead>
+        <tbody id="fields"></tbody>
+      </table>
+    </div>
+    <p class="minor">
+      Smaller errors are better. Probabilities are fractions. An error of 0.01
+      is one percentage point. Skew has no units.
+    </p>
+    <h2>What does that mean over a year?</h2>
+    <p id="annual-note"></p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Per year</th>
+          <th scope="col">Gauges</th>
+          <th scope="col">B3.1</th>
+          <th scope="col">B3.5</th>
+        </tr>
+      </thead>
+      <tbody id="annual"></tbody>
+    </table>
+    <p class="minor" id="annual-change"></p>
+  </section>
+  <article>
+    <h2>Why changing a single probability affects the annual total</h2>
+    <p>
+      Suppose two places get 10 mm on an average wet day. A place with 100 wet
+      days gets 1,000 mm in a year. With 98 wet days, it gets 980 mm. The amount
+      on a wet day can stay the same even as the annual total falls.
+    </p>
+    <p>
+      In B3.5, PRISM and Daymet alone estimate how often a wet day follows a wet
+      day. We kept their original relative weights and used the same dates. We
+      left the chance of rain after a dry day, the average amount on wet days,
+      its spread and its skew unchanged.
+    </p>
+    <h2>How to read the comparison</h2>
+    <p>
+      The main comparison calculates the expected fraction of wet days from the
+      two rain probabilities for both models. The original B3.1 baseline uses
+      the wet days counted in the grids and their precipitation totals. The
+      rounding check writes the five rain parameters in station-file format,
+      reads them back and repeats the main comparison.
+    </p>
+    <p>
+      The annual table uses the rain probabilities for both models and carries
+      the last day’s chance of rain across each month boundary. It shows
+      expected values over the 1991–2020 calendar. For gauges, we multiplied
+      observed monthly rates by average month lengths. Each month can draw from
+      different years. These are estimates for sites with all twelve months
+      represented. They describe neither a national average nor a simulation of
+      individual storms.
+    </p>
+    <h2>How close was the decision?</h2>
+    <p>
+      We set the rules before scoring. We averaged errors within each geographic
+      block and gave each block equal weight. We scaled each of the seven errors
+      using the original B3 rules and averaged them. Both thresholds required at
+      least 2% improvement overall and a majority of blocks improving. No field
+      could worsen by more than 5% in mean absolute error or 10% in the 95th
+      percentile of absolute errors.
+    </p>
+    <p>
+      At 1 mm, 36 of 42 blocks improved in the main comparison. Every field
+      stayed within its limits. But daily precipitation error only fell 0.87%,
+      and four measures stayed the same. The combined gain of 1.92% was too
+      small. Using the original baseline or rounding the parameters led to the
+      same decision.
+    </p>
+    <p>
+      After scoring, we left out each block in turn. Above zero, all 42
+      comparisons reached 2%. At 1 mm only five did. These overlapping
+      comparisons show how individual blocks affect the result. They cannot tell
+      us the chance of success at new stations.
+    </p>
+    <p>
+      We used the development stations that suggested this change. Grids may
+      also share gauges. Independent validation remains open.
+    </p>
+    <p>
+      <a href="continuation.json" download>Score data</a> ·
+      <a href="sensitivity.json" download>Block check</a> ·
+      <a href="@B35@/design.md">Frozen design</a> ·
+      <a href="@B35@/results.md">Full results</a> ·
+      <a href="@B35@/replay.md">Reproduce the study</a>
+    </p>
+  </article>
+</main>

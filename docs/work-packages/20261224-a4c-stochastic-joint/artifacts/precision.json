@@ -1,0 +1,30 @@
+{
+  "original31": {
+    "source_gt": 7438,
+    "source_eq": 134,
+    "reconstructed_temperature_gt": 7492,
+    "reconstructed_temperature_eq": 34,
+    "max_abs_c": 3.552713678800501e-15
+  },
+  "k10burn17": {
+    "source_gt": 977,
+    "source_eq": 17,
+    "reconstructed_temperature_gt": 980,
+    "reconstructed_temperature_eq": 5,
+    "max_abs_c": 2.831068712794149e-15
+  },
+  "k10century": {
+    "source_gt": 246,
+    "source_eq": 2,
+    "reconstructed_temperature_gt": 247,
+    "reconstructed_temperature_eq": 0,
+    "max_abs_c": 1.7763568394002505e-15
+  },
+  "original400": {
+    "source_gt": 232,
+    "source_eq": 6,
+    "reconstructed_temperature_gt": 236,
+    "reconstructed_temperature_eq": 1,
+    "max_abs_c": 1.7763568394002505e-15
+  }
+}

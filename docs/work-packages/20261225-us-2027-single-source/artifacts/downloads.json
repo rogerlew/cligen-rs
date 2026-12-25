@@ -1,0 +1,322 @@
+{
+  "rmax_2021.nc": {
+    "date": "Fri, 25 Dec 2026 15:05:32 GMT",
+    "modified": "Thu, 30 Mar 2023 23:24:25 GMT",
+    "sha256": "68881f4487fcd3e8fef763f727e1c32cbfc703aee37d17a94713db7cff62d7ce",
+    "size": 174863271,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/rmax_2021.nc"
+  },
+  "rmax_2022.nc": {
+    "date": "Fri, 25 Dec 2026 15:05:39 GMT",
+    "modified": "Thu, 30 Mar 2023 23:24:29 GMT",
+    "sha256": "769215de59507f2fc077b560120985ea7958319deda736cf787d0187a37ec62b",
+    "size": 174402855,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/rmax_2022.nc"
+  },
+  "rmax_2023.nc": {
+    "date": "Fri, 25 Dec 2026 15:05:40 GMT",
+    "modified": "Sat, 02 Mar 2024 22:13:20 GMT",
+    "sha256": "ac52ec61866581c025803a59cb76747b95dbc47386852229844170afa0e37414",
+    "size": 175966533,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/rmax_2023.nc"
+  },
+  "rmax_2024.nc": {
+    "date": "Fri, 25 Dec 2026 15:05:47 GMT",
+    "modified": "Mon, 03 Mar 2025 22:43:58 GMT",
+    "sha256": "d231eee369e2276852bc8064d934e2c2b3002ffd77151b8ea0e669c8ea6e2550",
+    "size": 176554965,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/rmax_2024.nc"
+  },
+  "rmax_2025.nc": {
+    "date": "Fri, 25 Dec 2026 15:05:50 GMT",
+    "modified": "Tue, 03 Mar 2026 21:53:03 GMT",
+    "sha256": "88822d789142316e65d3b5d815c12d31c992d4732a5389f172ebddb567a5c87b",
+    "size": 175390786,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/rmax_2025.nc"
+  },
+  "rmin_2021.nc": {
+    "date": "Fri, 25 Dec 2026 15:05:32 GMT",
+    "modified": "Thu, 30 Mar 2023 23:24:36 GMT",
+    "sha256": "1455ec50fab4f62a4abbb7b39bc9cdd2b33671deef6234a394cae7404f92f1b1",
+    "size": 195128782,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/rmin_2021.nc"
+  },
+  "rmin_2022.nc": {
+    "date": "Fri, 25 Dec 2026 15:05:32 GMT",
+    "modified": "Thu, 30 Mar 2023 23:24:42 GMT",
+    "sha256": "7b39f2ba4753d12311fdfbc6acaf33e98c43c4a905ad23d924c5fa67720a6495",
+    "size": 194542212,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/rmin_2022.nc"
+  },
+  "rmin_2023.nc": {
+    "date": "Fri, 25 Dec 2026 15:05:40 GMT",
+    "modified": "Sat, 02 Mar 2024 22:33:13 GMT",
+    "sha256": "020eaf6527dbd0646c575744cbf9195d9e73d8e6f4a02c9286df920c0dbb55f7",
+    "size": 196542459,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/rmin_2023.nc"
+  },
+  "rmin_2024.nc": {
+    "date": "Fri, 25 Dec 2026 15:05:46 GMT",
+    "modified": "Mon, 03 Mar 2025 23:06:03 GMT",
+    "sha256": "e70d4d668965aed7c8caec1edac33bed2725c0aceee8bf0eba597c340dedba1f",
+    "size": 197601320,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/rmin_2024.nc"
+  },
+  "rmin_2025.nc": {
+    "date": "Fri, 25 Dec 2026 15:05:48 GMT",
+    "modified": "Tue, 03 Mar 2026 22:14:45 GMT",
+    "sha256": "d055302b8b90f49a8e2744b09624df108031f028487e96de49ace5775ff2def1",
+    "size": 196329919,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/rmin_2025.nc"
+  },
+  "sph_1996.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:01 GMT",
+    "modified": "Thu, 01 Aug 2019 16:20:44 GMT",
+    "sha256": "b54f0fe533fb37cc3d3767d4602fdfc3f5ba6faf100d119e27d61618bc1b8268",
+    "size": 188946383,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_1996.nc"
+  },
+  "sph_1997.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:02 GMT",
+    "modified": "Thu, 01 Aug 2019 16:20:51 GMT",
+    "sha256": "d4af7c43b5ce562602448cc6f4654ab1c853ab43156f101cf7766c8e5f18b23d",
+    "size": 190123832,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_1997.nc"
+  },
+  "sph_1998.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:02 GMT",
+    "modified": "Thu, 01 Aug 2019 16:20:56 GMT",
+    "sha256": "b84783dccd9436de9ec50c1c27dc07179d5a39c48924aa378cc86e88e7085b82",
+    "size": 194474031,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_1998.nc"
+  },
+  "sph_1999.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:08 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:01 GMT",
+    "sha256": "c6f1b487c01cc64b04f4173864266ddd00f70c272d95feaf228d0216f51f1fe1",
+    "size": 191888497,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_1999.nc"
+  },
+  "sph_2000.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:07 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:07 GMT",
+    "sha256": "6965702baa2ae5d37e659354de7849248a0dc6a336683fab577e0697e00399e3",
+    "size": 191713936,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2000.nc"
+  },
+  "sph_2001.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:07 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:12 GMT",
+    "sha256": "be3d2533244f35d25a6673840683147b99895e4bf9a52e437203dd92541a1a24",
+    "size": 191687016,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2001.nc"
+  },
+  "sph_2002.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:12 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:18 GMT",
+    "sha256": "24f02020b01c84048f6933e0cc77aa93507d2de6b892a80aec0bf503880dbf61",
+    "size": 190278526,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2002.nc"
+  },
+  "sph_2003.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:12 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:23 GMT",
+    "sha256": "ead12127ff868737895286d150111bbb3ce7f20cdffbdbe0c20d11e395ce3503",
+    "size": 190691855,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2003.nc"
+  },
+  "sph_2004.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:12 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:28 GMT",
+    "sha256": "4bddc8ab57ba5b4e32d0753f8ac3b9304b4f5a77a297f6e7680da46725555ddd",
+    "size": 191766352,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2004.nc"
+  },
+  "sph_2005.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:16 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:33 GMT",
+    "sha256": "3bd3b2a6f7e33fd633689ea3bc1905977cebe71aeaa0290e3971247d9222776b",
+    "size": 190525532,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2005.nc"
+  },
+  "sph_2006.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:17 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:38 GMT",
+    "sha256": "59fa65e465cc5fbac2669643498a27baeb9285753822d29c9d05e9ed4d18e572",
+    "size": 189962379,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2006.nc"
+  },
+  "sph_2007.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:17 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:44 GMT",
+    "sha256": "e78b87a8fe8664951e2c95d1bdf829becb64caaa162ca3d0430995792627a43a",
+    "size": 189674259,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2007.nc"
+  },
+  "sph_2008.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:20 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:48 GMT",
+    "sha256": "12f5179775ce4b4e23e92fd7ded5fd3e4c79487b758343b93e203ceea17e35b2",
+    "size": 187711139,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2008.nc"
+  },
+  "sph_2009.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:21 GMT",
+    "modified": "Thu, 01 Aug 2019 16:21:53 GMT",
+    "sha256": "c7287e9f482959dd15bdf4d77934d5558acdeb9057d3c45842c5f5df4fd41251",
+    "size": 188125957,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2009.nc"
+  },
+  "sph_2010.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:21 GMT",
+    "modified": "Thu, 01 Aug 2019 16:22:00 GMT",
+    "sha256": "3571ef70559f62b13e2e937c7f9424ad2650974f53144f9a46a7bda8e91653f7",
+    "size": 189144724,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2010.nc"
+  },
+  "sph_2011.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:24 GMT",
+    "modified": "Thu, 01 Aug 2019 16:22:05 GMT",
+    "sha256": "29374c38398bf748be39ce9edd0ef6c229da3d034abbe339b3412bf6acaa7bb1",
+    "size": 185892815,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2011.nc"
+  },
+  "sph_2012.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:25 GMT",
+    "modified": "Thu, 01 Aug 2019 16:22:10 GMT",
+    "sha256": "c72e5c61ed463167ab7158c0a990457839e1364882891f038eecfab625bc9ad4",
+    "size": 187913230,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2012.nc"
+  },
+  "sph_2013.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:26 GMT",
+    "modified": "Thu, 01 Aug 2019 16:22:15 GMT",
+    "sha256": "bfb7ae76fb1173ac60c17288a3e4544efcae093be0ce9d01dffc78e5da152fd5",
+    "size": 184851295,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2013.nc"
+  },
+  "sph_2014.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:28 GMT",
+    "modified": "Thu, 01 Aug 2019 16:22:20 GMT",
+    "sha256": "21456bd10ffc7bac1e1f37cbe6e8c764a85781b9bf11c6e54bdddfb9d3604033",
+    "size": 183573550,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2014.nc"
+  },
+  "sph_2015.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:29 GMT",
+    "modified": "Thu, 01 Aug 2019 16:22:25 GMT",
+    "sha256": "0bf4220e9dfd600e46cbf4a35408a9942b91e8bad4639247c7a868c0028aee13",
+    "size": 188702089,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2015.nc"
+  },
+  "sph_2016.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:29 GMT",
+    "modified": "Thu, 01 Aug 2019 16:22:30 GMT",
+    "sha256": "22be9169a6e27f54b92b28c5ebdbff144c009d6c6828d8bc222dd8e95ff511b5",
+    "size": 189808298,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2016.nc"
+  },
+  "sph_2017.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:34 GMT",
+    "modified": "Wed, 26 May 2021 19:57:34 GMT",
+    "sha256": "a7ac8b9e7e5c8df617d14f921108bda5ca0854dbad5ad42f8558abefe0b6174c",
+    "size": 187945500,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2017.nc"
+  },
+  "sph_2018.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:35 GMT",
+    "modified": "Wed, 26 May 2021 19:57:37 GMT",
+    "sha256": "189fd85cbe7c5d398cf36690ea2a1baf96dd6a8d56a6cc7c33c1b12786ba0619",
+    "size": 186668600,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2018.nc"
+  },
+  "sph_2019.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:37 GMT",
+    "modified": "Wed, 26 May 2021 19:57:39 GMT",
+    "sha256": "5b3ac0b164e78522329ec5c348a9ef32a12e5af844af7e1dbbf3756cee721f72",
+    "size": 187358690,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2019.nc"
+  },
+  "sph_2020.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:38 GMT",
+    "modified": "Wed, 26 May 2021 19:57:42 GMT",
+    "sha256": "3af22e093a4100d740d91122c780abf75b088b715b29039b220f64b2b0709f21",
+    "size": 187171109,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2020.nc"
+  },
+  "sph_2021.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:39 GMT",
+    "modified": "Thu, 30 Mar 2023 23:24:47 GMT",
+    "sha256": "b771022d2d6fbf66e9e43786e18c47e7bc755dfd93b159ff3d15e8d1cea02951",
+    "size": 187108465,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2021.nc"
+  },
+  "sph_2022.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:41 GMT",
+    "modified": "Thu, 26 Sep 2024 17:19:29 GMT",
+    "sha256": "ddcca3acc8bc6ffa929303df7d6d59b4bef3e7e84ea2ab24059bdb81defa48de",
+    "size": 185033931,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2022.nc"
+  },
+  "sph_2023.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:42 GMT",
+    "modified": "Fri, 27 Sep 2024 22:43:33 GMT",
+    "sha256": "3c7a7ce2af15a741a39566ef01aa65ff4812f93a38c8915153fc3f95e46b14d4",
+    "size": 187761832,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2023.nc"
+  },
+  "sph_2024.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:43 GMT",
+    "modified": "Mon, 03 Mar 2025 22:17:33 GMT",
+    "sha256": "a69dd0bab77562efa0a8ccb48ba3c4a56e708aa38e10002fa63d2ac56a6c66a6",
+    "size": 189718890,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2024.nc"
+  },
+  "sph_2025.nc": {
+    "date": "Fri, 25 Dec 2026 15:06:46 GMT",
+    "modified": "Tue, 03 Mar 2026 21:26:30 GMT",
+    "sha256": "6b709fb187a4ad05eae1746866e62a4ed11d8df0673018e883eaf8e11520b8db",
+    "size": 187991883,
+    "status": 200,
+    "url": "https://www.northwestknowledge.net/metdata/data/sph_2025.nc"
+  }
+}

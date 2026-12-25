@@ -1,0 +1,16 @@
+{
+  "blocks": 42,
+  "compared": 290,
+  "digests": {
+    "blocks.csv": "1efb1bd90cc2aa8cdb1d2727cb41107c050fd6cf92a09843fbcba9ca058e57d2",
+    "decision.json": "4acae919e15d6d24b93c8071b3f32ffd6bfef05aef6650211591b07c928315b3",
+    "fit_reads.json": "2ef9ebc765767a7ec242464b7345fe14d33317f59b42af277378dbf0153a5d34",
+    "matched.parquet": "b7bfa8815c5c0ea99d88c5cc2fb6a7c3c873c0e7b6b41ae8d24667fd837dbd4d",
+    "scores.csv": "bfb90951eea595f8a7994050434f7020bdb431516ce506290e129e79769484f9",
+    "strata.csv": "e1420376d5161da58199ccfdb39e1fed76296769cc23dd8fa80ecd55ca056634",
+    "training.csv": "317755f3fc1c8da4b0b02659a49cf0a77eaff2c39f546d11f31efe8fdcb354ed"
+  },
+  "fit": 298,
+  "read_files": 1490,
+  "rows": 48589
+}

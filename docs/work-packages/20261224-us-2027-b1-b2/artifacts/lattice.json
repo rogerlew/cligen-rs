@@ -1,0 +1,34 @@
+[
+  {
+    "yday": 1,
+    "count": 2727,
+    "matched": 2727,
+    "wet": 351,
+    "missing": 0,
+    "plane_sha256": "9e6090458e0b4aa667335dab52672a9c1dcfb87fc623e485be9c54ee614a4c2f"
+  },
+  {
+    "yday": 91,
+    "count": 2727,
+    "matched": 2727,
+    "wet": 286,
+    "missing": 0,
+    "plane_sha256": "5e51f33fd43b8aa17bf6aa33867f5ddddb88b2897ac38965a48d5488e5424ada"
+  },
+  {
+    "yday": 182,
+    "count": 2727,
+    "matched": 2727,
+    "wet": 537,
+    "missing": 0,
+    "plane_sha256": "7352264347529dbb63476af15930ff9a865344b7687cc986c0c0c7bedad311e5"
+  },
+  {
+    "yday": 274,
+    "count": 2727,
+    "matched": 2727,
+    "wet": 287,
+    "missing": 0,
+    "plane_sha256": "54dbd95219e1fb1c79dfdca170433cccc34e14cd7e77beccbf2a544fc5a14ec0"
+  }
+]

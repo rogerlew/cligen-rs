@@ -1,0 +1,5 @@
+{
+  "fallback": "daymet_vp",
+  "gridmet_sph": 0.25,
+  "prism": 0.75
+}

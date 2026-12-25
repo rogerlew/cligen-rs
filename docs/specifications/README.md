@@ -31,6 +31,12 @@ machinery without an ADR.
 | [SPEC-EXECUTABLE-METADATA](SPEC-EXECUTABLE-METADATA.md) | Capability query and executable sidecars | active (probe v3, sidecars v1–2) |
 | [SPEC-PAR](SPEC-PAR.md) | Station parameter (`.par`) format + typed par model | active |
 | [SPEC-STATION-DOCUMENT](SPEC-STATION-DOCUMENT.md) | Modern fixed-monthly station JSON + shared typed model ([JSON Schema](station-document.schema.json)) | active (rev 1; A4a) |
+| [SPEC-US-2027-EVIDENCE](SPEC-US-2027-EVIDENCE.md) | B1 and B2 station and source audit | research only |
+| [SPEC-US-2027-B3](SPEC-US-2027-B3.md) | B3 reconciliation, provisional flags and immutable identities | research only |
+| [SPEC-US-2027-AGREEMENT](SPEC-US-2027-AGREEMENT.md) | Fixed B3.1 station and monthly agreement grades for the 2027 series | B4 research contract |
+| [SPEC-US-2027-B4](SPEC-US-2027-B4.md) | Provisional private database and static station views | B4 research contract |
+| [SPEC-US-2027-B6](SPEC-US-2027-B6.md) | Scientific notebook, B3.2 and reproducible opt-in release | B5a through B6 |
+| [SPEC-US-2027-B5](SPEC-US-2027-B5.md) | Frozen geographic transfer and paired climate simulations | B5 research only |
 | [SPEC-A8C-ROUTED-DAILY](SPEC-A8C-ROUTED-DAILY.md) | Historical A8c station route, integrated daily precipitation mechanism, fallback, RNG, and pilot boundary | **RETIRED** (rev 1; runtime and accepted schemas removed by A8c1) |
 | [SPEC-A9-RESEARCH-FOUNDATION](SPEC-A9-RESEARCH-FOUNDATION.md) | Research-only successor fit, objective, data-role, RNG, calibration, and confirmation contracts ([fit schema](a9-fit-artifact-v1.schema.json), [objective schema](a9-objective-registry-v1.schema.json), [data-role schema](a9-data-role-manifest-v1.schema.json)) | research-only (rev 1; A9a; no accepted runtime identifier) |
 | [SPEC-A10-CORPUS](SPEC-A10-CORPUS.md) | Research-only normalized corpus, roles, shards, offline transfer manifests, and canonical Daymet calendar profile | research-only (rev 2; A10M1/calendar hardening; no accepted runtime identifier) |
@@ -90,7 +96,8 @@ machinery without an ADR.
 | [SPEC-A5E0-PILOT](SPEC-A5E0-PILOT.md) | Experimental direct annual-state pilot: analytic coefficient fit, isolated generator seam, deterministic extension/faithful RNG partitioning, and sealed campaign evidence ([coefficient schema](a5e0-coefficients-v1.schema.json), [campaign schema](a5e0-campaign-evidence-v1.schema.json)) | retired (rev 1 — exploratory execution held at prospective boundary; not promoted; runtime retired by A5f1, historical specification retained) |
 | [SPEC-STATION-DB](SPEC-STATION-DB.md) | Station collections, hash-pinned manifests, local cache, `cligen stations` (data outside the crate) | active (rev 2; A4a local converter) |
 | [SPEC-OBSERVED-INPUT](SPEC-OBSERVED-INPUT.md) | Observed-series input seam (legacy `.prn` compatibility surface) | active |
-| [SPEC-STOCHASTIC-CALIBRATION](SPEC-STOCHASTIC-CALIBRATION.md) | Offline daily station companion and fit qualification | draft, A4b-STOCH |
+| [SPEC-STOCHASTIC-CALIBRATION](SPEC-STOCHASTIC-CALIBRATION.md) | Offline daily station companion and fit qualification | offline v1, A4b-STOCH development |
+| [SPEC-STOCHASTIC-JOINT](SPEC-STOCHASTIC-JOINT.md) | Conditional empirical weather experiment at New Meadows | offline v1, A4c-STOCH development |
 | [SPEC-STOCHASTIC-PARQUET](SPEC-STOCHASTIC-PARQUET.md) | Continuous generated weather with derived RH in climate v2 | active, A4a-STOCH |
 | [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md) | One mapped observed Parquet file per series, daily RH or VPD extrema and climate Parquet v2 for WEPP Forest ([flow](../observed-weather-flow.md)) | active rev 6, [normalized input](observed-parquet-v1.schema.json) |
 | [SPEC-GENERATOR-CORE](SPEC-GENERATOR-CORE.md) | Generator core: seed/state ownership, faithful-mode shapes | active |

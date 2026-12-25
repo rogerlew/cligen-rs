@@ -1,9 +1,18 @@
 # A4b-STOCH — Calibrate daily weather jointly with precipitation
 
-**SCAFFOLDED · 2026-12-24 · Development only**
+**EXECUTED-COMPLETE · 2026-12-24 · Development only**
+
+[Decision and A4c handoff](artifacts/results.md) ·
+[Reproduction and gates](artifacts/replay.md) ·
+[Companion freeze](artifacts/contract.md)
+
+Six X1 fits passed reconstruction, repeated builds and temporal support
+checks. Preserve three S0 holds for reversed source extrema. The operator
+authorized a separate, explicit day and lag exclusion pass. No source
+values were repaired. Restrict the handoff to documented support.
 
 [Living plan](../../exec-plans/20261224-stochastic-parquet.md) ·
-[Draft study contract](../../specifications/SPEC-STOCHASTIC-CALIBRATION.md) ·
+[Offline study contract](../../specifications/SPEC-STOCHASTIC-CALIBRATION.md) ·
 [Source audit](artifacts/sources.md) · [Pilot design](artifacts/pilot.json)
 
 ## Objective
@@ -34,8 +43,8 @@ producer revision and unfloored derivation before admitting gridMET. A4c owns sa
 
 Ran the [offline checks](artifacts/preflight.py) against committed A3
 synthetic files and station metadata. [Expected receipt](artifacts/synthetic.json).
-Used PyArrow 16.1.0. No observed series have been acquired or qualified. No fitting or
-confirmation access. The pilot sites and windows are design choices
+Used PyArrow 16.1.0. This synthetic control preceded observed access.
+All observed inputs remain development evidence. The pilot sites and windows are design choices
 for this bounded study. Record any change before accessing values.
 
 ## Data calendar and missingness preflight
@@ -76,7 +85,7 @@ cmp "$d/synthetic.json" target/a4b-synthetic.json
    identities and verify access terms. Begin with one New Meadows
    seven-field PRISM sample. Qualify all fields, units, cell and day
    boundary before expanding. Keep gridMET separate.
-2. Freeze normalization fixtures, rejection tests and the draft
+2. Freeze normalization fixtures, rejection tests and the offline
    companion contract. Run the real calendar and missingness preflight.
    Save source and normalized hashes and eligibility by partition.
 3. Fit each development station and product twice from clean outputs.

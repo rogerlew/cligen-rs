@@ -24,9 +24,39 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-research-integration](20261225-research-integration/package.md) | EXECUTED-COMPLETE — Verify the combined station, stochastic, policy and GHCN changes. |
+| [20261225-us-2027-dew-point](20261225-us-2027-dew-point/package.md) | EXECUTED-COMPLETE — Compare dew point with 41 NOAA sites and apply 75% PRISM and 25% gridMET in 2027.b6.7. |
+| [20261225-us-2027-single-source](20261225-us-2027-single-source/package.md) | EXECUTED-COMPLETE — Use full native series, blend dew points and distinguish single-source estimates in 2027.b6.6. |
+| [20261225-us-2027-elevations](20261225-us-2027-elevations/package.md) | EXECUTED-COMPLETE — Recalculate normals and agreement for 79 reviewed stations in 2027.b6.5. |
+| [20261225-us-2027-stationgrid-omissions](20261225-us-2027-stationgrid-omissions/package.md) | EXECUTED-COMPLETE — Hide the 2015 precipitation comparisons for the 643 months newly estimated in 2027.b6.4. |
+| [20261225-us-2027-positive-events](20261225-us-2027-positive-events/package.md) | EXECUTED-COMPLETE — Use positive precipitation events in 643 previously retained months across 208 stations. |
+| [20261224-us-2027-investigations](20261224-us-2027-investigations/package.md) | EXECUTED-COMPLETE — Index the eight investigations and link them from each study. |
+| [20261224-us-2027-map-pan](20261224-us-2027-map-pan/package.md) | EXECUTED-COMPLETE — Pan the station map at its starting zoom and retain keyboard focus indication. |
+| [20261224-us-2027-precip-map](20261224-us-2027-precip-map/package.md) | EXECUTED-COMPLETE — Add annual precipitation beside station agreement using the FSWEPP2 PRISM palette. |
+| [20261224-us-2027-period-fix](20261224-us-2027-period-fix/package.md) | EXECUTED-COMPLETE — Restore the seasonal explorer and exclude the period difference from 1996–2025 grades. |
+| [20261224-us-2027-seasonal](20261224-us-2027-seasonal/package.md) | EXECUTED-COMPLETE — Paired seasonal tabs, historical markers, interactive station series and two-decimal tables. |
+| [20261224-us-2027-station-charts](20261224-us-2027-station-charts/package.md) | EXECUTED-COMPLETE — Private B3.8 monthly source charts and copyable agreement references. |
+| [20261224-us-2027-b310](20261224-us-2027-b310/package.md) | EXECUTED-COMPLETE — B3.8 updated to 1996–2025. Four pinned releases and a regional comparison at 2,397 common stations. |
+| [20261224-us-2027-b38-summary](20261224-us-2027-b38-summary/package.md) | EXECUTED-COMPLETE — Monthly station charts and tables for four normals and all twelve B3.8 parameters in the staged explorer. |
+| [20261224-us-2027-b38-promotion](20261224-us-2027-b38-promotion/package.md) | EXECUTED-COMPLETE — B3.8 opens by default in the explorer. Three snapshots, 2,765 dispositions, 2,673 exports and nine-region comparisons on 2,416 sites. |
+| [20261224-us-2027-b39](20261224-us-2027-b39/package.md) | EXECUTED-COMPLETE — PRISM historical and daily lists flag all 111 withheld candidates. Riesel could support a local comparison. National qualification remains open. |
+| [20261224-us-2027-b38](20261224-us-2027-b38/package.md) | EXECUTED-COMPLETE — Joint correction of wet frequency and persistence passed both development thresholds. Advance to independent testing. Annual precipitation bias remains. |
+| [20261224-us-2027-b37](20261224-us-2027-b37/package.md) | EXECUTED-COMPLETE — PRISM frequency with fixed B3.5 persistence worsened rain after dry days at both thresholds. Retain B3.5. |
+| [20261224-us-2027-b36](20261224-us-2027-b36/package.md) | EXECUTED-COMPLETE — B3.5 promoted for development. Separate monthly depth improved total error but missed the wet-day mean safeguard at ≥1 mm. |
+| [20261224-us-2027-notebook](20261224-us-2027-notebook/package.md) | EXECUTED-COMPLETE — Integrated the observations guide, source weights and five Daymet bands with the four investigations. |
+| [20261224-us-2027-b35](20261224-us-2027-b35/package.md) | EXECUTED-COMPLETE — Excluding gridMET only from P(W/W) improved persistence but missed the 2% gain at ≥1 mm. Retain B3.1. |
+| [20261224-us-2027-b34](20261224-us-2027-b34/package.md) | EXECUTED-COMPLETE — Source comparison found a threshold-dependent Daymet effect on wet-day persistence. Retain B3.1. |
+| [20261224-us-2027-b33](20261224-us-2027-b33/package.md) | EXECUTED-COMPLETE — Monthly precipitation constraint rejected on wet-day errors. B3.1 stays provisional. |
+| [20261224-us-2027-b5a-b6](20261224-us-2027-b5a-b6/package.md) | EXECUTED-HOLD-DEPLOYMENT — Open science notebook, tested Daymet exclusion and verified opt-in snapshots. Main deployment pending. |
+| [20261224-us-2027-b5](20261224-us-2027-b5/package.md) | EXECUTED-COMPLETE — Mixed geographic transfer, paired 30- and 100-year simulations and B6 readiness limits. |
+| [20261224-us-2027-b4](20261224-us-2027-b4/package.md) | EXECUTED-COMPLETE — Private DuckDB, fixed agreement grades and static station explorer. B5 transfer design next. |
+| [20261224-us-2027-b3a-b3b](20261224-us-2027-b3a-b3b/package.md) | EXECUTED-COMPLETE — US station first pass, block tests and provisional grades. Independent calibration remains on hold. |
+| [20261224-us-2027-b1-b2](20261224-us-2027-b1-b2/package.md) | EXECUTED-HOLD-INDEPENDENCE — B1 inventory and B2 harmonization complete. B3 development only. |
 | [20261225-agent-review-policy](20261225-agent-review-policy/package.md) | EXECUTED-COMPLETE — Specify when independent review is required and how to resolve findings. |
 | [20261225-us-2015-elevations](20261225-us-2015-elevations/package.md) | EXECUTED-COMPLETE — Verify 79 US 2015 stations and publish the corrected 2026.07.1 collection. |
-| [20261224-a4b-stochastic-calibration](20261224-a4b-stochastic-calibration/package.md) | SCAFFOLDED — A4b-STOCH offline station calibration with PRISM Daily and gridMET |
+| [20261224-a4d-stochastic-evaluation](20261224-a4d-stochastic-evaluation/package.md) | EXECUTED-HOLD-PROMOTION — A4d-STOCH three-station evaluation, immutable candidate and station gate |
+| [20261224-a4c-stochastic-joint](20261224-a4c-stochastic-joint/package.md) | EXECUTED-COMPLETE — A4c-STOCH New Meadows joint weather development experiment |
+| [20261224-a4b-stochastic-calibration](20261224-a4b-stochastic-calibration/package.md) | EXECUTED-COMPLETE — A4b-STOCH, six X1 development companions and three preserved S0 holds |
 | [20261224-a4a-stochastic-parquet](20261224-a4a-stochastic-parquet/package.md) | EXECUTED-COMPLETE — A4a-STOCH continuous climate v2, generated humidity baseline |
 | [20261224-quality-spatial](20261224-quality-spatial/package.md) | EXECUTED-COMPLETE |
 | [20261224-k10-release](20261224-k10-release/package.md) | SCAFFOLDED |
@@ -37,6 +67,7 @@ Start from [templates/package.md](templates/package.md).
 | [20260709-par-monthlies-port](20260709-par-monthlies-port/package.md) | SCAFFOLDED |
 | [20260710-q1-quality-report](20260710-q1-quality-report/package.md) | EXECUTED-COMPLETE |
 | [20260710-q2-station-db](20260710-q2-station-db/package.md) | EXECUTED-COMPLETE |
+| [20261224-ghcn-headers](20261224-ghcn-headers/package.md) | EXECUTED-COMPLETE — Correct 43 GHCN names and verify the published 2026.12 data by anonymous sync. |
 | [20260710-q3-qc-filter-dissection](20260710-q3-qc-filter-dissection/package.md) | EXECUTED-COMPLETE |
 | [20260710-q4-fast-batch-adjudication](20260710-q4-fast-batch-adjudication/package.md) | EXECUTED-COMPLETE |
 | [20260710-changelog-history-doc](20260710-changelog-history-doc/package.md) | EXECUTED-COMPLETE |

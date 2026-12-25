@@ -1,0 +1,49 @@
+.dew-study .plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.dew-study figure {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 0;
+  padding: 12px 8px;
+  text-align: center;
+  min-width: 0;
+}
+.dew-study svg {
+  display: block;
+  width: 100%;
+  max-width: 390px;
+  margin: 6px auto;
+  font-family: inherit;
+}
+.dew-study figcaption {
+  font-weight: 650;
+}
+.dew-study .sample {
+  margin: 12px 0;
+  color: var(--muted);
+}
+.dew-study .metrics-line {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.dew-study #dew-errors tr:last-child {
+  background: #e3f2ed;
+  font-weight: 650;
+}
+.dew-study summary {
+  font-weight: 650;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.dew-study select {
+  max-width: 100%;
+}
+.dew-study label {
+  display: block;
+  max-width: 100%;
+}

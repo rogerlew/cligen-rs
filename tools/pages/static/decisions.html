@@ -1,0 +1,620 @@
+<main class="wrap notebook" id="main" tabindex="-1">
+  <div class="eyebrow">US 2027 &nbsp; / &nbsp; Open science notebook</div>
+  <h1>Decision log</h1>
+  <p class="lead">
+    Follow the station database from the first inventory to the current
+    experiment. Entries run from oldest to newest. Each links to the evidence
+    available when we made the choice.
+  </p>
+  <div class="notice">
+    <strong>25 December 2026 · Current position</strong>
+    <p>
+      B3.8 now uses 1996–2025 in the <a href="./">station explorer</a>. Compare
+      <a href="regions.html">regional normals</a> or select an earlier snapshot.
+      The collection remains provisional.
+      <a href="#d25">See the latest decision</a>.
+    </p>
+  </div>
+  <p>
+    The first twenty-one decisions were made on 24 December 2026. The first five
+    entries reconstruct the sequence from the linked project records.
+  </p>
+  <article id="d01">
+    <a href="#d01">01 · B1 · Retained</a>
+    <h2>Keep every historical station visible</h2>
+    <p>
+      People need to find stations from earlier projects. We kept all 2,765
+      exact filenames from the 2015 collection, including stations with
+      conflicting locations. A warning stays attached to the station. An
+      unresolved location prevents an updated file.
+    </p>
+    <a href="@REPO@/20261224-us-2027-b1-b2/artifacts/results.md"
+      >Location and terrain audit</a
+    >
+  </article>
+  <article id="d02">
+    <a href="#d02">02 · B2 · Retained</a>
+    <h2>Compare the same days across sources</h2>
+    <p>
+      We chose 1991–2020 for the new estimates. A complete row of dates can
+      still hide missing weather. We require complete months in each source
+      before matching dates, keep February 29 and skip days absent from a
+      contributing grid. We never join a wet spell across a missing day.
+    </p>
+    <p>
+      All 111 reserved station identifiers also appear in PRISM normal inputs.
+      Independent uncertainty calibration remains on hold.
+    </p>
+    <a href="@REPO@/20261224-us-2027-b1-b2/artifacts/sources.md"
+      >Input records and dependencies</a
+    >
+  </article>
+  <article id="d03">
+    <a href="#d03">03 · B3a → B3.1 · Provisional reference</a>
+    <h2>Account for shared information</h2>
+    <p>
+      PRISM supplies spatial information to gridMET. We gave that pair half the
+      starting precipitation weight and Daymet the other half. Tiny amounts
+      affected gridMET wet-day counts. Shifting the pair’s split from 1:1 to 3:1
+      in favor of PRISM improved average development errors. It also made 1,156
+      monthly screening flags worse. We kept both passes.
+    </p>
+    <a href="./#changes">Compare the two passes</a> ·
+    <a href="@REPO@/20261224-us-2027-b3a-b3b/artifacts/results.md"
+      >Development tests</a
+    >
+  </article>
+  <article id="d04">
+    <a href="#d04">04 · B4 · Retained</a>
+    <h2>Keep the grading scale fixed</h2>
+    <p>
+      We froze the station and monthly grade boundaries against B3.1. A C
+      describes a typical discrepancy in that reference. A closer match between
+      products can improve a grade even when the estimate gets worse.
+    </p>
+    <a href="./#guide">How grades work</a> ·
+    <a href="@REPO@/20261224-us-2027-b4/artifacts/results.md">Archive checks</a>
+  </article>
+  <article id="d05">
+    <a href="#d05">05 · B5 · Safeguard failed</a>
+    <h2>Keep the first correction provisional</h2>
+    <p>
+      B3.1 lowered average error in all five contributing evaluation regions.
+      Errors in wet-day skew, a measure of how strongly unusually heavy days
+      shape the distribution, grew too much. Both versions gave Daymet the same
+      starting share. This test could not isolate Daymet’s effect.
+    </p>
+    <a href="@REPO@/20261224-us-2027-b5/artifacts/transfer.md"
+      >Geographic comparison</a
+    >
+    ·
+    <a href="@REPO@/20261224-us-2027-b5/artifacts/results.md"
+      >Generator tests</a
+    >
+  </article>
+  <article id="d06">
+    <a href="#d06">06 · B5a · Investigated</a>
+    <h2>Test whether Daymet should contribute to wet-day estimates</h2>
+    <p>
+      Readers noticed large gaps in the explorer. We compared all three grids
+      and reviewed the literature. That gave us a reason to test an exclusion.
+      Shared inputs and differences in terrain made it difficult to tell which
+      grid was closer to an individual gauge.
+    </p>
+    <a href="daymet.html">Inspect the distribution, map and sources</a>
+  </article>
+  <article id="d07">
+    <a href="#d07">07 · B5b · Implemented for comparison only</a>
+    <h2>Excluding Daymet gave different answers at different thresholds</h2>
+    <p>
+      B3.2 removes Daymet from wet-day mean, standard deviation, skew and the
+      probabilities of rain after wet and dry days. It keeps the PRISM and
+      gridMET split at 3:1 where both are available. Other weather estimates
+      stay unchanged.
+    </p>
+    <p>
+      We compared both versions against the same observations on the same dates.
+      Each of 42 geographic blocks counted equally. Of 298 development stations,
+      249 contributed at the primary threshold and 248 at the higher one. We did
+      not reuse the B5 evaluation stations.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Results by threshold"
+      tabindex="0"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th>Wet day</th>
+            <th>Station-months</th>
+            <th>Blocks improved</th>
+            <th>Change in average scaled error</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Above 0 mm</th>
+            <td>2,581</td>
+            <td>10 of 42</td>
+            <td>15.6% worse</td>
+          </tr>
+          <tr>
+            <th>At least 1 mm</th>
+            <td>2,535</td>
+            <td>34 of 42</td>
+            <td>12.0% better</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      We required improvement at both thresholds and limited how much each
+      measure could get worse. Even at 1 mm, errors increased beyond the limits
+      for wet-day mean, skew and rain after a dry day. B3.2 failed both tests.
+      It remains available as an experiment.
+    </p>
+    <h2>Daily totals improved while wet-day amounts got worse</h2>
+    <p>
+      These are average absolute errors with each geographic block weighted
+      equally. The arrows go from B3.1 to B3.2. Lower values are better. For the
+      combined score above we divided each error by its fixed scale so that all
+      seven measures contribute.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Average errors on common dates"
+      tabindex="0"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th>Measure</th>
+            <th>Above 0 mm</th>
+            <th>At least 1 mm</th>
+          </tr>
+        </thead>
+        <tbody>
+          @ERRORS@
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Across the catalog, 1,393 station grades rose and 20 fell. The set of
+      contributing grids changed for 153,850 monthly estimates. We gained 925
+      estimates and lost 3,060. Historical values now fill 6,141 slots instead
+      of 4,006. See why
+      <a href="daymet.html#interpretation">agreement can be misleading</a>.
+    </p>
+    <a href="./#experiment">Compare the stations</a> ·
+    <a href="errors.json">Errors by field</a> ·
+    <a href="comparison.json">Monthly changes</a> ·
+    <a href="@REPO@/20261224-us-2027-b5a-b6/artifacts/results.md"
+      >Methods and limitations</a
+    >
+  </article>
+  <article id="d08">
+    <a href="#d08">08 · B6 · Opt-in snapshots</a>
+    <h2>Keep old projects reproducible</h2>
+    <p>
+      Each snapshot identifies its station files, catalog and calculation
+      method. The project record also pins the executable, inputs and random
+      sequence. Choosing an upgrade creates a separate record. The original link
+      still opens the version used for the project.
+    </p>
+    <a href="releases.html">Versions and replay</a>
+  </article>
+  <article id="d09">
+    <a href="#d09">09 · B3.3 · Development test failed</a>
+    <h2>Keep monthly totals and wet-day amounts under separate checks</h2>
+    <p>
+      The direct split took rain frequency from the original blend and amounts
+      from the blend without Daymet. At the primary threshold that increased
+      combined error by 8.09%. We then kept the original transitions and
+      calculated the wet-day mean needed to reach the monthly precipitation
+      target.
+    </p>
+    <p>
+      Average error fell 5.44% above zero and 4.22% at 1 mm. But the largest
+      wet-day mean errors grew too much at the primary threshold. At 1 mm,
+      errors in mean and skew exceeded the limits. Neither the full constraint
+      nor changing the mean alone passed. Both earlier snapshots stay unchanged.
+    </p>
+    <a href="balance.html">Explore the B3.3 results by threshold and field</a>
+  </article>
+  <article id="d10">
+    <a href="#d10">10 · B3.4 · Source comparison</a>
+    <h2>Keep Daymet in the provisional rain probabilities</h2>
+    <p>
+      We tested how often rain continued after a wet day. When any rain counted,
+      excluding Daymet increased error in 39 of 42 geographic blocks. At 1 mm,
+      excluding it reduced error in 39 blocks. Daymet’s contribution was
+      disproportionately large only at the higher threshold.
+    </p>
+    <p>
+      Leaving gridMET out improved the average estimate of rain continuing at
+      both thresholds. Above zero it also worsened the estimate of rain starting
+      after a dry day. Neither station snapshot changes. The comparison used
+      development gauges and did not test wet-day amounts.
+    </p>
+    <a href="persistence.html">Compare the three grids on the same dates</a>
+  </article>
+  <article id="d11">
+    <a href="#d11">11 · B3.5 · Development test failed</a>
+    <h2>Keep the original rule for rain after a wet day</h2>
+    <p>
+      We removed gridMET only from the chance of rain continuing. The seven
+      measures together improved by 4.88% when any rain counted and 1.92% when a
+      wet day required at least 1 mm. Every field stayed within its error
+      limits. We required at least 2% improvement at both thresholds, so the
+      change did not qualify.
+    </p>
+    <p>
+      Annual precipitation estimates moved closer to the gauges in the
+      development sample. These are expected values at sites with twelve monthly
+      estimates. No independent observations were used. Both releases remain
+      unchanged.
+    </p>
+    <a href="continuation.html"
+      >Inspect the field errors and annual estimates</a
+    >
+  </article>
+  <article id="d12">
+    <a href="#d12">12 · B3.5 · Operator decision</a>
+    <h2>Adopt B3.5 for further development</h2>
+    <p>
+      The operator promoted B3.5 after reviewing the results in decision 11. Its
+      improvement at 1 mm was 1.916%, below our 2% minimum. The original test
+      result stands. The operator’s decision changes which model we build on and
+      supersedes decision 11 for development.
+    </p>
+    <p>
+      B3.5 uses PRISM and Daymet for rain after a wet day. Rain after a dry day
+      and all three wet-day amount statistics still use the B3.1 blend. B3.1
+      remains the reference for station grades. Neither release changes.
+    </p>
+    <a href="continuation.html">Review the B3.5 test</a>
+  </article>
+  <article id="d13">
+    <a href="#d13">13 · B3.6 · Development test failed</a>
+    <h2>Keep B3.5 while we investigate excess wet days</h2>
+    <p>
+      We divided monthly precipitation from PRISM and gridMET by the wet days
+      expected under B3.5. Monthly total error fell by about 30% above zero and
+      34% at 1 mm. At the higher threshold, however, the error in mean rain per
+      wet day rose by about 15%. That exceeded the 5% limit. The combined gain
+      of 1.12% also fell short of 2%.
+    </p>
+    <p>
+      Estimating standard deviation and skew without Daymet did not fix the
+      wet-day mean. The annual estimates also show why we report both absolute
+      error and bias. Above zero the estimates came closer to the gauges on
+      average in absolute terms, but the average overestimate grew slightly.
+    </p>
+    <a href="monthly.html"
+      >Compare monthly amounts, wet days and gauge measurements</a
+    >
+  </article>
+  <article id="d14">
+    <a href="#d14">14 · B3.7 · Development test failed</a>
+    <h2>Keep wet-day frequency and wet-spell persistence under joint review</h2>
+    <p>
+      We used PRISM to estimate the number of wet days while keeping B3.5’s
+      chance of rain continuing and B3.6’s monthly total. At 1 mm the combined
+      error fell 7.33%, but the error in rain after a dry day grew 29.15%. Above
+      zero the combined error rose 2.61%.
+    </p>
+    <p>
+      When wet spells last too long, matching a lower wet-day count means
+      starting fewer spells. The two probabilities need to work together. Keep
+      B3.5 for development and preserve the released versions.
+    </p>
+    <a href="frequency.html">Try changing wet-day counts and persistence</a>
+  </article>
+  <article id="d15">
+    <a href="#d15">15 · B3.8 · Passed development tests</a>
+    <h2>Advance B3.8 to independent testing</h2>
+    <p>
+      We adjusted how often wet spells start and how long they last while
+      keeping the monthly precipitation target from B3.6. Compared with B3.5,
+      combined error fell 5.80% when all precipitation counted and 28.05% when
+      wet days required at least 1 mm. Both results survived station-file
+      rounding.
+    </p>
+    <p>
+      When all precipitation counted, the largest wet-day mean errors grew and
+      annual precipitation was still too high on average. We have used the same
+      development stations in earlier studies. Keep B3.5 as the baseline until
+      we can test B3.8 independently.
+    </p>
+    <a href="joint.html"
+      >Compare wet-day counts, spell length and precipitation</a
+    >
+  </article>
+  <article id="d16">
+    <a href="#d16">16 · B3.9 · Independent testing still open</a>
+    <h2>Keep the 111 withheld stations out of independent scoring</h2>
+    <p>
+      We matched 103 stations to sampled daily PRISM input lists. The other
+      eight appeared in lists for the older climate averages used during the
+      study period. We cannot rule out shared inputs for any of the 111.
+    </p>
+    <p>
+      We identified 15 promising gauges at Riesel, Texas. They fall in one
+      region already used for development. Resolve their station histories and
+      data sources before any local test. The national comparison still needs
+      independent gauges across at least ten regions.
+    </p>
+    <a href="independence.html"
+      >Check the station lists and compare Riesel locations</a
+    >
+  </article>
+  <article id="d17">
+    <a href="#d17">17 · B3.8 · Promoted for provisional use</a>
+    <h2>Open the explorer on B3.8 and compare regional normals</h2>
+    <p>
+      We chose B3.8 after it passed the
+      <a href="joint.html">development comparison</a>. We accept that the grids
+      share observations. The evidence supports provisional use while
+      independent validation remains open. We give regional differences more
+      attention when PRISM and the other grids disagree.
+    </p>
+    <p>
+      The 2027.b6.2 snapshot uses all 42 development blocks to estimate how
+      often wet spells start and continue. We use PRISM and gridMET for
+      precipitation totals. Across 2,416 matched stations, B3.8 and B3.2 average
+      about 897 mm per year, but B3.8 spreads that rain over 104 days instead of
+      117.
+    </p>
+    <p>
+      Of 2,765 records, 2,673 have station files. We retained historical
+      precipitation values for 1,318 station-months and excluded 92 unresolved
+      stations from downloads. Earlier versions and the generator defaults are
+      unchanged.
+    </p>
+    <a href="regions.html">Compare regional normals</a> ·
+    <a href="releases.html">Versions and replay</a>
+  </article>
+  <article id="d18">
+    <a href="#d18">18 · Updated 30-year normals</a>
+    <h2>Move the window forward five years</h2>
+    <p>
+      We want the 2027 collection to represent current conditions. The new
+      snapshot covers 1996–2025, the latest 30 complete years for this release.
+      We replaced 1991–1995 with 2021–2025 and recalculated the monthly station
+      parameters. The
+      <a
+        href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals"
+        >NOAA 1991–2020 standard period</a
+      >
+      remains our comparison baseline.
+    </p>
+    <p>
+      We kept B3.8’s weights and wet-day corrections fixed. We did not fit them
+      again or use withheld observations. The new grades omit local fit errors.
+      Grade changes can reflect different evidence. The two windows overlap for
+      25 years, so their difference alone cannot establish a trend.
+    </p>
+    <p>
+      We kept the
+      <a href="https://daac.ornl.gov/DAYMET/guides/Daymet_Daily_V4.html"
+        >Daymet calendar</a
+      >
+      and excluded dates gridMET marked as nonpermanent for precipitation and
+      temperature in late 2020 and 2022. This leaves at most 28 complete
+      Novembers and Decembers for measures that use those inputs. At 15
+      locations in North Carolina and Virginia, Daymet could not supply 2025
+      solar radiation. We used the available solar years and kept precipitation
+      and temperature separate. Each estimate needs at least 24 complete years
+      for that month. Otherwise we retain historical values.
+    </p>
+    <a href="regions.html">Compare both windows</a> ·
+    <a href="releases.html#downloads">Download version 2027.b6.3</a>
+  </article>
+  <article id="d19">
+    <a href="#d19">19 · Test a coverage map</a>
+    <p>
+      The original grade could penalize a warming climate. We tried showing
+      coverage on the map and grid ranges on the station page. That gave 2,409
+      stations the same color.
+    </p>
+  </article>
+  <article id="d20">
+    <a href="#d20">20 · Try A–D grid ranges</a>
+    <p>
+      We tested four grades for grid ranges and a new station score based on the
+      share of A and B months. We retired both trial displays and restored the
+      earlier explorer.
+    </p>
+  </article>
+  <article id="d21">
+    <a href="#d21"
+      >21 · Stop penalizing climate shifts in the updated normals</a
+    >
+    <p>
+      At
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.3&amp;station=az027716.par"
+        >Seligman, Arizona</a
+      >, the grids differ by 0.37 °C for October highs. The second half of the
+      record was 1.13 °C warmer than the first. That difference alone caused an
+      F.
+    </p>
+    <p>
+      For 1996–2025 we removed the difference between halves from the score.
+      Seligman’s October high now gets a B. The estimate remains 23.21 °C. We
+      kept the grade boundaries, station warning rules and downloads. Earlier
+      periods retain their published grades.
+      <a href="./#guide">Read the grading method</a>.
+    </p>
+  </article>
+  <article id="d22">
+    <a href="#d22">22 · 25 December 2026 · Use sparse wet days</a>
+    <h2>Keep dry months in the current climate estimate</h2>
+    <p>
+      We required 30 wet days and 30 examples of each preceding-day condition in
+      every grid. When one grid fell short, we used the 2015 precipitation
+      parameters for that month. At
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.4&amp;station=ca048351.par"
+        >Sonoma, California</a
+      >, that gave July 24.07 mm of rain. Across 30 Julys PRISM recorded two wet
+      days, gridMET four and Daymet one.
+    </p>
+    <p>
+      Version 2027.b6.4 includes every positive amount on the matched days.
+      Sonoma now averages 0.13 mm in July. At
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.4&amp;station=ca049035.par"
+        >Trona</a
+      >, July fell from 19.01 to 2.64 mm. These two changes were the largest.
+      Across 643 revised months at 208 stations the median absolute change was
+      1.07 mm. Across all 2,673 exported stations the annual average fell by
+      0.30 mm.
+    </p>
+    <p>
+      We kept the 24-year coverage check. Three otherwise eligible months had no
+      wet days in any grid and keep their historical parameters. A few events
+      provide little evidence about extreme storms.
+      <a href="releases.html#sparse">Read how we handle sparse months</a>
+      or <a href="./#archive">open the previous version</a>.
+    </p>
+  </article>
+  <article id="d23">
+    <a href="#d23">23 · 25 December 2026 · Station locations</a>
+    <h2>Check station heights and coordinates against NOAA</h2>
+    <p>
+      All 79 stations with a large elevation discrepancy and a resolved identity
+      had an F. In steep terrain, rounding a coordinate can move the point to
+      another slope. A gauge can also move during its lifetime.
+    </p>
+    <p>
+      For 2027.b6.5 we used NOAA’s station inventory. We updated 68 elevations
+      and 65 coordinate pairs. We sampled the grids again at the new locations
+      and recalculated all 79 stations with the same grading rules.
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.4&amp;station=mn216276.par"
+        >Ottertail, Minnesota</a
+      >
+      moved from F to
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.5&amp;station=mn216276.par"
+        >A</a
+      >.
+    </p>
+    <p>
+      The revised grades are 16 A, 14 B, 15 C, 9 D and 25 F. At 20 sites the
+      terrain at the stored coordinates still differs from the station height by
+      at least 100 m. At the other five, enough monthly estimates disagree to
+      give the station an F.
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.5&amp;station=az021001.par"
+        >Bright Angel, Arizona</a
+      >
+      is one example.
+    </p>
+    <p>
+      An offset warning can remain when a historical gauge position was at least
+      1 km away. That warning alone does not lower the station grade.
+      <a
+        href="https://github.com/rogerlew/cligen-rs/blob/57a9216/docs/work-packages/20261225-us-2015-elevations/artifacts/offset-review.csv"
+        >Review the coordinates and elevations</a
+      >
+      or <a href="./#prior">browse the previous release</a>.
+    </p>
+  </article>
+  <article id="d24">
+    <a href="#d24">24 · 25 December 2026 · Full weather records</a>
+    <h2>Use available grids and mark single-source estimates with S</h2>
+    <p>
+      Previously we required all three grids for precipitation. That excluded
+      every month at 55 stations with usable weather data. In 2027.b6.6 each
+      grid contributes its own complete months from 1996–2025. One grid’s
+      missing date no longer removes another’s reading. We include available
+      early and provisional gridMET dates. We keep 29 years of Daymet solar data
+      at 15 locations where 2025 was missing.
+    </p>
+    <p>
+      The 51 resolved stations with only Daymet all showed A in 2027.b6.5. At
+      <a
+        href="stations/?collection=us-2027&amp;version=2027.b6.6&amp;station=ak500352.par"
+        >Annette, Alaska</a
+      >
+      and the other 50, S means we have an estimate from a single source. Only
+      measures and months with at least two comparable sources enter either
+      count in the station warning rate. U is reserved for unresolved identity
+      or location.
+    </p>
+    <h3>Why grades changed</h3>
+    <p>
+      Earlier snapshots gave PRISM alone a dew-point spread of zero. When we
+      compared products, 31,362 of 31,452 previously graded dew-point months
+      received a lower grade. Their average spread was 2.05 °C. A lower grade
+      here tells us that the products differ. It does not show that the climate
+      changed or that the estimate got worse.
+    </p>
+    <p>
+      For rain after rain, earlier grades included gridMET even when the
+      estimate used only PRISM and Daymet. We now compare the grids used in that
+      estimate. We still show gridMET in the chart and use it when neither other
+      grid has a wet predecessor. Across all measures, 244 stations moved to a
+      better grade and 491 to a worse grade. The cutoffs stayed fixed.
+    </p>
+    <h3>How we estimated dew point</h3>
+    <p>
+      We use PRISM’s daily mean directly. We convert
+      <a href="https://daymet.ornl.gov/overview">Daymet vapor pressure</a> and
+      <a href="https://www.climatologylab.org/gridmet.html"
+        >gridMET specific humidity</a
+      >
+      to daily dew point before averaging. For gridMET we estimate pressure at
+      the grid elevation. All three estimates use 30 years of data wherever
+      available. Where all three overlap, the weights are 25% PRISM, 25% gridMET
+      and 50% Daymet.
+    </p>
+    <p>
+      At 41 development stations, 492 monthly averages could be compared with
+      NOAA measurements on matching days. The mean absolute difference was 0.21
+      °C for PRISM, 0.66 °C for gridMET specific humidity and 1.67 °C for
+      Daymet. The blend differed by 0.93 °C. We chose specific humidity over
+      <a href="https://www.fao.org/4/X0490E/x0490e07.htm"
+        >relative humidity and temperature extremes</a
+      >, which differed by 1.53 °C.
+    </p>
+    <p>
+      In California and Nevada, Daymet averaged 5.24 °C below PRISM in summer.
+      The sources can share input stations. This comparison cannot establish
+      independent accuracy or tell us how well Daymet works where it is the only
+      source.
+      <a
+        href="https://github.com/rogerlew/cligen-rs/blob/b9c36cc/docs/work-packages/20261225-us-2027-single-source/artifacts/dew.md"
+        >Review the methods and regional evidence</a
+      >.
+    </p>
+  </article>
+  <article id="d25">
+    <a href="#d25">25 · 25 December 2026 · Adopted in 2027.b6.7</a>
+    <h2>Use PRISM and gridMET for dew point where available</h2>
+    <p>
+      Daymet estimated much lower summer dew points in California and Nevada. At
+      41 development stations, replacing the three-grid blend with 75% PRISM and
+      25% gridMET cut the mean absolute error from 0.93 °C to 0.24 °C. PRISM
+      alone had a lower mean absolute error of 0.21 °C. We chose the blend for
+      its small average bias and lower root mean square error.
+    </p>
+    <p>
+      Use either selected grid alone where necessary. Daymet remains the only
+      source at 51 stations. We keep its line for comparison everywhere it is
+      available. Only grids used in the estimate count toward agreement. This
+      change raised 825 station grades because the contributing grids agree more
+      closely. A higher grade alone cannot establish greater accuracy.
+    </p>
+    <p>
+      This replaces the dew-point choice in <a href="#d24">decision 24</a>. No
+      other parameter changed.
+      <a href="dewpoint.html">See the scatter plots and NOAA comparison</a>.
+    </p>
+  </article>
+</main>

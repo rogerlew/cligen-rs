@@ -1,0 +1,16 @@
+{
+  "weights": [
+    [[true,true,true], [0.25,0.25,0.5]],
+    [[true,false,true], [0.5,0,0.5]],
+    [[false,false,true], [0,0,1]]
+  ],
+  "rain": {
+    "depth": [0,0.5,2,0,0,3,0,4],
+    "positive": [4,3,4,1,3],
+    "mm1": [3,2,5,0,3]
+  },
+  "unit_inputs": [1,32,9,100],
+  "unit_outputs": [25.4,0,5,4.184],
+  "grade": {"exact_A": 0.5, "exact_B": 1, "exact_C": 2, "D": 2.01},
+  "withhold": ["calibration","evaluation","outside","quarantine","buffer"]
+}

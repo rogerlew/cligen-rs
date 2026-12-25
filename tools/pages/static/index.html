@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <base href="@BASE@" />
+    <title>Station explorer · CLIGEN</title>
+    <link rel="stylesheet" href="atlas.css" />
+    <link rel="icon" href="data:," />
+    <script defer src="map.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body data-catalog="@CATALOG@">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="./" aria-label="CLIGEN station explorer home">
+          <svg aria-hidden="true" viewBox="0 0 44 40" width="42" height="40">
+            <circle cx="29" cy="12" r="9" fill="#ffcd75" />
+            <path fill="#103839" d="M1 28L14 10L27 28L34 18L43 30V40H1Z" />
+            <path
+              d="M2 26L14 10L26 26L33 17L42 27M2 31Q11 27 21 31T42 31M2 36Q11 32 21 36T42 36"
+              fill="none"
+              stroke="#8fe5cf"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          CLIGEN</a
+        >
+        <nav aria-label="Primary">
+          <a href="./" id="explore">Stations</a
+          ><a href="regions.html">Regions</a
+          ><a href="./#changes" id="compare">Changes</a
+          ><a href="investigations.html">Investigations</a
+          ><a href="decisions.html">Decision log</a
+          ><a href="releases.html">Versions</a
+          ><a href="./#guide" id="guide">Methods</a>
+        </nav>
+        <span class="edition">US 2027 <b>Provisional</b></span>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <p role="status">Opening station index…</p>
+    </main>
+    <footer class="wrap">
+      <span
+        >CLIGEN &nbsp; / &nbsp; US 2027 &nbsp; · &nbsp; <span id="mode"></span
+      ></span>
+      <span>Agreement v1</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "graded": 380841,
+  "historical": 4071,
+  "unresolved": 13248,
+  "grades": {
+    "A": 1024,
+    "C": 755,
+    "B": 659,
+    "D": 135,
+    "F": 99,
+    "U": 92,
+    "E": 1
+  },
+  "changes_vs_b38": {
+    "promoted": 1872,
+    "unchanged": 792,
+    "retained": 93,
+    "demoted": 8
+  },
+  "instances": {
+    "26": 8,
+    "27": 84,
+    "28": 47062,
+    "29": 680,
+    "30": 333007
+  },
+  "without_comparison": 37
+}

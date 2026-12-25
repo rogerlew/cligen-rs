@@ -1,0 +1,181 @@
+<main
+  class="wrap notebook balance frequency"
+  id="main"
+  tabindex="-1"
+  data-report="frequency.json"
+  data-reference="B3.5"
+  data-candidate="B3.7"
+>
+  @STUDY_LINKS@
+  <div class="eyebrow">Investigation 06 · 24 December 2026</div>
+  <h1>How often should a wet spell start?</h1>
+  <p class="lead">
+    We tried using PRISM to decide how many days were wet while keeping B3.5’s
+    chance of rain continuing. At the 1 mm threshold the wet-day count improved.
+    But the model became less accurate at predicting rain after a dry day under
+    both definitions of rain.
+  </p>
+  <p>
+    <a href="monthly.html">05 · Monthly totals and wet days</a> &nbsp; / &nbsp;
+    <a href="decisions.html#d14">Decision 14 · Keep B3.5</a> &nbsp; / &nbsp;
+    <a href="joint.html">07 · Adjust both probabilities</a>
+  </p>
+  <section class="panel padded" aria-labelledby="try">
+    <h2 id="try">Try a 30-day month with 72 mm of rain</h2>
+    <p>
+      Keep the number of wet days fixed and increase the chance of another wet
+      day. The rain now falls in longer spells, so fewer new spells can start.
+    </p>
+    <div class="controls">
+      <label for="wet-days"
+        >Expected wet days <b id="n">6</b>
+        <input type="range" min="1" max="29" value="6" id="wet-days"
+      /></label>
+      <label for="persist"
+        >Rain after a wet day <b id="w">60%</b>
+        <input type="range" min="0" max="95" step="5" value="60" id="persist"
+      /></label>
+    </div>
+    <output for="wet-days persist" class="notice" id="worked"></output>
+    <p class="minor">
+      This example treats the month as repeating. To keep the wet-day count
+      steady, the expected number of wet spells starting must equal the number
+      ending. The sliders have no effect on the study below.
+    </p>
+  </section>
+  <article>
+    <h2>What changed in B3.7?</h2>
+    <p>
+      We kept the monthly target from B3.6, with 75% from PRISM and 25% from
+      gridMET. We divided it by the number of wet days estimated from PRISM. Of
+      the three individual grids, PRISM had the smallest average error in
+      wet-day frequency at both thresholds. It ranked first every time we left
+      out one of the 42 geographic blocks. Above zero the B3.5 blend still
+      outperformed PRISM alone.
+    </p>
+    <p>
+      We kept the chance of rain continuing from B3.5. We then calculated the
+      chance of rain after a dry day needed to reach the target wet-day count.
+      All 5,116 station-month comparisons gave valid probabilities.
+    </p>
+  </article>
+  <section class="panel padded" aria-labelledby="test-title">
+    <h2 id="test-title">Compare the development results</h2>
+    <div class="controls">
+      <label
+        >Count a wet day<select id="threshold">
+          <option value="positive">Above 0 mm</option>
+          <option value="mm1">At least 1 mm</option>
+        </select></label
+      >
+      <label
+        >Precision<select id="basis">
+          <option value="implied">Before rounding</option>
+          <option value="readback">Station-file rounding</option>
+        </select></label
+      >
+      <label
+        >Error measure<select id="stat">
+          <option value="mae">Mean absolute error</option>
+          <option value="p95">95th percentile of absolute error</option>
+        </select></label
+      >
+    </div>
+    <p class="minor" id="sample"></p>
+    <h3>Average month</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Source</th>
+          <th scope="col">Total (mm)</th>
+          <th scope="col">Wet days</th>
+          <th scope="col">mm per wet day</th>
+        </tr>
+      </thead>
+      <tbody id="averages"></tbody>
+    </table>
+    <p class="minor">
+      We divide each station’s total by its wet-day count before averaging. The
+      last two models use the same monthly depth target.
+    </p>
+    <h3>Errors compared with B3.5</h3>
+    <div class="notice" role="status" id="verdict">Loading results…</div>
+    <p id="legend"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Errors by field">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col">B3.5</th>
+            <th scope="col" id="version">B3.7</th>
+            <th scope="col">Change in error</th>
+          </tr>
+        </thead>
+        <tbody id="fields"></tbody>
+      </table>
+    </div>
+    <p class="minor">
+      Probabilities are fractions. A difference of 0.01 is one percentage point.
+      Skew has no units.
+    </p>
+    <h3>Expected annual precipitation</h3>
+    <p id="annual-note"></p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Per year</th>
+          <th scope="col">Gauges</th>
+          <th scope="col">B3.5</th>
+          <th scope="col">B3.7</th>
+        </tr>
+      </thead>
+      <tbody id="annual"></tbody>
+    </table>
+    <p id="annual-change"></p>
+    <p class="minor">
+      The annual table carries wet-day probabilities across month boundaries. It
+      includes only sites with twelve monthly estimates.
+    </p>
+  </section>
+  <article>
+    <h2>Why did rain after dry days get worse?</h2>
+    <p>
+      At 1 mm, B3.5 estimates 7.33 wet days per month and gauges record 6.57.
+      PRISM moved the estimate closer, to 7.03. Error in the mean amount per wet
+      day also fell 12% relative to B3.5. But the model still overestimated how
+      often rain continued. With fewer wet days to distribute, the calculation
+      made new wet spells too infrequent on average.
+    </p>
+    <p>
+      After scoring, we tried the gauge wet-day count in the equation to
+      understand the error. With B3.5 persistence, the average absolute error in
+      rain after a dry day was 1.96 percentage points at 1 mm. Using gauge
+      measurements for both inputs brought it down to 0.14 points. This check
+      uses the answers from gauges and cannot serve as a model for new sites.
+    </p>
+    <h2>Why we kept B3.5</h2>
+    <p>
+      Above zero, the PRISM count was higher than the original estimate and took
+      us farther from the gauges. Combined error grew 2.61%. At 1 mm the
+      combined error fell 7.33%, but the error in rain after a dry day grew
+      29.15%, well above the 5% limit. Station formatting did not change either
+      decision.
+    </p>
+    <p>
+      We used matched dates in 1991–2020, averaged errors within each geographic
+      block and gave every block the same weight. The two thresholds use
+      slightly different samples. The annual comparison is an expectation for
+      development stations. The grids may share gauge inputs, and we have used
+      these records in earlier experiments. Independent accuracy remains
+      unknown.
+    </p>
+    <p>
+      <a href="observations.html">Observation and scoring methods</a> ·
+      <a href="frequency.json" download>Study data</a> ·
+      <a href="onset.json" download>Diagnostic data</a> ·
+      <a href="@B37@/design.md">Frozen design</a> ·
+      <a href="@B37@/results.md">Full results</a> ·
+      <a href="@B37@/replay.md">Reproduce the study</a>
+    </p>
+  </article>
+</main>

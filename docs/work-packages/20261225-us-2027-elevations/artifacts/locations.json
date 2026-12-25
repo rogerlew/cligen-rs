@@ -1,0 +1,4068 @@
+{
+  "al017304.par": {
+    "elevation": 615,
+    "grids": {
+      "daymet": {
+        "cell": "tile11207/r5713c5787",
+        "height": 191.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r354c929",
+        "height": 223.84,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1832c4676",
+        "height": 191,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 34.67,
+    "location": "shift|offset",
+    "longitude": -86.05,
+    "ned_center_m": 186.6874237060547,
+    "ned_col": 338225,
+    "ned_max_m": 195.25357055664062,
+    "ned_min_m": 184.0281219482422,
+    "ned_pixels": 1296,
+    "ned_relief_m": 11.225448608398438,
+    "ned_row": 177593,
+    "ned_sha256": "3d5bdaabf12f78c141b58e0659ceb0dc4817b1635b8503433117f53bd231e4d2",
+    "outside_range": false,
+    "par": "al017304.par",
+    "par_sha256": "8dbeee968fbaf5a8e9cddb9db8f1f4825ac35cc4938d58445338d45000b4ef74",
+    "reported_m": 187.452,
+    "reported_minus_ned_m": 0.7645762939453107
+  },
+  "al018469.par": {
+    "elevation": 1121,
+    "grids": {
+      "daymet": {
+        "cell": "tile11208/r5717c5827",
+        "height": 323.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r356c940",
+        "height": 405.88,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1844c4729",
+        "height": 345,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 34.57,
+    "location": "candidate",
+    "longitude": -85.61,
+    "ned_center_m": 316.66845703125,
+    "ned_col": 339809,
+    "ned_max_m": 390.71337890625,
+    "ned_min_m": 305.9432678222656,
+    "ned_pixels": 1296,
+    "ned_relief_m": 84.77011108398438,
+    "ned_row": 177953,
+    "ned_sha256": "c91692c1a052770fa086771b0733ca22daa624d6da92d37f2ea583ef9e8fb446",
+    "outside_range": false,
+    "par": "al018469.par",
+    "par_sha256": "c7cd82b4dc61d62cddc88e2d458913642e4b9fb50e057aa7e2e7fda15cd92dd7",
+    "reported_m": 341.68080000000003,
+    "reported_minus_ned_m": 25.012342968750033
+  },
+  "ar030764.par": {
+    "elevation": 426,
+    "grids": {
+      "daymet": {
+        "cell": "tile11204/r5802c5162",
+        "height": 178.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r356c758",
+        "height": 179.64000000000001,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1844c3819",
+        "height": 138,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 34.57,
+    "location": "candidate",
+    "longitude": -93.19,
+    "ned_center_m": 123.05782318115234,
+    "ned_col": 312521,
+    "ned_max_m": 244.6739044189453,
+    "ned_min_m": 120.05000305175781,
+    "ned_pixels": 1296,
+    "ned_relief_m": 124.6239013671875,
+    "ned_row": 177953,
+    "ned_sha256": "41e814d9c47bfd0da1b615d597136a16ddd86393d6133a69626427a6c10b20dd",
+    "outside_range": false,
+    "par": "ar030764.par",
+    "par_sha256": "357a76d80d54a3d4498f2b1958df951d6ebf07b8be36933ede3ba1a76ce72165",
+    "reported_m": 129.84480000000002,
+    "reported_minus_ned_m": 6.786976818847677
+  },
+  "az020750.par": {
+    "elevation": 7286,
+    "grids": {
+      "daymet": {
+        "cell": "tile11375/r5545c3658",
+        "height": 2217.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r305c341",
+        "height": 2123.44,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1590c1737",
+        "height": 2208,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 36.68,
+    "location": "candidate",
+    "longitude": -110.54,
+    "ned_center_m": 2144.828125,
+    "ned_col": 250061,
+    "ned_max_m": 2234.209716796875,
+    "ned_min_m": 2008.328857421875,
+    "ned_pixels": 1296,
+    "ned_relief_m": 225.880859375,
+    "ned_row": 170357,
+    "ned_sha256": "f00ecdb8c5832f7a5f1d6a7cbd3a0c28ff8fb923d61b4577f7581d3d12a70867",
+    "outside_range": false,
+    "par": "az020750.par",
+    "par_sha256": "d8a51cbc3f9e6d94b0fd19305e972ce2d2637334151dea0218942c96d365ff16",
+    "reported_m": 2220.7728,
+    "reported_minus_ned_m": 75.94467500000019
+  },
+  "az021001.par": {
+    "elevation": 8350,
+    "grids": {
+      "daymet": {
+        "cell": "tile11374/r5577c3522",
+        "height": 2438.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r317c305",
+        "height": 2037.52,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1647c1555",
+        "height": 2513,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 36.21,
+    "location": "shift|offset",
+    "longitude": -112.06,
+    "ned_center_m": 2532.36279296875,
+    "ned_col": 244589,
+    "ned_max_m": 2548.157958984375,
+    "ned_min_m": 2175.848876953125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 372.30908203125,
+    "ned_row": 172049,
+    "ned_sha256": "8cbb57c8b2e5ecdb7c9865d58843e220e0c8d5604404893f2fd7eaebe97748c0",
+    "outside_range": false,
+    "par": "az021001.par",
+    "par_sha256": "c898753212690bf8eb2997c394c556a4b892a254cce41e5cf89a75377630969d",
+    "reported_m": 2545.08,
+    "reported_minus_ned_m": 12.717207031249927
+  },
+  "az021353.par": {
+    "elevation": 1990,
+    "grids": {
+      "daymet": {
+        "cell": "tile11014/r5808c3460",
+        "height": 758.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r370c298",
+        "height": 734.3199999999999,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1914c1518",
+        "height": 651.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 33.98,
+    "location": "elevation",
+    "longitude": -112.37,
+    "ned_center_m": 789.6636352539062,
+    "ned_col": 243473,
+    "ned_max_m": 976.4938354492188,
+    "ned_min_m": 601.32080078125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 375.17303466796875,
+    "ned_row": 180077,
+    "ned_sha256": "c62b531a101d002c41a833ffbcf54add8c33f56df78b501e7b35b717745f82eb",
+    "outside_range": false,
+    "par": "az021353.par",
+    "par_sha256": "b9ef6bdc0282ec8514bde064e03cc66036c1cb07329081ae1122d622bfebd7ab",
+    "reported_m": 606.552,
+    "reported_minus_ned_m": -183.11163525390623
+  },
+  "az024453.par": {
+    "elevation": 4950,
+    "grids": {
+      "daymet": {
+        "cell": "tile11194/r5730c3494",
+        "height": 1709.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r352c304",
+        "height": 1648.52,
+        "valid": {
+          "high": 10836,
+          "low": 10836,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1822c1548",
+        "height": 1583.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 34.75,
+    "location": "elevation",
+    "longitude": -112.12,
+    "ned_center_m": 1709.0091552734375,
+    "ned_col": 244373,
+    "ned_max_m": 1844.284912109375,
+    "ned_min_m": 1492.6763916015625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 351.6085205078125,
+    "ned_row": 177305,
+    "ned_sha256": "27567b15d87d7abb043ed0f2e41bed28a94b7081b1c7d206d2b6e39d3cf15ac3",
+    "outside_range": false,
+    "par": "az024453.par",
+    "par_sha256": "b72138c8f1187efd88b233442608ba4d53b89523441647a7dfd82e04b88d1fba",
+    "reported_m": 1508.76,
+    "reported_minus_ned_m": -200.2491552734375
+  },
+  "az024675.par": {
+    "elevation": 6790,
+    "grids": {
+      "daymet": {
+        "cell": "tile10835/r6033c3498",
+        "height": 1885.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r419c316",
+        "height": 1592.48,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r2157c1610",
+        "height": 2015,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 31.96,
+    "location": "candidate",
+    "longitude": -111.6,
+    "ned_center_m": 2052.65283203125,
+    "ned_col": 246245,
+    "ned_max_m": 2086.958984375,
+    "ned_min_m": 1776.0947265625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 310.8642578125,
+    "ned_row": 187349,
+    "ned_sha256": "f14edd8079b95922c0e2feee1148ad917fe6a7a662ec390427b41215e490e385",
+    "outside_range": false,
+    "par": "az024675.par",
+    "par_sha256": "8a184a133ba21ea865cb448f22697a1c5e06dac4d0c8906027ba8d66db46c1e6",
+    "reported_m": 2069.592,
+    "reported_minus_ned_m": 16.9391679687501
+  },
+  "az024702.par": {
+    "elevation": 1775,
+    "grids": {
+      "daymet": {
+        "cell": "tile11014/r5861c3307",
+        "height": 563.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r387c259",
+        "height": 526.8399999999999,
+        "valid": {
+          "high": 10835,
+          "low": 10835,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r2000c1326",
+        "height": 563,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 33.27,
+    "location": "candidate",
+    "longitude": -113.97,
+    "ned_center_m": 600.5738525390625,
+    "ned_col": 237713,
+    "ned_max_m": 650.0298461914062,
+    "ned_min_m": 485.0478820800781,
+    "ned_pixels": 1296,
+    "ned_relief_m": 164.98196411132812,
+    "ned_row": 182633,
+    "ned_sha256": "94fde6c69ca9efbe5fe0456b0fb0afbb63a3b0c704f841769288d4c91ecd7837",
+    "outside_range": false,
+    "par": "az024702.par",
+    "par_sha256": "d1500f2fca2ca1293925a8a70d883ebbe614acd8bfe4fdc1e614cfbaa2d341be",
+    "reported_m": 541.02,
+    "reported_minus_ned_m": -59.55385253906252
+  },
+  "az027281.par": {
+    "elevation": 2605,
+    "grids": {
+      "daymet": {
+        "cell": "tile11015/r5859c3567",
+        "height": 779.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r378c328",
+        "height": 798.4799999999999,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1954c1669",
+        "height": 776,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 33.65,
+    "location": "shift|offset",
+    "longitude": -111.11,
+    "ned_center_m": 788.0094604492188,
+    "ned_col": 248009,
+    "ned_max_m": 955.186279296875,
+    "ned_min_m": 732.716552734375,
+    "ned_pixels": 1296,
+    "ned_relief_m": 222.4697265625,
+    "ned_row": 181265,
+    "ned_sha256": "ff37d25b30ea533cd9a17d5fddd7fcd1577ea32713dc88c77577f015686173d8",
+    "outside_range": false,
+    "par": "az027281.par",
+    "par_sha256": "db244ca0e5cb9552e39b60f4a8053afc5796344b03ba16f66e52b5e8bc2ba95c",
+    "reported_m": 794.004,
+    "reported_minus_ned_m": 5.994539550781269
+  },
+  "ca040449.par": {
+    "elevation": 1735,
+    "grids": {
+      "daymet": {
+        "cell": "tile11371/r5391c2942",
+        "height": 739.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r300c136",
+        "height": 732.36,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1563c711",
+        "height": 632,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 36.91,
+    "location": "candidate",
+    "longitude": -119.09,
+    "ned_center_m": 520.52392578125,
+    "ned_col": 219281,
+    "ned_max_m": 945.4508666992188,
+    "ned_min_m": 482.32330322265625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 463.1275634765625,
+    "ned_row": 169529,
+    "ned_sha256": "453a2f395d78627584b34b3aca09a0eff56da03782f4bbfe15fa5c86f5907085",
+    "outside_range": false,
+    "par": "ca040449.par",
+    "par_sha256": "5eab6819937cefed12a59f29fa30e66769b6207a8f660472cdef2f4c5c74193e",
+    "reported_m": 528.828,
+    "reported_minus_ned_m": 8.304074218749975
+  },
+  "ca040738.par": {
+    "elevation": 1253,
+    "grids": {
+      "daymet": {
+        "cell": "tile11729/r4912c2713",
+        "height": 476.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r208c37",
+        "height": 618.1666666666666,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1103c217",
+        "height": 454,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 40.74,
+    "location": "shift|offset",
+    "longitude": -123.21,
+    "ned_center_m": 381.6706848144531,
+    "ned_col": 204449,
+    "ned_max_m": 618.4660034179688,
+    "ned_min_m": 371.5504150390625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 246.91558837890625,
+    "ned_row": 155741,
+    "ned_sha256": "96b27274e36aae72fc7d0961c1ebb22d1588cb38bdd25775bed2bd15389740ab",
+    "outside_range": false,
+    "par": "ca040738.par",
+    "par_sha256": "248ac671de67dc06288210f1cdca1ed06e8bc1bf13940c4f55488257069cc906",
+    "reported_m": 381.9144,
+    "reported_minus_ned_m": 0.24371518554687555
+  },
+  "ca042402.par": {
+    "elevation": 2710,
+    "grids": {
+      "daymet": {
+        "cell": "tile11550/r5035c2813",
+        "height": 727.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r229c76",
+        "height": 779.0799999999999,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1208c408",
+        "height": 812.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 39.87,
+    "location": "elevation",
+    "longitude": -121.62,
+    "ned_center_m": 723.844482421875,
+    "ned_col": 210173,
+    "ned_max_m": 870.4424438476562,
+    "ned_min_m": 621.9295654296875,
+    "ned_pixels": 1296,
+    "ned_relief_m": 248.51287841796875,
+    "ned_row": 158873,
+    "ned_sha256": "59a3529517000fd5148bea358826b55671ead79ba8d8c661f9780f5be113e56a",
+    "outside_range": false,
+    "par": "ca042402.par",
+    "par_sha256": "4d467ffd58954bf650ad5cd390479622f12392aab3b1f9549280528700652443",
+    "reported_m": 826.008,
+    "reported_minus_ned_m": 102.16351757812504
+  },
+  "ca042500.par": {
+    "elevation": 2915,
+    "grids": {
+      "daymet": {
+        "cell": "tile11550/r5082c2868",
+        "height": 1092.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r236c94",
+        "height": 1204.2,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1244c502",
+        "height": 1132.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 39.57,
+    "location": "elevation",
+    "longitude": -120.83,
+    "ned_center_m": 1083.317626953125,
+    "ned_col": 213017,
+    "ned_max_m": 1364.9381103515625,
+    "ned_min_m": 886.1354370117188,
+    "ned_pixels": 1296,
+    "ned_relief_m": 478.80267333984375,
+    "ned_row": 159953,
+    "ned_sha256": "561386fb343dde3ee7f9a62a28d879ae581e90305deb27d680d02db29ddff797",
+    "outside_range": false,
+    "par": "ca042500.par",
+    "par_sha256": "b95ff99b421223bfc768c0e959f3c85c6c9a60863442df767686ee4d5065ffcc",
+    "reported_m": 888.4920000000001,
+    "reported_minus_ned_m": -194.82562695312492
+  },
+  "ca043551.par": {
+    "elevation": 6580,
+    "grids": {
+      "daymet": {
+        "cell": "tile11371/r5411c2949",
+        "height": 2042.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r304c139",
+        "height": 1781.8400000000001,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1583c727",
+        "height": 2044,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 36.74,
+    "location": "candidate",
+    "longitude": -118.96,
+    "ned_center_m": 2024.3819580078125,
+    "ned_col": 219749,
+    "ned_max_m": 2122.38037109375,
+    "ned_min_m": 1985.69189453125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 136.6884765625,
+    "ned_row": 170141,
+    "ned_sha256": "37e850378c5c0439b88496deb258e1c23578e2d5010091dee9ab46f53663aab1",
+    "outside_range": false,
+    "par": "ca043551.par",
+    "par_sha256": "8b0c88f90bb355d4914c7c0f7bb970aefb2fa01ae720d20f8c1e00580914446a",
+    "reported_m": 2005.584,
+    "reported_minus_ned_m": -18.79795800781244
+  },
+  "ca043914.par": {
+    "elevation": 2700,
+    "grids": {
+      "daymet": {
+        "cell": "tile11012/r5818c3059",
+        "height": 812.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r388c192",
+        "height": 1030.0400000000002,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r2003c991",
+        "height": 820,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 33.24,
+    "location": "candidate",
+    "longitude": -116.76,
+    "ned_center_m": 814.1156005859375,
+    "ned_col": 227669,
+    "ned_max_m": 918.9435424804688,
+    "ned_min_m": 799.0818481445312,
+    "ned_pixels": 1296,
+    "ned_relief_m": 119.8616943359375,
+    "ned_row": 182741,
+    "ned_sha256": "6b0a52046c9989d60503f654190b85e52bea4bcad34d927dd57f934409a749c6",
+    "outside_range": false,
+    "par": "ca043914.par",
+    "par_sha256": "3fc66f017b6f7cf490a46ad997063253d292236dd6149640a0661791d24711d8",
+    "reported_m": 822.96,
+    "reported_minus_ned_m": 8.844399414062536
+  },
+  "ca045795.par": {
+    "elevation": 122,
+    "grids": {
+      "daymet": {
+        "cell": "tile11370/r5367c2704",
+        "height": 53.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r307c70",
+        "height": 14.719999999999999,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1601c379",
+        "height": 39,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 36.59,
+    "location": "shift|offset",
+    "longitude": -121.86,
+    "ned_center_m": 43.11781692504883,
+    "ned_col": 209309,
+    "ned_max_m": 75.12989044189453,
+    "ned_min_m": 18.297529220581055,
+    "ned_pixels": 1296,
+    "ned_relief_m": 56.83236122131348,
+    "ned_row": 170681,
+    "ned_sha256": "de980230af6621b63ab071bc51365ae20141496f6e48a67136145d4ca42edfd2",
+    "outside_range": false,
+    "par": "ca045795.par",
+    "par_sha256": "c4617d5e12bb09724b72037ab665a13b4e5b3607557cd14daf85cae6932cd8da",
+    "reported_m": 37.1856,
+    "reported_minus_ned_m": -5.932216925048827
+  },
+  "ca045915.par": {
+    "elevation": 2170,
+    "grids": {
+      "daymet": {
+        "cell": "tile11370/r5232c2734",
+        "height": 780.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r276c68",
+        "height": 476.03999999999996,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1446c370",
+        "height": 807,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 37.88,
+    "location": "elevation",
+    "longitude": -121.93,
+    "ned_center_m": 914.4174194335938,
+    "ned_col": 209057,
+    "ned_max_m": 1003.5383911132812,
+    "ned_min_m": 723.7035522460938,
+    "ned_pixels": 1296,
+    "ned_relief_m": 279.8348388671875,
+    "ned_row": 166037,
+    "ned_sha256": "e1959440ea4c577607048509c7303053d2ef7354963b72e26514dcc158d908ea",
+    "outside_range": true,
+    "par": "ca045915.par",
+    "par_sha256": "4db961d1f6c70bde3423d1d65205bac3dcfe86b8c6e99ea8b9defdf5ce14e755",
+    "reported_m": 661.416,
+    "reported_minus_ned_m": -253.0014194335937
+  },
+  "ca045933.par": {
+    "elevation": 4220,
+    "grids": {
+      "daymet": {
+        "cell": "tile11370/r5295c2743",
+        "height": 985.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r289c75",
+        "height": 844.04,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1511c406",
+        "height": 1153,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 37.34,
+    "location": "offset|elevation",
+    "longitude": -121.63,
+    "ned_center_m": 1052.3375244140625,
+    "ned_col": 210137,
+    "ned_max_m": 1295.0853271484375,
+    "ned_min_m": 834.4403686523438,
+    "ned_pixels": 1296,
+    "ned_relief_m": 460.64495849609375,
+    "ned_row": 167981,
+    "ned_sha256": "df724dca9cbe3b4fef3a70dbab916bed96903dcf12aac5a0475f39bcc61c2cc4",
+    "outside_range": false,
+    "par": "ca045933.par",
+    "par_sha256": "3326f7bac263e8c653df117d88a3b8ea30d08e74d7d4038a547a2e70c05d65d1",
+    "reported_m": 1286.256,
+    "reported_minus_ned_m": 233.91847558593759
+  },
+  "ca046508.par": {
+    "elevation": 403,
+    "grids": {
+      "daymet": {
+        "cell": "tile11729/r4847c2704",
+        "height": 128.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r194c29",
+        "height": 390.1,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1036c177",
+        "height": 127,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 41.3,
+    "location": "offset",
+    "longitude": -123.54,
+    "ned_center_m": 110.4864730834961,
+    "ned_col": 203261,
+    "ned_max_m": 322.9781494140625,
+    "ned_min_m": 108.24665832519531,
+    "ned_pixels": 1296,
+    "ned_relief_m": 214.7314910888672,
+    "ned_row": 153725,
+    "ned_sha256": "fdd02e829b74b93cc6c75b9cc57586ec49fc0fd61cadfdbaf90ec78d71ec0466",
+    "outside_range": false,
+    "par": "ca046508.par",
+    "par_sha256": "20fc7812ef3b9be7d4ab3f8290d522b3666963a223198339e7f19f5c10056dab",
+    "reported_m": 122.8344,
+    "reported_minus_ned_m": 12.347926916503909
+  },
+  "ca047109.par": {
+    "elevation": 1018,
+    "grids": {
+      "daymet": {
+        "cell": "tile11549/r5053c2680",
+        "height": 578.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r241c39",
+        "height": 408.9333333333333,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1268c226",
+        "height": 397.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 39.37,
+    "location": "elevation",
+    "longitude": -123.13,
+    "ned_center_m": 462.5920104980469,
+    "ned_col": 204737,
+    "ned_max_m": 651.2363891601562,
+    "ned_min_m": 330.28057861328125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 320.955810546875,
+    "ned_row": 160673,
+    "ned_sha256": "8ab117f2778c6e2328bfffca906a59b5140c8b321ce135bb00f39ab99b4915c4",
+    "outside_range": true,
+    "par": "ca047109.par",
+    "par_sha256": "ca4d18a27c506e22469caf4dd5960e0fe240458e8bfe334bd39d6af638850519",
+    "reported_m": 310.2864,
+    "reported_minus_ned_m": -152.30561049804686
+  },
+  "ca049855.par": {
+    "elevation": 4018,
+    "grids": {
+      "daymet": {
+        "cell": "tile11371/r5294c2922",
+        "height": 1533.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r280c124",
+        "height": 1656.5199999999998,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1462c651",
+        "height": 1290,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 37.75,
+    "location": "candidate",
+    "longitude": -119.59,
+    "ned_center_m": 1220.18798828125,
+    "ned_col": 217481,
+    "ned_max_m": 1751.34912109375,
+    "ned_min_m": 1206.857177734375,
+    "ned_pixels": 1296,
+    "ned_relief_m": 544.491943359375,
+    "ned_row": 166505,
+    "ned_sha256": "dd28f0e653b6aad415c415449fa9d8bded466c89674ce6f48b145f5dd400813b",
+    "outside_range": false,
+    "par": "ca049855.par",
+    "par_sha256": "08afa711a3ff6275f7cf742f9ddd821d1b3ee4e448cfe541ffbbbc3267848432",
+    "reported_m": 1224.6864,
+    "reported_minus_ned_m": 4.498411718750049
+  },
+  "co051713.par": {
+    "elevation": 8006,
+    "grids": {
+      "daymet": {
+        "cell": "tile11557/r5392c3996",
+        "height": 2485.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r263c432",
+        "height": 2554.0799999999995,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1379c2191",
+        "height": 2458,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 38.44,
+    "location": "candidate",
+    "longitude": -106.76,
+    "ned_center_m": 2437.603271484375,
+    "ned_col": 263669,
+    "ned_max_m": 2550.20947265625,
+    "ned_min_m": 2432.130859375,
+    "ned_pixels": 1296,
+    "ned_relief_m": 118.07861328125,
+    "ned_row": 164021,
+    "ned_sha256": "890bea4cabe1797df4f76c02f325e04925c9af5dc9d9aef3424c634e892da46b",
+    "outside_range": false,
+    "par": "co051713.par",
+    "par_sha256": "f57d23c11b18198e285b79fece562bc7ec6309b470755d4c3c5a25b4b34924c5",
+    "reported_m": 2440.2288000000003,
+    "reported_minus_ned_m": 2.6255285156253194
+  },
+  "co051772.par": {
+    "elevation": 5781,
+    "grids": {
+      "daymet": {
+        "cell": "tile11556/r5307c3840",
+        "height": 1632.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r247c385",
+        "height": 1616.28,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1300c1954",
+        "height": 1705.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 39.1,
+    "location": "elevation",
+    "longitude": -108.73,
+    "ned_center_m": 1596.5380859375,
+    "ned_col": 256577,
+    "ned_max_m": 1807.33984375,
+    "ned_min_m": 1571.0576171875,
+    "ned_pixels": 1296,
+    "ned_relief_m": 236.2822265625,
+    "ned_row": 161645,
+    "ned_sha256": "4bf5bff2e4d11c5e37a92b0786c23647d76c37c7af9f3501501ba09621b853cf",
+    "outside_range": false,
+    "par": "co051772.par",
+    "par_sha256": "29de59ec579adbcbfde81b817e63f40b58d967b82c05248cc12f2a910293889e",
+    "reported_m": 1762.0488,
+    "reported_minus_ned_m": 165.51071406250003
+  },
+  "co053496.par": {
+    "elevation": 8720,
+    "grids": {
+      "daymet": {
+        "cell": "tile11738/r5204c4087",
+        "height": 2677.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r219c454",
+        "height": 2677.96,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1160c2302",
+        "height": 2663.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 40.27,
+    "location": "candidate",
+    "longitude": -105.83,
+    "ned_center_m": 2686.74267578125,
+    "ned_col": 267017,
+    "ned_max_m": 2745.434326171875,
+    "ned_min_m": 2648.281494140625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 97.15283203125,
+    "ned_row": 157433,
+    "ned_sha256": "49f6028136ed295bad629bfbc65db7ee3aec9ee53d595e0eb9383947fd321f42",
+    "outside_range": false,
+    "par": "co053496.par",
+    "par_sha256": "8112d686381f62a64089b2c145f3b9ede85779725fbd6932b2a50f764b9cdc88",
+    "reported_m": 2657.856,
+    "reported_minus_ned_m": -28.886675781249778
+  },
+  "co053530.par": {
+    "elevation": 8702,
+    "grids": {
+      "daymet": {
+        "cell": "tile11558/r5290c4093",
+        "height": 2771.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r239c458",
+        "height": 3273.8,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1257c2320",
+        "height": 2745,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 39.46,
+    "location": "candidate",
+    "longitude": -105.68,
+    "ned_center_m": 2657.86474609375,
+    "ned_col": 267557,
+    "ned_max_m": 2908.82421875,
+    "ned_min_m": 2637.509521484375,
+    "ned_pixels": 1296,
+    "ned_relief_m": 271.314697265625,
+    "ned_row": 160349,
+    "ned_sha256": "91455c211ea2f9870679610a812e2356631b257d2398494ed5dbba58126a8af4",
+    "outside_range": false,
+    "par": "co053530.par",
+    "par_sha256": "6d6428fc66b4235973a9c4abb11128821195923517afd6909a18d312530c7511",
+    "reported_m": 2652.3696,
+    "reported_minus_ned_m": -5.495146093750009
+  },
+  "co053951.par": {
+    "elevation": 8949,
+    "grids": {
+      "daymet": {
+        "cell": "tile11377/r5462c3962",
+        "height": 2749.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r280c424",
+        "height": 3020.88,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1462c2150",
+        "height": 2737,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 37.75,
+    "location": "shift|offset",
+    "longitude": -107.1,
+    "ned_center_m": 2727.34619140625,
+    "ned_col": 262445,
+    "ned_max_m": 2748.1640625,
+    "ned_min_m": 2724.080078125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 24.083984375,
+    "ned_row": 166505,
+    "ned_sha256": "82f38c67305f38c702f83abf297948836b63bdc4e3b7bd349bfae968eb942d79",
+    "outside_range": false,
+    "par": "co053951.par",
+    "par_sha256": "7276ce29337ec280cd14394ed80adf4a2358e6262c4128ea081f4a3bee78303b",
+    "reported_m": 2727.6552,
+    "reported_minus_ned_m": 0.3090085937501499
+  },
+  "co054742.par": {
+    "elevation": 8481,
+    "grids": {
+      "daymet": {
+        "cell": "tile11558/r5350c4107",
+        "height": 2687.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r252c463",
+        "height": 2660.8,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1323c2346",
+        "height": 2658,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 38.91,
+    "location": "shift|offset|elevation",
+    "longitude": -105.47,
+    "ned_center_m": 2698.55615234375,
+    "ned_col": 268313,
+    "ned_max_m": 2851.5400390625,
+    "ned_min_m": 2575.701171875,
+    "ned_pixels": 1296,
+    "ned_relief_m": 275.8388671875,
+    "ned_row": 162329,
+    "ned_sha256": "e22d19c48abf838aceba479b48bae51983d709e767cba1dc36863e95cef76e7d",
+    "outside_range": false,
+    "par": "co054742.par",
+    "par_sha256": "f09d5b5ce0d74cf4fc73008f8a7b395783e2b6edeb769a5963f643af9def77a2",
+    "reported_m": 2585.0088,
+    "reported_minus_ned_m": -113.54735234374994
+  },
+  "co057309.par": {
+    "elevation": 9060,
+    "grids": {
+      "daymet": {
+        "cell": "tile11558/r5360c4148",
+        "height": 2850.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r253c475",
+        "height": 2815.16,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1331c2406",
+        "height": 2850,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 38.84,
+    "location": "shift|offset",
+    "longitude": -104.97,
+    "ned_center_m": 2810.799072265625,
+    "ned_col": 270113,
+    "ned_max_m": 2988.02099609375,
+    "ned_min_m": 2680.713623046875,
+    "ned_pixels": 1296,
+    "ned_relief_m": 307.307373046875,
+    "ned_row": 162581,
+    "ned_sha256": "f12301f9a0cb61483f5da239d07e499849c982f76c4bc6f50cf5a1bd168163d8",
+    "outside_range": false,
+    "par": "co057309.par",
+    "par_sha256": "1d982ca7f50c00cfc7949d1e73655162728a47c74ba48bdd135ef58250d83548",
+    "reported_m": 2761.4880000000003,
+    "reported_minus_ned_m": -49.311072265624716
+  },
+  "co058184.par": {
+    "elevation": 9179,
+    "grids": {
+      "daymet": {
+        "cell": "tile11557/r5352c4012",
+        "height": 2951.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r254c436",
+        "height": 3098.9199999999996,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1334c2209",
+        "height": 2884,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 38.82,
+    "location": "elevation",
+    "longitude": -106.61,
+    "ned_center_m": 2934.70703125,
+    "ned_col": 264209,
+    "ned_max_m": 3222.7255859375,
+    "ned_min_m": 2796.998291015625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 425.727294921875,
+    "ned_row": 162653,
+    "ned_sha256": "2683809c96624b4d888f257d72c13162df96f7d3a0461fc980eb200cdc4c06f3",
+    "outside_range": false,
+    "par": "co058184.par",
+    "par_sha256": "85af0fbc590ec4ebaf98a414e6c5cc8923a5c94283461a8ba28a450cdc801512",
+    "reported_m": 2797.7592,
+    "reported_minus_ned_m": -136.94783125000004
+  },
+  "co058793.par": {
+    "elevation": 3978,
+    "grids": {
+      "daymet": {
+        "cell": "tile11379/r5524c4365",
+        "height": 1211.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r288c539",
+        "height": 1214.44,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1506c2726",
+        "height": 1212,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 37.38,
+    "location": "candidate",
+    "longitude": -102.3,
+    "ned_center_m": 1209.8583984375,
+    "ned_col": 279725,
+    "ned_max_m": 1212.4049072265625,
+    "ned_min_m": 1207.4647216796875,
+    "ned_pixels": 1296,
+    "ned_relief_m": 4.940185546875,
+    "ned_row": 167837,
+    "ned_sha256": "70c6fb73073059515369736cc81322a88d329d465d55691d70d7c6d0a5b7b60d",
+    "outside_range": true,
+    "par": "co058793.par",
+    "par_sha256": "39ac371170bdbaffb05f194f7f831e1ace2d5b5331c9b37fe419746d057215c7",
+    "reported_m": 1212.4944,
+    "reported_minus_ned_m": 2.6360015625000415
+  },
+  "ga091982.par": {
+    "elevation": 1965,
+    "grids": {
+      "daymet": {
+        "cell": "tile11209/r5648c6013",
+        "height": 605.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r348c993",
+        "height": 725.92,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1805c4994",
+        "height": 635,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 34.89,
+    "location": "shift|offset",
+    "longitude": -83.4,
+    "ned_center_m": 647.8387451171875,
+    "ned_col": 347765,
+    "ned_max_m": 708.3824462890625,
+    "ned_min_m": 574.3650512695312,
+    "ned_pixels": 1296,
+    "ned_relief_m": 134.01739501953125,
+    "ned_row": 176801,
+    "ned_sha256": "c14c1004adbee10e79a66e49059178e2bfdd06dae2ed436fbe7b8b45885f058e",
+    "outside_range": false,
+    "par": "ga091982.par",
+    "par_sha256": "331d14c1ef909ba0b112a385251177c5fcf0da142e04558bedbaff922f72c158",
+    "reported_m": 598.932,
+    "reported_minus_ned_m": -48.906745117187484
+  },
+  "hi511004.par": {
+    "elevation": 6962,
+    "grids": {
+      "daymet": {
+        "cell": "tile9912/query-5554332.93_-410406.13",
+        "height": 2020.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      }
+    },
+    "latitude": 20.76,
+    "location": "candidate",
+    "longitude": -156.25,
+    "ned_center_m": 2080.4638671875,
+    "ned_col": 85505,
+    "ned_max_m": 2240.83349609375,
+    "ned_min_m": 1960.1251220703125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 280.7083740234375,
+    "ned_row": 227669,
+    "ned_sha256": "fe5f49bcd2a2b019d813aebbe68d6ce81a02945de0204acb08fa84717de3066d",
+    "outside_range": false,
+    "par": "hi511004.par",
+    "par_sha256": "d2d3ee448e25ac3b49ccb70b9b35d81cd9d70ca0facf482555fc6a7e3e297a93",
+    "reported_m": 2122.0176,
+    "reported_minus_ned_m": 41.55373281250013
+  },
+  "hi516198.par": {
+    "elevation": 11150,
+    "grids": {
+      "daymet": {
+        "cell": "tile9733/query-5584161.96_-563942.86",
+        "height": 3339.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      }
+    },
+    "latitude": 19.54,
+    "location": "candidate",
+    "longitude": -155.58,
+    "ned_center_m": 3316.13623046875,
+    "ned_col": 87917,
+    "ned_max_m": 3416.67724609375,
+    "ned_min_m": 3233.645263671875,
+    "ned_pixels": 1296,
+    "ned_relief_m": 183.031982421875,
+    "ned_row": 232061,
+    "ned_sha256": "0de89e3b386679e9c7ac2581e61b453b8e98362fe40f0caf31efd179b874f318",
+    "outside_range": false,
+    "par": "hi516198.par",
+    "par_sha256": "29242ff276f00b09453356b27c51b1d615e09ad39259e94442562cd825e9b491",
+    "reported_m": 3398.52,
+    "reported_minus_ned_m": 82.38376953124998
+  },
+  "id103448.par": {
+    "elevation": 3100,
+    "grids": {
+      "daymet": {
+        "cell": "tile12093/r4698c3348",
+        "height": 934.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r127c211",
+        "height": 997.5200000000001,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r700c1086",
+        "height": 949,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 44.1,
+    "location": "candidate",
+    "longitude": -115.97,
+    "ned_center_m": 934.4913940429688,
+    "ned_col": 230513,
+    "ned_max_m": 978.7581176757812,
+    "ned_min_m": 932.0950927734375,
+    "ned_pixels": 1296,
+    "ned_relief_m": 46.66302490234375,
+    "ned_row": 143645,
+    "ned_sha256": "c96e2dc3e7a944713565e077feea80ad440872d7baf0d2b95c4fedef05d95d72",
+    "outside_range": false,
+    "par": "id103448.par",
+    "par_sha256": "92fd2a921dc9b98e1ce32f15b440878be9859083160879c267ceebb5bc5c2575",
+    "reported_m": 944.88,
+    "reported_minus_ned_m": 10.388605957031245
+  },
+  "ma190736.par": {
+    "elevation": 625,
+    "grids": {
+      "daymet": {
+        "cell": "tile11935/r4625c6790",
+        "height": 95.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r173c1288",
+        "height": 54.839999999999996,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r927c6469",
+        "height": 83,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 42.21,
+    "location": "candidate",
+    "longitude": -71.11,
+    "ned_center_m": 100.3689193725586,
+    "ned_col": 392009,
+    "ned_max_m": 191.74993896484375,
+    "ned_min_m": 46.96055603027344,
+    "ned_pixels": 1296,
+    "ned_relief_m": 144.7893829345703,
+    "ned_row": 150449,
+    "ned_sha256": "f8525e36dc2f68d0e435da730ae58e32cd6ee1e7aefd8d603d8c2169e187b53f",
+    "outside_range": false,
+    "par": "ma190736.par",
+    "par_sha256": "7a760dae5190d71c8dcb23dc560d2f0e2853d7bd17258b140c5043230ddf0525",
+    "reported_m": 190.5,
+    "reported_minus_ned_m": 90.1310806274414
+  },
+  "me173261.par": {
+    "elevation": 295,
+    "grids": {
+      "daymet": {
+        "cell": "tile12117/r4239c6916",
+        "height": 128.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r101c1368",
+        "height": 106.24000000000001,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r570c6868",
+        "height": 120,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 45.18,
+    "location": "candidate",
+    "longitude": -67.78,
+    "ned_center_m": 96.85969543457031,
+    "ned_col": 403997,
+    "ned_max_m": 150.11956787109375,
+    "ned_min_m": 85.95957946777344,
+    "ned_pixels": 1296,
+    "ned_relief_m": 64.15998840332031,
+    "ned_row": 139757,
+    "ned_sha256": "4c60435c59c6b959e79266cc14fd3a63676235a590c1f31a29c4245af2ffd114",
+    "outside_range": false,
+    "par": "me173261.par",
+    "par_sha256": "9eac86c1a27cc78eb90fa1959b9cf7763edba4897062d3ab21a2c8614962c763",
+    "reported_m": 89.91600000000001,
+    "reported_minus_ned_m": -6.9436954345703015
+  },
+  "mn216276.par": {
+    "elevation": 1349,
+    "grids": {
+      "daymet": {
+        "cell": "tile12283/r4561c4887",
+        "height": 412.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r72c701",
+        "height": 412.0,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r423c3536",
+        "height": 410,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 46.41,
+    "location": "shift|offset",
+    "longitude": -95.55,
+    "ned_center_m": 406.1610412597656,
+    "ned_col": 304025,
+    "ned_max_m": 420.0791320800781,
+    "ned_min_m": 405.7799987792969,
+    "ned_pixels": 1296,
+    "ned_relief_m": 14.29913330078125,
+    "ned_row": 135329,
+    "ned_sha256": "7330b49432445490ae5a641964c612c850f09ac351bda46effed7703fe34f703",
+    "outside_range": false,
+    "par": "mn216276.par",
+    "par_sha256": "516acc5836fb0b00549ad895f73ba9ab37ad98ad13c461dac1b07d117d8493f1",
+    "reported_m": 411.1752,
+    "reported_minus_ned_m": 5.014158740234393
+  },
+  "mt244038.par": {
+    "elevation": 6489,
+    "grids": {
+      "daymet": {
+        "cell": "tile12095/r4675c3709",
+        "height": 2302.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r109c322",
+        "height": 2135.4800000000005,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r608c1642",
+        "height": 2080.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 44.87,
+    "location": "elevation",
+    "longitude": -111.33,
+    "ned_center_m": 2238.585205078125,
+    "ned_col": 247217,
+    "ned_max_m": 2545.988525390625,
+    "ned_min_m": 2002.859375,
+    "ned_pixels": 1296,
+    "ned_relief_m": 543.129150390625,
+    "ned_row": 140873,
+    "ned_sha256": "dedb7b7cd3430e9c5a5e41c4342ae31a975c6a2b27dae9014682205ca83f3b01",
+    "outside_range": true,
+    "par": "mt244038.par",
+    "par_sha256": "26a2a2483b82c5c9fcb5f2ee3d07c2d613184ad00c419afebbd1129382e62084",
+    "reported_m": 1977.8472000000002,
+    "reported_minus_ned_m": -260.73800507812484
+  },
+  "mt245961.par": {
+    "elevation": 6544,
+    "grids": {
+      "daymet": {
+        "cell": "tile12096/r4651c3833",
+        "height": 2126.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r100c361",
+        "height": 2566.7200000000003,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r563c1834",
+        "height": 2079,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 45.24,
+    "location": "offset|elevation",
+    "longitude": -109.73,
+    "ned_center_m": 2166.3427734375,
+    "ned_col": 252977,
+    "ned_max_m": 2690.889404296875,
+    "ned_min_m": 1969.8511962890625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 721.0382080078125,
+    "ned_row": 139541,
+    "ned_sha256": "8f832c2329531b17684530d4839b0d5725cd8c09df6dc6d2c34ff529e4f75b26",
+    "outside_range": false,
+    "par": "mt245961.par",
+    "par_sha256": "ba6c65d9737494d16c6e59840e1ac6ccc8a0acfd896a03e84a6b77c3750c6e30",
+    "reported_m": 1994.6112,
+    "reported_minus_ned_m": -171.73157343749995
+  },
+  "mt248597.par": {
+    "elevation": 5833,
+    "grids": {
+      "daymet": {
+        "cell": "tile12095/r4625c3670",
+        "height": 1848.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r99c308",
+        "height": 1949.56,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r557c1569",
+        "height": 1796,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 45.29,
+    "location": "candidate",
+    "longitude": -111.94,
+    "ned_center_m": 1828.41015625,
+    "ned_col": 245021,
+    "ned_max_m": 1886.2091064453125,
+    "ned_min_m": 1755.5740966796875,
+    "ned_pixels": 1296,
+    "ned_relief_m": 130.635009765625,
+    "ned_row": 139361,
+    "ned_sha256": "764e2441df09a5a4ac87bbabb27d162f9f66657fd4f1b7983d869c57a5a3a226",
+    "outside_range": false,
+    "par": "mt248597.par",
+    "par_sha256": "32054bf3c44d3a63937c4817fad35ea42c459b4f5f17196eece4961bc0258c60",
+    "reported_m": 1777.8984,
+    "reported_minus_ned_m": -50.51175624999996
+  },
+  "nc312102.par": {
+    "elevation": 2247,
+    "grids": {
+      "daymet": {
+        "cell": "tile11209/r5630c6007",
+        "height": 726.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r344c992",
+        "height": 864.8399999999999,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1785c4990",
+        "height": 741,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 35.06,
+    "location": "shift|offset",
+    "longitude": -83.43,
+    "ned_center_m": 684.9873046875,
+    "ned_col": 347657,
+    "ned_max_m": 846.4323120117188,
+    "ned_min_m": 675.0422973632812,
+    "ned_pixels": 1296,
+    "ned_relief_m": 171.3900146484375,
+    "ned_row": 176189,
+    "ned_sha256": "0b14451ddb26884f06485f9de2b2fdc20bdd545feda63df36fba4d284ef9dff4",
+    "outside_range": false,
+    "par": "nc312102.par",
+    "par_sha256": "87c03c7d3a8e059b27a8e0fcecfb32b731accf539fe7bce81125be3ce7f5e3df",
+    "reported_m": 684.8856000000001,
+    "reported_minus_ned_m": -0.10170468749993233
+  },
+  "nc318694.par": {
+    "elevation": 2834,
+    "grids": {
+      "daymet": {
+        "cell": "tile11390/r5452c6157",
+        "height": 880.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r312c1043",
+        "height": 916.6,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1624c5245",
+        "height": 866,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 36.4,
+    "location": "offset",
+    "longitude": -81.31,
+    "ned_center_m": 852.5631103515625,
+    "ned_col": 355289,
+    "ned_max_m": 929.9100341796875,
+    "ned_min_m": 848.3687133789062,
+    "ned_pixels": 1296,
+    "ned_relief_m": 81.54132080078125,
+    "ned_row": 171365,
+    "ned_sha256": "fdac322f3d17d8b274c099590be54f91b0631c9648bb63d862f9d01972ff331a",
+    "outside_range": false,
+    "par": "nc318694.par",
+    "par_sha256": "b1de1a7883ace7913f0fcca7c68b45f92b885c8db5533697fd3e4b15936c4ebe",
+    "reported_m": 863.8032000000001,
+    "reported_minus_ned_m": 11.24008964843756
+  },
+  "nc319147.par": {
+    "elevation": 2658,
+    "grids": {
+      "daymet": {
+        "cell": "tile11209/r5577c6037",
+        "height": 832.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r334c1003",
+        "height": 850.6,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1733c5046",
+        "height": 816,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 35.49,
+    "location": "offset",
+    "longitude": -82.97,
+    "ned_center_m": 852.04345703125,
+    "ned_col": 349313,
+    "ned_max_m": 912.1172485351562,
+    "ned_min_m": 801.2161254882812,
+    "ned_pixels": 1296,
+    "ned_relief_m": 110.901123046875,
+    "ned_row": 174641,
+    "ned_sha256": "8442273ed94753a0261efc574fbc05da4fa596abedeccaa78ed9587692863d0c",
+    "outside_range": false,
+    "par": "nc319147.par",
+    "par_sha256": "db049c685ddfe441d2c846f63a42474a2fa6480bd9c9c51a2eeaaefe5d731cac",
+    "reported_m": 810.1584,
+    "reported_minus_ned_m": -41.88505703124997
+  },
+  "nh276818.par": {
+    "elevation": 2025,
+    "grids": {
+      "daymet": {
+        "cell": "tile12115/r4424c6706",
+        "height": 672.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r123c1284",
+        "height": 1161.48,
+        "valid": {
+          "high": 10833,
+          "low": 10833,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r681c6452",
+        "height": 627,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 44.26,
+    "location": "candidate",
+    "longitude": -71.25,
+    "ned_center_m": 611.8204956054688,
+    "ned_col": 391505,
+    "ned_max_m": 767.6885986328125,
+    "ned_min_m": 598.3743896484375,
+    "ned_pixels": 1296,
+    "ned_relief_m": 169.314208984375,
+    "ned_row": 143069,
+    "ned_sha256": "987526466a941430e50784a6b81e611ddc261050afc0737cd306f3b4ec7790dc",
+    "outside_range": false,
+    "par": "nh276818.par",
+    "par_sha256": "646cae469a746e6b8ccb170a2e46124b5e710b4b9663aeabe7328bb50f9aef90",
+    "reported_m": 617.22,
+    "reported_minus_ned_m": 5.399504394531277
+  },
+  "nm293488.par": {
+    "elevation": 8250,
+    "grids": {
+      "daymet": {
+        "cell": "tile11198/r5670c4088",
+        "height": 2492.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r324c464",
+        "height": 2596.16,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1685c2348",
+        "height": 2486,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 35.89,
+    "location": "shift|offset",
+    "longitude": -105.45,
+    "ned_center_m": 2466.847412109375,
+    "ned_col": 268385,
+    "ned_max_m": 2574.9462890625,
+    "ned_min_m": 2437.509033203125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 137.437255859375,
+    "ned_row": 173201,
+    "ned_sha256": "9b88ab1d33014ffda03ee3669250aa2e05734a1835fd036674b632f6fda9c627",
+    "outside_range": false,
+    "par": "nm293488.par",
+    "par_sha256": "ec004ad833373eb6fcf1e40aa73ad58525cc8acee64ddef3e4f490d5244520a8",
+    "reported_m": 2514.6,
+    "reported_minus_ned_m": 47.75258789062491
+  },
+  "nm294369.par": {
+    "elevation": 6262,
+    "grids": {
+      "daymet": {
+        "cell": "tile11197/r5674c3979",
+        "height": 2053.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r327c434",
+        "height": 2108.44,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1698c2199",
+        "height": 2007,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 35.78,
+    "location": "shift|offset",
+    "longitude": -106.69,
+    "ned_center_m": 1914.093994140625,
+    "ned_col": 263921,
+    "ned_max_m": 2065.177490234375,
+    "ned_min_m": 1895.3394775390625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 169.8380126953125,
+    "ned_row": 173597,
+    "ned_sha256": "59e266c21c0d80f9fffd79a57e08c220e53b4a888e874ed1d1025c72ddb312fc",
+    "outside_range": false,
+    "par": "nm294369.par",
+    "par_sha256": "488db24dbba31e0030a00b6620358bab6a1b37129c839a15294053b6799a96b0",
+    "reported_m": 1908.6576,
+    "reported_minus_ned_m": -5.436394140624998
+  },
+  "nm297323.par": {
+    "elevation": 8667,
+    "grids": {
+      "daymet": {
+        "cell": "tile11378/r5583c4096",
+        "height": 2721.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r305c464",
+        "height": 2986.4,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1587c2352",
+        "height": 2679,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 36.71,
+    "location": "shift|offset",
+    "longitude": -105.42,
+    "ned_center_m": 2627.250244140625,
+    "ned_col": 268493,
+    "ned_max_m": 2845.4970703125,
+    "ned_min_m": 2623.2998046875,
+    "ned_pixels": 1296,
+    "ned_relief_m": 222.197265625,
+    "ned_row": 170249,
+    "ned_sha256": "f961768472280f3e86df3f15cc9407f2d62944f9f8f17ef3721f73cd2f762a68",
+    "outside_range": false,
+    "par": "nm297323.par",
+    "par_sha256": "5e1ffc592345e2a9ce53669a1189699d045e5e60572233df6a5bce6f8d72d23e",
+    "reported_m": 2641.7016000000003,
+    "reported_minus_ned_m": 14.451355859375326
+  },
+  "nm299806.par": {
+    "elevation": 6196,
+    "grids": {
+      "daymet": {
+        "cell": "tile11017/r5926c3872",
+        "height": 1903.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r385c411",
+        "height": 1933.6,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1990c2084",
+        "height": 1891,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 33.35,
+    "location": "candidate",
+    "longitude": -107.65,
+    "ned_center_m": 1886.612548828125,
+    "ned_col": 260465,
+    "ned_max_m": 1921.4598388671875,
+    "ned_min_m": 1877.071533203125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 44.3883056640625,
+    "ned_row": 182345,
+    "ned_sha256": "8620901dc9584172eb9a64cfa1adc094610c8adb4642ed43ef042d4041e2a501",
+    "outside_range": false,
+    "par": "nm299806.par",
+    "par_sha256": "6ed482ac85349f535fe77876ed974b4f75a85d4c52ad64a11a4db83c2dcffb18",
+    "reported_m": 1888.5408,
+    "reported_minus_ned_m": 1.9282511718749902
+  },
+  "nv263205.par": {
+    "elevation": 6350,
+    "grids": {
+      "daymet": {
+        "cell": "tile11551/r5150c2926",
+        "height": 1930.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r248c116",
+        "height": 2028.64,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1302c609",
+        "height": 1942,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 39.08,
+    "location": "shift",
+    "longitude": -119.94,
+    "ned_center_m": 2028.8990478515625,
+    "ned_col": 216221,
+    "ned_max_m": 2155.497802734375,
+    "ned_min_m": 1908.1099853515625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 247.3878173828125,
+    "ned_row": 161717,
+    "ned_sha256": "20abb317bdbd7602be76c444b086ccff2a018b004af0b052e9221e26fdc667fe",
+    "outside_range": false,
+    "par": "nv263205.par",
+    "par_sha256": "f01b69383a59e3bdc9eb47d9738d8c92fe522bf2e32372d7225dd5d0ae02a7b4",
+    "reported_m": 1935.48,
+    "reported_minus_ned_m": -93.41904785156248
+  },
+  "nv267123.par": {
+    "elevation": 6019,
+    "grids": {
+      "daymet": {
+        "cell": "tile11733/r5111c3307",
+        "height": 2091.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r221c222",
+        "height": 2561.04,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1168c1142",
+        "height": 1968.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 40.2,
+    "location": "elevation",
+    "longitude": -115.5,
+    "ned_center_m": 1946.241455078125,
+    "ned_col": 232205,
+    "ned_max_m": 2213.797119140625,
+    "ned_min_m": 1837.191162109375,
+    "ned_pixels": 1296,
+    "ned_relief_m": 376.60595703125,
+    "ned_row": 157685,
+    "ned_sha256": "375972d5034bdbbf685850a69dbc4832b8c8e38ad6c932de3e9eceb80d9f52c8",
+    "outside_range": true,
+    "par": "nv267123.par",
+    "par_sha256": "8dfc121d11f9a2a49d8b62a7fd131a3c2f0fc7079be0c31a6692c94b272252db",
+    "reported_m": 1834.5912,
+    "reported_minus_ned_m": -111.65025507812493
+  },
+  "ny300085.par": {
+    "elevation": 1924,
+    "grids": {
+      "daymet": {
+        "cell": "tile11932/r4776c6288",
+        "height": 605.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r171c1128",
+        "height": 548.4799999999999,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r918c5670",
+        "height": 560,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 42.28,
+    "location": "shift|offset",
+    "longitude": -77.77,
+    "ned_center_m": 594.7885131835938,
+    "ned_col": 368033,
+    "ned_max_m": 637.2114868164062,
+    "ned_min_m": 545.0192260742188,
+    "ned_pixels": 1296,
+    "ned_relief_m": 92.1922607421875,
+    "ned_row": 150197,
+    "ned_sha256": "2ab6108001928111fa8bc9c6c4fe88a6b3bff2c9ad330a623fcbc8c3b991bd94",
+    "outside_range": false,
+    "par": "ny300085.par",
+    "par_sha256": "dfc0ac467cf8c37b01a6a089a8d77db12ec86107d90ddfb1b18d370756d3f011",
+    "reported_m": 586.4352,
+    "reported_minus_ned_m": -8.353313183593741
+  },
+  "ny304731.par": {
+    "elevation": 1580,
+    "grids": {
+      "daymet": {
+        "cell": "tile11753/r4757c6532",
+        "height": 470.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r182c1201",
+        "height": 514.4800000000001,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r976c6033",
+        "height": 466,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 41.8,
+    "location": "candidate",
+    "longitude": -74.74,
+    "ned_center_m": 475.1434020996094,
+    "ned_col": 378941,
+    "ned_max_m": 491.68597412109375,
+    "ned_min_m": 425.1993713378906,
+    "ned_pixels": 1296,
+    "ned_relief_m": 66.48660278320312,
+    "ned_row": 151925,
+    "ned_sha256": "53bf7c44d6b07672b533997ce08501eb3506306c535be541c1b4de8bea535a8c",
+    "outside_range": false,
+    "par": "ny304731.par",
+    "par_sha256": "acb802ba4660624e0616cfec1e2fe5a311cec6f6047d1a5251a135a7f66449a5",
+    "reported_m": 481.584,
+    "reported_minus_ned_m": 6.440597900390628
+  },
+  "ny307799.par": {
+    "elevation": 2650,
+    "grids": {
+      "daymet": {
+        "cell": "tile11933/r4727c6549",
+        "height": 770.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r177c1208",
+        "height": 753.64,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r950c6072",
+        "height": 889.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 42.02,
+    "location": "elevation",
+    "longitude": -74.42,
+    "ned_center_m": 920.8479614257812,
+    "ned_col": 380093,
+    "ned_max_m": 996.7640380859375,
+    "ned_min_m": 708.275390625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 288.4886474609375,
+    "ned_row": 151133,
+    "ned_sha256": "92f930ba0ca4ba6456e1ce7c0fe32e700578669b725f98e0276eb98448355dfe",
+    "outside_range": false,
+    "par": "ny307799.par",
+    "par_sha256": "b5bc46f89af65a5483671d0c7e55c8be42bb2d3efed562f0ec66960b04576a53",
+    "reported_m": 807.72,
+    "reported_minus_ned_m": -113.12796142578122
+  },
+  "ny309292.par": {
+    "elevation": 320,
+    "grids": {
+      "daymet": {
+        "cell": "tile11754/r4780c6604",
+        "height": 127.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r192c1219",
+        "height": 220.4,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1025c6127",
+        "height": 57,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 41.39,
+    "location": "candidate",
+    "longitude": -73.96,
+    "ned_center_m": 86.96552276611328,
+    "ned_col": 381749,
+    "ned_max_m": 150.19647216796875,
+    "ned_min_m": -0.8590999841690063,
+    "ned_pixels": 1296,
+    "ned_relief_m": 151.05557215213776,
+    "ned_row": 153401,
+    "ned_sha256": "71db8334783bf8d152c888f2273ac91c7d1aa6a40b410d51132224e46d65f444",
+    "outside_range": false,
+    "par": "ny309292.par",
+    "par_sha256": "b0129aa843f246fbb88f5b809ad0648d7b2e937cf0197c7c80eeb4a14c83a734",
+    "reported_m": 97.536,
+    "reported_minus_ned_m": 10.57047723388672
+  },
+  "or350265.par": {
+    "elevation": 277,
+    "grids": {
+      "daymet": {
+        "cell": "tile12090/r4462c3073",
+        "height": 147.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r88c109",
+        "height": 135.84,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r506c577",
+        "height": 151,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 45.72,
+    "location": "candidate",
+    "longitude": -120.21,
+    "ned_center_m": 100.9397201538086,
+    "ned_col": 215249,
+    "ned_max_m": 197.9619598388672,
+    "ned_min_m": 81.16410064697266,
+    "ned_pixels": 1296,
+    "ned_relief_m": 116.79785919189453,
+    "ned_row": 137813,
+    "ned_sha256": "3cd6b6382e4f88e96da2de859d55192ae94e0b1d2c6caedb08252dd4ec8318b0",
+    "outside_range": false,
+    "par": "or350265.par",
+    "par_sha256": "7abe41683a18092a52f00bbef24ec96155b5c3d9a0dc2d8e206323fce87543cc",
+    "reported_m": 84.42960000000001,
+    "reported_minus_ned_m": -16.510120153808586
+  },
+  "or350897.par": {
+    "elevation": 62,
+    "grids": {
+      "daymet": {
+        "cell": "tile12090/r4439c2946",
+        "height": 300.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r90c68",
+        "height": 88.47999999999999,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r516c368",
+        "height": 76.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 45.63,
+    "location": "elevation",
+    "longitude": -121.95,
+    "ned_center_m": 195.8211669921875,
+    "ned_col": 208985,
+    "ned_max_m": 422.2021789550781,
+    "ned_min_m": 16.0435848236084,
+    "ned_pixels": 1296,
+    "ned_relief_m": 406.1585941314697,
+    "ned_row": 138137,
+    "ned_sha256": "f5b90d0cb217a55d6f8bf9f742007831e4220eb75b034ed3f7b1d6982c70b676",
+    "outside_range": false,
+    "par": "or350897.par",
+    "par_sha256": "14da5e44db5a5c34655e0c0fb9a4d2a116a90f9fb50787a5f45c71e809f109ae",
+    "reported_m": 18.8976,
+    "reported_minus_ned_m": -176.9235669921875
+  },
+  "or351643.par": {
+    "elevation": 22,
+    "grids": {
+      "daymet": {
+        "cell": "tile12269/r4365c2869",
+        "height": 62.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r79c37",
+        "height": 64.53333333333333,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r459c217",
+        "height": 13,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 46.11,
+    "location": "shift|offset",
+    "longitude": -123.21,
+    "ned_center_m": 6.437185764312744,
+    "ned_col": 204449,
+    "ned_max_m": 90.48444366455078,
+    "ned_min_m": -0.011618923395872116,
+    "ned_pixels": 1296,
+    "ned_relief_m": 90.49606258794665,
+    "ned_row": 136409,
+    "ned_sha256": "c39751d04b36dbe63221a224cf88a641d1db6415db238f891c0d24a2686e3ae5",
+    "outside_range": false,
+    "par": "or351643.par",
+    "par_sha256": "e6d673bf6ee13a3c6de15989b2b385670aa61130c44209b08c362c4a8ea46942",
+    "reported_m": 6.7056000000000004,
+    "reported_minus_ned_m": 0.2684142356872563
+  },
+  "or351682.par": {
+    "elevation": 12,
+    "grids": {
+      "daymet": {
+        "cell": "tile12089/r4442c2794",
+        "height": 21.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r101c21",
+        "height": 90.56666666666666,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r567c135",
+        "height": 8,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 45.21,
+    "location": "offset",
+    "longitude": -123.89,
+    "ned_center_m": 7.906440734863281,
+    "ned_col": 202001,
+    "ned_max_m": 51.785850524902344,
+    "ned_min_m": 1.7148675918579102,
+    "ned_pixels": 1296,
+    "ned_relief_m": 50.070982933044434,
+    "ned_row": 139649,
+    "ned_sha256": "a218f4a8332b5132eb64283c6e4851c517ac033972b6d777b666080a8ea220d5",
+    "outside_range": false,
+    "par": "or351682.par",
+    "par_sha256": "fa63d303df0b6d4ac970e515b07046d43450b6df43ced96c1f78a1e2f4786556",
+    "reported_m": 3.6576000000000004,
+    "reported_minus_ned_m": -4.248840734863281
+  },
+  "or358536.par": {
+    "elevation": 2090,
+    "grids": {
+      "daymet": {
+        "cell": "tile11909/r4669c2844",
+        "height": 832.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r147c56",
+        "height": 922.1666666666667,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r798c308",
+        "height": 927.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 43.28,
+    "location": "elevation",
+    "longitude": -122.45,
+    "ned_center_m": 879.4591064453125,
+    "ned_col": 207185,
+    "ned_max_m": 1017.6771240234375,
+    "ned_min_m": 596.9469604492188,
+    "ned_pixels": 1296,
+    "ned_relief_m": 420.73016357421875,
+    "ned_row": 146597,
+    "ned_sha256": "0ee9e23863e392d3715ed5b670c680ccf2143abc9711584c8f102ec14cabb76f",
+    "outside_range": false,
+    "par": "or358536.par",
+    "par_sha256": "2353164980fe18e43c412795826c3f02b98418e5716516e2014e183db484a0a2",
+    "reported_m": 637.032,
+    "reported_minus_ned_m": -242.42710644531246
+  },
+  "pa368596.par": {
+    "elevation": 471,
+    "grids": {
+      "daymet": {
+        "cell": "tile11753/r4848c6521",
+        "height": 158.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r201c1189",
+        "height": 235.87999999999997,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1071c5977",
+        "height": 154,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 41.01,
+    "location": "shift|offset",
+    "longitude": -75.21,
+    "ned_center_m": 148.30462646484375,
+    "ned_col": 377249,
+    "ned_max_m": 185.22857666015625,
+    "ned_min_m": 139.55276489257812,
+    "ned_pixels": 1296,
+    "ned_relief_m": 45.675811767578125,
+    "ned_row": 154769,
+    "ned_sha256": "084e06278f52cf4998e6d6ec1f2c1b2b173ab6270898ec84c8cec7eb44e0e393",
+    "outside_range": false,
+    "par": "pa368596.par",
+    "par_sha256": "c54532de747deddcdd6986f16da11fb4a50387802a9e6c9a2a2d513d68861215",
+    "reported_m": 143.5608,
+    "reported_minus_ned_m": -4.74382646484375
+  },
+  "sd393316.par": {
+    "elevation": 2487,
+    "grids": {
+      "daymet": {
+        "cell": "tile12100/r4675c4425",
+        "height": 762.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r96c551",
+        "height": 760.8399999999999,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r544c2785",
+        "height": 759,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 45.4,
+    "location": "shift|offset",
+    "longitude": -101.81,
+    "ned_center_m": 757.670654296875,
+    "ned_col": 281489,
+    "ned_max_m": 772.3330078125,
+    "ned_min_m": 749.3226928710938,
+    "ned_pixels": 1296,
+    "ned_relief_m": 23.01031494140625,
+    "ned_row": 138965,
+    "ned_sha256": "5dd90b5d886d4da274e65f53a4853fd72f1dede09b0b6110f65e296f1b778e16",
+    "outside_range": false,
+    "par": "sd393316.par",
+    "par_sha256": "a89841edb057b6c99a4dc69f9518ef1eb4fc8bb0518b2a273ad9f6eb388abb8b",
+    "reported_m": 758.0376,
+    "reported_minus_ned_m": 0.36694570312499764
+  },
+  "tx416104.par": {
+    "elevation": 6790,
+    "grids": {
+      "daymet": {
+        "cell": "tile10838/r6237c4184",
+        "height": 1954.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r450c498",
+        "height": 1696.1666666666667,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r2312c2520",
+        "height": 1819,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 30.67,
+    "location": "elevation",
+    "longitude": -104.02,
+    "ned_center_m": 1939.25048828125,
+    "ned_col": 273533,
+    "ned_max_m": 2066.63330078125,
+    "ned_min_m": 1743.8428955078125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 322.7904052734375,
+    "ned_row": 191993,
+    "ned_sha256": "ac00270f22331ed3c73a7fc6d5a0994a744b10512a104406e0a4c4c0db5ac7b1",
+    "outside_range": true,
+    "par": "tx416104.par",
+    "par_sha256": "72ee4fb8c927f68c4d2be814fbb9e175198a0e5aa1c3c25dabe8302d4754a611",
+    "reported_m": 2069.592,
+    "reported_minus_ned_m": 130.3415117187501
+  },
+  "tx416792.par": {
+    "elevation": 3740,
+    "grids": {
+      "daymet": {
+        "cell": "tile10659/r6386c4255",
+        "height": 1135.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r482c517",
+        "height": 1369.0333333333335,
+        "valid": {
+          "high": 10836,
+          "low": 10836,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r2472c2617",
+        "height": 1131,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 29.33,
+    "location": "shift|offset",
+    "longitude": -103.21,
+    "ned_center_m": 1133.9517822265625,
+    "ned_col": 276449,
+    "ned_max_m": 1175.9102783203125,
+    "ned_min_m": 1104.9532470703125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 70.95703125,
+    "ned_row": 196817,
+    "ned_sha256": "c559b6053007a006b0a5bc0de4707c9a1b735e810b0ca52a556dabe054178180",
+    "outside_range": false,
+    "par": "tx416792.par",
+    "par_sha256": "62da5ce4428d9058bc67fcc40723f37c7604d313b79612020d28751d8cf1d50f",
+    "reported_m": 1139.952,
+    "reported_minus_ned_m": 6.000217773437498
+  },
+  "ut420072.par": {
+    "elevation": 8710,
+    "grids": {
+      "daymet": {
+        "cell": "tile11735/r5121c3623",
+        "height": 2693.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r211c315",
+        "height": 2850.2799999999997,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1121c1605",
+        "height": 2752,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 40.59,
+    "location": "shift|offset",
+    "longitude": -111.64,
+    "ned_center_m": 2660.0732421875,
+    "ned_col": 246101,
+    "ned_max_m": 2865.1484375,
+    "ned_min_m": 2583.2080078125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 281.9404296875,
+    "ned_row": 156281,
+    "ned_sha256": "8ffc70b9e47bfd196dc8d52f71afbde03e35b29d9594aec9a7c4138be5c3e082",
+    "outside_range": false,
+    "par": "ut420072.par",
+    "par_sha256": "4fe73519a7fcfd6ddf14ebe17c5af1bd092d01032a92ff6b340a49c53f6a9e37",
+    "reported_m": 2654.808,
+    "reported_minus_ned_m": -5.265242187500007
+  },
+  "ut422385.par": {
+    "elevation": 5470,
+    "grids": {
+      "daymet": {
+        "cell": "tile11735/r5083c3645",
+        "height": 1754.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r202c320",
+        "height": 1804.0400000000002,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1076c1630",
+        "height": 1687.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 40.97,
+    "location": "elevation",
+    "longitude": -111.43,
+    "ned_center_m": 1784.77880859375,
+    "ned_col": 246857,
+    "ned_max_m": 1927.7322998046875,
+    "ned_min_m": 1660.51318359375,
+    "ned_pixels": 1296,
+    "ned_relief_m": 267.2191162109375,
+    "ned_row": 154913,
+    "ned_sha256": "bd8594eabb0406a4cf9a7967de067c99ac345481525eed218a01af183f8508a0",
+    "outside_range": false,
+    "par": "ut422385.par",
+    "par_sha256": "cb721ae3a0c4f3fde4ee3efd19e407c7b77a65d24d5815e5d5d72a2f135394a0",
+    "reported_m": 1667.256,
+    "reported_minus_ned_m": -117.52280859374991
+  },
+  "ut426869.par": {
+    "elevation": 4940,
+    "grids": {
+      "daymet": {
+        "cell": "tile11735/r5048c3617",
+        "height": 1705.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r195c310",
+        "height": 1889.0400000000002,
+        "valid": {
+          "high": 10837,
+          "low": 10837,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1041c1581",
+        "height": 1626,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 41.26,
+    "location": "offset",
+    "longitude": -111.84,
+    "ned_center_m": 1555.8648681640625,
+    "ned_col": 245381,
+    "ned_max_m": 1830.0284423828125,
+    "ned_min_m": 1491.300048828125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 338.7283935546875,
+    "ned_row": 153869,
+    "ned_sha256": "0b9035e33cf0ecdd9f45bcd75122e0e0d6b6f6821b1786c088965f27a71bd504",
+    "outside_range": false,
+    "par": "ut426869.par",
+    "par_sha256": "5d890e837ffbea2ea0379c866c727c6329ea109a0d2e7a37e1998599509e964c",
+    "reported_m": 1505.712,
+    "reported_minus_ned_m": -50.15286816406251
+  },
+  "ut428733.par": {
+    "elevation": 5510,
+    "grids": {
+      "daymet": {
+        "cell": "tile11735/r5136c3615",
+        "height": 2146.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r215c313",
+        "height": 2028.7199999999998,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1139c1597",
+        "height": 1824,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 40.44,
+    "location": "shift|offset|elevation",
+    "longitude": -111.71,
+    "ned_center_m": 1926.6746826171875,
+    "ned_col": 245849,
+    "ned_max_m": 2454.97412109375,
+    "ned_min_m": 1671.8953857421875,
+    "ned_pixels": 1296,
+    "ned_relief_m": 783.0787353515625,
+    "ned_row": 156821,
+    "ned_sha256": "c59cf794e70cf6bc376d667c5a8d4947189c3068e018025fa5cfcd1abf382e9e",
+    "outside_range": false,
+    "par": "ut428733.par",
+    "par_sha256": "61dc144911f50d8427020cec593bf68df1c57da488050ef36df6c389a992ec35",
+    "reported_m": 1679.448,
+    "reported_minus_ned_m": -247.2266826171874
+  },
+  "ut429717.par": {
+    "elevation": 4038,
+    "grids": {
+      "daymet": {
+        "cell": "tile11374/r5459c3460",
+        "height": 1298.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r293c283",
+        "height": 1459.92,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1527c1444",
+        "height": 1248,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 37.21,
+    "location": "candidate",
+    "longitude": -112.98,
+    "ned_center_m": 1226.370849609375,
+    "ned_col": 241277,
+    "ned_max_m": 1453.6568603515625,
+    "ned_min_m": 1202.735595703125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 250.9212646484375,
+    "ned_row": 168449,
+    "ned_sha256": "95cb59b73b17d808e08754baa17f4dcab0ad777377fb341ee935420b88954598",
+    "outside_range": false,
+    "par": "ut429717.par",
+    "par_sha256": "ea7a20e197db158ec47bcd83d39ee76acdd27b30c02b4e1c56d1f245c90972a2",
+    "reported_m": 1230.7824,
+    "reported_minus_ned_m": 4.411550390625052
+  },
+  "va443640.par": {
+    "elevation": 1157,
+    "grids": {
+      "daymet": {
+        "cell": "tile11389/r5375c6071",
+        "height": 416.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r291c1024",
+        "height": 478.88,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1518c5151",
+        "height": 455,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 37.28,
+    "location": "shift|offset",
+    "longitude": -82.09,
+    "ned_center_m": 337.9325256347656,
+    "ned_col": 352481,
+    "ned_max_m": 590.7373657226562,
+    "ned_min_m": 318.9089050292969,
+    "ned_pixels": 1296,
+    "ned_relief_m": 271.8284606933594,
+    "ned_row": 168197,
+    "ned_sha256": "9a7cc3a7136a83f733d3e8260bc40f0ea208bc66e0afc59d3d562fcbf5998267",
+    "outside_range": false,
+    "par": "va443640.par",
+    "par_sha256": "8ba0fecad6633ef46b0dfe7398002d7efc5fc990b011df7aabfcc5ab8e160052",
+    "reported_m": 352.65360000000004,
+    "reported_minus_ned_m": 14.721074365234415
+  },
+  "wa451760.par": {
+    "elevation": 659,
+    "grids": {
+      "daymet": {
+        "cell": "tile12269/r4390c2940",
+        "height": 420.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r80c62",
+        "height": 420.8,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r465c338",
+        "height": 333,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 46.06,
+    "location": "candidate",
+    "longitude": -122.2,
+    "ned_center_m": 290.70501708984375,
+    "ned_col": 208085,
+    "ned_max_m": 651.0921630859375,
+    "ned_min_m": 184.27627563476562,
+    "ned_pixels": 1296,
+    "ned_relief_m": 466.8158874511719,
+    "ned_row": 136589,
+    "ned_sha256": "f761f99ab617e77216e492b9cf37d55d3b0e12b67922f360d8a8acdc492586a1",
+    "outside_range": false,
+    "par": "wa451760.par",
+    "par_sha256": "1a0721dee98e39c26c04e3f9878c803eee3aa8154d3394f40ad0730d822e1e6d",
+    "reported_m": 200.8632,
+    "reported_minus_ned_m": -89.84181708984374
+  },
+  "wa452548.par": {
+    "elevation": 360,
+    "grids": {
+      "daymet": {
+        "cell": "tile12449/r4162c2899",
+        "height": 140.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r33c28",
+        "height": 401.70000000000005,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r230c171",
+        "height": 120,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 48.02,
+    "location": "shift|offset",
+    "longitude": -123.59,
+    "ned_center_m": 127.50308990478516,
+    "ned_col": 203081,
+    "ned_max_m": 225.7335205078125,
+    "ned_min_m": 97.1799545288086,
+    "ned_pixels": 1296,
+    "ned_relief_m": 128.5535659790039,
+    "ned_row": 129533,
+    "ned_sha256": "5b90e29b908d56112e48e7d264f6de936b12274885d79579edcdc3e1ba194b23",
+    "outside_range": false,
+    "par": "wa452548.par",
+    "par_sha256": "3a3ec5c3412a365a744ce220e15d159a161a9b141d4ebaac5fccbe80f8121e05",
+    "reported_m": 109.72800000000001,
+    "reported_minus_ned_m": -17.775089904785148
+  },
+  "wa456295.par": {
+    "elevation": 882,
+    "grids": {
+      "daymet": {
+        "cell": "tile12270/r4268c2998",
+        "height": 294.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r50c70",
+        "height": 532.36,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r315c379",
+        "height": 284,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 47.31,
+    "location": "offset",
+    "longitude": -121.86,
+    "ned_center_m": 265.01141357421875,
+    "ned_col": 209309,
+    "ned_max_m": 405.095703125,
+    "ned_min_m": 254.42144775390625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 150.67425537109375,
+    "ned_row": 132089,
+    "ned_sha256": "6c4f26f4737dc499629d4c026a96bb87f5110c94d4a9b32387f2c69a266ec5c4",
+    "outside_range": false,
+    "par": "wa456295.par",
+    "par_sha256": "bf655c80c274f0c9718b8e26b37b42d3a91048002cc2f6718400381605ccdb2e",
+    "reported_m": 268.8336,
+    "reported_minus_ned_m": 3.82218642578124
+  },
+  "wa456846.par": {
+    "elevation": 123,
+    "grids": {
+      "daymet": {
+        "cell": "tile12269/r4197c2940",
+        "height": 105.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r38c45",
+        "height": 120.8,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r255c253",
+        "height": 110,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 47.81,
+    "location": "candidate",
+    "longitude": -122.91,
+    "ned_center_m": 35.83476638793945,
+    "ned_col": 205529,
+    "ned_max_m": 239.3597412109375,
+    "ned_min_m": 28.350679397583008,
+    "ned_pixels": 1296,
+    "ned_relief_m": 211.0090618133545,
+    "ned_row": 130289,
+    "ned_sha256": "432fa7c778b0a5da76455fe9623ffd8449c1647aa750e75c6814f080fcbc8fb8",
+    "outside_range": false,
+    "par": "wa456846.par",
+    "par_sha256": "bd313e558c72cc47994a5ba1b734c9447d0e2c65353c85713afee7ca7737f076",
+    "reported_m": 37.4904,
+    "reported_minus_ned_m": 1.655633612060548
+  },
+  "wa456898.par": {
+    "elevation": 5415,
+    "grids": {
+      "daymet": {
+        "cell": "tile12270/r4324c2993",
+        "height": 1682.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r63c73",
+        "height": 1590.04,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r377c393",
+        "height": 1679,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 46.79,
+    "location": "offset",
+    "longitude": -121.74,
+    "ned_center_m": 1727.7757568359375,
+    "ned_col": 209741,
+    "ned_max_m": 1819.87255859375,
+    "ned_min_m": 1567.164306640625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 252.708251953125,
+    "ned_row": 133961,
+    "ned_sha256": "27d1aa11495818d61b5cb8b07acdfc4e2a785a13f0ce19ea4c9fca8976e5ebc4",
+    "outside_range": false,
+    "par": "wa456898.par",
+    "par_sha256": "928ce53f049b16d60b745035d1e1bf882e6ee7f7fce40cf7a8e6f37430865d9f",
+    "reported_m": 1650.4920000000002,
+    "reported_minus_ned_m": -77.28375683593731
+  },
+  "wv465563.par": {
+    "elevation": 689,
+    "grids": {
+      "daymet": {
+        "cell": "tile11570/r5285c6072",
+        "height": 278.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r271c1030",
+        "height": 318.04,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1420c5180",
+        "height": 246,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 38.1,
+    "location": "shift|offset",
+    "longitude": -81.85,
+    "ned_center_m": 201.2860565185547,
+    "ned_col": 353345,
+    "ned_max_m": 384.61016845703125,
+    "ned_min_m": 199.83358764648438,
+    "ned_pixels": 1296,
+    "ned_relief_m": 184.77658081054688,
+    "ned_row": 165245,
+    "ned_sha256": "d68663c21870ab5d73b3ba3ad5c99cc349d2df061f28b2fc11c9ef7a1c8dfca3",
+    "outside_range": false,
+    "par": "wv465563.par",
+    "par_sha256": "aeec8b6953c73bd374ac41d3033a4f562b944f61823285d81e3fa2658404b4fd",
+    "reported_m": 210.0072,
+    "reported_minus_ned_m": 8.721143481445324
+  },
+  "wv467029.par": {
+    "elevation": 1321,
+    "grids": {
+      "daymet": {
+        "cell": "tile11390/r5334c6111",
+        "height": 468.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r284c1038",
+        "height": 501.2,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r1482c5218",
+        "height": 440.0,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 37.58,
+    "location": "shift|elevation",
+    "longitude": -81.53,
+    "ned_center_m": 566.5623168945312,
+    "ned_col": 354497,
+    "ned_max_m": 589.0946655273438,
+    "ned_min_m": 388.25787353515625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 200.8367919921875,
+    "ned_row": 167117,
+    "ned_sha256": "30ffaf3a9b13cec17c523c71ed96ea55a81c8d0602f6a7bdb2ae45e44422d49c",
+    "outside_range": false,
+    "par": "wv467029.par",
+    "par_sha256": "02b7e93ee34048dc00143174b071c81b4b4782f06b027c70d83316b424c1d2dd",
+    "reported_m": 402.6408,
+    "reported_minus_ned_m": -163.92151689453124
+  },
+  "wy481000.par": {
+    "elevation": 4875,
+    "grids": {
+      "daymet": {
+        "cell": "tile11916/r4857c3931",
+        "height": 1553.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r144c399",
+        "height": 1568.44,
+        "valid": {
+          "high": 10838,
+          "low": 10838,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r783c2023",
+        "height": 1544,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 43.41,
+    "location": "shift|offset",
+    "longitude": -108.16,
+    "ned_center_m": 1536.9945068359375,
+    "ned_col": 258629,
+    "ned_max_m": 1685.0908203125,
+    "ned_min_m": 1483.42236328125,
+    "ned_pixels": 1296,
+    "ned_relief_m": 201.66845703125,
+    "ned_row": 146129,
+    "ned_sha256": "84d7a1d818596808414328e4a9721a7cab38fdba5733d21f5277ae59f94b9eb3",
+    "outside_range": false,
+    "par": "wy481000.par",
+    "par_sha256": "3b034f64baa0f31d1fcab2799a84f8e09f97d848c3ef02504efdc70a416c025d",
+    "reported_m": 1485.9,
+    "reported_minus_ned_m": -51.09450683593741
+  },
+  "wy481175.par": {
+    "elevation": 5160,
+    "grids": {
+      "daymet": {
+        "cell": "tile12096/r4733c3866",
+        "height": 1729.0,
+        "valid": {
+          "high": 10950,
+          "low": 10950,
+          "p": 10950,
+          "solar": 10950
+        }
+      },
+      "gridmet": {
+        "cell": "r117c374",
+        "height": 2273.96,
+        "valid": {
+          "high": 10835,
+          "low": 10835,
+          "p": 10838,
+          "solar": 10958
+        }
+      },
+      "prism": {
+        "cell": "r651c1902",
+        "height": 1622,
+        "valid": {
+          "high": 10958,
+          "low": 10958,
+          "p": 10958,
+          "solar": 10958,
+          "td": 10958
+        }
+      }
+    },
+    "latitude": 44.51,
+    "location": "shift|offset",
+    "longitude": -109.17,
+    "ned_center_m": 1663.4931640625,
+    "ned_col": 254993,
+    "ned_max_m": 1934.499755859375,
+    "ned_min_m": 1542.103515625,
+    "ned_pixels": 1296,
+    "ned_relief_m": 392.396240234375,
+    "ned_row": 142169,
+    "ned_sha256": "7ef3de908e7964edd3eb1f0d9c2c743246cef60a33f1c260ccb81db25351e272",
+    "outside_range": false,
+    "par": "wy481175.par",
+    "par_sha256": "37e934de9bcee79fc760f1bf4ad0779e27ed89230825b0b286a77988a13ed5c2",
+    "reported_m": 1572.768,
+    "reported_minus_ned_m": -90.72516406249997
+  }
+}

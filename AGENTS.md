@@ -56,6 +56,29 @@ read it before writing port code. Summary:
   [`.agent/PLANS.md`](.agent/PLANS.md). The ExecPlan coordinates packages but
   does not replace their independent authority, evidence, or terminal state.
 
+## Minimal changes for targeted requests
+
+Preserve existing behavior and appearance by default. For a targeted
+refinement, the requested change defines the scope of autonomous work.
+
+- Identify what should change and what must stay the same before editing.
+  A scoring correction leaves the grading scale, map, charts and controls
+  intact unless the operator asks to change them.
+- Preserve colors, typography, spacing, layout, marker shapes, fills, sizes,
+  line weights and dash patterns outside the requested change.
+- When asked to match an existing convention, inspect and reuse its
+  implementation. For example, changing how historical points appear
+  must leave estimated points and other series unchanged.
+- Keep adjacent improvements as suggestions. Implement them only when
+  requested. Keep independent refinements in separate, reversible commits
+  where practical.
+- For visible changes, capture before and after screenshots with the same
+  data, selection, viewport and interaction state. Compare affected views
+  and an unchanged example at desktop and mobile widths. Before deployment,
+  investigate unexpected differences and revert unintended changes.
+- Review the final diff against the request. Every change must support
+  the requested outcome or its verification.
+
 ## Autonomy and campaign continuity
 
 Agents are expected to advance the operator's scientific objective, not merely

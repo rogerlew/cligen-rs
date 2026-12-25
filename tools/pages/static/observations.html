@@ -1,0 +1,222 @@
+<main class="wrap notebook measures" id="main" tabindex="-1">
+  <div class="eyebrow">
+    US 2027 &nbsp; / &nbsp; <a href="./#guide">Methods</a>
+  </div>
+  <h1>Observations and fit errors</h1>
+  <p class="lead">
+    A fit error tells you how far a weather estimate was from a station
+    measurement over the same dates. It can help us find problems even when the
+    weather grids agree with one another.
+  </p>
+  <aside class="notice">
+    <strong>Why 249 stations here and 2,617 on the Daymet map?</strong>
+    <p>
+      The <a href="daymet.html">Daymet map</a> compares three grids. To check
+      precipitation against gauges we also need a reliable station match, enough
+      complete months and a record assigned to the development group. That
+      leaves 249 sites for the primary comparison.
+    </p>
+    <a href="independence.html"
+      >Could our gauges also be inputs to the grids?</a
+    >
+  </aside>
+  <article>
+    <h2>Which observations did we use?</h2>
+    <p>
+      We linked the 2015 station catalog to NOAA’s daily station archive
+      (GHCN-Daily) using station identifiers, location histories and dates. We
+      checked for moves and ambiguous matches. We excluded missing values,
+      records that failed quality checks and ambiguous precipitation
+      accumulations. A trace kept its reported value.
+    </p>
+    <p>
+      We grouped stations in 400 km squares and kept a 50 km buffer between
+      different study groups. Of the 298 locations assigned to development, 290
+      supplied at least one comparison. The separate calibration and evaluation
+      groups contribute no observations to the fit errors below.
+    </p>
+    <div
+      class="scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Matched observations by measure"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">1991–2020 comparison</th>
+            <th scope="col">Stations</th>
+            <th scope="col">Station-months</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Precipitation above 0 mm</th>
+            <td>249</td>
+            <td>2,581</td>
+          </tr>
+          <tr>
+            <th scope="row">Precipitation of at least 1 mm</th>
+            <td>248</td>
+            <td>2,535</td>
+          </tr>
+          <tr>
+            <th scope="row">Daily highs and lows</th>
+            <td>288</td>
+            <td>3,073</td>
+          </tr>
+          <tr>
+            <th scope="row">Mean dew point</th>
+            <td>41</td>
+            <td>485</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      One <strong>station-month</strong> is one location and one calendar month
+      pooled across eligible years. All the qualifying Julys at a station count
+      once. A station can appear in several rows. We had no comparable station
+      measurements of solar energy.
+    </p>
+    <h2>How did we match the dates?</h2>
+    <p>
+      For a July comparison we first required complete July records in the
+      station history and each contributing grid. We then kept dates they
+      shared. When Daymet contributes, leap years include February 29 and omit
+      December 31. We never join days across a gap to count a wet spell.
+    </p>
+    <p>
+      A fit comparison needs at least 10 complete years for that month. A
+      catalog update needs 24 complete years of grid data. The years behind an
+      exported value can therefore differ from those behind its fit error.
+    </p>
+    <p>
+      For precipitation, each series also needs at least 30 wet days, some
+      variation in wet-day amounts and at least 30 consecutive-day pairs
+      following each starting condition, wet and dry. The primary test counts
+      any precipitation above zero. We repeat the calculation at 1 mm, excluding
+      lighter amounts from the total.
+    </p>
+  </article>
+  <article>
+    <h2>How do we calculate an error?</h2>
+    <p>
+      We calculate the same monthly statistic from the grids and from the
+      station record, then subtract the observed value from the estimate.
+      Positive errors mean the estimate was high. Negative errors mean it was
+      low. Their average is the <strong>bias</strong>.
+    </p>
+    <div class="notice">
+      <strong
+        >Example with two July wet-day means in one geographic block</strong
+      >
+      <p>
+        Suppose one gauge averages 8 mm per wet day and the model estimates 9.5
+        mm. Its error is +1.5 mm. At a second station the error is −0.5 mm. The
+        bias is (+1.5 − 0.5) ÷ 2 = +0.5 mm.
+      </p>
+      <p>
+        For <strong>mean absolute error</strong> (MAE) we ignore the signs. The
+        two errors average (1.5 + 0.5) ÷ 2 = 1 mm. A second block with an MAE of
+        2 mm would bring the two-block average to 1.5 mm, however many stations
+        it contained.
+      </p>
+    </div>
+    <p>
+      We average absolute errors within each geographic block, then give each
+      block equal weight so densely sampled areas have less influence. Both
+      precipitation tests cover 42 blocks. To check large misses we also pool
+      individual absolute errors for each measure and take the 95th percentile.
+      This describes errors in monthly statistics. It says nothing about the
+      size of individual storms.
+    </p>
+    <h2>How can millimeters and probabilities share a score?</h2>
+    <p>
+      We divide each measure’s block-averaged MAE by a fixed scale, then average
+      the seven scaled precipitation errors. For instance, 1.5 mm of error in
+      wet-day mean and five percentage points of error in wet frequency each
+      contribute one unit before averaging. Lower scores are better.
+    </p>
+    <div
+      class="scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Precipitation error scales"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col">One unit of error</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Wet-day mean</th>
+            <td>1.5 mm</td>
+          </tr>
+          <tr>
+            <th scope="row">Wet-day standard deviation</th>
+            <td>2 mm</td>
+          </tr>
+          <tr>
+            <th scope="row">Wet-day skew</th>
+            <td>0.75</td>
+          </tr>
+          <tr>
+            <th scope="row">Wet after wet, wet after dry, wet frequency</th>
+            <td>5 percentage points each</td>
+          </tr>
+          <tr>
+            <th scope="row">Precipitation per calendar day</th>
+            <td>0.3 mm/day</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      A decrease from 0.50 to 0.47 gives (0.50 − 0.47) ÷ 0.50 = 6% improvement.
+      For a precipitation change to pass, each measure needs at least 10 blocks.
+      The combined score must improve by at least 2% and improve in more than
+      half the blocks. No measure’s MAE may rise by more than 5% or its 95th
+      percentile by more than 10%. Both wet-day definitions must pass.
+      <a href="balance.html"
+        >Explore a case where the average improved and the change still
+        failed</a
+      >.
+    </p>
+  </article>
+  <article>
+    <h2>What does this tell me about my station?</h2>
+    <p>
+      When available, the local absolute fit error divided by its scale enters
+      the <a href="./#guide">station screening calculation</a>. We take the
+      largest available discrepancy, also considering grid spread, terrain
+      adjustments and changes over time. A missing fit error means we lack a
+      comparison. It never counts as zero error. For temperatures and dew point
+      one screening unit is 1 °C.
+    </p>
+    <p>
+      These records helped us develop the method. Grids may also use some of the
+      same observations, and a grid cell covers a larger area than a gauge. The
+      comparisons cannot establish independent accuracy or give a prediction
+      interval for an individual station.
+    </p>
+    <p>
+      <a href="@REPO@/20261224-us-2027-b1-b2/artifacts/results.md"
+        >Station audit</a
+      >
+      ·
+      <a href="@REPO@/20261224-us-2027-b3a-b3b/artifacts/results.md"
+        >Matched comparisons</a
+      >
+      ·
+      <a href="@REPO@/20261224-us-2027-b3a-b3b/artifacts/scores.csv"
+        >Scores by field</a
+      >
+      ·
+      <a href="releases.html#weights">Model weights</a>
+    </p>
+  </article>
+</main>

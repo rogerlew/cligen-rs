@@ -1,0 +1,141 @@
+<main class="wrap notebook balance frequency" id="main" tabindex="-1">
+  @STUDY_LINKS@
+  <div class="eyebrow">Investigation 08 · 24 December 2026</div>
+  <h1>Can we test the model with gauges the grids never saw?</h1>
+  <p class="notice">
+    Update · <a href="decisions.html#d17">We promoted B3.8</a> to the
+    <a href="./">station explorer</a>. This page records the earlier
+    investigation.
+  </p>
+  <p class="lead">
+    B3.8 did well when we took turns leaving out each region. But a rain gauge
+    we left out could still have helped create the weather grids. That would
+    give our model a head start on the test.
+  </p>
+  <p>
+    <a href="joint.html">07 · Wet days and spell length</a> &nbsp; / &nbsp;
+    <a href="decisions.html#d16">Decision 16 · Keep independent testing open</a>
+  </p>
+  <article>
+    <h2>What we found in the PRISM station lists</h2>
+    <p>
+      We set aside 111 stations for calibration and evaluation. All 111 had an
+      identifier in at least one of two places. We found 110 in station lists
+      for the older climate averages, and 103 in the daily lists we sampled.
+      Many appear in both.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Group</th>
+          <th scope="col">Stations</th>
+          <th scope="col">Older normals</th>
+          <th scope="col">Daily sample</th>
+        </tr>
+      </thead>
+      <tbody id="matches">
+        @MATCHES@
+      </tbody>
+    </table>
+    <p>
+      We checked one date per year from 1991 to 2020, rotating through the
+      calendar months. For 101 of the 111 stations, a daily match also had a
+      NOAA record active on that date and a location within 1 km. A match tells
+      us the gauge may have contributed. It cannot tell us how much it
+      influenced a particular cell. Missing from the sample? The gauge may still
+      appear on other days.
+    </p>
+    <h2>Why look at older climate averages?</h2>
+    <p>
+      Our study period is still 1991–2020. The earlier audit checked PRISM’s
+      station lists for those 30-year averages, also known as normals. We
+      learned that PRISM used the <strong>1981–2010 normals</strong> as a
+      starting point for historical estimates where it used climate averages.
+      The newer normals came into use for dates beginning in 2021. The date on
+      the download label alone doesn’t tell us which averages went into a
+      historical estimate.
+    </p>
+    <p>
+      <a href="https://www.prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+        >PRISM’s daily methods</a
+      >
+      · <a href="https://prism.oregonstate.edu/faq/">Station inventories</a> ·
+      <a href="https://www.climatologylab.org/gridmet.html"
+        >How gridMET uses PRISM</a
+      >
+    </p>
+  </article>
+  <section class="panel padded" aria-labelledby="watershed">
+    <h2 id="watershed">A possible local test in Riesel, Texas</h2>
+    <p>
+      <a href="https://doi.org/10.1002/jeq2.70236"
+        >Hirsch-Schantz and colleagues</a
+      >
+      describe 15 gauges outside the networks used to build the grids. We
+      compared their published coordinates with
+      <a
+        href="https://www.ars.usda.gov/plains-area/temple-tx/grassland-soil-and-water-research-laboratory/docs/riesel-rainfall-subdaily-data/"
+        >USDA’s station pages</a
+      >. Switch between them to see how many different cells would supply
+      estimates for the 15 gauges.
+    </p>
+    <div class="controls">
+      <label
+        >Gauge coordinates<select id="positions">
+          <option value="cells">Published study</option>
+          <option value="ars_cells">USDA station pages</option>
+        </select></label
+      >
+    </div>
+    <p id="support" class="notice" role="status">Loading gauge locations…</p>
+    <p>
+      Three gauges change cell in at least one grid. The largest discrepancy is
+      about 538 metres between the study’s plot gauge and USDA’s W9. A small
+      shift can move a point across a cell boundary.
+    </p>
+    <details>
+      <summary>Compare locations for all 15 gauges</summary>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Study</th>
+            <th scope="col">USDA</th>
+            <th scope="col">Offset (m)</th>
+            <th scope="col">Cell changes</th>
+          </tr>
+        </thead>
+        <tbody id="locations">
+          @LOCATIONS@
+        </tbody>
+      </table>
+      <p>
+        The weather yard and plot gauge pairings are tentative. These
+        differences could reflect survey dates, instrument changes or different
+        sites. We need dated station histories to resolve them.
+      </p>
+    </details>
+  </section>
+  <article>
+    <h2>What would count as independent evidence?</h2>
+    <p>
+      The Riesel gauges are more than 13 km from the nearest PRISM input we
+      found. That is encouraging. We still need to verify the path from each
+      gauge to upstream data providers, check changes in equipment and resolve
+      flagged years at gauge 84A.
+    </p>
+    <p>
+      All 15 gauges are in one geographic block that also contains three of our
+      development stations. Even with separate observations, the watershed could
+      answer a local question only. Our national test requires at least ten
+      eligible blocks for every measure. We kept the reserved observations
+      sealed and left B3.5 as our development baseline.
+    </p>
+    <p>
+      <a href="observations.html">How we measure errors</a> ·
+      <a href="@B39@/design.md">Test protocol</a> ·
+      <a href="@B39@/results.md">Evidence and limits</a> ·
+      <a href="@B39@/replay.md">Reproduce the screen</a> ·
+      <a href="independence.json" download>Location and inventory counts</a>
+    </p>
+  </article>
+</main>

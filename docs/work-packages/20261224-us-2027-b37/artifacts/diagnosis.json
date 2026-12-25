@@ -1,0 +1,44 @@
+{
+  "mm1": {
+    "both_gauge": {
+      "bias": -9.036060898246352e-05,
+      "mae": 0.0013696832969592163
+    },
+    "from_frequency": 0.015830953000314337,
+    "from_persistence": -0.020457203910069884,
+    "gauge_frequency_fixed_persistence": {
+      "bias": -0.019060582759056584,
+      "mae": 0.01964903349182626
+    },
+    "gauge_nonstationarity": -9.036060898246352e-05,
+    "prism_frequency_gauge_persistence": {
+      "bias": 0.017227574151327633,
+      "mae": 0.019843152252083416
+    },
+    "trial": {
+      "bias": -0.004716611518738013,
+      "mae": 0.013726406098865138
+    }
+  },
+  "positive": {
+    "both_gauge": {
+      "bias": -0.00011029668362277718,
+      "mae": 0.00182888823711155
+    },
+    "from_frequency": 0.018286475312255697,
+    "from_persistence": -0.010430928122716685,
+    "gauge_frequency_fixed_persistence": {
+      "bias": -0.00892750885034692,
+      "mae": 0.014583704358978515
+    },
+    "gauge_nonstationarity": -0.00011029668362277718,
+    "prism_frequency_gauge_persistence": {
+      "bias": 0.019789894584625465,
+      "mae": 0.02732054575890212
+    },
+    "trial": {
+      "bias": 0.007745250505916233,
+      "mae": 0.017335642194088726
+    }
+  }
+}

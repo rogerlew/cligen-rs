@@ -1,0 +1,92 @@
+{
+  "grids": {
+    "daymet": {
+      "abs_elevation_m": {
+        "ge100": 93,
+        "median": 6.832,
+        "n": 2752,
+        "p95": 76.806
+      },
+      "cells": 2726,
+      "centers": 2727,
+      "median_km": 0.414,
+      "p95_km": 0.628
+    },
+    "gridmet": {
+      "abs_elevation_m": {
+        "ge100": 175,
+        "median": 9.536,
+        "n": 2701,
+        "p95": 117.32
+      },
+      "cells": 2696,
+      "centers": 2701,
+      "median_km": 1.627,
+      "p95_km": 2.55
+    },
+    "prism": {
+      "abs_elevation_m": {
+        "ge100": 65,
+        "median": 5.88,
+        "n": 2702,
+        "p95": 60.531
+      },
+      "cells": 2701,
+      "centers": 2702,
+      "median_km": 0.371,
+      "p95_km": 0.484
+    }
+  },
+  "point_screen": {
+    "calibration": {
+      "blocks": 17,
+      "full_history": 64,
+      "independent": 0,
+      "normal_overlap": 76,
+      "shared_24": 2,
+      "shared_30": 0,
+      "single_position": 7,
+      "stations": 76,
+      "supported_24": 2,
+      "supported_30": 1
+    },
+    "evaluation": {
+      "blocks": 6,
+      "full_history": 30,
+      "independent": 0,
+      "normal_overlap": 35,
+      "shared_24": 4,
+      "shared_30": 0,
+      "single_position": 2,
+      "stations": 35,
+      "supported_24": 4,
+      "supported_30": 2
+    },
+    "fit": {
+      "blocks": 42,
+      "full_history": 252,
+      "independent": 0,
+      "normal_overlap": 297,
+      "shared_24": 24,
+      "shared_30": 0,
+      "single_position": 16,
+      "stations": 298,
+      "supported_24": 28,
+      "supported_30": 8
+    }
+  },
+  "terrain": {
+    "ned_relief_m": {
+      "ge100": 312,
+      "median": 20.979,
+      "n": 2757,
+      "p95": 176.633
+    },
+    "reported_minus_ned_m": {
+      "ge100": 83,
+      "median": 6.19,
+      "n": 2757,
+      "p95": 69.954
+    }
+  }
+}

@@ -1,0 +1,249 @@
+<main id="main" class="wrap inquiry" tabindex="-1">
+  @STUDY_LINKS@
+  <div class="eyebrow">Investigation 01 · 24 December 2026 · 1991–2020</div>
+  <h1>Where does Daymet differ?</h1>
+  <p>
+    Compare Daymet with the average of PRISM and gridMET at the same stations.
+    Positive values mean Daymet is higher. Across 2,617 stations, the median
+    annual gap is +3.66%. The largest gaps cluster in the West.
+    <a href="#interpretation">What does that tell us?</a>
+  </p>
+  <div class="controls">
+    <label>Measure<select id="metric"></select></label>
+    <label
+      >Month<select id="month">
+        <option value="-1">All months</option>
+      </select></label
+    >
+    <label
+      >Region<select id="region">
+        <option value="">All regions</option>
+        <option value="west">West of 110°W</option>
+        <option value="central">110°W to 90°W</option>
+        <option value="east">90°W and east</option>
+      </select></label
+    >
+    <label
+      >Difference<select id="units">
+        <option value="pct">Percent</option>
+        <option value="raw">Original units</option>
+      </select></label
+    >
+    <button id="reset">Reset</button>
+  </div>
+  <section id="chart">
+    <div class="stats" id="stats"></div>
+    <div id="plot"></div>
+    <div class="controls minor">
+      <span class="neg">← Daymet lower</span><strong id="axis"></strong
+      ><span class="key">Daymet higher →</span>
+    </div>
+    <p id="read" class="minor" aria-live="polite"></p>
+    <label
+      ><input
+        type="checkbox"
+        style="display: inline; min-height: 0"
+        id="tight"
+      />
+      Only where PRISM and gridMET differ by at most 5% of their average</label
+    >
+  </section>
+  <section>
+    <h2>Annual precipitation gaps</h2>
+    <p>
+      Orange means Daymet is lower than the PRISM and gridMET midpoint. Green
+      means it is higher. The map and counts always use annual percentages, even
+      when the chart shows a monthly measure. The region and 5% filters apply to
+      both. Select a point to find it in the table.
+    </p>
+    <ul id="bands" aria-label="Annual gap and number of stations">
+      <li class="glow">Below −20% <strong></strong></li>
+      <li class="glower">−20% to −5% <strong></strong></li>
+      <li class="gmid">Less than 5% either way <strong></strong></li>
+      <li class="ghigher">+5% to +20% <strong></strong></li>
+      <li class="ghigh">Above +20% <strong></strong></li>
+    </ul>
+    <p class="minor">
+      Colors use unrounded gaps. Exactly 5% and 20% fall in the lighter orange
+      or green bands.
+    </p>
+    <div class="map">
+      <svg
+        id="atlas"
+        role="img"
+        aria-label="Annual differences by station. Equivalent values appear in the searchable table."
+        viewBox="0 0 1000 610"
+      ></svg>
+      <div class="mapcontrols">
+        <button id="plus" aria-label="Zoom in">+</button
+        ><button id="minus" aria-label="Zoom out">−</button
+        ><button id="resetMap" aria-label="Reset zoom">↺</button>
+      </div>
+      <div hidden id="tip"></div>
+    </div>
+  </section>
+  <section>
+    <div class="controls">
+      <h2 id="count"></h2>
+      <label
+        >Find a station<input
+          id="filter"
+          placeholder="Name, filename or state"
+          type="search"
+      /></label>
+      <label
+        >Order by<select id="sort">
+          <option value="abs">Largest absolute gap</option>
+          <option value="hi">Daymet highest first</option>
+          <option value="lo">Daymet lowest first</option>
+        </select></label
+      >
+    </div>
+    <p class="minor" id="hint"></p>
+    <div
+      class="scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Station comparison table"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th>Station</th>
+            <th>Month</th>
+            <th>PRISM</th>
+            <th>gridMET</th>
+            <th>Daymet</th>
+            <th>Gap</th>
+            <th>Gap (%)</th>
+            <th>Elevation (m)</th>
+            <th>Relief (m)</th>
+          </tr>
+        </thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+    <div class="controls" style="margin-top: 12px">
+      <button id="prev">Previous</button><span id="page"></span
+      ><button id="next">Next</button>
+    </div>
+  </section>
+  <aside>
+    <details>
+      <summary>Definitions and limitations</summary>
+      <p>
+        Annual totals sum monthly precipitation rates times the mean calendar
+        days per month. The three grids use the same eligible dates. B3.1
+        required complete native months before intersecting dates and retained
+        Daymet’s leap-year gaps. November and December have 29 usable years. The
+        other months have 30. The annual sample covers all 2,617 resolved
+        stations with three grids, including months where the station file
+        retained historical parameters.
+      </p>
+      <p>
+        Monthly comparisons use 30,672 station-months with enough gridded days
+        for both wet thresholds. Wet-day mean measures precipitation on wet
+        days. Frequency measures the share of all days classified as wet. Wet
+        contribution divides total precipitation on qualifying days by all
+        eligible days. Selecting ≥1 mm omits amounts below 1 mm. Frequency gaps
+        in original units are percentage points.
+      </p>
+      <p>
+        Relative gap = 100 × (Daymet − midpoint) / midpoint. The midpoint is the
+        arithmetic mean of the other two values for the chosen measure. Bins
+        include the lower boundary. The first and last bins include the tails.
+        Elevation is the station’s reported height. Relief is the local NED
+        elevation range. PRISM and gridMET share inputs. These comparisons
+        cannot establish which product is correct.
+      </p>
+    </details>
+    <div class="reading" id="interpretation">
+      <h2>Does the gap mean Daymet is too wet?</h2>
+      <p>
+        The three grids disagree. Daymet V4 R1 averages 901 mm per year at these
+        stations, compared with 866 for PRISM and 863 for gridMET. This gives
+        every station equal weight. It is not an area average for the United
+        States.
+        <a href="https://www.climatologylab.org/gridmet.html"
+          >gridMET uses PRISM spatial information</a
+        >, so their agreement supplies less independent evidence than two
+        separate networks would.
+      </p>
+      <p>
+        At 98 stations Daymet differs from the midpoint by more than 20% while
+        PRISM and gridMET differ from each other by at most 5%. Daymet is wetter
+        at 96 of them. Of the 98, 88 are west of 110°W. Terrain, station history
+        and how the grids represent a point can all contribute to those gaps.
+      </p>
+      <h2>Small amounts change the picture</h2>
+      <p>
+        When any measurable precipitation counts, Daymet has 19.5% fewer wet
+        days and 28.8% more precipitation per wet day than the midpoint. At a 1
+        mm threshold, those median differences shrink to 1.8% fewer and 8.4%
+        more. These are relative differences across paired station-months. Each
+        measure has its own median.
+      </p>
+      <h2>What the studies measured</h2>
+      <p>
+        <a href="https://doi.org/10.1038/s41597-021-00973-0"
+          >Thornton et al. (2021)</a
+        >
+        explain how Daymet V4 first decides whether precipitation occurs and
+        then estimates the amount from wet stations. Their cross-validation of
+        the chosen daily timing method found a positive bias of 0.05 mm/day for
+        1988–1990 and 0.09 mm/day for 2015–2017. The authors also report little
+        bias in wet-day frequency. Their tests cover selected years and use a
+        different comparison from ours.
+      </p>
+      <p>
+        Earlier versions also showed regional differences.
+        <a href="https://doi.org/10.1016/j.jhydrol.2016.03.063"
+          >Essou et al. (2016)</a
+        >
+        found Daymet above a four-product average in 86% of 424 basins.
+        <a
+          href="https://www.fs.usda.gov/psw/publications/wright/psw_2022_wright001_stern.pdf"
+          >Stern et al. (2022)</a
+        >
+        found cumulative excesses of 9.5% for Daymet V3 and 4.1% for PRISM
+        against a California station compilation that shared some inputs with
+        the grids.
+      </p>
+      <p>
+        <a
+          href="https://prism.oregonstate.edu/pubs/link/2008_daly-etal_ijoc.pdf"
+          >Daly et al. (2008), figures 14–15</a
+        >
+        found too much precipitation on the sheltered side of Washington’s
+        Olympic Mountains. The exposed side matched basin water balances more
+        closely. That finding cannot explain every coastal outlier.
+      </p>
+      <h2>What happened when we removed Daymet?</h2>
+      <p>
+        Agreement grades rose, but the error against development stations grew
+        at the primary threshold.
+        <a href="decisions.html#d07">Read the experiment and decision</a>. Then
+        <a href="balance.html"
+          >see how we tested a monthly precipitation constraint</a
+        >.
+      </p>
+      <p class="minor">
+        Snapshot 2027.b4.1 ·
+        <a href="@REPO@/20261224-us-2027-b5a-b6/artifacts/replay.md"
+          >Reproduce these figures</a
+        >
+        · <a href="daymet.json" download>Grid comparison data</a> ·
+        <a href="US-Atlas-LICENSE.txt">US Atlas license</a>
+      </p>
+      <p class="minor">
+        <a href="https://prism.oregonstate.edu/"
+          >PRISM Group, Oregon State University</a
+        >, accessed 24 December 2026 ·
+        <a href="https://doi.org/10.1002/joc.3413">Abatzoglou, gridMET</a> ·
+        <a href="https://doi.org/10.3334/ORNLDAAC/2129"
+          >Thornton et al., Daymet V4 R1</a
+        >
+      </p>
+    </div>
+  </aside>
+</main>

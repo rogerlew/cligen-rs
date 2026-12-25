@@ -1,0 +1,43 @@
+{
+  "2027.b6.3": {
+    "archive": "795989b4a999a8296de43db4946f14e8befc2a10157ce9b9a72a7e94df170f4d",
+    "binary": "9dbe725b74f69000608e58f602e034673af1acd9c99e95097d27f0d79599b719",
+    "collection": "us-2027",
+    "database": "44792bc827c87d22fac80c5db582fc8cff2142f1da2eb8e1e8b9e7d204b53264",
+    "document_schema": 1,
+    "excluded": 92,
+    "manifest": "dc78f1791e153acc09b213f429039ae16ab0164342476f69b92ac17f0f969046",
+    "max_roundtrip_error": {
+      "dew": 0.0002781762017125544,
+      "p_mean": 0.0012702458683175877,
+      "p_sd": 0.001270007109778426,
+      "p_skew": 0.00045505038813331566,
+      "sdmax": 0.00027778914733911364,
+      "sdmin": 0.00027780744109939803,
+      "solar": 0.00021037765897702343,
+      "solar_sd": 0.00020942874243257137,
+      "tmax": 0.00277142368811667,
+      "tmin": 0.002704867674491851,
+      "wd": 5.000414080341686e-05,
+      "ww": 5.000800479465495e-05
+    },
+    "normal_period": "1996-2025",
+    "par_format": "cligen_par_5_32_3",
+    "provisional": true,
+    "recipe": {
+      "fit_period": "1991-2020",
+      "grid_reads": "f7ce11d1f5111a8ee68394b71ccc49fd7aa706d44d1b49f810a11c559a7620df",
+      "odds_wd": 1.0288614116006884,
+      "odds_ww": 0.9096949346317971,
+      "parameters": "0d82ade616d38ecafb15765dd5d5f0ae47f6f341d9147dfd82d4d672fc6871ca",
+      "training_blocks": 42
+    },
+    "reconciliation": "B3.8",
+    "revision": 4,
+    "source_manifest": "b98208cb2b04cb4555d290402b20351ae1f447050386e23f0190e9c7a8eda884",
+    "sources": "98db7e7ee0942e307cfde062950694e1a34209ed6d987bfb339801da3e875e66",
+    "stations": 2673,
+    "updated": 377626,
+    "version": "2027.b6.3"
+  }
+}

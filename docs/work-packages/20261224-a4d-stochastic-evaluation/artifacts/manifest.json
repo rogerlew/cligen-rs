@@ -1,0 +1,2009 @@
+[
+  {
+    "index": 100,
+    "scenario": [
+      0,
+      30,
+      "continuous",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 18,
+        "below": 135,
+        "dry": 8587,
+        "within": 2217
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "67d42a22ffdf5474e70a52b5d4038fa51c2b2a1eee9f1fc0ae1d2741a28be87b",
+      "parent_sha256": "9302ebf6057f91cf6ce10274f1a403a0e9e92e6ac7f31cc8d075f9c1d42aeb3c",
+      "parquet_sha256": "d668d00f4941bdfc84d2aab5f8be061e8b1ea6dd010b814980d318c57abc97fc",
+      "process_sha256": "51eb94738d6cb2cde6f142f0e0788974b72b85a690ca74b570252db298295c68",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "104483cebb54b5a92fde230713dec02fca519c09d5a12ff5d403a1218b88e660",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "5551c79aa0119c0679e3db80d793e1ee640ceda2812bc488af21443de96076bb",
+      "seed": 20261324,
+      "solar_limit": 8,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 109115830123312538832082097264537256575,
+          "state": 220710112835537029195199603525716780022
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 5).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 21).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 22).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 24)."
+    ]
+  },
+  {
+    "index": 101,
+    "scenario": [
+      0,
+      30,
+      "continuous",
+      48000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 22,
+        "below": 150,
+        "dry": 8588,
+        "within": 2197
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "23d90514b438af66a28109662e39b94aa7a0ca7f50cf4e69ec9517cf583dd149",
+      "parent_sha256": "f280267f5d8bbdbf7d08603f8c65353b81c2663440961fc9060e37c6edeb4263",
+      "parquet_sha256": "bf18b7844cd15954b8334dade825f138bbeb846e1574db6386ce52196859d7ff",
+      "process_sha256": "b26e718917c8e9bb3f55f02a9a50ac070d7f693f1098364f9cc7d977af9729fa",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "4e6c58703e9f28dcc24772b254fa95b27b96734d695e5c01c07f180de75f12f7",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "037413662605f7d5292000fede3ae6fa1374b10d3cfe12716b85edc56d389bb2",
+      "seed": 20261325,
+      "solar_limit": 8,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 123372453962127622094210690067506044619,
+          "state": 314326444980136138772589937622911653669
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 14).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 21).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30)."
+    ]
+  },
+  {
+    "index": 102,
+    "scenario": [
+      0,
+      30,
+      "continuous",
+      95000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 29,
+        "below": 132,
+        "dry": 8587,
+        "within": 2209
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "fdf795b2014fd86e948680e4e21851ddfd8cf86d92fc13532bd9cee04f51147b",
+      "parent_sha256": "b2a7a771de921a3685abf963186bc8add6d8c4898fcf1b7a420888806f0d124e",
+      "parquet_sha256": "cd4b0b2f5721fd09be14dab579f3cc736cb8791862b965e6bad0011b44b25d81",
+      "process_sha256": "2148b1ddd000c0b82140c49e367fbf5453ea2066be8b9c06dde335bced172c66",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "8d1327bac33f4a8f8fb41451b1f1b087bd94442915ee35ed4a4837f0e66aeb19",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "7d7973e7242c0da83c51cee5940cd785c4e3fc13b7b12dcd766f6bfb9992545f",
+      "seed": 20261326,
+      "solar_limit": 10,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 38575094531129824999738151461900347047,
+          "state": 255666203168148803574664545371167410668
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 12).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 13).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 15)."
+    ]
+  },
+  {
+    "index": 103,
+    "scenario": [
+      0,
+      30,
+      "k10",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 18,
+        "below": 135,
+        "dry": 8587,
+        "within": 2217
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "da77ca3b716bc10a508db898dae83ef0d723b341c6a08ba4776b8a72448b126d",
+      "parent_sha256": "109cd878a2b35ec6c7ff3d563e6636c82b4fe5a2281692cc48a80297e7c93181",
+      "parquet_sha256": "3b06d45bde60995e162898101da487c1c59652b34c6ab495adb503a0e619d9d0",
+      "process_sha256": "38c302e10933443aa2321795e0f1fe93b8acb3f06957b10576f4ff35b66bee95",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "a527c04086b62f8e5549f067ff1720c84733435dd0b555315160ed5db69826f4",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "155590107f81fd7f26b84f896c8d160c4665dcc2783431e7457b1249f1f672e5",
+      "seed": 20261327,
+      "solar_limit": 15,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 216990711809509279209085913102179327721,
+          "state": 113991213324670944946191642438756631995
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 5)."
+    ]
+  },
+  {
+    "index": 104,
+    "scenario": [
+      0,
+      30,
+      "k10",
+      48000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 22,
+        "below": 150,
+        "dry": 8588,
+        "within": 2197
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "d297b3116285a6cd0c77add15ff9d02dc28cc505600553f7100165856666b6e9",
+      "parent_sha256": "dd88fa7596518a5448fa2ad055e8720dc370c03d34b901048a5545bf98661fda",
+      "parquet_sha256": "c09022a7d3d58a21ca23cba026d1e0680832e5c7e797b7077960995de8d22d3f",
+      "process_sha256": "4144a896d1cf6386139d25d32896bd8145ef5c616f8c5e7a46b2db2ce515a6fc",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "6a17d07a8a919240ca8f64a5b324b9f553bd24c3f044784cd9725db2db1a00e9",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "8ea6af328e9df16ef66665732b566be45a01ce025b3d893b876762dc21c21cc6",
+      "seed": 20261328,
+      "solar_limit": 5,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 95473383073841662127394458363296018851,
+          "state": 211369850093323658644441746263976157295
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 25)."
+    ]
+  },
+  {
+    "index": 105,
+    "scenario": [
+      0,
+      30,
+      "k10",
+      95000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 29,
+        "below": 132,
+        "dry": 8587,
+        "within": 2209
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "716e20684512784b748afa3331cd4cc9ac657dfe0604e77c8d52ddcb02f5c973",
+      "parent_sha256": "c6c164f47167b17c49c690fb064aed9bbfa913e1de9efdce099438bec27e0388",
+      "parquet_sha256": "4e5e2532cc28df9b251514968f2a18901f460b3c5291854c6b076c15f39b6354",
+      "process_sha256": "6768cd938731fdcb6a42402f2959aaddc73e132a88dd1e016398038544f7f1fa",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "aac6e1b1bdbe55914ca2cf3de6201bbdffab117b7b4ebd3fbf3b1dc240e771b1",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "428a6963380bc5c8c80176263d81a1bcfcdc68630a2db76ff0158f942f7467da",
+      "seed": 20261329,
+      "solar_limit": 7,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 290859123569212650512472208654895945375,
+          "state": 339172057495983022289925692394130724635
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 15).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 16).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30)."
+    ]
+  },
+  {
+    "index": 106,
+    "scenario": [
+      0,
+      100,
+      "continuous",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 79,
+        "below": 477,
+        "dry": 28639,
+        "within": 7329
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "b8e4ad58a33afb8a0c620bf7af5c8fc445fa30e6ff1e4d6079fe76405235a8da",
+      "parent_sha256": "f9d63ead959418d29d88c8f0e84a46f8114608b984e7960d4e2ad05e388356e7",
+      "parquet_sha256": "69cdc25c260ccc9939d2ab1bdbedfb36f0bef51326487a254194b6b17bb77f60",
+      "process_sha256": "1574bdde3aa8e3a189d5f56e7391b0fd263dff179c26152a908febe704926191",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "92178d43c24e63a1b285da40809f0bd8095552e95be10b3e3cd49febfebfa449",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "35c691e353ed43d1c865d1fe8d7345bcb7bbc42afa4caf0097b43daa3d5b3d61",
+      "seed": 20261330,
+      "solar_limit": 25,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 42824506772531136066084574439681629213,
+          "state": 139060119393050964830353935324143911582
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 5).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 21).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 22).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 24)."
+    ]
+  },
+  {
+    "index": 107,
+    "scenario": [
+      0,
+      100,
+      "continuous",
+      48000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 87,
+        "below": 474,
+        "dry": 28760,
+        "within": 7203
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "73067cb7c75170a9e0881f5d05d6e09ea11c312dfbe5956abb60dceb82e4d347",
+      "parent_sha256": "82cb4319c48319ae35521e0dc9383e1fef11f1bd9fe48314b6ed4fe23a8bada1",
+      "parquet_sha256": "2d936e3f9ea5ddf1bacb480a806ab4b80186a9bb09c0fb141b57933aac8437e8",
+      "process_sha256": "f66e61b514a360f4e2be3ad41fbd0d17bf1d462555660d567049be72d9d0474d",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "aa325bdba853c03a0445087daf598554cb359714d3ca31a9d827de844b131421",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "d72502329e97b14640247108a3591f79c5544009af90b9dd55d4052d5731e7ca",
+      "seed": 20261331,
+      "solar_limit": 29,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 244390538039002332293515430604037058289,
+          "state": 121040213656395503908722654406259893062
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 14).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 21).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 32).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 54)."
+    ]
+  },
+  {
+    "index": 108,
+    "scenario": [
+      0,
+      100,
+      "continuous",
+      95000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 80,
+        "below": 467,
+        "dry": 28761,
+        "within": 7216
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "5cba35a39a32eed93a3f3205bd4831fc2f9b44f09239cd50b872885e7e6b0935",
+      "parent_sha256": "cae70c9169a66714229958a77975398a74dea8c5eb041c32800e5d1b777505cb",
+      "parquet_sha256": "fddb1fb9013926451677d1169f0379c173aed03d33f960b7531dad8693009aaf",
+      "process_sha256": "9fea4e1a41e07e96b8a244ee45106b3cc33541f8fbe8487744ec595c87e15351",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "b0fedf3cbd23c139a0f3e160a39d51e4fe5d561fc08fbfc0ed327369c0d9d9db",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "0930acea0a5fb435ad805a10e98bb7e69e069e7ee4640a10c791379b03d86684",
+      "seed": 20261332,
+      "solar_limit": 42,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 174336037031667119205098408247319886457,
+          "state": 185648711404633521778222898081805228493
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 12).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 13).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 15)."
+    ]
+  },
+  {
+    "index": 109,
+    "scenario": [
+      0,
+      100,
+      "k10",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 79,
+        "below": 477,
+        "dry": 28639,
+        "within": 7329
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "768c44212db27f0eae59b04113d4e0eefa23aa04ce14a1fb435e07b7fdc2f9f3",
+      "parent_sha256": "c553e3239629a8a9b06fc5e9110fcb3fe8459dca3224945050179e9ec85e2882",
+      "parquet_sha256": "5353a591335a97707b3defdf460d88bc577de4d4a7b3062908654fc23e2eee6a",
+      "process_sha256": "6c7ca263ead5512a4356ff10e59f0f43b9c9f3228c0bb0b07f83e5b6d101482a",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "3fed9c647f147c3dd88d609c23982e40b2451a7f1892eb39fca3c28ee7977f8c",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "1efb2d38b4f391df7e88aa1ce6eb6e6fcf6cbf344b1b841469da44fcf87b217e",
+      "seed": 20261333,
+      "solar_limit": 22,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 78296219152409296500953560367328954291,
+          "state": 181716953538255532109605560361469200362
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 5)."
+    ]
+  },
+  {
+    "index": 110,
+    "scenario": [
+      0,
+      100,
+      "k10",
+      48000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 87,
+        "below": 474,
+        "dry": 28760,
+        "within": 7203
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "7f262bb2788cc506300ea3e52a7a03d52c678f7f0c436d8d890d1287eb758935",
+      "parent_sha256": "cca1089e40c0f8cb53527ac2279399781957d67139abea98f918375791fd04f7",
+      "parquet_sha256": "110d510db05c2e60e55160979d9879ce81e6f7712abed676d3a826a806daabce",
+      "process_sha256": "12572ad20ef61c5d94ffcb0851cc503ebcc44136cb8a7ba77febec93ed19fe7e",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "550571050cd699f3c394e8640ef36e6595e623894bb9f3fc8f7d70501ad439e1",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "5d5b5ad0d3ae23cf4b72ebc2f0e6657f48580d247872f6e899eedb9e74aa8dea",
+      "seed": 20261334,
+      "solar_limit": 24,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 1474613384299183606205720963594922257,
+          "state": 53373753498043138401524956547027917480
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 32).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 54)."
+    ]
+  },
+  {
+    "index": 111,
+    "scenario": [
+      0,
+      100,
+      "k10",
+      95000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 80,
+        "below": 467,
+        "dry": 28761,
+        "within": 7216
+      },
+      "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+      "parent": "ecb2e8077241499680eca31ce62ee736d791290bf1726fa10bf1ea8363d4b75c",
+      "parent_sha256": "7e84c217ca6904a14f203352b8dc21c17e97d68997c11c7ff63a4794c98d5220",
+      "parquet_sha256": "a15513c837e56d0ff8f383f7273a97ea069b7bd599ffa7899c2468f6eb80530f",
+      "process_sha256": "1450238577134f915db920cc7ed93e29775524b2e1b12ffe33d970687b07bb55",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "bdf6eec15c5d435230346f8cc2a98298371af07d92e4eef0361664da3430529a",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "fbff18f1cdfb1a0f2dce3324b4ff1db163ab39661c3855aeeea35d726c581f56",
+      "seed": 20261335,
+      "solar_limit": 25,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 119755326381694041562670205857864327981,
+          "state": 287373358035014319275496498746304639193
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 15).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 16).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 31)."
+    ]
+  },
+  {
+    "index": 112,
+    "scenario": [
+      1,
+      30,
+      "continuous",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 12,
+        "below": 289,
+        "dry": 9630,
+        "within": 1026
+      },
+      "fit_sha256": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83",
+      "parent": "053aa72f37556e12223a125bca113ed5a01c01af2e91752537d9a441b781c4da",
+      "parent_sha256": "cb6fea12c5fd4332373257da2816aae70c6eac1a7e005ecdeb0689e6b1655ab1",
+      "parquet_sha256": "942c4a07d0e7e26c72df78a72af4b828b6626d58175a3e269f3969f9ca44ec7e",
+      "process_sha256": "65f0fdbf9f86eb85e0d64ccafbbb7c1859bdaa24c660f5194db1183a98f76c8c",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "8e0e5dcc11de602daa747fc299c83a8af82bf811450d93b76f816ae6b71cfd09",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "6c548cdef01b4780d165704e9b34893d0ffc5afcfe11d26f74904d2462746de0",
+      "seed": 20261336,
+      "solar_limit": 12,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 122156290911417862607828909159085797301,
+          "state": 303535644322621062559330053065138831847
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 7).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 8).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 9).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 10).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 16).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 18).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 19).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 20).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 21).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 22).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 25)."
+    ]
+  },
+  {
+    "index": 113,
+    "scenario": [
+      1,
+      30,
+      "continuous",
+      48000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 14,
+        "below": 312,
+        "dry": 9676,
+        "within": 955
+      },
+      "fit_sha256": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83",
+      "parent": "e12a1e86c79ffc18d2255ad803018d60f0ff5d695155833f43ec4bd801ef7987",
+      "parent_sha256": "4002b422f992f513f90108b0b5f67c845e0b789dc7ac409647ea66db75800f4a",
+      "parquet_sha256": "dc18dcc885f8eed36976e4dbe8062a0b3fe9d50245ca876eb0172ba86043ef36",
+      "process_sha256": "83a9dd4af0656722f6ce04eeaba1236a182497218b92a9795e8809dc54ced072",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "fb7a79795565de7b151710548022a156c197c121fc2b4da0b26de4fe87e26cf5",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "db7df922aa1a68fab8699dd989b23e7ef14f4c1b459383634fa9702df2d90366",
+      "seed": 20261337,
+      "solar_limit": 9,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 229065344299437052510241573683120652233,
+          "state": 115118789994416119252948675625214348004
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 25)."
+    ]
+  },
+  {
+    "index": 114,
+    "scenario": [
+      1,
+      30,
+      "continuous",
+      95000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 13,
+        "below": 277,
+        "dry": 9642,
+        "within": 1025
+      },
+      "fit_sha256": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83",
+      "parent": "28a70378dbb69acc340460d1b8c3929197c331a7fef7bf8e111231b85621d8ed",
+      "parent_sha256": "55dee11b6b24b4a524bb7f82bf12d542b0f9a6853578296283c16d299ce4f45f",
+      "parquet_sha256": "ca00de7a1bbbaeb57f81ded8d687711f00d9715c4040e6979a81340f0cc172c4",
+      "process_sha256": "4057825718f918719ef1784907d2a326d23b5f4e57a64a1226b1add0245f408c",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "a06e1dbf95d74c6c17e75130ce6521d8a2e73fc6254e7e706a08605935caccf0",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "79cefd353d3b72efef0149554a6830446a97948f5a7289d35bf28aedc67f5803",
+      "seed": 20261338,
+      "solar_limit": 12,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 2001472668313349679817678232947071697,
+          "state": 27836825433910932860156813279970634070
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": []
+  },
+  {
+    "index": 115,
+    "scenario": [
+      1,
+      30,
+      "k10",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 12,
+        "below": 289,
+        "dry": 9630,
+        "within": 1026
+      },
+      "fit_sha256": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83",
+      "parent": "203c78089ce90e6bec5e137274b9e974445964cfc4f63c74307ac7b163a19534",
+      "parent_sha256": "7b35074d973bb742450a99bdf697f66a30e5e405f27701bc790ccd3e1e368f9f",
+      "parquet_sha256": "d6f0671ee15515db9880b0afa802f37da0f38a1b81719ee580d204815c5d2201",
+      "process_sha256": "e05628fe65c914a5602f2b98a7f8e1b3b1c997bb6600a6f36d8fe11f93071535",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "aa6a11addec248237f159515e6df21ccadb9303c1d503951aaabe5b98908b80e",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "e26ca049b5efebc455d65758927420ddac479d64f89c348c3411d2cea1239b1c",
+      "seed": 20261339,
+      "solar_limit": 13,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 94281125526115711130326946046865792773,
+          "state": 56021395464043845606039651209803039702
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 7).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 8).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 9).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 10).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 16)."
+    ]
+  },
+  {
+    "index": 116,
+    "scenario": [
+      1,
+      30,
+      "k10",
+      48000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 14,
+        "below": 312,
+        "dry": 9676,
+        "within": 955
+      },
+      "fit_sha256": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83",
+      "parent": "6b01fa802751d97a6a581afc985a1264441617ff7d3868924ab501eac193b325",
+      "parent_sha256": "ad2d48b928182912636b58f1cc09124a3868cb885549e24b49c899e67610a7c0",
+      "parquet_sha256": "00c060cf8adb4b9b4b68fc50545ac6086c24ec08061c374b09ceeac40376dba9",
+      "process_sha256": "f4431e443ea73516bc5d33345cbc245cd64fc0485d82d4b31c63264f124934e4",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "be3a7a778b1dc4c155038d90731b5b795c0e0d85a2ea7a665f6fb24795fcc4b4",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "a407f5466b9f32ae9bf754cd821c848021d73bfa3ae3e2cfcedc8587cc21cc10",
+      "seed": 20261340,
+      "solar_limit": 11,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 23046649420742631707618275098575608223,
+          "state": 297723859081019268404082792703754367870
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 25)."
+    ]
+  },
+  {
+    "index": 117,
+    "scenario": [
+      1,
+      30,
+      "k10",
+      95000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 13,
+        "below": 277,
+        "dry": 9642,
+        "within": 1025
+      },
+      "fit_sha256": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83",
+      "parent": "5f146fc64e325c187eedc1e1becbf0e53a3c7ce0f38d0da193ea5a4158744131",
+      "parent_sha256": "5d44353feb3ac46018071db55ac4afbf03ec5cc1811a0282de66071ccaa9485f",
+      "parquet_sha256": "4eb195a3e81331eb35cf6d53644d88aec3057a468adca4a773762432dbc40b52",
+      "process_sha256": "37a08e12e225f2bc51710148df62783904415de786c393cfb337d825f1f36d4a",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "8f8e38c4560b61fa48c379e3078cd7c3f9ac7b8bbdb70fb03fe1b4ef787146c1",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "154fdeb46a2ea783d72cef810c75df0b43d741b6d449a07c63bf41031bdedff6",
+      "seed": 20261341,
+      "solar_limit": 16,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 21591558139906119710736872272109640297,
+          "state": 90750558309888812490775729418735461959
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 14).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 15).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 16).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 17).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 18).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 18).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 19).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 19).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 20).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 20).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 21).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 21).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 22).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 22).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30)."
+    ]
+  },
+  {
+    "index": 118,
+    "scenario": [
+      1,
+      100,
+      "continuous",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 34,
+        "below": 968,
+        "dry": 32120,
+        "within": 3402
+      },
+      "fit_sha256": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83",
+      "parent": "4038d9ede14735710604c96a963aa02bbc283847c8c23a970e646b5200e99bf5",
+      "parent_sha256": "1f36a05574f95e3e147bc58ed05b90ae4ad7a656d44ad59fa94c7fce7913732e",
+      "parquet_sha256": "2b4f5c0163f29af63433226edcd5adb9588b6e0e8dfbdafc591ca3c5c7a99505",
+      "process_sha256": "89e04449653ec02e296123702b4633d8777b2a54025d5edb1fad2848af234f35",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "d70900124c9c824277a9d959dd6ee32b20a8fb2108f7a7ba38010a3032212ae5",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "73ead61ebe4bced5710d5c5b2a161dcac1c5de93db5f83bb69c97a5b731fe259",
+      "seed": 20261342,
+      "solar_limit": 34,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 236580709836019440334889928851400040763,
+          "state": 189796919852057307830088491061084358292
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 7).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 8).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 9).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 10).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 16).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 18).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 19).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 20).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 21).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 22).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 34).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 59).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 60).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 61).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 62).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 63).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 64).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 73).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 74).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 75).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 76).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 77).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 78).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 79).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 80).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 81).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 82).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 83).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 84).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 85).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 86).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 87).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 88).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 89).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 90).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 91).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 92).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 93).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 94).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 95).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 96).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 97).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 98).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 99).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 100)."
+    ]
+  },
+  {
+    "index": 119,
+    "parent_failure": "cligen: weather: day 36012: invalid weather domain",
+    "scenario": [
+      1,
+      100,
+      "continuous",
+      48000
+    ],
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 38).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 39)."
+    ]
+  },
+  {
+    "index": 120,
+    "scenario": [
+      1,
+      100,
+      "continuous",
+      95000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 65,
+        "below": 964,
+        "dry": 32022,
+        "within": 3473
+      },
+      "fit_sha256": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83",
+      "parent": "4d25c53f53e14f655c82b602265996529636ae0ffb24b2b8e9e193a1b1b6281f",
+      "parent_sha256": "b3468cd1dc35b6389a40eb2cc8545f7238a1440dc362d38190f8acfa404fe771",
+      "parquet_sha256": "12c8e5fb337315d5d8a17b0da037cccedecabb243f535dcc09f61547304cf53d",
+      "process_sha256": "27f5aa1657eae13754840ec9232e14057efba7d80d10c7c817916e98c5615149",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "d2c0c2b3b38d1ae388333a2d3cfd8c9d0945fb0ecbd9cf571db8bc4be0d125e7",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "3d0cc52d187048f29780fb5e9e72f61b79d9ec91837ce61b54a72863f7a2853c",
+      "seed": 20261344,
+      "solar_limit": 45,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 244496665875295308829702250763572125501,
+          "state": 201806991207753001922612709949636259538
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 47).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 48).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 64).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 79).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 80).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 81).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 82).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 83).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 84).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 85).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 86).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 87).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 88).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 89).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 89).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 90).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 90).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 91).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 91).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 92).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 92).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 93).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 93).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 94).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 94).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 95).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 95).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 96).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 96).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 97).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 97).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 98).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 98).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 99).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 99).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 100).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 100)."
+    ]
+  },
+  {
+    "index": 121,
+    "scenario": [
+      1,
+      100,
+      "k10",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 34,
+        "below": 968,
+        "dry": 32120,
+        "within": 3402
+      },
+      "fit_sha256": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83",
+      "parent": "0eb925d3ef2ccc69bc6affea366d3c2c4a674eaf8eebdfe8d0d89d50d21dbde6",
+      "parent_sha256": "fac6ede0b6ba7021be9e02451572aa98c336b9d55e8aabd911f39b1c60006d2c",
+      "parquet_sha256": "e4bf9c36bf188ea5fd97d4addd56f01ec00d633e82817331f58842d305b62d6f",
+      "process_sha256": "dfdd15a24fc9a2c072116d877b7e9a296f0b4f46c7d7e20c770bbf1137976b66",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "32d905c7acd94b50db506fef1ae8528d0177f66bbe7b562790d41b44529df932",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "4578eed31d22beeae45ac29bc2cf3d1f0a54f9d31ff90652c244cca9b54dbaf4",
+      "seed": 20261345,
+      "solar_limit": 39,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 78641629343543115849640519893952249773,
+          "state": 17278163129960394444897690607524168041
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 7).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 8).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 9).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 10).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 16).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 34).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 59).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 60).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 61).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 62).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 63).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 64).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 97).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 98).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 99).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 100)."
+    ]
+  },
+  {
+    "index": 122,
+    "parent_failure": "cligen: weather: day 36012: invalid weather domain",
+    "scenario": [
+      1,
+      100,
+      "k10",
+      48000
+    ],
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 39)."
+    ]
+  },
+  {
+    "index": 123,
+    "scenario": [
+      1,
+      100,
+      "k10",
+      95000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 65,
+        "below": 964,
+        "dry": 32022,
+        "within": 3473
+      },
+      "fit_sha256": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83",
+      "parent": "0bf15a663b3273b6cba4194b7d5454fde7d463cf5a6e2c386045ddea5f615d99",
+      "parent_sha256": "947be5b1bcf945a8443b26301c61c62540cac89356145f7048bd2d57657a267e",
+      "parquet_sha256": "043885b75c5b9c507438407e04f926ae94c3d4c2593502dd0127a02504accaac",
+      "process_sha256": "bebcdd5d3261bea279385d01bffd36d1fa54873842d6b86af355e50bb83ca30a",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "cefaba9f87e6686021f35da265ca4a2d51e25e225307383f9a1a961f0ca93bd6",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "ecea20e19f2e9f9d6ead9b5bb2270c46f022508c9ccd17c7e9a6c1056d8230a6",
+      "seed": 20261347,
+      "solar_limit": 56,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 307900051982714123802398637234887185273,
+          "state": 237516760348832114364834932373496681395
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 14).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 15).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 16).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 17).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 18).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 18).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 19).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 19).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 20).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 20).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 21).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 21).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 22).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 22).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 31).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 31).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 32).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 32).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 33).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 33).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 34).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 35).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 36).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 37).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 38).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 39).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 40).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 41).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 42).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 43).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 44).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 45).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 46).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 47).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 47).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 48).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 48).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 49).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 50).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 51).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 52).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 53).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 54).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 55).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 56).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 57).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 58).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 59).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 60).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 61).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 62).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 63).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 64).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 64).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 65).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 66).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 67).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 68).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 69).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 70).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 71).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 72).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 73).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 74).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 75).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 76).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 77).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 78).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 79).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 79).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 80).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 80).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 81).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 81).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 82).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 82).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 83).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 83).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 84).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 84).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 85).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 85).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 86).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 86).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 87).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 87).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 88).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 88).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 89).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 89).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 89).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 90).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 90).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 90).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 91).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 91).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 91).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 92).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 92).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 92).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 93).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 93).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 93).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 94).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 94).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 94).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 95).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 95).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 95).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 96).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 96).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 96).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 97).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 97).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 97).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 98).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 98).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 98).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 99).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 99).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 99).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 100).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 100).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 100)."
+    ]
+  },
+  {
+    "index": 124,
+    "scenario": [
+      2,
+      30,
+      "continuous",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 9,
+        "below": 261,
+        "dry": 9392,
+        "within": 1295
+      },
+      "fit_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "parent": "7f15d87376dd368b4fa341e147326937d618bba555d5b0ae07928ca73d182938",
+      "parent_sha256": "23fb6cc66a8ab04822dc5e2b6910752c803bce8e03fa2498947aa100d1e97372",
+      "parquet_sha256": "afba133255d25d7fca1ad52034e9dfcd2c9ba98ec1e4ae26f31866d78de0fb7c",
+      "process_sha256": "ab2e7a857ba122de08f4e27a81fe265ab4cc03410229b76712d100738fbf2a44",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "2f82bbc4477cb2f24f70bc04ef8467822228b9083bd72b65fb1271877d4c4827",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "62380d7fd90bc3b30aaddcd129a35fbc4bd1079f017a061c89a8a388aa212d94",
+      "seed": 20261348,
+      "solar_limit": 22,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 151717764361859045839088221667286718319,
+          "state": 30173500444818519073757930548379865067
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 1)."
+    ]
+  },
+  {
+    "index": 125,
+    "scenario": [
+      2,
+      30,
+      "continuous",
+      48000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 8,
+        "below": 235,
+        "dry": 9399,
+        "within": 1315
+      },
+      "fit_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "parent": "d886cecb7148387ed5570865958d26bb76213756934ef4f7cb9fa8d26ffba400",
+      "parent_sha256": "9001db2775c6153d7b4c32091dfa984812ea812c066b56a4668eb6aef5c371b9",
+      "parquet_sha256": "984cff96bfe01009afa7c2eb551b4bea8ca44f9ae27a3dcef4a44cd4792458c4",
+      "process_sha256": "d383a56822bc3acb58985535c2619edf0ac9896426a89f323945720f5b26ba58",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "7211f615c9c351213f1f927cd5da1b0cd2592f39f814541feac0befe68067137",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "cefe5114d7549a97a1ab5b89eb53f64cb2965beb8abe0a2cad9a6d0645a536e1",
+      "seed": 20261349,
+      "solar_limit": 15,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 8739101696714745835100859828503784255,
+          "state": 338046772400482279110183837194608275683
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 30)."
+    ]
+  },
+  {
+    "index": 126,
+    "scenario": [
+      2,
+      30,
+      "continuous",
+      95000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 5,
+        "below": 249,
+        "dry": 9400,
+        "within": 1303
+      },
+      "fit_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "parent": "2ec783c36f17ff5214ba0be401a7509f050d6ff565742b611bf005fab9398974",
+      "parent_sha256": "df6afd5a22a51dc15532cbad7d019bea20a65fd643b36449aa73aa8fef4a9214",
+      "parquet_sha256": "8039eadbcb0ab3c39595aaa497f909ede7141ae7de57a9ba7633ca19283e9e99",
+      "process_sha256": "ea68d37862370d34425581672cc416b21c3236da3e08462ddffd0f7e222d7f98",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "a9943253a3474eb02cedb280e1a39a8964b9bea0fa3a26655377908bd90481ec",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "dbba217a82840879d57e413cc9077dd8e4b0c5244253ee8827e1a8ee35c2a254",
+      "seed": 20261350,
+      "solar_limit": 18,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 168954223479128136172467971373130541739,
+          "state": 188616673299710813311132971618820286660
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27)."
+    ]
+  },
+  {
+    "index": 127,
+    "scenario": [
+      2,
+      30,
+      "k10",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 9,
+        "below": 261,
+        "dry": 9392,
+        "within": 1295
+      },
+      "fit_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "parent": "01230875ed56230764640b9a5a2e153f962b4e650bfcc9ad3dcdd602159d3842",
+      "parent_sha256": "c51bae519249680f31c4aaf10b9cd049327bfbd0ef83661ddd0326144e4e41b6",
+      "parquet_sha256": "b9d2ebfaa9c916f40f6008576b9cc7c84e147f383ae15fe35b6bab1b3a0c4885",
+      "process_sha256": "be4c98817b1b263854563a0a35f863770d544717678f613c8eaec3e4e5284a73",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "13ac15dec22787de6830c2d2eb5de9e79ef8a79f87baf41c2c59d9290bbc7c9b",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "bef0bcf79474ecd1aa6828274d41fec7ddba60d58ee76f58fcbb143825802596",
+      "seed": 20261351,
+      "solar_limit": 12,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 215622113728049885001395566646581833393,
+          "state": 108747583593053855252447706071311353098
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 1).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30)."
+    ]
+  },
+  {
+    "index": 128,
+    "scenario": [
+      2,
+      30,
+      "k10",
+      48000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 8,
+        "below": 235,
+        "dry": 9399,
+        "within": 1315
+      },
+      "fit_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "parent": "677168d83e0f9ff8682c8a06551a361a4c78e131184c30c0ec861e203778048f",
+      "parent_sha256": "bbbdb1b4e2fc6c12b729c87f1d27e71815544a2dff2c329f6f3223ce01756973",
+      "parquet_sha256": "907cdde3f8bde810144c60aa1bf1d756d0a2615517a096cd034eedb6960779df",
+      "process_sha256": "b6c089452e5017da00a1efe0706d6523cea4aff14e89f10cac2212223b7609fe",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "3d45635ef7275981b622dbec6c5f5a736a46a5831aaefe5a405ef113ab82cf05",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "ae26396061d75c233d0b4ea2284a2dd8c970782fe1d67096692fb571f488dcac",
+      "seed": 20261352,
+      "solar_limit": 18,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 331125523015273654184777196197762136095,
+          "state": 337857037721598640812791603351359379115
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 30)."
+    ]
+  },
+  {
+    "index": 129,
+    "scenario": [
+      2,
+      30,
+      "k10",
+      95000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 10957,
+      "depth_counts": {
+        "above": 5,
+        "below": 249,
+        "dry": 9400,
+        "within": 1303
+      },
+      "fit_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "parent": "05154d852571296e03fa0625c54c094380e1fc8b9c6909cb313ea5d009f50cfa",
+      "parent_sha256": "6e7508b91b84303b815cd1e6a18c90b2c0c414322d2efb2d27fe11791c255f58",
+      "parquet_sha256": "fad3faa4937deaf26084860d8e818b5e9f8a8e03b72a936d737fdc231729bf79",
+      "process_sha256": "0b2f8553e4726ece42fee259ae1d906f5d89ef345eac628e99e08fc884727092",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "a081cc230360235678e853894f2dd08fc01cd08ebfee9890f5d9fe90fa839593",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "1d60389324ab35286c6a7299c33e714a9175c055d0ab6fcd21cd9115c252d9d0",
+      "seed": 20261353,
+      "solar_limit": 14,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 77237542636211419781335292198521776647,
+          "state": 224420596941152082111405894785887179368
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 17).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23)."
+    ]
+  },
+  {
+    "index": 130,
+    "scenario": [
+      2,
+      100,
+      "continuous",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 42,
+        "below": 849,
+        "dry": 31240,
+        "within": 4393
+      },
+      "fit_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "parent": "31fd8b134455af0de1bb60b0e31397e78a119fe9fc6bbcceb51bda41f04d1b4c",
+      "parent_sha256": "06bdcca619c284b89beef3d9c6a93f9d6530e61c601e5aeaa077dc7fa527686d",
+      "parquet_sha256": "26f1802ed01162b2c0bc6efd4cdacb1ede7bd62a3cc24a7cb64d3849a035acba",
+      "process_sha256": "1893aaee348c0a70c11f6a3f3172f25d53f49db09f9e75df2afe7e10388ddb69",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "ea59fc8f67104b82810317518af08ca747112fe45ff466a1efd351781d800406",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "69e875a0e372c102699de4b43c3e5be427d2201f1402c3c92fb7551106676717",
+      "seed": 20261354,
+      "solar_limit": 60,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 212208541528064064051028565874276004103,
+          "state": 230007071468956608955837810762666905701
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 1).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 85)."
+    ]
+  },
+  {
+    "index": 131,
+    "scenario": [
+      2,
+      100,
+      "continuous",
+      48000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 34,
+        "below": 800,
+        "dry": 31330,
+        "within": 4360
+      },
+      "fit_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "parent": "5c5d0cbd55199fc3086510202b9f5a4e211225363e57a6d997046e9058d3f6c2",
+      "parent_sha256": "feec721ae677e72760dd35a86571c4c414d623910b19c97255bb66a61fbac439",
+      "parquet_sha256": "063e20fbf2ec5f3090ccbacf107058dc45da0e12ff43ca28bd410dcdc85b321d",
+      "process_sha256": "33def17760c8e733be63b52ddb48d9f57c04a01146e7f28cfc9a5bf01ee882d5",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "0bd850eaf85fcf0218762610f9d0c924110e5ac7084f0b2318fd385656683ca1",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "0b9db6349bb6dbe6f4af0eb2d53076d88331f80919a7b972f38ae76f91f940a4",
+      "seed": 20261355,
+      "solar_limit": 60,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 334929935166998446799893054741640487361,
+          "state": 236181408666619112520019346581740135940
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 30).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 31).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 32).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 33).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 34).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 35).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 36).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 37).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 38).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 39).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 40).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 40).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 41).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 42).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 43).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 44).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 45).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 46).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 47).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 48).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 49).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 50).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 51).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 52).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 53).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 54).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 55).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 56).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 57).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 58).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 59).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 60).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 61).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 62).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 63).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 64).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 65).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 66).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 67).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 68).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 69).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 70).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 71).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 72).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 73).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 74).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 75).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 76).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 77).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 78).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 79).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 80).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 81).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 82).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 83).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 84).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 85).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 86).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 87).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 88).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 89).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 90).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 91).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 92).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 93).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 94).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 95).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 96).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 97).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 98).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 99).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 100)."
+    ]
+  },
+  {
+    "index": 132,
+    "parent_failure": "cligen: weather: day 32313: invalid weather domain",
+    "scenario": [
+      2,
+      100,
+      "continuous",
+      95000
+    ],
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 24).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 25).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 36).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 39)."
+    ]
+  },
+  {
+    "index": 133,
+    "scenario": [
+      2,
+      100,
+      "k10",
+      1234
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 42,
+        "below": 849,
+        "dry": 31240,
+        "within": 4393
+      },
+      "fit_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "parent": "3823421c9388dc0a48f7a37bdcbb83157c1142fc4a79763c146afe387055a25c",
+      "parent_sha256": "07fe7d46de108a883341cd4003951bc55bcc155d8d3a2933ce34cc63d5cc096e",
+      "parquet_sha256": "442266853d6835e6ad7b2eee5be4b7b4c0b4f21e12e8827090789e4f34bf2049",
+      "process_sha256": "417a1dfe64b958fb448fa5f37daa92738758a68f53d9a252d0bc7621c65977ad",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "e1709f9e0039f9143f26972effe76cfcac4698b144e8e3fcbcc721af8f92a9d4",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "289d52b8d7133bf154bc8777e99870a36f06ca04865b895c39df2f2ebb43d90c",
+      "seed": 20261357,
+      "solar_limit": 59,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 216032802114107011188595012667077704011,
+          "state": 52192541068897834194929091916264578
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 1).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 30).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 31).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 31).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 32).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 32).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 33).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 33).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 33).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 34).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 34).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 35).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 35).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 36).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 36).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 37).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 37).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 38).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 38).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 39).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 39).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 40).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 40).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 41).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 41).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 42).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 42).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 43).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 43).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 44).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 44).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 45).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 45).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 46).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 46).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 47).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 47).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 48).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 49).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 50).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 51).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 52).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 53).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 54).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 55).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 56).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 57).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 58).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 59).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 60).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 61).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 62).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 63).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 64).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 65).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 66).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 67).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 68).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 69).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 70).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 71).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 72).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 73).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 74).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 75).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 85)."
+    ]
+  },
+  {
+    "index": 134,
+    "scenario": [
+      2,
+      100,
+      "k10",
+      48000
+    ],
+    "seal": {
+      "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+      "days": 36524,
+      "depth_counts": {
+        "above": 34,
+        "below": 800,
+        "dry": 31330,
+        "within": 4360
+      },
+      "fit_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "parent": "108d70e526eed88914855c916d113719575529b35ac95c8d1344667cea6c8c19",
+      "parent_sha256": "0389c43eefa37a2b435cca2bcf1ed4717d82ace14eedfe42ac362b7123c0ca79",
+      "parquet_sha256": "072346b21c5c3b886306957a7494f77a3709a795e638ea238809af9d10c0e29f",
+      "process_sha256": "7e0fd56cdb9ae3d961f33d2782cb984593ea4329ef83344c558733d902937847",
+      "profile": "a4c_prism_joint_v1",
+      "protected_sha256": "f4123f9164b8bb6264a679a5f68b342ebc98bb055f5d2c7ee3571bfdb5eac565",
+      "rng": "NumPy 1.26.0 PCG64",
+      "run_id": "3f3fb5d8ba351ef984878bd3f3db31fed56433ac0e5854828314c5404952d28a",
+      "seed": 20261358,
+      "solar_limit": 62,
+      "stream_end": {
+        "bit_generator": "PCG64",
+        "has_uint32": 0,
+        "state": {
+          "inc": 146418068538695282578097220512968429897,
+          "state": 195686727670524355559886454539191697711
+        },
+        "uinteger": 0
+      }
+    },
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 26).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 27).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 28).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 29).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 30).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 31).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 32).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 33).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 34).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 35).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 36).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 36).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 37).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 37).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 38).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 38).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 39).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 39).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 40).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 40).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 40).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 41).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 41).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 42).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 42).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 43).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 43).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 44).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 44).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 45).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 45).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 46).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 46).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 47).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 47).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 48).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 48).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 49).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 49).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 50).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 50).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 51).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 51).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 52).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 52).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 53).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 53).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 54).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 54).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 55).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 55).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 56).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 56).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 57).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 57).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 58).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 58).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 59).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 59).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 60).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 60).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 61).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 61).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 62).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 63).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 64).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 65).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 66).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 67).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 68).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 69).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 70).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 71).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 72).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 73).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 74).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 75).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 76).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 77).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 78).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 79).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 80).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 81).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 82).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 83).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 84).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 85).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 86).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 87).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 88).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 89).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 90).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 91).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 92).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 93).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 94).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 95).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 96).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 97).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 98).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 99).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 8 random deviates (year 100)."
+    ]
+  },
+  {
+    "index": 135,
+    "parent_failure": "cligen: weather: day 32313: invalid weather domain",
+    "scenario": [
+      2,
+      100,
+      "k10",
+      95000
+    ],
+    "warnings": [
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 17).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 9 random deviates (year 23).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 36).",
+      "*** ERROR *** Could not produce desired level of quality in parameter 5 random deviates (year 39)."
+    ]
+  }
+]

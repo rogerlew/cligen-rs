@@ -14,17 +14,189 @@ The station-file schema version, station-model identifier, generation
 profile, and typed-output schema version are independent compatibility
 axes. A revision of one does not imply a revision of another.
 
-## Active queue
+## First priority — 2027 US station database
 
-**Stochastic climate Parquet v2.** [Living plan](exec-plans/20261224-stochastic-parquet.md).
-The STOCH suffix keeps this sequence distinct from the completed A4a
-station document and the queued A4b station utilities.
+**Complete B6 before further stochastic v2 generator
+development and promotion.**
+Estimate contemporary station climate and quantify how well each monthly
+target is known. Keep the 2015 collection, production defaults and existing
+Parquet v2 interfaces unchanged. The 2027 designation identifies the release.
+Use 1996–2025 for [updated 30-year normals](work-packages/20261224-us-2027-b310/package.md).
+Keep 1991–2020 as the comparison window. The [B1 and B2 audit](work-packages/20261224-us-2027-b1-b2/package.md)
+supports development on explicitly eligible fields and dates. Independent
+uncertainty calibration remains on hold. All 111 geographically withheld
+candidates have potential PRISM exposure in the historical predictor
+inventories or sampled daily inputs. Before calibration obtain
+field-specific exclusion evidence or an independent point network with
+documented location histories. Preserve the split and restrict evaluation
+records to the authorized B5 comparison and exact replay. Do not infer independence from product agreement.
+
+[B3a and B3b](work-packages/20261224-us-2027-b3a-b3b/package.md) supply
+a complete provisional inventory and [two sets of flags](work-packages/20261224-us-2027-b3a-b3b/artifacts/flags.csv).
+The selected rain correction improved fit-block averages but worsened
+1,156 monthly B3 flags. B4 exposes both passes, 92 unresolved stations,
+retentions and missing diagnostics. Follow the [B4 handoff](work-packages/20261224-us-2027-b3a-b3b/artifacts/replay.md).
+
+The [B4 archive and explorer](work-packages/20261224-us-2027-b4/package.md)
+are ready for local inspection. [Preview and replay](work-packages/20261224-us-2027-b4/artifacts/replay.md)
+preserve the provisional 2027.b4.1 station links. The [paired comparison](work-packages/20261224-us-2027-b4/artifacts/results.md)
+shows 55 station promotions and 75 demotions on unchanged support.
+Agreement does not qualify the withheld gauges for independent testing.
+
+The [B5 evidence](work-packages/20261224-us-2027-b5/artifacts/results.md)
+supports B6 engineering and rights review only. The selected rain blend
+improved average transfer but exceeded the wet-day skew safeguard.
+Preserve both passes, retain unresolved exclusions and show the generator
+diagnostics separately from observed errors. Keep the 2027 collection
+provisional and opt-in. No default change or accuracy claim follows.
+
+The [B5a–B6 notebook and release package](work-packages/20261224-us-2027-b5a-b6/package.md)
+preserves B3.1 and the opt-in B3.2 experiment. Excluding Daymet from
+precipitation worsened scaled error by 15.6% above 0 mm and improved it
+by 12.0% at ≥1 mm. [Both tests failed](work-packages/20261224-us-2027-b5a-b6/artifacts/results.md).
+Keep the threshold and safeguards fixed. Update the chronological decision
+log with evidence and limitations for every future station revision.
+
+The [B3.3 investigation](work-packages/20261224-us-2027-b33/artifacts/results.md)
+found that matching monthly depth still left excessive wet-day mean errors.
+[B3.4](work-packages/20261224-us-2027-b34/artifacts/results.md)
+found opposite effects of removing Daymet at the two thresholds. Leaving
+gridMET out improved rain after wet days at both thresholds but worsened
+rain after dry days above zero. [B3.5](work-packages/20261224-us-2027-b35/artifacts/results.md)
+then omitted gridMET only from P(W/W). Combined error fell 4.88% above
+zero and 1.92% at ≥1 mm. The second gain missed the required 2%.
+The [operator decision](work-packages/20261224-us-2027-b36/package.md)
+promoted B3.5 for development with the original failure on record.
+Retain B3.1 for release comparisons and agreement cutoffs.
+
+[B3.6](work-packages/20261224-us-2027-b36/artifacts/results.md) divided
+monthly PRISM and gridMET depth by the B3.5 wet-day count. Total errors
+fell at both thresholds. At ≥1 mm the count still exceeded observations
+and wet-day mean error rose 14.99%. [B3.7](work-packages/20261224-us-2027-b37/artifacts/results.md)
+then used PRISM wet frequency with B3.5 persistence. Error in rain after
+dry days increased at both thresholds.
+
+[B3.8](work-packages/20261224-us-2027-b38/artifacts/results.md) adjusted
+wet-day frequency and persistence together while preserving B3.6 monthly
+targets. Combined error fell 5.80% above zero and 28.05% at ≥1 mm against
+B3.5. All four development comparisons passed. Above zero, the wet-day
+mean error at the 95th percentile grew 6.76% and annual precipitation
+remained high by 12.21 mm on average. The [operator promotion](work-packages/20261224-us-2027-b38-promotion/package.md)
+now makes B3.8 the provisional explorer model. The [station summary](work-packages/20261224-us-2027-b38-summary/package.md)
+shows monthly normals and the staged release parameters. Preserve all
+reserved partitions.
+
+[B3.9](work-packages/20261224-us-2027-b39/artifacts/results.md) found 103
+of 111 withheld candidates on sampled PRISM daily precipitation rosters.
+All eight others matched 1981–2010 predictor inventories. The operator accepts shared inputs
+for provisional analysis. Retain the [qualification protocol](work-packages/20261224-us-2027-b39/artifacts/design.md)
+for future independent claims. No additional gauge work is required
+for regional comparisons.
+
+The [regional comparison](work-packages/20261224-us-2027-b38-promotion/artifacts/results.md)
+uses 2,416 matched locations, including a separate view of 93 withheld
+locations without their observations. Prioritize the seasonal and regional
+patterns in totals, wet days and temperature. Examine differences where
+PRISM moves in the opposite direction to the other grids relative to 2015.
+Historical periods are unknown. No time trend follows from this contrast.
+Keep B3.1 for agreement cutoffs. The [new snapshot and replay](work-packages/20261224-us-2027-b38-promotion/artifacts/replay.md)
+preserve both earlier versions.
+
+The [updated normals](work-packages/20261224-us-2027-b310/artifacts/results.md)
+move B3.8 to 1996–2025 in 2027.b6.3. The [positive-event revision](work-packages/20261225-us-2027-positive-events/package.md)
+in 2027.b6.4 removes the event count cutoff in the current window.
+The [location review](work-packages/20261225-us-2027-elevations/package.md)
+in 2027.b6.5 recalculates 79 stations using the reviewed US 2015 catalog.
+The [full-series revision](work-packages/20261225-us-2027-single-source/package.md)
+in 2027.b6.6 uses the available grids for precipitation, blends three
+dew-point estimates and marks single-source estimates S. Only comparable
+months enter the warning rate. Agreement thresholds remain fixed.
+The [dew-point investigation](work-packages/20261225-us-2027-dew-point/package.md)
+in 2027.b6.7 replaces the three-grid dew-point blend with 75% PRISM and
+25% gridMET. Either source can stand alone. Daymet supplies dew point
+where both are absent. Earlier snapshots remain available.
+Use the 2,416 common stations for the updated period comparison. Keep original 1991–2020 investigations separate.
+The Southeast withheld locations show small precipitation increases
+in PRISM and gridMET and a decrease in Daymet. Keep the [station source charts](work-packages/20261224-us-2027-station-charts/package.md)
+in private review builds only.
 
 | Stage | Work | Exit evidence |
 |---|---|---|
-| [A4b-STOCH](work-packages/20261224-a4b-stochastic-calibration/package.md) · scaffolded | Qualify seven PRISM Daily fields at New Meadows first. Fit joint weather residuals by wet state, retaining precipitation amount and lagged weather. Compare gridMET separately. | Repeatable station companions, calendar and support receipts, temporal validation and a frozen site replication. |
-| A4c-STOCH | Test a declared joint generator conditioned on precipitation occurrence and amount, season and preceding weather. | Consistent thermal, solar and humidity vectors with retained storm synthesis and reproducible runs. |
-| A4d-STOCH | Evaluate against A4a and held-out weather at 30 and 100 years. | Quantify precipitation, persistence, compound events and downstream effects before considering promotion. |
+| **B6 · Hosted publication** | Provision an isolated runner, stage all eight reviewed bundles and [deploy from main](work-packages/20261224-us-2027-b5a-b6/artifacts/replay.md#main-only-publication). | Verify hosted downloads against pinned digests, all eight station links and project replay. Keep the provisional snapshots opt-in. |
+
+### Complete coverage and visible quality
+
+Use only the 298 fit candidates for development, including comparisons
+across held-out blocks within fit. Freeze each method before applying it
+catalog-wide. Use eligible grid predictors and metadata for that application.
+Keep the 76 calibration point records sealed. B5 used 35 evaluation
+candidates with separate approval. Never tune on their results. Preserve [B1/B2 masks and roles](specifications/SPEC-US-2027-EVIDENCE.md).
+Catalog coverage confers no permission to fill missing observations.
+
+Record source support, raw and adjusted values, terrain offsets, exclusions
+and effective weights. For weighted estimates require nonnegative weights
+summing to one over eligible inputs. Flag suspect outliers and require
+corroboration before excluding plausible extremes. Reconcile wet-day
+transitions and conditional depth together, including sensitivity to the
+wet threshold. Retain historical storm and wind fields where necessary.
+
+Use [agreement v1](specifications/SPEC-US-2027-AGREEMENT.md) for the map
+and the 12-parameter by 12-month station heatmap. C is typical for B3.1.
+Keep its exact station boundaries and all 144 field-month boundaries fixed
+throughout the 2027 series. The [1996–2025 correction](work-packages/20261224-us-2027-period-fix/package.md)
+excludes the period difference from the score. Never refit the curve to a new version, region
+or map selection. Show S (single source), E (historical only) and U
+(unresolved) separately.
+Retain the [original B3 flags](specifications/SPEC-US-2027-B3.md#descriptive-flags),
+reasons, raw and adjusted values and discrepancy measurements for inspection.
+
+Report grade distributions and paired promotions and demotions alongside
+changes in coverage, absolute discrepancies and the responsible algorithm
+revision. Distinguish gains on common evidence from a change in available
+inputs. An improved method can raise the share of A and B stations.
+
+Track independence separately from grade. Report product spread, terrain
+sensitivity, record variability and location uncertainty separately where
+estimable. Show missing diagnostics explicitly. Allow large discrepancies
+to remain visible with flags. These diagnostics cannot establish confidence
+intervals or justify relaxing a generator acceptance limit. Before any
+independent calibration, freeze coverage, maximum interval width and
+absolute error criteria by field. Test them only on qualified evidence.
+
+### Versioned replay and station links
+
+Follow the [B3 identity contract](specifications/SPEC-US-2027-B3.md#immutable-identities). Preserve the B4 routes and
+use the [pinned project adapter](specifications/SPEC-US-2027-B6.md#local-project-cli). Each release binds the collection, database revision
+and digest, exact station filename, parameter digest, reconciliation revision
+and source manifest. Preserve old releases. WEPPcloud links must resolve
+the project's original station view even after a newer revision ships.
+For example, a static route could use
+`stations/?collection=us-2027&version=2027.1&station=id106388.par`.
+Offer comparison with a newer revision as an explicit action.
+
+At project creation, resolve Config Builder selections once and persist the
+executable release, platform and digest, generation profile and algorithm
+revision, station identity, exact effective station bytes after localization,
+RNG scheme and burn, [effective runspec](specifications/SPEC-RUNSPEC.md),
+auxiliary input identities and output schema. Retain the referenced artifacts.
+Verify hashes on replay and fail clearly on missing or mismatched inputs.
+An explicit upgrade creates a new record and preserves the old one.
+Test replay after defaults change, including missing and mismatched artifacts.
+
+**A4e-STOCH · Return to stochastic v2 after B6.** Freeze the qualified targets and
+uncertainty rules for a new prospective comparison. Preserve the original
+A4d-STOCH thresholds and HOLD. A revised station target cannot resolve
+wind-direction readback failures or establish physical humidity consistency.
+Require those checks, colocated hourly evidence and exact preservation of
+precipitation, storms, wind and existing RNG trajectories independently.
+
+## Active queue
+
+**Stochastic weather follow-up.** [A4d disposition](work-packages/20261224-a4d-stochastic-evaluation/artifacts/results.md)
+holds promotion. Resolve the v2 wind-direction boundary and obtain
+colocated hourly evidence before another physical qualification.
+The US 2027 study addresses station targets separately. Keep the original
+thresholds for the A4d evaluation.
 
 [WEPPpy K10 and release 6.0.1](work-packages/20261224-k10-release/package.md) — qualify, publish and verify.
 

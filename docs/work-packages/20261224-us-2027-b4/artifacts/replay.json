@@ -1,0 +1,21 @@
+{
+  "tables_matched": {
+    "boundaries": 144,
+    "daymet_support": 2765,
+    "details": 696780,
+    "fields": 14,
+    "grades": 398160,
+    "gridmet_support": 2765,
+    "header_fields": 12,
+    "history": 218435,
+    "history_fields": 79,
+    "identity": 1,
+    "metadata": 2765,
+    "prism_support": 2765,
+    "sources": 15,
+    "station_documents": 2765,
+    "station_grades": 2765,
+    "stations": 2765
+  },
+  "equal_container_bytes": false
+}

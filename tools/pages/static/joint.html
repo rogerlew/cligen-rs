@@ -1,0 +1,187 @@
+<main
+  class="wrap notebook balance frequency"
+  id="main"
+  tabindex="-1"
+  data-report="joint.json"
+  data-reference="B3.5"
+  data-candidate="B3.8"
+>
+  @STUDY_LINKS@
+  <div class="eyebrow">Investigation 07 · 24 December 2026</div>
+  <h1>How many wet days, and how long do wet spells last?</h1>
+  <p class="notice">
+    Update · <a href="decisions.html#d17">We promoted B3.8</a> to the
+    <a href="./">station explorer</a>. This page records the earlier
+    investigation.
+  </p>
+  <p class="lead">
+    B3.5 spread the rain over too many days when we counted only days with at
+    least 1 mm. Shortening wet spells and adjusting how often they start brought
+    the wet-day count closer to the gauges. That also improved our estimate of
+    how much fell on each wet day.
+  </p>
+  <p>
+    <a href="frequency.html">06 · Try changing wet spells</a> &nbsp; / &nbsp;
+    <a href="decisions.html#d15">Decision 15 · Test B3.8 independently</a>
+    &nbsp; / &nbsp;
+    <a href="independence.html">08 · Independent gauges</a>
+  </p>
+  <article>
+    <h2>Why change both probabilities?</h2>
+    <p>
+      Imagine a month with six wet days. They could arrive in two three-day
+      spells or six isolated showers. Both months have the same wet-day count.
+      In the first, rain often continues the next day. In the second, it always
+      stops. In B3.7 we kept spells too long, so too few started after dry days.
+    </p>
+    <p>
+      For B3.8 we divided the development stations into 42 geographic blocks. We
+      set one block aside and used gauges from the other 41 to adjust B3.5 in
+      two steps.
+    </p>
+    <ol>
+      <li>
+        Adjust the odds of rain after a wet day to match how often rain
+        continued at the gauges.
+      </li>
+      <li>
+        With that change in place, adjust the odds of rain after a dry day until
+        the expected fraction of wet days matches the gauge average.
+      </li>
+    </ol>
+    <p>
+      We applied the same two adjustments to every station and month in the
+      block we set aside. We repeated this until each block had its turn. We ran
+      the experiment separately for each wet-day definition.
+    </p>
+    <p>
+      We kept the <a href="monthly.html">B3.6 monthly total</a> from 75% PRISM
+      and 25% gridMET. Dividing by the expected wet-day count gives the average
+      amount per wet day. Daymet still contributes to the starting probabilities
+      and to B3.5’s estimates of spread and skew, which we kept.
+    </p>
+  </article>
+  <section class="panel padded" aria-labelledby="test-title">
+    <h2 id="test-title">Compare the development results</h2>
+    <div class="controls">
+      <label
+        >Count a wet day<select id="threshold">
+          <option value="positive">Above 0 mm</option>
+          <option value="mm1">At least 1 mm</option>
+        </select></label
+      >
+      <label
+        >Precision<select id="basis">
+          <option value="implied">Before rounding</option>
+          <option value="readback">Station-file rounding</option>
+        </select></label
+      >
+      <label
+        >Error measure<select id="stat">
+          <option value="mae">Mean absolute error</option>
+          <option value="p95">95th percentile of absolute error</option>
+        </select></label
+      >
+    </div>
+    <p class="minor" id="sample"></p>
+    <h3>Average month</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Source</th>
+          <th scope="col">Total (mm)</th>
+          <th scope="col">Wet days</th>
+          <th scope="col">mm per wet day</th>
+        </tr>
+      </thead>
+      <tbody id="averages"></tbody>
+    </table>
+    <p class="minor">
+      We divide each station’s total by its wet-day count before averaging. The
+      last two models use the same monthly depth target.
+    </p>
+    <h3>Errors compared with B3.5</h3>
+    <div class="notice" role="status" id="verdict">Loading results…</div>
+    <p id="legend"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Errors by field">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col">B3.5</th>
+            <th scope="col" id="version">B3.8</th>
+            <th scope="col">Change in error</th>
+          </tr>
+        </thead>
+        <tbody id="fields"></tbody>
+      </table>
+    </div>
+    <p class="minor">
+      Probabilities are fractions. A difference of 0.01 is one percentage point.
+      Skew has no units.
+    </p>
+    <h3>Expected annual precipitation</h3>
+    <p id="annual-note"></p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Per year</th>
+          <th scope="col">Gauges</th>
+          <th scope="col">B3.5</th>
+          <th scope="col">B3.8</th>
+        </tr>
+      </thead>
+      <tbody id="annual"></tbody>
+    </table>
+    <p id="annual-change"></p>
+    <p id="annual-bias"></p>
+    <p class="minor">
+      The annual table carries wet-day probabilities across month boundaries. It
+      includes only sites with twelve monthly estimates.
+    </p>
+  </section>
+  <article>
+    <h2>Where did the improvement come from?</h2>
+    <p>
+      At the 1 mm threshold, B3.5 predicted about 95 wet days per year where
+      gauges recorded 86. B3.8 predicted 85. Sharing the monthly total among
+      fewer days raised the amount per wet day. Its mean absolute error fell
+      from 0.918 to 0.661 mm.
+    </p>
+    <p>
+      We also compared B3.8 with B3.6 after the test. Both use the same monthly
+      total. Changing the wet-day probabilities and recalculating the amount per
+      wet day reduced combined error by 27.23% at 1 mm and 2.09% above zero.
+      Only the comparison with B3.5 determined the decision.
+    </p>
+    <h2>What still needs work?</h2>
+    <p>
+      Counting all precipitation, the average absolute error in the wet-day mean
+      barely changed. The 95th percentile of absolute error rose 6.76%, from
+      1.886 to 2.013 mm. Annual totals were closer to gauges in absolute terms,
+      yet the average overestimate grew by 0.70 mm per year. Changing how rain
+      is distributed across days leaves the monthly target in place.
+    </p>
+    <p>
+      We used matched dates from 1991–2020. The two thresholds cover slightly
+      different stations and months. We gave each block equal weight for mean
+      errors and pooled station-month errors for percentiles. Passing required
+      at least 2% lower combined error, improvement in a majority of blocks and
+      no field exceeding either error limit, before and after rounding.
+    </p>
+    <p>
+      We have already used these development stations to design earlier tests.
+      Some gauges may also contribute to the grids. B3.8 passed the development
+      tests and still needs independent testing. Both station releases remain
+      unchanged.
+    </p>
+    <p>
+      <a href="observations.html">Observation and scoring methods</a> ·
+      <a href="joint.json" download>Study data</a> ·
+      <a href="contrast.json" download>Comparison with B3.6</a> ·
+      <a href="@B38@/design.md">Frozen design</a> ·
+      <a href="@B38@/results.md">Full results</a> ·
+      <a href="@B38@/replay.md">Reproduce the study</a>
+    </p>
+  </article>
+</main>

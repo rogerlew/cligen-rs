@@ -1,0 +1,12 @@
+{
+  "positive": {
+    "blocks": 42,
+    "positive_gain": 42,
+    "at_least_two_percent": 42
+  },
+  "mm1": {
+    "blocks": 42,
+    "positive_gain": 42,
+    "at_least_two_percent": 5
+  }
+}

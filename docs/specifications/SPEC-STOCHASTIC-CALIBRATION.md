@@ -1,10 +1,10 @@
 # SPEC-STOCHASTIC-CALIBRATION — Joint daily station companion
 
-**Draft · [A4b-STOCH](../work-packages/20261224-a4b-stochastic-calibration/package.md) · offline development only**
+**Study v1 · [A4b-STOCH](../work-packages/20261224-a4b-stochastic-calibration/package.md) · offline development only**
 
 ## Surface and question
 
-The proposed offline fitter consumes aligned daily weather from one
+The offline fitter consumes aligned daily weather from one
 product and one site. A4c will use the companion to select one intact
 weather vector given precipitation occurrence, amount, season and prior
 weather. Can we represent that dependence and its support without
@@ -69,6 +69,20 @@ all its dates eligible. A lag requires consecutive eligible dates in
 the same site, source and role. Keep legitimate month and year transitions
 within a partition. Never bridge a gap or a fit/validation boundary.
 
+### S0 and X1 partition handling
+
+S0 holds any partition with invalid supplied values. The operator
+authorized a separately identified development pass, A4b-X1, for
+otherwise valid records with reversed native extrema. Preserve the
+S0 decision. Record each affected date and failed pair, leave field
+availability intact, set source eligibility false and reject the entire
+row before normalization. Keep the date with a null normalized vector.
+Exclude both touching lags and mark the month and year incomplete.
+No sorting of extrema, imputation or other repair is permitted.
+All other invalid fields still fail closed. The pilot's two extraction
+adapters require complete native fields and reject incomplete extracts.
+See [dispositions and support](../work-packages/20261224-a4b-stochastic-calibration/artifacts/results.md).
+
 ## Fit and companion
 
 Use a separate fit for each station and product. Keep validation values
@@ -101,14 +115,14 @@ without claiming that the fitted parameters transfer there.
    Do not borrow another month, source or site. A4c must explicitly
    handle or reject unsupported requests before generation.
 
-For each source and site propose `station.weather.parquet` with one
+For each source and site write `station.weather.parquet` with one
 ordered row per eligible fit day, and `station.weather.json` with
 schema version 1, source and station hashes, site and cell geometry,
 input roles and conversion lineage, fit window, eligibility receipt
 hash, method, component units, centers, support and logical row hash.
 The payload is derived from daily data. Keep it under the source access
-and redistribution terms. Freeze exact field types, ordering, canonical
-hash bytes and rejection fixtures before implementing either writer.
+and redistribution terms. The [v1 freeze](../work-packages/20261224-a4b-stochastic-calibration/artifacts/contract.md)
+defines exact types, ordering, canonical hashes and rejection fixtures.
 No consumer may infer a generation profile from the presence of a file.
 
 ## Acceptance

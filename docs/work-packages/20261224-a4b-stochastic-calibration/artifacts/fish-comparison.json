@@ -1,0 +1,229 @@
+{
+  "columns": [
+    "rain_mm",
+    "range_C",
+    "solar_MJ",
+    "td_C",
+    "moisture_min",
+    "moisture_max",
+    "midpoint_C",
+    "solar_ratio"
+  ],
+  "monthly_sha256": "f6f1f9515551ed317de512a58ff373f3b0f9e8ab5bc2329aa46243fa1a15fb9c",
+  "results": {
+    "fish-springs-ut-gridmet": {
+      "fit": {
+        "endpoints": {
+          "below": 8228,
+          "floor": {
+            "cap": 10548,
+            "cap_native_below_100": 9258,
+            "cold_eq": 8228,
+            "cold_gt": 2729,
+            "native_100": 1298,
+            "rhmax_pct": {
+              "bias": 30.345678561650086,
+              "mae": 30.345678561650086,
+              "mean_implied": 100.0,
+              "mean_native": 69.65432143834991,
+              "r": null
+            },
+            "warm_eq": 0,
+            "warm_gt": 0
+          },
+          "n": 10957,
+          "raw": {
+            "cap": 2729,
+            "cap_native_below_100": 1551,
+            "cold_eq": 0,
+            "cold_gt": 2729,
+            "native_100": 1298,
+            "rhmax_pct": {
+              "bias": 6.6779686156096805,
+              "mae": 7.182154751476159,
+              "mean_implied": 76.33229005395961,
+              "mean_native": 69.65432143834991,
+              "r": 0.9577775247852981
+            },
+            "warm_eq": 0,
+            "warm_gt": 0
+          }
+        },
+        "ge1": 1454,
+        "ge10": 87,
+        "n": 10957,
+        "ratio_gt1": 0,
+        "receipt_sha256": "a4c88f6c0c6f108e82590ad08c2975fc0ba620ca387c6beb6200cdd740f658c8",
+        "supported": 10957,
+        "supported_fraction": 1.0,
+        "wet": 2388
+      },
+      "logical_sha256": "7c09d332f6ecfab0846982f0da976804025ac95d3c0d9cac975b419a3d6dcd0c",
+      "temporal_validation": {
+        "endpoints": {
+          "below": 2655,
+          "floor": {
+            "cap": 3521,
+            "cap_native_below_100": 3054,
+            "cold_eq": 2655,
+            "cold_gt": 998,
+            "native_100": 467,
+            "rhmax_pct": {
+              "bias": 31.60531070353134,
+              "mae": 31.60531070353134,
+              "mean_implied": 100.0,
+              "mean_native": 68.39468929646866,
+              "r": null
+            },
+            "warm_eq": 0,
+            "warm_gt": 0
+          },
+          "n": 3653,
+          "raw": {
+            "cap": 998,
+            "cap_native_below_100": 533,
+            "cold_eq": 0,
+            "cold_gt": 998,
+            "native_100": 467,
+            "rhmax_pct": {
+              "bias": 7.464416508611063,
+              "mae": 7.495465582963476,
+              "mean_implied": 75.85910580507972,
+              "mean_native": 68.39468929646866,
+              "r": 0.9718957870921919
+            },
+            "warm_eq": 0,
+            "warm_gt": 0
+          }
+        },
+        "ge1": 420,
+        "ge10": 32,
+        "n": 3653,
+        "ratio_gt1": 0,
+        "receipt_sha256": "6bc079bae37df11ced6d61a15e470bc67bab4a29a368614e615b8e963b23ea48",
+        "supported": 3653,
+        "supported_fraction": 1.0,
+        "wet": 643
+      },
+      "unsupported": []
+    },
+    "fish-springs-ut-prism": {
+      "fit": {
+        "endpoints": {
+          "below": 8877,
+          "cold_nonpositive": 0,
+          "either_nonpositive": 0,
+          "floor": {
+            "cold_eq": 8969,
+            "cold_gt": 1988,
+            "cold_pa": {
+              "bias": -387.33302911380855,
+              "mae": 387.33302911380855,
+              "mean_implied": 0.0,
+              "mean_native": 387.33302911380855,
+              "r": null
+            },
+            "warm_eq": 0,
+            "warm_gt": 0,
+            "warm_pa": {
+              "bias": -403.64242487527775,
+              "mae": 424.80380341083315,
+              "mean_implied": 1766.9062654596678,
+              "mean_native": 2170.5486903349456,
+              "r": 0.9879939314751628
+            }
+          },
+          "n": 10957,
+          "raw": {
+            "cold_eq": 92,
+            "cold_gt": 1988,
+            "cold_pa": {
+              "bias": 10.379383123850799,
+              "mae": 52.03750584244415,
+              "mean_implied": 397.71241223765935,
+              "mean_native": 387.33302911380855,
+              "r": 0.9887021996784405
+            },
+            "warm_eq": 0,
+            "warm_gt": 0,
+            "warm_pa": {
+              "bias": -5.930012637618398,
+              "mae": 57.48982060060585,
+              "mean_implied": 2164.6186776973273,
+              "mean_native": 2170.5486903349456,
+              "r": 0.9990041993909844
+            }
+          },
+          "warm_nonpositive": 0
+        },
+        "ge1": 1156,
+        "ge10": 127,
+        "n": 10957,
+        "ratio_gt1": 21,
+        "receipt_sha256": "d7f1a86e77e5cc0c3b46318bbdf88189c5856a3352a5ab8b6ec662026fe56709",
+        "supported": 10957,
+        "supported_fraction": 1.0,
+        "wet": 1749
+      },
+      "logical_sha256": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3",
+      "temporal_validation": {
+        "endpoints": {
+          "below": 2812,
+          "cold_nonpositive": 0,
+          "either_nonpositive": 0,
+          "floor": {
+            "cold_eq": 2846,
+            "cold_gt": 807,
+            "cold_pa": {
+              "bias": -392.6698603887216,
+              "mae": 392.6698603887216,
+              "mean_implied": 0.0,
+              "mean_native": 392.6698603887216,
+              "r": null
+            },
+            "warm_eq": 0,
+            "warm_gt": 0,
+            "warm_pa": {
+              "bias": -456.61283469689516,
+              "mae": 476.4883242455536,
+              "mean_implied": 1784.113691446001,
+              "mean_native": 2240.726526142896,
+              "r": 0.989994612365043
+            }
+          },
+          "n": 3653,
+          "raw": {
+            "cold_eq": 34,
+            "cold_gt": 807,
+            "cold_pa": {
+              "bias": 25.78082812806273,
+              "mae": 63.05025988646987,
+              "mean_implied": 418.45068851678434,
+              "mean_native": 392.6698603887216,
+              "r": 0.9861105286369921
+            },
+            "warm_eq": 0,
+            "warm_gt": 0,
+            "warm_pa": {
+              "bias": -38.16214618011085,
+              "mae": 65.99750213968952,
+              "mean_implied": 2202.564379962785,
+              "mean_native": 2240.726526142896,
+              "r": 0.9992511897091412
+            }
+          },
+          "warm_nonpositive": 0
+        },
+        "ge1": 349,
+        "ge10": 37,
+        "n": 3653,
+        "ratio_gt1": 4,
+        "receipt_sha256": "3d656b7581d5ca6fdc6b80980dc1e24d68a7e386e595a55b1d5ca9f92e19c61c",
+        "supported": 3653,
+        "supported_fraction": 1.0,
+        "wet": 570
+      },
+      "unsupported": []
+    }
+  }
+}

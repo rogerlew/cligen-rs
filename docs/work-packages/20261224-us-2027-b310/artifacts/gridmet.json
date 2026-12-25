@@ -1,0 +1,19 @@
+{
+  "source": "gridmet",
+  "inputs": 20,
+  "input_manifest": "fbab02bc250c547fc8503991f298939ce283eee39fdab25aec49b783d6f3a662",
+  "sha256": "a326c44dc396e9add25a461102bdae3e0053e93a0b69424c397da72fe14c74f3",
+  "sites": 2701,
+  "inversions": 33,
+  "valid_days": {
+    "p": 4769966,
+    "low": 4769933,
+    "high": 4769933,
+    "solar": 4932026
+  },
+  "permanent_cutoffs": {
+    "pr_2022.nc": "305",
+    "tmmn_2022.nc": "305",
+    "tmmx_2022.nc": "305"
+  }
+}

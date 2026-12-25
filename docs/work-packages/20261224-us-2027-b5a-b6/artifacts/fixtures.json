@@ -1,0 +1,13 @@
+{
+  "grid_order": ["prism", "gridmet", "daymet"],
+  "rain_mass": [0.75, 0.25, 0],
+  "single_source": [1],
+  "no_eligible_source": "retain historical tuple",
+  "wet_counts": [30, 90],
+  "conditional_weights": [0.5, 0.5],
+  "annual_stations": 2617,
+  "paired_months": 30672,
+  "resolved": 2673,
+  "upgrade": ["2027.b4.1", "2027.b6.1"],
+  "reject": ["wrong case", "repeated version", "missing binary", "modified parameter", "wrong manifest"]
+}

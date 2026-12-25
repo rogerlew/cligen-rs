@@ -1,0 +1,72 @@
+{
+  "mm1": {
+    "at_least_10pct": {
+      "baseline_p95": 2.2958048592435967,
+      "candidate_p95": 2.5109232108030115,
+      "mae_change": 0.18657269779101188,
+      "months": 2386,
+      "stations": 245,
+      "tail_count": 122
+    },
+    "below_10pct": {
+      "baseline_p95": 1.9703996693131824,
+      "candidate_p95": 2.2548364524866167,
+      "mae_change": 0.13457268429345712,
+      "months": 149,
+      "stations": 62,
+      "tail_count": 5
+    },
+    "depth_term": 0.02804361688693301,
+    "excess_frequency": 0.025929193874914193,
+    "negative_tail": 124,
+    "net": -1.0281722963127624,
+    "observed_stationary_minus_empirical": 0.00010273603508917893,
+    "occurrence_term": -1.0562159131996953,
+    "tail_size": 127,
+    "wet_after_dry": {
+      "bias": 0.005798956858706031,
+      "blocks_above_point": 32,
+      "frequency_term": 0.005296069492604459
+    },
+    "wet_after_wet": {
+      "bias": 0.06700247336605744,
+      "blocks_above_point": 42,
+      "frequency_term": 0.020530388347220558
+    }
+  },
+  "positive": {
+    "at_least_10pct": {
+      "baseline_p95": 1.9122685259533332,
+      "candidate_p95": 2.082828502166949,
+      "mae_change": 0.0005394960019021697,
+      "months": 2485,
+      "stations": 245,
+      "tail_count": 125
+    },
+    "below_10pct": {
+      "baseline_p95": 1.6920482457528792,
+      "candidate_p95": 2.0147341983645113,
+      "mae_change": 0.04382420412945314,
+      "months": 96,
+      "stations": 39,
+      "tail_count": 5
+    },
+    "depth_term": 0.05410455238342148,
+    "excess_frequency": 0.008756898673711731,
+    "negative_tail": 113,
+    "net": -0.23990131228769748,
+    "observed_stationary_minus_empirical": 0.00011710517244805323,
+    "occurrence_term": -0.29400586467111894,
+    "tail_size": 130,
+    "wet_after_dry": {
+      "bias": -0.004579249116006938,
+      "blocks_above_point": 9,
+      "frequency_term": -0.004435796336517482
+    },
+    "wet_after_wet": {
+      "bias": 0.034803358424225606,
+      "blocks_above_point": 40,
+      "frequency_term": 0.01307558983778116
+    }
+  }
+}

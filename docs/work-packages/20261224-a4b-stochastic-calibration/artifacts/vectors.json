@@ -1,0 +1,110 @@
+{
+  "schema": "date: date32[day] not null\nrain_mm: double not null\nwet: bool not null\nwet_rank: double\nlag_index: int32\nsolar_max_mj: double not null\nresidual_midpoint: double not null\nresidual_range: double not null\nresidual_solar_ratio: double not null\nresidual_td: double not null\nresidual_moisture_min: double not null\nresidual_moisture_max: double not null",
+  "solar": {
+    "new-meadows-id": {
+      "sha256": "6879a82fa68e2f999c42e04cfb7cff7372d46e3d6bebcfd643541d4c03178a5c",
+      "vectors": [
+        [
+          "1",
+          "4344ed17",
+          "8.239389371337891"
+        ],
+        [
+          "59",
+          "43c1dc1b",
+          "16.222186975097657"
+        ],
+        [
+          "60",
+          "43c47087",
+          "16.438062375488283"
+        ],
+        [
+          "61",
+          "43c709d1",
+          "16.65552873779297"
+        ],
+        [
+          "365",
+          "4343b968",
+          "8.189102333984376"
+        ],
+        [
+          "366",
+          "4344ae9e",
+          "8.229178996582032"
+        ]
+      ]
+    },
+    "mt-wilson-ca": {
+      "sha256": "b273e3a9af9e062967e4ebf599c48021ac4c3f96c541ead620c8327db231e6c6",
+      "vectors": [
+        [
+          "1",
+          "439f3154",
+          "13.321244130859375"
+        ],
+        [
+          "59",
+          "43f65790",
+          "20.6139019921875"
+        ],
+        [
+          "60",
+          "43f88b8e",
+          "20.798256938476563"
+        ],
+        [
+          "61",
+          "43fac1de",
+          "20.983370336914064"
+        ],
+        [
+          "365",
+          "439e99f8",
+          "13.271768535156252"
+        ],
+        [
+          "366",
+          "439f129a",
+          "13.311200385742188"
+        ]
+      ]
+    },
+    "fish-springs-ut": {
+      "sha256": "90e8ba61686cfbcef11cbab4897addd496c8158bad2af8d0bb84b65d589af243",
+      "vectors": [
+        [
+          "1",
+          "437ef4c7",
+          "10.66736579711914"
+        ],
+        [
+          "59",
+          "43dbde5b",
+          "18.398602443847658"
+        ],
+        [
+          "60",
+          "43de4909",
+          "18.60083336669922"
+        ],
+        [
+          "61",
+          "43e0b751",
+          "18.80424155029297"
+        ],
+        [
+          "365",
+          "437dbf20",
+          "10.6167569921875"
+        ],
+        [
+          "366",
+          "437eb5eb",
+          "10.65709221801758"
+        ]
+      ]
+    }
+  }
+}
