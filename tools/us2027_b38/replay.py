@@ -1,4 +1,4 @@
-"""Verify all three pinned selections after switching to B3.8."""
+"""Verify all four pinned selections after switching to B3.8."""
 
 import json
 import sys
@@ -14,7 +14,7 @@ def run(packages, out):
     pins = {
         v: project.create(packages, out / v, v, key, 30, 0) for v in project.RELEASES
     }
-    assert len(set(pins.values())) == 3
+    assert len(set(pins.values())) == 4
     results = {}
     for version, pin in reversed(pins.items()):
         path = out / version
@@ -40,7 +40,7 @@ def run(packages, out):
             "cli": result["outputs"]["run.cli"],
             "link": result["link"],
         }
-    assert len({r["cli"] for r in results.values()}) == 3
+    assert len({r["cli"] for r in results.values()}) == 4
     print(json.dumps(results, indent=2, sort_keys=True))
 
 
