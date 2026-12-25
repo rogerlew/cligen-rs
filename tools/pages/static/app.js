@@ -646,9 +646,7 @@ function seasonalPlot(tab, rows, normals) {
   const upper = (max) => low + 4 * Math.max(1, Math.ceil((max - low) / 4));
   const highs = tab
     ? [upper(Math.max(...extent))]
-    : series.map((values) =>
-        upper(Math.max(...values.filter((v) => v != null))),
-      );
+    : [upper(Math.max(...series[0].filter((v) => v != null))), 31];
   const x = (i) => 75 + 40 * i;
   const y = (fraction) => 220 - 195 * fraction;
   const axes = Array.from({ length: 5 }, (_, i) => {
@@ -658,7 +656,7 @@ function seasonalPlot(tab, rows, normals) {
       highs
         .map(
           (high, k) =>
-            `<text x="${k ? 540 : 50}" y="${tick + 5}" text-anchor="${k ? "start" : "end"}" fill="${tab ? "#394e54" : seasonalColors[k]}">${fmt(low + ((high - low) * i) / 4, 1)}</text>`,
+            `<text x="${k ? 540 : 50}" y="${tick + 5}" text-anchor="${k ? "start" : "end"}" fill="${tab ? "#394e54" : seasonalColors[k]}">${fmt(low + ((high - low) * i) / 4, k ? 2 : 1)}</text>`,
         )
         .join("")
     );

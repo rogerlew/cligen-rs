@@ -588,6 +588,8 @@ def exercise(page, base, mobile, full, path):
     )
     assert page.locator("#season-panel-0 svg text").count() == 22
     assert page.locator("#season-panel-0 circle, #season-panel-0 rect").count() == 24
+    wet_axis = page.locator('#season-panel-0 svg text[text-anchor="start"]')
+    assert wet_axis.all_text_contents() == ["0", "7.75", "15.5", "23.25", "31"]
     layers = page.locator("#season-panel-0 svg > g")
     assert layers.first.locator('rect[fill="white"][width="6"]').count() == 12
     assert layers.first.locator('path[stroke-width="1.8"]').count() == 11
@@ -650,6 +652,7 @@ def exercise(page, base, mobile, full, path):
     page.goto(station + "az024702.par")
     page.wait_for_selector("#seasonal")
     review = (path / "comparisons").exists()
+    assert wet_axis.last.text_content() == "31"
     assert page.locator("#season-panel-0 circle").count() == (12 if review else 8)
     assert page.locator("#season-panel-0 circle[fill=white]").count() == (
         4 if review else 0
