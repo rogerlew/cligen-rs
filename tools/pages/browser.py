@@ -330,6 +330,24 @@ def cell_codes(page, mobile, path):
             )
             == "6 4"
         )
+        buttons = page.locator("#chart .series button")
+        assert buttons.count() == 5
+        for index in range(5):
+            button = buttons.nth(index)
+            button.tap() if mobile else button.click()
+            assert button.get_attribute("aria-pressed") == "false"
+            assert (
+                button.evaluate("b => getComputedStyle(b).textDecorationLine")
+                == "line-through"
+            )
+            assert not page.locator("#chart svg g").nth(index).is_visible()
+        page.select_option("#field", "1")
+        page.select_option("#field", "0")
+        assert page.locator("#chart svg g:visible").count() == 0
+        assert page.locator("#chart tbody tr:first-child td").count() == 5
+        for index in range(5):
+            buttons.nth(index).press("Enter")
+        assert page.locator("#chart svg g:visible").count() == 5
         page.locator("#chart tbody tr:last-child td").first.click(button="right")
         copied("id106388.par/p_mean/12@2027.b6.3=D")
         assert page.locator("#chart tr[aria-current] th").inner_text() == "Dec"
@@ -382,26 +400,50 @@ def exercise(page, base, mobile, full, path):
         "14.3 °C",
         "-0.8 °C",
     ]
-    assert page.locator("#seasonal svg circle").count() == 12
-    page.get_by_role("button", name="Mean daily low").click()
-    assert "Mean daily low" in page.inner_text("#seasonal")
-    assert "-9.4" in page.locator("#seasonal circle title").first.text_content()
+    tabs = page.get_by_role("tab")
+    assert tabs.count() == 2
+    assert (
+        "Precipitation" in tabs.first.inner_text()
+        and "Wet days" in tabs.first.inner_text()
+    )
+    assert (
+        "Mean daily high" in tabs.last.inner_text()
+        and "Mean daily low" in tabs.last.inner_text()
+    )
+    assert page.locator("#season-panel-0 svg text").count() == 22
+    assert page.locator("#season-panel-0 circle, #season-panel-0 rect").count() == 24
+    tabs.first.press("ArrowRight")
+    assert tabs.last.get_attribute("aria-selected") == "true"
+    assert page.locator("#season-panel-1").is_visible()
+    assert page.locator("#season-panel-1 svg text").count() == 17
+    assert page.locator("#season-panel-1 circle, #season-panel-1 rect").count() == 24
+    assert "-9.4" in page.locator("#season-panel-1 rect title").first.text_content()
+    assert page.locator(".annual strong:visible").count() == 4
+    tabs.last.press("Home")
+    assert page.locator("#season-panel-0").is_visible()
     assert page.locator(".station-normals table").is_visible()
     if (path / "2027.b6.2.tar.gz").exists():
         assert page.locator("#chart svg").count() == 1
         assert page.locator("#chart tbody tr").count() == 12
-        assert "5.81914" in page.inner_text("#chart")
+        assert (
+            page.locator("#chart tbody tr:first-child td").last.inner_text() == "5.82"
+        )
         page.select_option("#field", "3")
         page.select_option("#month", "11")
         assert "0.66" in page.inner_text("#chart tbody tr:last-child")
         assert "Dec" in page.inner_text("#chart .series")
         page.locator('#heat button[data-index="60"]').click()
-        assert "0.80556" in page.inner_text("#chart tbody tr:first-child")
+        assert (
+            page.locator("#chart tbody tr:first-child td").last.inner_text() == "0.81"
+        )
         if (path / "comparisons").exists():
             for i in range(12):
                 page.select_option("#field", str(i))
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 assert page.locator("#chart tbody tr").count() == 12
+                assert page.locator("#chart tbody td").evaluate_all(
+                    r"cells => cells.every(c => /^(—|-?[0-9,]+\.\d{2})$/.test(c.textContent))"
+                )
     else:
         assert "Versions" in page.inner_text("#chart")
     assert page.locator(".station-normals tbody tr").count() == 12
@@ -415,24 +457,48 @@ def exercise(page, base, mobile, full, path):
     station = base + "stations/?collection=us-2027&version=2027.b6.2&station="
     page.goto(station + "az024702.par")
     page.wait_for_selector("#seasonal")
-    assert page.locator("#seasonal svg circle").count() == 8
+    review = (path / "comparisons").exists()
+    assert page.locator("#season-panel-0 circle").count() == (12 if review else 8)
+    assert page.locator("#season-panel-0 [fill=white]").count() == (8 if review else 0)
+    assert page.locator("#season-panel-0 path[stroke-dasharray]").count() == (
+        12 if review else 0
+    )
+    assert page.locator(".station-normals sup").count() == (8 if review else 0)
+    if review:
+        assert page.locator(".station-normals tbody tr:nth-child(4) sup").count() == 2
+        # Synthetic January with historical wet fraction 1/3 and 6 mm per wet day.
+        assert page.evaluate("""() => {
+            const history = Array(144).fill(null);
+            history[0] = 6;
+            history[36] = 0.5;
+            history[48] = 0.25;
+            history[60] = 7;
+            history[72] = -2;
+            const [p, days, high, low] = seasonalRows([[null, null, 9, null]], history)[0];
+            return p === 62 && days === 31 / 3 && high === 9 && low === -2;
+        }""")
     if (path / "2027.b6.2.tar.gz").exists():
         assert page.locator("#chart svg g:last-of-type circle").count() == 8
         assert "—" in page.inner_text("#chart tbody tr:nth-child(4)")
     assert page.locator(".annual strong").all_text_contents()[:2] == ["—", "—"]
-    page.get_by_role("button", name="Mean daily high").click()
-    assert page.locator("#seasonal svg circle").count() == 12
+    tabs.last.click()
+    assert page.locator("#season-panel-1 circle").count() == 12
     page.goto(station + "ak500352.par")
     page.wait_for_selector("#seasonal")
-    assert "Mean daily high" in page.inner_text("#seasonal")
+    assert tabs.first.is_enabled() == review
+    assert "Mean daily high" in tabs.last.inner_text()
     for key, message in [
         ("ak505076.par", "historical values for all"),
         ("pi914229.par", "unresolved record"),
     ]:
         page.goto(station + key)
         page.wait_for_selector("#heat button")
-        assert message in page.inner_text("main")
-        assert not page.locator("#seasonal").count()
+        if review and key == "ak505076.par":
+            assert page.locator("#seasonal [fill=white]").count() == 48
+            assert page.locator(".annual strong").all_text_contents() == ["—"] * 4
+        else:
+            assert message in page.inner_text("main")
+            assert not page.locator("#seasonal").count()
     page.click('nav [href="regions.html"]')
     page.wait_for_selector("#regional tbody tr")
     assert page.locator("#regional tbody tr").count() == 10

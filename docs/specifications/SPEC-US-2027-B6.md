@@ -231,3 +231,20 @@ the exact field key and agreement letter. Append `#first` to the version
 for the earlier pass. Right-click uses the targeted square or chart
 table month. Provide a keyboard action and touch control with a manual
 copy fallback.
+
+### Paired seasonal controls
+
+Use two tabs on resolved B3.8 summaries. Keep the annual indicators for
+both measures on each tab visible. Plot precipitation in mm against
+the left axis with wet days on the right. Plot mean daily high and low
+temperatures together in °C on a common scale. Require twelve estimates
+for each annual indicator. In private review only, show available
+retained 2015 months in the seasonal chart and table. Distinguish those
+points with open markers, thinner dashed adjoining segments and a table
+key. Use the same stationary wet fraction and mean month lengths as the
+candidate. Keep true gaps and unresolved records distinct.
+
+On the parameter comparison chart, toggle each line from its label.
+Preserve visibility across month and field changes and keep every table
+column. Format numeric monthly parameter cells to two decimal places
+without changing underlying values, agreement references or grades.

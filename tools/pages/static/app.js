@@ -362,7 +362,7 @@ function monthlyPlot(
   label,
   unit,
   values,
-  m = null,
+  m,
   styles = ["#006852"],
   labels = [],
 ) {
@@ -371,7 +371,7 @@ function monthlyPlot(
   const min = Math.min(...all),
     max = Math.max(...all),
     pad = (max - min || 1) * 0.1;
-  const low = m == null && unit !== "°C" ? 0 : min - pad,
+  const low = min - pad,
     high = max + pad;
   const x = (i) => 87 + i * 43,
     y = (v) => 22 + (174 * (high - v)) / (high - low);
@@ -390,12 +390,18 @@ function monthlyPlot(
     ${[0, 1, 2, 3, 4]
       .map((i) => {
         const v = low + (i * (high - low)) / 4;
-        return `<path d="M69 ${y(v)} H575" stroke="#dce4e5"/><text x="62" y="${y(v) + 4}" text-anchor="end">${fmt(v, m == null ? 1 : 2)}</text>`;
+        return `<path d="M69 ${y(v)} H575" stroke="#dce4e5"/><text x="62" y="${y(v) + 4}" text-anchor="end">${fmt(v, 2)}</text>`;
       })
       .join("")}
-    ${m == null ? "" : `<rect x="${x(m) - 16}" y="14" width="32" height="191" fill="#e4f5ee"/>`}
+    <rect x="${x(m) - 16}" y="14" width="32" height="191" fill="#e4f5ee"/>
     ${points}${months.map((name, i) => `<text x="${x(i)}" y="222" text-anchor="middle">${name}</text>`).join("")}</svg></div>`;
 }
+const twoDecimals = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const parameterValue = (value) =>
+  value == null ? "—" : twoDecimals.format(value);
 function comparisonPlot(field, m, labels, values, note, expanded) {
   const [, label, unit] = data.fields[field];
   const styles = ["#5c677c", "#1974bb", "#7844b6", "#ae510a", "#006852"];
@@ -404,14 +410,14 @@ function comparisonPlot(field, m, labels, values, note, expanded) {
     months
       .map(
         (name, i) =>
-          `<tr${i === m ? ' aria-current="true"' : ""}><th scope="row">${name}</th>${values.map((v) => "<td>" + fmt(v[i], 5) + "</td>").join("")}</tr>`,
+          `<tr${i === m ? ' aria-current="true"' : ""}><th scope="row">${name}</th>${values.map((v) => "<td>" + parameterValue(v[i]) + "</td>").join("")}</tr>`,
       )
       .join(""),
   );
   return (
     monthlyPlot(label, unit, values, m, styles, labels) +
-    `<div class="series"><strong>${months[m]}</strong>${labels.map((name, k) => `<span style="--series:${styles[k]}">${name} <b>${fmt(values[k][m])}</b></span>`).join("")}</div>
-    <p class="caption">${note}</p>
+    `<div class="series"><strong>${months[m]}</strong>${labels.map((name, k) => `<button type="button" data-line="${k}" aria-pressed="true" style="--series:${styles[k]}">${name} <b>${fmt(values[k][m])}</b></button>`).join("")}</div>
+    <p class="caption">Select a label to hide or show its line. ${note}</p>
     <details${expanded ? " open" : ""}><summary>Monthly data table · ${unit}</summary>${table}</details>`
   );
 }
@@ -450,48 +456,162 @@ const normalLabels = [
 ];
 const normalUnits = ["mm", "days", "°C", "°C"];
 
+// Both 30-year windows include eight leap days.
+const monthDays = [31, 28 + 8 / 30, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const seasonalTabs = ["Precipitation", "Temperature"];
+const seasonalColors = ["#145fa6", "#007156", "#b34716", "#145fa6"];
+
 function annual(values, field) {
   if (values.includes(null)) return "—";
-  // Mean month lengths for both 30-year periods, including eight February 29s.
-  const days = [31, 28 + 8 / 30, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   const value =
     field < 2
       ? values.reduce((sum, v) => sum + v, 0)
-      : values.reduce((sum, v, i) => sum + v * days[i], 0) / (365 + 8 / 30);
+      : values.reduce((sum, v, i) => sum + v * monthDays[i], 0) /
+        (365 + 8 / 30);
   return fmt(value, 1) + " " + normalUnits[field];
 }
-function currentNormals(s) {
+
+function seasonalRows(normals, historical) {
+  if (!historical) return normals;
+  const fields = Object.fromEntries(
+    data.fields.map(([key], i) => [key, i * 12]),
+  );
+  return normals.map((row, month) => {
+    if (!row.includes(null)) return row;
+    const value = (key) => historical[fields[key] + month];
+    const wet =
+      (monthDays[month] * value("wd")) / (1 - value("ww") + value("wd"));
+    const legacy = [wet * value("p_mean"), wet, value("tmax"), value("tmin")];
+    return row.map((v, field) => v ?? legacy[field]);
+  });
+}
+
+function seasonalPlot(tab, rows, normals) {
+  const fields = [2 * tab, 2 * tab + 1];
+  const series = fields.map((field) => rows.map((row) => row[field]));
+  const extent = series.flat().filter((v) => v != null);
+  if (!extent.length) return "<p>No monthly data available.</p>";
+  const low = tab ? 5 * Math.floor(Math.min(...extent) / 5) : 0;
+  const upper = (max) => low + 4 * Math.max(1, Math.ceil((max - low) / 4));
+  const highs = tab
+    ? [upper(Math.max(...extent))]
+    : series.map((values) =>
+        upper(Math.max(...values.filter((v) => v != null))),
+      );
+  const x = (i) => 75 + 40 * i;
+  const y = (fraction) => 220 - 195 * fraction;
+  const axes = Array.from({ length: 5 }, (_, i) => {
+    const tick = y(i / 4);
+    return (
+      `<path d="M58 ${tick} H532" stroke="#dce4e5"/>` +
+      highs
+        .map(
+          (high, k) =>
+            `<text x="${k ? 540 : 50}" y="${tick + 5}" text-anchor="${k ? "start" : "end"}" fill="${tab ? "#394e54" : seasonalColors[k]}">${fmt(low + ((high - low) * i) / 4, 1)}</text>`,
+        )
+        .join("")
+    );
+  }).join("");
+  const lines = series
+    .map((values, k) => {
+      const field = fields[k],
+        color = seasonalColors[field];
+      const height = (v) => y((v - low) / (highs[tab ? 0 : k] - low));
+      let segments = "",
+        markers = "";
+      values.forEach((v, i) => {
+        if (v == null) return;
+        const retained = normals[i][field] == null;
+        if (i && values[i - 1] != null) {
+          const dashed = retained || normals[i - 1][field] == null;
+          segments += `<path d="M${x(i - 1)} ${height(values[i - 1])} L${x(i)} ${height(v)}" ${dashed ? 'stroke-width="1.6" stroke-dasharray="5 4"' : 'stroke-width="3"'}/>`;
+        }
+        const marker = k
+          ? `rect x="${x(i) - 4}" y="${height(v) - 4}" width="8" height="8"`
+          : `circle cx="${x(i)}" cy="${height(v)}" r="4.5"`;
+        markers += `<${marker} fill="${retained ? "white" : color}" stroke-width="2"><title>${months[i]} · ${normalLabels[field]} · ${fmt(v, 1)} ${normalUnits[field]} · ${retained ? "2015 historical" : "B3.8"}</title></${k ? "rect" : "circle"}>`;
+      });
+      return `<g stroke="${color}">${segments}${markers}</g>`;
+    })
+    .join("");
+  const keys = fields
+    .map(
+      (field, k) =>
+        `<span style="color:${seasonalColors[field]}"><span aria-hidden="true">${k ? "■" : "●"}</span> ${normalLabels[field]}${field === 1 ? "" : " (" + normalUnits[field] + ")"}</span>`,
+    )
+    .join("");
+  return `<div class="axis-keys">${keys}</div><div class="plot"><svg viewBox="0 0 590 260" role="img" aria-label="${tab ? "Mean daily high and low in degrees Celsius" : "Precipitation in mm on the left and wet days on the right"}. Monthly values follow in the table.">
+    ${axes}${lines}${months.map((name, i) => `<text x="${x(i)}" y="249" text-anchor="middle">${name}</text>`).join("")}</svg></div>`;
+}
+
+function currentNormals(s, comparison) {
   if (!s.normals)
     return '<p class="note">No B3.8 station file is available for this unresolved record.</p>';
-  const columns = normalLabels.map((_, i) => s.normals.map((row) => row[i]));
-  const available = columns.map((series) => series.some((v) => v != null));
+  const rows = seasonalRows(s.normals, comparison?.historical);
+  const missing = s.normals.some((row) => row.includes(null));
+  const available = seasonalTabs.map((_, tab) =>
+    rows.some((r) => r[2 * tab] != null),
+  );
   const first = available.indexOf(true);
   if (first < 0)
     return '<p class="note">This station retains historical values for all four measures. No B3.8 normals are available.</p>';
+  const tabs = seasonalTabs
+    .map((name, i) => {
+      const indicators = [2 * i, 2 * i + 1]
+        .map(
+          (field) =>
+            `<span>${normalLabels[field]}<strong>${annual(
+              s.normals.map((r) => r[field]),
+              field,
+            )}</strong></span>`,
+        )
+        .join("");
+      return `<button role="tab" id="season-tab-${i}" aria-controls="season-panel-${i}" aria-selected="${i === first}" tabindex="${i === first ? 0 : -1}" ${available[i] ? "" : "disabled"}>${name}<span class="indicators">${indicators}</span></button>`;
+    })
+    .join("");
+  const panels = seasonalTabs
+    .map(
+      (_, i) =>
+        `<div id="season-panel-${i}" role="tabpanel" aria-labelledby="season-tab-${i}" tabindex="0" ${i === first ? "" : "hidden"}>${seasonalPlot(i, rows, s.normals)}</div>`,
+    )
+    .join("");
+  const historyNote = comparison
+    ? "Open markers, thin dashed lines and H in the table mark values from the 2015 collection. Its period is unknown."
+    : "A dash in the table marks a retained historical month.";
   return `<section class="panel padded station-normals">
   <div class="panelhead"><h2>B3.8 station summary · ${normalPeriod()}</h2><a href="regions.html">Compare regions</a></div>
-  <div class="two"><div><p class="minor">Choose a measure to see how it varies by month.</p>
-  <div class="annual" role="group" aria-label="Annual normals">${normalLabels
-    .map(
-      (name, i) =>
-        `<button aria-pressed="${i === first}" ${available[i] ? "" : "disabled"}>${name}<strong>${annual(columns[i], i)}</strong></button>`,
-    )
-    .join("")}</div>
-  <div id="seasonal" aria-live="polite"></div></div>
-  <div>${wrapTable(["Month", "Precip. (mm)", "Wet days", "High (°C)", "Low (°C)"], s.normals.map((row, i) => `<tr><th scope="row">${months[i]}</th>${row.map((x) => `<td>${fmt(x, 1)}</td>`).join("")}</tr>`).join(""))}
-  <p class="minor">Wet days have more than 0 mm of precipitation. These are expected values from the station file. ${revised === "current" ? '<a href="decisions.html#d18">Years used</a>.' : ""} ${columns.some((c) => c.includes(null)) ? "A dash marks a retained historical month. Annual values require all 12 estimated months." : "Annual temperatures are weighted by days in each month."}</p></div></div></section>`;
+  <div class="two"><div><div class="annual" role="tablist" aria-label="Annual normals">${tabs}</div>
+  <div id="seasonal">${panels}</div>
+  ${missing ? `<p class="minor">${historyNote} Annual values require all 12 estimated months.</p>` : ""}</div>
+  <div>${wrapTable(["Month", "Precip. (mm)", "Wet days", "High (°C)", "Low (°C)"], rows.map((row, i) => `<tr><th scope="row">${months[i]}</th>${row.map((x, f) => `<td>${fmt(x, 1)}${x != null && s.normals[i][f] == null ? ' <sup title="2015 historical">H</sup>' : ""}</td>`).join("")}</tr>`).join(""))}
+  <p class="minor">Wet days have more than 0 mm of precipitation. Annual temperatures are weighted by days in each month. ${revised === "current" ? '<a href="decisions.html#d18">Years used</a>.' : ""}</p></div></div></section>`;
 }
-function setupNormals(rows) {
-  const buttons = Array.from(document.querySelectorAll(".annual button"));
-  function show(i) {
-    buttons.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-    $("seasonal").innerHTML = monthlyPlot(normalLabels[i], normalUnits[i], [
-      rows.map((r) => r[i]),
-    ]);
+function setupNormals() {
+  const tabs = Array.from(
+    document.querySelectorAll(".annual [role=tab]:enabled"),
+  );
+  function select(button) {
+    for (const tab of tabs) {
+      const selected = tab === button;
+      tab.tabIndex = selected ? 0 : -1;
+      tab.setAttribute("aria-selected", selected);
+      $(tab.getAttribute("aria-controls")).hidden = !selected;
+    }
   }
-  buttons.forEach((b, i) => {
-    b.onclick = () => show(i);
-    if (b.getAttribute("aria-pressed") === "true") show(i);
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => select(tab);
+    tab.onkeydown = (event) => {
+      const next = {
+        ArrowLeft: (i + tabs.length - 1) % tabs.length,
+        ArrowRight: (i + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (next == null) return;
+      event.preventDefault();
+      select(tabs[next]);
+      tabs[next].focus();
+    };
   });
 }
 function parameterChart(s, field, month, comparison) {
@@ -523,7 +643,7 @@ function parameterChart(s, field, month, comparison) {
   return (
     monthlyPlot(label, unit, [series], month) +
     `<div class="series"><strong>${months[month]} · B3.8</strong> ${series[month] == null ? "Historical value retained" : fmt(series[month], 5) + " " + unit}</div>
-    ${wrapTable(["Month", label + " (" + unit + ")"], months.map((name, i) => `<tr${i === month ? ' aria-current="true"' : ""}><th scope="row">${name}</th><td>${fmt(series[i], 5)}</td></tr>`).join(""))}
+    ${wrapTable(["Month", label + " (" + unit + ")"], months.map((name, i) => `<tr${i === month ? ' aria-current="true"' : ""}><th scope="row">${name}</th><td>${parameterValue(series[i])}</td></tr>`).join(""))}
     <p class="minor">Printed B3.8 estimates in the units shown. A dash marks a retained historical value.</p>`
   );
 }
@@ -564,7 +684,7 @@ async function stationView(s) {
       `${s.lat}°, ${s.lon}° &nbsp; · &nbsp; Reported ${fmt(s.height, 1)} m &nbsp; · &nbsp; NED ${fmt(s.ned[0], 1)} m (range ${fmt(s.ned[1], 1)} – ${fmt(s.ned[2], 1)} m)`,
       versionsNav(s),
     ) +
-    (isB38() ? currentNormals(s) : toggle()) +
+    (isB38() ? currentNormals(s, comparison) : toggle()) +
     `<div class="facts panel"><div id="ratio"></div><div><span class="minor">Location review</span><strong>${esc(warning)}</strong><small>${s.warning.split("|").includes("elevation") ? "Original elevation override · difference ≥100 m" : "No elevation override"}${s.reason === "preserved_metadata" ? "" : " · Unresolved · " + esc(s.reason)}</small></div>
     <div><span class="minor">${revised === "current" ? "1991–2020 → 1996–2025" : isB38() ? "B3.1 → B3.8" : revised ? "Reference → experiment" : "First → selected"}</span><strong>${esc(s.change)}</strong><small>${revised === "current" ? "Fixed model · No new local fit errors" : revised ? "Rain inputs changed" : "Same support"} · independence unproven</small></div>
     <button id="copy">Copy station link</button><span class="sr" id="copyStatus" role="status"></span></div>
@@ -583,7 +703,7 @@ async function stationView(s) {
     <p>Station grade uses the share of D flags in original estimated slots. E and U are outside the ratio. Version ${versionId(revised)} · ${data.policy}.</p>
     ${doc ? '<p class="digests">Parameter SHA-256 · ' + s.sha + "<br>Database SHA-256 · " + data.identity.database_sha256 + "</p>" : ""}</details>
     <p class="note">Agreement is relative to B3.1. Original B3 screening warnings use a different scale. <a href="./#guide">Review the method</a>.</p>`;
-  if ($("seasonal")) setupNormals(s.normals);
+  if ($("seasonal")) setupNormals();
   $("copy").onclick = async () => {
     const url = new URL(stationPath(s), document.baseURI).href;
     try {
@@ -598,6 +718,22 @@ async function stationView(s) {
       $("copy").replaceWith(input);
       input.select();
     }
+  };
+  const hiddenLines = new Set();
+  function updateLine(button) {
+    const index = +button.dataset.line;
+    const visible = !hiddenLines.has(index);
+    button.setAttribute("aria-pressed", visible);
+    const line = $("chart").querySelectorAll("svg g")[index];
+    if (line) line.style.display = visible ? "" : "none";
+  }
+  $("chart").onclick = (event) => {
+    const button = event.target.closest("button[data-line]");
+    if (!button) return;
+    const index = +button.dataset.line;
+    if (hiddenLines.has(index)) hiddenLines.delete(index);
+    else hiddenLines.add(index);
+    updateLine(button);
   };
   function detail(focus = false) {
     const i = field * 12 + m,
@@ -656,6 +792,7 @@ async function stationView(s) {
       );
       $("details").innerHTML = diagnostics(rows[i], doc, data.fields[field][2]);
     }
+    $("chart").querySelectorAll("button[data-line]").forEach(updateLine);
     const table = $("chart").querySelector("details");
     if (table && tableOpen !== undefined) table.open = tableOpen;
   }
