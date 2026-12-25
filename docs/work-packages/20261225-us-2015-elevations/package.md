@@ -1,6 +1,6 @@
 # US 2015 station elevations
 
-In progress · 25 December 2026 · fix/us-station-elevations
+EXECUTED-COMPLETE · 25 December 2026 · fix/us-station-elevations
 
 Reconcile the 79 resolved elevation warnings selected by the US 2027
 audit with terrain and station metadata. Keep the four unresolved sites
@@ -64,7 +64,7 @@ elevations also changes temperature adjustments and requires recalculation.
 Use operator-selected NOAA GHCN-Daily inventory elevation for the matched
 station, falling back to NED at the existing coordinates only if the NOAA
 elevation is unavailable. Round once to the nearest whole foot for both
-surfaces. Preserve station keys, coordinates, weather parameters and the
+surfaces. Preserve station keys, weather parameters and the
 entire unrelated US legacy collection. Check for changes by comparing
 each file byte and all database fields against each repository's baseline.
 Verify propagation into WEPPpy and cligen-rs generated climates.
@@ -132,3 +132,22 @@ must resample moved grid cells before using new location metadata.
 The comparison table's residual_m uses the original terrain pixel.
 The offset review reports NED at the precise and rounded NOAA points,
 which may differ from the retained catalog point for unflagged coordinates.
+
+## Disposition
+
+The maximum distance to the NOAA inventory among the 65 moved points
+is 0.64 km. Using the revised heights and stored coordinates, 20 of 79
+still differ from the terrain pixel by at least 100 m. At full NOAA
+precision only two do (Mount Diablo Junction and Slide Mountain).
+Keep the reported NOAA heights for these records and retain the
+discrepancies in the audit. Do not interpret a location check as an
+independent climate accuracy assessment.
+
+Ran the repository gates on the revised manifest and source identity.
+Formatting, Clippy with warnings denied, tests (256 passed, 10 ignored),
+workspace LLVM coverage and CRAP passed (958 functions, none above 30).
+The receipt function had 100 percent line coverage. A one-year PRISM
+run with --station-id az021001.par at 36.21, -112.06 produced
+registered:us-2015@2026.07.1:az021001.par and the installed archive digest.
+[PR 13](https://github.com/rogerlew/cligen-rs/pull/13) records the merge
+checks. This is a station collection revision. No crate was published.

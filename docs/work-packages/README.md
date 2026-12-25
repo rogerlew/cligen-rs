@@ -23,6 +23,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-us-2015-elevations](20261225-us-2015-elevations/package.md) | EXECUTED-COMPLETE — Verify 79 US 2015 stations and publish the corrected 2026.07.1 collection. |
 | [20261224-a4b-stochastic-calibration](20261224-a4b-stochastic-calibration/package.md) | SCAFFOLDED — A4b-STOCH offline station calibration with PRISM Daily and gridMET |
 | [20261224-a4a-stochastic-parquet](20261224-a4a-stochastic-parquet/package.md) | EXECUTED-COMPLETE — A4a-STOCH continuous climate v2, generated humidity baseline |
 | [20261224-quality-spatial](20261224-quality-spatial/package.md) | EXECUTED-COMPLETE |
