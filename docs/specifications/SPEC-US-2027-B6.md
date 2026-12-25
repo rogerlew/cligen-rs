@@ -7,6 +7,12 @@ No production profile or default change.
 
 ## Notebook
 
+The primary Investigations link opens investigations.html. List the
+numbered studies in order with a short explanation of each. Give each
+study direct links to the index and the other studies, indicate the
+current study and preserve existing page URLs and decision links.
+These navigation links work without JavaScript.
+
 Publish stable relative daymet.html and chronological decision anchors.
 Each scientific change records date, affected version, rationale, evidence,
 status and supersession. Preserve earlier entries and negative results.
