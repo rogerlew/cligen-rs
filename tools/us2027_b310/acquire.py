@@ -19,6 +19,20 @@ sys.path[:0] = [str(BASE), str(AUDIT)]
 import fetch
 
 
+def day_jobs(jobs):
+    for url, path in jobs:
+        with (BASE / "day" / path.name).open("rb") as f:
+            tile = f.read(160)
+        if b"Tile: 11392" in tile:
+            yield url.removesuffix(",2025"), path.with_suffix(".2021-24.csv")
+            yield (
+                url.replace("srad,", "").replace("2021,2022,2023,2024,", ""),
+                path.with_suffix(".2025.csv"),
+            )
+        else:
+            yield url, path
+
+
 def run(source):
     assert preflight() == json.loads((PROOF / "preflight.json").read_bytes())
     rows = fetch.catalog()
@@ -28,6 +42,8 @@ def run(source):
         fetch.prism(rows)
     elif source in ("day", "grid"):
         jobs = dict.fromkeys(fetch.jobs(source, rows))
+        if source == "day":
+            jobs = day_jobs(jobs)
         if source == "grid":
             jobs = [
                 j

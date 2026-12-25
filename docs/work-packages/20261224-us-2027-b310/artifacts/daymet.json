@@ -1,0 +1,14 @@
+{
+  "source": "daymet",
+  "inputs": 2772,
+  "input_manifest": "f4391d7e8705d09880641e90619c2278ee90104880ea717b3d083315d8617f89",
+  "sha256": "73301ca2df5c4bc34ada79d5c8e6cef8b25fc6db05f871e05bca6e7cfbcdb897",
+  "sites": 2752,
+  "inversions": 0,
+  "valid_days": {
+    "p": 5022400,
+    "low": 5022400,
+    "high": 5022400,
+    "solar": 5016925
+  }
+}
