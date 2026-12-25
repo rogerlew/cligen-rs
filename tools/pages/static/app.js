@@ -663,10 +663,15 @@ function seasonalPlot(tab, rows, normals) {
         .join("")
     );
   }).join("");
-  const lines = series
-    .map((values, k) => {
-      const field = fields[k],
-        color = seasonalColors[field];
+  // Paint wet days first so precipitation stays visible at crossings.
+  const layers = tab ? [0, 1] : [1, 0];
+  const lines = layers
+    .map((k) => {
+      const values = series[k],
+        field = fields[k],
+        color = seasonalColors[field],
+        wetDays = field === 1,
+        halfSize = wetDays ? 3 : 4;
       const height = (v) => y((v - low) / (highs[tab ? 0 : k] - low));
       let segments = "",
         markers = "";
@@ -681,13 +686,13 @@ function seasonalPlot(tab, rows, normals) {
             x(i),
             height(v),
             dashed,
-            3,
+            wetDays ? 1.8 : 3,
           );
         }
         const marker = k
-          ? `rect x="${x(i) - 4}" y="${height(v) - 4}" width="8" height="8"`
+          ? `rect x="${x(i) - halfSize}" y="${height(v) - halfSize}" width="${2 * halfSize}" height="${2 * halfSize}"`
           : `circle cx="${x(i)}" cy="${height(v)}" r="4.5"`;
-        markers += `<${marker} fill="${retained ? "white" : color}" stroke-width="2"><title>${months[i]} · ${normalLabels[field]} · ${fmt(v, 1)} ${normalUnits[field]} · ${retained ? "2015 historical" : "B3.8"}</title></${k ? "rect" : "circle"}>`;
+        markers += `<${marker} fill="${wetDays || retained ? "white" : color}" stroke-width="${wetDays ? 1.5 : 2}"><title>${months[i]} · ${normalLabels[field]} · ${fmt(v, 1)} ${normalUnits[field]} · ${retained ? "2015 historical" : "B3.8"}</title></${k ? "rect" : "circle"}>`;
       });
       return `<g stroke="${color}">${segments}${markers}</g>`;
     })
@@ -695,7 +700,7 @@ function seasonalPlot(tab, rows, normals) {
   const keys = fields
     .map(
       (field, k) =>
-        `<span style="color:${seasonalColors[field]}"><span aria-hidden="true">${k ? "■" : "●"}</span> ${normalLabels[field]}${field === 1 ? "" : " (" + normalUnits[field] + ")"}</span>`,
+        `<span style="color:${seasonalColors[field]}"><span aria-hidden="true">${field === 1 ? "□" : k ? "■" : "●"}</span> ${normalLabels[field]}${field === 1 ? "" : " (" + normalUnits[field] + ")"}</span>`,
     )
     .join("");
   return `<div class="axis-keys">${keys}</div><div class="plot"><svg viewBox="0 0 590 260" role="img" aria-label="${tab ? "Mean daily high and low in degrees Celsius" : "Precipitation in mm on the left and wet days on the right"}. Monthly values follow in the table.">
@@ -746,7 +751,7 @@ function currentNormals(s, comparison) {
     )
     .join("");
   const historyNote = comparison
-    ? "Open markers, thin dashed lines and H mark retained 2015 values. Their period is unknown. Station file figures include those months."
+    ? "Dashed lines and H mark retained 2015 values. Their period is unknown. Station file figures include those months."
     : "A dash marks a retained historical month. Annual values require all 12 estimated months.";
   return `<section class="panel padded station-normals">
   <div class="panelhead"><h2>B3.8 station summary · ${normalPeriod()}</h2><a href="regions.html">Compare regions</a></div>

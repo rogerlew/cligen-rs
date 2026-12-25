@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261225-us-2027-wet-days-line](20261225-us-2027-wet-days-line/package.md) | EXECUTED-COMPLETE — Keep precipitation visible over the wet-day line in station normals. |
 | [20261225-us-2027-release-table](20261225-us-2027-release-table/package.md) | EXECUTED-COMPLETE — Show the model and principal change for each station release. |
 | [20261225-research-integration](20261225-research-integration/package.md) | EXECUTED-COMPLETE — Verify the combined station, stochastic, policy and GHCN changes. |
 | [20261225-us-2027-dew-point](20261225-us-2027-dew-point/package.md) | EXECUTED-COMPLETE — Compare dew point with 41 NOAA sites and apply 75% PRISM and 25% gridMET in 2027.b6.7. |

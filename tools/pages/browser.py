@@ -588,6 +588,11 @@ def exercise(page, base, mobile, full, path):
     )
     assert page.locator("#season-panel-0 svg text").count() == 22
     assert page.locator("#season-panel-0 circle, #season-panel-0 rect").count() == 24
+    layers = page.locator("#season-panel-0 svg > g")
+    assert layers.first.locator('rect[fill="white"][width="6"]').count() == 12
+    assert layers.first.locator('path[stroke-width="1.8"]').count() == 11
+    assert layers.last.locator("circle").count() == 12
+    assert layers.last.locator('path[stroke-width="3"]').count() == 11
     tabs.first.press("ArrowRight")
     assert tabs.last.get_attribute("aria-selected") == "true"
     assert page.locator("#season-panel-1").is_visible()
@@ -646,7 +651,12 @@ def exercise(page, base, mobile, full, path):
     page.wait_for_selector("#seasonal")
     review = (path / "comparisons").exists()
     assert page.locator("#season-panel-0 circle").count() == (12 if review else 8)
-    assert page.locator("#season-panel-0 [fill=white]").count() == (8 if review else 0)
+    assert page.locator("#season-panel-0 circle[fill=white]").count() == (
+        4 if review else 0
+    )
+    assert page.locator("#season-panel-0 rect[fill=white]").count() == (
+        12 if review else 8
+    )
     assert page.locator("#season-panel-0 path[stroke-dasharray]").count() == (
         12 if review else 0
     )
