@@ -107,6 +107,41 @@ turning them into avoidable handoffs.
   identify or begin the established successor. A passing command log alone is
   not package completion.
 
+## Independent agent review and disposition
+
+Classify changes by impact when planning and check the final diff and outputs
+again before completion. Existing verification and pull request gates apply
+at every level.
+
+- **Always require independent review for any change to grades.** This
+  includes grading rules, eligibility, thresholds, aggregation, grade
+  meanings and changes to assigned or displayed grades caused by data,
+  model or UI edits. This rule takes precedence regardless of patch size.
+- **Large changes** require independent review. Examples include extending
+  a climate record, changing scientific methods or generator behavior,
+  and rebuilding a published dataset.
+- **Medium changes** such as a bounded refactor or a new view of existing
+  results leave independent review to the operator's discretion. Proceed
+  with author verification unless the operator requests review.
+- **Small changes** such as copy edits and localized UI refinements need
+  no second reviewer once the implementing agent verifies the change and
+  confirms that grades and their meaning are unchanged.
+
+For required or requested reviews, have an agent independent of the author
+check the diff and evidence against the operator's objective. For data
+extensions, compare fields available, acquired and used by source across
+both periods and account for omissions. For grading, compare before and
+after assignments and check representative cases, including missing and
+single-source inputs where applicable.
+
+Record the reviewer, revision, findings and disposition in the work package
+or linked review, including an explicit clean result if there are no findings.
+For each finding, document the fix and verification, explain rejection with
+evidence, or link a deferred nonblocking item with rationale. Have the reviewer
+verify fixes to blocking findings. Complete any required or operator-requested
+review and resolve all blockers before marking work complete, merging or
+deploying.
+
 ## Gates (every package)
 
 ```

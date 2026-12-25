@@ -58,6 +58,15 @@ merge at review time (item-4 R2 precedent).
 - Calendar/missingness preflight, when applicable, before scarce-resource use
 - Package-specific evidence gates (fixture identity, spec lint, etc.)
 
+## Independent agent review and disposition
+
+Apply the [review policy](../../../AGENTS.md#independent-agent-review-and-disposition).
+Record impact, whether grades change and whether review is required or
+requested. For author-only verification, a short note with the checks suffices.
+Otherwise link or record the reviewer, revision, evidence checked, findings
+and their dispositions, including verification of blocking fixes. State
+whether the review is clear or on hold.
+
 ## Exit criteria
 
 What must be true for `EXECUTED-COMPLETE`; legitimate hold outcomes and
