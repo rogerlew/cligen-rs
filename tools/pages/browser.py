@@ -79,7 +79,7 @@ def notebook(page, base, path):
     page.wait_for_selector("#heat button")
     assert "2027.b4.1" in page.url
     page.goto(base + "decisions.html#d07")
-    assert page.locator("article").count() == 16
+    assert page.locator("article").count() == 17
     audit(page, "decisions")
     page.click("#d09 a[href='balance.html']")
     page.wait_for_selector("#fields tr")
@@ -270,7 +270,16 @@ def notebook(page, base, path):
     page.click('a[href="releases.html#weights"]')
     assert page.locator("#masses tbody tr").evaluate_all(
         "rows => rows.map(row => Array.from(row.querySelectorAll('td'), td => parseFloat(td.textContent)))"
-    ) == [[25, 25, 50], [37.5, 12.5, 50], [75, 25, 0], [25, 25, 50], [100, 0, 0]]
+    ) == [
+        [25, 25, 50],
+        [37.5, 12.5, 50],
+        [75, 25, 0],
+        [75, 25, 0],
+        [42.86, 0, 57.14],
+        [37.5, 12.5, 50],
+        [25, 25, 50],
+        [100, 0, 0],
+    ]
     audit(page, "versions")
     for link in page.locator("a[download]").all():
         with page.expect_download() as download:
@@ -287,6 +296,42 @@ def exercise(page, base, mobile, full):
     page.wait_for_selector("#dots circle")
     assert page.locator("#dots circle").count() == 2757
     audit(page, "map")
+    assert page.locator(".model-tabs [aria-current]").inner_text() == "B3.8 · Current"
+    page.select_option("#change", "promoted")
+    assert page.locator("#results").inner_text() == "47 results"
+    page.click("#clear")
+    page.fill("#search", "id106388.par")
+    page.click(".row")
+    page.wait_for_selector("#heat button")
+    assert "version=2027.b6.2&station=id106388.par" in page.url
+    page.click(".station-normals summary")
+    assert page.locator(".station-normals tbody tr").count() == 12
+    audit(page, "B3.8 station")
+    page.click('[data-model="B3.2"]')
+    page.wait_for_selector("#heat button")
+    assert "version=2027.b6.1&station=id106388.par" in page.url
+    page.click('[data-model="B3.8"]')
+    page.wait_for_selector(".station-normals")
+    page.click('nav [href="regions.html"]')
+    page.wait_for_selector("#regional tbody tr")
+    assert page.locator("#regional tbody tr").count() == 10
+    assert "896.7" in page.inner_text("#regional")
+    page.select_option("#scope", "withheld")
+    assert "93 sites" in page.inner_text("#caption")
+    assert "Southwest" in page.inner_text("#caution")
+    page.get_by_role("link", name="Southwest", exact=True).click()
+    assert page.input_value("#area") == "Southwest"
+    page.select_option("#metric", index=1)
+    page.select_option("#period", index=2)
+    page.select_option("#against", label="B3.2")
+    page.click("#monthly summary")
+    assert page.locator("#values tbody tr").count() == 12
+    audit(page, "regional normals")
+    page.select_option("#area", label="West")
+    assert "Too few" in page.inner_text("#sample")
+    page.click("nav #explore")
+    page.click('[data-model="B3.1"]')
+    page.wait_for_selector('[data-pass="first"]')
     page.click("#plus")
     assert page.get_attribute("#atlas", "viewBox").endswith("500 305")
     page.click("#resetMap")

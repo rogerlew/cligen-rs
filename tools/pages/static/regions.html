@@ -1,0 +1,124 @@
+<main id="main" class="wrap regional" tabindex="-1">
+  <div class="eyebrow">US 2027 &nbsp; / &nbsp; 1991–2020</div>
+  <h1>Regional climate normals</h1>
+  <p class="lead">
+    How much precipitation falls, and how often? Compare the same stations
+    across the historical collection, three weather grids and three station
+    models.
+  </p>
+  <section class="panel padded" aria-labelledby="regional-heading">
+    <div class="region-controls">
+      <label
+        >Measure<select id="metric">
+          <option>Precipitation</option>
+          <option>Wet days</option>
+          <option>Mean daily high</option>
+          <option>Mean daily low</option>
+        </select></label
+      >
+      <label
+        >Period<select id="period">
+          <option>Annual</option>
+        </select></label
+      >
+      <label
+        >Station sample<select id="scope">
+          <option value="all">All matched locations</option>
+          <option value="withheld">Withheld locations</option>
+        </select></label
+      >
+    </div>
+    <h2 id="regional-heading">Regional comparison</h2>
+    <p class="minor" id="caption" role="status">Loading climate normals…</p>
+    <div
+      class="scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Regional averages by source"
+    >
+      <table id="regional">
+        <thead>
+          <tr>
+            <th scope="col">Region</th>
+            <th scope="col">Sites</th>
+            <th scope="col">B3.8</th>
+            <th scope="col">2015</th>
+            <th scope="col">PRISM</th>
+            <th scope="col">gridMET</th>
+            <th scope="col">Daymet</th>
+            <th scope="col">B3.1</th>
+            <th scope="col">B3.2</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="minor">
+      Select a region for its monthly pattern. A † marks a PRISM difference from
+      2015 in the opposite direction to both other grids. Check the size of the
+      differences before drawing conclusions.
+    </p>
+    <p id="caution"></p>
+  </section>
+  <section class="panel padded" aria-labelledby="season">
+    <div class="region-controls">
+      <label>Region<select id="area"></select></label>
+      <label>Compare B3.8 with<select id="against"></select></label>
+    </div>
+    <h2 id="season">Monthly pattern</h2>
+    <p id="sample" class="minor" role="status"></p>
+    <div id="plot"></div>
+    <details id="monthly">
+      <summary>Monthly values for every source</summary>
+      <div
+        class="scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Monthly values"
+      >
+        <table id="values">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+  <section class="panel padded">
+    <h2>Reading the differences</h2>
+    <p>
+      Each station counts once. These averages describe stations with 12
+      estimated months on all three grids. They can underrepresent dry climates,
+      especially in the West, where only 30 sites qualify. The withheld sample
+      uses grid and model values at those locations. No withheld gauge
+      observations enter this comparison. We hide averages for fewer than three
+      sites.
+    </p>
+    <p>
+      2015 identifies the historical collection. Its observation periods vary or
+      are unknown, so the differences cannot establish a trend.
+      <a href="independence.html">The grids share inputs</a>. Agreement between
+      them can overstate our confidence.
+    </p>
+    <p>
+      A wet day has more than 0 mm. For station files we use printed
+      probabilities to calculate the expected wet fraction within each month.
+      Multiplying by calendar days and the mean amount per wet day gives
+      precipitation. Grid values use their daily records on common dates. Annual
+      highs and lows weight months by length.
+    </p>
+    <p>
+      <a href="releases.html#weights">Source weights</a> ·
+      <a href="decisions.html#d17">Decision 17</a> ·
+      <a
+        href="https://github.com/rogerlew/cligen-rs/blob/f26595c2238fba988e623c01f794e07b79134872/docs/work-packages/20261224-us-2027-b38-promotion/artifacts/results.md"
+        >Full results</a
+      >
+      ·
+      <a
+        href="https://www.epa.gov/system/files/documents/2023-12/epa-454_r-23-007.pdf#page=31"
+        >Climate region map</a
+      >
+      · <a href="normals.json" download>Download regional data</a>
+    </p>
+  </section>
+</main>

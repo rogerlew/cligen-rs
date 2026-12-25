@@ -2,10 +2,10 @@ name: US station notebook
 on:
   pull_request:
     branches: [main]
-    paths: ['tools/pages/**', 'tools/us2027_b6/**', 'docs/**', '.github/workflows/pages.yml']
+    paths: ['tools/pages/**', 'tools/us2027_b6/**', 'tools/us2027_b38/**', 'docs/**', '.github/workflows/pages.yml']
   push:
     branches: [main]
-    paths: ['tools/pages/**', 'tools/us2027_b6/**', 'docs/**', '.github/workflows/pages.yml']
+    paths: ['tools/pages/**', 'tools/us2027_b6/**', 'tools/us2027_b38/**', 'docs/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:

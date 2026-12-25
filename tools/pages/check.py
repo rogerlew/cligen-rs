@@ -118,7 +118,16 @@ def check(out, folder, packages=None):
             ("version", VERSION),
             ("station", station["key"]),
         ]
-        for v in (*PASSES, "revision"):
+        assert data["primary"] == "2027.b6.2"
+        if station["normals"] is not None:
+            assert len(station["normals"]) == 12
+            for i, month in enumerate(station["normals"]):
+                assert len(month) == 4
+                for value, slot in zip(month, [0, 0, 60, 72], strict=True):
+                    assert (value is None) == (
+                        station["current"]["flags"][slot + i] == "E"
+                    )
+        for v in (*PASSES, "revision", "current"):
             s = station[v]
             assert len(s["cells"]) == len(s["flags"]) == 144
             assert set(s["cells"]) <= set("ABCDFEU")
