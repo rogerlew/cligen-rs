@@ -41,7 +41,7 @@ intake, exactly as everywhere else. FSWEPP's `climNearest` is the
 historical role model for the location query, not behavioral
 authority.
 
-## Collections (manifest set, version 2026.07)
+## Collections (2026.07 and revisions)
 
 | Name | Catalog rows | Lineage |
 |---|---|---|
@@ -50,6 +50,13 @@ authority.
 | `ghcn-intl` | 12,704 | GHCN-Daily-derived international set |
 | `au` | 7 | Australia (jimf-cligen532 lineage) |
 | `chile` | 1 | Chile, NuevaAldea (jimf-cligen532 lineage) |
+
+The `us-2015` revision 2026.07.1 uses [reviewed station
+locations](../work-packages/20261225-us-2015-elevations/package.md).
+The original 2026.07 archive remains available for historic runs.
+The catalog and parameter files share coordinates to hundredths of
+a degree and elevations in whole feet. Historical gauge positions may
+differ from the NOAA inventory location.
 
 Payloads are the **verbatim collection trees** (operator ruling:
 include everything) plus the collection's SQLite catalog at the
