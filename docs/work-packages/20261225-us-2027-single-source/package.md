@@ -1,9 +1,9 @@
 # Single-source climate estimates
 
-In progress · fix/us-2027-single-source · 25 December 2026
+EXECUTED-COMPLETE · fix/us-2027-single-source · 25 December 2026
 
 Audit precipitation eligibility and correct the agreement display of the current
-1996–2025 B3.8 estimate. Preserve the published snapshots, source values,
+1996–2025 B3.8 estimate. Preserve the published snapshots, raw source values,
 fixed thresholds, original screening evidence and generator behavior.
 Keep reserved point observations sealed. Validate the 10,958 Gregorian
 days and 10,950 native Daymet dates, keeping leap days and omitting
@@ -118,3 +118,20 @@ The reviewer separately checked direct source counts, both warning counts,
 station grades and grade transitions. Examples included Annette (144 S),
 ak505076 (E), ak500657 (U), ca041428 (C, 21/143 and one S), ca041758
 (B, 9/132 and 12 S) and Seligman (B, 16/144).
+
+## Private review deployment
+
+The public, staged, review and full builds passed desktop and mobile
+Chromium and axe checks at 1,366 and 390 pixels. The full diagnostic
+build stayed on loopback. After independent review, exchanged the review
+tree on forest port 8040 with a retained rollback copy. All 2,730 files
+matched the [manifest](artifacts/manifest.sha256) over HTTPS. Five
+diagnostic and unavailable paths returned 404. All 34 live desktop and
+mobile captures matched the local review build. In the 209 sparse
+station charts the live check confirmed 3,230 historical omissions,
+11,818 displayed values and 15 retained precipitation values.
+
+Snapshot 2027.b6.6 remains provisional. The research branch includes
+the earlier notebook stack and the independent review policy from main.
+Hosted publication still requires integration of that stack through
+reviewed pull requests. No public default changed.
