@@ -81,7 +81,9 @@ targets. Combined error fell 5.80% above zero and 28.05% at ≥1 mm against
 B3.5. All four development comparisons passed. Above zero, the wet-day
 mean error at the 95th percentile grew 6.76% and annual precipitation
 remained high by 12.21 mm on average. The [operator promotion](work-packages/20261224-us-2027-b38-promotion/package.md)
-now makes B3.8 the provisional explorer model. Preserve all reserved partitions.
+now makes B3.8 the provisional explorer model. The [station summary](work-packages/20261224-us-2027-b38-summary/package.md)
+shows monthly normals and the staged release parameters. Preserve all
+reserved partitions.
 
 [B3.9](work-packages/20261224-us-2027-b39/artifacts/results.md) found 103
 of 111 withheld candidates on sampled PRISM daily precipitation rosters.

@@ -1336,3 +1336,44 @@ nav a {
     width: 100%;
   }
 }
+.annual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.annual button {
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+.annual strong {
+  display: block;
+  font-size: 1.15rem;
+}
+.annual button[aria-pressed="true"] {
+  color: white;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.station-normals .panelhead {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.station-normals .scroll {
+  margin-block: 0;
+}
+.station-normals :is(td, th),
+#chart :is(td, th) {
+  padding-block: 5px;
+}
+#chart tr[aria-current="true"] {
+  background: #e4f5ee;
+  font-weight: bold;
+}
+@media (max-width: 600px) {
+  .station-normals .plot svg,
+  #chart .plot svg {
+    font-size: 18px;
+  }
+}
