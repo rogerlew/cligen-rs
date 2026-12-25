@@ -125,3 +125,13 @@ coverage of unambiguous QC 1/5 MW1 rain (60–65, 80–82), snow (70–75,
 85–86), mixed (68–69, 83–84) with concurrent QC 1/5 T and dew, including
 |T| ≤2 °C. Use the ISD format p.106. Count reports, not water amounts
 or a validation sample. No modification of gates or forcing.
+
+## Operator amendment after outcomes · 15:46 PST
+
+Move from tolerance acceptance to quality disclosure. This is a change
+in how results inform use after seeing the matrix and Forest outputs.
+Retain the entire prospective design, the triggered balance sensitivity
+and every A4d comparison above as history. Do not use tolerance counts
+to qualify A4e. Apply [the disclosure contract](../../../specifications/SPEC-A4E.md)
+to every delivered forcing and the core results. Preserve physical,
+identity and consumer safeguards. No grade or production changes.

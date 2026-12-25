@@ -53,3 +53,30 @@ replayed faithful trace to input, case, day and exact widened f32
 direction, retain raw bits and text. Admit an exception to the ledger
 only for the predeclared wind signatures and otherwise valid data.
 Never pass a rejected file to scoring or Forest.
+
+## a4e_quality_disclosure_v1
+
+The operator changed interpretation after the paired experiment. Every
+A4e delivery carries a private quality.json and readable QUALITY.md.
+They identify the method, station and parent, seed, text and study
+digests, units, scope, evidence and caveats. Report all twelve monthly
+targets, signed departures, absolute errors and paired MAE changes
+including the effect of printed forcing. Report support, traces, bounds,
+humidity behavior, warnings and protected identity. Show the downstream
+contrasts by hill and hydrology. For the core, provide a machine-readable
+per-case record and group summaries, including rejected cases, replicate
+counts, absolute errors and changes, weather structure, seasonal events,
+tails and source limitations. Null means unavailable. Label forced means.
+
+No quality cutoff, grade, winner, composite or count of threshold
+passes determines use. Describe where accuracy changes and the evidence
+each claim lacks. Keep the frozen A4d tolerance calculations as a
+separate historical comparison only. An unreadable artifact, mutated
+storm, unsupported draw or invalid physical reconstruction still precludes
+delivery. Reproducibility, admissibility for a particular consumer and
+observational evidence answer different questions.
+
+The a4e_dew_v1 sensitivity uses the a4e_center_v1 depression on parent
+temperatures, recomputing both endpoint states. Its only altered text
+weather field is TD. All study Parquet files are private. The daily text
+projection cannot deliver a time-varying humidity pair.
