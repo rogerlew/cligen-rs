@@ -1,6 +1,6 @@
 # Dew point for the 1996–2025 station normals
 
-IN PROGRESS · research/us-2027-dew-point · December 25, 2026
+EXECUTED-COMPLETE · research/us-2027-dew-point · December 25, 2026
 
 Use 75% PRISM and 25% gridMET specific humidity. Use either alone
 where necessary and Daymet where neither is present. Keep all available
@@ -91,3 +91,22 @@ screens, Ottertail moved from B to A and fl084570 remained F with
 retained E and ak500657 retained U. No material findings. The reviewer
 verified the working-tree correction to a misplaced browser assertion
 that had expected the dew-point note on precipitation as well.
+
+## Verification and disposition
+
+Both calendar preflights, 14 climate tests, six notebook tests, five
+project tests, Ruff, Prettier, Node syntax, actionlint, PRISM map colors,
+station readback and comparison checks passed. Two independent runs of
+the study and of the snapshot reproduced the same outputs. The public
+build repeated exactly. Cargo fmt, Clippy with warnings denied and cargo
+test passed (256 passed, 10 ignored).
+
+Public, staged, private review and local diagnostic builds passed the
+Chromium and axe checks at 1,366 and 390 pixels. Only the review build
+was deployed on forest port 8040. All 2,735 HTTPS assets matched the
+[manifest](artifacts/manifest.sha256). Five diagnostic or unavailable
+paths returned 404. All 48 desktop and mobile captures matched the
+local preview, including both settings for each plot group. All 209
+sparse precipitation station grids reproduced the previous omissions.
+The prior review tree remains available for rollback. The new version
+is provisional. Public integration of the research stack remains open.
