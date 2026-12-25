@@ -695,9 +695,22 @@ th .badge {
   flex-wrap: wrap;
   font-size: 0.83rem;
 }
-.series span {
+#chart .series {
+  gap: 6px;
+}
+#chart .series button {
+  padding: 4px 9px;
+  border-color: var(--line);
   border-left: 4px solid var(--series);
-  padding-left: 7px;
+  font-size: inherit;
+  text-align: left;
+  font-weight: 500;
+}
+#chart .series button[aria-pressed="false"] {
+  background: #f1f4f5;
+  color: var(--muted);
+  border-left-color: #89989d;
+  text-decoration: line-through;
 }
 .series b {
   display: block;
@@ -1344,17 +1357,40 @@ nav a {
 }
 .annual button {
   text-align: left;
-  font-weight: 500;
-  font-size: 0.85rem;
+  font-weight: 680;
+  font-size: 1rem;
+  padding: 10px 12px;
 }
-.annual strong {
+.indicators {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 450;
+}
+.indicators strong {
   display: block;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
 }
-.annual button[aria-pressed="true"] {
+.annual button[aria-selected="true"] {
   color: white;
   background: var(--teal);
   border-color: var(--teal);
+}
+.axis-keys {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.station-normals sup {
+  color: #8c431c;
+  font-weight: bold;
 }
 .station-normals .panelhead {
   flex-wrap: wrap;
@@ -1409,7 +1445,18 @@ nav a {
     column-gap: 6px;
     font-size: 0.75rem;
   }
-  #chart .series span {
-    padding-left: 4px;
+  #chart .series button {
+    padding-inline: 4px;
+    border-left-width: 3px;
+  }
+  .annual button {
+    padding-inline: 8px;
+    font-size: 0.92rem;
+  }
+  .indicators {
+    flex-direction: column;
+  }
+  .axis-keys {
+    font-size: 0.76rem;
   }
 }

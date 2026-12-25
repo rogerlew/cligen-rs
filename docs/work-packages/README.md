@@ -23,6 +23,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261224-us-2027-seasonal](20261224-us-2027-seasonal/package.md) | EXECUTED-COMPLETE — Paired seasonal tabs, historical markers, interactive station series and two-decimal tables. |
 | [20261224-us-2027-station-charts](20261224-us-2027-station-charts/package.md) | EXECUTED-COMPLETE — Private B3.8 monthly source charts and copyable agreement references. |
 | [20261224-us-2027-b310](20261224-us-2027-b310/package.md) | EXECUTED-COMPLETE — B3.8 updated to 1996–2025. Four pinned releases and a regional comparison at 2,397 common stations. |
 | [20261224-us-2027-b38-summary](20261224-us-2027-b38-summary/package.md) | EXECUTED-COMPLETE — Monthly station charts and tables for four normals and all twelve B3.8 parameters in the staged explorer. |
