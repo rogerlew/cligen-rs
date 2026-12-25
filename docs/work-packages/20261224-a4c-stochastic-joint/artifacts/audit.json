@@ -1,0 +1,26 @@
+{
+  "original31": {
+    "days": 11322,
+    "distinct_donors": 6288,
+    "protected_sha256": "2ec828ed513d0b527772f455f70fbaacc12e87d38f2572a25423f311d6bb84f6",
+    "mismatches": 0
+  },
+  "k10burn17": {
+    "days": 1461,
+    "distinct_donors": 1316,
+    "protected_sha256": "dd3aef0ad098b9f74aea63f5025ab4e06dc220e54f3dcb47d6ec17b8033eecd1",
+    "mismatches": 0
+  },
+  "k10century": {
+    "days": 365,
+    "distinct_donors": 352,
+    "protected_sha256": "fcf765503822e676168ae8adf044f47dba50d2e81a7f84f067186d39f7ecf7b4",
+    "mismatches": 0
+  },
+  "original400": {
+    "days": 366,
+    "distinct_donors": 361,
+    "protected_sha256": "bc059b2a3cbbfb492e990d9c4ad273b97603682d040a550b0dedaeeb9df07b48",
+    "mismatches": 0
+  }
+}

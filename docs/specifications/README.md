@@ -96,7 +96,8 @@ machinery without an ADR.
 | [SPEC-A5E0-PILOT](SPEC-A5E0-PILOT.md) | Experimental direct annual-state pilot: analytic coefficient fit, isolated generator seam, deterministic extension/faithful RNG partitioning, and sealed campaign evidence ([coefficient schema](a5e0-coefficients-v1.schema.json), [campaign schema](a5e0-campaign-evidence-v1.schema.json)) | retired (rev 1 — exploratory execution held at prospective boundary; not promoted; runtime retired by A5f1, historical specification retained) |
 | [SPEC-STATION-DB](SPEC-STATION-DB.md) | Station collections, hash-pinned manifests, local cache, `cligen stations` (data outside the crate) | active (rev 2; A4a local converter) |
 | [SPEC-OBSERVED-INPUT](SPEC-OBSERVED-INPUT.md) | Observed-series input seam (legacy `.prn` compatibility surface) | active |
-| [SPEC-STOCHASTIC-CALIBRATION](SPEC-STOCHASTIC-CALIBRATION.md) | Offline daily station companion and fit qualification | draft, A4b-STOCH |
+| [SPEC-STOCHASTIC-CALIBRATION](SPEC-STOCHASTIC-CALIBRATION.md) | Offline daily station companion and fit qualification | offline v1, A4b-STOCH development |
+| [SPEC-STOCHASTIC-JOINT](SPEC-STOCHASTIC-JOINT.md) | Conditional empirical weather experiment at New Meadows | offline v1, A4c-STOCH development |
 | [SPEC-STOCHASTIC-PARQUET](SPEC-STOCHASTIC-PARQUET.md) | Continuous generated weather with derived RH in climate v2 | active, A4a-STOCH |
 | [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md) | One mapped observed Parquet file per series, daily RH or VPD extrema and climate Parquet v2 for WEPP Forest ([flow](../observed-weather-flow.md)) | active rev 6, [normalized input](observed-parquet-v1.schema.json) |
 | [SPEC-GENERATOR-CORE](SPEC-GENERATOR-CORE.md) | Generator core: seed/state ownership, faithful-mode shapes | active |

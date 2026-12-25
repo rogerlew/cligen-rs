@@ -192,15 +192,11 @@ precipitation, storms, wind and existing RNG trajectories independently.
 
 ## Active queue
 
-**Stochastic climate Parquet v2.** [Living plan](exec-plans/20261224-stochastic-parquet.md).
-The STOCH suffix keeps this sequence distinct from the completed A4a
-station document and the queued A4b station utilities.
-
-| Stage | Work | Exit evidence |
-|---|---|---|
-| [A4b-STOCH](work-packages/20261224-a4b-stochastic-calibration/package.md) · scaffolded | Qualify seven PRISM Daily fields at New Meadows first. Fit joint weather residuals by wet state, retaining precipitation amount and lagged weather. Compare gridMET separately. | Repeatable station companions, calendar and support receipts, temporal validation and a frozen site replication. |
-| A4c-STOCH | Test a declared joint generator conditioned on precipitation occurrence and amount, season and preceding weather. | Consistent thermal, solar and humidity vectors with retained storm synthesis and reproducible runs. |
-| A4d-STOCH | Evaluate against A4a and held-out weather at 30 and 100 years. | Quantify precipitation, persistence, compound events and downstream effects before considering promotion. |
+**Stochastic weather follow-up.** [A4d disposition](work-packages/20261224-a4d-stochastic-evaluation/artifacts/results.md)
+holds promotion. Resolve the v2 wind-direction boundary and obtain
+colocated hourly evidence before another physical qualification.
+The US 2027 study addresses station targets separately. Keep the original
+thresholds for the A4d evaluation.
 
 [WEPPpy K10 and release 6.0.1](work-packages/20261224-k10-release/package.md) — qualify, publish and verify.
 

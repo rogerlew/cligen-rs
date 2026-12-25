@@ -1,0 +1,12 @@
+{
+  "groups": 12,
+  "protected_days": 708562,
+  "nonpositive": 80,
+  "failures": [
+    119,
+    122,
+    132,
+    135
+  ],
+  "gate": "HOLD"
+}

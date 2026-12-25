@@ -1,0 +1,454 @@
+{
+  "new-meadows-id": {
+    "inputs": {
+      "fit": {
+        "first": "1981-01-01",
+        "last": "2010-12-31",
+        "axis": 10957,
+        "valid": 10953,
+        "pairs": 10948,
+        "months": 356,
+        "years": 27,
+        "mask_sha256": "9abfd025eb23364dc114cb97cfa1b284c443ad6eaf893ec2055ce2bd48f16400",
+        "source": {
+          "sha256": "98e5293c92cc0b041416c7f0d607ecd9a4d41bb722e254cb3329588e32fdb43c",
+          "disposition": "HOLD",
+          "rejected": {
+            "2007-11-17": [
+              "moisture"
+            ],
+            "2007-12-29": [
+              "moisture"
+            ],
+            "2008-12-28": [
+              "moisture"
+            ],
+            "2009-02-02": [
+              "moisture"
+            ]
+          }
+        },
+        "rows_sha256": "b9decdeeb890adbbe830a5da56ae311f61cce613789362a50ce7e54944076791"
+      },
+      "prism": {
+        "first": "2011-01-01",
+        "last": "2020-12-31",
+        "axis": 3653,
+        "valid": 3653,
+        "pairs": 3652,
+        "months": 120,
+        "years": 10,
+        "mask_sha256": "52a177adaca84691bce66a1acb045e28de80693b45d1cbee39f766d28617a486",
+        "source": {
+          "sha256": "920d61139e22ce4e4a43d11b1634fcd0b54172a7cb33fccb7adc29134749c110",
+          "disposition": "PASS",
+          "rejected": {}
+        },
+        "rows_sha256": "9460a3dbcc86123d14da6c95384d1656c5d0429b4a44762e2416fe152b75e0be"
+      },
+      "gridmet": {
+        "first": "2011-01-01",
+        "last": "2020-12-31",
+        "axis": 3653,
+        "valid": 3653,
+        "pairs": 3652,
+        "months": 120,
+        "years": 10,
+        "mask_sha256": "52a177adaca84691bce66a1acb045e28de80693b45d1cbee39f766d28617a486",
+        "source": {
+          "sha256": "d2dc8955109a2112d932c7a1b4ddded3f34bcca6d051c371715d4ff203b43b5b",
+          "disposition": "PASS",
+          "rejected": {}
+        },
+        "rows_sha256": "b30543b287ba0419a0926039a7cc116fca0af69e8191572cb9f96a42be384368"
+      },
+      "power": {
+        "first": "2021-01-01",
+        "last": "2025-12-31",
+        "axis": 1826,
+        "valid": 1826,
+        "pairs": 1825,
+        "months": 60,
+        "years": 5,
+        "mask_sha256": "3175e7ec05d80089f29376cc1c7613a4c99bd8c1a9a1977b096c6c35739fe8f0",
+        "source": {
+          "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M%2CT2MDEW%2CRH2M%2CPRECTOTCORR%2CALLSKY_SFC_SW_DWN&community=AG&longitude=-116.28&latitude=44.97&start=20210101&end=20251231&format=JSON&time-standard=LST",
+          "retrieved": "2026-12-24T15:54:25.059880+00:00",
+          "sha256": "7a95d586314189f7915e70e9a694b97c1afe3caed838f5a802cc7e9381bcd163",
+          "header": {
+            "title": "NASA/POWER Source Native Resolution Hourly Data",
+            "api": {
+              "version": "v2.10.6",
+              "name": "POWER Hourly API"
+            },
+            "sources": [
+              "MERRA2",
+              "SYN1DEG",
+              "POWER"
+            ],
+            "fill_value": -999.0,
+            "time_standard": "LST",
+            "start": "20210101",
+            "end": "20251231"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -116.28,
+              44.97,
+              1678.0
+            ]
+          },
+          "hours": 43824,
+          "units": {
+            "T2M": "C",
+            "T2MDEW": "C",
+            "RH2M": "%",
+            "PRECTOTCORR": "mm/hour",
+            "ALLSKY_SFC_SW_DWN": "MJ/hr"
+          },
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rows_sha256": "1e5409e8f00b9ce1274b6dca4f4fa7760dfdaa59b5027f4e412251d4eb972cf2"
+      },
+      "ghcn": {
+        "first": "2021-01-01",
+        "last": "2025-12-31",
+        "axis": 1826,
+        "valid": 612,
+        "pairs": 552,
+        "months": 5,
+        "years": 0,
+        "mask_sha256": "e1a27ff8fa567b4a036d9609aaf76eb9150222fd70afc64486ed7e80d807acc9",
+        "source": {
+          "station": "USC00106388",
+          "sha256": "e8c28e50d85c6a0f4064dc1d2ce754e5d1ac51a2bfd42efd89997e87a6943c40",
+          "traces": 19,
+          "missing_or_flagged": {
+            "PRCP": 1192,
+            "TMIN": 1156,
+            "TMAX": 1158
+          },
+          "flags": {
+            "PRCP": 2,
+            "TMIN": 1,
+            "TMAX": 3
+          },
+          "rejected": [],
+          "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00106388.dly"
+        },
+        "rows_sha256": "0ca1ffd704bb6b66fc6db6ede1eb4e6ab440cc5dd3c648955ddb4673f6f982d6"
+      }
+    },
+    "companion": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374"
+  },
+  "mt-wilson-ca": {
+    "inputs": {
+      "fit": {
+        "first": "1981-01-01",
+        "last": "2010-12-31",
+        "axis": 10957,
+        "valid": 10947,
+        "pairs": 10937,
+        "months": 352,
+        "years": 26,
+        "mask_sha256": "3d7011905a0348fbe6a4b1f794cd8c45b7087c1c48d36e8d8edcab8749b941b2",
+        "source": {
+          "sha256": "3337c3ec1daa7fe29fbdba2ff2cb75704b8f22d2a0182a0112f27719a632b2c0",
+          "disposition": "HOLD",
+          "rejected": {
+            "2006-02-19": [
+              "moisture"
+            ],
+            "2006-11-28": [
+              "moisture"
+            ],
+            "2006-12-17": [
+              "moisture"
+            ],
+            "2006-12-18": [
+              "moisture"
+            ],
+            "2007-12-08": [
+              "moisture"
+            ],
+            "2007-12-19": [
+              "moisture"
+            ],
+            "2008-01-07": [
+              "moisture"
+            ],
+            "2008-02-23": [
+              "moisture"
+            ],
+            "2008-12-16": [
+              "moisture"
+            ],
+            "2009-12-13": [
+              "moisture"
+            ]
+          }
+        },
+        "rows_sha256": "159ac6e37404e69067970df76498fb91971825d2b1c7ffdfc65fed524e3c77c4"
+      },
+      "prism": {
+        "first": "2011-01-01",
+        "last": "2020-12-31",
+        "axis": 3653,
+        "valid": 3653,
+        "pairs": 3652,
+        "months": 120,
+        "years": 10,
+        "mask_sha256": "52a177adaca84691bce66a1acb045e28de80693b45d1cbee39f766d28617a486",
+        "source": {
+          "sha256": "5a9e9fdc87f2bcc651fffad8e8543fc5a78db3327184c0d7bdd63ff41c3fb4ac",
+          "disposition": "PASS",
+          "rejected": {}
+        },
+        "rows_sha256": "010ad9cb8add906d4d06929e3a564a627ab2b38f61c753fc8e57064f6dc0b3b2"
+      },
+      "gridmet": {
+        "first": "2011-01-01",
+        "last": "2020-12-31",
+        "axis": 3653,
+        "valid": 3653,
+        "pairs": 3652,
+        "months": 120,
+        "years": 10,
+        "mask_sha256": "52a177adaca84691bce66a1acb045e28de80693b45d1cbee39f766d28617a486",
+        "source": {
+          "sha256": "2f7b67756c90e5f71967fb3eb9a5f8d3182bd853a742c7ab32cb434be5f1ff4c",
+          "disposition": "PASS",
+          "rejected": {}
+        },
+        "rows_sha256": "a58cb027c7995c02a29247db8842f1f12e5c6a868ef5724605ed6ba2117a55b7"
+      },
+      "power": {
+        "first": "2021-01-01",
+        "last": "2025-12-31",
+        "axis": 1826,
+        "valid": 1826,
+        "pairs": 1825,
+        "months": 60,
+        "years": 5,
+        "mask_sha256": "3175e7ec05d80089f29376cc1c7613a4c99bd8c1a9a1977b096c6c35739fe8f0",
+        "source": {
+          "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M%2CT2MDEW%2CRH2M%2CPRECTOTCORR%2CALLSKY_SFC_SW_DWN&community=AG&longitude=-118.07&latitude=34.23&start=20210101&end=20251231&format=JSON&time-standard=LST",
+          "retrieved": "2026-12-24T15:54:26.156250+00:00",
+          "sha256": "39adc375eb5b2f99f318731789cca0dba3747e0c21bf81e78a0cee35a6ec40e9",
+          "header": {
+            "title": "NASA/POWER Source Native Resolution Hourly Data",
+            "api": {
+              "version": "v2.10.6",
+              "name": "POWER Hourly API"
+            },
+            "sources": [
+              "MERRA2",
+              "SYN1DEG",
+              "POWER"
+            ],
+            "fill_value": -999.0,
+            "time_standard": "LST",
+            "start": "20210101",
+            "end": "20251231"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -118.07,
+              34.23,
+              395.0
+            ]
+          },
+          "hours": 43824,
+          "units": {
+            "T2M": "C",
+            "T2MDEW": "C",
+            "RH2M": "%",
+            "PRECTOTCORR": "mm/hour",
+            "ALLSKY_SFC_SW_DWN": "MJ/hr"
+          },
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rows_sha256": "46ee6727093bd285d0ba82d9a4efc2157f6cf333b5e5dd0b372eed1262912c6f"
+      },
+      "ghcn": {
+        "first": "2021-01-01",
+        "last": "2025-12-31",
+        "axis": 1826,
+        "valid": 429,
+        "pairs": 423,
+        "months": 12,
+        "years": 0,
+        "mask_sha256": "f5aea200267542a6e8962483edcb23db5d4a4b8d8427f735af79671d7eecc369",
+        "source": {
+          "station": "USC00046006",
+          "sha256": "a583e10400a91d5d2bcd71fed9c3907261abdb105b25562ea2a27b0061cc7720",
+          "traces": 16,
+          "missing_or_flagged": {
+            "PRCP": 1155,
+            "TMIN": 1396,
+            "TMAX": 1393
+          },
+          "flags": {
+            "PRCP": 0,
+            "TMIN": 0,
+            "TMAX": 0
+          },
+          "rejected": [],
+          "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00046006.dly"
+        },
+        "rows_sha256": "8ca6383c3fd4fe4e94ae343afdf35a267634a513f17b62d23fe582b00f274bfe"
+      }
+    },
+    "companion": "ba7ed3c5ef7be3cbff6a3c225b283e813c774862f699060a215575b229715e83"
+  },
+  "fish-springs-ut": {
+    "inputs": {
+      "fit": {
+        "first": "1981-01-01",
+        "last": "2010-12-31",
+        "axis": 10957,
+        "valid": 10957,
+        "pairs": 10956,
+        "months": 360,
+        "years": 30,
+        "mask_sha256": "81b036ecf0e346417f3d85803723990788b5ebf3924090779c705f55265c60c5",
+        "source": {
+          "sha256": "6f55b03e10887936a67e068924863f364dd86c126d61ee613503476304b75a4f",
+          "disposition": "PASS",
+          "rejected": {}
+        },
+        "rows_sha256": "35d07ee04bc266feff900efbfbad787274c1b50e43521e4445d90fb2f552a02e"
+      },
+      "prism": {
+        "first": "2011-01-01",
+        "last": "2020-12-31",
+        "axis": 3653,
+        "valid": 3653,
+        "pairs": 3652,
+        "months": 120,
+        "years": 10,
+        "mask_sha256": "52a177adaca84691bce66a1acb045e28de80693b45d1cbee39f766d28617a486",
+        "source": {
+          "sha256": "beb51432a2903c06793a1ef3dafe6a885d2e4ce9bb2f31c99e4369a5d2fff1dc",
+          "disposition": "PASS",
+          "rejected": {}
+        },
+        "rows_sha256": "2c3cedfc0bb26a566ff22dac8c9c030dedb9f4cf7eead800cfacec5d7914c2cc"
+      },
+      "gridmet": {
+        "first": "2011-01-01",
+        "last": "2020-12-31",
+        "axis": 3653,
+        "valid": 3653,
+        "pairs": 3652,
+        "months": 120,
+        "years": 10,
+        "mask_sha256": "52a177adaca84691bce66a1acb045e28de80693b45d1cbee39f766d28617a486",
+        "source": {
+          "sha256": "397f028fd22820f6338ea8a946ab5b3ae3f37611353d783aa276676a423596c2",
+          "disposition": "PASS",
+          "rejected": {}
+        },
+        "rows_sha256": "6e5d65bf1349965ab63b53d62833e6f52b9d0789042f8f86b2ee2bd0d600867c"
+      },
+      "power": {
+        "first": "2021-01-01",
+        "last": "2025-12-31",
+        "axis": 1826,
+        "valid": 1826,
+        "pairs": 1825,
+        "months": 60,
+        "years": 5,
+        "mask_sha256": "3175e7ec05d80089f29376cc1c7613a4c99bd8c1a9a1977b096c6c35739fe8f0",
+        "source": {
+          "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M%2CT2MDEW%2CRH2M%2CPRECTOTCORR%2CALLSKY_SFC_SW_DWN&community=AG&longitude=-113.4&latitude=39.83&start=20210101&end=20251231&format=JSON&time-standard=LST",
+          "retrieved": "2026-12-24T15:54:27.250002+00:00",
+          "sha256": "bdb35321f7a06de09d73d9935148d3115a1621a63e4a4833d8e7d91c49edce8e",
+          "header": {
+            "title": "NASA/POWER Source Native Resolution Hourly Data",
+            "api": {
+              "version": "v2.10.6",
+              "name": "POWER Hourly API"
+            },
+            "sources": [
+              "MERRA2",
+              "SYN1DEG",
+              "POWER"
+            ],
+            "fill_value": -999.0,
+            "time_standard": "LST",
+            "start": "20210101",
+            "end": "20251231"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              -113.4,
+              39.83,
+              1462.16
+            ]
+          },
+          "hours": 43824,
+          "units": {
+            "T2M": "C",
+            "T2MDEW": "C",
+            "RH2M": "%",
+            "PRECTOTCORR": "mm/hour",
+            "ALLSKY_SFC_SW_DWN": "MJ/hr"
+          },
+          "missing": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "rows_sha256": "da17960962168d2f5a5537cbd52bf4dce547096aa00411664a6eda6e76e6071f"
+      },
+      "ghcn": {
+        "first": "2011-01-01",
+        "last": "2015-12-31",
+        "axis": 1826,
+        "valid": 1642,
+        "pairs": 1596,
+        "months": 34,
+        "years": 0,
+        "mask_sha256": "f2a34647f6b2566c297165813d08864175d2a5a8548a04a89e3038efd6c10503",
+        "source": {
+          "station": "USC00422852",
+          "sha256": "fc45c40222eb205b88fa7b650aa7b9ae1668502154b39ad54c0c70f12bc0c0fc",
+          "traces": 24,
+          "missing_or_flagged": {
+            "PRCP": 107,
+            "TMIN": 120,
+            "TMAX": 98
+          },
+          "flags": {
+            "PRCP": 3,
+            "TMIN": 0,
+            "TMAX": 0
+          },
+          "rejected": [],
+          "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USC00422852.dly"
+        },
+        "rows_sha256": "5f9c7aa638420da031a4cfd7e2bfcf60f18147dc54498e4b932c825904d34b4a"
+      }
+    },
+    "companion": "5879d7a56b52d6998aef1041de7ac2acb804e406aeb27f693e88214ae21ef8d3"
+  }
+}

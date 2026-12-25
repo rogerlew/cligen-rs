@@ -53,7 +53,9 @@ Start from [templates/package.md](templates/package.md).
 | [20261224-us-2027-b1-b2](20261224-us-2027-b1-b2/package.md) | EXECUTED-HOLD-INDEPENDENCE — B1 inventory and B2 harmonization complete. B3 development only. |
 | [20261225-agent-review-policy](20261225-agent-review-policy/package.md) | EXECUTED-COMPLETE — Specify when independent review is required and how to resolve findings. |
 | [20261225-us-2015-elevations](20261225-us-2015-elevations/package.md) | EXECUTED-COMPLETE — Verify 79 US 2015 stations and publish the corrected 2026.07.1 collection. |
-| [20261224-a4b-stochastic-calibration](20261224-a4b-stochastic-calibration/package.md) | SCAFFOLDED — A4b-STOCH offline station calibration with PRISM Daily and gridMET |
+| [20261224-a4d-stochastic-evaluation](20261224-a4d-stochastic-evaluation/package.md) | EXECUTED-HOLD-PROMOTION — A4d-STOCH three-station evaluation, immutable candidate and station gate |
+| [20261224-a4c-stochastic-joint](20261224-a4c-stochastic-joint/package.md) | EXECUTED-COMPLETE — A4c-STOCH New Meadows joint weather development experiment |
+| [20261224-a4b-stochastic-calibration](20261224-a4b-stochastic-calibration/package.md) | EXECUTED-COMPLETE — A4b-STOCH, six X1 development companions and three preserved S0 holds |
 | [20261224-a4a-stochastic-parquet](20261224-a4a-stochastic-parquet/package.md) | EXECUTED-COMPLETE — A4a-STOCH continuous climate v2, generated humidity baseline |
 | [20261224-quality-spatial](20261224-quality-spatial/package.md) | EXECUTED-COMPLETE |
 | [20261224-k10-release](20261224-k10-release/package.md) | SCAFFOLDED |

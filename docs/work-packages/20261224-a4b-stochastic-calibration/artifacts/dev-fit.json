@@ -1,0 +1,1847 @@
+{
+  "mt-wilson-ca-gridmet": {
+    "S0": "HOLD",
+    "axis": 10957,
+    "complete_months": 359,
+    "complete_years": 29,
+    "experiment": "A4b-X1",
+    "incomplete_months": [
+      "2010-01"
+    ],
+    "incomplete_years": [
+      "2010"
+    ],
+    "joint": 10956,
+    "lineage": {
+      "cell": {
+        "arcsec": 150,
+        "center_lon_lat": [
+          -118.05833330000002,
+          34.233333333333334
+        ],
+        "crs": "EPSG:4326"
+      },
+      "conversion": "K minus 273.15, mean T and mean RH to unfloored TD, W/m2 x 0.0864",
+      "files": {
+        "pr": {
+          "bytes": 288128,
+          "fill": 32767,
+          "name": "precipitation_amount",
+          "offset": 0.0,
+          "retrieved_utc": "2026-12-24T15:11:31.419044+00:00",
+          "scale": 0.1,
+          "sha256": "b50faf24acae5beea60b58fa5d3e577967aa625f289bfdd0c22e2b81087e535d",
+          "unit": "mm",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_pr_1979_CurrentYear_CONUS.nc?var=precipitation_amount&west=-118.11166666666666&east=-118.02833333333332&south=34.18833333333333&north=34.27166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        },
+        "rmax": {
+          "bytes": 288148,
+          "fill": 32767,
+          "name": "daily_maximum_relative_humidity",
+          "offset": 0.0,
+          "retrieved_utc": "2026-12-24T15:12:00.080725+00:00",
+          "scale": 0.1,
+          "sha256": "7c5a8d7ec58e74ab3f51888449133dfdf8967957cb64b7d0166c6c312c073d44",
+          "unit": "%",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_rmax_1979_CurrentYear_CONUS.nc?var=daily_maximum_relative_humidity&west=-118.11166666666666&east=-118.02833333333332&south=34.18833333333333&north=34.27166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        },
+        "rmin": {
+          "bytes": 288148,
+          "fill": 32767,
+          "name": "daily_minimum_relative_humidity",
+          "offset": 0.0,
+          "retrieved_utc": "2026-12-24T15:11:54.273524+00:00",
+          "scale": 0.1,
+          "sha256": "a2de4b670c07c974325a8c16841b2785304bf62ba3bdefe5c277ccf0065c8717",
+          "unit": "%",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_rmin_1979_CurrentYear_CONUS.nc?var=daily_minimum_relative_humidity&west=-118.11166666666666&east=-118.02833333333332&south=34.18833333333333&north=34.27166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        },
+        "srad": {
+          "bytes": 288180,
+          "fill": 32767,
+          "name": "daily_mean_shortwave_radiation_at_surface",
+          "offset": 0.0,
+          "retrieved_utc": "2026-12-24T15:11:49.070208+00:00",
+          "scale": 0.1,
+          "sha256": "dadccab5eaaf02f08e04aa49a060424cd623c9ca7a6950ec472c189bff20c820",
+          "unit": "W m-2",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_srad_1979_CurrentYear_CONUS.nc?var=daily_mean_shortwave_radiation_at_surface&west=-118.11166666666666&east=-118.02833333333332&south=34.18833333333333&north=34.27166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        },
+        "tmmn": {
+          "bytes": 288140,
+          "fill": 32767,
+          "name": "daily_minimum_temperature",
+          "offset": 210.0,
+          "retrieved_utc": "2026-12-24T15:11:36.665478+00:00",
+          "scale": 0.1,
+          "sha256": "34ae38c805a3a4fb8d0866b65d33796890f6bdb2537a65c405acd95f17f07f0d",
+          "unit": "K",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_tmmn_1979_CurrentYear_CONUS.nc?var=daily_minimum_temperature&west=-118.11166666666666&east=-118.02833333333332&south=34.18833333333333&north=34.27166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        },
+        "tmmx": {
+          "bytes": 288140,
+          "fill": 32767,
+          "name": "daily_maximum_temperature",
+          "offset": 220.0,
+          "retrieved_utc": "2026-12-24T15:11:42.422874+00:00",
+          "scale": 0.1,
+          "sha256": "e041fea40ef8e9e2ed86157b001a2bb12b6e0d151b1287401401f2dda947d243",
+          "unit": "K",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_tmmx_1979_CurrentYear_CONUS.nc?var=daily_maximum_temperature&west=-118.11166666666666&east=-118.02833333333332&south=34.18833333333333&north=34.27166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        }
+      },
+      "metpy": "1.6.2",
+      "td_check_max_c": 5.684341886080802e-14
+    },
+    "mask_sha256": "ebfc93de933f7e020c4f94f115cd55cbd585c59078dfe04e85c418b1c629d808",
+    "missing_by_field": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_reader": "wepppy 5cadfcc7e043dbe95c93381aa0b4c00e4d65f077",
+    "normalized_sha256": "2089b1225778da07aa2803078398bbf560244b0bdfb8add4578d700990e1f52c",
+    "pairs": 10954,
+    "producer_sha256": "3c7c482f6697b58ca52ef7ed9f3fc80667d8a65161b554ebcd97f3151183fbf5",
+    "product": "gridmet",
+    "raw_sha256": "e3f7e97294e556961a84ed9f260cb12132a9a29ca3faa85199042a58e990bd83",
+    "rejected": {
+      "2010-01-19": [
+        "temperature"
+      ]
+    },
+    "site": {
+      "id": "mt-wilson-ca",
+      "lat": 34.23,
+      "lon": -118.07,
+      "role": "development",
+      "sha256": "ca38c64beae76a87aab3a3b2c66c1ecc165a34c6a79b76b3d20b45180b255351",
+      "station": "fixtures/mt-wilson-ca/ca046006.par"
+    },
+    "source": {
+      "calibration_dewpoint": "metpy_from_mean_temperature_and_mean_rh_unfloored",
+      "columns": [
+        "pr(mm/day)",
+        "tmmn(degc)",
+        "tmmx(degc)",
+        "srad(Wm-2)",
+        "tdew(degc)",
+        "rmin(%)",
+        "rmax(%)"
+      ],
+      "date": "__index_level_0__",
+      "day": "nominal_midnight_mst",
+      "fixture": "gridmet_2020-2020.parquet",
+      "method": "melodist_h4_v1",
+      "role": "comparator",
+      "units": [
+        "mm",
+        "degC",
+        "degC",
+        "W/m2",
+        "degC",
+        "percent",
+        "percent"
+      ]
+    },
+    "source_eligible": 10956,
+    "window": {
+      "axis": 10957,
+      "end_exclusive": "2011-01-01",
+      "expected_complete": 10957,
+      "pairs_if_complete": 10956,
+      "role": "fit",
+      "start": "1981-01-01"
+    }
+  },
+  "mt-wilson-ca-prism": {
+    "S0": "HOLD",
+    "axis": 10957,
+    "complete_months": 352,
+    "complete_years": 26,
+    "experiment": "A4b-X1",
+    "incomplete_months": [
+      "2006-02",
+      "2006-11",
+      "2006-12",
+      "2007-12",
+      "2008-01",
+      "2008-02",
+      "2008-12",
+      "2009-12"
+    ],
+    "incomplete_years": [
+      "2006",
+      "2007",
+      "2008",
+      "2009"
+    ],
+    "joint": 10947,
+    "lineage": {
+      "cell": {
+        "arcsec": 30,
+        "center_lon_lat": [
+          -118.06666666694501,
+          34.233333333961006
+        ],
+        "crs": "EPSG:4269",
+        "elevation_m": 1530.0,
+        "id": "r1884c834"
+      },
+      "conversion": "Explorer SI printed decimals, hPa x 100",
+      "files": {
+        "1981": {
+          "bytes": 59235,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19811231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19810101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:02.932679+00:00",
+          "sha256": "5bb248ea44b9869544c1a137fa735719d319f2a8b042a44f42b80b5a5aaf778f",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1982": {
+          "bytes": 59300,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19821231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19820101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:05.273496+00:00",
+          "sha256": "a50512d54f0886d9d3f08708abfd887ed5b967e2b6f96ae49986d8509482c3ba",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1983": {
+          "bytes": 59145,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19831231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19830101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:07.595582+00:00",
+          "sha256": "37cee76aa01a497031366fee68974308d8103aab336350db31c179527a0a60fd",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1984": {
+          "bytes": 59526,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19841231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19840101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:09.932060+00:00",
+          "sha256": "4bc8e48bcacbdb72265223ef32785e89077d7b45f628213d52bb1e6ace492f73",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1985": {
+          "bytes": 59488,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19851231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19850101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:12.261241+00:00",
+          "sha256": "5d4dd93b58f954adb5bbcd85e34fe202aec6fbb1f8b23a8d172ba2c4a30e9ca3",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1986": {
+          "bytes": 59255,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19861231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19860101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:14.611410+00:00",
+          "sha256": "1aeccfbd49ad3beda88ead8eb6cb13be8c76153272b53cbc2671f51725d51dbf",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1987": {
+          "bytes": 59357,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19871231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19870101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:16.948080+00:00",
+          "sha256": "e0ed3b6ecf499e0b22ca903b2fe7ed43e62bb666a69e631eed78007e15dd8b80",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1988": {
+          "bytes": 59624,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19881231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19880101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:19.305225+00:00",
+          "sha256": "a47954b3900c35af4664721f65b90531852b8f15d353e27dadf6addc5791cdf1",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1989": {
+          "bytes": 59385,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19891231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19890101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:21.662721+00:00",
+          "sha256": "417502fe1ab4f655b5dda52d71d9ca1bfc4d371fe9e302056a819c3889676cb8",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1990": {
+          "bytes": 59382,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19901231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19900101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:24.006386+00:00",
+          "sha256": "0be4b41a614c93bf38d36a77077d54df5ea24be6043feb846b322aa348d3156d",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1991": {
+          "bytes": 59290,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19911231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19910101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:26.334101+00:00",
+          "sha256": "7783c33c406b54436ae75505989035ef0e895e2f610bf6afdebce940e817541f",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1992": {
+          "bytes": 59502,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19921231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19920101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:28.654357+00:00",
+          "sha256": "5493327307420f88cad361e74150366d7b145cc14bdec7925b75b47812b3565a",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1993": {
+          "bytes": 59292,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19931231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19930101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:30.992353+00:00",
+          "sha256": "6722607b6e2713439afa71940ada2244606e15c54d4506fac27de27fa251153a",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1994": {
+          "bytes": 59236,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19941231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19940101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:33.352411+00:00",
+          "sha256": "677d1a9abccacb334f3560d79d85e6943c0596eb952d625f82b364cbaa169b0d",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1995": {
+          "bytes": 59121,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19951231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19950101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:35.680631+00:00",
+          "sha256": "80e97aa7afe42e017139c7e34225412c00f7d1d65e50e92a28c03ace834dffcc",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1996": {
+          "bytes": 59394,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19961231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19960101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:38.015407+00:00",
+          "sha256": "0e214f2e5934f2a0d2a7b796f6407e10cf54c923c79daa0181c89c797b5a305f",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1997": {
+          "bytes": 59330,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19971231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19970101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:40.358464+00:00",
+          "sha256": "8bcfe131f23782f9d7580e0e8cf765a9df53d32bdb1c46e341d9cf7d4defb2dc",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1998": {
+          "bytes": 59105,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19981231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19980101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:42.693330+00:00",
+          "sha256": "ac474af47b2c94d33af1fdd9c7704eef3c3ab3487e478d42c26aad292c90679b",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1999": {
+          "bytes": 59371,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19991231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19990101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:45.037223+00:00",
+          "sha256": "b59e8e9fee192a62b737b368dde64631c9e703cdb4482184f54acbf16a4a7839",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2000": {
+          "bytes": 59439,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20001231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20000101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:47.370599+00:00",
+          "sha256": "b2ce7bf57261bcb00c7b7dea21dc9c50f8fbbb61727bb0c8c1f786d68e086d55",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2001": {
+          "bytes": 59310,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20011231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20010101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:49.705389+00:00",
+          "sha256": "c43e25851a019182e915755ebeb81e4936cbfeebe3fd3c2910eeb1a47ea06296",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2002": {
+          "bytes": 59394,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20021231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20020101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:52.031489+00:00",
+          "sha256": "eaab8b0c2ec72525ee2af49dc509c2465127142821699cb0a7af2a1448ddcb05",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2003": {
+          "bytes": 59274,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20031231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20030101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:54.867900+00:00",
+          "sha256": "d4f6baf3a0a314f5a8ccc35f56161f676a4628ca390e4316f9406ef1e9929f77",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2004": {
+          "bytes": 59448,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20041231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20040101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:57.194534+00:00",
+          "sha256": "e56f0ee2ab8239c710a2908428c336e6ca649e3cac7cf9d999c184a5d4c726da",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2005": {
+          "bytes": 59200,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20051231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20050101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:01.036624+00:00",
+          "sha256": "06a7cdc27cb3e30c4a46a5804d12f7278c637ddc2c44a666b103bcc4823e975c",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2006": {
+          "bytes": 59389,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20061231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20060101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:03.378251+00:00",
+          "sha256": "1383dfd38b442545fdd7dfeb3c22c010f0486190010ca9cc18266644e6d67764",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2007": {
+          "bytes": 59499,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20071231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20070101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:05.711460+00:00",
+          "sha256": "b3ae050d8c36afe8dfbd8a13c23fb25529158f96e4ff27a748f0ca4c35358ae0",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2008": {
+          "bytes": 59627,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20081231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20080101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:08.037727+00:00",
+          "sha256": "b37e4d17db4b88e23ed5cd605404066e79140711a3e8e0dfe2fc3edd4b74b091",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2009": {
+          "bytes": 59406,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20091231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20090101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:10.376659+00:00",
+          "sha256": "8fc13c17a6b72f80cf7146f5ce4606ba95947dfdbcd99f7ba58a2197b0eecd8e",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2010": {
+          "bytes": 59210,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20101231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20100101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:12.707425+00:00",
+          "sha256": "02d408631818dde3f6c65eae5468f52eecfdd7e942e9ffeec1f302d8bd050c4c",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "ppt": {
+          "bytes": 1183356,
+          "retrieved_utc": "2026-12-24T15:13:56.550134+00:00",
+          "sha256": "4f43ff550105c0d35d88b72ecfe79b7417fa8b91b1f9e6cd44add3b01cedb3d4",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/ppt/19810101/20101231?json=true"
+        },
+        "soltotal": {
+          "bytes": 1292926,
+          "retrieved_utc": "2026-12-24T15:14:00.408824+00:00",
+          "sha256": "25801c64c9f6af7b9f8cc167b4902f84b3d2690b647dcfe0f58e5c507b4c3a40",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/soltotal/19810101/20101231?json=true"
+        },
+        "tdmean": {
+          "bytes": 1249098,
+          "retrieved_utc": "2026-12-24T15:13:58.051327+00:00",
+          "sha256": "63687c9aa8e2a038d08e3fac2ed0fbeb56fd5d7d682736b4ece9efb687bffbf1",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/tdmean/19810101/20101231?json=true"
+        },
+        "tmax": {
+          "bytes": 1205270,
+          "retrieved_utc": "2026-12-24T15:13:57.446572+00:00",
+          "sha256": "672fa980ccf85ff1cd8378f0f294668bb4eb061e0915f53f4f1aecf91d22b5ad",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/tmax/19810101/20101231?json=true"
+        },
+        "tmin": {
+          "bytes": 1205270,
+          "retrieved_utc": "2026-12-24T15:13:56.996244+00:00",
+          "sha256": "7980a76085de29dc6fcc475c8ca45dba4054f91f2ff5febddf42257b6010ab20",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/tmin/19810101/20101231?json=true"
+        },
+        "vpdmax": {
+          "bytes": 1249098,
+          "retrieved_utc": "2026-12-24T15:13:59.924122+00:00",
+          "sha256": "54b1fcfbe3426b6eea01a00126d16d5bccc8766387c0d2dc4c9e82ba75d76120",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/vpdmax/19810101/20101231?json=true"
+        },
+        "vpdmin": {
+          "bytes": 1249098,
+          "retrieved_utc": "2026-12-24T15:13:59.477032+00:00",
+          "sha256": "9d105174bfd314feabfa0995bb120a6a9a4dccbbcc0b884a14422c428e46b08f",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/vpdmin/19810101/20101231?json=true"
+        }
+      },
+      "header": "AN91d",
+      "release_sample": "669387b26f76c7dbe3098a8867135b057d187a3c26d67539cfe8465d89e4465a"
+    },
+    "mask_sha256": "3d7011905a0348fbe6a4b1f794cd8c45b7087c1c48d36e8d8edcab8749b941b2",
+    "missing_by_field": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_reader": "wepppy 5cadfcc7e043dbe95c93381aa0b4c00e4d65f077",
+    "normalized_sha256": "3337c3ec1daa7fe29fbdba2ff2cb75704b8f22d2a0182a0112f27719a632b2c0",
+    "pairs": 10937,
+    "producer_sha256": "3c7c482f6697b58ca52ef7ed9f3fc80667d8a65161b554ebcd97f3151183fbf5",
+    "product": "prism",
+    "raw_sha256": "1b28d5c9aadae561125c83ca3a0beef7f9fab43171ec7e8b7599350ed171e8be",
+    "rejected": {
+      "2006-02-19": [
+        "moisture"
+      ],
+      "2006-11-28": [
+        "moisture"
+      ],
+      "2006-12-17": [
+        "moisture"
+      ],
+      "2006-12-18": [
+        "moisture"
+      ],
+      "2007-12-08": [
+        "moisture"
+      ],
+      "2007-12-19": [
+        "moisture"
+      ],
+      "2008-01-07": [
+        "moisture"
+      ],
+      "2008-02-23": [
+        "moisture"
+      ],
+      "2008-12-16": [
+        "moisture"
+      ],
+      "2009-12-13": [
+        "moisture"
+      ]
+    },
+    "site": {
+      "id": "mt-wilson-ca",
+      "lat": 34.23,
+      "lon": -118.07,
+      "role": "development",
+      "sha256": "ca38c64beae76a87aab3a3b2c66c1ecc165a34c6a79b76b3d20b45180b255351",
+      "station": "fixtures/mt-wilson-ca/ca046006.par"
+    },
+    "source": {
+      "columns": [
+        "ppt",
+        "tmin",
+        "tmax",
+        "soltotal",
+        "tdmean",
+        "vpdmin",
+        "vpdmax"
+      ],
+      "date": "date",
+      "day": "ending_12_utc",
+      "fixture": "prism-vpd.prn.parquet",
+      "method": "linear_vpd_v1",
+      "role": "primary",
+      "units": [
+        "mm",
+        "degC",
+        "degC",
+        "MJ/m2/day",
+        "degC",
+        "hPa",
+        "hPa"
+      ]
+    },
+    "source_eligible": 10947,
+    "window": {
+      "axis": 10957,
+      "end_exclusive": "2011-01-01",
+      "expected_complete": 10957,
+      "pairs_if_complete": 10956,
+      "role": "fit",
+      "start": "1981-01-01"
+    }
+  },
+  "new-meadows-id-gridmet": {
+    "S0": "PASS",
+    "axis": 10957,
+    "complete_months": 360,
+    "complete_years": 30,
+    "experiment": "A4b-X1",
+    "incomplete_months": [],
+    "incomplete_years": [],
+    "joint": 10957,
+    "lineage": {
+      "cell": {
+        "arcsec": 150,
+        "center_lon_lat": [
+          -116.26666663333334,
+          44.983333333333334
+        ],
+        "crs": "EPSG:4326"
+      },
+      "conversion": "K minus 273.15, mean T and mean RH to unfloored TD, W/m2 x 0.0864",
+      "files": {
+        "pr": {
+          "bytes": 288128,
+          "fill": 32767,
+          "name": "precipitation_amount",
+          "offset": 0.0,
+          "retrieved_utc": "2026-12-24T15:10:48.070375+00:00",
+          "scale": 0.1,
+          "sha256": "c0346d367062ed14007fbe679f09265b4a40c19999bf003568db5e0d066ce5a9",
+          "unit": "mm",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_pr_1979_CurrentYear_CONUS.nc?var=precipitation_amount&west=-116.32166666666667&east=-116.23833333333333&south=44.928333333333335&north=45.01166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        },
+        "rmax": {
+          "bytes": 288148,
+          "fill": 32767,
+          "name": "daily_maximum_relative_humidity",
+          "offset": 0.0,
+          "retrieved_utc": "2026-12-24T15:11:27.917383+00:00",
+          "scale": 0.1,
+          "sha256": "9d65b98ad46e9fca68c96c63d19af0431b9d000a58cc17f35047e5ae82ea12cd",
+          "unit": "%",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_rmax_1979_CurrentYear_CONUS.nc?var=daily_maximum_relative_humidity&west=-116.32166666666667&east=-116.23833333333333&south=44.928333333333335&north=45.01166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        },
+        "rmin": {
+          "bytes": 288148,
+          "fill": 32767,
+          "name": "daily_minimum_relative_humidity",
+          "offset": 0.0,
+          "retrieved_utc": "2026-12-24T15:11:21.487736+00:00",
+          "scale": 0.1,
+          "sha256": "67688b2747f362c20cce5b2ff01fdab17ddefcf2e2fdd9369c300c70de3d76a3",
+          "unit": "%",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_rmin_1979_CurrentYear_CONUS.nc?var=daily_minimum_relative_humidity&west=-116.32166666666667&east=-116.23833333333333&south=44.928333333333335&north=45.01166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        },
+        "srad": {
+          "bytes": 288180,
+          "fill": 32767,
+          "name": "daily_mean_shortwave_radiation_at_surface",
+          "offset": 0.0,
+          "retrieved_utc": "2026-12-24T15:11:12.321571+00:00",
+          "scale": 0.1,
+          "sha256": "048bf41e1bd1494768330dc90219c699b8da588788a6ffad6da3b32bb8e01c1b",
+          "unit": "W m-2",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_srad_1979_CurrentYear_CONUS.nc?var=daily_mean_shortwave_radiation_at_surface&west=-116.32166666666667&east=-116.23833333333333&south=44.928333333333335&north=45.01166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        },
+        "tmmn": {
+          "bytes": 288140,
+          "fill": 32767,
+          "name": "daily_minimum_temperature",
+          "offset": 210.0,
+          "retrieved_utc": "2026-12-24T15:10:55.436879+00:00",
+          "scale": 0.1,
+          "sha256": "c86e9d232080cec760619ac777e970a8b9ac5bfdfabf2d4bd15eaf7b95835712",
+          "unit": "K",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_tmmn_1979_CurrentYear_CONUS.nc?var=daily_minimum_temperature&west=-116.32166666666667&east=-116.23833333333333&south=44.928333333333335&north=45.01166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        },
+        "tmmx": {
+          "bytes": 288140,
+          "fill": 32767,
+          "name": "daily_maximum_temperature",
+          "offset": 220.0,
+          "retrieved_utc": "2026-12-24T15:11:03.713995+00:00",
+          "scale": 0.1,
+          "sha256": "43889ee3075dccab0d759921fd3739f74b8cb1ce55b87ee79f80a796bb51dd45",
+          "unit": "K",
+          "url": "https://thredds.northwestknowledge.net/thredds/ncss/grid/agg_met_tmmx_1979_CurrentYear_CONUS.nc?var=daily_maximum_temperature&west=-116.32166666666667&east=-116.23833333333333&south=44.928333333333335&north=45.01166666666666&time_start=1981-01-01T00%3A00%3A00Z&time_end=2010-12-31T00%3A00%3A00Z&accept=netcdf",
+          "version_date": "03 March 2026"
+        }
+      },
+      "metpy": "1.6.2",
+      "td_check_max_c": 5.684341886080802e-14
+    },
+    "mask_sha256": "81b036ecf0e346417f3d85803723990788b5ebf3924090779c705f55265c60c5",
+    "missing_by_field": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_reader": "wepppy 5cadfcc7e043dbe95c93381aa0b4c00e4d65f077",
+    "normalized_sha256": "dd3c91bbf1bd0ce2bc93bd127bf9479d8ad95412681580576dca59c4e232faa8",
+    "pairs": 10956,
+    "producer_sha256": "3c7c482f6697b58ca52ef7ed9f3fc80667d8a65161b554ebcd97f3151183fbf5",
+    "product": "gridmet",
+    "raw_sha256": "fe91a9a4d828b0a3973341891272949b2c777b7075caf4d7c131af6e6722d259",
+    "rejected": {},
+    "site": {
+      "id": "new-meadows-id",
+      "lat": 44.97,
+      "lon": -116.28,
+      "role": "development",
+      "sha256": "63d7d5185480279d7160d1b7301c54cc2ab2396e6aac8218a5c28c89bd9f7b65",
+      "station": "fixtures/new-meadows-id/id106388.par"
+    },
+    "source": {
+      "calibration_dewpoint": "metpy_from_mean_temperature_and_mean_rh_unfloored",
+      "columns": [
+        "pr(mm/day)",
+        "tmmn(degc)",
+        "tmmx(degc)",
+        "srad(Wm-2)",
+        "tdew(degc)",
+        "rmin(%)",
+        "rmax(%)"
+      ],
+      "date": "__index_level_0__",
+      "day": "nominal_midnight_mst",
+      "fixture": "gridmet_2020-2020.parquet",
+      "method": "melodist_h4_v1",
+      "role": "comparator",
+      "units": [
+        "mm",
+        "degC",
+        "degC",
+        "W/m2",
+        "degC",
+        "percent",
+        "percent"
+      ]
+    },
+    "source_eligible": 10957,
+    "window": {
+      "axis": 10957,
+      "end_exclusive": "2011-01-01",
+      "expected_complete": 10957,
+      "pairs_if_complete": 10956,
+      "role": "fit",
+      "start": "1981-01-01"
+    }
+  },
+  "new-meadows-id-prism": {
+    "S0": "HOLD",
+    "axis": 10957,
+    "complete_months": 356,
+    "complete_years": 27,
+    "experiment": "A4b-X1",
+    "incomplete_months": [
+      "2007-11",
+      "2007-12",
+      "2008-12",
+      "2009-02"
+    ],
+    "incomplete_years": [
+      "2007",
+      "2008",
+      "2009"
+    ],
+    "joint": 10953,
+    "lineage": {
+      "cell": {
+        "arcsec": 30,
+        "center_lon_lat": [
+          -116.28333333368302,
+          44.966666666865
+        ],
+        "crs": "EPSG:4269",
+        "elevation_m": 1179.0,
+        "id": "r596c1048"
+      },
+      "conversion": "Explorer SI printed decimals, hPa x 100",
+      "files": {
+        "1981": {
+          "bytes": 59235,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19811231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19810101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:02.932679+00:00",
+          "sha256": "5bb248ea44b9869544c1a137fa735719d319f2a8b042a44f42b80b5a5aaf778f",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1982": {
+          "bytes": 59300,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19821231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19820101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:05.273496+00:00",
+          "sha256": "a50512d54f0886d9d3f08708abfd887ed5b967e2b6f96ae49986d8509482c3ba",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1983": {
+          "bytes": 59145,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19831231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19830101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:07.595582+00:00",
+          "sha256": "37cee76aa01a497031366fee68974308d8103aab336350db31c179527a0a60fd",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1984": {
+          "bytes": 59526,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19841231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19840101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:09.932060+00:00",
+          "sha256": "4bc8e48bcacbdb72265223ef32785e89077d7b45f628213d52bb1e6ace492f73",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1985": {
+          "bytes": 59488,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19851231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19850101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:12.261241+00:00",
+          "sha256": "5d4dd93b58f954adb5bbcd85e34fe202aec6fbb1f8b23a8d172ba2c4a30e9ca3",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1986": {
+          "bytes": 59255,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19861231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19860101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:14.611410+00:00",
+          "sha256": "1aeccfbd49ad3beda88ead8eb6cb13be8c76153272b53cbc2671f51725d51dbf",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1987": {
+          "bytes": 59357,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19871231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19870101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:16.948080+00:00",
+          "sha256": "e0ed3b6ecf499e0b22ca903b2fe7ed43e62bb666a69e631eed78007e15dd8b80",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1988": {
+          "bytes": 59624,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19881231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19880101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:19.305225+00:00",
+          "sha256": "a47954b3900c35af4664721f65b90531852b8f15d353e27dadf6addc5791cdf1",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1989": {
+          "bytes": 59385,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19891231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19890101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:21.662721+00:00",
+          "sha256": "417502fe1ab4f655b5dda52d71d9ca1bfc4d371fe9e302056a819c3889676cb8",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1990": {
+          "bytes": 59382,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19901231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19900101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:24.006386+00:00",
+          "sha256": "0be4b41a614c93bf38d36a77077d54df5ea24be6043feb846b322aa348d3156d",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1991": {
+          "bytes": 59290,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19911231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19910101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:26.334101+00:00",
+          "sha256": "7783c33c406b54436ae75505989035ef0e895e2f610bf6afdebce940e817541f",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1992": {
+          "bytes": 59502,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19921231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19920101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:28.654357+00:00",
+          "sha256": "5493327307420f88cad361e74150366d7b145cc14bdec7925b75b47812b3565a",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1993": {
+          "bytes": 59292,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19931231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19930101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:30.992353+00:00",
+          "sha256": "6722607b6e2713439afa71940ada2244606e15c54d4506fac27de27fa251153a",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1994": {
+          "bytes": 59236,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19941231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19940101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:33.352411+00:00",
+          "sha256": "677d1a9abccacb334f3560d79d85e6943c0596eb952d625f82b364cbaa169b0d",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1995": {
+          "bytes": 59121,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19951231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19950101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:35.680631+00:00",
+          "sha256": "80e97aa7afe42e017139c7e34225412c00f7d1d65e50e92a28c03ace834dffcc",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1996": {
+          "bytes": 59394,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19961231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19960101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:38.015407+00:00",
+          "sha256": "0e214f2e5934f2a0d2a7b796f6407e10cf54c923c79daa0181c89c797b5a305f",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1997": {
+          "bytes": 59330,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19971231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19970101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:40.358464+00:00",
+          "sha256": "8bcfe131f23782f9d7580e0e8cf765a9df53d32bdb1c46e341d9cf7d4defb2dc",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1998": {
+          "bytes": 59105,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19981231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19980101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:42.693330+00:00",
+          "sha256": "ac474af47b2c94d33af1fdd9c7704eef3c3ab3487e478d42c26aad292c90679b",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "1999": {
+          "bytes": 59371,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "19991231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "19990101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:45.037223+00:00",
+          "sha256": "b59e8e9fee192a62b737b368dde64631c9e703cdb4482184f54acbf16a4a7839",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2000": {
+          "bytes": 59439,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20001231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20000101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:47.370599+00:00",
+          "sha256": "b2ce7bf57261bcb00c7b7dea21dc9c50f8fbbb61727bb0c8c1f786d68e086d55",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2001": {
+          "bytes": 59310,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20011231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20010101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:49.705389+00:00",
+          "sha256": "c43e25851a019182e915755ebeb81e4936cbfeebe3fd3c2910eeb1a47ea06296",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2002": {
+          "bytes": 59394,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20021231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20020101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:52.031489+00:00",
+          "sha256": "eaab8b0c2ec72525ee2af49dc509c2465127142821699cb0a7af2a1448ddcb05",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2003": {
+          "bytes": 59274,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20031231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20030101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:54.867900+00:00",
+          "sha256": "d4f6baf3a0a314f5a8ccc35f56161f676a4628ca390e4316f9406ef1e9929f77",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2004": {
+          "bytes": 59448,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20041231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20040101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:14:57.194534+00:00",
+          "sha256": "e56f0ee2ab8239c710a2908428c336e6ca649e3cac7cf9d999c184a5d4c726da",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2005": {
+          "bytes": 59200,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20051231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20050101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:01.036624+00:00",
+          "sha256": "06a7cdc27cb3e30c4a46a5804d12f7278c637ddc2c44a666b103bcc4823e975c",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2006": {
+          "bytes": 59389,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20061231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20060101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:03.378251+00:00",
+          "sha256": "1383dfd38b442545fdd7dfeb3c22c010f0486190010ca9cc18266644e6d67764",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2007": {
+          "bytes": 59499,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20071231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20070101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:05.711460+00:00",
+          "sha256": "b3ae050d8c36afe8dfbd8a13c23fb25529158f96e4ff27a748f0ca4c35358ae0",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2008": {
+          "bytes": 59627,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20081231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20080101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:08.037727+00:00",
+          "sha256": "b37e4d17db4b88e23ed5cd605404066e79140711a3e8e0dfe2fc3edd4b74b091",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2009": {
+          "bytes": 59406,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20091231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20090101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:10.376659+00:00",
+          "sha256": "8fc13c17a6b72f80cf7146f5ce4606ba95947dfdbcd99f7ba58a2197b0eecd8e",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "2010": {
+          "bytes": 59210,
+          "request": {
+            "call": "pp/daily_timeseries_mp",
+            "end": "20101231",
+            "interp": "0",
+            "lats": "44.9666666669|34.2333333340",
+            "lons": "-116.2833333337|-118.0666666669",
+            "names": "r596c1048|r1884c834",
+            "proc": "gridserv",
+            "range": "daily",
+            "spares": "800m",
+            "start": "20100101",
+            "stats": "ppt tmin tmax tdmean vpdmin vpdmax soltotal",
+            "units": "si"
+          },
+          "retrieved_utc": "2026-12-24T15:15:12.707425+00:00",
+          "sha256": "02d408631818dde3f6c65eae5468f52eecfdd7e942e9ffeec1f302d8bd050c4c",
+          "url": "PRISM Explorer 800m SI daily RPC (temporary link retained privately)"
+        },
+        "ppt": {
+          "bytes": 1183356,
+          "retrieved_utc": "2026-12-24T15:13:56.550134+00:00",
+          "sha256": "4f43ff550105c0d35d88b72ecfe79b7417fa8b91b1f9e6cd44add3b01cedb3d4",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/ppt/19810101/20101231?json=true"
+        },
+        "soltotal": {
+          "bytes": 1292926,
+          "retrieved_utc": "2026-12-24T15:14:00.408824+00:00",
+          "sha256": "25801c64c9f6af7b9f8cc167b4902f84b3d2690b647dcfe0f58e5c507b4c3a40",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/soltotal/19810101/20101231?json=true"
+        },
+        "tdmean": {
+          "bytes": 1249098,
+          "retrieved_utc": "2026-12-24T15:13:58.051327+00:00",
+          "sha256": "63687c9aa8e2a038d08e3fac2ed0fbeb56fd5d7d682736b4ece9efb687bffbf1",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/tdmean/19810101/20101231?json=true"
+        },
+        "tmax": {
+          "bytes": 1205270,
+          "retrieved_utc": "2026-12-24T15:13:57.446572+00:00",
+          "sha256": "672fa980ccf85ff1cd8378f0f294668bb4eb061e0915f53f4f1aecf91d22b5ad",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/tmax/19810101/20101231?json=true"
+        },
+        "tmin": {
+          "bytes": 1205270,
+          "retrieved_utc": "2026-12-24T15:13:56.996244+00:00",
+          "sha256": "7980a76085de29dc6fcc475c8ca45dba4054f91f2ff5febddf42257b6010ab20",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/tmin/19810101/20101231?json=true"
+        },
+        "vpdmax": {
+          "bytes": 1249098,
+          "retrieved_utc": "2026-12-24T15:13:59.924122+00:00",
+          "sha256": "54b1fcfbe3426b6eea01a00126d16d5bccc8766387c0d2dc4c9e82ba75d76120",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/vpdmax/19810101/20101231?json=true"
+        },
+        "vpdmin": {
+          "bytes": 1249098,
+          "retrieved_utc": "2026-12-24T15:13:59.477032+00:00",
+          "sha256": "9d105174bfd314feabfa0995bb120a6a9a4dccbbcc0b884a14422c428e46b08f",
+          "url": "https://services.nacse.org/prism/data/get/releaseDate/us/800m/vpdmin/19810101/20101231?json=true"
+        }
+      },
+      "header": "AN91d",
+      "release_sample": "669387b26f76c7dbe3098a8867135b057d187a3c26d67539cfe8465d89e4465a"
+    },
+    "mask_sha256": "9abfd025eb23364dc114cb97cfa1b284c443ad6eaf893ec2055ce2bd48f16400",
+    "missing_by_field": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_reader": "wepppy 5cadfcc7e043dbe95c93381aa0b4c00e4d65f077",
+    "normalized_sha256": "98e5293c92cc0b041416c7f0d607ecd9a4d41bb722e254cb3329588e32fdb43c",
+    "pairs": 10948,
+    "producer_sha256": "3c7c482f6697b58ca52ef7ed9f3fc80667d8a65161b554ebcd97f3151183fbf5",
+    "product": "prism",
+    "raw_sha256": "1b28d5c9aadae561125c83ca3a0beef7f9fab43171ec7e8b7599350ed171e8be",
+    "rejected": {
+      "2007-11-17": [
+        "moisture"
+      ],
+      "2007-12-29": [
+        "moisture"
+      ],
+      "2008-12-28": [
+        "moisture"
+      ],
+      "2009-02-02": [
+        "moisture"
+      ]
+    },
+    "site": {
+      "id": "new-meadows-id",
+      "lat": 44.97,
+      "lon": -116.28,
+      "role": "development",
+      "sha256": "63d7d5185480279d7160d1b7301c54cc2ab2396e6aac8218a5c28c89bd9f7b65",
+      "station": "fixtures/new-meadows-id/id106388.par"
+    },
+    "source": {
+      "columns": [
+        "ppt",
+        "tmin",
+        "tmax",
+        "soltotal",
+        "tdmean",
+        "vpdmin",
+        "vpdmax"
+      ],
+      "date": "date",
+      "day": "ending_12_utc",
+      "fixture": "prism-vpd.prn.parquet",
+      "method": "linear_vpd_v1",
+      "role": "primary",
+      "units": [
+        "mm",
+        "degC",
+        "degC",
+        "MJ/m2/day",
+        "degC",
+        "hPa",
+        "hPa"
+      ]
+    },
+    "source_eligible": 10953,
+    "window": {
+      "axis": 10957,
+      "end_exclusive": "2011-01-01",
+      "expected_complete": 10957,
+      "pairs_if_complete": 10956,
+      "role": "fit",
+      "start": "1981-01-01"
+    }
+  }
+}

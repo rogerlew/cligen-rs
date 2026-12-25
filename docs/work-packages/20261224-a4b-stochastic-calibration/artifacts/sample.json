@@ -1,0 +1,58 @@
+{
+  "axis": 366,
+  "valid": 366,
+  "cell": "r596c1048",
+  "elevation_m": 1179.0,
+  "csv_sha256": "8ed5997c52492e3dd8e4723ebbfe74b1ede9e7642e655b665367b785d9648e65",
+  "leap_day": {
+    "ppt": {
+      "sha256": "a8b3a0a5913ed687a908e4b10c3441b8c2089bc58fc3fd25deff861eec7406e7",
+      "native": 0.0,
+      "bulk": "0.00",
+      "series": "an81/r1503",
+      "version": "D2"
+    },
+    "tmin": {
+      "sha256": "7afcbe8802392a9e79b231d01cfac896d81d334e3ef7237e373c54ffed106b3b",
+      "native": -11.670001029968262,
+      "bulk": "-11.7",
+      "series": "an81/r1812",
+      "version": "D2"
+    },
+    "tmax": {
+      "sha256": "2000321889c5fb957aeeae1473142c952e71f2c167a7ffcc598d730100cbf328",
+      "native": 4.377799987792969,
+      "bulk": "4.4",
+      "series": "an81/r1812",
+      "version": "D2"
+    },
+    "tdmean": {
+      "sha256": "98f9869cab8f7c22036fc0b7564ef16b3d2e865dc3f7f21b90794a1eefc79426",
+      "native": -8.230000495910645,
+      "bulk": "-8.2",
+      "series": "an81/r1812",
+      "version": "D2"
+    },
+    "vpdmin": {
+      "sha256": "d9f0d75a8de2dbc935225f8fe5feb5b15058e2276a89eddc93bb89f359002545",
+      "native": 0.30399999022483826,
+      "bulk": "0.30",
+      "series": "an81/r1812",
+      "version": "D2"
+    },
+    "vpdmax": {
+      "sha256": "d1f74bc38b2c48a1e645b226a408430157854469119fba207bf13f4256479cde",
+      "native": 4.685999870300293,
+      "bulk": "4.69",
+      "series": "an81/r1812",
+      "version": "D2"
+    },
+    "soltotal": {
+      "sha256": "fee3a52799df8c84e0199e1e4c7db17e5831e1bc8676309f63da318ac9434eba",
+      "native": 12.894000053405762,
+      "bulk": "12.89",
+      "series": "an91/r2112",
+      "version": "D2"
+    }
+  }
+}

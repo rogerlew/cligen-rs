@@ -1,0 +1,122 @@
+{
+  "k10burn17": {
+    "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+    "days": 1461,
+    "depth_counts": {
+      "above": 2,
+      "below": 19,
+      "dry": 1162,
+      "within": 278
+    },
+    "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+    "parent": "86770ac80410dcd853a685fe6a2252cdf5626639a194d32dadae69da8b268766",
+    "parent_sha256": "b5d741eb97d2d172f15c0512ed85f823a03c6eb71d909aaedd4e974d7889ca9f",
+    "parquet_sha256": "1cc5e9de0225116c9fcb26aaba4668ff8717077bf1ed8f4be6d41100e4b2a9df",
+    "process_sha256": "c56dca5c178ee739392ea60050f0c64b1c1122b38c7e24b24f87fca8ac1663b9",
+    "profile": "a4c_prism_joint_v1",
+    "protected_sha256": "dd3aef0ad098b9f74aea63f5025ab4e06dc220e54f3dcb47d6ec17b8033eecd1",
+    "rng": "NumPy 1.26.0 PCG64",
+    "run_id": "2aec6d37f151d64f653ba086af8d3252636bccf574c73176b9c357a7cc8241f1",
+    "seed": 20261225,
+    "solar_limit": 1,
+    "stream_end": {
+      "bit_generator": "PCG64",
+      "has_uint32": 0,
+      "state": {
+        "inc": 184855396139734897070999740567389267369,
+        "state": 113618093724901291092516977408060296441
+      },
+      "uinteger": 0
+    }
+  },
+  "k10century": {
+    "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+    "days": 365,
+    "depth_counts": {
+      "above": 1,
+      "below": 1,
+      "dry": 292,
+      "within": 71
+    },
+    "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+    "parent": "9c33ac1d4b90ea3831ae0170ed7b89bfc944ecda473e05c9bcf90b72e179e0aa",
+    "parent_sha256": "fc06aa037ce3992346d673d53c929b87e0f78f94f111897ae6bc0767e5a718c1",
+    "parquet_sha256": "8bd0a703d21e465f7ffeb04de3883f267a79ac4d680c7e41b803f05c36e09b28",
+    "process_sha256": "308c3573d6326f131e6cb70e886e2877a62228b9a7b2d18191b2a3b54095675c",
+    "profile": "a4c_prism_joint_v1",
+    "protected_sha256": "fcf765503822e676168ae8adf044f47dba50d2e81a7f84f067186d39f7ecf7b4",
+    "rng": "NumPy 1.26.0 PCG64",
+    "run_id": "1017f5721a636d1fe04ad752422e7abecbb31bdc8781b1fb1a1674f479f7e2eb",
+    "seed": 20261226,
+    "solar_limit": 0,
+    "stream_end": {
+      "bit_generator": "PCG64",
+      "has_uint32": 0,
+      "state": {
+        "inc": 198685622141887780724997606510415845739,
+        "state": 11466087278145515026943944883821310415
+      },
+      "uinteger": 0
+    }
+  },
+  "original31": {
+    "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+    "days": 11322,
+    "depth_counts": {
+      "above": 22,
+      "below": 153,
+      "dry": 8911,
+      "within": 2236
+    },
+    "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+    "parent": "294d3c6993f48511b9fe7954150b853f100a6ab5b3713cb618ce45a08c36c1f1",
+    "parent_sha256": "7e34bf1977241f5e33a1bd0c574b9a8e452dc9adfb21173aeb66d983f62a6b50",
+    "parquet_sha256": "f2a71ac522e16c691ee18bba8cd7c34cae1e072694ee0abc1e42da5b98009b7f",
+    "process_sha256": "e152cb4a8ec5fbfeb284f662e7616188d55750d2b429edce42f7f7abd54a22a6",
+    "profile": "a4c_prism_joint_v1",
+    "protected_sha256": "2ec828ed513d0b527772f455f70fbaacc12e87d38f2572a25423f311d6bb84f6",
+    "rng": "NumPy 1.26.0 PCG64",
+    "run_id": "d55fead70b1db0f92b422177c8ffb9fba238a37b3b3c131cd968acd4d157c59e",
+    "seed": 20261224,
+    "solar_limit": 12,
+    "stream_end": {
+      "bit_generator": "PCG64",
+      "has_uint32": 0,
+      "state": {
+        "inc": 88343011202741925464506097112672816711,
+        "state": 124936658842395327878539868208805627982
+      },
+      "uinteger": 0
+    }
+  },
+  "original400": {
+    "algorithm_sha256": "f4f1ff9550056dc7babe63dfb9d0327f346b66066d91435f15242aec5fc437ed",
+    "days": 366,
+    "depth_counts": {
+      "above": 1,
+      "below": 4,
+      "dry": 292,
+      "within": 69
+    },
+    "fit_sha256": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+    "parent": "56678da3b39ca316ec786d2412c255aca72af60a87e9fbf51288c97d8ee2964a",
+    "parent_sha256": "f2af4c8a6ca12e3b5c11c7d1347a9d1002290ac40e8f133e7e392f693e97d20e",
+    "parquet_sha256": "5bcfd4a5f76078bc258dab03fba208e6a04807ca96134fb9bc7c96e5aa0a4dae",
+    "process_sha256": "0307939647b0e92acdac2998fcabdd380b162fb7a98ad5e3e938d6ee86252f25",
+    "profile": "a4c_prism_joint_v1",
+    "protected_sha256": "bc059b2a3cbbfb492e990d9c4ad273b97603682d040a550b0dedaeeb9df07b48",
+    "rng": "NumPy 1.26.0 PCG64",
+    "run_id": "c69bfb0bd94543e027b9d50ef72b755d7ebef7a2d956eb9009fc269c71d00371",
+    "seed": 20261227,
+    "solar_limit": 0,
+    "stream_end": {
+      "bit_generator": "PCG64",
+      "has_uint32": 0,
+      "state": {
+        "inc": 31046369397643438328223939018514789493,
+        "state": 26617482047241178116237557222027732393
+      },
+      "uinteger": 0
+    }
+  }
+}

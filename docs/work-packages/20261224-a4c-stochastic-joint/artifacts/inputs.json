@@ -1,0 +1,37 @@
+{
+  "fit": {
+    "normalized_sha256": "98e5293c92cc0b041416c7f0d607ecd9a4d41bb722e254cb3329588e32fdb43c",
+    "counts": [
+      10957,
+      10953,
+      10948,
+      356,
+      27
+    ],
+    "first": "1981-01-01",
+    "last": "2010-12-31",
+    "excluded": [
+      "2007-11-17",
+      "2007-12-29",
+      "2008-12-28",
+      "2009-02-02"
+    ]
+  },
+  "validation": {
+    "normalized_sha256": "920d61139e22ce4e4a43d11b1634fcd0b54172a7cb33fccb7adc29134749c110",
+    "counts": [
+      3653,
+      3653,
+      3652,
+      120,
+      10
+    ],
+    "first": "2011-01-01",
+    "last": "2020-12-31",
+    "excluded": []
+  },
+  "donor": "63d7d5185480279d7160d1b7301c54cc2ab2396e6aac8218a5c28c89bd9f7b65",
+  "logical": "fa77e918d41fdd7203c58ffe505dc318589d388dfa6345d809d238c0add32374",
+  "process_controls": "0f51e49bb7d650fdfa0b032200ae18034dc134c22c44a3f414565602e866956c",
+  "solar": "6879a82fa68e2f999c42e04cfb7cff7372d46e3d6bebcfd643541d4c03178a5c"
+}
