@@ -16,8 +16,10 @@ axes. A revision of one does not imply a revision of another.
 
 ## 2027 US station database and stochastic forcing
 
-**Prioritize WEPP-Forest Harder–Pomeroy experiments with the existing
-[stochastic v2 controls](work-packages/20261225-us-2027-handoff/package.md).**
+**Prioritize WEPP-Forest Harder–Pomeroy sensitivity studies with the
+[six Tahoe test climates](work-packages/20261225-a4e-stochastic-qualification/artifacts/replay.md).**
+Use the two [v2 controls](work-packages/20261225-us-2027-handoff/package.md)
+as anchors. Read the paired quality disclosures for each application.
 Use 2027.b6.7 provisionally. The operator accepts the measured 30-year
 precipitation departure and regional sample for this stage. Document
 coverage limits and revisit NOAA partial duration series for storm
@@ -188,22 +190,15 @@ Verify hashes on replay and fail clearly on missing or mismatched inputs.
 An explicit upgrade creates a new record and preserves the old one.
 Test replay after defaults change, including missing and mismatched artifacts.
 
-[Active package](work-packages/20261225-a4e-stochastic-qualification/package.md) · [Execution plan](exec-plans/20261225-a4e.md)
-
-**A4e-STOCH · Prospective stochastic v2 qualification.** Freeze the qualified targets and
-uncertainty rules for a new prospective comparison. Preserve the original
-A4d-STOCH thresholds and HOLD. A revised station target cannot resolve
-wind-direction readback failures or establish physical humidity consistency.
-Require those checks, colocated hourly evidence and exact preservation of
-precipitation, storms, wind and existing RNG trajectories independently.
-
 ## Active queue
 
-**Stochastic weather follow-up.** [A4d disposition](work-packages/20261224-a4d-stochastic-evaluation/artifacts/results.md)
-holds promotion. Resolve the v2 wind-direction boundary and obtain
-colocated hourly evidence before another physical qualification.
-The US 2027 study addresses station targets separately. Keep the original
-thresholds for the A4d evaluation.
+**Stochastic weather follow-up.** Use [quality disclosures](specifications/SPEC-A4E.md)
+for research choices. Preserve the [A4d HOLD and original criteria](work-packages/20261224-a4d-stochastic-evaluation/artifacts/results.md).
+Before testing time-varying humidity, agree with WEPP-Forest on vapor
+pressure units, bounds and timing across receiving hours and day changes.
+For independent skill estimates, identify colocated observations of
+temperature, moisture, precipitation, radiation and phase with documented
+lineage.
 
 [WEPPpy K10 and release 6.0.1](work-packages/20261224-k10-release/package.md) — qualify, publish and verify.
 

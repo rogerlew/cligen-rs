@@ -146,7 +146,7 @@ timestamps. These are descriptive differences with uneven sampling,
 potential shared inputs and different day boundaries. There is no
 independent site-wide, phase or national skill evidence.
 
-### Wind and exact preservation
+### Inherited CLIGEN wind behavior and exact preservation
 
 Both runs reproduced all A4d scores, donor choices, warnings (648),
 four rejections, 80 pressure failures and original decision. All new
@@ -164,12 +164,17 @@ raw values, days and digests. North-sector interpolation wraps negative
 radians with f32 6.283185 and multiplies by 57.296. Their f32 product
 bounds this overshoot at 360.001373291015625°. The Mt Wilson, Fish
 Springs and Tahoe cases are 22, 44 and 28 f32 steps above 360. The
-same rows print direction 360 in F4.0. The strict writer and reader
-require [0,360]. Keep all failures. The tested a4e_wind_v1 ledger
-isolates the discrepancy without repairing it. For broader use decide
-whether a **new** schema should retain the source angle and a distinct
-direction computed from source radians. Existing v2 cannot represent
-these rows. Nothing here authorizes a relaxed guard.
+same rows print direction 360 in F4.0. The operator considers
+the modeling risk of this inherited legacy CLIGEN behavior negligible.
+No wind correction or interface change is planned.
+
+The practical effect here is on coverage. Strict v2 requires [0,360].
+It rejected Mt Wilson burn 48000 on day 36,012 and Fish Springs burn
+95000 on day 32,313 in both families, plus the separate Tahoe original
+burn-zero diagnostic on day 15,592. Both delivered Tahoe families use
+the prespecified burn 17. The diagnostic v1 replays expose the raw angles.
+The a4e_wind_v1 ledger records each trace alongside the v2 rejection.
+No v1 replay entered scoring or Forest.
 
 ### WEPP-Forest sensitivity
 

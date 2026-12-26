@@ -41,3 +41,4 @@ diff -qr "$X"/{first,second}/parents
 "$py" "$e/forest.py"
 "$py" "$e/snow.py"
 "$py" "$e/disclose.py"
+for name in first second; do "$py" "$e/verify_delivery.py" "$X/$name"; done
