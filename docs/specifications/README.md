@@ -100,6 +100,7 @@ machinery without an ADR.
 | [SPEC-A4E](SPEC-A4E.md) | Private station adjustment, pressure, phase and quality disclosure | study only, v1 |
 | [SPEC-STOCHASTIC-JOINT](SPEC-STOCHASTIC-JOINT.md) | Conditional empirical weather experiment at New Meadows | offline v1, A4c-STOCH development |
 | [SPEC-STOCHASTIC-PARQUET](SPEC-STOCHASTIC-PARQUET.md) | Continuous generated weather with derived RH in climate v2 | active, A4a-STOCH |
+| [SPEC-OBSERVED-HOURLY-PARQUET](SPEC-OBSERVED-HOURLY-PARQUET.md) | Daily and hourly [binding](observed-hourly-v1.schema.json), [climate 3](cli-parquet-v3.fields.json), [provenance 6](provenance-v6.schema.json), [quality 7](quality-report-s7-m3.schema.json), [probe 4](capabilities-v4.schema.json) | proposed H1 |
 | [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md) | One mapped observed Parquet file per series, daily RH or VPD extrema and climate Parquet v2 for WEPP Forest ([flow](../observed-weather-flow.md)) | active rev 6, [normalized input](observed-parquet-v1.schema.json) |
 | [SPEC-GENERATOR-CORE](SPEC-GENERATOR-CORE.md) | Generator core: seed/state ownership, faithful-mode shapes | active |
 | [SPEC-FAITHFUL-GENERATION](SPEC-FAITHFUL-GENERATION.md) | End-to-end continuous stochastic + hybrid observed climate-generation behavior | active |

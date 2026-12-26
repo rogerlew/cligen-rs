@@ -1,6 +1,6 @@
 # H1 · Observed daily and hourly Parquet contract
 
-Status: `SCAFFOLDED` · Date: 2026-12-25 · Evidence mode: Static
+Status: `EXECUTED-COMPLETE` · Date: 2026-12-25 · Evidence mode: Ran
 
 [Campaign plan](../../exec-plans/20261225-observed-hourly.md) ·
 [Roadmap](../../ROADMAP.md#observed-daily-and-hourly-parquet) ·
@@ -93,5 +93,22 @@ or scientific adoption claim.
 
 Create `artifacts/` with the first fixture or receipt. Include the replay
 recipe, fixture sources, hashes, expected normalized rows, review record
-and a concise account of ran versus static evidence. No H1 outputs have
+and a concise account of ran versus static evidence. Outputs had not
 been generated at scaffolding.
+
+## Execution and review disposition
+
+See [freeze, baseline trace and replay](artifacts/README.md) and
+[the registered proposal](../../specifications/SPEC-OBSERVED-HOURLY-PARQUET.md).
+Two clean builds matched byte-for-byte. Both readers recovered every
+sample, DuckDB exposing variable LIST. Consumers must enforce 24.
+Formatting, Clippy, cargo test, focused A3, schema checks, local link
+targets and diff checks passed. No production change.
+
+Independent reviewer boundary on ea23e05 plus staged H1 identified
+short rejection prefixes failing solely on length, positional daily
+verification and unchecked duplicate keys. Restricted prefixes to two
+days, selected by binding and added rejecting YAML checks. Reviewer
+rechecked staged tree b362b814, reproduced all bytes and cleared.
+Forest 0c8a0ec0 slot ownership and producer boundary clean. Independent
+projected gradient on all 17,544 hours agreed within 6.76e−14 °C.

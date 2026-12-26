@@ -1,0 +1,27 @@
+cligen_runspec: 1
+station: {par: station.par}
+mode: observed
+generation_profile: observed_hourly_parquet_v1
+simulation: {begin_year: 2019, years: 2, interpolation: fourier}
+rng: {burn: 17}
+observed:
+  location: station
+  parquet: daily.prn.parquet
+  source: synthetic-site
+  calendar: masked_gregorian_v1
+  humidity: daily_tdew_v1
+  columns:
+    date: day
+    precip_mm: rain
+    tmin_c: low
+    tmax_c: high
+    tdew_c: dew
+    source_observed: measured
+  hourly:
+    parquet: hourly.parquet
+    source: synthetic-donor
+    timestamp_utc: start
+    utc_offset_minutes: -480
+    air_temperature: {column: air, unit: K}
+    method: bounded_smooth_v1
+output: {cli: site.cli, parquet: site.cli.parquet}

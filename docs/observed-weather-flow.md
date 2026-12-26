@@ -1,5 +1,7 @@
 # Observed weather from wepppy to WEPP Forest
 
+
+**Proposed H1** · [Two prepared files](specifications/SPEC-OBSERVED-HOURLY-PARQUET.md) would add bounded hourly air in climate v3. The one-file profile below stays independent.
 **Implemented cligen-rs handoff, downstream work deferred · 23 December 2026** · [A3 implementation package](work-packages/20261223-a3-observed-parquet/package.md) · [Normative specification](specifications/SPEC-OBSERVED-PARQUET.md)
 
 **One daily Parquet file per observed series.** Any producer can use

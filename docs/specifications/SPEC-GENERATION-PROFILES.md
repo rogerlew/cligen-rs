@@ -16,6 +16,9 @@ remains defined by `reference/cligen532/cligen.f` under ADR-0001.
 
 ## Runspec field
 
+**Proposed H1** · [observed_hourly_parquet_v1](SPEC-OBSERVED-HOURLY-PARQUET.md) would require mapped daily and hourly weather, original burn, climate 3, provenance 6 and quality 7/3.
+
+
 `generation_profile` is an optional top-level string. The currently accepted
 values are:
 

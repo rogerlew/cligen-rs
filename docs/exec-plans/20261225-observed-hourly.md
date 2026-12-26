@@ -19,7 +19,7 @@ A project must still replay when the original data service changes or disappears
   `bc719ff` with the commands below. Formatting and Clippy passed,
   256 tests passed, 10 were ignored and all 11 focused A3 tests passed.
   Checked 24 new local documentation links. These checks cover setup only.
-- [ ] H1 · Freeze the contract, synthetic examples and independent checks.
+- [x] 2026-12-25 19:16 PST · [H1](../work-packages/20261225-observed-hourly-contract/package.md) · Freeze the contract, synthetic examples and independent checks.
 - [ ] H2 · Validate and align mapped daily and hourly inputs offline.
 - [ ] H3 · Reconstruct and verify bounded hourly air temperature.
 - [ ] H4 · Write, read and replay the standalone product and prepare the consumer handoff.
@@ -41,7 +41,7 @@ Storm duration and time to peak do not locate precipitation on the local clock.
   mode. Keep the existing daily `observed.parquet`, `columns`, humidity,
   calendar and location bindings. Add an explicit `observed.hourly` block
   for the second path, source, clock, mapping and temperature method.
-  These are proposed names until H1 freezes the schema.
+  H1 froze these names and UTC interval starts.
 - Acquisition, site selection, products, joins within a file, gap preparation
   and unit truth belong upstream. cligen-rs validates the two declared axes,
   reconstructs temperatures and publishes the result. No reader fetches,
@@ -53,12 +53,12 @@ Storm duration and time to peak do not locate precipitation on the local clock.
   sequence. Hourly air will drive the existing humidity method in a later
   consumer. Do not rewrite daily dew point, generate an hourly rain clock,
   modify K10 burns, recalibrate phase or change ET in this increment.
-- This is a planning baseline. Record revisions with rationale and evidence.
+- The baseline is opt-in. Record revisions with rationale and evidence.
   Experimental reconstruction is opt-in and carries its own method revision.
 
 ## Outcomes & Retrospective
 
-Planning only. No new profile is available yet. At H4 compare the delivered
+H1 froze a proposed profile. Activation waits for H4. At H4 compare the delivered
 files, invalid-input behavior, storage cost and reproducibility with the
 original objective. Record remaining consumer work and scientific limits.
 
@@ -193,3 +193,5 @@ and downstream consumption are separate integrations. Do not edit either
 repository as part of this campaign.
 
 Revision 1 · 25 December 2026 · Created the campaign plan and H1 handoff.
+
+Revision 2 · 2026-12-25 19:16 PST · Freeze UTC starts, fixed-size Arrow list and independent tridiagonal reference. DuckDB requires explicit length validation.
