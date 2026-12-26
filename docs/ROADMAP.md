@@ -16,23 +16,17 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed daily and hourly Parquet
 
-**Next · [H4 Standalone handoff](work-packages/20261225-observed-hourly-delivery/package.md).**
-Use one campaign worktree on `feat/observed-hourly-parquet` for every
-stage, review and refinement. Maintain the [living execution plan](exec-plans/20261225-observed-hourly.md).
-Keep the station and stochastic tracks below independent.
-
-One prepared daily file supplies local quantities. One prepared hourly
-file supplies timing and shape. Both have explicit YAML column mappings.
-Keep acquisition upstream and deliver one offline, self-contained climate
-artifact to WEPP Forest. Preserve all existing profiles and climate v2.
+**Queued for separate operator decisions · H5 and H6.**
+Review the [standalone temperature handoff](work-packages/20261225-observed-hourly-delivery/package.md)
+before broadening forcing. Keep any follow-up in the same worktree on
+`feat/observed-hourly-parquet` under the [living plan](exec-plans/20261225-observed-hourly.md).
 
 | Stage | Next deliverable | Required evidence |
 |---|---|---|
-| H4 · Delivery | Write and independently read one standalone climate artifact. | Deterministic replay, daily controls, explicit provenance, negative tests and a portable consumer example. |
 | H5 · Later precipitation study | Assess event timing separately from daily amounts. | Conservation, dry-donor conflicts, duration, peaks and phase overlap against observations. |
 | H6 · Later variable studies | Evaluate humidity, radiation and wind individually. | Variable-specific physical constraints and evidence before adding each role. |
 
-Review the temperature delivery before broadening forcing. Leave wepppy
+Leave wepppy
 and WEPP Forest implementation, calibration and adoption to separate decisions.
 
 ## 2027 US station database and stochastic forcing

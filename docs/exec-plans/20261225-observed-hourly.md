@@ -22,7 +22,7 @@ A project must still replay when the original data service changes or disappears
 - [x] 2026-12-25 19:16 PST · [H1](../work-packages/20261225-observed-hourly-contract/package.md) · Freeze the contract, synthetic examples and independent checks.
 - [x] 2026-12-25 19:23 PST · [H2](../work-packages/20261225-observed-hourly-input/package.md) · Validate and align mapped daily and hourly inputs offline.
 - [x] 2026-12-25 19:27 PST · [H3](../work-packages/20261225-observed-hourly-temperature/package.md) · Reconstruct and verify bounded hourly air temperature.
-- [ ] H4 · Write, read and replay the standalone product and prepare the consumer handoff.
+- [x] 2026-12-25 19:31 PST · [H4](../work-packages/20261225-observed-hourly-delivery/package.md) · Write, read and replay the standalone product and prepare the consumer handoff.
 - [ ] Evaluate later H5 and H6 questions separately after the temperature handoff.
 
 ## Surprises & Discoveries
@@ -37,7 +37,7 @@ Storm duration and time to peak do not locate precipitation on the local clock.
 
 - Use one worktree and one topic for H1 through the end of this campaign,
   including refinements and reviews. New packages keep their own evidence.
-- Plan an opt-in `observed_hourly_parquet_v1` generation profile in observed
+- Use the opt-in `observed_hourly_parquet_v1` generation profile in observed
   mode. Keep the existing daily `observed.parquet`, `columns`, humidity,
   calendar and location bindings. Add an explicit `observed.hourly` block
   for the second path, source, clock, mapping and temperature method.
@@ -46,7 +46,7 @@ Storm duration and time to peak do not locate precipitation on the local clock.
   and unit truth belong upstream. cligen-rs validates the two declared axes,
   reconstructs temperatures and publishes the result. No reader fetches,
   discovers or silently substitutes forcing. A source label is provenance.
-- Target a new standalone `.cli.parquet` v3 with a daily row and 24 ordered
+- Publish a standalone `.cli.parquet` v3 with a daily row and 24 ordered
   hourly air temperatures. Preserve the independent v2 contract. The text
   companion remains a daily control, incapable of replaying hourly air.
 - Start with the existing A3 daily humidity conversions and CLIGEN storm
@@ -58,9 +58,20 @@ Storm duration and time to peak do not locate precipitation on the local clock.
 
 ## Outcomes & Retrospective
 
-H1 froze a proposed profile. Activation waits for H4. At H4 compare the delivered
-files, invalid-input behavior, storage cost and reproducibility with the
-original objective. Record remaining consumer work and scientific limits.
+The explicit profile now delivers one standalone climate file. Daily
+values and RNG states matched A3 under both conditioning policies.
+The two-year example is 36,288 bytes versus 30,580 for v2, a 5,708-byte
+increase on these repeating synthetic curves. That ratio does not predict
+compression on real stations. Replaying twice gave identical bytes.
+Input changes preserved in identity included re-encoding either file
+and selecting a second identical column. Clock errors failed before
+publication. PyArrow retained fixed size, DuckDB recovered all values
+as variable lists. Validate 24 slots in any portable implementation.
+
+The handoff establishes transport and numerical correctness. Continuous
+joins through masked dates, fronts and dry periods still require scientific
+evaluation at real sites. Operator review precedes any Forest integration,
+adoption or precipitation study. No external resources were reserved.
 
 ## Context and Orientation
 
@@ -156,6 +167,12 @@ and replay commands as each package develops. For any production function
 change also run the coverage and CRAP commands in AGENTS.md. Keep one
 living plan. Timestamp progress, record decisions and append revision notes.
 
+Reproduce the [H4 commands and checks](../work-packages/20261225-observed-hourly-delivery/package.md#offline-reproduction-and-consumer-handoff)
+from this root. The [receipt](../work-packages/20261225-observed-hourly-delivery/artifacts/replay.txt)
+pins both daily and paired control sizes and hashes. Checkpoints are
+H1 f2e7a62, H2 da07f91 and H3 d37f880. The H4 reviewed implementation
+tree is db76f35. See the H4 package for supplemental verification.
+
 ## Validation and Acceptance
 
 Require independent review of the full interface and any numerical,
@@ -199,3 +216,5 @@ Revision 2 · 2026-12-25 19:16 PST · Freeze UTC starts, fixed-size Arrow list a
 Revision 3 · 2026-12-25 19:23 PST · H2 resolves the pair in unit tests. Keep publication unavailable until H4.
 
 Revision 4 · 2026-12-25 19:27 PST · Coordinate minimization matched the independent H1 solver. See H3 for timing and memory.
+
+Revision 5 · 2026-12-25 19:31 PST · Deliver the opt-in development profile and portable reader example. Stop at operator review with H5 and H6 queued.

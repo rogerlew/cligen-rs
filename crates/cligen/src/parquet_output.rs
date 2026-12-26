@@ -15,7 +15,8 @@ pub use v2::{
     cli_parquet_schema_v2, read_cli_parquet_v2, read_stochastic_cli_parquet_v2, ParquetReadbackV2,
     StochasticParquetReadbackV2,
 };
-pub(crate) use v2::{read_v2, write_v2, Envelope};
+pub use v2::{cli_parquet_schema_v3, read_cli_parquet_v3, ParquetReadbackV3};
+pub(crate) use v2::{read_climate, write_climate, Envelope};
 
 use arrow_array::{Array, ArrayRef, Float64Array, Int32Array, Int8Array, RecordBatch, StringArray};
 use arrow_schema::{DataType, Field, Schema, SchemaRef};

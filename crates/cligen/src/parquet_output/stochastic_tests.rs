@@ -22,7 +22,13 @@ fn malformed_generated_rows_and_columns() {
     };
     let schema = Arc::new(cli_parquet_schema_v2());
     let method = "melodist_h4_v1";
-    let b = batch(schema.clone(), std::slice::from_ref(&original), method).unwrap();
+    let b = batch(
+        schema.clone(),
+        std::slice::from_ref(&original),
+        method,
+        None,
+    )
+    .unwrap();
     for (column, value) in [
         (18, None),
         (19, None),
@@ -56,7 +62,7 @@ fn malformed_generated_rows_and_columns() {
                 climate.rows.pop();
             }
         }
-        write_v2(File::create_new(&path).unwrap(), &climate).unwrap();
+        write_climate(File::create_new(&path).unwrap(), &climate, None).unwrap();
         assert!(read_stochastic_cli_parquet_v2(&path).is_err(), "{change}");
         fs::remove_file(&path).unwrap();
     }

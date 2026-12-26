@@ -1,5 +1,7 @@
 //! Standalone mapped and continuous climate writer and conformance reader.
 use super::*;
+#[path = "v3.rs"]
+mod v3;
 use crate::observed_parquet::{generated_rh, Calendar, Geometry, Location, Pair, Selection};
 use crate::provenance::{self, sha256_hex, DateV1, GenerationModeV1, SourceAuthorityV1};
 use crate::runspec::{
@@ -7,6 +9,7 @@ use crate::runspec::{
 };
 use arrow_array::BooleanArray;
 use chrono::{Datelike, NaiveDate};
+pub use v3::{cli_parquet_schema_v3, read_cli_parquet_v3, ParquetReadbackV3};
 use ParquetOutputError::InvalidArtifact as Invalid;
 
 use crate::profile::GenerationProfile;
@@ -61,7 +64,10 @@ fn footer<E: Serialize, D: Serialize, O: Serialize>(
     let station = &p.station.input_schema;
     Ok(vec![
         key_value("cligen.output_schema", CLI_PARQUET_SCHEMA_ID),
-        key_value("cligen.output_schema_version", "2"),
+        key_value(
+            "cligen.output_schema_version",
+            &p.artifact.output_schema.version,
+        ),
         key_value(
             "cligen.provenance_schema_version",
             &p.provenance_schema_version.to_string(),
@@ -87,6 +93,7 @@ fn batch(
     schema: SchemaRef,
     rows: &[ClimateRowV2],
     method: &str,
+    air: Option<&[[f64; 24]]>,
 ) -> Result<RecordBatch, ParquetOutputError> {
     let mut columns = prefix_columns(rows.iter().map(|r| &r.fields));
     columns.push(Arc::new(StringArray::from_iter_values(
@@ -103,10 +110,16 @@ fn batch(
     columns.push(Arc::new(BooleanArray::from_iter(
         rows.iter().map(|r| Some(r.source_observed)),
     )));
+    if let Some(air) = air {
+        columns.push(v3::column(air)?);
+    }
     Ok(RecordBatch::try_new(schema, columns)?)
 }
 // Family-specific contracts share a single Arrow codec and publication path.
 pub(crate) trait Envelope: Clone + PartialEq + Serialize + DeserializeOwned {
+    fn hourly_digest(&self) -> Option<&str> {
+        None
+    }
     fn embedded(&self) -> Self;
     fn keys(&self, h: &ClimateHeaderV2) -> Result<Vec<KeyValue>, ParquetOutputError>;
     fn method(&self) -> &str;
@@ -119,9 +132,12 @@ pub(crate) trait Envelope: Clone + PartialEq + Serialize + DeserializeOwned {
 }
 
 impl Envelope for ArtifactProvenanceV2 {
+    fn hourly_digest(&self) -> Option<&str> {
+        self.diagnostics.hourly_air_sha256.as_deref()
+    }
     fn embedded(&self) -> Self {
         Self {
-            artifact: ArtifactV2::new(None),
+            artifact: ArtifactV2::mapped_parquet(self.hourly_digest().is_some()),
             ..self.clone()
         }
     }
@@ -236,16 +252,23 @@ impl Envelope for StochasticProvenanceV5 {
     }
 }
 
-pub(crate) fn write_v2<P: Envelope>(
+pub(crate) fn write_climate<P: Envelope>(
     file: File,
     climate: &GeneratedClimateV2<P>,
+    air: Option<&[[f64; 24]]>,
 ) -> Result<(), ParquetOutputError> {
     let provenance = climate.provenance.embedded();
-    let schema = Arc::new(cli_parquet_schema_v2());
+    let schema = Arc::new(if air.is_some() {
+        cli_parquet_schema_v3()
+    } else {
+        cli_parquet_schema_v2()
+    });
     let props = physical_properties(provenance.keys(&climate.header)?)?;
     let mut writer = ArrowWriter::try_new(file, schema.clone(), Some(props))?;
-    for chunk in climate.rows.chunks(PARQUET_MAX_ROW_GROUP_ROWS) {
-        writer.write(&batch(schema.clone(), chunk, provenance.method())?)?;
+    for (i, chunk) in climate.rows.chunks(PARQUET_MAX_ROW_GROUP_ROWS).enumerate() {
+        let start = i * PARQUET_MAX_ROW_GROUP_ROWS;
+        let hours = air.map(|a| &a[start..start + chunk.len()]);
+        writer.write(&batch(schema.clone(), chunk, provenance.method(), hours)?)?;
         writer.flush()?;
     }
     writer.close()?;
@@ -264,7 +287,7 @@ pub struct ParquetReadbackV2<P = ArtifactProvenanceV2> {
 /// # Errors
 /// Rejects inconsistent schema, header, provenance, humidity, identities or span.
 pub fn read_cli_parquet_v2(path: &Path) -> Result<ParquetReadbackV2, ParquetOutputError> {
-    read_v2(path)
+    read_climate(path, false).map(|(daily, _)| daily)
 }
 
 /// Standalone continuous forcing and its provenance 5 envelope.
@@ -278,21 +301,30 @@ pub type StochasticParquetReadbackV2 = ParquetReadbackV2<StochasticProvenanceV5>
 pub fn read_stochastic_cli_parquet_v2(
     path: &Path,
 ) -> Result<StochasticParquetReadbackV2, ParquetOutputError> {
-    read_v2(path)
+    read_climate(path, false).map(|(daily, _)| daily)
 }
 
-pub(crate) fn read_v2<P: Envelope>(
+type ClimateData<P> = (ParquetReadbackV2<P>, Vec<[f64; 24]>);
+
+pub(crate) fn read_climate<P: Envelope>(
     path: &Path,
-) -> Result<ParquetReadbackV2<P>, ParquetOutputError> {
+    hourly: bool,
+) -> Result<ClimateData<P>, ParquetOutputError> {
     let builder = ParquetRecordBatchReaderBuilder::try_new(File::open(path)?)?;
-    let schema = cli_parquet_schema_v2();
+    let schema = if hourly {
+        cli_parquet_schema_v3()
+    } else {
+        cli_parquet_schema_v2()
+    };
     if builder.schema().fields() != schema.fields()
         || schema
             .metadata()
             .iter()
             .any(|(k, v)| builder.schema().metadata().get(k) != Some(v))
     {
-        return Err(ParquetOutputError::Schema("expected climate v2".into()));
+        return Err(ParquetOutputError::Schema(
+            "unexpected typed climate layout".into(),
+        ));
     }
     let keys: Vec<_> = builder
         .metadata()
@@ -312,23 +344,34 @@ pub(crate) fn read_v2<P: Envelope>(
     let provenance: P =
         serde_json::from_str(&required_footer_value(&entries, "cligen.provenance")?)
             .map_err(|e| Invalid(e.to_string()))?;
-    if keys != provenance.keys(&header)? {
+    if hourly != provenance.hourly_digest().is_some() || keys != provenance.keys(&header)? {
         return Err(Invalid(
-            "noncanonical or inconsistent climate v2 footer".into(),
+            "noncanonical or inconsistent climate footer".into(),
         ));
     }
-    validate_physical_policy(builder.metadata(), 23)?;
+    validate_physical_policy(builder.metadata(), schema.fields().len())?;
     provenance.check_metadata(&header)?;
     let mut rows = Vec::new();
+    let mut air = Vec::new();
     for batch in builder.build()? {
-        decode(&batch?, provenance.method(), &mut rows)?;
+        let batch = batch?;
+        decode(&batch, provenance.method(), &mut rows)?;
+        if hourly {
+            v3::append(&batch, &mut air)?;
+        }
     }
     provenance.check_rows(&rows, &header)?;
-    Ok(ParquetReadbackV2 {
-        header,
-        provenance,
-        rows,
-    })
+    if let Some(digest) = provenance.hourly_digest() {
+        v3::validate_air(&rows, &air, digest)?;
+    }
+    Ok((
+        ParquetReadbackV2 {
+            header,
+            provenance,
+            rows,
+        },
+        air,
+    ))
 }
 
 fn validate_common<E: Serialize, D, O>(
@@ -360,13 +403,15 @@ fn validate_provenance(p: &ArtifactProvenanceV2) -> Result<(), ParquetOutputErro
     validate_common(p, &e.station, &e.output)?;
     provenance::validate_hash("observed.input_sha256", &s.input_sha256)
         .map_err(|e| Invalid(e.to_string()))?;
+    v3::validate_binding(p)?;
     let profile = match p.provenance_schema_version {
+        6 => GenerationProfile::ObservedHourlyParquetV1,
         2 => GenerationProfile::ObservedParquetV1,
         4 => GenerationProfile::ObservedParquetWepppyK10V1,
         _ => return Err(Invalid("unsupported mapped provenance version".into())),
     };
     if e.generation_profile != profile.id()
-        || p.artifact != ArtifactV2::new(None)
+        || p.artifact != ArtifactV2::mapped_parquet(p.provenance_schema_version == 6)
         || p.generation != e.generation()
         || e.mode != GenerationModeV1::Observed
         || p.observed_input.schema != s.schema
@@ -374,7 +419,7 @@ fn validate_provenance(p: &ArtifactProvenanceV2) -> Result<(), ParquetOutputErro
         || e.cligen_runspec != 1
         || !profile.matches_marker(&e.output.command_echo, e.qc_filter == QcPolicyV1::Off)
     {
-        return Err(Invalid("inconsistent climate v2 provenance".into()));
+        return Err(Invalid("inconsistent mapped climate provenance".into()));
     }
     Ok(())
 }

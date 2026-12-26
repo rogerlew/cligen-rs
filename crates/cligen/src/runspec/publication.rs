@@ -1,4 +1,4 @@
-//! Stage a complete v2 climate before publishing any member. Preserve
+//! Stage a complete typed climate before publishing any member. Preserve
 //! overwritten destinations until the last no-replace rename succeeds.
 use super::*;
 use quality::report::{Identity, QualityReport};
@@ -44,7 +44,9 @@ impl PreparedRun {
             group.observed_passthrough = Some(self.generation_profile.is_mapped())
         }
         Ok(QualityReport {
-            quality_report_schema_version: if self.generation_profile.is_stochastic_parquet() {
+            quality_report_schema_version: if self.hourly.is_some() {
+                7
+            } else if self.generation_profile.is_stochastic_parquet() {
                 6
             } else if self.generation_profile.burns_k10() {
                 5
@@ -64,21 +66,21 @@ impl PreparedRun {
         })
     }
 
-    pub(super) fn publish_v2(&self) -> Result<(), RunspecError> {
+    pub(super) fn publish_climate(&self) -> Result<(), RunspecError> {
         self.validate_output_snapshot()?;
         self.check_overwrite()?;
         let paths = self.transaction_paths()?;
         let _lock = OutputLock::acquire(&self.output_path)?;
         if self.resolved_profile.is_stochastic_parquet() {
             let (climate, table) = self.stochastic_projection()?;
-            self.stage_v2(paths, climate, table)
+            self.stage_climate(paths, climate, table)
         } else {
             let (climate, table) = self.generate_projection()?;
-            self.stage_v2(paths, climate, table)
+            self.stage_climate(paths, climate, table)
         }
     }
 
-    fn stage_v2<P: parquet_output::Envelope>(
+    fn stage_climate<P: parquet_output::Envelope>(
         &self,
         paths: Vec<(Product, PathBuf)>,
         climate: GeneratedClimateV2<P>,
@@ -96,10 +98,14 @@ impl PreparedRun {
                     entry.write(file, &pretty(&self.climate_quality(&climate, &table)?)?)?
                 }
                 Product::Parquet => {
-                    parquet_output::write_v2(file, &climate).map_err(RunspecError::Parquet)?;
-                    let decoded = parquet_output::read_v2::<P>(&entry.stage)
+                    let air = self.hourly.as_ref().map(|h| h.air.as_slice());
+                    parquet_output::write_climate(file, &climate, air)
                         .map_err(RunspecError::Parquet)?;
-                    if decoded.rows != climate.rows
+                    let (decoded, samples) =
+                        parquet_output::read_climate::<P>(&entry.stage, air.is_some())
+                            .map_err(RunspecError::Parquet)?;
+                    if samples != air.unwrap_or_default()
+                        || decoded.rows != climate.rows
                         || decoded.header != climate.header
                         || decoded.provenance != climate.provenance.embedded()
                     {

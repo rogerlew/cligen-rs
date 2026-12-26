@@ -1,6 +1,7 @@
 # Observed daily and hourly Parquet, revision 1
 
-Status: proposed H1. No shipped profile or downstream support implied.
+Status: active opt-in development profile. Downstream support is separate.
+See the [standalone example and receipts](../work-packages/20261225-observed-hourly-delivery/package.md).
 
 ## Selection and authority
 

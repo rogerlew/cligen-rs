@@ -1,6 +1,6 @@
 # SPEC-GENERATION-PROFILES — Declared Generator Behavior Profiles
 
-Status: active (rev 7 adds continuous v2, rev 6 adds WEPPpy K10, rev 5 adds observed Parquet, rev 4; A1 distinguishes canonical structured profile IDs from
+Status: active (rev 8 adds hourly air, rev 7 adds continuous v2, rev 6 adds WEPPpy K10, rev 5 adds observed Parquet, rev 4; A1 distinguishes canonical structured profile IDs from
 legacy command-marker spelling; rev 3 adds the `qc_filter` policy knob under
 ADR-0002; v1 design draft linked below)
 Surface: the `generation_profile` and `qc_filter` selectors in a rev-1
@@ -16,9 +16,6 @@ remains defined by `reference/cligen532/cligen.f` under ADR-0001.
 
 ## Runspec field
 
-**Proposed H1** · [observed_hourly_parquet_v1](SPEC-OBSERVED-HOURLY-PARQUET.md) would require mapped daily and hourly weather, original burn, climate 3, provenance 6 and quality 7/3.
-
-
 `generation_profile` is an optional top-level string. The currently accepted
 values are:
 
@@ -27,12 +24,13 @@ values are:
 | `faithful_5_32_3` | Default source-authority port. | Existing legacy-compatible header behavior is preserved for golden byte identity. |
 | `fast_batch_v0` | Experimental, non-faithful four-lane monthly uniform-batch producer. | The writer appends `--generation-profile fast-batch-v0` to the CLI header command line. |
 | `observed_parquet_v1` | [One mapped observed file](SPEC-OBSERVED-PARQUET.md), source RANDN storm engine and selectable QC. | Always append `--generation-profile observed-parquet-v1` and emit climate v2. |
+| [observed_hourly_parquet_v1](SPEC-OBSERVED-HOURLY-PARQUET.md) | Mapped daily and hourly weather, original burn 0–99999, QC faithful or off. | Always append `--generation-profile observed-hourly-parquet-v1` before any QC suffix. Require climate 3, provenance 6 and quality 7/3 when enabled. |
 | `wepppy_k10_v1` | Continuous or PRN with K10 burn | See matrix below. |
 | `observed_parquet_wepppy_k10_v1` | Mapped weather with K10 burn | See matrix below. |
 | `stochastic_parquet_v1` | Continuous with original burn and derived RH | [Continuous v2](SPEC-STOCHASTIC-PARQUET.md) |
 | `stochastic_parquet_wepppy_k10_v1` | Continuous with K10 burn and derived RH | [Continuous v2](SPEC-STOCHASTIC-PARQUET.md) |
 
-Both require climate 2, burn 0–99999, provenance 5 and quality 6/3 when enabled.
+Both stochastic profiles require climate 2, burn 0–99999, provenance 5 and quality 6/3 when enabled.
 
 ## WEPPpy K10 (revision 6, cligen-rs 6.0.1)
 

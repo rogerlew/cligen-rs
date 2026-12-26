@@ -414,7 +414,7 @@ impl std::error::Error for RunspecError {}
 #[derive(Debug)]
 pub struct PreparedRun {
     pub output_path: PathBuf,
-    /// Typed companion destination, required for climate v2.
+    /// Typed companion destination, required for climate v2 and v3.
     pub parquet_path: Option<PathBuf>,
     pub overwrite: bool,
     pub iopt: i32,
@@ -459,7 +459,7 @@ impl PreparedRun {
             return Ok(self.generate_stochastic_climate_v2()?.legacy_cli);
         }
         if matches!(self.observed, Input::Mapped(_)) {
-            return Ok(self.generate_climate_v2()?.legacy_cli);
+            return Ok(self.generate_projection()?.0.legacy_cli);
         }
         Ok(self.generate_output()?.render_cli())
     }
@@ -479,24 +479,13 @@ impl PreparedRun {
         if self.resolved_profile.requires_climate_parquet() {
             return Err(invalid(
                 "generation_profile",
-                "selected profile requires climate v2",
+                "selected profile requires typed climate Parquet",
             ));
         }
         Ok(())
     }
     fn generate_output(&self) -> Result<GeneratedRun, RunspecError> {
         self.validate_prepared_snapshot()?;
-        if let Some(h) = &self.hourly {
-            return Err(invalid(
-                "generation_profile",
-                &format!(
-                    "hourly publication unavailable for {} ({} days, {})",
-                    h.mapping.parquet,
-                    h.air.len(),
-                    h.input_sha256
-                ),
-            ));
-        }
         run_to_cli_resolved(&ResolvedRunInputs {
             iopt: self.iopt,
             interp: self.interpolation,
@@ -523,7 +512,7 @@ impl PreparedRun {
     /// destinations; derived companions are rewritten to match the text.
     pub fn generate_and_write(&self) -> Result<(), RunspecError> {
         if self.resolved_profile.requires_climate_parquet() {
-            return self.publish_v2();
+            return self.publish_climate();
         }
         self.validate_prepared_snapshot()?;
         let _lock = OutputLock::acquire(&self.output_path)?;
@@ -1093,12 +1082,6 @@ impl RunspecDocument {
         self.validate_selection().map(|_| ())
     }
     fn validate_selection(&self) -> Result<Option<Selection>, RunspecError> {
-        if !cfg!(test) && self.generation_profile == GenerationProfile::ObservedHourlyParquetV1 {
-            return Err(invalid(
-                "generation_profile",
-                "hourly publication unavailable",
-            ));
-        }
         self.validate_required_fields()?;
         self.validate_scalar_domains()?;
         if self.generation_profile.is_mapped() && self.mode != Some(RunMode::Observed) {
@@ -1160,7 +1143,7 @@ impl RunspecDocument {
             {
                 return Err(invalid(
                     "station",
-                    "invalid climate v2 donor geometry, station ID, years or wind/ET flag",
+                    "invalid climate donor geometry, station ID, years or wind/ET flag",
                 ));
             }
         }
@@ -1346,7 +1329,7 @@ impl RunspecDocument {
             ));
         }
         if self.burn_value()? > 99999 && self.generation_profile.requires_climate_parquet() {
-            return Err(invalid("rng.burn", "overflows climate v2 I5 header"));
+            return Err(invalid("rng.burn", "overflows climate I5 header"));
         }
         if let Some(storm) = &self.single_storm {
             validate_single_storm(storm)?;

@@ -170,3 +170,71 @@ fn missing_mapped_names_keep_role_context() {
         assert!(error.contains(role) && error.contains("unknown"), "{error}");
     }
 }
+
+#[test]
+fn hourly_generation_preserves_daily_storm_draws_and_conditioning() {
+    let yaml = example("inp.yaml");
+    let (base, rest) = yaml.split_once("  hourly:").unwrap();
+    let output = rest.split_once("output:").unwrap().1;
+    let control = format!("{base}output:{output}")
+        .replace("observed_hourly_parquet_v1", "observed_parquet_v1");
+    for qc in ["faithful", "off"] {
+        let daily = resolve(&format!("{control}qc_filter: {qc}\n")).unwrap();
+        assert!(daily.generate_climate_v3().is_err());
+        let original = daily.generate_output().unwrap();
+        for variation in [
+            yaml.clone(),
+            yaml.replace("synthetic-donor", "another-source"),
+            example("frame.yaml"),
+        ] {
+            let pair = resolve(&format!("{variation}qc_filter: {qc}\n")).unwrap();
+            let generated = pair.generate_output().unwrap();
+            assert_eq!(original.final_seeds, generated.final_seeds);
+            assert_eq!(original.process, generated.process);
+            assert_eq!(original.rows, generated.rows);
+            let typed = pair.generate_climate_v3().unwrap();
+            assert_eq!(typed.hourly_air_c.len(), 731);
+            assert_eq!(typed.daily.legacy_cli, pair.generate().unwrap());
+        }
+    }
+}
+
+#[test]
+fn hourly_rejects_altered_arrays_even_with_recomputed_digest() {
+    let pair = resolve(&example("inp.yaml")).unwrap();
+    let mut v = pair.generate_climate_v3().unwrap();
+    let path = std::env::temp_dir().join(format!(
+        "cligen-hourly-bad-{}.cli.parquet",
+        std::process::id()
+    ));
+    let original = v.hourly_air_c[0];
+    let expected = v.daily.provenance.clone();
+    for i in 0..7 {
+        v.hourly_air_c[0] = original;
+        v.daily.provenance = expected.clone();
+        let p = &mut v.daily.provenance;
+        match i {
+            0 => v.hourly_air_c[0][5] += 0.1,
+            1 => v.hourly_air_c[0][0] = v.hourly_air_c[0][1],
+            2 => v.hourly_air_c[0][1] = f64::NAN,
+            3 => v.hourly_air_c[0][5] = 100.,
+            4 => p.diagnostics.masked_days = 0,
+            5 => p.provenance_schema_version = 2,
+            _ => p.diagnostics.climate_header_sha256.clear(),
+        }
+        if i > 0 {
+            p.diagnostics.hourly_air_sha256 = Some(hourly_digest(&v.hourly_air_c));
+        }
+        parquet_output::write_climate(
+            File::create_new(&path).unwrap(),
+            &v.daily,
+            Some(&v.hourly_air_c),
+        )
+        .unwrap();
+        assert!(
+            parquet_output::read_cli_parquet_v3(&path).is_err(),
+            "alteration {i}"
+        );
+        fs::remove_file(&path).unwrap();
+    }
+}

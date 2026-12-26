@@ -546,7 +546,7 @@ pub fn run_to_cli(inp: &RunInputs<'_>) -> Result<RunOutput, RunError> {
     if inp.generation_profile.requires_climate_parquet() {
         return Err(RunError::InvalidInput {
             field: "generation_profile",
-            message: "climate v2 requires a resolved runspec",
+            message: "typed climate Parquet requires a resolved runspec",
         });
     }
     if inp.generation_profile == GenerationProfile::FastBatchV0 && inp.qc_filter == QcFilter::Off {
