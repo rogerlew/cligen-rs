@@ -25,6 +25,7 @@ Start from [templates/package.md](templates/package.md).
 | Package | Status |
 |---|---|
 | [20261225-us-2027-notebook-layout](20261225-us-2027-notebook-layout/package.md) | EXECUTED-COMPLETE — Add About and a standalone Guide, explain limitations in context and align notebook margins. |
+| [20261225-a4e-stochastic-qualification](20261225-a4e-stochastic-qualification/package.md) | EXECUTED-COMPLETE — Disclose climate quality for six Tahoe test forcings and measure Blackwood snow sensitivity. A4d HOLD remains. |
 | [20261225-us-2027-handoff](20261225-us-2027-handoff/package.md) | EXECUTED-COMPLETE — Document provisional 2027.b6.7 limits and verify Tahoe climate pairs with WEPP-Forest Harder–Pomeroy. |
 | [20261225-us-2027-promotion-review](20261225-us-2027-promotion-review/package.md) | EXECUTED-COMPLETE — Review 2027.b6.7 for provisional opt-in use and identify outstanding publication conditions. |
 | [20261225-us-2027-full-whiskers](20261225-us-2027-full-whiskers/package.md) | EXECUTED-COMPLETE — Extend agreement whiskers to the full observed reference range. |

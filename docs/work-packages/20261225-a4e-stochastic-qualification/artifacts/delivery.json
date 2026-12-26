@@ -1,0 +1,188 @@
+[
+  {
+    "adapter": null,
+    "arm": "control",
+    "cli": "1838fcc2075e5d469dfb38cde2d7acdff0b24927a7c07654ac14ed85a1fe204a",
+    "consumer": "Forest 1.3.3 reads scalar TD only",
+    "control_text": "1838fcc2075e5d469dfb38cde2d7acdff0b24927a7c07654ac14ed85a1fe204a",
+    "days": 16802,
+    "decks": {
+      "D": "5da715d970f0a6fd05771993db44c242dc6ab3a9aca716c3364fb8531187ae88",
+      "HD": "2bd64a7027b8432f5b069ce507a24b26389750fd47df965406951e132fb121ac",
+      "HS": "7d1e160e7e29388294d66ff8339b322a371178b4e9f52324baf514d834e02fba",
+      "S": "286a41e3afbd467d5bcbcdeabb5372c6c060a194d51c38186da300a9d1d4e466"
+    },
+    "full_precision": "68186cdf08e6fc2089d8bdad2d84a460906b2319297d7e9d75f1f07234b598a9",
+    "index": 136,
+    "method": "1656d0cf9563baa2492d04f58ced8c71b5c6229045145d27cd0363fa0b2e6f22",
+    "parent": "68186cdf08e6fc2089d8bdad2d84a460906b2319297d7e9d75f1f07234b598a9",
+    "parent_profile": "stochastic_parquet_v1",
+    "profile": "stochastic_parquet_v1",
+    "quality": "b5e1ae9300e22a315acaff401aa5fe2d704871cd7146a208e356830c80a0d389",
+    "readme": "7372237a8f72cb8d3f2f58be77cb203f1208ef572ffe27e1732e34ee94e7a06d",
+    "scenario": [
+      3,
+      46,
+      "continuous",
+      17
+    ],
+    "station": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b",
+    "synthetic": true,
+    "trace_to_zero": 0
+  },
+  {
+    "adapter": "a4e_text_v1",
+    "arm": "center",
+    "cli": "2392e1b85dc9bbd9e2af02c6b0d809c204d7614574b8a6361c8309b64a78fab3",
+    "consumer": "Forest 1.3.3 reads scalar TD only",
+    "control_text": "1838fcc2075e5d469dfb38cde2d7acdff0b24927a7c07654ac14ed85a1fe204a",
+    "days": 16802,
+    "decks": {
+      "D": "5da715d970f0a6fd05771993db44c242dc6ab3a9aca716c3364fb8531187ae88",
+      "HD": "2bd64a7027b8432f5b069ce507a24b26389750fd47df965406951e132fb121ac",
+      "HS": "7d1e160e7e29388294d66ff8339b322a371178b4e9f52324baf514d834e02fba",
+      "S": "286a41e3afbd467d5bcbcdeabb5372c6c060a194d51c38186da300a9d1d4e466"
+    },
+    "full_precision": "b3f115975ee4ba92f5c6801dbf0c5faeaaaf10e92cc2fe2878b5c2d1e67ff995",
+    "index": 136,
+    "method": "1656d0cf9563baa2492d04f58ced8c71b5c6229045145d27cd0363fa0b2e6f22",
+    "parent": "68186cdf08e6fc2089d8bdad2d84a460906b2319297d7e9d75f1f07234b598a9",
+    "parent_profile": "stochastic_parquet_v1",
+    "profile": "a4e_center_v1",
+    "quality": "0eab719da0490fe06b4378beb84e813ef98f6c57f9193b0c74c4c2c88d3857e8",
+    "readme": "fe7dd0e429268fbbf0c24908929dfc8bbcf2c8a8481bd1abeb99ac6275e8ab07",
+    "scenario": [
+      3,
+      46,
+      "continuous",
+      17
+    ],
+    "station": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b",
+    "synthetic": true,
+    "trace_to_zero": 0
+  },
+  {
+    "adapter": "a4e_text_v1",
+    "arm": "dew",
+    "cli": "f62a4393bf6ea90118c8c7b33f6973480d124bf56da697a292b38b04162f349a",
+    "consumer": "Forest 1.3.3 reads scalar TD only",
+    "control_text": "1838fcc2075e5d469dfb38cde2d7acdff0b24927a7c07654ac14ed85a1fe204a",
+    "days": 16802,
+    "decks": {
+      "D": "5da715d970f0a6fd05771993db44c242dc6ab3a9aca716c3364fb8531187ae88",
+      "HD": "2bd64a7027b8432f5b069ce507a24b26389750fd47df965406951e132fb121ac",
+      "HS": "7d1e160e7e29388294d66ff8339b322a371178b4e9f52324baf514d834e02fba",
+      "S": "286a41e3afbd467d5bcbcdeabb5372c6c060a194d51c38186da300a9d1d4e466"
+    },
+    "full_precision": "1d5ad688892354ba8c08ed61c6e8caf58786a3124507fe0ddb253c03efa9c3df",
+    "index": 136,
+    "method": "1656d0cf9563baa2492d04f58ced8c71b5c6229045145d27cd0363fa0b2e6f22",
+    "parent": "68186cdf08e6fc2089d8bdad2d84a460906b2319297d7e9d75f1f07234b598a9",
+    "parent_profile": "stochastic_parquet_v1",
+    "profile": "a4e_dew_v1",
+    "quality": "a8b29c1dbc4b10830b99c38952fd92a67ea52716f2c14aaa6d27d8801a1c9681",
+    "readme": "516b6833d3026ea6c40e4b6bf9414da1a6c15518a49340a36c1d4fadacfe6cf9",
+    "scenario": [
+      3,
+      46,
+      "continuous",
+      17
+    ],
+    "station": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b",
+    "synthetic": true,
+    "trace_to_zero": 0
+  },
+  {
+    "adapter": null,
+    "arm": "control",
+    "cli": "31ba3090cc80fec1ebc0fb0305bf71ad11a014745d38baece73d47dd8e68efb6",
+    "consumer": "Forest 1.3.3 reads scalar TD only",
+    "control_text": "31ba3090cc80fec1ebc0fb0305bf71ad11a014745d38baece73d47dd8e68efb6",
+    "days": 16802,
+    "decks": {
+      "D": "5da715d970f0a6fd05771993db44c242dc6ab3a9aca716c3364fb8531187ae88",
+      "HD": "2bd64a7027b8432f5b069ce507a24b26389750fd47df965406951e132fb121ac",
+      "HS": "7d1e160e7e29388294d66ff8339b322a371178b4e9f52324baf514d834e02fba",
+      "S": "286a41e3afbd467d5bcbcdeabb5372c6c060a194d51c38186da300a9d1d4e466"
+    },
+    "full_precision": "4abb9b2d0db37a7a1394400d58fff9eaf38f5e1f13d220c0efe5cdbc3588472e",
+    "index": 137,
+    "method": "1656d0cf9563baa2492d04f58ced8c71b5c6229045145d27cd0363fa0b2e6f22",
+    "parent": "4abb9b2d0db37a7a1394400d58fff9eaf38f5e1f13d220c0efe5cdbc3588472e",
+    "parent_profile": "stochastic_parquet_wepppy_k10_v1",
+    "profile": "stochastic_parquet_wepppy_k10_v1",
+    "quality": "03cbe25b938e0d8ad273267043ba20baef668df7bc6e6d3fc21a38e3a7eda0ea",
+    "readme": "e83bf1fd9f3367248823829e16acb5ddb930acf96ebdcda89e17940d29842163",
+    "scenario": [
+      3,
+      46,
+      "k10",
+      17
+    ],
+    "station": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b",
+    "synthetic": true,
+    "trace_to_zero": 0
+  },
+  {
+    "adapter": "a4e_text_v1",
+    "arm": "center",
+    "cli": "3880e2adb9dc862641dcc28afb19022af1a82fe10c41830b35794fdbbdc89403",
+    "consumer": "Forest 1.3.3 reads scalar TD only",
+    "control_text": "31ba3090cc80fec1ebc0fb0305bf71ad11a014745d38baece73d47dd8e68efb6",
+    "days": 16802,
+    "decks": {
+      "D": "5da715d970f0a6fd05771993db44c242dc6ab3a9aca716c3364fb8531187ae88",
+      "HD": "2bd64a7027b8432f5b069ce507a24b26389750fd47df965406951e132fb121ac",
+      "HS": "7d1e160e7e29388294d66ff8339b322a371178b4e9f52324baf514d834e02fba",
+      "S": "286a41e3afbd467d5bcbcdeabb5372c6c060a194d51c38186da300a9d1d4e466"
+    },
+    "full_precision": "9924e6755cc7dabaf1de5f772ab229e448dce4de49bddee786c22889e23ca459",
+    "index": 137,
+    "method": "1656d0cf9563baa2492d04f58ced8c71b5c6229045145d27cd0363fa0b2e6f22",
+    "parent": "4abb9b2d0db37a7a1394400d58fff9eaf38f5e1f13d220c0efe5cdbc3588472e",
+    "parent_profile": "stochastic_parquet_wepppy_k10_v1",
+    "profile": "a4e_center_v1",
+    "quality": "86cfa2fc087e839135bedcf12319f8e11ff6555474f42a4b1f0bf4667d682a99",
+    "readme": "16f4c60de26ea819445702f2f23336be6fda788d095df9bfa6a3362f535e8f50",
+    "scenario": [
+      3,
+      46,
+      "k10",
+      17
+    ],
+    "station": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b",
+    "synthetic": true,
+    "trace_to_zero": 0
+  },
+  {
+    "adapter": "a4e_text_v1",
+    "arm": "dew",
+    "cli": "e0205503a6063f5dd12db15b51616279f8fd957a3ab72b256c70e72080e2d0b0",
+    "consumer": "Forest 1.3.3 reads scalar TD only",
+    "control_text": "31ba3090cc80fec1ebc0fb0305bf71ad11a014745d38baece73d47dd8e68efb6",
+    "days": 16802,
+    "decks": {
+      "D": "5da715d970f0a6fd05771993db44c242dc6ab3a9aca716c3364fb8531187ae88",
+      "HD": "2bd64a7027b8432f5b069ce507a24b26389750fd47df965406951e132fb121ac",
+      "HS": "7d1e160e7e29388294d66ff8339b322a371178b4e9f52324baf514d834e02fba",
+      "S": "286a41e3afbd467d5bcbcdeabb5372c6c060a194d51c38186da300a9d1d4e466"
+    },
+    "full_precision": "b41a7f74c6063dd8c6a982845e6fed55c7ceda1b759a79743a7334076d4a0dd4",
+    "index": 137,
+    "method": "1656d0cf9563baa2492d04f58ced8c71b5c6229045145d27cd0363fa0b2e6f22",
+    "parent": "4abb9b2d0db37a7a1394400d58fff9eaf38f5e1f13d220c0efe5cdbc3588472e",
+    "parent_profile": "stochastic_parquet_wepppy_k10_v1",
+    "profile": "a4e_dew_v1",
+    "quality": "77681e975c15f57bf72a35ba59bb0c14a4a7d88c94a5ecff264c25555b29ae16",
+    "readme": "1cbd843f5e7d0ba47bb180675c4cbcdf6e0f5a0b0dcf5f7c34493c47415f13ca",
+    "scenario": [
+      3,
+      46,
+      "k10",
+      17
+    ],
+    "station": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b",
+    "synthetic": true,
+    "trace_to_zero": 0
+  }
+]

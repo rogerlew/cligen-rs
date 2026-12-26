@@ -1,0 +1,334 @@
+{
+  "calendar": {
+    "adjacent_daymet_pairs": 10941,
+    "axis": "proleptic_gregorian",
+    "daymet_official_365_v1": 10950,
+    "eligibility": "Every expected source date valid within each field-month or year before intersection. No pairs across gaps.",
+    "end_exclusive": "2026-01-01",
+    "gaps": [
+      "1996-12-31",
+      "2000-12-31",
+      "2004-12-31",
+      "2008-12-31",
+      "2012-12-31",
+      "2016-12-31",
+      "2020-12-31",
+      "2024-12-31"
+    ],
+    "native_label_identity_v1": 10958,
+    "start": "1996-01-01"
+  },
+  "files": {
+    "1996-0": "d316ec9e9b475f3a2944bf826cdc87bc2504862e2ade43ec9216449bf327a867",
+    "1996-1000": "c617e43bae4c24cc59d987907ae5c9d394c6a6aa0ae0b88500d3fd324be19353",
+    "1996-2000": "aeefbff1722140925bb68d831edf4ba6cb1b096673690ef8055217edda5fb009",
+    "1997-0": "0754e6ebe80d1c4150e695bbd34e7103eec6df77d59670eebf23f73bd00ae142",
+    "1997-1000": "cf1dbb561e744c7706825ce9f1cea3ab756295cf8d4f0a36ca11439874329623",
+    "1997-2000": "a89a30cdeea951e8af9bba82860d080bc4bd2c73c540302d4372936b30161866",
+    "1998-0": "45a8bf0f2feeace6c351f30057631d447d0795c5d5ad11b8f8c9c5a669a3dbcc",
+    "1998-1000": "8bc15b2d4ff14828b9cefda220677e1240a800ec38d36c35905b0207e17ac582",
+    "1998-2000": "501f42e00c8478ae117006454aebbc495d0e0a8f0be4c8c1d3b95a1cc8fc4354",
+    "1999-0": "e0af81bf6a05569eebfe1cada8fb36f50688e4602a2d48604df9cdc51467c623",
+    "1999-1000": "f626174825eda3e27acb7cebc76366ea92a859b92bd8c677034d78fb586edc6b",
+    "1999-2000": "bb27785262546925e725205c18251c8b982efa58634d0344d9ab46325c837556",
+    "2000-0": "eb97187f4066394d07b96b1b340d36264c9675daecc188413ccb1906203700d6",
+    "2000-1000": "d79d0e270734d07b5755a2a27c51191c49130fb761a4ead47bb83788aab9e815",
+    "2000-2000": "4f9b857d18d55e75d69eafd1958ee3db19836ce02d2ae0907410fe5e94c0aa78",
+    "2001-0": "733bfd53e635bcaa94d1f8d4c4e78e7b421283281a54948818e7cf9ece416436",
+    "2001-1000": "321552afa918867e28c33e0f90541bd6905012abdf58dddf6c95448c51df98aa",
+    "2001-2000": "3350fbca1fc736c17cfd6280e493b7e420b94e6261879f73409bef94e8f5d8d9",
+    "2002-0": "08a1b46b7b18e2c3f743e32260c966e6d3bf4effd722892fd1942e09c02e31aa",
+    "2002-1000": "f693dee0d1f565887107c4a0a5acde454ef6d09e675dc019b2508aab6fff71ef",
+    "2002-2000": "c21a6bba8cf0cd6b5725d2331eb8aabcb04db568890e3cf79fb4c5a3a49ab7b8",
+    "2003-0": "624970324f2adbbbb0a3fa1862cea26fca72b9d3b16afc67c27c5715a7930bed",
+    "2003-1000": "13a7300a27280652c3e5cf7fb57c58400cb79918da9d30706dba114194159743",
+    "2003-2000": "97e9ab8dd1f54238c0da91e635f6f48ccada9f0cd366bb167ef163732a7996a8",
+    "2004-0": "8c42b768b99b2a36e2d106c4db0c50c181d50bddf0dc624de96342984f9b70e3",
+    "2004-1000": "c628c2853d346436998fb8815a8841e9d1d2d95ecc7f74a68b9bcbf80972619e",
+    "2004-2000": "3dab2c4141771ccf9a2c827adfa787f31b4127eaa4d7f4d20936fc9621098550",
+    "2005-0": "101e778a9252b78bcbc379c2b16eb22a2eb05338552865c9d964cb12eabd8dc9",
+    "2005-1000": "b14f1080801bb0c76fef3426810ad4950469423ff5550ca2fa96c275fd851039",
+    "2005-2000": "726d4f7c71b3a86c8dd24409b134422e85a5b7d648672f519433c7a270166842",
+    "2006-0": "8fdbe6b787a02c0b32fadeafad6f6ec2e8c4feb1e1bef34808d5d6e93af8bfc5",
+    "2006-1000": "f510637fcfab7f9df590782c1af33d560ae433b31760a6aa5f0d841647641d2b",
+    "2006-2000": "2b1f44c3141c52a42503395a3c7841c276aa72d99d76aa11039e1880b5bef2c7",
+    "2007-0": "4218b9a1b07a4ca53d3c8133833aaaf41a33288027bbe9578516fc4cbbcad408",
+    "2007-1000": "a73a0451ec6ebd890508909f7349fbb9ac55166635ba726373eb221c159c20e7",
+    "2007-2000": "2ba046dd09dae680474a424c716fd58d2372b26a407903afa6c24e9dc3ce984c",
+    "2008-0": "4caa32ee707a337477884cf8e547d61e00d98823b3f89e74b013c81eb8ef1fdc",
+    "2008-1000": "88fdf5461039721de11b9e37446abe0094fd23cf669814f60415b1c0eb8cf713",
+    "2008-2000": "c4bb1f65ce20801a8a5c395d06d005cb56209141db933db38b5f386e83d67268",
+    "2009-0": "1dcf147ee8f04de5ef43ae99b6c74bdf014eb11fb376fc697de812e07ff5bcbc",
+    "2009-1000": "af0b153bb9686958ae4aa3ce20e58065c4418a9aed2b5b9414458a17e4c376b1",
+    "2009-2000": "516422c932cf3ddf6d0e65bc8ef058bae174cfcfd77af55f9e07c82333cbaa79",
+    "2010-0": "77e0feabb50aedc4af5eef3a6f6e09d4b183f3f51133c36358cb9db5ab9d00ac",
+    "2010-1000": "8772ca0f2fd1bd5db95fefa50c5fff17fca3ce22ee66aab971cecb584cdd839a",
+    "2010-2000": "e3be9bfaa6d646b95b555f318f31f349db334ba91d48c4433a81fbf22cfa0df9",
+    "2011-0": "7a21c3ad6c53b4aa0bc738bff805f71405df005a628020a52742eba28faa5fe9",
+    "2011-1000": "3b5df73a1303ca0759463557a37b50b89f13af4b87d0a0a316e98e94119dc5b9",
+    "2011-2000": "cefeb3bab843c817d3ea744bc23a5a34c7d3bdd54049d249f0136f0d723a6dff",
+    "2012-0": "e7372e53499e3b7d57c901491945db9f7fb12a4b2d7f47be99bef9cfcff1073c",
+    "2012-1000": "2687df8c86f0c92e0d6b26d95394d6e8e70f68c3341f5f7a54e531e26e2241a4",
+    "2012-2000": "d8ba2eb74a20f479b8156a8790bd8374497e730b123fde3420e9b9be91996f09",
+    "2013-0": "5d318b6c85b86485f9035e020289aa2dcf87f102b7d833dacfb9c9e334dc348d",
+    "2013-1000": "fc101ab256eee34c301c419860d5296b8a1f2e872e3a0051381498cac34e7215",
+    "2013-2000": "79a379a432eb4734114ac0e7fe98a7d6eca280a937a7131b84548eedf3614170",
+    "2014-0": "f3bebd777bcc11302f02b8c9d8b1d32c137c4ec335243490d0af945143dbe53b",
+    "2014-1000": "cc12038d807adf7489452995d7eb6487e5fe5aac32e3fcba4f16f3034bb0c7e1",
+    "2014-2000": "a9148646a2a19934743e42a344ea607306e3ab2a56f5967d69b29bf7dff7df27",
+    "2015-0": "7064aea332682c6c2b6c6f415c91f6c1ef74da4c2f72c6f3febc3ace6306edf2",
+    "2015-1000": "f6b9875d962b3cdec70ca606f753a9a3b3a039f19fb82f46ebbf6fc505a1efd6",
+    "2015-2000": "26c78573fa54d48181d13cd1bf496d2f157820a030cf8a26712bc86a5ad5a41f",
+    "2016-0": "e5d27760d0b401649b570535db6a2cf45a093f333aa16cb05e52c6f3c8a8afd9",
+    "2016-1000": "3422b53bb0c5158ed46d00fec06b2c234b2f1c2c0850b63e0f8330c1aa5d2603",
+    "2016-2000": "72e7849ebcf3c39fc4b8837dad6d37e58aab1a8498e06faf9842a49d5d95ed54",
+    "2017-0": "e0939271a6c91ca07b28f3fb126c6152efaf233afd232d5780e577e420c73df7",
+    "2017-1000": "f7f922b576db2e02b3d8f3ebf749a6120524a20842281ae3e67971398d998649",
+    "2017-2000": "108d0c3f85c093191345aa4f88e57da64d9be826839bb723abba4b0c27c9791b",
+    "2018-0": "9d23a6fd79c5dc4861a853c2a9cc39e4b074f519ca89694f5581675ba4f95972",
+    "2018-1000": "53ddbcc5a1354963f0d896a90ce873e44aef41a91f5dc612451a6f4d130042b2",
+    "2018-2000": "907b6599c8a60c387d01af07d3446a09f7d5dda537e07623223f0b0d68b84aed",
+    "2019-0": "33f04ecc95e95420a3874958d6f2e875fc8fb695a0b0b7c5b7421e6a53459299",
+    "2019-1000": "032b216f8505a871f92a3b0db48945336143359c3881ce322071311f43eee76d",
+    "2019-2000": "b50008c41d66299ee00af3f03accad4aa7132fed71494d85253680bb0c80a813",
+    "2020-0": "ea5f0059d8bd7a5c01233a933c39621cf53d95db018a01535de8f6a77e97dc40",
+    "2020-1000": "de4320ec11fb0026dcdd533f0f5aa1f64592bef9131000b085f1c009545a234e",
+    "2020-2000": "69466769fa742604e6fe6e49b4772d28661d3a44c21737af4f3d5e314635fbd3",
+    "2021-0": "e3efd329077c0f8bddd80d3f2d2ad9c4e258143a6ee8a4344d66c0f7fd27a92c",
+    "2021-1000": "7090987ddd9b7d62c05ec0f0e6896a507ba0a2d9751b0fa3d942ba185840100a",
+    "2021-2000": "42e8fce9a99167a4acf1ba89535993dd852fa5fd840bb883a3f4c717f9e4ef15",
+    "2022-0": "edfc98f0c78c13866359b6c193922cfb8dbc3d319984d90c5d6200c804a2e20d",
+    "2022-1000": "f3a030086e9f0a2eac0718589310361b8af20b6406ae6fce604bcf5934243c16",
+    "2022-2000": "e494c80054a83651f0538ef18dae8817622cedb9a50f80be3bee0423fa71fbf8",
+    "2023-0": "0a231278396d6ab9ab530a0c6ed2bba08a1b13a4e58ea4259f65f7c61abdb1a8",
+    "2023-1000": "b62eb40c25aaf1dfd978776850a4b57c01d676ecc9af8d8085b95fbba90400a3",
+    "2023-2000": "f6754d9cb993aece9a4de1988e4ad5caf4504b1011ecf953e4e732f5db4606f8",
+    "2024-0": "2de74169aa189b35f39a651a4b60167874b5389bfc63053f57f2e1ff40525cbc",
+    "2024-1000": "74caf0459989829f64951dca53ce408ef87032786ee9725f1e54dcbeea85158c",
+    "2024-2000": "538268345689d4930d5fb7f735dc40325f04206ee07f1deec17a33c54426d531",
+    "2025-0": "073bf603a0cc30be4623dc9a9329d9da14fcc8252f82063a1224fb37e3762bc0",
+    "2025-1000": "c7021b9452db5080633f6917d6b8ff4c3f7e5f22260ed59f17bbcaf0c6729dbc",
+    "2025-2000": "47b38ed05fa9b3910e7aa6de23d3e86c7c4885fe90005845f5cc2f7c4338af0e"
+  },
+  "sites": [
+    {
+      "document": "df8c0c141e263f66f877f19cf2f5c9d127c3165187104c0fb75f27b1f997f40f",
+      "grid": {
+        "cell": "r596c1048",
+        "distance_km": "0.45403563541958486",
+        "elevation_m": "1179",
+        "lat": "44.966666666865",
+        "lon": "-116.28333333368302",
+        "par": "id106388.par",
+        "reported_minus_product_m": "-2.47199999999998",
+        "sha256": "",
+        "source": "prism",
+        "status": "sampled"
+      },
+      "grids": {
+        "daymet": "tile12092/r4603c3343",
+        "gridmet": "r106c204",
+        "prism": "r596c1048"
+      },
+      "joint": 10954,
+      "legacy": "63d7d5185480279d7160d1b7301c54cc2ab2396e6aac8218a5c28c89bd9f7b65",
+      "location": {
+        "elevation": 3860,
+        "latitude": 44.97,
+        "longitude": -116.28,
+        "record_years": 40
+      },
+      "months": 356,
+      "months_lt30": [],
+      "normalized": "cfaa62447398910e21888a0b3e6cd38ec5f5717aa3487efde13c723ffd47fd21",
+      "observed": [
+        10958,
+        10958,
+        10958,
+        10958,
+        10958,
+        10958,
+        10958
+      ],
+      "pairs": 10949,
+      "par": "8581a4c4d98a07ec7fda3efad3525e8403f7fe952759a9f2577f58c21371acb5",
+      "rejected": {
+        "2007-11-17": "vpd",
+        "2007-12-29": "vpd",
+        "2008-12-28": "vpd",
+        "2009-02-02": "vpd"
+      },
+      "role": "quarantine",
+      "years": 27
+    },
+    {
+      "document": "3ab298a858532daa639727faa8b2631fe9a25fde466e768219bb4cb2ab67cc60",
+      "grid": {
+        "cell": "r1884c834",
+        "distance_km": "0.48092476378275123",
+        "elevation_m": "1530",
+        "lat": "34.233333333961006",
+        "lon": "-118.06666666694501",
+        "par": "ca046006.par",
+        "reported_minus_product_m": "210.40800000000013",
+        "sha256": "",
+        "source": "prism",
+        "status": "sampled"
+      },
+      "grids": {
+        "daymet": "tile11191/r5690c2966",
+        "gridmet": "r364c161",
+        "prism": "r1884c834"
+      },
+      "joint": 10948,
+      "legacy": "ca38c64beae76a87aab3a3b2c66c1ecc165a34c6a79b76b3d20b45180b255351",
+      "location": {
+        "elevation": 5710,
+        "latitude": 34.23,
+        "longitude": -118.07,
+        "record_years": 40
+      },
+      "months": 352,
+      "months_lt30": [
+        [
+          "tmax",
+          1,
+          29
+        ],
+        [
+          "tmin",
+          1,
+          29
+        ],
+        [
+          "sdmax",
+          1,
+          29
+        ],
+        [
+          "sdmin",
+          1,
+          29
+        ]
+      ],
+      "normalized": "33bfe4b785955bd9cbd8d626e4153ab0dbd3076d95438c13ffcef849d565e8ec",
+      "observed": [
+        10958,
+        10958,
+        10958,
+        10958,
+        10958,
+        10958,
+        10958
+      ],
+      "pairs": 10938,
+      "par": "25098892dbfd2d942cd080ac88ead692ad0cda411a43cf88ff620d5b66982c59",
+      "rejected": {
+        "2006-02-19": "vpd",
+        "2006-11-28": "vpd",
+        "2006-12-17": "vpd",
+        "2006-12-18": "vpd",
+        "2007-12-08": "vpd",
+        "2007-12-19": "vpd",
+        "2008-01-07": "vpd",
+        "2008-02-23": "vpd",
+        "2008-12-16": "vpd",
+        "2009-12-13": "vpd"
+      },
+      "role": "fit",
+      "years": 26
+    },
+    {
+      "document": "04581446a7d358f4ce896a9ecf083d3e5b4d4070b215c208d4be8e92e0c662cd",
+      "grid": {
+        "cell": "r1212c1394",
+        "distance_km": "0.37065031233176565",
+        "elevation_m": "1352",
+        "lat": "39.833333333737",
+        "lon": "-113.40000000046501",
+        "par": "ut422852.par",
+        "reported_minus_product_m": "-26.11999999999989",
+        "sha256": "",
+        "source": "prism",
+        "status": "sampled"
+      },
+      "grids": {
+        "daymet": "tile11554/r5179c3469",
+        "gridmet": "r230c273",
+        "prism": "r1212c1394"
+      },
+      "joint": 10958,
+      "legacy": "2698ca16f3a765d82c8c04e96e1926d857d208617ede2247c6752e2f4ca1f198",
+      "location": {
+        "elevation": 4350,
+        "latitude": 39.83,
+        "longitude": -113.4,
+        "record_years": 40
+      },
+      "months": 360,
+      "months_lt30": [],
+      "normalized": "40b71ec3fe03b19665468b0ad73d98dbeacd4a6ca9cd77c668c98d6f8536324f",
+      "observed": [
+        10958,
+        10958,
+        10958,
+        10958,
+        10958,
+        10958,
+        10958
+      ],
+      "pairs": 10957,
+      "par": "562efc2752bd37aaee20c3f34fcc0acc3ac0703b5ed9e0bea3da2f92f625644e",
+      "rejected": {},
+      "role": "buffer",
+      "years": 30
+    },
+    {
+      "document": "20060a8b5b796750b0f243e4658936ad2454964eeb757ae8ec4244b6ace72e7d",
+      "grid": {
+        "cell": "r1292c584",
+        "distance_km": "0.3706502195938836",
+        "elevation_m": "1939",
+        "lat": "39.166666667097005",
+        "lon": "-120.150000000195",
+        "par": "ca048758.par",
+        "reported_minus_product_m": "-40.096000000000004",
+        "sha256": "",
+        "source": "prism",
+        "status": "sampled"
+      },
+      "grids": {
+        "daymet": "tile11550/r5137c2912",
+        "gridmet": "r246c111",
+        "prism": "r1292c584"
+      },
+      "joint": 10957,
+      "legacy": "3c6c31cb583ba1581fd51ba1126902dfeeb2595de1c535491d78aebe860b986d",
+      "location": {
+        "elevation": 6230,
+        "latitude": 39.17,
+        "longitude": -120.15,
+        "record_years": 40
+      },
+      "months": 359,
+      "months_lt30": [],
+      "normalized": "4fbb278a431e3b87ada1e25e66be7e0205268c7a5da29ba54d31f1ddbd56de8b",
+      "observed": [
+        10958,
+        10958,
+        10958,
+        10958,
+        10958,
+        10958,
+        10958
+      ],
+      "pairs": 10955,
+      "par": "6b2c631964b1b4a86fbfc804f19a97ff9d3147cd246880b1b28b8365bb1d7d0b",
+      "rejected": {
+        "2008-12-26": "vpd"
+      },
+      "role": "quarantine",
+      "years": 29
+    }
+  ]
+}

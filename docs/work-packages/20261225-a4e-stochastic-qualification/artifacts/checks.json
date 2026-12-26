@@ -1,0 +1,23 @@
+{
+  "additional.json": "7bb70f30ed10b626d07422a4285fc560a49117be513d09d3eaf0c5c8a37bbab8",
+  "balance/groups.json": "e21cf47936dd30fffe7144c699ee3938b325b0134f4549884571785b71fb2028",
+  "balance/manifest.json": "d25f4ae37d44521742a06e7f81ad4daf5931767cfd10f4c923555488948d1498",
+  "balance/scores.json": "34facf173f3b1ba1ac262faf7ed823b8e94d94a40d05e77f95c3a261d579f1ba",
+  "cases.json": "126851ac4be7162a4f873c4913605d170d84126a42dcb454b0ae0502003a1a52",
+  "center/groups.json": "f20f2698be79cf093ac47de583e183a424f3f5ea54da28a9c9f921e7fad16ac2",
+  "center/manifest.json": "1cb4104813138917686d8607093869abe77ec058c31ad980ec35c71eb1f17d6f",
+  "center/scores.json": "8cec1c1d54f4088007be46e50b9513be8421967530bd54dda47d3d51edd3fee4",
+  "dew/manifest.json": "1270ce94dea331e14240cb6124518851d9e9fa8ab48e3d056a7da0cf89ddf1ee",
+  "forest/snow.json": "7c7e1d33840d6e7daebddaf2e41d264fc3bfeee887fea7fd0e4dd3059677d083",
+  "kmws.json": "7c40d12c7dc2c73e208b71f96bc498699881053e983ddc2bc379a1e930d4375e",
+  "parents/manifest.json": "b52c6fc9333d60de77687a0893e5724cad3eba8bb13a386d57808882a521fcff",
+  "parents/wind.json": "4b49d912d15bc0315ba1f1170b1d75fa0733a74553d02caa806c57bb65f50d51",
+  "refit/groups.json": "14ad06f9883c5171dc59d70e63b0267501edaa63b5fa34ca563356b1ac50cded",
+  "refit/manifest.json": "89d5803c451f8dad1b02fa6614f5f0c2acb6564988e8154649f565fb3bafc57e",
+  "refit/scores.json": "7dd723c12cd846ae178406051c999058cd91a7e07d361a140c913b47a756a2a0",
+  "rescore-groups.json": "8bd8e438f33cc0bd79d27836c02fa4c0379bc4bfc374cc98f58a992ce95e5bc2",
+  "rescore.json": "c004de954c3ed23eec49853e05c4bd2e53fa0241dce4bf7eddcd22396a55aa7b",
+  "station/groups.json": "b309ddb1b3b8464db836d2aab2c0a2e4546c3e43857c58b07a6bfb684106bccd",
+  "station/manifest.json": "9e1195249a61bd49793d9cbab9601efac840fb73ee0bdb417ac36cd888b26d82",
+  "station/scores.json": "fb02931eb22f0ef13d323cce52acabff15c3c5179324f9dc7788c86241d22514"
+}

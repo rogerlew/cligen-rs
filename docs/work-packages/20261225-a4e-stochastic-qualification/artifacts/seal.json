@@ -1,0 +1,38 @@
+[
+  {
+    "logical": "549c4a0277daaaa03def4661116971fda06210e703e275cdf58e0df8c3581416",
+    "max_error": 4.547473508864641e-13,
+    "metadata": "9225896ebd74068d20258132d570ae290aff505c69d9058da843c22d3835297c",
+    "min_days": 76,
+    "min_lags": 76,
+    "parquet": "be21e39f5721991a0761256fbc325c155a20bfb03bf8735b379bc9af809b1555",
+    "solar": "ed0f515c68efcb894c910afa49834290dcc51e1919440e4b271e421c949f1bdd"
+  },
+  {
+    "logical": "f5e178d6f94912b0bf5db905136755a31468e831644ad3e26ad64da455561514",
+    "max_error": 4.547473508864641e-13,
+    "metadata": "603d0712a5b3f746e8e5439c64ae96cfe1da730c63796ab7e1dbdc2892abbc4a",
+    "min_days": 9,
+    "min_lags": 9,
+    "parquet": "2c27ac73bb7cd1129ffca22f9e3a6f3529a53728e9f408e626aab9703365377a",
+    "solar": "92410e2289189f5d17d7cf6234bf682c907f8594f303730ae55284b303c3b185"
+  },
+  {
+    "logical": "775cbbbe93460d62ec09c3402b0e56b527d2387017e1369aa98d45d815057f6e",
+    "max_error": 4.547473508864641e-13,
+    "metadata": "db2922f8ceba000b5eccf35c52380c9a240723715301ccc3e99e8df4006bebbc",
+    "min_days": 88,
+    "min_lags": 88,
+    "parquet": "2f0b58b50e1777c34644d27930308dd812bdf75f6b567d69831acdddacee0293",
+    "solar": "f1ca5db0a9b287a7bdbad9081e9e87a3bc2803c9421e6c63778e86a9ca3e35de"
+  },
+  {
+    "logical": "3673ae36fa9f3dbed14d1a71ca2f2b4e29f628cfc08de067857442ef2e41df04",
+    "max_error": 2.2737367544323206e-13,
+    "metadata": "6b1fb1481f763908c46366ee09496a543572eedf973d226a69edb063c8cbda01",
+    "min_days": 61,
+    "min_lags": 61,
+    "parquet": "28147c08244154997337d62c9e390c080ffac8c8db87b833337b117ce7b800b7",
+    "solar": "006dffae9f8a0b7a17442862a920c2a0be0d42936f69aa705b4426fa43d19afe"
+  }
+]
