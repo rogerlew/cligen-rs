@@ -5,6 +5,9 @@
 //! already-open bytes to the faithful `RunInputs` seam.
 
 mod climate;
+use crate::observed_parquet::hourly;
+#[cfg(test)]
+mod hourly_tests;
 mod publication;
 mod stochastic;
 pub use climate::*;
@@ -265,6 +268,13 @@ impl<'de> Deserialize<'de> for ObservedSpec {
                     "expected a named role and column string or mapping",
                 ));
             }
+            if let Some(h) = value.get("hourly") {
+                if !h.is_mapping() || !h["air_temperature"].is_mapping() {
+                    return Err(serde::de::Error::custom(
+                        "expected named hourly and air_temperature mappings",
+                    ));
+                }
+            }
             let mapping = serde_yaml::from_value(value).map_err(serde::de::Error::custom)?;
             Ok(Self {
                 prn: None,
@@ -424,6 +434,7 @@ pub struct PreparedRun {
     effective_runspec: EffectiveRunspecV1,
     observed_input: Option<ObservedInputV1>,
     observed: Input,
+    hourly: Option<hourly::Series>,
     input_paths: Vec<PathBuf>,
     resolved_profile: GenerationProfile,
     resolved_output_path: PathBuf,
@@ -465,7 +476,7 @@ impl PreparedRun {
     }
 
     fn require_legacy(&self) -> Result<(), RunspecError> {
-        if self.resolved_profile.requires_v2() {
+        if self.resolved_profile.requires_climate_parquet() {
             return Err(invalid(
                 "generation_profile",
                 "selected profile requires climate v2",
@@ -475,6 +486,17 @@ impl PreparedRun {
     }
     fn generate_output(&self) -> Result<GeneratedRun, RunspecError> {
         self.validate_prepared_snapshot()?;
+        if let Some(h) = &self.hourly {
+            return Err(invalid(
+                "generation_profile",
+                &format!(
+                    "hourly publication unavailable for {} ({} days, {})",
+                    h.mapping.parquet,
+                    h.air.len(),
+                    h.input_sha256
+                ),
+            ));
+        }
         run_to_cli_resolved(&ResolvedRunInputs {
             iopt: self.iopt,
             interp: self.interpolation,
@@ -500,7 +522,7 @@ impl PreparedRun {
     /// quality report. `output.overwrite` governs both declared climate
     /// destinations; derived companions are rewritten to match the text.
     pub fn generate_and_write(&self) -> Result<(), RunspecError> {
-        if self.resolved_profile.requires_v2() {
+        if self.resolved_profile.requires_climate_parquet() {
             return self.publish_v2();
         }
         self.validate_prepared_snapshot()?;
@@ -937,6 +959,7 @@ fn ensure_snapshot(condition: bool, field_path: &str, message: &str) -> Result<(
 fn provenance_profile(profile: GenerationProfile) -> GenerationProfileV1 {
     match profile {
         GenerationProfile::StochasticParquetV1
+        | GenerationProfile::ObservedHourlyParquetV1
         | GenerationProfile::ObservedParquetV1
         | GenerationProfile::Faithful5323 => GenerationProfileV1::Faithful5323,
         GenerationProfile::StochasticParquetWepppyK10V1
@@ -957,7 +980,8 @@ fn provenance_rng(profile: GenerationProfile) -> RngSchemeV1 {
 fn provenance_qc(profile: GenerationProfile, qc: QcFilter) -> Option<QcPolicyV1> {
     match profile {
         GenerationProfile::FastBatchV0 => None,
-        GenerationProfile::ObservedParquetV1
+        GenerationProfile::ObservedHourlyParquetV1
+        | GenerationProfile::ObservedParquetV1
         | GenerationProfile::StochasticParquetV1
         | GenerationProfile::StochasticParquetWepppyK10V1
         | GenerationProfile::Faithful5323
@@ -1069,6 +1093,12 @@ impl RunspecDocument {
         self.validate_selection().map(|_| ())
     }
     fn validate_selection(&self) -> Result<Option<Selection>, RunspecError> {
+        if !cfg!(test) && self.generation_profile == GenerationProfile::ObservedHourlyParquetV1 {
+            return Err(invalid(
+                "generation_profile",
+                "hourly publication unavailable",
+            ));
+        }
         self.validate_required_fields()?;
         self.validate_scalar_domains()?;
         if self.generation_profile.is_mapped() && self.mode != Some(RunMode::Observed) {
@@ -1078,7 +1108,7 @@ impl RunspecDocument {
         {
             return Err(invalid("generation_profile", "requires continuous mode"));
         }
-        if self.generation_profile.requires_v2() {
+        if self.generation_profile.requires_climate_parquet() {
             required_text(self.output_ref()?.parquet.as_deref(), "output.parquet")?;
         }
         if self.generation_profile == GenerationProfile::WepppyK10V1
@@ -1120,7 +1150,7 @@ impl RunspecDocument {
             ));
         }
         let station = read_station(base_dir, station_selection)?;
-        if self.generation_profile.requires_v2() {
+        if self.generation_profile.requires_climate_parquet() {
             let donor = &station.model;
             if donor.years < 0
                 || !matches!(donor.igcode, 0 | 1)
@@ -1135,6 +1165,7 @@ impl RunspecDocument {
             }
         }
         let observed = self.read_observed_input(base_dir, mode, selection)?;
+        let mut hourly = None;
         let mut input_paths = vec![resolve_path(base_dir, station_selection.lexical)];
         let mut fields =
             self.resolve_mode_fields(mode, observed.as_ref().map(|value| value.initial_year))?;
@@ -1155,6 +1186,22 @@ impl RunspecDocument {
                 return Err(invalid("simulation", "must match complete Parquet years"));
             }
             fields.years = Some(series.years);
+            if let Some(mapping) = self
+                .observed
+                .as_ref()
+                .and_then(|o| o.mapping.as_ref())
+                .and_then(|m| m.hourly.as_ref())
+            {
+                let path = resolve_path(base_dir, &mapping.parquet);
+                input_paths.push(path.clone());
+                hourly = Some(mapping.read(&path, &series.days).map_err(|message| {
+                    RunspecError::Input {
+                        field_path: "observed.hourly.parquet".into(),
+                        path,
+                        message,
+                    }
+                })?);
+            }
         }
         let burn = self.burn_value()?;
         let command_echo = output.command_echo.clone().unwrap_or_else(|| {
@@ -1244,6 +1291,7 @@ impl RunspecDocument {
             effective_runspec,
             observed_input,
             observed: observed.map_or(Input::Prn(None), |value| value.input),
+            hourly,
             input_paths,
             resolved_profile: generation_profile,
             resolved_output_path: output_path,
@@ -1297,7 +1345,7 @@ impl RunspecDocument {
                 "is not accepted with generation_profile fast_batch_v0 (pre-knob profile, always unconditioned)",
             ));
         }
-        if self.burn_value()? > 99999 && self.generation_profile.requires_v2() {
+        if self.burn_value()? > 99999 && self.generation_profile.requires_climate_parquet() {
             return Err(invalid("rng.burn", "overflows climate v2 I5 header"));
         }
         if let Some(storm) = &self.single_storm {
@@ -1342,7 +1390,19 @@ impl RunspecDocument {
     fn validate_observed_blocks(&self) -> Result<(), RunspecError> {
         let observed = self.observed.as_ref().ok_or_else(|| missing("observed"))?;
         match (&observed.mapping, self.generation_profile.is_mapped()) {
-            (Some(_), true) if observed.prn.is_none() => {}
+            (Some(m), true) if observed.prn.is_none() => {
+                if m.hourly.is_some()
+                    != (self.generation_profile == GenerationProfile::ObservedHourlyParquetV1)
+                {
+                    return Err(invalid(
+                        "observed.hourly",
+                        "requires exactly the hourly profile and mapping",
+                    ));
+                }
+                if let Some(h) = &m.hourly {
+                    h.validate().map_err(|e| invalid("observed.hourly", &e))?;
+                }
+            }
             (_, true) | (Some(_), _) => {
                 return Err(invalid(
                     "observed",

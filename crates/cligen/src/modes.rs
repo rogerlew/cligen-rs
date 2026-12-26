@@ -543,7 +543,7 @@ pub fn run_to_cli(inp: &RunInputs<'_>) -> Result<RunOutput, RunError> {
             message: "wepppy_k10_v1 requires continuous or observed PRN input",
         });
     }
-    if inp.generation_profile.requires_v2() {
+    if inp.generation_profile.requires_climate_parquet() {
         return Err(RunError::InvalidInput {
             field: "generation_profile",
             message: "climate v2 requires a resolved runspec",
@@ -767,7 +767,8 @@ pub(crate) fn run_to_cli_resolved(inp: &ResolvedRunInputs<'_>) -> Result<Generat
 
 fn process_qc_filter(profile: GenerationProfile, qc: QcFilter) -> Option<String> {
     match profile {
-        GenerationProfile::ObservedParquetV1
+        GenerationProfile::ObservedHourlyParquetV1
+        | GenerationProfile::ObservedParquetV1
         | GenerationProfile::StochasticParquetV1
         | GenerationProfile::StochasticParquetWepppyK10V1
         | GenerationProfile::Faithful5323

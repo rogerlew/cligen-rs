@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed daily and hourly Parquet
 
-**Next · [H2 Pair validation](work-packages/20261225-observed-hourly-input/package.md).**
+**Next · [H3 Bounded temperature](work-packages/20261225-observed-hourly-temperature/package.md).**
 Use one campaign worktree on `feat/observed-hourly-parquet` for every
 stage, review and refinement. Maintain the [living execution plan](exec-plans/20261225-observed-hourly.md).
 Keep the station and stochastic tracks below independent.
@@ -28,7 +28,6 @@ artifact to WEPP Forest. Preserve all existing profiles and climate v2.
 
 | Stage | Next deliverable | Required evidence |
 |---|---|---|
-| H2 · Input | Align and validate the two files before generation. | Masks, leap years, clock, units, bad inputs and unchanged A3 behavior. |
 | H3 · Temperature | Rescale and smooth hourly air against daily extrema. Keep CLIGEN storms and daily humidity semantics. | Independent numerical vectors, cooling fronts, midnight joins, flat days and exact bounds. |
 | H4 · Delivery | Write and independently read one standalone climate artifact. | Deterministic replay, daily controls, explicit provenance, negative tests and a portable consumer example. |
 | H5 · Later precipitation study | Assess event timing separately from daily amounts. | Conservation, dry-donor conflicts, duration, peaks and phase overlap against observations. |

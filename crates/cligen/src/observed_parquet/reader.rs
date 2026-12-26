@@ -11,18 +11,33 @@ use parquet::{
 use std::path::Path;
 
 pub(crate) fn read(path: &Path, mut selection: Selection) -> Result<Series, String> {
+    let (builder, hash) = open(path)?;
+    selection.input_sha256 = hash;
+    let projection = projection(
+        &builder,
+        selection.columns.iter().map(|c| c.column.as_str()),
+    )?;
+    read_daily(builder.with_projection(projection), selection)
+}
+
+pub(super) fn open(
+    path: &Path,
+) -> Result<(ParquetRecordBatchReaderBuilder<Bytes>, String), String> {
     if !path.is_file() {
         return Err("expected a regular file".into());
     }
     let bytes = std::fs::read(path).map_err(|e| e.to_string())?;
-    selection.input_sha256 = crate::provenance::sha256_hex(&bytes);
+    let hash = crate::provenance::sha256_hex(&bytes);
     let builder =
         ParquetRecordBatchReaderBuilder::try_new(Bytes::from(bytes)).map_err(|e| e.to_string())?;
-    let projection = projection(&builder, &selection)?;
-    let reader = builder
-        .with_projection(projection)
-        .build()
-        .map_err(|e| e.to_string())?;
+    Ok((builder, hash))
+}
+
+fn read_daily(
+    builder: ParquetRecordBatchReaderBuilder<Bytes>,
+    selection: Selection,
+) -> Result<Series, String> {
+    let reader = builder.build().map_err(|e| e.to_string())?;
     let mut series = Series {
         selection,
         days: Vec::new(),
@@ -48,9 +63,9 @@ pub(crate) fn read(path: &Path, mut selection: Selection) -> Result<Series, Stri
     Ok(series)
 }
 
-fn projection(
+pub(super) fn projection<'a>(
     builder: &ParquetRecordBatchReaderBuilder<Bytes>,
-    selection: &Selection,
+    names: impl IntoIterator<Item = &'a str>,
 ) -> Result<ProjectionMask, String> {
     let schema = builder.schema();
     let climate = crate::parquet_output::CLI_PARQUET_SCHEMA_ID;
@@ -69,20 +84,17 @@ fn projection(
         return Err("CLIGEN climate output cannot supply observed weather".into());
     }
     let mut roots = Vec::new();
-    for binding in &selection.columns {
+    for name in names {
         let mut found = schema
             .fields()
             .iter()
             .enumerate()
-            .filter(|(_, f)| f.name() == &binding.column);
+            .filter(|(_, f)| f.name() == name);
         let Some((i, field)) = found.next() else {
-            return Err(format!(
-                "missing {:?} column {:?}",
-                binding.role, binding.column
-            ));
+            return Err(format!("missing column {name:?}"));
         };
         if found.next().is_some() || field.data_type().is_nested() {
-            return Err(format!("ambiguous or nested {binding:?}"));
+            return Err(format!("ambiguous or nested {name:?}"));
         }
         roots.push(i);
     }
@@ -106,6 +118,25 @@ fn projection(
     Ok(mask)
 }
 
+pub(super) fn timestamp(array: &dyn Array, i: usize, unit: &TimeUnit) -> Option<i64> {
+    let (raw, factor) = match unit {
+        TimeUnit::Second => (array.as_primitive::<TimestampSecondType>().value(i), 1),
+        TimeUnit::Millisecond => (
+            array.as_primitive::<TimestampMillisecondType>().value(i),
+            1000,
+        ),
+        TimeUnit::Microsecond => (
+            array.as_primitive::<TimestampMicrosecondType>().value(i),
+            1_000_000,
+        ),
+        TimeUnit::Nanosecond => (
+            array.as_primitive::<TimestampNanosecondType>().value(i),
+            1_000_000_000,
+        ),
+    };
+    (raw % factor == 0).then_some(raw / factor)
+}
+
 fn date(array: &dyn Array, i: usize) -> Option<NaiveDate> {
     if array.is_null(i) {
         return None;
@@ -117,27 +148,7 @@ fn date(array: &dyn Array, i: usize) -> Option<NaiveDate> {
             let date = NaiveDate::parse_from_str(text, "%Y-%m-%d").ok()?;
             return (date.to_string() == text && text.len() == 10).then_some(date);
         }
-        DataType::Timestamp(unit, None) => {
-            let (raw, factor) = match unit {
-                TimeUnit::Second => (array.as_primitive::<TimestampSecondType>().value(i), 1),
-                TimeUnit::Millisecond => (
-                    array.as_primitive::<TimestampMillisecondType>().value(i),
-                    1000,
-                ),
-                TimeUnit::Microsecond => (
-                    array.as_primitive::<TimestampMicrosecondType>().value(i),
-                    1_000_000,
-                ),
-                TimeUnit::Nanosecond => (
-                    array.as_primitive::<TimestampNanosecondType>().value(i),
-                    1_000_000_000,
-                ),
-            };
-            if raw % factor != 0 {
-                return None;
-            }
-            raw / factor
-        }
+        DataType::Timestamp(unit, None) => timestamp(array, i, unit)?,
         _ => return None,
     };
     if seconds % 86400 != 0 {
@@ -146,7 +157,7 @@ fn date(array: &dyn Array, i: usize) -> Option<NaiveDate> {
     Some(DateTime::from_timestamp(seconds, 0)?.date_naive())
 }
 
-fn number(a: &dyn Array, i: usize) -> Option<f64> {
+pub(super) fn number(a: &dyn Array, i: usize) -> Option<f64> {
     if a.is_null(i) {
         return None;
     }
@@ -167,10 +178,16 @@ fn number(a: &dyn Array, i: usize) -> Option<f64> {
     (value as i128 == integer).then_some(value)
 }
 
-fn convert(x: f64, col: &Column) -> Result<f64, String> {
-    let y = match col.unit.as_str() {
+pub(super) fn celsius(x: f64, unit: &str) -> f64 {
+    match unit {
         "K" => x - 273.15,
         "degF" => (x - 32.) * 5. / 9.,
+        _ => x,
+    }
+}
+fn convert(x: f64, col: &Column) -> Result<f64, String> {
+    let y = match col.unit.as_str() {
+        "K" | "degF" => celsius(x, &col.unit),
         "fraction" | "hPa" => x * 100.,
         "kPa" => x * 1000.,
         "MJ/m2/day" => x * (1_000_000. / 41840.),

@@ -20,7 +20,7 @@ A project must still replay when the original data service changes or disappears
   256 tests passed, 10 were ignored and all 11 focused A3 tests passed.
   Checked 24 new local documentation links. These checks cover setup only.
 - [x] 2026-12-25 19:16 PST · [H1](../work-packages/20261225-observed-hourly-contract/package.md) · Freeze the contract, synthetic examples and independent checks.
-- [ ] H2 · Validate and align mapped daily and hourly inputs offline.
+- [x] 2026-12-25 19:23 PST · [H2](../work-packages/20261225-observed-hourly-input/package.md) · Validate and align mapped daily and hourly inputs offline.
 - [ ] H3 · Reconstruct and verify bounded hourly air temperature.
 - [ ] H4 · Write, read and replay the standalone product and prepare the consumer handoff.
 - [ ] Evaluate later H5 and H6 questions separately after the temperature handoff.
@@ -195,3 +195,5 @@ repository as part of this campaign.
 Revision 1 · 25 December 2026 · Created the campaign plan and H1 handoff.
 
 Revision 2 · 2026-12-25 19:16 PST · Freeze UTC starts, fixed-size Arrow list and independent tridiagonal reference. DuckDB requires explicit length validation.
+
+Revision 3 · 2026-12-25 19:23 PST · H2 resolves the pair in unit tests. Keep publication unavailable until H4.

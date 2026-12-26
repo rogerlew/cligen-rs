@@ -1,5 +1,6 @@
 //! Single-file observed input (SPEC-OBSERVED-PARQUET). No producer registry.
 //! Mapping and source values are resolved before generator initialization.
+pub(crate) mod hourly;
 mod humidity;
 mod reader;
 use crate::provenance::SchemaIdentityV1;
@@ -100,6 +101,7 @@ enum Binding {
 #[serde(deny_unknown_fields)]
 pub struct Mapping {
     pub parquet: String,
+    pub(crate) hourly: Option<hourly::Mapping>,
     source: String,
     calendar: Calendar,
     location: Location,
@@ -132,18 +134,21 @@ pub struct Selection {
     pub generated_wind: bool,
 }
 
+fn validate_file(path: &str, source: &str) -> Result<(), String> {
+    if !path.ends_with(".parquet")
+        || path.contains(['*', '?', '[', ']', '{', '}', '\r', '\n', '\0'])
+    {
+        return Err("expected one literal .parquet file".into());
+    }
+    if source.is_empty() {
+        return Err("empty source".into());
+    }
+    Ok(())
+}
+
 impl Mapping {
     pub(crate) fn resolve(&self, input_sha256: String) -> Result<Selection, String> {
-        if !self.parquet.ends_with(".parquet")
-            || self
-                .parquet
-                .contains(['*', '?', '[', ']', '{', '}', '\r', '\n', '\0'])
-        {
-            return Err("expected one literal .parquet file".into());
-        }
-        if self.source.is_empty() {
-            return Err("empty source".into());
-        }
+        validate_file(&self.parquet, &self.source)?;
         if let Location::Target(g) = self.location {
             g.validate()?;
             if !(i32::MIN as f64..=i32::MAX as f64).contains(&g.elevation_m.round()) {
@@ -267,6 +272,7 @@ impl Selection {
             .collect();
         let mapping = Mapping {
             parquet: self.lexical_path.clone(),
+            hourly: None,
             source: self.source.clone(),
             calendar: self.calendar,
             location: self.location,
