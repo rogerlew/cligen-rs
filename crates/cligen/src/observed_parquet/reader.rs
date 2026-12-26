@@ -15,7 +15,10 @@ pub(crate) fn read(path: &Path, mut selection: Selection) -> Result<Series, Stri
     selection.input_sha256 = hash;
     let projection = projection(
         &builder,
-        selection.columns.iter().map(|c| c.column.as_str()),
+        selection
+            .columns
+            .iter()
+            .map(|c| (c.role, c.column.as_str())),
     )?;
     read_daily(builder.with_projection(projection), selection)
 }
@@ -63,9 +66,9 @@ fn read_daily(
     Ok(series)
 }
 
-pub(super) fn projection<'a>(
+pub(super) fn projection<'a, R: std::fmt::Debug>(
     builder: &ParquetRecordBatchReaderBuilder<Bytes>,
-    names: impl IntoIterator<Item = &'a str>,
+    names: impl IntoIterator<Item = (R, &'a str)>,
 ) -> Result<ProjectionMask, String> {
     let schema = builder.schema();
     let climate = crate::parquet_output::CLI_PARQUET_SCHEMA_ID;
@@ -84,17 +87,17 @@ pub(super) fn projection<'a>(
         return Err("CLIGEN climate output cannot supply observed weather".into());
     }
     let mut roots = Vec::new();
-    for name in names {
+    for (role, name) in names {
         let mut found = schema
             .fields()
             .iter()
             .enumerate()
             .filter(|(_, f)| f.name() == name);
         let Some((i, field)) = found.next() else {
-            return Err(format!("missing column {name:?}"));
+            return Err(format!("missing {role:?} column {name:?}"));
         };
         if found.next().is_some() || field.data_type().is_nested() {
-            return Err(format!("ambiguous or nested {name:?}"));
+            return Err(format!("ambiguous or nested {role:?} column {name:?}"));
         }
         roots.push(i);
     }

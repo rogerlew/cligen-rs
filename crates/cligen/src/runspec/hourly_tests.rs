@@ -33,7 +33,25 @@ fn hourly_mappings_align_across_split_groups_and_years() {
             panic!()
         };
         let h = run.hourly.as_ref().unwrap();
-        assert_eq!(h.air.as_flattened(), vector("normalized.f64le"));
+        let expected = vector("air.f64le");
+        assert_eq!(expected.len(), h.air.len() * 24);
+        let mut error = 0_f64;
+        for (i, (v, w)) in h.air.as_flattened().iter().zip(expected).enumerate() {
+            error = error.max((v - w).abs());
+            assert!((v - w).abs() <= 5e-12, "slot {i}: {v} versus {w}");
+        }
+        eprintln!("{name}: max absolute error {error:e} degC");
+        for ((x, y), day) in vector("normalized.f64le")
+            .chunks_exact(24)
+            .zip(&h.air)
+            .zip(&d.days)
+        {
+            let low = x.iter().copied().reduce(f64::min).unwrap();
+            let high = x.iter().copied().reduce(f64::max).unwrap();
+            assert_eq!(y[x.iter().position(|&v| v == low).unwrap()], day.tmin);
+            assert_eq!(y[x.iter().position(|&v| v == high).unwrap()], day.tmax);
+            assert!(y.iter().all(|v| (day.tmin..=day.tmax).contains(v)));
+        }
         assert_eq!(d.days.len(), 731);
         assert_eq!(d.days.iter().filter(|d| d.observed).count(), 730);
         assert!(!d.days[424].observed);
@@ -139,4 +157,16 @@ fn hourly_rejects_directory_and_output_hardlinks_before_install() {
     }
     assert_eq!(fs::read_dir(&tmp).unwrap().count(), 2);
     fs::remove_dir_all(tmp).unwrap();
+}
+
+#[test]
+fn missing_mapped_names_keep_role_context() {
+    let yaml = example("inp.yaml");
+    for (from, to, role) in [
+        ("tdew_c: dew", "tdew_c: unknown", "TdewC"),
+        ("column: air", "column: unknown", "air_temperature"),
+    ] {
+        let error = resolve(&yaml.replace(from, to)).unwrap_err().to_string();
+        assert!(error.contains(role) && error.contains("unknown"), "{error}");
+    }
 }

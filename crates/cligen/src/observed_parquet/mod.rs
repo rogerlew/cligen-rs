@@ -3,6 +3,7 @@
 pub(crate) mod hourly;
 mod humidity;
 mod reader;
+mod temperature;
 use crate::provenance::SchemaIdentityV1;
 use chrono::NaiveDate;
 pub(crate) use humidity::generated_rh;

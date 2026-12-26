@@ -1,5 +1,5 @@
 //! Resolve UTC interval starts against the validated daily labels, in file order.
-use super::{reader, validate_file, Weather};
+use super::{reader, temperature, validate_file, Weather};
 use arrow_array::Array;
 use arrow_schema::DataType;
 use serde::{Deserialize, Serialize};
@@ -54,7 +54,10 @@ impl Mapping {
         let binding = &self.air_temperature;
         let projection = reader::projection(
             &builder,
-            [self.timestamp_utc.as_str(), binding.column.as_str()],
+            [
+                ("timestamp_utc", self.timestamp_utc.as_str()),
+                ("air_temperature", binding.column.as_str()),
+            ],
         )?;
         let batches = builder
             .with_projection(projection)
@@ -67,7 +70,8 @@ impl Mapping {
             .and_utc()
             .timestamp()
             - i64::from(self.utc_offset_minutes) * 60;
-        let mut air = vec![[0.; 24]; days.len()];
+        let mut donor = [0.; 24];
+        let mut targets = Vec::with_capacity(days.len());
         let mut n = 0;
         for batch in batches {
             let batch = batch.map_err(|e| e.to_string())?;
@@ -100,10 +104,9 @@ impl Mapping {
                             binding.column
                         )
                     })?;
-                let x = &mut air[n / 24];
-                x[n % 24] = value;
-                if n % 24 == 23 && day.tmax > day.tmin && x.iter().all(|&v| v == x[0]) {
-                    return Err(format!("flat temperature donor on {}", day.date));
+                donor[n % 24] = value;
+                if n % 24 == 23 {
+                    targets.push(temperature::targets(day, &donor)?);
                 }
                 n += 1;
             }
@@ -115,6 +118,7 @@ impl Mapping {
                 days.len() * 24
             ));
         }
+        let air = temperature::reconstruct(&targets)?;
         Ok(Series {
             mapping: self.clone(),
             input_sha256,

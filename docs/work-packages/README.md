@@ -24,7 +24,8 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
-| [20261225-observed-hourly-temperature](20261225-observed-hourly-temperature/package.md) | SCAFFOLDED — H3. Bounded temperature. |
+| [20261225-observed-hourly-delivery](20261225-observed-hourly-delivery/package.md) | SCAFFOLDED — H4. Standalone handoff. |
+| [20261225-observed-hourly-temperature](20261225-observed-hourly-temperature/package.md) | EXECUTED-COMPLETE — H3. Bounded temperature. |
 | [20261225-observed-hourly-input](20261225-observed-hourly-input/package.md) | EXECUTED-COMPLETE — H2. Pair validation. |
 | [20261225-observed-hourly-contract](20261225-observed-hourly-contract/package.md) | EXECUTED-COMPLETE — H1. Contract and fixtures. |
 | [20261225-us-2027-notebook-layout](20261225-us-2027-notebook-layout/package.md) | EXECUTED-COMPLETE — Add About and a standalone Guide, explain limitations in context and align notebook margins. |
