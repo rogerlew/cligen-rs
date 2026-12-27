@@ -89,3 +89,48 @@ or other findings. The review verified all three grid fields across 26,304
 hours, noon UTC boundaries, masks, observation preservation, errors and
 wet-hour counts. The reviewer accessed no reserved answers. Retain the
 development-only disposition because target exposure remains possible.
+
+## NED 2024 terrain acquisition
+
+Interpret the operator's 2024 NED 30 m request as the latest dated
+[USGS 3DEP one arc-second GeoTIFF](https://data.usgs.gov/datacatalog/data/USGS%3A35f9c4d4-b113-4c8d-8691-47c428c29a5b)
+for each tile through 2024-12-31. Use the date in the historical product
+filename. Source surveys span multiple years. The selection reconstructs
+a product vintage, without claiming to reproduce the exact files served
+on December 31. Two selected objects were modified in 2025.
+
+The listing contains 6,881 dated TIFFs at acquisition. The 3,811 selected
+tile IDs match the [WEPPpy mosaic](../20261224-us-2027-b1-b2/artifacts/sources.md)
+exactly. Its index hash is
+`c34ea4a0675f060801e6fbe2c31d45c62faf2fed611466b5d3c1766467e463a1`.
+Its URLs refer to the mutable USGS current collection. At acquisition,
+644 current TIFFs had modification dates after 2024. Keep the full USGS
+footprint including coverage beyond U.S. station locations. Use the
+historical GeoTIFFs' own transforms to build a local NAD83 mosaic.
+No station height, eligibility or imputation model changes follow from
+acquisition.
+
+### Reproduce and verify
+
+From the repository root, activate the [hourly environment](../../../research/ghcn/README.md)
+and put GDAL command line tools on PATH. Allow 130,053,795,987 bytes for
+the rasters plus filesystem overhead, free space for the hourly acquisition
+and a 16 GiB reserve. Run the same command to resume.
+
+```sh
+python docs/work-packages/20261226-ghcn/artifacts/ned.py
+cd docs/work-packages/20261226-ghcn/raw/ned1/2024
+cat status.json
+shasum -a 256 -c SHA256SUMS
+gdallocationinfo -wgs84 -valonly ned1-2024.vrt -117.5264 47.4175
+```
+
+Two independent listings reproduced the same manifest SHA-256
+`4ffb87d1a71876c3b9d1ef13c782b3502b2915a897f0ae93edcab34d0099ac81`.
+Keep the original manifest locally. If the upstream listing changes, inspect
+the difference before starting a separate snapshot. The downloader checks
+sizes and single-part ETags, revalidates existing files, and records
+SHA-256 for each tile. A failed check requires inspecting the file before
+moving it aside and retrying. Require a complete status, 3,811 verified
+tiles and a VRT with the same 3,811 relative paths before use. The Spokane
+reference pixel in tile n48w118 dated 2024-09-18 reads 691.540710449219 m.
