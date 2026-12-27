@@ -1,0 +1,22 @@
+cligen_runspec: 1
+station: {par: station.par}
+mode: observed
+generation_profile: observed_parquet_v1
+simulation: {begin_year: 2019, years: 3, interpolation: fourier}
+observed:
+  location: {latitude_deg: 47.4175, longitude_deg: -117.5264, elevation_m: 691.0}
+  parquet: site.prn.parquet
+  source: ghcnd-masked-dev-USW00004136-era5
+  calendar: masked_gregorian_v1
+  humidity: daily_tdew_v1
+  columns:
+    date: date
+    source_observed: source_observed
+    precip_mm: precip_mm
+    tmin_c: tmin_c
+    tmax_c: tmax_c
+    tdew_c: tdew_c
+    solar_langley_day: solar_langley_day
+    wind_velocity_m_s: wind_velocity_m_s
+    wind_direction_deg: wind_direction_deg
+output: {cli: spokane.cli, parquet: spokane.cli.parquet}

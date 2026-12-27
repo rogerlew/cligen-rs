@@ -1,0 +1,7 @@
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.building
+*.building.wal
+*.tar.gz
+.venv/
