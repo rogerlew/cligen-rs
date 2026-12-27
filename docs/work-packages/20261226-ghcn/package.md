@@ -78,3 +78,14 @@ The [new scores](artifacts/hourly-prism-scores.json) cover the same
 hours increased from 19 to 24. Temperature improved here. Evidence for
 rainfall timing is unfavorable. Keep PRISM optional and retain the original
 baseline. Neither result supports national selection.
+
+### Verification of the PRISM comparison
+
+All 14 Python tests, Ruff checks, cargo fmt, Clippy and cargo test passed.
+Both pilot runs reproduced the original hourly frames and scores within
+1e-10 on replay. All seven source hashes matched. Independent reviewer
+`prism_review` checked `2f17d1d` against `f936b1c` and found no blockers
+or other findings. The review verified all three grid fields across 26,304
+hours, noon UTC boundaries, masks, observation preservation, errors and
+wet-hour counts. The reviewer accessed no reserved answers. Retain the
+development-only disposition because target exposure remains possible.
