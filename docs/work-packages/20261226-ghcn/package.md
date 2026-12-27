@@ -134,3 +134,31 @@ SHA-256 for each tile. A failed check requires inspecting the file before
 moving it aside and retrying. Require a complete status, 3,811 verified
 tiles and a VRT with the same 3,811 relative paths before use. The Spokane
 reference pixel in tile n48w118 dated 2024-09-18 reads 691.540710449219 m.
+
+### Terrain verification
+
+The transfer completed on 2026-12-27 at 03:34 UTC. All 3,811 files
+passed size and ETag checks. A separate disk read validated all 130,053,795,987
+bytes against the per-file SHA-256 receipts. GDAL 3.13.0 built an offline
+1,296,006 × 356,412 Float32 VRT using the 3,811 relative paths, NAD83
+coordinates and nodata −999999. The Spokane mosaic pixel matched the
+source tile. A six-tile replay rejected a bad manifest and a corrupt tile.
+Ruff, cargo fmt, Clippy and cargo test passed.
+
+The local launch job restarted after success. Stopped the redundant check,
+retained its partial status as `restart-status.json` and restored the
+completed record from the download log. The job is no longer registered.
+Run the documented foreground command to resume or recheck.
+
+The SHA-256 of `SHA256SUMS` is
+`e25a2fa52922e80ce0f63a7b70703dc574ba6c6b200a2ecb57c0f23f514a03e3`.
+The SHA-256 of `ned1-2024.vrt` is
+`9b141080f1cd83bf7040178e5763429851786299eabdce9299343526e4d49e50`.
+GDAL versions can produce different VRT serializations.
+
+Independent reviewer `ned_review` checked `c24c8fb` against `18c8086`.
+The reviewer confirmed the filename cutoff, WEPPpy footprint and all final
+tile sizes, receipt entries and local VRT paths. Thirteen final SHA-256
+samples passed and GDAL returned the same Spokane pixel from both sources.
+No blocking findings. The additional current listing outside the selected
+one-arc-second product was excluded from the 644 count.
