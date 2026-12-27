@@ -44,3 +44,37 @@ The WEPPCLIFF baselines receive masked daily aggregates and ERA5 solar. The cand
 - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` passed. No production functions changed.
 - The twelve Python tests and Ruff checks passed. Two pilot runs agreed on aggregate metrics within 1e-10. CLIGEN readback preserved all seven mapped weather values in the 23-column daily output. Source hashes are in [sources.sha256](artifacts/sources.sha256).
 - Independent reviewer `ghcn_review` inspected the research changes on base `bc719ff` assembled in `fc3aab2`. No blocking issue remained for exploratory use. The reviewer verified all regional answers, boundaries, masks, unchanged observations, and the hourly clock against same-network USCRN records. They did not access reserved answers. Two coincident donor pairs in the earlier daily setup prompted a 1 km exclusion. The nine hourly sites are distinct. Quality flags alone do not screen all extremes. Revisit the reported 508 mm Pullman value and older coding regimes before nationwide fitting. No national skill or hourly storm-intensity claim is authorized by this experiment.
+
+## Daily PRISM development comparison
+
+The operator authorized daily PRISM for gap filling. The hypothesis was
+that adding daily precipitation, Tmin and Tmax to the same hourly regressors
+would reduce hourly error. The [input contract](../../specifications/SPEC-GHCNH-PRISM.md)
+and boundary fixtures precede the comparison. Replay using the [pilot
+guide](../../../research/ghcn/README.md). This is a retrospective development
+test. The PRISM Climate Group at Oregon State University uses station data
+in [its daily grids](https://prism.oregonstate.edu/data/). Synthetic masking
+does not remove any contribution from Spokane to the grid.
+
+The 800 m AN91d cell r302c899 has 1,097 complete daily triples from
+2019-01-01 through 2022-01-01. The first grid day covers four pilot hours
+and the last covers twenty. The intervening days each cover 24 hours.
+The preflight verified 26,304 target hours and the same 24,018 temperature
+and 24,023 rain training cells. The month and year mask rules above still
+apply. All accepted values matched the original run exactly and the masked
+daily input to WEPPCLIFF was byte identical. No reserved answers were used.
+
+| RMSE on the same withheld data | Original | With PRISM |
+|---|---:|---:|
+| Hourly temperature, °C | 1.547 | 1.420 |
+| Hourly precipitation, mm | 0.181 | 0.185 |
+| Daily Tmin, °C | 1.988 | 1.773 |
+| Daily Tmax, °C | 0.776 | 0.753 |
+| Daily precipitation, mm | 1.287 | 1.218 |
+
+The [new scores](artifacts/hourly-prism-scores.json) cover the same
+2,280 hours and 85 whole days. Reconstructed rain rose from 74.17 to
+75.44 mm of 92.90 mm. Wet hits fell from 61 to 60 of 114 and false wet
+hours increased from 19 to 24. Temperature improved here. Evidence for
+rainfall timing is unfavorable. Keep PRISM optional and retain the original
+baseline. Neither result supports national selection.

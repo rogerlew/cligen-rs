@@ -12,6 +12,8 @@ from sklearn.ensemble import ExtraTreesClassifier, ExtraTreesRegressor
 from .era5 import hourly
 from .hourly_fixture import AXIS, CORE, TARGET
 from .hourly_source import ROOT
+from .prism import CELL
+from .prism import predictors as prism_predictors
 
 
 def training_data(db, era):
@@ -93,7 +95,7 @@ def impute(y, features, grid, key):
     return result
 
 
-def build(root, out):
+def build(root, out, prism=False):
     era = pd.concat(
         [
             hourly(root.parent / "era5", TARGET, 47.4175, -117.5264, y, -8)
@@ -101,6 +103,10 @@ def build(root, out):
         ]
     )
     target, predictors = training_data(root / "hourly-features.duckdb", era)
+    metadata = {}
+    if prism:
+        daily, metadata["prism"] = prism_predictors(root.parent / "prism" / CELL)
+        predictors = np.column_stack([predictors, daily])
     result = era.copy()
     for col, k in zip(CORE, ["temperature_2m", "precipitation"]):
         result[k] = impute(target[col], predictors, era[k].to_numpy(), col)
@@ -165,6 +171,7 @@ def build(root, out):
                 "utc_offset": -8,
                 "first": 2019,
                 "last": 2021,
+                **metadata,
             },
             indent=2,
         )
@@ -176,4 +183,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=ROOT)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--prism",
+        action="store_true",
+        help="add daily PRISM predictors for development only",
+    )
     build(**vars(p.parse_args()))

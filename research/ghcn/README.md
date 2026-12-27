@@ -74,3 +74,29 @@ python -m research.ghcn.fixture
 The daily importer streams NOAA's `ghcnd_all.tar.gz` and uses the companion `ghcnd-stations.txt` to resolve locations. It checks both against `snapshot.json` and reads the version inside the archive. The extracted files are unnecessary. For a different NOAA release choose an empty root and pass `--root DIR --pin DIR/snapshot.json --new-snapshot --fetch`. Keep the new pin with its files.
 
 `us-1980-2025.duckdb` preserves fixed-width monthly lines across elements. The daily view converts screened PRCP, TMIN and TMAX from tenths to mm and °C. Keep trace zeros, reject missing and failed QC, exclude presumed or unreported precipitation codes P and I, and reject both sides of reversed extrema. `par_window` limits dates to 1996–2025. No station parameter files are generated. The daily fixture and preliminary daily disaggregation experiment are separate from the hourly study.
+
+## Optional daily PRISM predictors for the hourly pilot
+
+Use the same environment, masked fixture and WEPPCLIFF checkout as above.
+The fetch step uses the [WEPPpy PRISM transport](https://github.com/rogerlew/wepppy/tree/d90a2f86e300ff338c035e2aa8805fabe2f6c014/wepppy/climates/prism)
+at a pinned revision. Only acquisition requires pyproj.
+
+```sh
+uv pip install pyproj==3.8.0
+WEPPPY="$HOME/src/wepppy" sh research/ghcn/prism_fetch.sh
+sh research/ghcn/hourly_pilot.sh "$h/spokane-prism" --prism
+```
+
+Keep the [PRISM Climate Group, Oregon State University](https://prism.oregonstate.edu/data/)
+CSV and receipt under `raw/prism/r302c899/`. Fetch reuses a verified job.
+Inspect and move an incomplete job aside before retrying. A fresh export
+can have a different timestamp or revised data. Compare the digest in
+`site.json` to the recorded snapshot before claiming exact replication.
+
+[Daily PRISM](../../docs/specifications/SPEC-GHCNH-PRISM.md) supplies
+precipitation, Tmin and Tmax as predictors. The hourly timing still comes
+from hourly inputs. The grid day ends at 12 UTC. The model never forces
+measured hours to match grid totals. Use the original model for 1980 or
+outside coverage. PRISM uses station observations, so a masked station may
+still influence the grid. Keep this comparison separate from independent
+validation.
