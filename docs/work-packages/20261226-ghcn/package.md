@@ -1,0 +1,46 @@
+# Hourly U.S. archive and development benchmark
+
+Status `EXECUTED-COMPLETE` for the regional development pilot, 2026-12-26. Evidence mode Ran. The [national acquisition and evaluation plan](../../exec-plans/20261226-ghcn.md) remains open.
+
+## Objective and scope
+
+Start a reproducible GHCN-Hourly pipeline on `feat/ghcn`. Keep the native U.S. reports for 1980–2025 and identify internal gaps. Exercise the full path from raw reports through a masked estimator and a daily CLIGEN output. Preserve 1996–2025 for future station parameter generation. No changes to production CLIGEN, grades, station products or existing generators.
+
+## Authority and execution
+
+The [replay guide](../../../research/ghcn/README.md) gives the commands, upstream documentation, software versions and storage layout. The [inventory](artifacts/hourly-inventory.csv) counts station-year objects found in the NOAA listing. It is independent of download progress. Require final local receipts before treating the U.S. collection as complete.
+
+The hourly data supersede the preliminary daily experiment for observed runs. For the companion daily database, the extracted-tree build and the independent tar stream agreed on row counts, XOR and sums of DuckDB row hashes for stations, monthly records, screened series, gaps, quality and targets. The daily archive contains 41,265,925 monthly records for 67,950 active IDs, 15,018,647 internal variable gaps and 2,767 provisional joint candidates.
+
+## Calendar and missingness preflight
+
+The nominal 1980–2025 Gregorian axis has 16,802 dates. UTC reports retain minute timestamps in the raw layer. Temperature uses nearest-hour sampling. The hourly precipitation policy in [hours.py](../../../research/ghcn/hours.py) assigns supported accumulations to interval starts and discards unusable reports. Only slots inside each element's accepted observations enter the gap calculation. No leading or trailing fills are authorized.
+
+The [nine-station audit](artifacts/regional-coverage.csv) spans all 342 available station-year files for those sites. Across 51 measured series it found [466,190 internal gaps](artifacts/regional-gaps.csv). The 28 eligible series cover 8,630,491 slots with 8,464,160 accepted and 166,331 missing. Seven sites have an eligible channel, one has both temperature and rain. The regional fixture hides 365,651 additional values in 3,017 station outage blocks. It is separate from the development pilot below.
+
+The [45-file pilot](artifacts/hourly-pilot-files.csv) supplies a time buffer for 2019–2021 in Spokane, UTC−8. Its 26,304 hours include February 29, 2020. There are six natural temperature gaps by hour count and one missing precipitation hour. Hide all target fields for 2,280 additional hours selected without reading the values. That leaves 24,018 temperature and 24,023 rain observations for training. Score only the artificially hidden cells. Restrict the daily comparison to 85 completely hidden local days. Require a complete date axis and complete observed masks before calling a month or year observed. ERA5 auxiliary fields make all 1,096 daily rows forcing-only.
+
+## Development results
+
+The target is Spokane 17 SSW, USW00004136. [Full scores](artifacts/hourly-pilot-scores.json) include bias, wet-hour counts and results by outage length. The hourly fit used ERA5 and eight available temperature and five precipitation donors. The experiment is retrospective and uses training observations on both sides of outages.
+
+| Hourly RMSE | Candidate | ERA5 |
+|---|---:|---:|
+| Temperature, °C | 1.547 | 3.954 |
+| Precipitation, mm | 0.181 | 0.213 |
+
+The estimator recovered 74.17 of 92.90 mm and missed 53 of 114 wet hours. The precipitation deficit is 20.2%. Keep this as a development benchmark. The site does not establish national performance, and lower RMSE alone does not justify operational use.
+
+| Whole-day RMSE | Candidate | WEPPCLIFF post-mask MICE | WEPPCLIFF PHIGI daily stages |
+|---|---:|---:|---:|
+| Tmin, °C | 1.988 | 6.635 | 4.042 |
+| Tmax, °C | 0.776 | 6.818 | 3.652 |
+| Precipitation, mm | 1.287 | 7.617 | 2.852 |
+
+The WEPPCLIFF baselines receive masked daily aggregates and ERA5 solar. The candidate receives hourly predictors and neighboring observations. Interpret this as a system comparison. Control predictor access and evaluate multiple climates before attributing improvements to the method. The hourly fixture does not identify within-hour rainfall intensity.
+
+## Verification and independent review
+
+- `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` passed. No production functions changed.
+- The twelve Python tests and Ruff checks passed. Two pilot runs agreed on aggregate metrics within 1e-10. CLIGEN readback preserved all seven mapped weather values in the 23-column daily output. Source hashes are in [sources.sha256](artifacts/sources.sha256).
+- Independent reviewer `ghcn_review` inspected the research changes on base `bc719ff` assembled in `fc3aab2`. No blocking issue remained for exploratory use. The reviewer verified all regional answers, boundaries, masks, unchanged observations, and the hourly clock against same-network USCRN records. They did not access reserved answers. Two coincident donor pairs in the earlier daily setup prompted a 1 km exclusion. The nine hourly sites are distinct. Quality flags alone do not screen all extremes. Revisit the reported 508 mm Pullman value and older coding regimes before nationwide fitting. No national skill or hourly storm-intensity claim is authorized by this experiment.

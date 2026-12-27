@@ -14,6 +14,13 @@ The station-file schema version, station-model identifier, generation
 profile, and typed-output schema version are independent compatibility
 axes. A revision of one does not imply a revision of another.
 
+## Observed U.S. hourly forcing
+
+[Complete the GHCN-Hourly archive](exec-plans/20261226-ghcn.md) for 1980–2025.
+Verify source coverage and station boundaries, investigate the Spokane pilot's
+wet-hour deficit and freeze independent evaluation before national comparisons.
+Reserve 1996–2025 for future normals and station parameter generation.
+
 ## 2027 US station database and stochastic forcing
 
 **Prioritize WEPP-Forest Harder–Pomeroy sensitivity studies with the

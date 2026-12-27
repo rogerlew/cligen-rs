@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261226-ghcn](20261226-ghcn/package.md) | EXECUTED-COMPLETE — U.S. hourly catalog, regional gap audit and Spokane imputation pilot. National acquisition remains in progress. |
 | [20261225-us-2027-notebook-layout](20261225-us-2027-notebook-layout/package.md) | EXECUTED-COMPLETE — Add About and a standalone Guide, explain limitations in context and align notebook margins. |
 | [20261225-a4e-stochastic-qualification](20261225-a4e-stochastic-qualification/package.md) | EXECUTED-COMPLETE — Disclose climate quality for six Tahoe test forcings and measure Blackwood snow sensitivity. A4d HOLD remains. |
 | [20261225-us-2027-handoff](20261225-us-2027-handoff/package.md) | EXECUTED-COMPLETE — Document provisional 2027.b6.7 limits and verify Tahoe climate pairs with WEPP-Forest Harder–Pomeroy. |
