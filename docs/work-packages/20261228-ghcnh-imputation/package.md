@@ -19,6 +19,10 @@ in daily RH and dew-point errors. The primary interval included zero.
 The [H12 duration trial](../20261228-h12/results.md) found that H9
 also helped near the ends of long gaps. H12 beat H10 in the continental
 outage comparison and had lower daily errors than H11.
+The [H13 transition trial](../20261228-h13/results.md) blended H9
+and H6 near observed moisture. It beat H12 on both planned RH tests
+at 18 new sites and reduced average daily errors. H11 retained a
+small hourly RH advantage with an interval spanning zero.
 
 The separate [64-station validation](../20261228-temperature-validation/results.md)
 evaluated T14 with T13 fallback. Preserve that split outside development.

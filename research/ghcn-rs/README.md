@@ -774,3 +774,55 @@ The independent SQL routing audit derives bracketing times from masked
 station channels. No test width or forecast error enters prediction.
 The [duration report](../../docs/work-packages/20261228-h12/results.md)
 distinguishes gap length, distance to an anchor and artificial mask size.
+
+## H13 validation
+
+[H13](../../docs/work-packages/20261228-h13/package.md) blends resolved
+dew-point estimates near visible moisture reports when PRISM is absent.
+Use the [H10 environment](#h10-validation) on macOS and the H13 cache.
+Run from the repository root. This reproduces a scored experiment.
+
+```sh
+set -eu
+r=research/ghcn-rs/h13
+p=docs/work-packages/20261228-h13
+s="$PWD/$p/raw"
+a="$PWD/$p/artifacts"
+n="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national"
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+export PATH="$n/bin:$PATH"
+shasum -a256 -c "$a/implementation.sha256"
+w=$(mktemp -d "$s/replay-XXXXXX")
+q="$w/protocol"
+"$r/bind.sh" "$q"
+(cd "$q" && shasum -a256 -c "$a/protocol.sha256")
+"$q/stage.sh" "$w/stage" "$s"
+"$r/check-score.sh" "$w/stage" "$w/check"
+"$q/build.sh" "$w/build"
+"$q/predict.zsh" "$w/build" "$w/stage" "$w/run"
+"$q/score.sh" "$w/stage" "$w/run" "$w/mock" synthetic
+"$q/score.sh" "$w/stage" "$w/run" "$w/results" locked
+report="$PWD/$r/report.sql"
+(cd "$w/results" && duckdb -no-agent -batch -bail :memory: < "$report")
+cmp "$w/results/continuity-report.csv" "$a/continuity.csv"
+for f in routes answers scores summary duration changes
+do
+    cmp "$w/results/$f.csv" "$a/$f.csv"
+done
+```
+
+For new downloads follow the H10 bulk procedure using H13 select.sh
+and 2003–2006 annual strips (2004 has 8,784 hours). Use stage.sh
+with only the fresh absolute stage directory after saving the three
+transport directories. Revisions to weather products may require the
+saved offline cache to match the pinned hashes. Normalized series
+stay in ignored Parquet with JSON sidecars. The synthetic checks use
+constant answers. The locked projection reads only the selected RH
+and dew-point keys. See the [results](../../docs/work-packages/20261228-h13/results.md)
+for the split between new and returning stations and the interpretation
+of the step errors.
+
+The post-lock `report.sql` computes descriptive wins and ties at the
+published station precision. It corrects four control rows affected by
+floating-point summation order. The locked scorer and all MAEs remain
+unchanged.
