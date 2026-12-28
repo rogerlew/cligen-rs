@@ -613,3 +613,64 @@ all outputs, checks frozen forecast hashes and runs the scorer separately.
 It verifies the final scores and summaries and reproduces the H0–H8 score
 digest by excluding H9. The original timing and forecast receipts under
 `artifacts/initial/` are historical records.
+
+## H10 validation
+
+The [frozen plan](../../docs/work-packages/20261228-humidity-validation/package.md)
+and [results](../../docs/work-packages/20261228-humidity-validation/results.md)
+cover both PRISM arms. This is a research replay on the previously scored
+windows. Use the macOS environment described under [joint humidity](#joint-humidity-and-dew-point),
+GDAL, the 2024 3DEP mosaic and the original national station archive and
+mask. Start at the repository root with the preserved local cache.
+
+```sh
+r=research/ghcn-rs/humidity-validation
+p=docs/work-packages/20261228-humidity-validation
+s="$PWD/$p/raw"
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+export PATH="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH"
+shasum -a256 -c "$p/artifacts/implementation.sha256"
+work=$(mktemp -d "$s/replay-XXXXXX")
+"$r/stage.sh" "$work/stage" "$s"
+"$r/build.sh" "$work/build"
+"$r/predict.zsh" "$work/build" "$work/stage" "$work/run"
+"$r/score.sh" "$work/stage" "$work/run" "$work/results" locked
+for f in routes answers scores summary
+do
+    cmp "$work/results/$f.csv" "$p/artifacts/$f.csv" || exit 1
+done
+```
+
+The build makes a private copy of the Rust research crate, binds its
+calendar, roster and input readers to this fixture and verifies the
+generated source hashes. That preserves the original development and
+temperature locks. Air runs first, followed by H6, H9 and H10 together.
+HV14 uses normal coverage and HV13 withholds PRISM entirely. Scoring
+checks the forecast files, pins the selected station and variable keys
+and runs separately in DuckDB. Use `synthetic` in place of `locked` to
+exercise the analysis with constant answers in a fresh output directory.
+The committed answers.csv contains only a digest.
+
+To restage weather from the original bulk strips, create a fresh stage
+directory, copy the ignored `transport` subdirectories containing points
+and .bin files there and pass only that stage path to stage.sh. It will
+request daily Tmin, Tmax and mean dew point from the PRISM Climate Group,
+Oregon State University, AN91d 800 m, without interpolation. Weather
+downloads can change. The normalized Parquet and JSON hashes must match.
+The saved cache is the offline replay source.
+
+To regenerate bulk strips, use select.sh with a fresh absolute directory.
+Use the same external Open-Meteo file reader and coordinate indexing as
+the [development extraction](#joint-humidity-and-dew-point). For each of
+`temperature_2m`, `dew_point_2m` and `precipitation`, extract Copernicus
+ERA5 files from `https://openmeteo.s3.amazonaws.com/data/copernicus_era5/<field>/year_<year>.om`
+for 2015 through 2018. Under `transport/<field>/` save points and
+`year_<year>.bin`. Use locations for the two temperatures and targets for
+precipitation, preserving their order. Each array contains all hourly
+values per point as little-endian float32. Rust selects [08Z,08Z) for
+instantaneous temperature and dew point. Rain ending one hour later uses
+[09Z,09Z). This alignment matched 43,750 hourly precipitation values from
+five prior cached station series. The [transport receipt](../../docs/work-packages/20261228-humidity-validation/artifacts/transport.sha256)
+includes the original PRISM responses before disposal. The time zones
+came from geo-tz 8.1.11 coordinate lookup. Stage checks the pinned
+standard offsets against January zone rules for 2015 through 2018.

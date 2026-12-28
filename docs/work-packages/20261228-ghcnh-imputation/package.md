@@ -10,6 +10,9 @@ owns the measured archive, pilot results and screening times.
 The [joint humidity experiment](../20261228-humidity/results.md) compares ten
 methods on 47 development stations. H8 led the planned comparison. The
 exploratory H9 preserved the temperature scores.
+The [H10 validation](../20261228-humidity-validation/results.md) supports
+H9 on continental stations with and without PRISM. H6 remains provisional
+in Alaska and Hawaii.
 
 The separate [64-station validation](../20261228-temperature-validation/results.md)
 evaluated T14 with T13 fallback. Preserve that split outside development.
