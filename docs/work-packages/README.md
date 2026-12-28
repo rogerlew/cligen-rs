@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261228-solar-forcing](20261228-solar-forcing/results.md) | EXECUTED-COMPLETE — Whole-station solar holdouts at 124 sites. F4 transferred earlier calibration to 18 separate confirmation stations and produced 34 unmeasured-site examples. |
 | [20261228-solar-comparison](20261228-solar-comparison/results.md) | EXECUTED-HOLD-FULL-COVERAGE — MICE scored on seven sites and 239 days. Full-panel visible agreement failed. PHIGI preflight failed. |
 | [20261228-solar-validation](20261228-solar-validation/results.md) | EXECUTED-COMPLETE — Independent validation on 71 new USCRN stations. S2 reduced station mean daylight MAE 8.2% against ERA5. |
 | [20261228-solar](20261228-solar/results.md) | EXECUTED-COMPLETE — Six solar estimates tested on 29 USCRN development stations. Same-hour corrections with nearby observations led daylight MAE. |

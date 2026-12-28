@@ -482,3 +482,19 @@ interval starts. F0–F4 research estimates are hourly means in W/m².
 The standalone application export stores explicitly labeled forcing
 energy in J/m², method and donor counts. An unmeasured station has no
 observed or imputed radiation rows. No change to the climate v2 schema.
+
+### Transfer to an uninstrumented site
+
+The private command `predict INPUTS OUT transfer` takes the earlier
+2015–2017 donor cache and an explicitly bounded targets.parquet.
+Targets have exactly station (US ID), lat and lon (double degrees),
+start_hour and stop_hour (Int32, half-open hours since 1980-01-01 UTC)
+and era (list of double ERA5 W/m² values). A caller must supply the
+supported interval, with one finite grid value per hour. Never infer
+support from the grid. Use only on unmeasured channels. Emit one
+station Parquet with hour, solar_energy in J/m², origin, method and
+calibration_sites. F0 indicates a grid fallback including dark hours.
+The count refers to distinct contributing historical stations. The
+JSON sidecar binds target, donor and output identities. This is a
+retrospective research interface within 1980–2025, validated only
+over the three-year test window.

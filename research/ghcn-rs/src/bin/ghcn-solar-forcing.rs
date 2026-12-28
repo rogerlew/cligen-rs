@@ -55,7 +55,7 @@ fn list(df: &DataFrame, col: &str, i: usize) -> Result<Vec<f64>> {
         .get_as_series(i)
         .context("empty series")?;
     let x: Vec<_> = s.f64()?.iter().map(|v| v.unwrap_or(f64::NAN)).collect();
-    ensure!(x.len() == N);
+    ensure!(!x.is_empty());
     Ok(x)
 }
 impl Site {
@@ -74,7 +74,7 @@ impl Site {
         ensure!(lat.abs() <= 90. && lon.abs() <= 180.);
         let era = list(df, "era", i)?;
         ensure!(era.iter().all(|x| (0.0..=1600.0).contains(x)));
-        let light = (0..N).map(|i| light(&era, i)).collect();
+        let light = (0..era.len()).map(|i| light(&era, i)).collect();
         Ok(Self {
             id,
             lat,
@@ -221,7 +221,7 @@ fn predict(site: &Site, donors: &[Donor]) -> Result<DataFrame> {
     }
     Ok(out)
 }
-fn run(dir: &Path, out: &Path) -> Result<()> {
+fn run(dir: &Path, out: &Path, transfer: bool) -> Result<()> {
     let start = Instant::now();
     let data = read(dir, "targets.parquet")?;
     ensure!(
@@ -229,11 +229,30 @@ fn run(dir: &Path, out: &Path) -> Result<()> {
             .iter()
             .map(|s| s.as_str())
             .collect::<Vec<_>>()
-            == ["station", "lat", "lon", "era"]
+            == if transfer {
+                &["station", "lat", "lon", "start_hour", "stop_hour", "era"][..]
+            } else {
+                &["station", "lat", "lon", "era"][..]
+            }
     );
     let targets = (0..data.height())
         .into_par_iter()
         .map(|i| Site::load(&data, i))
+        .collect::<Result<Vec<_>>>()?;
+    let bounds = targets
+        .iter()
+        .enumerate()
+        .map(|(i, site)| -> Result<_> {
+            let range = if transfer {
+                let start = data.column("start_hour")?.i32()?.get(i).context("start")?;
+                let stop = data.column("stop_hour")?.i32()?.get(i).context("stop")?;
+                start..stop
+            } else {
+                FIRST..FIRST + N as i32
+            };
+            check_range(range.clone(), site.era.len())?;
+            Ok(range)
+        })
         .collect::<Result<Vec<_>>>()?;
     let ids: BTreeSet<_> = targets.iter().map(|s| s.id.as_str()).collect();
     ensure!(!ids.is_empty() && ids.len() == targets.len());
@@ -244,8 +263,9 @@ fn run(dir: &Path, out: &Path) -> Result<()> {
             let site = Site::load(&train, i)?;
             ensure!(!ids.contains(site.id.as_str()), "target in donor history");
             let year = train.column("year")?.i32()?.get(i).context("year")?;
-            ensure!(matches!(year, 2015 | 2019));
+            ensure!(year == 2015 || (!transfer && year == 2019));
             let obs = list(&train, "obs", i)?;
+            ensure!(site.era.len() == N && obs.len() == N);
             ensure!(
                 obs.iter()
                     .all(|v| v.is_nan() || (v.is_finite() && *v >= 0.))
@@ -255,6 +275,9 @@ fn run(dir: &Path, out: &Path) -> Result<()> {
         .collect::<Result<Vec<_>>>()?;
     let keys: BTreeSet<_> = donors.iter().map(|d| (&d.site.id, d.year)).collect();
     ensure!(keys.len() == donors.len());
+    if transfer {
+        return export(dir, out, &targets, &bounds, &donors);
+    }
     fs::create_dir(out)?;
     targets.par_iter().try_for_each(|site|->Result<()>{
         let mut df=predict(site,&donors)?;
@@ -276,8 +299,131 @@ fn main() -> Result<()> {
     let a: Vec<_> = std::env::args().collect();
     match a.get(1).map(String::as_str) {
         Some("predict") if a.len() == 5 && a[4] == "forcing" => {
-            run(Path::new(&a[2]), Path::new(&a[3]))
+            run(Path::new(&a[2]), Path::new(&a[3]), false)
         }
-        _ => bail!("expected predict INPUTS OUT forcing"),
+        Some("predict") if a.len() == 5 && a[4] == "transfer" => {
+            run(Path::new(&a[2]), Path::new(&a[3]), true)
+        }
+        _ => bail!("expected predict INPUTS OUT forcing|transfer"),
+    }
+}
+
+fn check_range(range: std::ops::Range<i32>, size: usize) -> Result<()> {
+    ensure!(
+        range.start >= 0 && range.end <= 403248 && !range.is_empty() && range.len() == size,
+        "unsupported hours"
+    );
+    Ok(())
+}
+
+fn transfer_frame(site: &Site, hours: std::ops::Range<i32>, donors: &[Donor]) -> Result<DataFrame> {
+    check_range(hours.clone(), site.era.len())?;
+    let available: Vec<_> = donors
+        .iter()
+        .filter(|d| eligible(site, &d.site))
+        .map(|d| (d, distance(site, &d.site)))
+        .collect();
+    let old = calibration(&available, 2015);
+    let mut energy = Vec::with_capacity(hours.len());
+    let mut count = Vec::with_capacity(hours.len());
+    let mut method = Vec::with_capacity(hours.len());
+    for (&g, &l) in site.era.iter().zip(&site.light) {
+        let b = bin(g, l);
+        let n = if l == 0. { 0 } else { old.count[b] };
+        let corrected = if n > 0 {
+            (g + l.max(80.) * old.local[b]).max(0.)
+        } else {
+            g
+        };
+        ensure!(corrected.is_finite());
+        energy.push(corrected * 3600.);
+        count.push(n);
+        method.push(if n > 0 { "F4" } else { "F0" });
+    }
+    Ok(
+        df!("origin"=>vec!["forcing";hours.len()],"hour"=>hours.collect::<Vec<_>>(),
+        "solar_energy"=>energy,"method"=>method,"calibration_sites"=>count)?,
+    )
+}
+
+fn export(
+    dir: &Path,
+    out: &Path,
+    targets: &[Site],
+    bounds: &[std::ops::Range<i32>],
+    donors: &[Donor],
+) -> Result<()> {
+    let hash =
+        |path: &Path| -> Result<String> { Ok(format!("{:x}", Sha256::digest(fs::read(path)?))) };
+    let target_id = hash(&dir.join("targets.parquet"))?;
+    let donor_id = hash(&dir.join("donors.parquet"))?;
+    fs::create_dir(out)?;
+    targets.par_iter().zip(bounds).try_for_each(|(site,range)|->Result<()>{
+        let mut df=transfer_frame(site,range.clone(),donors)?;
+        let file=out.join(format!("{}.parquet",site.id));
+        ParquetWriter::new(fs::File::create_new(&file)?).with_row_group_size(Some(N)).finish(&mut df)?;
+        let digest=hash(&file)?;
+        let notice=format!(concat!(r#"{{"station":"{}","lat":{},"lon":{},"start_hour":{},"stop_hour":{},"origin":"forcing","#,
+            r#""axis":"UTC interval start since 1980-01-01","solar_energy":"J/m2","grid":"Copernicus ERA5 via Open-Meteo","#,
+            r#""calibration":"NOAA USCRN 2015-2017","donors_sha256":"{}","targets_sha256":"{}","sha256":"{}"}}"#,"\n"),
+            site.id,site.lat,site.lon,range.start,range.end,donor_id,target_id,digest);
+        fs::write(out.join(format!("{}.json",site.id)),notice)?;
+        Ok(())
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn site(id: &str, lon: f64) -> Site {
+        Site {
+            id: id.into(),
+            lat: 45.,
+            lon,
+            era: vec![200., 0.],
+            light: vec![200., 0.],
+        }
+    }
+    #[test]
+    fn target_and_near_duplicates_do_not_contribute() {
+        let a = site("a", -110.);
+        assert!(!eligible(&a, &site("a", -111.)));
+        assert!(!eligible(&a, &site("other", -110.2)));
+        assert!(eligible(&a, &site("other", -111.)));
+    }
+    #[test]
+    fn physical_units_fallback_and_bounds() {
+        let a = site("a", -110.);
+        let frame = transfer_frame(&a, 403246..403248, &[]).unwrap();
+        assert_eq!(
+            frame.column("solar_energy").unwrap().f64().unwrap().get(0),
+            Some(720000.)
+        );
+        assert_eq!(
+            frame.column("solar_energy").unwrap().f64().unwrap().get(1),
+            Some(0.)
+        );
+        assert!(transfer_frame(&a, 0..1, &[]).is_err());
+        assert!(check_range(403247..403249, 2).is_err());
+        assert!(check_range(-1..1, 2).is_err());
+    }
+    #[test]
+    fn only_historical_support_changes_transfer() {
+        let a = site("a", -110.);
+        let old = fit(site("b", -111.), 2015, &[110., 0.]);
+        let new = fit(site("c", -112.), 2019, &[600., 0.]);
+        let f = transfer_frame(&a, 0..2, &[old, new]).unwrap();
+        assert_eq!(
+            f.column("calibration_sites").unwrap().i32().unwrap().get(0),
+            Some(1)
+        );
+        assert_eq!(
+            f.column("solar_energy").unwrap().f64().unwrap().get(0),
+            Some(190. * 3600.)
+        );
+        assert_eq!(
+            f.column("method").unwrap().str().unwrap().get(1),
+            Some("F0")
+        );
     }
 }

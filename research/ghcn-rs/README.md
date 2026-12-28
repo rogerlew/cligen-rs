@@ -1081,3 +1081,79 @@ Only fresh agents can run the external methods under the
 The trusted gate derives its station and metric checks from the
 thermal harness. The sealed commands, individual outputs, and
 temporary station inputs are disposable.
+
+## Whole-station solar forcing
+
+Use [F4](../../docs/work-packages/20261228-solar-forcing/results.md)
+when a supported station has ERA5 shortwave and no measured radiation
+channel. Keep S2 for interior gaps at instrumented sites. These are
+research tools on the feat/ghcn branch. No climate v2 output defaults
+change.
+
+Run from the checkout root on macOS. The standard offline replay uses
+the existing national DuckDB CLI, prior solar validation **inputs**,
+thermal weather cache and ignored forcing source directory.
+
+```sh
+v=research/ghcn-rs/solar-forcing
+bash "$v/replay.sh"
+zsh "$v/time.zsh"
+```
+
+The private package path is
+`docs/work-packages/20261228-solar-forcing/raw`. The initial replay
+writes there. A repeat builds a fresh subdirectory to avoid overwrites.
+The protocol lock refers to the experiment at 2b4614c, before adding
+variable-length transfer. Replay verifies equality of the frozen
+development and confirmation forecasts in the extended build.
+
+To restage the original inputs, run `bash "$v/select.sh"`, compare
+raw/stations with the tracked stations file, then run
+`bash "$v/fetch.sh" "$PWD/docs/work-packages/20261228-solar-forcing/raw"`.
+Repeat the [external ERA5 extraction](#solar-development-experiment)
+with this package's raw/era/points. Use 142 rows in station order,
+with year_2019, year_2020, year_2021 and chunk_904. Replay checks
+the [source file hashes](../../docs/work-packages/20261228-solar-forcing/artifacts/source.sha256)
+before packing. The earlier historical observations come only from
+the pinned 2015–2017 [solar validation](#independent-s2-solar-validation)
+masked files. The 18 additional demonstration sites use the existing
+[thermal weather cache](#daily-thermal-comparison).
+
+### Use the holdouts
+
+The private archive.duckdb contains sites (coordinates, inclusion and
+fold), records (hourly ERA5 and accepted USCRN truth), history (earlier
+masked inputs) and operational (ERA5 for the 18 additional sites).
+Keep this database out of prediction sandboxes. Inspect eligible targets
+with the following query.
+
+```sql
+SELECT fold,count(*) AS stations,sum(accepted) AS hours_with_truth
+FROM sites WHERE status='included' GROUP BY fold ORDER BY fold;
+```
+
+For each fold the only predictor files are folds/FOLD/inputs/targets.parquet
+and donors.parquet. Every target has a full ERA5 series and zero target
+observations. The confirmation IDs are excluded from all training files.
+The outputs/apply folder contains the 34 unmeasured examples with JSON
+sidecars. Transfer inputs are under transfer/apply/inputs.
+
+### Run F4 on another station
+
+Build the release binary with the replay above. Supply the exact
+[bounded target schema](../../docs/specifications/SPEC-GHCNH-IMPUTATION.md#transfer-to-an-uninstrumented-site)
+and a copy of the earlier donors.parquet in a new fixture's inputs/
+directory. Use only stations outside the donor roster, and split
+disjoint station histories into supported intervals. Supply ERA5 as
+a contiguous, ordered list of interval means, in W/m². Use a fresh
+destination outside the fixture. From the checkout root, with
+FIXTURE and DESTINATION set to those paths, run
+
+```sh
+POLARS_MAX_THREADS=1 RAYON_NUM_THREADS=10 research/ghcn-rs/predict-macos.sh \
+  target/ghcn-rs/release/ghcn-solar-forcing "$FIXTURE" "$DESTINATION" transfer
+```
+
+The thermal example spans 2019–2021. Transfer can read other supported
+spans inside 1980–2025. The older data and short windows have not been
+validated. Never infer new station endpoints from a grid.

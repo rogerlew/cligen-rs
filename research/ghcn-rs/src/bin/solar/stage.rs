@@ -223,53 +223,6 @@ fn strip_hours(k: usize, n: usize, window: Window) -> std::ops::Range<usize> {
         _ => 0..n,
     }
 }
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn validation_clock() {
-        let start = at(1980) + Duration::hours(Window::Validation.first().into());
-        assert_eq!(start, at(2015) + Duration::hours(8));
-        let mut i = 0;
-        for (k, n) in [8760, 8784, 8760, 8760].into_iter().enumerate() {
-            for t in strip_hours(k, n, Window::Validation) {
-                assert_eq!(
-                    at(2015 + k as i32) + Duration::hours(t as i64),
-                    start + Duration::hours(i + 1)
-                );
-                i += 1;
-            }
-        }
-        assert_eq!(i, N as i64);
-    }
-    #[test]
-    fn leap_and_shortwave_clock() {
-        let start = at(1980) + Duration::hours(Window::Development.first().into());
-        assert_eq!(start, at(2019) + Duration::hours(8));
-        assert_eq!(
-            start + Duration::hours(N as i64),
-            at(2022) + Duration::hours(8)
-        );
-        let starts = [
-            at(2019),
-            at(2020),
-            at(2021),
-            at(2022) - Duration::hours(216),
-        ];
-        let mut i = 0i64;
-        for (k, n) in [8760, 8784, 8760, 504].into_iter().enumerate() {
-            for t in strip_hours(k, n, Window::Development) {
-                assert_eq!(
-                    starts[k] + Duration::hours(t as i64),
-                    start + Duration::hours(i + 1)
-                );
-                i += 1;
-            }
-        }
-        assert_eq!(i, N as i64);
-    }
-}
-
 fn read_strips(raw: &Path, size: usize, window: Window) -> Result<Vec<(Vec<u8>, usize)>> {
     let strips = match window {
         Window::Validation => [
@@ -365,4 +318,51 @@ pub(super) fn pack_forcing(raw: &Path) -> Result<()> {
         rows.join("\n")
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn validation_clock() {
+        let start = at(1980) + Duration::hours(Window::Validation.first().into());
+        assert_eq!(start, at(2015) + Duration::hours(8));
+        let mut i = 0;
+        for (k, n) in [8760, 8784, 8760, 8760].into_iter().enumerate() {
+            for t in strip_hours(k, n, Window::Validation) {
+                assert_eq!(
+                    at(2015 + k as i32) + Duration::hours(t as i64),
+                    start + Duration::hours(i + 1)
+                );
+                i += 1;
+            }
+        }
+        assert_eq!(i, N as i64);
+    }
+    #[test]
+    fn leap_and_shortwave_clock() {
+        let start = at(1980) + Duration::hours(Window::Development.first().into());
+        assert_eq!(start, at(2019) + Duration::hours(8));
+        assert_eq!(
+            start + Duration::hours(N as i64),
+            at(2022) + Duration::hours(8)
+        );
+        let starts = [
+            at(2019),
+            at(2020),
+            at(2021),
+            at(2022) - Duration::hours(216),
+        ];
+        let mut i = 0i64;
+        for (k, n) in [8760, 8784, 8760, 504].into_iter().enumerate() {
+            for t in strip_hours(k, n, Window::Development) {
+                assert_eq!(
+                    starts[k] + Duration::hours(t as i64),
+                    start + Duration::hours(i + 1)
+                );
+                i += 1;
+            }
+        }
+        assert_eq!(i, N as i64);
+    }
 }

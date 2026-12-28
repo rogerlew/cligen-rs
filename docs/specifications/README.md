@@ -28,7 +28,7 @@ machinery without an ADR.
 
 | Spec | Surface | Status |
 |---|---|---|
-| [SPEC-GHCNH-IMPUTATION](SPEC-GHCNH-IMPUTATION.md) | Hourly reconstruction, [solar development](SPEC-GHCNH-IMPUTATION.md#solar-development-experiment), [validation](SPEC-GHCNH-IMPUTATION.md#solar-validation) and [comparison](SPEC-GHCNH-IMPUTATION.md#daily-solar-comparison), daily projection and [daily](ghcnh-comparison-v1.schema.json), [daily temperature and dew point](ghcnh-thermo-v1.schema.json) and [hourly rain](ghcnh-precip-comparison-v1.schema.json) receipts | proposed research interface |
+| [SPEC-GHCNH-IMPUTATION](SPEC-GHCNH-IMPUTATION.md) | Hourly reconstruction, [solar development](SPEC-GHCNH-IMPUTATION.md#solar-development-experiment), [validation](SPEC-GHCNH-IMPUTATION.md#solar-validation) and [comparison](SPEC-GHCNH-IMPUTATION.md#daily-solar-comparison), [solar forcing](SPEC-GHCNH-IMPUTATION.md#solar-forcing-experiment), daily projection and [daily](ghcnh-comparison-v1.schema.json), [daily temperature and dew point](ghcnh-thermo-v1.schema.json) and [hourly rain](ghcnh-precip-comparison-v1.schema.json) receipts | proposed research interface |
 | [SPEC-GHCNH-NATIONAL](SPEC-GHCNH-NATIONAL.md) | Rust station screening and holdout | research only |
 | [SPEC-GHCNH-PRISM](SPEC-GHCNH-PRISM.md) | Spokane hourly pilot with daily PRISM predictors | research only |
 | [SPEC-EXECUTABLE-METADATA](SPEC-EXECUTABLE-METADATA.md) | Capability query and executable sidecars | active (probe v3, sidecars v1–2) |
