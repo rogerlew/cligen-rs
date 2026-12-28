@@ -28,6 +28,7 @@ machinery without an ADR.
 
 | Spec | Surface | Status |
 |---|---|---|
+| [SPEC-GHCNH-NATIONAL](SPEC-GHCNH-NATIONAL.md) | Rust station screening and holdout | research only |
 | [SPEC-GHCNH-PRISM](SPEC-GHCNH-PRISM.md) | Spokane hourly pilot with daily PRISM predictors | research only |
 | [SPEC-EXECUTABLE-METADATA](SPEC-EXECUTABLE-METADATA.md) | Capability query and executable sidecars | active (probe v3, sidecars v1–2) |
 | [SPEC-PAR](SPEC-PAR.md) | Station parameter (`.par`) format + typed par model | active |
