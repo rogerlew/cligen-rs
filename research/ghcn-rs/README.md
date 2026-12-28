@@ -826,3 +826,58 @@ The post-lock `report.sql` computes descriptive wins and ties at the
 published station precision. It corrects four control rows affected by
 floating-point summation order. The locked scorer and all MAEs remain
 unchanged.
+
+## Partial PRISM outage validation
+
+[Design and masks](../../docs/work-packages/20261228-prism-outages/package.md)
+and [results](../../docs/work-packages/20261228-prism-outages/results.md).
+Use the H10 environment on macOS, national masks, 2024 terrain and
+the ignored outage cache. This repeats a scored experiment.
+
+```sh
+set -eu
+r=research/ghcn-rs/prism-outages
+p=docs/work-packages/20261228-prism-outages
+s="$PWD/$p/raw"
+a="$PWD/$p/artifacts"
+n="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national"
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+export PATH="$n/bin:$PATH"
+shasum -a256 -c "$a/implementation.sha256"
+w=$(mktemp -d "$s/replay-XXXXXX")
+q="$w/protocol"
+"$r/bind.sh" "$q"
+(cd "$q" && shasum -a256 -c "$a/protocol.sha256")
+"$q/stage.sh" "$w/stage" "$s"
+"$q/build.sh" "$w/build"
+"$q/predict.zsh" "$w/build" "$w/stage" "$w/run"
+"$q/score.sh" "$w/stage" "$w/run" "$w/mock" synthetic
+"$q/score.sh" "$w/stage" "$w/run" "$w/results" locked
+for f in routes answers scores summary primary
+do
+    cmp "$w/results/$f.csv" "$a/$f.csv"
+done
+```
+
+To rebuild the weather cache, run the generated select.sh on a fresh
+absolute stage path. Follow the [H10 transport procedure](#h10-validation)
+with 1999 through 2002 annual strips including leap year 2000. Pass
+only the stage path to stage.sh after saving the three transport
+directories. It acquires PRISM and generates separate complete and
+masked Parquet inputs. Upstream revisions may require the original
+local cache for a hash match.
+
+V15 and HV15 identify the partial validation inputs. V15 calls T14
+on days with both labels available and restores T13 elsewhere.
+HV15 scores H13 and H11 with this air estimate. The switch
+comparisons use the same station-hour pairs across all arms.
+
+After replay, reproduce the separate post-score disagreement table
+using the same paths. The diagnostic uses forecast values and keys.
+
+```sh
+mkdir "$w/diagnostic"
+diag="$PWD/$r/disagreement.sql"
+(cd "$w/diagnostic" && cat "$w/results/blind.sql" "$diag" | duckdb -no-agent -batch -bail :memory:)
+cmp "$w/diagnostic/disagreement.csv" "$a/disagreement.csv"
+```

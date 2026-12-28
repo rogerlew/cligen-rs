@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261228-prism-outages](20261228-prism-outages/results.md) | EXECUTED-COMPLETE — Partial PRISM improved overall hourly and daily estimates. Switching air models increased hourly change error by 0.256 °C. The RH switch result remains unresolved. |
 | [20261228-h13](20261228-h13/results.md) | EXECUTED-COMPLETE — Blending near observed moisture beat H12 on outage RH at all 18 first-time sites and improved transition accuracy. Hourly RH versus H11 remains unresolved. |
 | [20261228-h12](20261228-h12/results.md) | EXECUTED-COMPLETE — Using H9 on short bracketed gaps beat H10 at 47 of 48 fresh sites without PRISM. H11 retained lower hourly RH error. H12 improved daily means and dew point. |
 | [20261228-h11](20261228-h11/results.md) | EXECUTED-COMPLETE — H11 matched H10 at normal coverage. During a continental PRISM outage H11 lowered hourly RH MAE at 38 of 48 new sites, with a 95% interval crossing zero. |

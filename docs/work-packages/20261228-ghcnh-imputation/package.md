@@ -23,6 +23,10 @@ The [H13 transition trial](../20261228-h13/results.md) blended H9
 and H6 near observed moisture. It beat H12 on both planned RH tests
 at 18 new sites and reduced average daily errors. H11 retained a
 small hourly RH advantage with an interval spanning zero.
+The [partial PRISM outage trial](../20261228-prism-outages/results.md)
+found better daily extrema with intermittent coverage, but switching
+between T13 and T14 raised air change MAE by 0.256 °C. Test a gradual
+transition before adopting partial coverage.
 
 The separate [64-station validation](../20261228-temperature-validation/results.md)
 evaluated T14 with T13 fallback. Preserve that split outside development.
