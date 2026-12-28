@@ -11,6 +11,8 @@ use std::{
 };
 #[path = "rain/score.rs"]
 mod score;
+#[path = "rain/storm.rs"]
+mod storm;
 
 const ROSTER: &str = "d5f389353f1ec0e79333bf18f952d22ea458cf44ec4d6c77bb28692d0e33397b";
 const PRIVATE: &str = "c7c76b36ba50dcd089f6daf22650aa7654843fd33c12c23d153698280c0fd09d";
@@ -129,7 +131,7 @@ impl Cohort {
             }
             targets.insert(r[0].to_owned(), r[3].to_owned());
             if scope == "all"
-                || (matches!(scope, "fifty" | "prior") && &r[2] == "1")
+                || (matches!(scope, "storm" | "fifty" | "prior") && &r[2] == "1")
                 || scope == &r[0]
             {
                 selected.insert(r[0].to_owned());
@@ -140,7 +142,7 @@ impl Cohort {
                 && selected.len()
                     == match scope {
                         "all" => 202,
-                        "fifty" | "prior" => 50,
+                        "fifty" | "prior" | "storm" => 50,
                         _ => 1,
                     },
             "wrong cohort"
@@ -293,6 +295,21 @@ fn estimate(pool: &Pool, t: usize, fallback: Forecast) -> Forecast {
     z.p /= sum;
     z
 }
+fn pool<'a>(
+    edges: &[(usize, String)],
+    data: &'a BTreeMap<String, Gauge>,
+    year: Option<usize>,
+) -> Pool<'a> {
+    edges
+        .iter()
+        .filter_map(|(dist, id)| {
+            let g = &data[id];
+            (g.active.is_empty() || year.is_some_and(|y| g.active.contains(&y)))
+                .then(|| (g, 1. / (*dist as f64).powi(2)))
+        })
+        .take(8)
+        .collect()
+}
 fn predict(
     x: &Gauge,
     edges: &[(usize, String)],
@@ -315,18 +332,7 @@ fn predict(
     }
     ensure!(all.n > 0., "no visible training history");
     let default = all.fit(Forecast::default(), 0.);
-    let pool = |year: Option<usize>| -> Pool<'_> {
-        edges
-            .iter()
-            .filter_map(|(dist, id)| {
-                let g = &data[id];
-                (g.active.is_empty() || year.is_some_and(|y| g.active.contains(&y)))
-                    .then(|| (g, 1. / (*dist as f64).powi(2)))
-            })
-            .take(8)
-            .collect()
-    };
-    let old = pool(None);
+    let old = pool(edges, data, None);
     let mut fit = [Training::default(); 30];
     let prior = 8766. * default.mm;
     let (mut measured, mut estimated) = (prior, prior);
@@ -342,7 +348,7 @@ fn predict(
     for t in bounds {
         let year = axis.year[t / 24];
         if year != prev {
-            selected = pool(Some(year));
+            selected = pool(edges, data, Some(year));
             prev = year;
         }
         let f = estimate(&selected, t, Forecast::default());
@@ -401,7 +407,7 @@ fn infer(inputs: &Path, out: &Path, scope: &str) -> Result<()> {
     let cohort = Cohort::load(inputs, scope)?;
     let axis = Axis::new();
     let (edges, data) = network(inputs, &cohort)?;
-    let grid = if matches!(scope, "fifty" | "prior") {
+    let grid = if matches!(scope, "fifty" | "prior" | "storm") {
         era(inputs, &cohort)?
     } else {
         BTreeMap::new()
@@ -413,14 +419,19 @@ fn infer(inputs: &Path, out: &Path, scope: &str) -> Result<()> {
         .selected
         .par_iter()
         .map(|id| -> Result<_> {
-            let bytes = predict(
-                &data[id],
-                edges.get(id).map_or(&[], Vec::as_slice),
-                &data,
-                &axis,
-                grid.get(id).map(Vec::as_slice),
-                scope == "prior",
-            )?;
+            let links = edges.get(id).map_or(&[][..], Vec::as_slice);
+            let bytes = if scope == "storm" {
+                storm::predict(&data[id], links, &data, &axis, &grid[id])?
+            } else {
+                predict(
+                    &data[id],
+                    links,
+                    &data,
+                    &axis,
+                    grid.get(id).map(Vec::as_slice),
+                    scope == "prior",
+                )?
+            };
             fs::write(temp.join(id), &bytes)?;
             Ok(format!("{id},{}\n", hash(&bytes)))
         })
@@ -438,7 +449,9 @@ fn main() -> Result<()> {
     };
     match action.as_str() {
         "predict" => infer(Path::new(input), Path::new(out), scope)?,
-        "score" => score::run(Path::new(input), Path::new(out), scope)?,
+        "score" | "blocks" | "events" | "thresholds" => {
+            score::run(Path::new(input), Path::new(out), scope, action)?
+        }
         _ => bail!("invalid action"),
     }
     eprintln!(

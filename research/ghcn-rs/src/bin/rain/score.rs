@@ -1,6 +1,18 @@
 //! Only this command can see private eligibility and hidden precipitation.
 use super::*;
 use std::io::{BufWriter, Write};
+#[path = "../ghcn-regions/events.rs"]
+mod events;
+
+#[derive(Clone, Copy)]
+struct Sample {
+    hour: usize,
+    width: usize,
+    x: f64,
+    y: f64,
+    p: f64,
+    n: u8,
+}
 const METHODS: [&str; 6] = [
     "full",
     "annual",
@@ -28,6 +40,9 @@ struct Stats {
 }
 impl Stats {
     fn add(&mut self, y: f64, f: Forecast) {
+        self.add_at(y, f, 0.5);
+    }
+    fn add_at(&mut self, y: f64, f: Forecast, cutoff: f64) {
         let e = f.mm - y;
         self.count += 1;
         self.bias += e;
@@ -36,7 +51,7 @@ impl Stats {
         self.truth += y;
         self.estimate += f.mm;
         let wet = y > 0.;
-        let event = f.p >= 0.5;
+        let event = f.p >= cutoff;
         self.hits += u64::from(wet && event);
         self.misses += u64::from(wet && !event);
         self.false_wet += u64::from(!wet && event);
@@ -99,13 +114,18 @@ fn p99(data: &mut [f64]) -> f64 {
     let i = (data.len() * 99).div_ceil(100) - 1;
     *data.select_nth_unstable_by(i, f64::total_cmp).1
 }
-fn score(truth: &[u8], est: &[u8], window: bool) -> Result<Vec<Stats>> {
-    let k = if window { 6 } else { 4 };
+fn visit(
+    truth: &[u8],
+    est: &[u8],
+    window: bool,
+    k: usize,
+    mut add: impl FnMut(usize, usize, usize, f64, Forecast),
+) -> Result<()> {
     let width = 4 + k * 17;
     ensure!(
         truth.len() >= 8 && (truth.len() - 8).is_multiple_of(16) && est.len().is_multiple_of(width)
     );
-    let mut result: Vec<Stats> = (0..k).map(|_| Stats::default()).collect();
+
     let a = int(truth);
     let len = int(&truth[4..]);
     ensure!(len >= 2 && a + len <= HOURS);
@@ -127,7 +147,7 @@ fn score(truth: &[u8], est: &[u8], window: bool) -> Result<Vec<Stats>> {
             y.is_nan()
                 || (y.is_finite() && y >= 0. && matches!(int(&row[4..]), 1 | 6 | 24 | 168 | 720))
         );
-        for (stats, bytes) in result.iter_mut().zip(p[4..].chunks_exact(17)) {
+        for (j, bytes) in p[4..].chunks_exact(17).enumerate() {
             let f = Forecast {
                 mm: num(bytes),
                 p: num(&bytes[8..]),
@@ -135,14 +155,24 @@ fn score(truth: &[u8], est: &[u8], window: bool) -> Result<Vec<Stats>> {
             };
             ensure!(f.mm.is_finite() && f.mm >= 0. && (0.0..=1.0).contains(&f.p) && f.n <= 8);
             if y.is_finite() {
-                stats.add(y, f);
+                add(j, t, int(&row[4..]), y, f);
             }
         }
     }
     ensure!(pred.next().is_none(), "extra predictions");
+    Ok(())
+}
+fn score(truth: &[u8], est: &[u8], window: bool) -> Result<Vec<Stats>> {
+    let k = if window { 6 } else { 4 };
+    let mut result: Vec<Stats> = (0..k).map(|_| Stats::default()).collect();
+    visit(truth, est, window, k, |j, _, _, y, f| result[j].add(y, f))?;
     Ok(result)
 }
-pub(super) fn run(fx: &Path, pred: &Path, scope: &str) -> Result<()> {
+pub(super) fn run(fx: &Path, pred: &Path, scope: &str, action: &str) -> Result<()> {
+    ensure!(
+        action == "score" || scope == "storm",
+        "diagnostics require storm scope"
+    );
     let cohort = Cohort::load(&fx.join("inputs"), scope)?;
     ensure!(fs::read_to_string(pred.join("scope"))? == scope);
     let private = fx.join("private");
@@ -163,21 +193,44 @@ pub(super) fn run(fx: &Path, pred: &Path, scope: &str) -> Result<()> {
         ensure!(cohort.selected.contains(id) && frozen.insert(id.into(), sha.into()).is_none());
     }
     ensure!(frozen.len() == cohort.selected.len());
+    let load = |id: &String| -> Result<_> {
+        let truth = checked(&private.join(format!("{id}.precipitation")), &labels[id])?;
+        let est = checked(&pred.join(id), &frozen[id])?;
+        Ok((truth, est))
+    };
+    if scope == "storm" {
+        let samples = cohort
+            .selected
+            .par_iter()
+            .map(|id| -> Result<_> {
+                let (truth, est) = load(id)?;
+                let mut rows = vec![Vec::new(); storm::METHODS.len()];
+                visit(&truth, &est, true, rows.len(), |j, hour, width, y, f| {
+                    rows[j].push(Sample {
+                        hour,
+                        width,
+                        x: f.mm,
+                        y,
+                        p: f.p,
+                        n: f.n,
+                    });
+                })?;
+                Ok((id.as_str(), rows))
+            })
+            .collect::<Result<Vec<_>>>()?;
+        return diagnostics(action, &samples);
+    }
     let mut scores = cohort
         .selected
         .par_iter()
         .map(|id| -> Result<_> {
-            let truth = checked(&private.join(format!("{id}.precipitation")), &labels[id])?;
-            let est = checked(&pred.join(id), &frozen[id])?;
+            let (truth, est) = load(id)?;
             Ok((id, score(&truth, &est, matches!(scope, "fifty" | "prior"))?))
         })
         .collect::<Result<Vec<_>>>()?;
     let mut pooled: Vec<Stats> = (0..scores[0].1.len()).map(|_| Stats::default()).collect();
     let mut out = BufWriter::new(std::io::stdout().lock());
-    writeln!(
-        out,
-        "station,method,n,bias,mae,rmse,truth_mm,predicted_mm,hits,misses,false_wet,precision,recall,brier,zero,one,truth_p99,predicted_p99"
-    )?;
+    writeln!(out, "{HEADER}")?;
     for (id, site) in &mut scores {
         for (i, stats) in site.iter_mut().enumerate() {
             pooled[i].merge(stats);
@@ -220,4 +273,107 @@ fn no_natural_gaps_or_extra_keys() {
     assert!(score(&truth, &pred[..72], false).is_err());
     pred[72] = 1;
     assert!(score(&truth, &pred, false).is_err());
+}
+
+const HEADER: &str = "station,method,n,bias,mae,rmse,truth_mm,predicted_mm,hits,misses,false_wet,precision,recall,brier,zero,one,truth_p99,predicted_p99";
+
+fn diagnostics(action: &str, sites: &[(&str, Vec<Vec<Sample>>)]) -> Result<()> {
+    ensure!(
+        sites.len() == 50
+            && sites.iter().map(|(_, m)| m[0].len()).sum::<usize>() == 57553
+            && sites
+                .iter()
+                .flat_map(|(_, m)| &m[0])
+                .filter(|r| r.y > 0.)
+                .count()
+                == 3745
+    );
+    let mut out = BufWriter::new(std::io::stdout().lock());
+    match action {
+        "thresholds" => {
+            let mut report = String::from(events::THRESHOLD_HEADER);
+            let series: Vec<_> = sites.iter().map(|(id, m)| (*id, m[4].as_slice())).collect();
+            events::thresholds(&mut report, &series);
+            out.write_all(report.as_bytes())?;
+        }
+        "events" => {
+            out.write_all(events::HEADER.as_bytes())?;
+            for (j, name) in storm::METHODS
+                .into_iter()
+                .chain(["bridge_third"])
+                .enumerate()
+            {
+                let mut total = events::Stats::default();
+                for (id, m) in sites {
+                    let stats = if j == storm::METHODS.len() {
+                        // Change the event decision only. Never threshold expected mm.
+                        let mut rows = m[4].clone();
+                        for r in &mut rows {
+                            r.p = f64::from(r.p >= 1. / 3.);
+                        }
+                        events::Stats::from_station(&rows)
+                    } else {
+                        events::Stats::from_station(&m[j])
+                    };
+                    out.write_all(stats.line(id, name).as_bytes())?;
+                    total.merge(stats);
+                }
+                out.write_all(total.line("all", name).as_bytes())?;
+            }
+        }
+        "score" | "blocks" => {
+            writeln!(
+                out,
+                "{}",
+                if action == "blocks" {
+                    HEADER.replacen("station", "hours", 1)
+                } else {
+                    HEADER.into()
+                }
+            )?;
+            for (j, name) in storm::METHODS
+                .into_iter()
+                .chain(["bridge_third"])
+                .enumerate()
+            {
+                let mut total = Stats::default();
+                let mut blocks = BTreeMap::<usize, Stats>::new();
+                let cutoff = if j == storm::METHODS.len() {
+                    1. / 3.
+                } else {
+                    0.5
+                };
+                for (id, m) in sites {
+                    let mut site = Stats::default();
+                    for &r in &m[j.min(4)] {
+                        let f = Forecast {
+                            mm: r.x,
+                            p: r.p,
+                            n: r.n,
+                        };
+                        if action == "blocks" {
+                            blocks.entry(r.width).or_default().add_at(r.y, f, cutoff);
+                        } else {
+                            site.add_at(r.y, f, cutoff);
+                        }
+                    }
+                    if action == "score" {
+                        total.merge(&site);
+                        site.report(&mut out, id, name)?;
+                    }
+                }
+                if action == "blocks" {
+                    ensure!(blocks.len() == 5);
+                    for (duration, mut stats) in blocks {
+                        stats.report(&mut out, &duration.to_string(), name)?;
+                    }
+                } else {
+                    total.report(&mut out, "pooled", name)?;
+                }
+            }
+        }
+        _ => bail!("invalid diagnostic action"),
+    }
+    out.flush()?;
+    Ok(())
 }
