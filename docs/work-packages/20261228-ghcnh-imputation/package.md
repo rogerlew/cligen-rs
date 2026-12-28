@@ -222,8 +222,8 @@ supplied role and mask. Reject unsupported delivery years explicitly.
 Keep the pilot's borrowed storm parameters out of performance claims.
 
 The operator also requested a separate [hourly precipitation comparison](artifacts/hourly-comparison.md)
-on all original hidden hours at the 41 PRISM-covered stations. This uses
-the hourly receipt and leaves the daily evaluation open.
+on all original hidden hours at the 41 PRISM-covered stations. MICE and PHIGI
+both passed the hourly receipt checks. The daily evaluation remains open.
 
 ## Scorecard and decision rule
 

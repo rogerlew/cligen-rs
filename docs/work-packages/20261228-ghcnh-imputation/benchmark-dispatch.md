@@ -64,6 +64,26 @@ For a precipitation-only request, apply the checklist with these changes.
   in place of the daily schema. Apply all release checks to station-hours.
   Do not infer zero from an absent prediction.
 
+### Synthetic preflight and timing
+
+When the operator authorizes autonomous troubleshooting, use a separate
+disposable environment for each method. Test the documented executable
+on synthetic weather with known gaps. Keep diagnostics local to that
+environment. Limit them to public CLI options, installation checks,
+input and output formats, and synthetic fixture checks. The source,
+traceback, implementation and data restrictions still apply. Transfer
+only a sealed invocation to a fresh benchmark runner. Register its digest
+and the scorer before each full attempt. Never send external predictions,
+scripts or unfiltered diagnostics to the development team.
+
+When timing is requested, the trusted coordinator measures launch to exit
+outside the station sandbox. Measure the full batch and scoring separately.
+For the 41-site experiment record the worker limit, wall milliseconds,
+median and nearest-rank p95 of the 41 station durations, plus the elapsed
+time of the scoring attempt if it ran. Validate counts and bounds and
+join these aggregates by opaque run ID. Keep failure receipts at four
+fields. Report failed-attempt time separately from successful throughput.
+
 ## Fresh-agent instructions
 
 > Project cligen-rs, starting branch feat/ghcn at the supplied request

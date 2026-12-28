@@ -1,0 +1,38 @@
+[
+  {
+    "workers": 10,
+    "stations": 41,
+    "elapsed_ms": 39144,
+    "station_median_ms": 8594,
+    "station_p95_ms": 9695,
+    "score_attempt_ms": null,
+    "run": "044369aa-f2a7-49d2-9b2e-dcfb8a124dff"
+  },
+  {
+    "workers": 10,
+    "stations": 41,
+    "elapsed_ms": 63850,
+    "station_median_ms": 13459,
+    "station_p95_ms": 18633,
+    "score_attempt_ms": 373,
+    "run": "75adf041-6812-47d8-97a7-19d7e876a5bd"
+  },
+  {
+    "workers": 10,
+    "stations": 41,
+    "elapsed_ms": 44194,
+    "station_median_ms": 9614,
+    "station_p95_ms": 10706,
+    "score_attempt_ms": 373,
+    "run": "811c8870-3ba5-45cd-b3bf-4d6d34eb8263"
+  },
+  {
+    "workers": 10,
+    "stations": 41,
+    "elapsed_ms": 26162,
+    "station_median_ms": 5622,
+    "station_p95_ms": 7066,
+    "score_attempt_ms": null,
+    "run": "d0d0757c-e574-4e82-8477-abfef5d066f2"
+  }
+]

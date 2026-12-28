@@ -1,5 +1,18 @@
 [
   {
+    "run": "044369aa-f2a7-49d2-9b2e-dcfb8a124dff",
+    "method": "PHIGI",
+    "base": "2884a9b1185b868780c100dbdf3b72bf84886f62",
+    "revision": "a82362114d495c7d41c1ff1f18c5853e905b9970",
+    "inputs": "666301b87264cfb1d4891327d4d8342758ae2448fbb27853b3b2bedb4cd94d1a",
+    "runtime": "91d36aff44cf5f3a61413b3b176928562e6c54534107af8d5217bcb3c9ab8c87",
+    "keys": "e480db94523e14bdbcda8b11711c2e90674a58cce80d17f6378b7379a88e0b2c",
+    "frozen": "12b91a3c2f046d92b6399d11047461f9ef1be5dcad8ed568aeed137949dad768",
+    "invocation": "c29b67ab6ae746d614b93cae8684c7e6e3efc96f947233f233c2860a995d4ee4",
+    "scorer": "14b52523f40d1391627e9957bdf169841edbd043509b122eb00c0ee9baddbd33",
+    "access": "system"
+  },
+  {
     "run": "05a3252f-4884-489f-b5c9-fd3550b19bf0",
     "method": "PHIGI",
     "base": "bbbd26760e1720415a6ea9de5abc622c7a698f3d",
@@ -65,6 +78,32 @@
     "access": "system"
   },
   {
+    "run": "75adf041-6812-47d8-97a7-19d7e876a5bd",
+    "method": "MICE",
+    "base": "2884a9b1185b868780c100dbdf3b72bf84886f62",
+    "revision": "a82362114d495c7d41c1ff1f18c5853e905b9970",
+    "inputs": "666301b87264cfb1d4891327d4d8342758ae2448fbb27853b3b2bedb4cd94d1a",
+    "runtime": "91d36aff44cf5f3a61413b3b176928562e6c54534107af8d5217bcb3c9ab8c87",
+    "keys": "e480db94523e14bdbcda8b11711c2e90674a58cce80d17f6378b7379a88e0b2c",
+    "frozen": "12b91a3c2f046d92b6399d11047461f9ef1be5dcad8ed568aeed137949dad768",
+    "invocation": "5b3f4a999bd34db97f05ac6e77113acc056de718fda1e2b9712dd483fb5046e7",
+    "scorer": "14b52523f40d1391627e9957bdf169841edbd043509b122eb00c0ee9baddbd33",
+    "access": "system"
+  },
+  {
+    "run": "811c8870-3ba5-45cd-b3bf-4d6d34eb8263",
+    "method": "PHIGI",
+    "base": "2884a9b1185b868780c100dbdf3b72bf84886f62",
+    "revision": "a82362114d495c7d41c1ff1f18c5853e905b9970",
+    "inputs": "666301b87264cfb1d4891327d4d8342758ae2448fbb27853b3b2bedb4cd94d1a",
+    "runtime": "91d36aff44cf5f3a61413b3b176928562e6c54534107af8d5217bcb3c9ab8c87",
+    "keys": "e480db94523e14bdbcda8b11711c2e90674a58cce80d17f6378b7379a88e0b2c",
+    "frozen": "12b91a3c2f046d92b6399d11047461f9ef1be5dcad8ed568aeed137949dad768",
+    "invocation": "ab9e7755fbb88a605199dac058cc6dcbceb5c975fc566098b068f525e5db06d1",
+    "scorer": "14b52523f40d1391627e9957bdf169841edbd043509b122eb00c0ee9baddbd33",
+    "access": "system"
+  },
+  {
     "run": "988de9cc-5e6d-4f6a-84ed-24e7a0bc8680",
     "method": "MICE",
     "base": "bbbd26760e1720415a6ea9de5abc622c7a698f3d",
@@ -75,6 +114,19 @@
     "frozen": "12b91a3c2f046d92b6399d11047461f9ef1be5dcad8ed568aeed137949dad768",
     "invocation": "e303ce8ef3f4761dbe1c2f7bef42dc36af3b8eb701044dfc07ebbafb59f0f0e5",
     "scorer": "e7d0140135fc9007a6dce6d2cadc71258070a95a2f4b9bfa974d6f8bcd9cf4eb",
+    "access": "system"
+  },
+  {
+    "run": "d0d0757c-e574-4e82-8477-abfef5d066f2",
+    "method": "MICE",
+    "base": "2884a9b1185b868780c100dbdf3b72bf84886f62",
+    "revision": "a82362114d495c7d41c1ff1f18c5853e905b9970",
+    "inputs": "666301b87264cfb1d4891327d4d8342758ae2448fbb27853b3b2bedb4cd94d1a",
+    "runtime": "91d36aff44cf5f3a61413b3b176928562e6c54534107af8d5217bcb3c9ab8c87",
+    "keys": "e480db94523e14bdbcda8b11711c2e90674a58cce80d17f6378b7379a88e0b2c",
+    "frozen": "12b91a3c2f046d92b6399d11047461f9ef1be5dcad8ed568aeed137949dad768",
+    "invocation": "ff4f8e0c661f4c17a98012f4c70738e2273284b37c690907f48be0d1d5f18442",
+    "scorer": "14b52523f40d1391627e9957bdf169841edbd043509b122eb00c0ee9baddbd33",
     "access": "system"
   },
   {

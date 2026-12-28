@@ -23,7 +23,7 @@ Evaluate wet-spell recovery, heavy rain, station water balance, auxiliary
 forcing and uncertainty before daily delivery.
 Keep external comparisons isolated under
 the [fresh-agent protocol](work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
-Track the [41-site hourly benchmark](work-packages/20261228-ghcnh-imputation/artifacts/hourly-comparison.md) separately from daily delivery.
+Interpret the [timed 41-site hourly benchmark](work-packages/20261228-ghcnh-imputation/artifacts/hourly-comparison.md) separately from daily delivery.
 Freeze independent evaluation before national confirmation. Reserve
 1996–2025 for future normals and station parameter generation.
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).

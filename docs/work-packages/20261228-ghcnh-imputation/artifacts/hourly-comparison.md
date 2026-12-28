@@ -1,5 +1,11 @@
 # Hourly precipitation on the 41 covered development stations
 
+**Both methods completed all 41 stations and 48,261 hidden hours.**
+MICE had slightly lower MAE. PHIGI had lower RMSE and a smaller dry
+bias. Its batch took 44.194 seconds versus 63.850 seconds for MICE,
+plus 0.373 seconds per method for scoring. These are single successful
+runs. See [timing and scope](#timed-comparison).
+
 The operator selected the [PRISM-covered stations](prism-audit.csv) and
 every original hidden precipitation hour, including dry hours. The
 evaluation starts at 2019-01-01 08:00 UTC and ends just before
@@ -18,20 +24,25 @@ predictions against the case list reproduced the
 | Rust bridge | 0.08223 | 0.55007 | −0.00024 |
 | Rust with PRISM, corrected half | 0.07749 | 0.51354 | +0.00276 |
 | Rust with PRISM, corrected fraction | 0.07607 | 0.52494 | +0.00282 |
+| [WEPPCLIFF MICE](hourly-receipts/75adf041-6812-47d8-97a7-19d7e876a5bd.json) | 0.11867 | 0.97548 | −0.02189 |
+| [WEPPCLIFF PHIGI](hourly-receipts/811c8870-3ba5-45cd-b3bf-4d6d34eb8263.json) | 0.12218 | 0.86205 | −0.01874 |
 
-**Neither WEPPCLIFF method returned a score.** Four isolated requests
-per method targeted all 41 stations. MICE returned `output_invalid` on
-each attempt, so the scorer could not validate a complete hourly series.
-PHIGI returned `run_failed` on each attempt. The failure receipts do not
-identify the cause. No station was dropped, no partial score was released
-and no ranking against either method is supported.
+The external controls had different predictor access from Rust, and
+the Rust corrections were developed on these cases. Interpret these
+figures as descriptive system errors on this fixture. The timed runs
+below used the same case and input hashes as the initial attempts.
+
+## Initial attempts
+
+Neither method returned a score during the first four attempts. The
+failure receipts do not identify a cause. No partial score was released.
 
 The [run index](hourly-receipts/index.json) records the pinned local
 WEPPCLIFF-Python 2.1.1 revision, Rust revision, predictor access class
 and SHA-256 identities. Each opaque run ID names one closed receipt.
-The seed was 20261228. Each method used five station workers with a
+The seed was 20261228. Initial runs used five station workers with a
 300-second per-station limit. Only registered failure codes came back
-from the isolated comparison.
+from those initial attempts.
 
 | Input and output checks | MICE | PHIGI |
 | --- | --- | --- |
@@ -70,7 +81,7 @@ the fixes for positional JSON arrays and duplicate native offsets.
 Synthetic tests covered object shape, counts, duplicate fields, metric
 bounds, endpoint alignment and breakpoint integration. The reviewer
 also flagged the risk of mixing representations. Neither third request
-produced a score. The final requests required a single breakpoint file
+produced a score. The fourth requests required a single breakpoint file
 per station and used the non-rain weather calendar for run boundaries.
 The reviewer verified removal of the fallback and reported no open findings.
 
@@ -80,3 +91,50 @@ The absolute errors summed to the held-out 3,609.4 mm. It rejected a
 duplicate station file. Always predicting zero has a lower MAE than the
 Rust estimates here, but misses all of that water and has higher RMSE.
 Report bias and RMSE alongside MAE for this dry-heavy sample.
+
+## Timed comparison
+
+We held the input and case digests fixed. Each method had a separate
+disposable environment to test the public interface with synthetic
+weather and known gaps. Synthetic checks had no access to development
+answers or candidate forecasts. A fresh runner executed each registered
+full-batch request. The independent scorer required one finite,
+nonnegative prediction per interval, all 26,304 ordered interval ends
+at each site, and at least 90% agreement within 0.051 mm on visible
+hours of 0.1 mm or more at each station. It scored the 48,261 hidden
+targets only. Independent reviewer `review_receipt` checked the new
+scorer and receipt validation at base `2884a9b` and found no issues.
+
+The timed batches ran separately on an Apple M4. Each used up to ten
+concurrent station processes. The trusted parent measured elapsed time
+from process launch to exit with a monotonic clock. Batch time includes
+sandbox startup, station input, CLI execution and output conversion.
+It excludes staging, dependency installation, identity checks and the
+separately timed scoring process. Station p95 is the 39th of 41 sorted
+durations. Failed runs measure time spent attempting the job only.
+
+For a Rust reference we timed the existing 50-site replay with ten
+Rayon workers. Each trial regenerated the storm bridge, ran the PRISM
+stage against the identical staged bridge and scored the hourly
+forecasts. The PRISM stage covers 41 stations and passes through nine
+others. The clock includes launch and file I/O, and excludes acquisition,
+cache preparation, compilation and digest verification. Every trial
+matched both frozen forecast manifests and reproduced the entire
+[score table](prism-score.csv). The different station counts, inputs
+and executable boundaries rule out a direct speedup claim.
+
+[Native trial times](hourly-native-timing.csv) include one warm-up
+followed by five measurements. The median total was 272.171 ms
+(range 264.350–273.063 ms). The separate stage medians were 191.884 ms
+for storm estimation, 56.850 ms for PRISM and 19.541 ms for scoring.
+These medians come from different trials.
+
+[External timing measurements](hourly-timing.json) are in milliseconds.
+The table shows seconds. A dash indicates that scoring never started.
+
+| Request | Batch | Station median | Station p95 | Scoring |
+| --- | ---: | ---: | ---: | ---: |
+| [MICE, failed](hourly-receipts/d0d0757c-e574-4e82-8477-abfef5d066f2.json) | 26.162 | 5.622 | 7.066 | — |
+| [PHIGI, failed](hourly-receipts/044369aa-f2a7-49d2-9b2e-dcfb8a124dff.json) | 39.144 | 8.594 | 9.695 | — |
+| [PHIGI, complete](hourly-receipts/811c8870-3ba5-45cd-b3bf-4d6d34eb8263.json) | 44.194 | 9.614 | 10.706 | 0.373 |
+| [MICE, complete](hourly-receipts/75adf041-6812-47d8-97a7-19d7e876a5bd.json) | 63.850 | 13.459 | 18.633 | 0.373 |
