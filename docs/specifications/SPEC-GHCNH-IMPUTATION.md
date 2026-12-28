@@ -245,3 +245,9 @@ on covered complete evaluation days that have synthetic gaps and no
 natural gaps. `audit` summarizes eligible and excluded days, including
 conflicts between the grid and visible gauges. This experiment is
 potentially exposed to the hidden station measurements through PRISM.
+
+The [second PRISM experiment](../work-packages/20261228-ghcnh-imputation/artifacts/prism-correction.json)
+appends corrected_half and corrected_fraction triples to the original
+four in the same scope. Audit additionally reports visible training
+totals and ratios for the covered stations. Uncovered rows have empty
+training fields. Rebuild predictions when switching between revisions.

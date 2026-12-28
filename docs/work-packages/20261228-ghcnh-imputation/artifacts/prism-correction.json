@@ -1,0 +1,7 @@
+{
+ "id":"prism-window-v2",
+ "parent":"prism-window-v1",
+ "reason":"Strict grid allocation improved daily MAE but overshot masked precipitation volume by 19.8%. Bias varied by site.",
+ "fit":"Per site use only full 24-hour noon-to-noon days in the window with no missing target values. Multiply grid totals by sum of accepted station rain divided by sum of PRISM rain on those exact days. Require finite positive totals on both sides. No label from any day containing a natural or artificial gap. Fit once over visible days before any allocation.",
+ "methods":"Add corrected_half and corrected_fraction after the four frozen methods. Use corrected daily totals before subtracting observed rain. Keep the original volume blend weights, odds adjustment, edge exemptions, sites and reports. Record training day counts, both training totals and factors. Recheck the original four methods and report all tradeoffs. Retrospective development only."
+}
