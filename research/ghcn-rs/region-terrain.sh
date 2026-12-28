@@ -13,7 +13,7 @@ awk -F, 'BEGIN{print "target,donor,meters,eligible,accepted,original,expanded,ba
 NR==FNR{if(FNR>1)pair[FNR-1]=$1","$2","$3","$4","$5","$6","$7;next}
 {group=int((FNR-1)/5)+1; pos=(FNR-1)%5
  if(pos==0){bad=0;high=-500}
- if(NF!=3 || $3=="" || $3+0 < -500 || $3+0 > 7000)bad=1
+ if(NF!=3 || $3 !~ /^[-+]?[0-9]+([.][0-9]+)?([Ee][-+]?[0-9]+)?$/ || $3+0 < -500 || $3+0 > 7000)bad=1
  if(pos==0)start=$3+0
  if(pos>0&&pos<4&&$3+0>high)high=$3+0
  if(pos==4){edge=start>$3+0?start:$3+0

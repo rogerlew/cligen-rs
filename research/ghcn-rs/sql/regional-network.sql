@@ -15,7 +15,7 @@ SELECT station,eligible,greatest(first_hour,timestamp '2019-01-01 08:00') AS a,
 FROM obs.quality WHERE element='precipitation' AND station IN (SELECT donor FROM edges);
 CREATE TEMP TABLE coverage AS
 SELECT bounds.station,eligible,date_diff('hour',a,b)-coalesce(sum(
-  date_diff('hour',greatest(g.first_hour,a),least(g.last_hour+interval '1 hour',b))),0) AS accepted
+  date_diff('hour',greatest(g.first_hour,a),least(g.last_hour+interval '1 hour',b))) FILTER (WHERE g.station IS NOT NULL),0) AS accepted
 FROM bounds LEFT JOIN obs.gaps g ON g.station=bounds.station AND g.element='precipitation' AND g.last_hour>=a AND g.first_hour<b
 WHERE a<b
 GROUP BY bounds.station,eligible,a,b;
