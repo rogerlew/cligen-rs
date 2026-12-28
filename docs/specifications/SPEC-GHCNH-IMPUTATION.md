@@ -451,3 +451,22 @@ NOAA interval and must agree throughout. Exclude stations without
 visible endpoints or 85% visible hours. `predict INPUTS OUT validation`
 requires pinned masked inputs, emits S0–S2 only and has no access to
 block lengths or answers. The validation scorer uses locked predictions.
+
+### Daily solar comparison
+
+The [solar benchmark](../work-packages/20261228-solar-comparison/package.md)
+binds the daily gate to 27 stations and 1,008 station-days. A station
+submission contains exactly date and solar_mj in MJ/m² for 1,096
+chronological days. Unresolved dates outside the scored keys may be
+blank. Reject missing targets, negative energy, values over 60 MJ/m²
+and visible agreement below 98% within 0.1 MJ/m² at any station.
+Only the scorer authenticates a successful aggregate. It contains the
+version, request digest, method, status, sites, days, elapsed_ms and
+solar_mj with pooled bias, MAE and RMSE. Failure receipts contain only
+version, request digest, method and status. Timing is recorded separately.
+
+A diagnostic request can bind the same checks to one of the two
+predeclared partitions of the daily manifest (20 sites and 769 days,
+or 7 sites and 239 days). Each requires a fresh registration, exact
+coverage of its partition and the original per-site agreement check.
+A partition cannot issue a full-panel result.

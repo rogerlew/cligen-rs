@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261228-solar-comparison](20261228-solar-comparison/results.md) | EXECUTED-HOLD-FULL-COVERAGE — MICE scored on seven sites and 239 days. Full-panel visible agreement failed. PHIGI preflight failed. |
 | [20261228-solar-validation](20261228-solar-validation/results.md) | EXECUTED-COMPLETE — Independent validation on 71 new USCRN stations. S2 reduced station mean daylight MAE 8.2% against ERA5. |
 | [20261228-solar](20261228-solar/results.md) | EXECUTED-COMPLETE — Six solar estimates tested on 29 USCRN development stations. Same-hour corrections with nearby observations led daylight MAE. |
 | [20261228-thermo-comparison](20261228-thermo-comparison/results.md) | EXECUTED-COMPLETE — Blind MICE and PHIGI comparisons on daily temperature extremes and mean dew point, 615 matched days at 18 development sites. |

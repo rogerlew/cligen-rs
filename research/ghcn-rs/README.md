@@ -1049,3 +1049,35 @@ The first interval starts 2015-01-01 08Z. The first source value ends
 at 09Z. Include hours 0 through 8 of 2018 to cover the final intervals.
 Run replay after extraction. The source manifests are pinned to the
 original snapshot. Revisions require a new validation identifier.
+
+## Daily solar comparison
+
+The [solar comparison](../../docs/work-packages/20261228-solar-comparison/package.md)
+uses only the development channels. Run `bash research/ghcn-rs/solar-comparison/replay.sh`
+on macOS to reproduce the native daily predictions, exact scoring keys
+and synthetic handoff checks. Run `zsh research/ghcn-rs/solar-comparison/time.zsh`
+after staging to time the 27-site hourly-to-daily batch. Append `other`
+for the seven-site diagnostic. The private
+timing build skips S3–S5, writes S2 daily energy in Parquet and checks
+all 1,008 estimates against the frozen forecasts. Neither command
+launches external software for imputation.
+
+The offline replay uses weather.parquet and its JSON sidecar in the
+comparison package's ignored raw/data directory. To reconstruct the
+weather cache use the [solar point list](#solar-development-experiment)
+and 2019–2021 grid procedure for temperature_2m, dew_point_2m,
+wind_u_component_10m, wind_v_component_10m and precipitation, in separate
+field directories under raw. Verify artifacts/transport.sha256 from raw.
+Compile weather.rs with Rust 2024, run from raw and redirect stdout to
+weather.ndjson. Use DuckDB to save the cache.
+
+```sql
+COPY (FROM read_json_auto('weather.ndjson') ORDER BY station,field)
+TO 'data/weather.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
+```
+
+Only fresh agents can run the external methods under the
+[dispatch protocol](../../docs/work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
+The trusted gate derives its station and metric checks from the
+thermal harness. The sealed commands, individual outputs, and
+temporary station inputs are disposable.
