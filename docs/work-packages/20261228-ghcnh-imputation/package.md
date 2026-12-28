@@ -18,6 +18,11 @@ review and [replay commands](../../../research/ghcn-rs/README.md#regional-storm-
 The joint method missed 822 of 1,205 complete observed wet spells. Keep
 the controls while investigating storm timing.
 
+The [conditional storm experiment](artifacts/storm-results.md) checks
+neighboring hours, visible gap boundaries and 32 sampled sequences per
+site. Boundary conditions helped most on short outages. Samples improved
+heavy-rain statistics but frequently placed storms at the wrong time.
+
 ## Objective
 
 Recover weather during internal outages without modifying measurements.

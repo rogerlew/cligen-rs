@@ -263,3 +263,35 @@ name after failure. The optional timing command uses the packed cache.
 
 See [regional results](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/regional-development.md)
 for the three-year donor rules, timing, storm metrics and limitations.
+
+## Conditional storms
+
+Use the [annual rain gauge fixture](#annual-rain-gauges) and its release
+build environment. No additional data acquisition is necessary. These
+commands verify the deterministic estimates and all 32 draws against the
+tracked manifests, hourly scores, event diagnostics and summaries.
+
+```sh
+set -e
+shasum -a 256 -c "$p/artifacts/storm-implementation.sha256"
+trial=$(mktemp -d "$work/storm-run-XXXXXX")
+"$r/replay-storm.sh" "$fx" "$trial/replay"
+RAYON_NUM_THREADS=1 "$r/replay-storm.sh" "$fx" "$trial/single"
+"$r/time-storm.zsh" "$fx" "$trial/timing" > "$trial/times.csv"
+```
+
+For model edits, run the isolated predictor on a fresh output directory
+and score the frozen files separately. Use `scope=draws` for simulation.
+The extra actions `blocks` and `thresholds` apply to `storm` only.
+
+```sh
+scope=storm
+rain="$CARGO_TARGET_DIR/release/ghcn-rain"
+"$r/predict-macos.sh" "$rain" "$fx" "$trial/$scope" "$scope"
+"$rain" score "$fx" "$trial/$scope" "$scope" > "$trial/$scope.csv"
+"$rain" events "$fx" "$trial/$scope" "$scope" > "$trial/$scope-events.csv"
+```
+
+[Measured results](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/storm-results.md)
+cover gap length, wet-hour accuracy, event timing, rainfall extremes
+and the limits of individual weather realizations.
