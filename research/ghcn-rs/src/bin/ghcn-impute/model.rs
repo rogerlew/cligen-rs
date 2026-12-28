@@ -68,13 +68,14 @@ pub fn run(inputs: &Path, out: &Path, selection: &str) -> Result<()> {
         matches!(denied,Err(ref e) if e.kind()==std::io::ErrorKind::PermissionDenied),
         "private directory unprotected, launch in isolation"
     );
-    let list = keys(inputs, selection)?;
+    let roster = roster(inputs)?;
+    let list = keys(&roster, selection)?;
     let months = axis();
     let work = create(out)?;
     let files = list
         .par_iter()
         .map(|key| -> Result<String> {
-            let data = fs::read(inputs.join(key))?;
+            let data = verified(&inputs.join(key), &roster[key].1)?;
             ensure!(data.len() >= 20 && (data.len() - 4).is_multiple_of(8));
             let values: Vec<_> = data[4..].chunks_exact(8).map(number).collect();
             let bytes = predict(

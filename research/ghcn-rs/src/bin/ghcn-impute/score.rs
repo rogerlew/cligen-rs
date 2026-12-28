@@ -108,13 +108,9 @@ fn manifest(p: &Path) -> Result<BTreeMap<String, (String, String)>> {
     Ok(map)
 }
 pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
-    let list = keys(&fx.join("inputs"), selection)?;
+    let list = keys(&roster(&fx.join("inputs"))?, selection)?;
     let private = fx.join("private");
-    ensure!(
-        digest(&fs::read(private.join("manifest.csv"))?)
-            == "c7c76b36ba50dcd089f6daf22650aa7654843fd33c12c23d153698280c0fd09d",
-        "unrecognized eligibility manifest"
-    );
+    verified(&private.join("manifest.csv"), PRIVATE)?;
     let known = manifest(&private.join("manifest.csv"))?;
     let frozen = manifest(&pred.join("frozen.csv"))?;
     ensure!(frozen.len() == list.len());

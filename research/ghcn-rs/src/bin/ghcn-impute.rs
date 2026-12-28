@@ -18,6 +18,22 @@ mod model;
 #[path = "ghcn-impute/score.rs"]
 mod score;
 
+const ROSTER: &str = "d5f389353f1ec0e79333bf18f952d22ea458cf44ec4d6c77bb28692d0e33397b";
+const PRIVATE: &str = "c7c76b36ba50dcd089f6daf22650aa7654843fd33c12c23d153698280c0fd09d";
+fn verified(path: &Path, sha: &str) -> Result<Vec<u8>> {
+    ensure!(
+        path.symlink_metadata()?.is_file(),
+        "not a regular file {}",
+        path.display()
+    );
+    let bytes = fs::read(path)?;
+    ensure!(
+        digest(&bytes) == sha,
+        "unexpected input digest {}",
+        path.display()
+    );
+    Ok(bytes)
+}
 const HOURS: usize = 403248;
 const FIELDS: [&str; 6] = [
     "temperature",
@@ -82,35 +98,36 @@ fn field(key: &str) -> Result<usize> {
         .position(|&f| f == key)
         .context("unknown field")
 }
-fn keys(root: &Path, selection: &str) -> Result<Vec<String>> {
-    let roster = fs::read_to_string(root.join("roster.csv"))?;
-    ensure!(
-        digest(roster.as_bytes())
-            == "d5f389353f1ec0e79333bf18f952d22ea458cf44ec4d6c77bb28692d0e33397b",
-        "unrecognized development fixture"
-    );
-    let mut keys = vec![];
-    for line in roster.lines().skip(1) {
+fn roster(root: &Path) -> Result<BTreeMap<String, (bool, String)>> {
+    let text = String::from_utf8(verified(&root.join("roster.csv"), ROSTER)?)?;
+    let mut entries = BTreeMap::new();
+    for line in text.lines().skip(1) {
         let parts: Vec<_> = line.split(',').collect();
+        ensure!(parts.len() == 4 && station(parts[0]) && field(parts[1])? < 2);
+        let key = format!("{}.{}", parts[0], parts[1]);
         ensure!(
-            parts.len() == 4 && station(parts[0]) && field(parts[1])? < 2,
-            "bad roster"
+            entries
+                .insert(key, (parts[2] == "1", parts[3].to_owned()))
+                .is_none()
         );
-        let chosen = match selection {
+    }
+    Ok(entries)
+}
+fn keys(roster: &BTreeMap<String, (bool, String)>, selection: &str) -> Result<Vec<String>> {
+    let mut list = Vec::new();
+    for (key, (subset, _)) in roster {
+        let id = &key[..11];
+        if match selection {
             "all" => true,
-            "pilot" => PILOTS.contains(&parts[0]),
-            "fifty" => parts[2] == "1",
-            id => id == parts[0],
-        };
-        if chosen {
-            keys.push(format!("{}.{}", parts[0], parts[1]));
+            "pilot" => PILOTS.contains(&id),
+            "fifty" => *subset,
+            x => x == id,
+        } {
+            list.push(key.clone());
         }
     }
-    ensure!(
-        !keys.is_empty() && keys.iter().collect::<BTreeSet<_>>().len() == keys.len(),
-        "no matching series or duplicate key"
-    );
-    Ok(keys)
+    ensure!(!list.is_empty(), "no matching series");
+    Ok(list)
 }
 fn main() -> Result<()> {
     let t = Instant::now();
@@ -140,5 +157,28 @@ fn main() -> Result<()> {
         rayon::current_num_threads(),
         t.elapsed().as_secs_f64()
     );
+    Ok(())
+}
+
+#[test]
+fn tamper_rejected_before_decode() -> Result<()> {
+    let tmp = std::env::temp_dir().join(format!("ghcn-input-{}", std::process::id()));
+    fs::create_dir(&tmp)?;
+    let file = tmp.join("input");
+    fs::write(&file, b"fixture")?;
+    let want = digest(b"fixture");
+    assert!(verified(&file, &want).is_ok());
+    fs::write(&file, b"changed")?;
+    assert!(verified(&file, &want).is_err());
+    assert!(verified(&tmp, &want).is_err());
+    #[cfg(unix)]
+    {
+        let link = tmp.join("alias");
+        std::os::unix::fs::symlink(&file, &link)?;
+        assert!(verified(&link, &digest(b"changed")).is_err());
+        fs::remove_file(link)?;
+    }
+    fs::remove_file(file)?;
+    fs::remove_dir(tmp)?;
     Ok(())
 }

@@ -42,6 +42,7 @@ fn calendar() -> Result<()> {
 fn windows(src: &Path, id: &str, site: &mut Site) -> Result<Vec<u16>> {
     let mut blocks = vec![0; HOURS];
     let mut stop = 0;
+    ensure!(src.join("blocks.csv").symlink_metadata()?.is_file());
     for row in csv::ReaderBuilder::new()
         .has_headers(false)
         .from_path(src.join("blocks.csv"))?
@@ -312,6 +313,10 @@ pub fn run(hourly: &Path, out: &Path) -> Result<()> {
             private.push_str(&format!("{key},{x},{y}\n"));
         }
     }
+    ensure!(
+        digest(roster.as_bytes()) == ROSTER && digest(private.as_bytes()) == PRIVATE,
+        "unrecognized fixture"
+    );
     fs::write(work.join("inputs/roster.csv"), roster)?;
     fs::write(work.join("private/manifest.csv"), private)?;
     fs::write(work.join("preflight.json"), &report)?;
