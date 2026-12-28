@@ -361,3 +361,14 @@ The low three bits of `flags` mark estimates for T, RH and Td in order.
 Bit 3 identifies latent Td, bit 4 a conversion from companions, bit 5
 an inconsistent observation pair and bit 6 a zero RH report that has
 no finite logarithmic inverse. Preserve observed values in those cases.
+
+## Humidity validation
+
+[H10](../work-packages/20261228-humidity-validation/package.md) selects
+the complete H9 hourly state when the station has PRISM tdmean and H6
+otherwise. Choose from input coverage before scoring. Keep the component
+method and the full state together. A partial or corrupt grid fails the
+cache checks. The separate no-PRISM arm supplies neither daily temperature
+nor dew-point grids. No hidden temperature is supplied. Only the separate
+scoring process can read the selected RH and supported dew-point answers
+after checking frozen predictions. No production interface changes.

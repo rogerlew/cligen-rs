@@ -1,0 +1,17 @@
+arm,stage,threads,trial,seconds
+V14,air,10,1,1.690702
+V14,humidity,10,1,2.806832
+V13,air,10,1,2.525446
+V13,humidity,10,1,2.654073
+V14,air,10,2,1.677312
+V14,humidity,10,2,2.562522
+V13,air,10,2,2.433891
+V13,humidity,10,2,2.643525
+V14,air,10,3,1.708038
+V14,humidity,10,3,2.604809
+V13,air,10,3,2.465824
+V13,humidity,10,3,2.649058
+V14,air,1,1,3.715534
+V14,humidity,1,1,9.466205
+V13,air,1,1,7.432061
+V13,humidity,1,1,9.343995
