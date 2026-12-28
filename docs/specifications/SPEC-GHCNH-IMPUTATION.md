@@ -390,3 +390,13 @@ most six hours has visible moisture anchors at both ends. It uses H6
 otherwise. The predictor receives only masked station channels and the
 same gridded inputs and air estimates as H11. Original block widths
 are available only to the scorer. This is a research arm.
+
+## H13 moisture transition
+
+[H13](../work-packages/20261228-h13/package.md) keeps H9 with PRISM.
+Without it, weight H9 at 1 through three hours from a visible moisture
+anchor and at 0 from seven hours inward, using cubic smoothstep between
+the two. Blend resolved dew point at fixed temperature in bracketed
+gaps. Preserve H6 at censored edges. Restore visible components and
+compute RH and vapor pressure from the resulting state. The separate
+scorer evaluates consecutive changes without crossing natural gaps.
