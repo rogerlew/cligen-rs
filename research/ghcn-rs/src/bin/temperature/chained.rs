@@ -69,7 +69,7 @@ pub(super) fn daily(
     era: &[f64],
     grid: &[[f64; 2]],
     axis: &Axis,
-) -> Result<Vec<u8>> {
+) -> Result<BTreeMap<usize, [f64; 2]>> {
     let starts = days(west).collect::<Vec<_>>();
     let mut cols = (0..12)
         .map(|_| Vec::with_capacity(starts.len()))
@@ -104,7 +104,7 @@ pub(super) fn daily(
     }
     let result = fit(id, 9, cols)?;
     ensure!(result.missing_rows[0] == result.missing_rows[1]);
-    let mut out = Vec::new();
+    let mut out = BTreeMap::new();
     for (i, &row) in result.missing_rows[0].iter().enumerate() {
         let d = starts[row];
         let [min, max] = extremes(&x[d..d + 24]);
@@ -118,7 +118,7 @@ pub(super) fn daily(
         }
         pair[0] = pair[0].min(min);
         pair[1] = pair[1].max(max);
-        put(&mut out, d, &pair)?;
+        ensure!(out.insert(d, pair).is_none());
     }
     Ok(out)
 }

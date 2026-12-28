@@ -459,3 +459,25 @@ export POLARS_MAX_THREADS=1 RAYON_NUM_THREADS=10
 See the [temperature results](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/temperature-results.md)
 for coverage, timing, the distinction between sampled and instrument
 extremes and the limits of using gridded data on station holdouts.
+
+## Temperature hybrid
+
+With the [temperature extremes](#temperature-extremes) fixture installed
+and `ghcn-temperature` rebuilt, run the following from the repository root
+using the same DuckDB and shell settings.
+
+```sh
+shasum -a 256 -c "$p/artifacts/temperature-hybrid-implementation.sha256"
+run=$(mktemp -d "$PWD/$p/raw/hybrid-XXXXXX")
+"$r/replay-hybrid.zsh" "$tool" "$fx" "$run/replay"
+```
+
+The [hybrid experiment](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/temperature-hybrid-results.md)
+replays T6–T9 alongside T10–T14. It checks forecast files for byte parity
+across worker counts, compares the original control manifests and rebuilds
+the diagnostic scores and equal-station summaries. For one iteration use
+
+```sh
+RAYON_NUM_THREADS=10 POLARS_MAX_THREADS=1 "$r/predict-macos.sh" "$tool" "$fx" "$run/half" T14
+"$tool" diagnose "$fx" "$run/half" T14 > "$run/half.csv"
+```

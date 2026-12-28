@@ -311,3 +311,13 @@ the missing hours. For T9 store the UTC index of local midnight and
 two f64 extrema only on complete local days requiring imputation.
 Validate keys, membership and finite values against the original masks.
 Keep sampled extrema separate from independent instrument extremes.
+
+### Temperature hybrid experiment
+
+The [hybrid plan](../work-packages/20261228-ghcnh-imputation/artifacts/temperature-hybrid-plan.json)
+extends the development-only predictor with hourly T10–T14 and adds
+`diagnose FIXTURE DIRECTORY Tn` to the scorer. Keep `score` compatible
+with the T0–T9 results. All hybrid decisions must use visible observations
+and fixed site coverage. The diagnostic groups include the nine stations
+outside PRISM coverage, isolated missing hours, fully missing local days
+and signed errors of consecutive hourly differences across local midnight.

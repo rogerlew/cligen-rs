@@ -284,10 +284,44 @@ fn measure(stats: &mut Metrics, group: &str, c: &Cases, p: &Forecast, west: usiz
         }
     }
 }
-pub(super) fn run(fx: &Path, out: &Path, k: usize) -> Result<()> {
+fn diagnostics(stats: &mut Metrics, group: &str, c: &Cases, p: &Forecast, west: usize) {
+    let Some(x) = &p.hourly else {
+        return;
+    };
+    for (i, &w) in c.width.iter().enumerate() {
+        if w > 0 && isolated(&c.visible, i) {
+            stats.add(group, "isolated", x[i] - c.reference[i]);
+        }
+        if i > 0
+            && (FIRST + i) % 24 == west
+            && (w > 0 || c.width[i - 1] > 0)
+            && c.reference[i - 1].is_finite()
+            && c.reference[i].is_finite()
+        {
+            stats.add(
+                group,
+                "midnight_change",
+                (x[i] - x[i - 1]) - (c.reference[i] - c.reference[i - 1]),
+            );
+        }
+    }
+    for d in days(west).filter(|&d| eligible(c, d)) {
+        let metric = if c.visible[d..d + 24].iter().all(|z| z.is_nan()) {
+            "full_hourly"
+        } else {
+            "partial_hourly"
+        };
+        for (j, &v) in x[d..d + 24].iter().enumerate() {
+            if c.width[d + j] > 0 {
+                stats.add(group, metric, v - c.reference[d + j]);
+            }
+        }
+    }
+}
+pub(super) fn run(fx: &Path, out: &Path, k: usize, diagnose: bool) -> Result<()> {
     ensure!(fs::read_to_string(out.join("scope"))? == format!("T{k}"));
     let mut sites = sites()?;
-    if k >= 8 {
+    if covered_only(k) {
         sites.retain(|_, s| s.covered);
     }
     let manifest = fs::read_to_string(out.join("frozen.csv"))?;
@@ -313,14 +347,20 @@ pub(super) fn run(fx: &Path, out: &Path, k: usize) -> Result<()> {
     ensure!(audit(&cases)? == artifact!("temperature-preflight.csv"));
     let mut stats = Metrics::default();
     for (id, s) in &sites {
-        let mut apply =
-            |g: &str, split| measure(&mut stats, g, &cases[id], &forecasts[id], s.west, split);
+        let mut apply = |g: &str, split| {
+            measure(&mut stats, g, &cases[id], &forecasts[id], s.west, split);
+            if diagnose {
+                diagnostics(&mut stats, g, &cases[id], &forecasts[id], s.west);
+            }
+        };
         apply(id, false);
-        if k < 8 {
+        if !covered_only(k) {
             apply("all", true);
         }
         if s.covered {
             apply("covered", true);
+        } else if diagnose {
+            apply("outside", true);
         }
     }
     stats.write(k);
@@ -366,5 +406,37 @@ mod tests {
             assert_eq!(parse(&b, &x, 8, true).is_ok(), ok);
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod diagnostic_tests {
+    use super::*;
+    #[test]
+    fn midnight_transition_excludes_missing_truth_and_wraps_across_dates() {
+        let mut c = Cases {
+            visible: vec![2.; N],
+            reference: vec![2.; N],
+            width: vec![0; N],
+        };
+        let mut x = c.visible.clone();
+        for i in [23, 48] {
+            c.width[i] = 1;
+            c.visible[i] = f64::NAN;
+            x[i] = 4.;
+        }
+        c.reference[47] = f64::NAN;
+        c.visible[47] = f64::NAN;
+        let p = Forecast {
+            hourly: Some(x),
+            daily: BTreeMap::new(),
+        };
+        let mut m = Metrics::default();
+        diagnostics(&mut m, "g", &c, &p, 8);
+        let g = &m.0["g"];
+        assert_eq!(g["midnight_change"].n, 1);
+        assert_eq!(g["midnight_change"].sum, -2.);
+        assert_eq!(g["isolated"].n, 1);
+        assert_eq!(g["partial_hourly"].n, 2);
     }
 }

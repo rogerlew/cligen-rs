@@ -7,9 +7,10 @@ and gauge experiments. [Replay](../../../research/ghcn-rs/README.md#masked-predi
 the nine reports using the cached fixture. The [earlier package](../20261226-ghcn/package.md#national-processing)
 owns the measured archive, pilot results and screening times.
 
-The [temperature study](artifacts/temperature-results.md) evaluates ten
-configurations. Carry the hourly PRISM adjustment and hourly Epistat model
-forward for development. Check daily MICE on fully hidden days separately.
+The [temperature study](artifacts/temperature-results.md) evaluated ten
+configurations. In the [hybrid follow-up](artifacts/temperature-hybrid-results.md),
+T12 gave the lowest daily error and T14 the lowest hourly error on the
+41 covered sites. Keep T14 and the T13 fallback for further testing.
 The current storm model remains unchanged.
 
 The [Epistat MICE evaluation](artifacts/epistat-results.md) compares three

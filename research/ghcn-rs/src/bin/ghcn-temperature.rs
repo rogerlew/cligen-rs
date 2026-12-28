@@ -128,10 +128,16 @@ fn put(out: &mut Vec<u8>, i: usize, v: &[f64]) -> Result<()> {
 fn arm(s: &str) -> Result<usize> {
     let k = s
         .strip_prefix('T')
-        .context("expected T0 to T9")?
+        .context("expected T0 to T14")?
         .parse::<usize>()?;
-    ensure!(k <= 9 && s.len() == 2);
+    ensure!(k <= 14 && s == format!("T{k}"));
     Ok(k)
+}
+fn covered_only(k: usize) -> bool {
+    matches!(k, 8..=11 | 14)
+}
+fn isolated(x: &[f64], i: usize) -> bool {
+    i > 0 && i + 1 < x.len() && x[i].is_nan() && x[i - 1].is_finite() && x[i + 1].is_finite()
 }
 fn main() -> Result<()> {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
@@ -146,7 +152,11 @@ fn main() -> Result<()> {
             );
             model::run(dir, Path::new(out), arm(k)?)
         }
-        [cmd, fx, out, k] if cmd == "score" => score::run(Path::new(fx), Path::new(out), arm(k)?),
-        _ => bail!("preflight FIXTURE | predict INPUTS OUTPUT Tn | score FIXTURE OUTPUT Tn"),
+        [cmd, fx, out, k] if cmd == "score" || cmd == "diagnose" => {
+            score::run(Path::new(fx), Path::new(out), arm(k)?, cmd == "diagnose")
+        }
+        _ => {
+            bail!("preflight FIXTURE | predict INPUTS OUTPUT Tn | score|diagnose FIXTURE OUTPUT Tn")
+        }
     }
 }

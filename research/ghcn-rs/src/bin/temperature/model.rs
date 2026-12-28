@@ -332,6 +332,54 @@ fn grid_adjust(x: &[f64], pred: &mut [f64], grid: &[[f64; 2]]) {
         }
     }
 }
+// The same T7 and T9 seeds are used for every comparison. No mask widths
+// or holdout labels are accessible to the predictor.
+fn hourly_base(k: usize, covered: bool) -> usize {
+    match k {
+        13 => 7,
+        12 if !covered => 7,
+        10..=12 | 14 => 8,
+        _ => k,
+    }
+}
+fn bridge_singletons(x: &[f64], pred: &mut [f64]) {
+    for (i, v) in pred.iter_mut().enumerate() {
+        if isolated(x, i) {
+            *v = 0.5 * (x[i - 1] + x[i + 1]);
+        }
+    }
+}
+fn constrain(
+    x: &[f64],
+    pred: &mut [f64],
+    west: usize,
+    daily: &BTreeMap<usize, [f64; 2]>,
+    half: bool,
+) -> Result<()> {
+    for d in days(west) {
+        if !x[d..d + 24].iter().all(|v| v.is_nan()) {
+            continue;
+        }
+        let &[low, high] = daily.get(&d).context("missing daily constraint")?;
+        ensure!(low.is_finite() && high.is_finite() && low <= high);
+        let profile = &mut pred[d..d + 24];
+        let [a, b] = extremes(profile);
+        for y in profile {
+            let target = if a == b {
+                (low + high) * 0.5
+            } else if *y == a {
+                low
+            } else if *y == b {
+                high
+            } else {
+                (low + ((*y - a) / (b - a)) * (high - low)).clamp(low, high)
+            };
+            *y = if half { (*y + target) * 0.5 } else { target };
+        }
+    }
+    Ok(())
+}
+
 struct Inputs {
     axis: Axis,
     network: Option<Network>,
@@ -339,7 +387,8 @@ struct Inputs {
     grid: Map<Vec<[f64; 2]>>,
 }
 impl Inputs {
-    fn predict(&self, id: &str, site: &Site, x: &[f64], k: usize) -> Result<Vec<u8>> {
+    fn predict(&self, id: &str, site: &Site, x: &[f64], method: usize) -> Result<Vec<u8>> {
+        let k = hourly_base(method, site.covered);
         let era = self.era.get(id).map_or(&[][..], |s| s.temp.as_slice());
         let fit = Fit::new(x, era, &self.axis);
         ensure!(fit.mean.n > 0);
@@ -368,9 +417,20 @@ impl Inputs {
                 }
             }
         }
-        if k == 9 {
-            return chained::daily(id, x, site.west, &pred, era, &self.grid[id], &self.axis);
-        }
+        // Fit the outage proxy on T5 before restoring observations for T8.
+        let daily = if k == 9 || (k == 8 && matches!(method, 11 | 12 | 14)) {
+            let pairs = chained::daily(id, x, site.west, &pred, era, &self.grid[id], &self.axis)?;
+            if k == 9 {
+                let mut bytes = Vec::new();
+                for (d, pair) in pairs {
+                    put(&mut bytes, d, &pair)?;
+                }
+                return Ok(bytes);
+            }
+            Some(pairs)
+        } else {
+            None
+        };
         if matches!(k, 0 | 6 | 8) {
             endpoints(x, &mut pred, k == 0);
         }
@@ -381,6 +441,12 @@ impl Inputs {
         }
         if k == 8 {
             grid_adjust(x, &mut pred, &self.grid[id]);
+        }
+        if let Some(pairs) = daily {
+            constrain(x, &mut pred, site.west, &pairs, method == 14)?;
+        }
+        if matches!(method, 10 | 12..=14) {
+            bridge_singletons(x, &mut pred);
         }
         let mut out = Vec::new();
         for (i, v) in pred.into_iter().enumerate() {
@@ -393,7 +459,7 @@ impl Inputs {
 }
 pub(super) fn run(dir: &Path, out: &Path, k: usize) -> Result<()> {
     let mut sites = sites()?;
-    if k >= 8 {
+    if covered_only(k) {
         sites.retain(|_, s| s.covered);
     }
     let axis = Axis::new();
@@ -408,7 +474,7 @@ pub(super) fn run(dir: &Path, out: &Path, k: usize) -> Result<()> {
     } else {
         Map::new()
     };
-    let grid = if k >= 8 {
+    let grid = if k >= 8 && k != 13 {
         read_grid(dir, true)?
     } else {
         Map::new()
@@ -497,5 +563,59 @@ mod tests {
         grid_adjust(&x, &mut p, &grid);
         assert_eq!([p[0], p[4], p[27], p[N - 1]], [0., -3., 8., 0.]);
         assert!(x.iter().zip(p).all(|(v, y)| v.is_nan() || *v == y));
+    }
+}
+
+#[cfg(test)]
+mod hybrid_tests {
+    use super::*;
+    #[test]
+    fn singleton_requires_two_real_neighbors_even_at_day_boundary() {
+        let mut x = vec![f64::NAN; 29];
+        x[1] = 12.;
+        x[4] = 9.;
+        x[23] = 1.;
+        x[25] = 3.;
+        x[27] = 5.;
+        let mut p = vec![10.; 29];
+        bridge_singletons(&x, &mut p);
+        assert_eq!(
+            [p[0], p[2], p[3], p[24], p[26], p[28]],
+            [10., 10., 10., 2., 4., 10.]
+        );
+    }
+    #[test]
+    fn rescale_only_complete_empty_local_days() -> Result<()> {
+        let west = 5;
+        let d = days(west).next().unwrap();
+        assert_eq!(d, 21);
+        let mut x = vec![5.; N];
+        x[..d + 47].fill(f64::NAN);
+        x[N - 2..].fill(f64::NAN);
+        let mut base = vec![5.; N];
+        base[d] = 0.;
+        base[d + 23] = 10.;
+        let ranges = BTreeMap::from([(d, [-3., 17.]), (d + 24, [0., 9.])]);
+        let mut p = base.clone();
+        constrain(&x, &mut p, west, &ranges, false)?;
+        assert_eq!([p[d], p[d + 12], p[d + 23]], [-3., 7., 17.]);
+        assert_eq!(&p[..d], &base[..d]);
+        assert_eq!(&p[d + 24..], &base[d + 24..]);
+        constrain(&x, &mut base, west, &ranges, true)?;
+        assert_eq!([base[d], base[d + 12], base[d + 23]], [-1.5, 6., 13.5]);
+        base.fill(5.);
+        constrain(&x, &mut base, west, &ranges, false)?;
+        assert_eq!(extremes(&base[d..d + 24]), [7., 7.]);
+        assert!(constrain(&x, &mut base, west, &BTreeMap::new(), false).is_err());
+        Ok(())
+    }
+    #[test]
+    fn hybrid_routes_by_coverage() {
+        assert_eq!(hourly_base(12, true), 8);
+        assert_eq!(hourly_base(12, false), 7);
+        assert_eq!(hourly_base(13, true), 7);
+        assert_eq!(hourly_base(13, false), 7);
+        assert!(covered_only(11) && covered_only(14) && !covered_only(12));
+        assert!(arm("T01").is_err() && arm("T15").is_err());
     }
 }
