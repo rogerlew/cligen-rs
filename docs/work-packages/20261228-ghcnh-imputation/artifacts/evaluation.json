@@ -1,0 +1,17 @@
+{
+  "stage":"development-controls-v1",
+  "clock":"UTC hour since 1980-01-01",
+  "roster_sha256":"d5f389353f1ec0e79333bf18f952d22ea458cf44ec4d6c77bb28692d0e33397b",
+  "eligibility_sha256":"c7c76b36ba50dcd089f6daf22650aa7654843fd33c12c23d153698280c0fd09d",
+  "scopes":["USW00004136","pilot","fifty","all"],
+  "exposure":"retrospective masked development observations only",
+  "models":{"temperature":["linear","month-hour climatology"],"precipitation":["dry","month-hour climatology"]},
+  "units":{"temperature":"degC","precipitation":"mm"},
+  "climatology":"Visible means by UTC month and hour, overall visible mean if empty. Wet probability is the corresponding observed frequency, independent of mean amount.",
+  "wet":"observed > 0 mm, predicted probability >= 0.5",
+  "event":"contiguous wet hours, censored at unknown boundaries, deferred to event stage",
+  "keys":"every artificial answer exactly once, no natural gaps scored",
+  "block_hours":[1,6,24,168,720],
+  "statistics":["signed error predicted minus actual","MAE","RMSE","equal-station MAE","rain volume","wet contingency counts","Brier score"],
+  "checks":"Reject missing predictions or unmatched keys. Require identical prediction bytes on repeat. No candidate selection or confirmation."
+}
