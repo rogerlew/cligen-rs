@@ -400,3 +400,13 @@ the two. Blend resolved dew point at fixed temperature in bracketed
 gaps. Preserve H6 at censored edges. Restore visible components and
 compute RH and vapor pressure from the resulting state. The separate
 scorer evaluates consecutive changes without crossing natural gaps.
+
+## Partial PRISM outages
+
+The [outage experiment](../work-packages/20261228-prism-outages/package.md)
+masks whole PRISM labels before fitting. Use both overlapping labels
+to choose the air model for each local standard day. Use the current
+12Z label for moisture. A missing label cannot contribute to bias
+estimates or daily constraint training. Compare signed changes against
+simultaneously hidden consecutive observations on the same switch times
+in all three coverage scenarios.
