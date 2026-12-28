@@ -410,3 +410,12 @@ to choose the air model for each local standard day. Use the current
 estimates or daily constraint training. Compare signed changes against
 simultaneously hidden consecutive observations on the same switch times
 in all three coverage scenarios.
+
+## Covered-side temperature taper
+
+The [air taper experiment](../work-packages/20261228-air-taper/package.md)
+tests a cubic transition over six covered hours on either side of a
+partial PRISM outage. Preserve the T13 outage path, original reports
+and, in the guarded arm, the hard-switch daily temperature extrema.
+Pass the resulting air estimates to H13. Check signed hourly changes
+on the switch and each neighboring covered pair.
