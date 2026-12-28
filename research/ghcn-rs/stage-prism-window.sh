@@ -9,6 +9,7 @@ rain=${CARGO_TARGET_DIR:-target/ghcn-rs}/release/ghcn-rain
 fx=$(realpath "$1")
 test ! -L "$fx/inputs" && test ! -L "$fx/inputs/prism" || exit 2
 "$r/stage-weather.sh" "$fx" prism
+mkdir -p "$cache"
 trial=$(mktemp -d "$cache/stage-XXXXXX")
 "$r/predict-macos.sh" "$rain" "$fx" "$trial/prism" storm
 (cd "$trial/prism" && shasum -a 256 -c -) < "$p/artifacts/storm-forecasts.sha256"
