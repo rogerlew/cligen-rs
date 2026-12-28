@@ -1,0 +1,8 @@
+{
+ "stage":"regional-joint-v1",
+ "parent":"regional-v1",
+ "motivating_failure":"Simple scaling improved volume bias but increased RMSE and did not improve occurrence. Terrain changed the pooled error little.",
+ "hypothesis":"Given the ERA5 intensity bin, local gauges should help separate misses and false positives. A shrinkage estimate should reduce rain RMSE and Brier error relative to the ERA5-only conditional estimate.",
+ "fit":"Per-site, same masked 2019-2021 UTC window, visible observations only. Cross the four fixed ERA5 bins with five states of the expanded network (unavailable, zero, trace to <0.5, 0.5 to <2, at least 2 mm). Regularize each cell with 24 pseudo-observations at its ERA5 bin mean and wet fraction. No terrain multiplier. Keep the fixed 0.5 wet threshold.",
+ "sensitivity":"Measure a separate amount-only scaling of the combined estimates to total visible rain. Do not modify probabilities. Report all controls and per-site changes including the remaining 49 without Spokane. No independent confirmation."
+}

@@ -1,6 +1,6 @@
 //! Independent development scorer. Never run inside the estimator.
 use super::*;
-const METHODS: [&str; 7] = [
+const METHODS: [&str; 9] = [
     "era5",
     "corrected_era5",
     "full",
@@ -8,6 +8,8 @@ const METHODS: [&str; 7] = [
     "terrain",
     "scaled",
     "scaled_terrain",
+    "joint",
+    "joint_scaled",
 ];
 #[derive(Clone, Copy)]
 struct Sample {
@@ -19,7 +21,7 @@ struct Sample {
     n: u8,
 }
 fn join(truth: &[u8], forecast: &[u8], rain: bool) -> Result<Vec<Vec<Sample>>> {
-    let methods = if rain { 7 } else { 2 };
+    let methods = if rain { METHODS.len() } else { 2 };
     let size = 4 + methods * 17;
     ensure!(
         truth.len() >= 8

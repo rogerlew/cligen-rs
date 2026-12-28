@@ -93,6 +93,23 @@ fn bin(i: usize, x: f64, k: usize, months: &[usize]) -> usize {
         3
     }
 }
+// Blend the local observations with 24 hours of prior weight per cell.
+fn group(b: usize, gauge: Estimate) -> usize {
+    b * 5
+        + if gauge.donors == 0 {
+            0
+        } else {
+            1 + bin(0, gauge.value, 1, &[])
+        }
+}
+fn shrink(cell: Sum, prior: Estimate, donors: u8) -> Estimate {
+    let n = cell.weight + 24.;
+    Estimate {
+        value: (cell.amount + 24. * prior.value) / n,
+        probability: (cell.wet + 24. * prior.probability) / n,
+        donors,
+    }
+}
 fn forecast(x: &[u8], grid: &[u8], edges: &[Edge], k: usize, months: &[usize]) -> Result<Vec<u8>> {
     let mut samples = [0usize; 288];
     let mut sums = [0.; 288];
@@ -100,6 +117,7 @@ fn forecast(x: &[u8], grid: &[u8], edges: &[Edge], k: usize, months: &[usize]) -
     let mut amount = 0.;
     let mut simulated = [0.; 2];
     let mut visible = 0;
+    let mut joint = [Sum::default(); 20];
     for i in 0..LEN {
         let y = num(&x[8 * i..]);
         if y.is_nan() {
@@ -115,6 +133,10 @@ fn forecast(x: &[u8], grid: &[u8], edges: &[Edge], k: usize, months: &[usize]) -
             sums[b] += y;
             wet[b] += usize::from(y > 0.);
             let forecasts = gauges(edges, i, Estimate::new(raw));
+            let cell = &mut joint[group(b, forecasts[1])];
+            cell.amount += y;
+            cell.wet += f64::from(y > 0.);
+            cell.weight += 1.;
             amount += y;
             simulated[0] += forecasts[1].value;
             simulated[1] += forecasts[2].value;
@@ -122,6 +144,17 @@ fn forecast(x: &[u8], grid: &[u8], edges: &[Edge], k: usize, months: &[usize]) -
     }
     ensure!(visible > 0);
     let scalars = simulated.map(|v| if v > 0. { amount / v } else { 1. });
+    let mut expected = 0.;
+    if k == 1 {
+        for (idx, cell) in joint.iter().enumerate() {
+            let b = idx / 5;
+            if samples[b] > 0 {
+                expected += cell.weight
+                    * shrink(*cell, Estimate::new(sums[b] / samples[b] as f64), 0).value;
+            }
+        }
+    }
+    let joint_scalar = if expected > 0. { amount / expected } else { 1. };
     let mut out = Vec::new();
     for i in 0..LEN {
         if !num(&x[i * 8..]).is_nan() {
@@ -149,6 +182,9 @@ fn forecast(x: &[u8], grid: &[u8], edges: &[Edge], k: usize, months: &[usize]) -
             }
             g[1].scaled(scalars[0]).write(&mut out);
             g[2].scaled(scalars[1]).write(&mut out);
+            let mixed = shrink(joint[group(b, g[1])], corrected, g[1].donors);
+            mixed.write(&mut out);
+            mixed.scaled(joint_scalar).write(&mut out);
         }
     }
     Ok(out)
@@ -228,6 +264,29 @@ pub fn run(inputs: &Path, out: &Path) -> Result<()> {
     Ok(())
 }
 
+#[test]
+fn conditional_fallback_and_shrinkage() {
+    let raw = Estimate::new(1.);
+    assert_eq!(shrink(Sum::default(), raw, 0).value, 1.);
+    let cell = Sum {
+        amount: 48.,
+        weight: 24.,
+        wet: 12.,
+        count: 0,
+    };
+    let p = shrink(cell, raw, 3);
+    assert_eq!((p.value, p.probability, p.donors), (1.5, 0.75, 3));
+    assert_ne!(
+        group(2, Estimate::new(0.)),
+        group(
+            2,
+            Estimate {
+                donors: 1,
+                ..Estimate::new(0.)
+            }
+        )
+    );
+}
 #[test]
 fn missing_donors_and_barriers() {
     let x = 4f64.to_le_bytes();
