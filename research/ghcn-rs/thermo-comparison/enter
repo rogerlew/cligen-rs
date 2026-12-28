@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+base=$(cd "$(dirname "$0")" && pwd -P)
+job=$(pwd -P)
+[[ $job == "$base"/MICE || $job == "$base"/PHIGI || $job == "$base"/job-* ]] || exit 1
+exec /usr/bin/sandbox-exec -D "BIN=$base/runtime" -D "JOB=$job" -f "$base/blackbox.sb" /usr/bin/env -i HOME="$job" TMPDIR="$job" PATH="$base/runtime/bench:$base/runtime/bin:/usr/bin:/bin" LANG=en_US.UTF-8 TZ=UTC PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLCONFIGDIR="$job/mpl" "$@"

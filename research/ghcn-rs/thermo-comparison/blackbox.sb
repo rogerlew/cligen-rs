@@ -1,0 +1,8 @@
+(version 1)
+(allow default)
+(deny network* file-read-data file-write*)
+(allow file-read-metadata (subpath "/"))
+(allow file-read-data (subpath "/System") (subpath "/usr/lib") (subpath "/usr/share") (subpath "/usr/bin") (subpath "/bin") (subpath "/dev") (subpath "/private/etc") (subpath "/private/var/db/timezone") (subpath "/Library/Apple") (subpath "/opt/homebrew/anaconda3/lib") (subpath "/opt/homebrew/anaconda3/bin") (subpath (param "BIN")) (subpath (param "JOB")))
+(allow process-exec (subpath "/opt/homebrew/anaconda3/bin") (subpath "/bin") (subpath "/usr/bin") (subpath (param "BIN")) (subpath (param "JOB")))
+(allow file-write* (subpath (param "JOB")) (literal "/dev/null"))
+(allow file-read-data (literal "/") (literal "/private") (literal "/private/tmp") (literal "/opt") (literal "/opt/homebrew") (literal "/opt/homebrew/anaconda3") (subpath "/usr/lib") (subpath "/System/Library") (subpath "/dev"))

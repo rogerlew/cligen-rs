@@ -127,3 +127,20 @@ For unchanged inputs reuse the validated aggregate. A retry gets a fresh
 agent and run ID. If a safe invocation is unavailable, record the missing
 comparison and make no comparative claim. Historical combined pilot
 commands are outside this procedure.
+
+## Daily temperature and humidity comparison
+
+Use the [thermal protocol](../20261228-thermo-comparison/package.md)
+and [closed receipt](../../specifications/ghcnh-thermo-v1.schema.json).
+Daily humidity means direct dew point in °C. Never substitute a
+dew-point-derived RH score. Apply the daily dispatch controls above
+with Td in place of the precipitation outcome. Retain the original
+rain truth completeness screen and require complete hidden T, RH and
+Td as well. Keep ERA5 auxiliaries separate from target measurements.
+
+For local WEPPCLIFF 2.1.1 benchmarking and synthetic checks the
+operator authorized automatic passing of the CLI license option.
+Use the per-user [provisioner](../../../research/ghcn-rs/thermo-comparison/provision-license.sh)
+in a disposable environment. While that authorization exists, do
+not request it again. This does not authorize signing agreements,
+changing upstream software, or making submissions.

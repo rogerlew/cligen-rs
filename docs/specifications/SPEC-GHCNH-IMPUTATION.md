@@ -419,3 +419,11 @@ partial PRISM outage. Preserve the T13 outage path, original reports
 and, in the guarded arm, the hard-switch daily temperature extrema.
 Pass the resulting air estimates to H13. Check signed hourly changes
 on the switch and each neighboring covered pair.
+
+## Daily thermal comparison
+
+The [blind development comparison](../work-packages/20261228-thermo-comparison/package.md)
+requires matching full local-day manifests for Tmin, Tmax and mean
+observed Td. Use the [closed aggregate schema](ghcnh-thermo-v1.schema.json)
+and validate the method, request digest, complete key coverage,
+scorer attestation and finite metric bounds before release.
