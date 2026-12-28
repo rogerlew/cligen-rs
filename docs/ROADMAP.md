@@ -25,6 +25,7 @@ Keep external comparisons isolated under
 the [fresh-agent protocol](work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
 Interpret the [timed 41-site hourly benchmark](work-packages/20261228-ghcnh-imputation/artifacts/hourly-comparison.md) separately from daily delivery.
 Use the [chained imputation results](work-packages/20261228-ghcnh-imputation/artifacts/epistat-results.md) to check wet recall and volume bias in long gaps.
+Check the [temperature results](work-packages/20261228-ghcnh-imputation/artifacts/temperature-results.md) on independent outages, especially entirely missing days and single-hour gaps. Account for target observations in gridded predictors.
 Freeze independent evaluation before national confirmation. Reserve
 1996–2025 for future normals and station parameter generation.
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).

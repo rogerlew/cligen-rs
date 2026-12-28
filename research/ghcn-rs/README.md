@@ -414,3 +414,48 @@ scope=mice-prism-no-anchors
 RAYON_NUM_THREADS=10 POLARS_MAX_THREADS=1 "$r/predict-macos.sh" "$rain" "$fx" "$trial/iteration" "$scope"
 "$rain" score "$fx" "$trial/iteration" "$scope"
 ```
+
+## Temperature extremes
+
+Use the masked development export and the station ERA5 cache from the
+[regional study](#regional-storm-diagnostics). The macOS replay requires
+DuckDB 2.0.1, jq, GDAL 3.13, the NOAA station list, 2024 elevation mosaic
+and a release build. From the repository root run
+
+```sh
+set -e
+r=research/ghcn-rs
+p=docs/work-packages/20261228-ghcnh-imputation
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+export PATH="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH"
+fx="$PWD/$p/raw/final"
+trial=$(mktemp -d "$PWD/$p/raw/temperature-XXXXXX")
+shasum -a 256 -c "$p/artifacts/temperature-implementation.sha256"
+"$r/stage-temperature.sh"
+cargo build --locked --release --manifest-path "$r/Cargo.toml" --bin ghcn-temperature
+tool="$CARGO_TARGET_DIR/release/ghcn-temperature"
+"$r/replay-temperature.zsh" "$tool" "$fx" "$trial/replay"
+```
+
+Staging derives the masked graph, checks the fixed offsets and extracts
+terrain at 346 locations. It requests any uncached donor ERA5 and PRISM
+temperatures, validates and packs them into two Parquet tables with JSON
+sidecars under `inputs/temperature-v1`. Transport files are discarded
+after packing. The exact normalized files must match the frozen digests.
+Upstream revisions or different Parquet writers can require a new snapshot.
+Use the existing fixture for offline prediction and skip staging if installed.
+
+Replay times one run at one worker and three at ten, checks identical
+forecast bytes, verifies the manifests, reconstructs the case audit and
+compares every score and paired summary with the published results.
+For a single iteration use a fresh output directory per arm.
+
+```sh
+export POLARS_MAX_THREADS=1 RAYON_NUM_THREADS=10
+"$r/predict-macos.sh" "$tool" "$fx" "$trial/iteration" T8
+"$tool" score "$fx" "$trial/iteration" T8 > "$trial/iteration.csv"
+```
+
+See the [temperature results](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/temperature-results.md)
+for coverage, timing, the distinction between sampled and instrument
+extremes and the limits of using gridded data on station holdouts.

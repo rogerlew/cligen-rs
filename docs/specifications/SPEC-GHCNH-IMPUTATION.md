@@ -298,3 +298,16 @@ gauge count. Publish only missing hours within station support. Require
 the original accepted hidden station-hour keys before reporting scores,
 gap-length groups or wet events. Training uses visible values in the same
 three-year window. These scopes do not authorize confirmation or delivery.
+
+## Temperature extremes experiment
+
+The [temperature plan](../work-packages/20261228-ghcnh-imputation/artifacts/temperature-plan.json)
+defines T0–T9 and the paired daily populations. `ghcn-temperature` uses
+`predict INPUTS NEW_DIRECTORY Tn` in the isolated predictor and
+`score FIXTURE DIRECTORY Tn` in the separate development scorer.
+`preflight FIXTURE` freezes case counts and identities. Each forecast
+file stores ordered little-endian u32 UTC hour indices and f64 °C for
+the missing hours. For T9 store the UTC index of local midnight and
+two f64 extrema only on complete local days requiring imputation.
+Validate keys, membership and finite values against the original masks.
+Keep sampled extrema separate from independent instrument extremes.

@@ -24,7 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
-| [20261228-ghcnh-imputation](20261228-ghcnh-imputation/package.md) | IN PROGRESS — Rust scorer and national development controls verified. Annual gauges and 50-site ERA5 storm diagnostics complete. Rainfall and daily delivery remain open. |
+| [20261228-ghcnh-imputation](20261228-ghcnh-imputation/package.md) | IN PROGRESS — Rust scorer and national development controls verified. Annual gauges, regional storms and ten temperature configurations evaluated. Rainfall and daily delivery remain open. |
 | [20261226-ghcn](20261226-ghcn/package.md) | EXECUTED-COMPLETE — U.S. hourly acquisition, pilot, 2024 terrain, national screening and provisional masked fixture. |
 | [20261225-us-2027-notebook-layout](20261225-us-2027-notebook-layout/package.md) | EXECUTED-COMPLETE — Add About and a standalone Guide, explain limitations in context and align notebook margins. |
 | [20261225-a4e-stochastic-qualification](20261225-a4e-stochastic-qualification/package.md) | EXECUTED-COMPLETE — Disclose climate quality for six Tahoe test forcings and measure Blackwood snow sensitivity. A4d HOLD remains. |

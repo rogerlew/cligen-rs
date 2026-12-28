@@ -7,6 +7,11 @@ and gauge experiments. [Replay](../../../research/ghcn-rs/README.md#masked-predi
 the nine reports using the cached fixture. The [earlier package](../20261226-ghcn/package.md#national-processing)
 owns the measured archive, pilot results and screening times.
 
+The [temperature study](artifacts/temperature-results.md) evaluates ten
+configurations. Carry the hourly PRISM adjustment and hourly Epistat model
+forward for development. Check daily MICE on fully hidden days separately.
+The current storm model remains unchanged.
+
 The [Epistat MICE evaluation](artifacts/epistat-results.md) compares three
 predictor sets across the 41 covered stations. Retain the storm model.
 The [source register](artifacts/source-register.md) records the pinned
