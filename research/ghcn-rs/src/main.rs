@@ -188,6 +188,9 @@ fn main() -> Result<()> {
     let root = PathBuf::from(args.next().context("missing hourly root")?);
     let base = PathBuf::from(args.next().context("missing output directory")?);
     let mut ids: Vec<_> = args.collect();
+    if ids.len() == 2 && ids[0] == "--annual-donors" {
+        return donor::annual(&root, &base, Path::new(&ids[1]));
+    }
     if ids == ["--spokane-donors"] {
         return donor::export(&root, &base);
     }

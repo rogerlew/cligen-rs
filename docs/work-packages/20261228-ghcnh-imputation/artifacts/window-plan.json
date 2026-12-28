@@ -1,0 +1,11 @@
+{
+  "stage":"annual-rain-v1",
+  "fixture":"development-controls-v1",
+  "purpose":"Test annual donor eligibility without changing target eligibility. Compare on every hidden development rain hour. No model promotion.",
+  "population":"All 202 development precipitation targets, 1731867 answers. Secondary 50-site analysis within 2019-2021 UTC, including 2020 leap day. Require 26304 consecutive hours per field.",
+  "new_donors":"Development temperature sites without eligible rain. Exclude candidates within 1 km of any development rain target. Require at least 95% accepted precipitation over a whole UTC calendar year, before removing all station mask blocks. No assumed zeros. Count against gap metadata.",
+  "control":"Existing up to eight full-record donors within 150 km. Keep the original set, merge annually eligible candidates up to 150 km, take closest eight by rounded distance and stable ID. Inverse squared distance weights, no synthetic donor values. Use visible target month-hour climatology where no donors.",
+  "paired_metrics":"Pooled and station MAE, RMSE, volume, wet probability Brier, hits, misses, false wet, donor counts, observed and predicted p99 hourly amounts, station win counts. Wet is positive, decision threshold 0.5. Report no-donor failures.",
+  "era5":"Secondary independent input comparison in the 50-site development subset only. Raw nearest-cell ERA5, precipitation aligned from hour-end to hour-start. Source exposure unknown. Candidate combines gauges with raw ERA5 only where gauges unavailable, then test a training-only empirical calibration. Keep full-history donor control as reference.",
+  "boundaries":"Use existing national fixture pins and no reserved data. Evaluate retrospectively with observed context outside artificial blocks. No claims of geographic or temporal independence."
+}
