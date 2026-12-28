@@ -18,7 +18,7 @@ impl Run {
         (self.end - self.start) as i64
     }
 }
-fn runs(rows: &[Sample], wet: fn(&Sample) -> bool) -> Vec<Run> {
+fn runs(rows: &[Sample], wet: impl Fn(&Sample) -> bool) -> Vec<Run> {
     let mut result = Vec::new();
     let mut i = 0;
     while i < rows.len() {
@@ -51,6 +51,9 @@ pub(super) struct Stats {
 }
 impl Stats {
     pub(super) fn from_station(rows: &[Sample]) -> Self {
+        Self::at_threshold(rows, 0.5)
+    }
+    fn at_threshold(rows: &[Sample], threshold: f64) -> Self {
         let mut stats = Self {
             hours: rows.len(),
             wet: rows
@@ -62,7 +65,7 @@ impl Stats {
         };
         for block in rows.chunk_by(|a, b| a.hour + 1 == b.hour) {
             let obs = runs(block, |r| r.y > 0.);
-            let pred = runs(block, |r| r.p >= 0.5);
+            let pred = runs(block, |r| r.p >= threshold);
             for (side, (left, right)) in [(&obs, &pred), (&pred, &obs)].into_iter().enumerate() {
                 for &a in left {
                     let base = side * 3;
@@ -152,6 +155,46 @@ impl Stats {
     }
 }
 
+pub(super) const THRESHOLD_HEADER: &str = "scope,threshold,hours,hits,misses,false_wet,complete_observed,missed_events,complete_predicted,false_events\n";
+
+pub(super) fn thresholds(report: &mut String, series: &[(&str, &[Sample])]) {
+    for i in 1..=9 {
+        let threshold = i as f64 / 10.;
+        let mut total = [0usize; 8];
+        let line = |out: &mut String, id: &str, counts: [usize; 8]| {
+            write!(out, "{id},{threshold:.1}").unwrap();
+            for n in counts {
+                write!(out, ",{n}").unwrap();
+            }
+            out.push('\n');
+        };
+        for &(id, rows) in series {
+            let stats = Stats::at_threshold(rows, threshold);
+            let [obs, _, missed, pred, _, false_events] = stats.counts;
+            let hits = rows.iter().filter(|r| r.p >= threshold && r.y > 0.).count();
+            let false_wet = rows
+                .iter()
+                .filter(|r| r.p >= threshold && r.y == 0.)
+                .count();
+            let counts = [
+                stats.hours,
+                hits,
+                stats.wet.len() - hits,
+                false_wet,
+                obs,
+                missed,
+                pred,
+                false_events,
+            ];
+            line(report, id, counts);
+            for (sum, value) in total.iter_mut().zip(counts) {
+                *sum += value;
+            }
+        }
+        line(report, "all", total);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -172,6 +215,15 @@ mod tests {
                 }
             })
             .collect()
+    }
+    #[test]
+    fn threshold_equality_counts_as_wet() {
+        let mut s = rows(b".X.");
+        s[1].p = 0.3;
+        let mut output = String::new();
+        thresholds(&mut output, &[("a", &s)]);
+        assert!(output.contains("all,0.3,3,1,0,0,1,0,1,0\n"));
+        assert!(output.contains("all,0.4,3,0,1,0,1,1,0,0\n"));
     }
     #[test]
     fn gaps_censor_runs_and_windows() {

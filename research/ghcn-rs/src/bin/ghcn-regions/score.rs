@@ -130,11 +130,14 @@ fn line(label: &str, field: usize, m: usize, rows: &[Sample]) -> String {
     s
 }
 fn registry(path: &Path, private: bool) -> Result<BTreeMap<String, String>> {
-    let bytes = if private {
-        checked(path, PRIVATE)?
-    } else {
-        fs::read(path)?
-    };
+    let bytes = checked(
+        path,
+        if private {
+            PRIVATE
+        } else {
+            "5253a415bef58dccccffa7e962ad86dccafbf6c69f5bf07f17d6a9a29671c808"
+        },
+    )?;
     let mut map = BTreeMap::new();
     for row in csv::ReaderBuilder::new()
         .has_headers(false)
@@ -153,14 +156,9 @@ fn registry(path: &Path, private: bool) -> Result<BTreeMap<String, String>> {
 #[path = "events.rs"]
 mod events;
 
-pub fn run(private: &Path, pred: &Path, storms: bool) -> Result<()> {
+pub fn run(private: &Path, pred: &Path, mode: &str) -> Result<()> {
     let manifest = registry(&private.join("manifest.csv"), true)?;
-    if storms {
-        checked(
-            &pred.join("frozen.csv"),
-            "5253a415bef58dccccffa7e962ad86dccafbf6c69f5bf07f17d6a9a29671c808",
-        )?;
-    }
+    let storms = mode == "events";
     let frozen = registry(&pred.join("frozen.csv"), false)?;
     ensure!(frozen.len() == 100);
     let mut report = String::from(
@@ -168,6 +166,9 @@ pub fn run(private: &Path, pred: &Path, storms: bool) -> Result<()> {
     );
     if storms {
         report = events::HEADER.to_owned();
+    }
+    if mode == "thresholds" {
+        report = events::THRESHOLD_HEADER.to_owned();
     }
     let sites: Vec<_> = ids().into_iter().collect();
     for (k, expected) in [57719, 57553].into_iter().enumerate() {
@@ -186,6 +187,19 @@ pub fn run(private: &Path, pred: &Path, storms: bool) -> Result<()> {
                 join(&answers, &predict, k == 1)
             })
             .collect::<Result<Vec<_>>>()?;
+        if mode == "thresholds" {
+            let m = METHODS.iter().position(|&name| name == "joint").unwrap();
+            if k == 1 {
+                ensure!(results.iter().map(|site| site[m].len()).sum::<usize>() == expected);
+                let series: Vec<_> = sites
+                    .iter()
+                    .zip(&results)
+                    .map(|(&id, site)| (id, site[m].as_slice()))
+                    .collect();
+                events::thresholds(&mut report, &series);
+            }
+            continue;
+        }
         for m in 0..results[0].len() {
             if storms {
                 if k == 1 {

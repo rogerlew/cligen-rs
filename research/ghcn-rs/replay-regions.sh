@@ -40,6 +40,8 @@ test "$(shasum -a 256 "$trial/pred/frozen.csv" | cut -d' ' -f1)" = 5253a415bef58
 cmp "$trial/scores.csv" "$a/regional-scores.csv"
 "$reg" events "$fx/private" "$trial/pred" > "$trial/events.csv"
 cmp "$trial/events.csv" "$a/regional-events.csv"
+"$reg" thresholds "$fx/private" "$trial/pred" > "$trial/thresholds.csv"
+cmp "$trial/thresholds.csv" "$a/regional-thresholds.csv"
 for part in summary pairs; do
     query "$part" -csv > "$trial/$part.csv"
     cmp "$trial/$part.csv" "$a/regional-$part.csv"
