@@ -51,22 +51,32 @@ impl Stats {
 type Scores = [[Stats; 6]; 2];
 #[cfg(test)]
 fn evaluate(truth: &[u8], pred: &[u8], rain: bool) -> Result<Scores> {
-    score_rows(truth, pred, rain, false)
+    score_rows(truth, pred, rain, false, false)
 }
-fn score_rows(truth: &[u8], pred: &[u8], rain: bool, spatial: bool) -> Result<Scores> {
+fn score_rows(
+    truth: &[u8],
+    pred: &[u8],
+    rain: bool,
+    spatial: bool,
+    window: bool,
+) -> Result<Scores> {
     let width = if spatial { 29 } else { 28 };
     ensure!(
         truth.len() >= 8
             && (truth.len() - 8).is_multiple_of(16)
-            && pred.len().is_multiple_of(width)
-            && (truth.len() - 8) / 16 == pred.len() / width,
+            && pred.len().is_multiple_of(width),
         "coverage mismatch"
     );
     let (a, len) = (int(truth), int(&truth[4..]));
     ensure!((2..=HOURS).contains(&len) && a <= HOURS - len);
     let mut prev = a;
     let mut result = Scores::default();
-    for (row, forecast) in truth[8..].chunks_exact(16).zip(pred.chunks_exact(width)) {
+    let mut forecasts = pred.chunks_exact(width);
+    for row in truth[8..].chunks_exact(16) {
+        if window && !era::contains(int(row)) {
+            continue;
+        }
+        let forecast = forecasts.next().context("missing prediction")?;
         let t = int(row);
         ensure!(
             t == int(forecast) && t > prev && t < a + len - 1,
@@ -88,7 +98,11 @@ fn score_rows(truth: &[u8], pred: &[u8], rain: bool, spatial: bool) -> Result<Sc
                 .position(|&v| v == int(&row[4..]))
                 .context("truth outside block")?;
             let p = if rain {
-                if k == 0 { 0. } else { probability }
+                if k == 0 {
+                    f64::from(x > 0.)
+                } else {
+                    probability
+                }
             } else {
                 -1.
             };
@@ -103,6 +117,7 @@ fn score_rows(truth: &[u8], pred: &[u8], rain: bool, spatial: bool) -> Result<Sc
             }
         }
     }
+    ensure!(forecasts.next().is_none(), "extra prediction");
     Ok(result)
 }
 
@@ -123,7 +138,7 @@ fn manifest(p: &Path) -> Result<BTreeMap<String, (String, String)>> {
     }
     Ok(map)
 }
-pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
+pub fn run(fx: &Path, pred: &Path, selection: &str, window: bool) -> Result<()> {
     ensure!(
         fs::read_to_string(pred.join("scope"))? == selection,
         "experiment mismatch"
@@ -147,7 +162,19 @@ pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
                 "changed fixture or prediction"
             );
             let k = field(&key[12..])?;
-            Ok((k, score_rows(&truth, &bytes, k == 1, spatial)?))
+            let width = if spatial { 29 } else { 28 };
+            if window && selection != era::SELECT {
+                ensure!(bytes.len().is_multiple_of(width));
+                let clipped: Vec<_> = bytes
+                    .chunks_exact(width)
+                    .filter(|row| era::contains(int(row)))
+                    .flatten()
+                    .copied()
+                    .collect();
+                Ok((k, score_rows(&truth, &clipped, k == 1, spatial, true)?))
+            } else {
+                Ok((k, score_rows(&truth, &bytes, k == 1, spatial, window)?))
+            }
         })
         .collect::<Result<Vec<_>>>()?;
     let mut pooled = [Scores::default(); 2];
@@ -180,6 +207,9 @@ pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
     for (k, variable) in pooled.iter().enumerate() {
         for (i, series) in variable.iter().enumerate() {
             let method = match (k, i) {
+                (_, 0) if selection == era::SELECT || selection == era::HYBRID => "era5",
+                (_, 1) if selection == era::HYBRID => "era5_neighbors",
+                (_, 1) if selection == era::SELECT => "era5_corrected",
                 (0, 0) => "linear",
                 (1, 0) => "dry",
                 (0, 1) if selection.starts_with("taper:") => "taper",

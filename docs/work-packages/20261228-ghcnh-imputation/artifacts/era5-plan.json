@@ -1,0 +1,12 @@
+{
+ "scope":"era5:USW00004136",
+ "stage":"ERA5 Spokane retrospective control on national development masks",
+ "window":"2019-01-01 08:00 UTC inclusive to 2022-01-01 08:00 UTC exclusive",
+ "expected_hours":26304,
+ "sha256":"11f4415e163aa1421818c82dfd6eb90fd50fa094c9fb3ba9a12098c3d2110cc2",
+ "temperature":"raw ERA5 vs visible target minus ERA5 mean correction by UTC month and hour",
+ "precipitation":"raw ERA5 vs mean observed precipitation conditional on ERA5 amount bins [0], (0,0.5), [0.5,2), [2,infinity) using all visible hours of the same window",
+ "wet":"raw > 0 mm vs visible conditional frequency >= 0.5",
+ "fallback":"raw if empty bin",
+ "comparison":"same-window masked native controls and neighbors. Exposure unknown. No independent skill claim."
+}

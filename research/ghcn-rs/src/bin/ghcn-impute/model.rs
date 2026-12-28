@@ -206,12 +206,37 @@ pub fn run(inputs: &Path, out: &Path, selection: &str) -> Result<()> {
                 .flatten()
                 .map(|(id, w)| (&channels[id], *w))
                 .collect();
-            let bytes = channels[key].forecast(
-                key.ends_with(".precipitation"),
-                &months,
-                spatial.then_some(&donors),
-                selection.starts_with("taper:"),
-            );
+            let bytes = if selection == era::SELECT || selection == era::HYBRID {
+                era::forecast(
+                    inputs,
+                    channels[key].a,
+                    &channels[key].x,
+                    key.ends_with(".precipitation"),
+                    &months,
+                    if selection == era::HYBRID {
+                        Some(
+                            graph[key]
+                                .iter()
+                                .map(|(id, w)| era::Donor {
+                                    id: &id[..11],
+                                    a: channels[id].a,
+                                    x: &channels[id].x,
+                                    w: *w,
+                                })
+                                .collect(),
+                        )
+                    } else {
+                        None
+                    },
+                )?
+            } else {
+                channels[key].forecast(
+                    key.ends_with(".precipitation"),
+                    &months,
+                    spatial.then_some(&donors),
+                    selection.starts_with("taper:"),
+                )
+            };
             fs::write(work.join(key), &bytes)?;
             Ok(format!("{key},{},{}\n", roster[key].1, digest(&bytes)))
         })

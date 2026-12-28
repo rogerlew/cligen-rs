@@ -11,6 +11,8 @@ use std::{
     time::Instant,
 };
 
+#[path = "ghcn-impute/era.rs"]
+mod era;
 #[path = "ghcn-impute/export.rs"]
 mod export;
 #[path = "ghcn-impute/model.rs"]
@@ -120,18 +122,23 @@ fn scope(selection: &str) -> &str {
         .map_or(selection, |(_, scope)| scope)
 }
 fn spatial(selection: &str) -> bool {
-    selection.starts_with("neighbors:") || selection.starts_with("taper:")
+    selection.starts_with("neighbors:")
+        || selection.starts_with("taper:")
+        || selection == era::HYBRID
 }
 fn keys(roster: &BTreeMap<String, (bool, String)>, selection: &str) -> Result<Vec<String>> {
     ensure!(
-        !selection.contains(':') || spatial(selection),
+        !selection.contains(':') || spatial(selection) || selection == era::SELECT,
         "unknown experiment"
     );
-    let selection = scope(selection);
+    let requested = scope(selection);
     let mut list = Vec::new();
     for (key, (subset, _)) in roster {
+        if selection == era::HYBRID && !key.ends_with(".temperature") {
+            continue;
+        }
         let id = &key[..11];
-        if match selection {
+        if match requested {
             "all" => true,
             "pilot" => PILOTS.contains(&id),
             "fifty" => *subset,
@@ -159,8 +166,15 @@ fn main() -> Result<()> {
         ["predict", inputs, out, selection] => {
             model::run(Path::new(inputs), Path::new(out), selection)?
         }
-        ["score", fixture, pred, selection] => {
-            score::run(Path::new(fixture), Path::new(pred), selection)?
+        ["score", fixture, pred, selection] => score::run(
+            Path::new(fixture),
+            Path::new(pred),
+            selection,
+            *selection == era::SELECT || *selection == era::HYBRID,
+        )?,
+        ["score-window", fixture, pred, selection] => {
+            ensure!(scope(selection) == PILOTS[0]);
+            score::run(Path::new(fixture), Path::new(pred), selection, true)?
         }
         _ => bail!(
             "export HOURLY NEW_FIXTURE | predict INPUTS NEW_OUTPUT SCOPE | score FIXTURE OUTPUT SCOPE"
@@ -195,4 +209,19 @@ fn tamper_rejected_before_decode() -> Result<()> {
     fs::remove_file(file)?;
     fs::remove_dir(tmp)?;
     Ok(())
+}
+#[test]
+fn hybrid_requests_temperature_only() {
+    let roster = BTreeMap::from([
+        ("USW00004136.temperature".to_string(), (true, String::new())),
+        (
+            "USW00004136.precipitation".to_string(),
+            (true, String::new()),
+        ),
+    ]);
+    assert_eq!(
+        keys(&roster, era::HYBRID).unwrap(),
+        ["USW00004136.temperature"]
+    );
+    assert_eq!(keys(&roster, era::SELECT).unwrap().len(), 2);
 }
