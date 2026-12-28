@@ -1,7 +1,10 @@
 # Reconstruct missing U.S. hourly station weather in Rust
 
-Status `SCAFFOLDED` · 2026-12-28 · Evidence mode **Static** for the engine.
-The [earlier package](../20261226-ghcn/package.md#national-processing)
+Status `IN PROGRESS` · 2026-12-28 · Evidence mode **Mixed**.
+The [development record](artifacts/development.md) covers the executed
+Rust controls, spatial estimates, endpoint corrections and Spokane ERA5
+and gauge experiments. [Replay](../../../research/ghcn-rs/README.md#masked-prediction-and-scoring)
+the nine reports using the cached fixture. The [earlier package](../20261226-ghcn/package.md#national-processing)
 owns the measured archive, pilot results and screening times.
 
 ## Objective
@@ -266,7 +269,8 @@ with case keys, support, outage blocks and visible flags. The external runner is
 single-use and never implements or reviews this engine. Keep benchmark
 requests, credentials, predictions, source grids and large outputs out
 of git. See the [ExecPlan](../../exec-plans/20261226-ghcn.md#concrete-steps)
-for runnable commands. The engine stages above are planned work.
+for runnable commands. The baseline stages and the bounded temperature and rain experiments have
+run. The remaining stages are open.
 
 ## Gates and independent review
 
@@ -281,6 +285,39 @@ numerical, eligibility, stochastic, model and large data changes under
 Record reviewer, revision, inputs, findings, disposition and verification
 of blocking fixes before closing. No production functions or grades change
 in the scaffold.
+
+### Independent execution review
+
+Independent reviewer `national_review` checked the development code and
+aggregate evidence. The first pass at `2c3b60e` found that the roster
+digest was being checked too late. We verified each input before decoding,
+rejected nonregular inputs, restricted sandbox file access, pinned both
+manifests before publication and added a tampering test. The reviewer
+confirmed the fix at `26ac65c`. Spatial controls and the endpoint experiment
+through `9dc8c1d` passed, as did the ERA5 pilot at `6f45daa` and gauge
+extension at `522846f`. We recorded same-hour donor counts separately
+from endpoint contributions, the different training windows, the separate
+gauge export step, single national timing trials and the rainfall tradeoff.
+No blocking findings remain for development use.
+
+Root and standalone formatting, Clippy with warnings denied and test suites
+passed. Thirteen standalone tests passed. Nine aggregate reports replayed
+byte for byte. No reserved scoring or external comparison ran. The
+[implementation hashes](artifacts/implementation.sha256) apply to this
+development revision. The initial input manifest remains anchored at
+`b1d4048`. The trusted donor export added a command to the original binary
+without changing the screening policy or cache keys.
+
+### Open work
+
+Keep the national screen unchanged. Before selecting an estimator, audit
+historical station moves and aliases, the Pullman extreme and source 382
+reporting, freeze geographic and time exclusions, and compare windowed
+donor coverage across climates. Extend ERA5 by unique cell and evaluate
+terrain and PRISM separately. Rain occurrence, event timing, upper tails
+and water balance need further work. Auxiliary channels, uncertainty,
+the hourly product, daily v2 delivery and fresh-agent comparisons remain
+open. No reserve or external run is authorized by the pilot results.
 
 ## Exit criteria and artifacts
 

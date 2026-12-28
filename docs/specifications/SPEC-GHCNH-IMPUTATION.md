@@ -107,3 +107,43 @@ A successful receipt reports elapsed milliseconds, unique site count,
 complete site-day count and pooled daily signed bias, MAE and RMSE for
 Tmin, Tmax and precipitation. Failure receipts contain only the version,
 request digest, method and status. No free text is accepted.
+
+## Implemented development cache at 522846f
+
+The [research commands](../../research/ghcn-rs/README.md#masked-prediction-and-scoring)
+implement a local intermediate format for paired experiments. No daily or
+production weather product is emitted by this binary. The trusted exporter
+selects the development partitions backing the DuckDB views, verifies all
+six field totals and projects only temperature and precipitation. Each
+key is an 11-character station ID, a dot and the element name.
+
+- `inputs/roster.csv` pins the keys, timing subset and input SHA-256.
+  Each input file contains a little-endian u32 starting UTC hour followed
+  by little-endian f64 observations. NaN represents a missing input.
+  `inputs/graph.csv` lists target, donor and rounded distance in meters.
+  Optional ERA5 tables use UTC hour indices. The narrow gauge export
+  stores five station IDs each followed by 26,304 masked f64 rain values.
+- `private/manifest.csv` identifies the same input and private file by
+  SHA-256 per key. The latter starts with u32 start and length and has a
+  record for each missing hour, in order. Each record has u32 hour, u32
+  block length (zero outside synthetic blocks), then f64 actual (NaN for
+  a natural gap). The complement of the missing list within the inclusive
+  support identifies visible hours. The predictor cannot read this directory.
+- `predict` writes a new directory with the literal selection in `scope`
+  and the key, input digest and forecast digest in `frozen.csv`. Each
+  sparse row is u32 hour, f64 control, f64 estimate and f64 wet probability.
+  Spatial trials append one u8 count of same-hour donors. For temperature
+  the probability slot is unused. Dry and raw ERA5 rain controls classify
+  positive amounts as wet. The candidate's probability is evaluated
+  independently of its estimated mean amount.
+- `score` checks input identity, scope and coverage in a separate process.
+  `score-window` restricts Spokane comparisons to [341888, 368192).
+  Emit one aggregate row per nonempty method, field and synthetic block
+  duration plus the pooled result. Bias is estimated minus actual. Empty
+  metric fields mean inapplicable. The controls and Spokane trials use the
+  [frozen rules](../work-packages/20261228-ghcnh-imputation/artifacts/evaluation.json).
+  These research CSVs stay separate from the external receipt interface.
+
+A changed graph, mask, roster or support requires a distinct reviewed
+fixture and digest set. A changed model requires new predictions. Never
+replace the national archive or edit the held-out values to fit a run.

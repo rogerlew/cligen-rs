@@ -7,7 +7,7 @@ and runs the aggregate checks. This standalone crate keeps Polars out of
 the CLIGEN build.
 
 The [imputation work package](../../docs/work-packages/20261228-ghcnh-imputation/package.md)
-defines the next stage. External comparisons require the
+records development progress and remaining stages. External comparisons require the
 [fresh-agent protocol](../../docs/work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
 The commands below run only the existing archive workflow.
 
@@ -121,3 +121,87 @@ the development loop.
 
 See the [screening policy](../../docs/specifications/SPEC-GHCNH-NATIONAL.md)
 and [national results](../../docs/work-packages/20261226-ghcn/package.md#national-processing).
+
+## Masked prediction and scoring
+
+The Rust development binary currently handles temperature and rain.
+The scorer runs separately. These commands assume macOS with sandbox-exec,
+the existing national checkpoint and DuckDB CLI v2.0.1. Run from the
+repository root. Set up once per terminal.
+
+```sh
+set -e
+r=research/ghcn-rs
+h=docs/work-packages/20261226-ghcn/raw/hourly
+p=docs/work-packages/20261228-ghcnh-imputation
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+export PATH="$PWD/$h/national/bin:$PATH"
+export POLARS_MAX_THREADS=1
+cargo build --release --locked --manifest-path "$r/Cargo.toml"
+im="$CARGO_TARGET_DIR/release/ghcn-impute"
+screen="$CARGO_TARGET_DIR/release/ghcn-hourly"
+work="$PWD/$p/raw"
+fx="$work/final"
+mkdir -p "$work"
+```
+
+The current development machine already has a verified `final` fixture.
+For a new build choose a fresh directory. The native predictor only needs
+the first two commands below. The remaining commands add optional Spokane
+features for replay. Staging uses the cached NOAA and ERA5 files and
+downloads missing ERA5 responses from the pinned public requests. Exact
+normalized feature digests must match. A change requires a new fixture.
+
+```sh
+fx="$work/rebuild"
+"$im" export "$h" "$fx"
+cmp "$fx/preflight.json" "$p/artifacts/preflight.json"
+"$r/stage-spokane.sh" "$fx"
+"$screen" "$h" "$fx/inputs/gauges.bin" --spokane-donors
+```
+
+To iterate, rebuild after edits and use a new output path. Cache the
+fixture across runs. The predictor refuses direct access to the private
+scoring directory. Do not disable this check on another platform. Supply
+equivalent read isolation with a permission-denied response to the
+private manifest probe. The macOS launcher is for trusted native code and
+is never a sandbox for external software.
+
+```sh
+scope=taper:USW00004136
+trial=$(mktemp -d "$work/trial.XXXXXX")
+"$r/predict-macos.sh" "$im" "$fx" "$trial/pred" "$scope"
+"$im" score "$fx" "$trial/pred" "$scope" > "$trial/scores.csv"
+cat "$trial/scores.csv"
+```
+
+| Scope | Result |
+| --- | --- |
+| Station ID, `pilot`, `fifty`, `all` | Interpolation or dry control and UTC month-hour climatology |
+| Same with `neighbors:` prefix | Same-hour inverse-distance estimate from masked development donors |
+| Same with `taper:` prefix | Add temperature corrections from the visible edges of the actual gap |
+| `era5:USW00004136` | Raw and locally corrected ERA5 on 2019–2021 local years |
+| `hybrid:USW00004136` | Temperature with eight donor ERA5 departures |
+| `gauges:USW00004136` | Rain with five short-window gauges |
+
+Use `score-window` in place of `score` for the Spokane station to restrict
+all methods to the same local years. The `all` scope always means eligible
+temperature and precipitation channels in the development partition only.
+Prediction output is a sparse internal cache. It cannot be fed to CLIGEN.
+
+To verify all nine reports and the short-window coverage decision, run
+
+```sh
+trial=$(mktemp -d "$work/verification.XXXXXX")
+"$r/replay-development.sh" "$im" "$fx" "$trial/results"
+sql="$PWD/$r/sql"
+db="$PWD/$h/national/panels.duckdb"
+(cd "$fx" && duckdb -no-agent -readonly -batch -bail -csv "$db" < "$sql/spokane-coverage.sql") > "$trial/coverage.csv"
+cmp "$trial/coverage.csv" "$p/artifacts/spokane-coverage.csv"
+```
+
+Allow about 3 GiB for a fresh development fixture and 2 GiB per complete
+verification run. Inspect partial `.building` directories after interruption
+and use a fresh name. Preserve the national inputs, original mask directories
+and the fixture. Scratch predictions can be discarded after comparison.
+See [measured results and limitations](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/development.md).
