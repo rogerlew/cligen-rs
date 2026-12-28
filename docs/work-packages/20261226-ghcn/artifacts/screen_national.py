@@ -29,17 +29,24 @@ def screen(root):
         or set(manifest.station) != set(sizes.index)
     ):
         raise ValueError("incomplete inventory")
-    workers = []
+    partitions = []
     for i in range(PARTS):
         sub = base / f"part{i}"
         sub.mkdir(exist_ok=True)
         rows = manifest[manifest.station.isin(sizes.index[i::PARTS])]
-        if not (sub / "parquet").exists():
-            (sub / "parquet").symlink_to((root / "parquet").resolve())
+        link = sub / "parquet"
+        cache = (root / "parquet").resolve(strict=True)
+        if not link.is_symlink() and not link.exists():
+            link.symlink_to(cache)
+        if not link.is_symlink() or link.resolve(strict=True) != cache:
+            raise ValueError(f"wrong Parquet cache for {sub}")
         if not (sub / "manifest.csv").exists():
             rows.to_csv(sub / "manifest.csv", index=False)
         if not pd.read_csv(sub / "manifest.csv").equals(rows.reset_index(drop=True)):
             raise ValueError("station partition changed")
+        partitions.append(sub)
+    workers = []
+    for sub in partitions:
         with (sub / "screen.log").open("a") as log:
             workers.append(
                 subprocess.Popen(
@@ -89,9 +96,8 @@ def merge(root):
             "set threads=1;set memory_limit='1800MB';set preserve_insertion_order=true"
         )
         for path in files[1:]:
-            db.execute(
-                f"attach '{path.as_posix().replace(chr(39), chr(39) * 2)}' as part (read_only)"
-            )
+            sql_path = str(path).replace("'", "''")
+            db.execute(f"attach '{sql_path}' as part (read_only)")
             for table in ["processed", "quality", "gaps", "panels"]:
                 db.execute(f"insert into {table} select * from part.{table}")
             db.execute("detach part")
