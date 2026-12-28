@@ -481,3 +481,62 @@ the diagnostic scores and equal-station summaries. For one iteration use
 RAYON_NUM_THREADS=10 POLARS_MAX_THREADS=1 "$r/predict-macos.sh" "$tool" "$fx" "$run/half" T14
 "$tool" diagnose "$fx" "$run/half" T14 > "$run/half.csv"
 ```
+
+## Temperature station validation
+
+[Results](../../docs/work-packages/20261228-temperature-validation/results.md)
+and [pre-score design](../../docs/work-packages/20261228-temperature-validation/package.md)
+apply only to the frozen methods and selected 64 test station windows.
+These cases are consumed. Do not use them for model selection, parameter
+fitting across targets or confirmation of subsequent changes.
+
+On macOS with the same national mask directories, DEM, jq and DuckDB
+2.0.1, run from the repository root. Use a fresh sibling of the fixture
+for prediction. The sandbox rejects outputs nested under the fixture.
+
+```sh
+set -eu
+r=research/ghcn-rs
+v=$r/validation
+p=docs/work-packages/20261228-temperature-validation
+a=$p/artifacts
+export PATH="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH"
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+mkdir -p "$p/raw"
+run=$(mktemp -d "$PWD/$p/raw/replay-XXXXXX")
+tool="$CARGO_TARGET_DIR/release/ghcn-temperature"
+shasum -a 256 -c "$a/implementation.sha256"
+cargo build --manifest-path "$r/Cargo.toml" --release --locked --bin ghcn-temperature
+fx="$PWD/$p/raw/fixture"
+# For a fresh cache use fx="$run/fixture" and run "$v/stage.sh" "$fx".
+(cd "$fx/inputs" && shasum -a 256 -c "$OLDPWD/$a/cache.sha256")
+"$v/predict.zsh" "$tool" "$fx" "$run/predictions"
+cmp "$run/predictions/forecasts.sha256" "$a/forecasts.sha256"
+cmp "$run/predictions/audit.csv" "$a/audit.csv"
+```
+
+Staging checks the station split, clock, visible counts and expected
+keys before collecting external fields. The normal API path may need
+more than one quota window. Resume with the same arguments and retain
+completed groups. The original acquisition used the bulk source described
+in the results for three groups. The installed normalized cache works
+offline. A provider revision or a different Parquet writer can change
+a digest. Do not silently accept revised files.
+
+To reproduce the **published aggregates** without accessing any answers,
+run the following with the same shell variables.
+
+```sh
+cp "$a/audit.csv" "$a/scores.csv" "$run/"
+sql="$PWD/$v/paired.sql"
+(cd "$run" && duckdb -no-agent -batch -bail :memory: < "$sql")
+cmp "$run/summary.csv" "$a/summary.csv"
+```
+
+Only the scoring step of this separate validation package uses the
+projected answers. The invocation at the blind lock was
+`"$v/score.sh" "$tool" "$fx" "$run/predictions" "$run/results"`.
+It checks the source and forecast locks and the blind audit before
+opening the selected station files. Keep private inputs and results
+under ignored local storage. The original development commands have no
+access to this package's answers during prediction.

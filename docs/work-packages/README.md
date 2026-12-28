@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261228-temperature-validation](20261228-temperature-validation/results.md) | EXECUTED-COMPLETE — 64 new stations. T13 passed in Alaska and Hawaii. T14 missed the hourly MAE criterion. Grid exposure remains unresolved. |
 | [20261228-ghcnh-imputation](20261228-ghcnh-imputation/package.md) | IN PROGRESS — Rust scorer and national development controls verified. Annual gauges, regional storms and temperature hybrids evaluated. Rainfall and daily delivery remain open. |
 | [20261226-ghcn](20261226-ghcn/package.md) | EXECUTED-COMPLETE — U.S. hourly acquisition, pilot, 2024 terrain, national screening and provisional masked fixture. |
 | [20261225-us-2027-notebook-layout](20261225-us-2027-notebook-layout/package.md) | EXECUTED-COMPLETE — Add About and a standalone Guide, explain limitations in context and align notebook margins. |
