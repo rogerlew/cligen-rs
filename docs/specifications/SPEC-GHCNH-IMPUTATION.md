@@ -372,3 +372,12 @@ cache checks. The separate no-PRISM arm supplies neither daily temperature
 nor dew-point grids. No hidden temperature is supplied. Only the separate
 scoring process can read the selected RH and supported dew-point answers
 after checking frozen predictions. No production interface changes.
+
+## H11 regional humidity policy
+
+[H11](../work-packages/20261228-h11/package.md) selects H9 for continental
+U.S. stations and H6 for Alaska and Hawaii, independent of daily grid
+availability. If the daily grids are withheld, T13 supplies air and H9
+skips its PRISM dew-point adjustment. The research output keeps H6, H9,
+H10 and H11 as separate method rows for exact comparison. No production
+schema or default changes.
