@@ -13,6 +13,8 @@ The commands below run only the existing archive workflow.
 
 For W0–W3 see the [wind replay](../../docs/work-packages/20261228-wind/package.md#implementation-and-replay)
 and [development results](../../docs/work-packages/20261228-wind/results.md).
+The [W4 and W5 station experiments](../../docs/work-packages/20261228-wind-hybrid/package.md#reproduce)
+reuse the masked wind inputs with new outage schedules.
 
 ## Edit and run
 

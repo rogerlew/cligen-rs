@@ -1,3 +1,5 @@
+#[path = "hybrid.rs"]
+mod hybrid;
 use super::*;
 use delaunator::{Point, triangulate};
 
@@ -383,6 +385,9 @@ fn predict(sites: &[Site], adj: &[Vec<Wind>], i: usize, out: &Path, gap: bool) -
     Ok(costs)
 }
 pub fn run(dir: &Path, out: &Path, scope: &str) -> Result<()> {
+    if matches!(scope, "hybrid" | "hybrid-guard") {
+        return hybrid::run(dir, out, scope == "hybrid-guard");
+    }
     let gap = scope == "G";
     ensure!(gap || scope.starts_with(['S', 'B']));
     let wall = Instant::now();

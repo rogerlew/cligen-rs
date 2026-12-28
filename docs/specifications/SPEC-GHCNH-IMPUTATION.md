@@ -516,3 +516,23 @@ supported hours, scalar speed, nullable from-bearing, resultant magnitude
 and donor diagnostics. These are counterfactual development predictions.
 Only the scorer intersects them with eligible holdout keys. They never
 replace observations or feed the daily writer.
+
+### W4 and W5 station-only experiments
+
+[Hybrid protocol](../work-packages/20261228-wind-hybrid/package.md).
+Scope `hybrid` uses the wind sandbox with a fresh visible-only G fold.
+Inputs retain the W0–W3 roles, ERA5 cache and sorted training Parquet.
+The temporal and calibration calculations see neither block identities
+nor scoring keys. Output one Parquet per site covering every interior
+missing pair and no visible hour. Each key has UTC `hr`, actual contiguous
+`gap_hours`, visible `calibration_pairs`, `donors` and W2, TIME, W4 and W5
+triples of `_s` speed, `_r` resultant and nullable `_d` meteorological
+bearing. Never use spatial folds or a partial station with missing
+boundary observations for this experiment. Keep counterfactual estimates
+separate from the accepted records.
+
+Scope `hybrid-guard` adds a W5G triple on a separate mask. Use the W4
+triple when the W5 change in calm classification fails the station
+support check in the protocol. Rebuild all controls using the same
+reduced network. No earlier holdout keys are eligible as truth or
+training.
