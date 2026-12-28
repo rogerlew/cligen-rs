@@ -186,3 +186,32 @@ and only accept storm scope. Emit the regional event table, annual CSV
 with block length in place of station ID and the regional threshold table
 for bridge respectively. Include a second bridge event diagnostic at
 one third, without changing expected amounts or the primary wet threshold.
+
+### Regional three-year precipitation and temperature experiment
+
+The [regional replay](../../research/ghcn-rs/replay-regions.sh) uses the
+same fifty development sites in [341888, 368192). Its graph is fixed
+over the entire interval. All numeric records are little-endian.
+
+- `ghcn-hourly HOURLY FILE --regional-gauges` exports 85 supplementary
+  gauges as an 11-byte ID followed by 26,304 masked f64 rain amounts each.
+- `ghcn-regions pack INPUTS CACHE` combines `observations.bin`, normalized
+  `era.csv` and the verified masked observations. The digest-pinned
+  `inputs/regions.bin` stores records with a 15-byte key `station.k.g`
+  followed by 26,304 f64 values. Field k is 0 for temperature and 1 for
+  precipitation. Source g is 0 for masked observations and 1 for ERA5.
+  NaN identifies an unavailable observation.
+- `ghcn-regions predict INPUTS NEW_DIRECTORY regions` requires the isolated
+  launcher. Each station-element output has one u32 offset per missing
+  hour followed by method triples of f64 amount, f64 wet probability
+  and u8 donor count. Temperature ignores the probability slot. Both
+  fields start with ERA5 and corrected ERA5. Rain then has full, expanded,
+  terrain, scaled, scaled terrain, joint, joint scaled and rank estimates.
+  The headerless `frozen.csv` pins the forecast SHA-256 for every key.
+- `ghcn-regions score PRIVATE DIRECTORY` verifies both manifests and every
+  forecast, requires a complete ordered join and emits hourly aggregate
+  scores to stdout. The `events` and `thresholds` subcommands take the
+  same arguments and report wet spells and cutoff sensitivity using
+  [frozen definitions](../work-packages/20261228-ghcnh-imputation/artifacts/regional-development.md#storm-limits).
+  These commands are limited to the frozen experiment. Changed estimates
+  require a separate experiment identity and prediction digest.

@@ -17,9 +17,10 @@ axes. A revision of one does not imply a revision of another.
 ## Observed U.S. hourly forcing
 
 Extend the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
-for 1980–2025. Test short-window rain donors and ERA5 across climates with
-frozen station and time exclusions. Resolve the [water balance deficit](work-packages/20261228-ghcnh-imputation/artifacts/development.md#matched-spokane-pilot)
-and evaluate terrain, auxiliary forcing and uncertainty before daily delivery.
+for 1980–2025. Freeze station and time exclusions and test gauge lags
+against the [regional storm controls](work-packages/20261228-ghcnh-imputation/artifacts/regional-development.md).
+Evaluate wet-spell recovery, heavy rain, station water balance, auxiliary
+forcing and uncertainty before daily delivery.
 Keep external comparisons isolated under
 the [fresh-agent protocol](work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
 Freeze independent evaluation before national confirmation. Reserve

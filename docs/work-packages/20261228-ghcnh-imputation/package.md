@@ -11,6 +11,13 @@ The [annual rain gauge experiment](artifacts/window-results.md) extends
 the development network across all 202 precipitation targets. It records
 the 50-site ERA5 sensitivity, performance and independent review.
 
+The [regional study](artifacts/regional-development.md) tested three-year
+gauge coverage, terrain, station correction, joint ERA5 and gauge estimates,
+rainfall quantiles and storm timing. It includes the scoped independent
+review and [replay commands](../../../research/ghcn-rs/README.md#regional-storm-diagnostics).
+The joint method missed 822 of 1,205 complete observed wet spells. Keep
+the controls while investigating storm timing.
+
 ## Objective
 
 Recover weather during internal outages without modifying measurements.
@@ -307,8 +314,8 @@ No blocking findings remain for development use.
 Root and standalone formatting, Clippy with warnings denied and test suites
 passed. Thirteen standalone tests passed. Nine aggregate reports replayed
 byte for byte. No reserved scoring or external comparison ran. The
-[implementation hashes](artifacts/implementation.sha256) apply to this
-development revision. The initial input manifest remains anchored at
+[implementation hashes](artifacts/implementation.sha256) apply to the
+initial development revision at `522846f`. The initial input manifest remains anchored at
 `b1d4048`. The trusted donor export added a command to the original binary
 without changing the screening policy or cache keys.
 
@@ -316,9 +323,9 @@ without changing the screening policy or cache keys.
 
 Keep the national screen unchanged. Before selecting an estimator, audit
 historical station moves and aliases, the Pullman extreme and source 382
-reporting, freeze geographic and time exclusions, and compare windowed
-donor coverage across climates. Extend ERA5 by unique cell and evaluate
-terrain and PRISM separately. Rain occurrence, event timing, upper tails
+reporting, freeze geographic and time exclusions, and test whether
+training storms identify useful gauge lags against a zero-lag control.
+Extend ERA5 by unique cell and test daily PRISM exposure separately. Rain occurrence, event timing, upper tails
 and water balance need further work. Auxiliary channels, uncertainty,
 the hourly product, daily v2 delivery and fresh-agent comparisons remain
 open. No reserve or external run is authorized by the pilot results.

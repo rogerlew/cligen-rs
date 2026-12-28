@@ -237,3 +237,29 @@ scope=USW00004136
 
 See the [annual gauge results](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/window-results.md)
 for cohort definitions, timing trials, source attribution and limitations.
+
+## Regional storm diagnostics
+
+Use the same [development fixture](#masked-prediction-and-scoring)
+at `docs/work-packages/20261228-ghcnh-imputation/raw/final` on macOS,
+the national cache and DuckDB binary, original development masks, GDAL
+with `gdallocationinfo` and the 2024 3DEP VRT. From the checkout root
+run the following with an unused run name.
+
+```sh
+p=docs/work-packages/20261228-ghcnh-imputation
+shasum -a 256 -c "$p/artifacts/regional-implementation.sha256"
+research/ghcn-rs/replay-regions.sh regional01
+research/ghcn-rs/time-regions.zsh
+```
+
+Replay downloads missing Open-Meteo ERA5 responses into `raw/regions/era`
+and reuses existing JSON. It verifies the normalized values, rebuilds the
+masked gauge cache, checks or installs `final/inputs/regions.bin`, runs
+sandboxed prediction and compares five reports under `raw/regions/regional01`.
+Retain the original cache if an upstream response changes. Investigate
+digest changes before assigning a new fixture identity. Use a new run
+name after failure. The optional timing command uses the packed cache.
+
+See [regional results](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/regional-development.md)
+for the three-year donor rules, timing, storm metrics and limitations.
