@@ -225,3 +225,23 @@ probability slot holds its binary occurrence. Each series uses a common
 station-specific transition fit. Actions `score` and `events` pool all
 50 stations separately by member, then report the ensemble mean amounts
 and wet frequencies under `mean`. See the [sampling plan](../work-packages/20261228-ghcnh-imputation/artifacts/storm-draws-plan.json).
+
+### Daily PRISM rain constraints
+
+Scope `prism` reuses the annual experiment's 50-site window and
+`inputs/prism` cache. It checks the normalized PRISM data and frozen
+storm forecast manifest and each station file before use. Use the
+[noon UTC convention](SPEC-GHCNH-PRISM.md) on hour starts. This
+precipitation-only extension uses 41 CONUS sites. Retain bridge unchanged
+elsewhere and on both incomplete boundary days. Sparse outputs use the
+annual format in order bridge, strict, half, fraction as defined in the
+[plan](../work-packages/20261228-ghcnh-imputation/artifacts/prism-plan.json).
+
+The existing isolated launcher and scorer commands accept this scope.
+`score` reports station, covered and pooled station-hour scores.
+`events` and `blocks` report the covered sample with the same rules as
+the conditional storm experiment. `daily` compares reconstructed totals
+on covered complete evaluation days that have synthetic gaps and no
+natural gaps. `audit` summarizes eligible and excluded days, including
+conflicts between the grid and visible gauges. This experiment is
+potentially exposed to the hidden station measurements through PRISM.

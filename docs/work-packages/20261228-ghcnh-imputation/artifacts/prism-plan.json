@@ -1,0 +1,10 @@
+{
+ "id":"prism-window-v1",
+ "question":"On 168 and 720 hour outages, does daily precipitation improve hourly estimates, wet spells and daily totals? How much influence should grid days have when a gauge has already measured some of the rain?",
+ "inputs":"Frozen conditional-storm-v1 bridge, original visible precipitation and masks, PRISM Climate Group at Oregon State University Data Explorer AN91d precipitation only at 800 m, containing cell, interpolation off, SI. Use eligible 41 CONUS sites. Grid observations may incorporate the target. No independent validation or promotion.",
+ "calendar":"Window [341888,368192) UTC. Day D covers the 24 hour starts from D-1 12Z through D 11Z. Validate all 1097 labels, including leap day. Only the 1095 fully supported grid days per site may be adjusted. Retain the two partial grid days and nine uncovered sites without changes.",
+ "methods":"For each complete day with gaps subtract all visible rain from the grid daily amount, flooring residual at zero. Allocate it to all missing hours in proportion to frozen bridge expected mm, never to measured hours. Strict uses this residual. Half averages residual and bridge missing volume. Fraction weights residual by missing count divided by 24. Multiply wet odds by the same volume ratio used for the missing amounts. Retain bridge within-day ranking. Check numerical closure. No unobserved station endpoints, inferred dry observations or changes to the analytically fitted model.",
+ "score":"Require the same 57553 development hours, masked labels only. Report pooled 50 and paired 41 sites, gap length, wet threshold >=0.5 and regional-events-v1 metrics. Score daily sums only for complete grid days with at least one hidden accepted hour and no natural outage. Include daily strata by 1-23 or all 24 hours hidden. Compare daily MAE, RMSE, bias and volume. Count grid conflicts whenever visible totals exceed grid totals by over 1e-8 mm on treated days. Report all results and hold controls.",
+ "grid_sha256":"f3ada1e86eb7230a4247a113265d54fae90b912cc9aca05cee01ba405e324825",
+ "storm_manifest_sha256":"8002f64bc9f390432095603c739310aadd325e5adfd7f3394bcb01928fada708"
+}
