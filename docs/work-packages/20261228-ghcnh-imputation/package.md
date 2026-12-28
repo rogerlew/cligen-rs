@@ -180,9 +180,11 @@ and solar fields. Estimate national storage and throughput from actual
 pilot bytes, deduplicate shared grid cells and extend by region. Keep
 1980 and uncovered stations runnable without PRISM. Treat
 [PRISM](../../specifications/SPEC-GHCNH-PRISM.md) from 1981 as a separate
-experiment. Audit station exposure in each product. Unknown exposure
-precludes a claim of independent validation. Never substitute a grid value
-for an accepted observation.
+experiment. Document whether each product may include target observations.
+For retrospective temperature reconstruction, the operator accepts unknown
+station contributions to PRISM and ERA5. Describe the holdout as independent
+of model development and disclose possible reuse in the grids. Never
+substitute a grid value for an accepted observation.
 
 ### 4. Reconstruct temperature
 

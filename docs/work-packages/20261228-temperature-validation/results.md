@@ -74,7 +74,13 @@ reserved database, precipitation answers or other test channels were used.
 These 64 station windows are now consumed for confirmation. Future changes
 must use a fresh split.
 
-**Grid exposure remains unresolved.** [PRISM's dataset description](https://data.prism.oregonstate.edu/PRISM_datasets.pdf#page=12)
+**Accepted limitation for retrospective gap filling.** We masked station
+reports locally and used the published grids without recomputing them.
+If a withheld report contributed to a grid, the measured error may
+understate the error during a real outage. This applies to T14 through
+PRISM and ERA5 and to T13 through ERA5.
+
+[PRISM's dataset description](https://data.prism.oregonstate.edu/PRISM_datasets.pdf#page=12)
 describes the station inputs in its daily products. [ECMWF's reanalysis
 description](https://www.ecmwf.int/sites/default/files/elibrary/2018/80922-operational-global-reanalysis-progress-future-directions-and-synergies-nwp.pdf#page=41)
 describes surface temperature assimilation. Neither establishes exclusion
