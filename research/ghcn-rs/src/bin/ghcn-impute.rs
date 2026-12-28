@@ -34,6 +34,7 @@ fn verified(path: &Path, sha: &str) -> Result<Vec<u8>> {
     );
     Ok(bytes)
 }
+const GRAPH: &str = "054f6bb477b4d80c7775653c60a28a64b8fcce82c8d0b5ac8a618c329ff5c70d";
 const HOURS: usize = 403248;
 const FIELDS: [&str; 6] = [
     "temperature",
@@ -114,6 +115,7 @@ fn roster(root: &Path) -> Result<BTreeMap<String, (bool, String)>> {
     Ok(entries)
 }
 fn keys(roster: &BTreeMap<String, (bool, String)>, selection: &str) -> Result<Vec<String>> {
+    let selection = selection.strip_prefix("neighbors:").unwrap_or(selection);
     let mut list = Vec::new();
     for (key, (subset, _)) in roster {
         let id = &key[..11];

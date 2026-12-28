@@ -12,6 +12,7 @@ struct Stats {
     miss: u64,
     false_wet: u64,
     brier: f64,
+    donors: [u64; 3],
 }
 impl Stats {
     fn add(&mut self, x: f64, y: f64, p: f64) {
@@ -42,22 +43,30 @@ impl Stats {
         self.miss += x.miss;
         self.false_wet += x.false_wet;
         self.brier += x.brier;
+        for i in 0..3 {
+            self.donors[i] += x.donors[i];
+        }
     }
 }
 type Scores = [[Stats; 6]; 2];
+#[cfg(test)]
 fn evaluate(truth: &[u8], pred: &[u8], rain: bool) -> Result<Scores> {
+    score_rows(truth, pred, rain, false)
+}
+fn score_rows(truth: &[u8], pred: &[u8], rain: bool, spatial: bool) -> Result<Scores> {
+    let width = if spatial { 29 } else { 28 };
     ensure!(
         truth.len() >= 8
             && (truth.len() - 8).is_multiple_of(16)
-            && pred.len().is_multiple_of(28)
-            && (truth.len() - 8) / 16 == pred.len() / 28,
+            && pred.len().is_multiple_of(width)
+            && (truth.len() - 8) / 16 == pred.len() / width,
         "coverage mismatch"
     );
     let (a, len) = (int(truth), int(&truth[4..]));
     ensure!((2..=HOURS).contains(&len) && a <= HOURS - len);
     let mut prev = a;
     let mut result = Scores::default();
-    for (row, forecast) in truth[8..].chunks_exact(16).zip(pred.chunks_exact(28)) {
+    for (row, forecast) in truth[8..].chunks_exact(16).zip(pred.chunks_exact(width)) {
         let t = int(row);
         ensure!(
             t == int(forecast) && t > prev && t < a + len - 1,
@@ -85,6 +94,13 @@ fn evaluate(truth: &[u8], pred: &[u8], rain: bool) -> Result<Scores> {
             };
             s[bucket].add(x, y, p);
             s[5].add(x, y, p);
+            if spatial && k == 1 {
+                let n = forecast[28] as usize;
+                ensure!(n <= 8);
+                for j in [bucket, 5] {
+                    s[j].donors[n.min(2)] += 1;
+                }
+            }
         }
     }
     Ok(result)
@@ -108,6 +124,7 @@ fn manifest(p: &Path) -> Result<BTreeMap<String, (String, String)>> {
     Ok(map)
 }
 pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
+    let spatial = selection.starts_with("neighbors:");
     let list = keys(&roster(&fx.join("inputs"))?, selection)?;
     let private = fx.join("private");
     verified(&private.join("manifest.csv"), PRIVATE)?;
@@ -126,7 +143,7 @@ pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
                 "changed fixture or prediction"
             );
             let k = field(&key[12..])?;
-            Ok((k, evaluate(&truth, &bytes, k == 1)?))
+            Ok((k, score_rows(&truth, &bytes, k == 1, spatial)?))
         })
         .collect::<Result<Vec<_>>>()?;
     let mut pooled = [Scores::default(); 2];
@@ -147,15 +164,21 @@ pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
         ensure!(pooled[0][0][5].n == 12974012 && pooled[1][0][5].n == 1731867);
     }
     let mut out = std::io::BufWriter::new(std::io::stdout().lock());
+    let extra = if spatial {
+        ",zero_donors,one_donor,multiple_donors"
+    } else {
+        ""
+    };
     writeln!(
         out,
-        "element,method,block_h,n,bias,mae,rmse,station_mae,actual_mm,predicted_mm,hits,misses,false_wet,brier"
+        "element,method,block_h,n,bias,mae,rmse,station_mae,actual_mm,predicted_mm,hits,misses,false_wet,brier{extra}"
     )?;
     for (k, variable) in pooled.iter().enumerate() {
         for (i, series) in variable.iter().enumerate() {
             let method = match (k, i) {
                 (0, 0) => "linear",
                 (1, 0) => "dry",
+                _ if spatial => "neighbors",
                 _ => "climatology",
             };
             for (j, s) in series.iter().enumerate() {
@@ -181,7 +204,7 @@ pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
                     (s.squares / n).sqrt()
                 )?;
                 if k == 1 {
-                    writeln!(
+                    write!(
                         out,
                         "{:.3},{:.3},{},{},{},{:.8}",
                         s.actual,
@@ -192,8 +215,16 @@ pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
                         s.brier / n
                     )?;
                 } else {
-                    writeln!(out, ",,,,,")?;
+                    write!(out, ",,,,,")?;
                 }
+                if spatial {
+                    if i == 1 {
+                        write!(out, ",{},{},{}", s.donors[0], s.donors[1], s.donors[2])?;
+                    } else {
+                        write!(out, ",,,")?;
+                    }
+                }
+                writeln!(out)?;
             }
         }
     }

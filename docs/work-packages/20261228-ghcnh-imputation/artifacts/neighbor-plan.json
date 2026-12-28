@@ -1,0 +1,13 @@
+{
+  "parent":"development-controls-v1",
+  "stage":"retrospective-neighbors-v1",
+  "graph_sha256":"054f6bb477b4d80c7775653c60a28a64b8fcce82c8d0b5ac8a618c329ff5c70d",
+  "development_only":true,
+  "controls":"same cases and scores as evaluation.json, no model selection",
+  "donors":"up to 8 nearest distinct development IDs, distances over 1 km to 300 km for temperature or to 150 km for rain, measured same-hour values only",
+  "weights":"inverse squared great-circle distance in rounded meters",
+  "temperature":"target month-hour mean plus neighboring deviations from respective month-hour means",
+  "rain":"weighted mean amount and weighted fraction wet, no lag",
+  "fallback":"visible target climatology",
+  "limitations":"No grouped geographic or chronological independence. Station moves and duplicate instruments beyond the 1 km exclusion remain unaudited."
+}

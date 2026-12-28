@@ -213,7 +213,20 @@ fn check(sites: &BTreeMap<String, Site>) -> Result<String> {
 }
 // Deterministic development sample. Spread joint sites across geography,
 // elevation, observed wet fraction and local network density.
-fn sample(catalog: &[u8], sites: &BTreeMap<String, Site>) -> Result<BTreeSet<String>> {
+fn distance((lat, lon): (f64, f64), (y, x): (f64, f64)) -> Option<u32> {
+    let a = ((lat - y) * 0.5).sin().powi(2) + lat.cos() * y.cos() * ((lon - x) * 0.5).sin().powi(2);
+    let meters = 12742000. * a.sqrt().min(1.).asin();
+    (meters > 1000. && meters <= 300000.).then_some(meters.round() as u32)
+}
+#[test]
+fn aliases_and_distant_stations() {
+    for offset in [0., 0.00001, 1.] {
+        assert!(distance((0., 0.), (offset, 0.)).is_none());
+    }
+    assert_eq!(distance((0., 0.), (0.01, 0.)), Some(63710));
+}
+
+fn sample(catalog: &[u8], sites: &BTreeMap<String, Site>, work: &Path) -> Result<BTreeSet<String>> {
     let mut coords = BTreeMap::new();
     for row in catalog
         .split(|&c| c == b'\n')
@@ -230,6 +243,32 @@ fn sample(catalog: &[u8], sites: &BTreeMap<String, Site>) -> Result<BTreeSet<Str
         coords.insert(id, (lat, lon, z));
     }
     ensure!(coords.len() == sites.len());
+    let mut points = BTreeMap::new();
+    for (id, site) in sites {
+        let (lat, lon, _) = coords[id.as_str()];
+        ensure!((-90.0..=90.).contains(&lat) && (-180.0..=180.).contains(&lon));
+        for (key, _, _) in &site.entries {
+            points.insert(key.as_str(), (lat.to_radians(), lon.to_radians()));
+        }
+    }
+    let mut graph = String::new();
+    for (&key, &pos) in &points {
+        let mut edges = Vec::new();
+        for (&other, &point) in &points {
+            if key[12..] != other[12..] {
+                continue;
+            }
+            if let Some(m) = distance(pos, point) {
+                edges.push((m, other));
+            }
+        }
+        edges.sort_unstable();
+        for (m, other) in edges.into_iter().take(64) {
+            graph.push_str(&format!("{key},{other},{m}\n"));
+        }
+    }
+    ensure!(digest(graph.as_bytes()) == GRAPH, "donor graph mismatch");
+    fs::write(work.join("inputs/graph.csv"), graph)?;
     let mut candidates = BTreeMap::new();
     for (&id, &(lat, lon, z)) in &coords {
         let s = &sites[id];
@@ -300,7 +339,7 @@ pub fn run(hourly: &Path, out: &Path) -> Result<()> {
         })
         .collect::<Result<_>>()?;
     let report = check(&sites)?;
-    let subset = sample(&catalog, &sites)?;
+    let subset = sample(&catalog, &sites, &work)?;
     let mut roster = "station,element,fifty,sha256\n".to_string();
     let mut private = String::new();
     for (id, s) in sites {
