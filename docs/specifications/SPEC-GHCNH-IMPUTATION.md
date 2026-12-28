@@ -381,3 +381,12 @@ availability. If the daily grids are withheld, T13 supplies air and H9
 skips its PRISM dew-point adjustment. The research output keeps H6, H9,
 H10 and H11 as separate method rows for exact comparison. No production
 schema or default changes.
+
+## H12 humidity gap duration
+
+[H12](../work-packages/20261228-h12/package.md) chooses H9 wherever
+the PRISM dew-point grid is supplied or when a missing interval of at
+most six hours has visible moisture anchors at both ends. It uses H6
+otherwise. The predictor receives only masked station channels and the
+same gridded inputs and air estimates as H11. Original block widths
+are available only to the scorer. This is a research arm.

@@ -1,0 +1,11 @@
+region,band,gaps,hours
+continental,01-06,1494,2840
+continental,025-168,121,6510
+continental,07-24,293,3393
+continental,169+,5,1915
+continental,censored,4,672
+outside,01-06,621,1126
+outside,025-168,20,1108
+outside,07-24,208,1998
+outside,169+,2,452
+outside,censored,2,33
