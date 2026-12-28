@@ -7,7 +7,7 @@ type Sites<'a> = &'a [(&'a str, Vec<Vec<Sample>>)];
 fn audit(out: &mut impl Write, sites: Sites<'_>, days: &[Vec<prism::Day>]) -> Result<()> {
     writeln!(
         out,
-        "station,covered,visible,hidden,natural,edge_hidden,complete_visible_days,days_with_gaps,conflicts,days_with_natural_gaps,partial_eval_days,whole_eval_days"
+        "station,covered,visible,hidden,natural,edge_hidden,complete_visible_days,days_with_gaps,conflicts,days_with_natural_gaps,partial_eval_days,whole_eval_days,train_gauge_mm,train_grid_mm,ratio"
     )?;
     for ((id, methods), station) in sites.iter().zip(days) {
         let mut hidden = vec![0; station.len()];
@@ -41,7 +41,11 @@ fn audit(out: &mut impl Write, sites: Sites<'_>, days: &[Vec<prism::Day>]) -> Re
         for n in counts {
             write!(out, ",{n}")?;
         }
-        writeln!(out)?;
+        if let Some((gauge, grid)) = prism::calibration(station)? {
+            writeln!(out, ",{gauge:.5},{grid:.5},{:.10}", gauge / grid)?;
+        } else {
+            writeln!(out, ",,,")?;
+        }
     }
     Ok(())
 }
