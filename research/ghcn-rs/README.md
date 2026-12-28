@@ -248,7 +248,7 @@ run the following with an unused run name.
 
 ```sh
 p=docs/work-packages/20261228-ghcnh-imputation
-shasum -a 256 -c "$p/artifacts/weather-implementation.sha256"
+shasum -a 256 -c "$p/artifacts/epistat-implementation.sha256"
 research/ghcn-rs/replay-regions.sh regional01
 research/ghcn-rs/time-regions.zsh
 ```
@@ -273,7 +273,7 @@ tracked manifests, hourly scores, event diagnostics and summaries.
 
 ```sh
 set -e
-shasum -a 256 -c "$p/artifacts/weather-implementation.sha256"
+shasum -a 256 -c "$p/artifacts/epistat-implementation.sha256"
 trial=$(mktemp -d "$work/storm-run-XXXXXX")
 "$r/replay-storm.sh" "$fx" "$trial/replay"
 RAYON_NUM_THREADS=1 "$r/replay-storm.sh" "$fx" "$trial/single"
@@ -310,7 +310,7 @@ A changed normalized series or forecast needs a new experiment identity.
 
 ```sh
 set -e
-shasum -a 256 -c "$p/artifacts/weather-implementation.sha256"
+shasum -a 256 -c "$p/artifacts/epistat-implementation.sha256"
 "$r/stage-prism-window.sh" "$fx"
 trial=$(mktemp -d "$work/prism-run-XXXXXX")
 "$r/replay-prism-window.sh" "$fx" "$trial/replay"
@@ -382,3 +382,35 @@ with `verify 2019` (or `verify data` for Spokane). Use `export` instead
 of `verify` to stream the original provider format to a legacy consumer.
 
 See [migration evidence and timing](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/weather-cache.md).
+
+## Epistat precipitation evaluation
+
+Use the same masked fixture and Parquet cache as [the PRISM study](#daily-prism-constraints).
+From the repository root, with DuckDB 2.0.1 on PATH, replay the 41 covered
+sites at one and ten workers. This is a native Rust dependency. No external
+benchmark software or external prediction files are needed.
+
+```sh
+set -e
+r=research/ghcn-rs
+p=docs/work-packages/20261228-ghcnh-imputation
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+shasum -a 256 -c "$p/artifacts/epistat-implementation.sha256"
+cargo build --locked --release --manifest-path "$r/Cargo.toml" --bin ghcn-rain
+fx="$PWD/$p/raw/final"
+trial=$(mktemp -d "$PWD/$p/raw/epistat-XXXXXX")
+"$r/replay-epistat.zsh" "$fx" "$trial/replay"
+```
+
+The [results](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/epistat-results.md)
+separate the three planned predictor sets from the follow-up without
+adjacent target wet indicators. The script checks the forecast manifests,
+hourly and event reports, gap groups and paired comparisons. Wall times
+are machine dependent. Use the following commands for one fast iteration.
+
+```sh
+rain="$CARGO_TARGET_DIR/release/ghcn-rain"
+scope=mice-prism-no-anchors
+RAYON_NUM_THREADS=10 POLARS_MAX_THREADS=1 "$r/predict-macos.sh" "$rain" "$fx" "$trial/iteration" "$scope"
+"$rain" score "$fx" "$trial/iteration" "$scope"
+```

@@ -8,6 +8,7 @@ publish = false
 
 [dependencies]
 anyhow = "1"
+epistat-impute = "=0.1.0"
 chrono = {version = "0.4",default-features=false,features=["std"]}
 polars-core = { version = "=0.55.2", default-features=false }
 polars-io = { version = "=0.55.2", default-features=false, features=["parquet"] }

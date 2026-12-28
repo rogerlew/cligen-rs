@@ -1,0 +1,12 @@
+{
+  "id":"epistat-hourly-v1",
+  "base":"355a6cd",
+  "purpose":"Compare three nested predictor sets with the same two-part imputation procedure. Retrospective development only. No selection or promotion.",
+  "fixture":"Original PRISM-covered 41 development stations, UTC hour starts [341888,368192) including leap day, 48261 accepted hidden precipitation values including 2549 wet, 11147 natural gaps excluded. No new masks or extrapolation.",
+  "case_sha256":"e480db94523e14bdbcda8b11711c2e90674a58cce80d17f6378b7379a88e0b2c",
+  "engine":"epistat-impute 0.1.0. Per station, 16 chains with three sweeps of PMM on masked air temperature and logistic regression on wet occurrence (>0 mm). For each chain draw positive amounts via a separate five-donor PMM on log positive rain, using only visible positives as donors and completed temperature. One pass suffices for this single incomplete column. Average wet draws and average realized mm including dry zeros. Also report first realization. Freeze seed by station and stage, common to all arms.",
+  "station":"Masked hourly station temperature and rain, seasonal and diurnal sin/cos, adjacent visible wet states centered on visible wet rate, zero contribution for unavailable context.",
+  "weather":"Add same-hour ERA5 temperature and log1p(10 * rain), and annual masked gauge inverse-square distance rain (same transform), wet fraction and availability within 150 km. Up to eight simultaneous qualified neighbors, no imputed donors.",
+  "prism":"Add log1p(daily PRISM mm) for grid day ending at the next 12Z, including edge hours. Treat total as a statistical predictor of both occurrence and depth. Do not force amounts to equal a grid observation. Compare with the existing corrected-fraction budget constraint separately. PRISM may contain target observations.",
+  "evaluation":"Freeze sandboxed forecasts before scoring. Pooled signed bias, MAE, RMSE, volume, wet precision and recall at p >= 0.5, Brier, p99, paired site wins and original gap lengths. Complete wet events use the established regional definitions. Compare one vs ten workers for determinism. Measure release wall time from startup to exit, report scoring separately, exclude compilation, downloads and cache preparation."
+}

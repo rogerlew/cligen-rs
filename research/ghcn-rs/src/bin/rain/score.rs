@@ -171,8 +171,10 @@ fn score(truth: &[u8], est: &[u8], window: bool) -> Result<Vec<Stats>> {
     Ok(result)
 }
 pub(super) fn run(fx: &Path, pred: &Path, scope: &str, action: &str) -> Result<()> {
+    let nested = mice::Scope::parse(scope).is_some();
     ensure!(
         action == "score"
+            || (nested && matches!(action, "blocks" | "events"))
             || matches!(
                 (scope, action),
                 ("storm", "blocks" | "events" | "thresholds")
@@ -206,13 +208,15 @@ pub(super) fn run(fx: &Path, pred: &Path, scope: &str, action: &str) -> Result<(
         let est = checked(&pred.join(id), &frozen[id])?;
         Ok((truth, est))
     };
-    if matches!(scope, "storm" | "draws" | "prism") {
+    if nested || matches!(scope, "storm" | "draws" | "prism") {
         let samples = cohort
             .selected
             .par_iter()
             .map(|id| -> Result<_> {
                 let (truth, est) = load(id)?;
-                let k = if scope == "prism" {
+                let k = if nested {
+                    2
+                } else if scope == "prism" {
                     prism::METHODS.len()
                 } else if scope == "draws" {
                     storm::MEMBERS
@@ -247,6 +251,9 @@ pub(super) fn run(fx: &Path, pred: &Path, scope: &str, action: &str) -> Result<(
                 Ok((id.as_str(), rows))
             })
             .collect::<Result<Vec<_>>>()?;
+        if nested {
+            return mice_report(scope, action, &samples);
+        }
         if scope == "prism" {
             return prism_score::report(&fx.join("inputs"), &cohort, action, &samples);
         }
@@ -443,6 +450,73 @@ fn diagnostics(action: &str, sites: &[(&str, Vec<Vec<Sample>>)], draws: bool) ->
             }
         }
         _ => bail!("invalid diagnostic action"),
+    }
+    out.flush()?;
+    Ok(())
+}
+
+// All scopes must reproduce the exact covered station-hour manifest, including
+// accepted dry measurements and the partial PRISM days at both boundaries.
+fn mice_report(scope: &str, action: &str, sites: &[(&str, Vec<Vec<Sample>>)]) -> Result<()> {
+    let mut keys = Vec::new();
+    let mut wet = 0;
+    for (id, m) in sites {
+        for r in &m[0] {
+            writeln!(keys, "{id},{}", r.hour)?;
+            wet += usize::from(r.y > 0.);
+        }
+        ensure!(m[1].iter().all(|r| r.p == f64::from(r.x > 0.)));
+    }
+    ensure!(
+        sites.len() == 41
+            && wet == 2549
+            && hash(&keys) == "e480db94523e14bdbcda8b11711c2e90674a58cce80d17f6378b7379a88e0b2c",
+        "changed hidden hours"
+    );
+    let mut out = BufWriter::new(std::io::stdout().lock());
+    match action {
+        "events" => out.write_all(events::HEADER.as_bytes())?,
+        "blocks" => writeln!(out, "{}", HEADER.replacen("station", "hours", 1))?,
+        "score" => writeln!(out, "{HEADER}")?,
+        _ => bail!("unsupported diagnostic"),
+    }
+    for (j, method) in [scope, &format!("{scope}-first")].into_iter().enumerate() {
+        let mut all = Stats::default();
+        let mut blocks = BTreeMap::<usize, Stats>::new();
+        let mut spells = events::Stats::default();
+        for (id, methods) in sites {
+            let mut station = Stats::default();
+            if action == "events" {
+                spells.merge(events::Stats::from_station(&methods[j]));
+                continue;
+            }
+            for r in &methods[j] {
+                let f = Forecast {
+                    mm: r.x,
+                    p: r.p,
+                    n: r.n,
+                };
+                if action == "blocks" {
+                    blocks.entry(r.width).or_default().add(r.y, f);
+                } else {
+                    station.add(r.y, f);
+                }
+            }
+            if action == "score" {
+                all.merge(&station);
+                station.report(&mut out, id, method)?;
+            }
+        }
+        match action {
+            "events" => out.write_all(spells.line("covered", method).as_bytes())?,
+            "blocks" => {
+                ensure!(blocks.len() == 5);
+                for (h, mut stats) in blocks {
+                    stats.report(&mut out, &h.to_string(), method)?;
+                }
+            }
+            _ => all.report(&mut out, "covered", method)?,
+        }
     }
     out.flush()?;
     Ok(())

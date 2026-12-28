@@ -9,6 +9,8 @@ use std::{
     path::Path,
     time::Instant,
 };
+#[path = "rain/mice.rs"]
+mod mice;
 #[path = "rain/prism.rs"]
 mod prism;
 #[path = "rain/score.rs"]
@@ -122,6 +124,7 @@ struct Cohort {
 }
 impl Cohort {
     fn load(inputs: &Path, scope: &str) -> Result<Self> {
+        let nested = mice::Scope::parse(scope);
         let mut targets = Map::new();
         let mut selected = BTreeSet::new();
         let raw = checked(&inputs.join("roster.csv"), ROSTER)?;
@@ -132,18 +135,24 @@ impl Cohort {
             }
             targets.insert(r[0].to_owned(), r[3].to_owned());
             if scope == "all"
-                || (matches!(scope, "draws" | "storm" | "fifty" | "prior" | "prism")
+                || ((nested.is_some()
+                    || matches!(scope, "draws" | "storm" | "fifty" | "prior" | "prism"))
                     && &r[2] == "1")
                 || scope == &r[0]
             {
                 selected.insert(r[0].to_owned());
             }
         }
+        if nested.is_some() {
+            let covered = ghcn_hourly::weather::Product::Prism.sites();
+            selected.retain(|id| covered.contains_key(id.as_str()));
+        }
         ensure!(
             targets.len() == 202
                 && selected.len()
                     == match scope {
                         "all" => 202,
+                        _ if nested.is_some() => 41,
                         "fifty" | "prior" | "storm" | "draws" | "prism" => 50,
                         _ => 1,
                     },
@@ -397,6 +406,9 @@ fn infer(inputs: &Path, out: &Path, scope: &str) -> Result<()> {
         "use isolated launcher"
     );
     let cohort = Cohort::load(inputs, scope)?;
+    if let Some(arm) = mice::Scope::parse(scope) {
+        return mice::run(inputs, out, scope, &cohort, arm);
+    }
     if scope == "prism" {
         let source = prism::Source::load(inputs, &cohort)?;
         return publish(&cohort, out, scope, |id| {

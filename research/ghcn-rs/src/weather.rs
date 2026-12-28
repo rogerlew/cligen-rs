@@ -83,7 +83,7 @@ impl Product {
     fn size(self) -> usize {
         if self == Self::Prism { DAILY } else { HOURLY }
     }
-    fn sites(self) -> BTreeMap<&'static str, (&'static str, &'static str)> {
+    pub fn sites(self) -> BTreeMap<&'static str, (&'static str, &'static str)> {
         if self == Self::Donors {
             return DONORS
                 .lines()

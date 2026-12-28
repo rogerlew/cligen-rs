@@ -1,0 +1,8 @@
+{
+  "id":"epistat-hourly-v1-no-anchors",
+  "parent":"epistat-hourly-v1",
+  "status":"Exploratory follow-up after seeing the three original scores. Keep the originals and report all results.",
+  "trigger":"The original station, weather and PRISM ensembles recovered just 755.49, 1200.83 and 1455.49 mm of 3609.40 mm. The deficit is especially large in long gaps.",
+  "hypothesis":"Most fit rows have two visible adjacent hours. At the interior of a long gap both centered indicators are set to zero. Evaluating a nonlinear fit at average predictors need not give average rainfall. Removing both indicators should reduce the volume deficit in seven- and thirty-day gaps, possibly at the expense of one-hour reconstruction.",
+  "test":"Remove just the two adjacent target indicators from all regressions in each arm, retaining visible temperature, station-specific fitting, time harmonics, weather inputs, seeds, masks, prediction pooling and scoring. Examine volume, wet recovery, Brier, RMSE, MAE and error by gap length. No refitting to the hidden values, new method selection or confirmation claim."
+}

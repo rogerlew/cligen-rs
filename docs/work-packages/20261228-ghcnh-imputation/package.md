@@ -7,6 +7,11 @@ and gauge experiments. [Replay](../../../research/ghcn-rs/README.md#masked-predi
 the nine reports using the cached fixture. The [earlier package](../20261226-ghcn/package.md#national-processing)
 owns the measured archive, pilot results and screening times.
 
+The [Epistat MICE evaluation](artifacts/epistat-results.md) compares three
+predictor sets across the 41 covered stations. Retain the storm model.
+The [source register](artifacts/source-register.md) records the pinned
+statistical dependency and attribution.
+
 The [annual rain gauge experiment](artifacts/window-results.md) extends
 the development network across all 202 precipitation targets. It records
 the 50-site ERA5 sensitivity, performance and independent review.

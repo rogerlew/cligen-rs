@@ -283,3 +283,18 @@ schema, coverage, normalized source digest and Parquet digest. Reject
 missing, changed, reordered or incompatible input. Use the original
 forecast identities and reports to test migration. Never substitute one
 product for the other. Keep predictions and scoring separate.
+
+## Two-part chained imputation experiment
+
+The [epistat plan](../work-packages/20261228-ghcnh-imputation/artifacts/epistat-plan.json)
+defines the research scopes `mice-station`, `mice-weather` and `mice-prism`
+of `ghcn-rain`. Appending `-no-anchors` removes both adjacent wet indicators
+for the [sensitivity check](../work-packages/20261228-ghcnh-imputation/artifacts/epistat-sensitivity.json).
+Each uses the 41 covered stations from the regional
+roster. A forecast row has the existing little-endian hour index and
+two 17-byte estimates, the ensemble mean followed by its first realization.
+Each estimate stores depth in mm, wet probability and contributing
+gauge count. Publish only missing hours within station support. Require
+the original accepted hidden station-hour keys before reporting scores,
+gap-length groups or wet events. Training uses visible values in the same
+three-year window. These scopes do not authorize confirmation or delivery.
