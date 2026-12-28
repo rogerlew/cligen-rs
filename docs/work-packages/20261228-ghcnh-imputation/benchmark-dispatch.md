@@ -1,0 +1,90 @@
+# External daily comparison protocol
+
+This is a future dispatch template. No benchmark is authorized by opening
+this document. The operator requires independent development and an isolated
+black-box run for every WEPPCLIFF-Python comparison. The operator cited the
+[upstream contributor agreement](https://github.com/ryanpmcg/WEPPCLIFF-Python/blob/main/CLA.md).
+This is a project boundary, with no legal interpretation of that agreement.
+
+## Coordinator checklist
+
+1. Freeze the Rust candidate predictions before comparison. Use only
+   development cases for this package. Select site-days with all 24 local
+   hours hidden and accepted truth for temperature and precipitation in
+   every hour. Require identical site-days for all three daily fields and
+   both methods. If none qualify, expand the development fixture with
+   explicitly aligned 24-hour outages before fitting again under a new ID.
+2. Create a private export containing only the approved masked daily input,
+   station keys, verified local dates, units, authorized shared predictors
+   and missing-value indicators. Withhold a daily field if it would use
+   any hidden or originally missing required hour. Check for target leaks
+   through daily totals, aliases and auxiliary inputs. Never export
+   answer tables, unmasked targets, model code or candidate predictions.
+3. Prepare an immutable request per method. Pin method name, public package
+   revision and runtime image digest, documented executable invocation ID,
+   seed where supported, input and case-list hashes, expected site/day
+   counts, predictor list, units, scorer digest and timeout. Hash the exact
+   request bytes with SHA-256. Register the request and a fresh run ID
+   before launch. Different input privileges warrant a separately labeled
+   system comparison. Never present those as equal-input algorithm tests.
+4. For **each method and each attempt**, allocate a fresh agent with no
+   inherited conversation (for example `fork_turns="none"`), no previous
+   implementation context and a disposable working directory. Context
+   isolation alone does not restrict file access. Give the runner only
+   the masked bundle, a pre-provisioned black-box executable, a private
+   output directory and a write-only handoff to the independent scorer.
+   Keep the repository, other runs, network, credentials, source trees and
+   answers outside its accessible environment. No shared terminal logs
+   or streaming progress to developers. If unavailable, record
+   `isolation_unavailable` and continue native work without a comparison.
+5. Dispatch only the following instructions with the run-specific handles.
+   The comparator and scorer run separately. The scorer alone has read
+   access to eligible development truth and checks all case keys. It
+   uses a frozen case manifest, computes pooled daily errors (prediction
+   minus observation) and is the sole issuer of authenticated success
+   receipts. It sends them to the gate via a private file. No comparator output
+   goes directly into a developer's context.
+
+## Fresh-agent instructions
+
+> Project cligen-rs, starting branch feat/ghcn at the supplied request
+> revision, push target none. You are the independent benchmark runner.
+> Do not open the project repository. Run only the requested MICE or
+> PHIGI benchmark via the supplied public executable interface. Verify
+> request and input identity first. Do not inspect, search, introspect,
+> debug, modify or explain WEPPCLIFF source or implementation. Do not use
+> local adapters, open tracebacks, sign agreements, submit patches or
+> contact upstream. Keep stdout and stderr private. If a supported
+> executable is missing, return entrypoint_unavailable. Never improvise
+> by reading code. Submit private predictions only to the supplied
+> scoring interface. On success, end after the write-only handoff.
+> On failure send only an allowed failure code through the private status
+> handle to the gate. Never issue a success receipt. No narration, code,
+> logs, paths, predictions outside the handoff, exception
+> text, internals, or recommendations. End this assignment after one
+> attempt. Never join the implementation or review team for this engine.
+
+## Release and retry
+
+An independent gate must parse a single UTF-8 JSON object with unique
+keys, finite numbers and no trailing content. Validate against the
+[closed receipt schema](../../specifications/ghcnh-comparison-v1.schema.json)
+**before** delivering any result to the development team. The gate wraps
+a failure code in the four-field failure receipt. For every receipt match
+method and digest to the registered request. For success only, match the
+expected sites and complete site-day counts and verify the scorer
+attestation, units, feasible timing and
+`abs(bias) <= mae <= rmse` within rounding tolerance. Reject unapproved
+fields, paths, free text, partial coverage, mismatched keys, duplicate
+days and impossible values. Never forward rejected payloads. Release
+only the validated aggregate or a registered error code. No unrestricted
+agent-to-developer messages. Test this boundary with synthetic payloads
+before any real dispatch.
+
+Record only the approved receipt, opaque run ID, revision, hashes,
+predictor access class and disposition. Destroy the disposable workspace
+and private logs after validation. Never tune against external predictions.
+For unchanged inputs reuse the validated aggregate. A retry gets a fresh
+agent and run ID. If a safe invocation is unavailable, record the missing
+comparison and make no comparative claim. Historical combined pilot
+commands are outside this procedure.

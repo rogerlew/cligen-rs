@@ -1,0 +1,109 @@
+# GHCNh hourly reconstruction research interface
+
+Proposed revision 1, 2026-12-28. The [work package](../work-packages/20261228-ghcnh-imputation/package.md)
+owns this research interface. No CLIGEN reader, generator, station format
+or release profile changes. The existing [national screen](SPEC-GHCNH-NATIONAL.md)
+defines accepted measurements and the UTC clock.
+
+## Separation of inputs, predictions and scoring
+
+The fixture builder projects only development rows of `masked.inputs`
+and `masked.blocks` into a separate read-only input directory. For each
+(station, element), array index i denotes first_hour + i hours. The first
+and last values must be present. Intersect station blocks with that
+element's support. Nulls can predate the synthetic outage. Only the
+scorer's answer keys distinguish truly hidden measurements inside blocks.
+
+An approved donor export uses the same time alignment and exclusions.
+No original target panels, raw target files, answer paths, unrestricted
+database connections or test arrays may enter training, fitting, cache
+construction or inference. Compute any learned features after masking.
+Exclude the target and its aliases from donors, including donor-derived
+features. A variant using external fields with possible exposure to the
+target has its own identity and scores.
+
+The development scorer receives frozen output and `development.answers`
+(station, element, utc, actual) in a separate process. Provide a read-only
+frozen eligibility manifest of case keys, per-element support, outage blocks
+and visible flags so the scorer can check membership. Require one output
+per requested key and one score per artificial answer. Reject duplicate
+keys, truth outside blocks, hidden endpoints and answers present in visible
+input. A missing estimate counts as a failure and remains in the coverage
+denominator. Do not score natural gaps as if their truth were known.
+Never open reserved answers here.
+
+## Hourly research product
+
+Write one Parquet partition per station and run. Use one row per UTC hour
+within the union of the station's supported intervals. A short record for
+one field cannot shrink another field's record. Use a timezone-free
+timestamp in microseconds with documented UTC semantics. Keys
+`station` (UTF-8) and `utc` must be unique and ordered. Each field below
+is a nullable Float64 with parallel columns `<field>_origin` (UTF-8),
+`<field>_method` (nullable UTF-8), `<field>_donors` (UInt16) and nullable
+Float64 `<field>_p05`, `<field>_p95` in the same unit.
+
+| Field | Unit and clock |
+| --- | --- |
+| temperature | °C at clock hour |
+| precipitation | mm in [hour, hour + 1 h) |
+| dew_point_temperature | °C at clock hour |
+| relative_humidity | percent at clock hour |
+| wind_speed | m/s at clock hour |
+| wind_direction | degrees clockwise from north at clock hour |
+| solar_energy | J/m² integrated over [hour, hour + 1 h) |
+
+- `observed` preserves the accepted value exactly. No method or donors.
+- `imputed` requires a method, a missing input and strict interior support
+  for the station element. Record actual contributing station count. A
+  zero-donor fallback still names its method.
+- `unresolved` is null within support with a recorded reason.
+  `outside_support` is null outside the element's bounds, including absent
+  elements. Do not infer endpoints from ERA5 or neighboring stations.
+- `forcing` labels separately sourced auxiliary forcing, initially solar,
+  within the requested supported target window only. Never use this
+  origin to extend a measured channel or to relabel a reconstruction.
+- Quantiles apply only to calibrated estimates. Supply both or neither.
+  Direction requires circular treatment. Leave linear direction intervals
+  null. Optional `wet_probability` is in [0,1] on reconstructed precipitation.
+  Reject nonfinite values, negative precipitation, energy or speed,
+  humidity outside [0,100] and direction outside [0,360]. Flag inconsistent
+  measurements for review. Never change an accepted observation to fix
+  an estimate. If consistency is impossible, withhold that export.
+
+The run manifest identifies the station, verified fixed standard-time
+offset, bounds per field, source receipts, units, feature and donor versions,
+exposure class, split and mask digests, model, configuration, seed, code
+revision, build and output hashes. Keep holdout membership in the scorer's
+manifest. Do not make it a predictor.
+
+## Daily producer and external comparison
+
+Use verified local standard time without seasonal shifts. Require exactly
+24 distinct hours per local day and complete civil years for delivery.
+Reject partial boundaries and unknown offsets. Keep usable interior years
+as separate contiguous runs. Sum interval precipitation and solar energy,
+convert solar J/m² to langley/day by dividing by 41,840, take hourly
+temperature minima and maxima, and average hourly dew point for the
+proposed dew-point mapping. Record the difference between sampled extrema
+and independent instrument extrema when available. Average speed as a
+scalar and use the resultant meteorological vector for direction. Omit
+both optional wind roles for the series if a valid direction is unavailable.
+Disclose all omissions. Do not fill unsupported humidity to force export.
+
+Write one `.prn.parquet` per run under
+[the existing mapped daily contract](SPEC-OBSERVED-PARQUET.md) with
+`masked_gregorian_v1`. Set `source_observed` true only when every contributing
+hour of every supplied role is observed. All mapped values remain required
+on masked days. Check mapped values and masks after CLIGEN v2 readback.
+Keep hourly Parquet alongside daily output. The daily file cannot preserve
+within-day storm timing.
+
+External controls receive a separate, masked daily projection through
+the [fresh-agent protocol](../work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
+The [aggregate receipt](ghcnh-comparison-v1.schema.json) is the only allowed
+result. Its request digest binds the method, version, inputs and scorer.
+A successful receipt reports elapsed milliseconds, unique site count,
+complete site-day count and pooled daily signed bias, MAE and RMSE for
+Tmin, Tmax and precipitation. Failure receipts contain only the version,
+request digest, method and status. No free text is accepted.

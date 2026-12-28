@@ -52,17 +52,13 @@ The regional run covers the nine IDs in `hourly_db.PILOTS` across the full windo
 - Provisional per-element thresholds are 87,660 accepted hours, 90% coverage, maximum gap 2,160 hours and at most 5% of hours in gaps of at least 720 hours. Joint targets also require 87,660 overlapping hours. These screens are for sensitivity analysis. They can exclude a useful modern segment when a station has an early outage.
 - `masked.duckdb` holds station-wide blocks and masked inputs with fixed seeds. The development and reserved answer files stay separate. Regional records are development only. National roles are provisional station splits. Before confirmation, remove colocated aliases, freeze spatial and chronological exclusions, and audit assimilation and station exposure. Never hand answer files or the original target panel to the estimator.
 
-## Replay the hourly experiment
+## Historical hourly experiment
 
-```sh
-# These commands use a separate development fixture. Start with fresh output paths.
-python -m research.ghcn.hourly_db --pilot
-python -m research.ghcn.hourly_fixture
-export WEPPCLIFF="$HOME/src/WEPPCLIFF-Python"
-sh research/ghcn/hourly_pilot.sh "$h/spokane"
-```
-
-Use a [WEPPCLIFF-Python checkout at a823621](https://github.com/ryanpmcg/WEPPCLIFF-Python/tree/a82362114d495c7d41c1ff1f18c5853e905b9970) with its own Python 3.12 `.venv` and `requirements.lock`. The adapter calls the upstream post-mask MICE engine and PHIGI daily temperature and rainfall stages with monthly clusters and seed 42. It supplies ERA5 solar to both. This comparison excludes the full storm workflow and subhourly erosivity. The candidate also sees regional observations and additional reanalysis fields. Differences measure the systems with those inputs.
+For any new WEPPCLIFF-Python comparison use the
+[fresh-agent dispatch](../../docs/work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
+Do not run the historical combined pilot scripts or inspect comparator code.
+Existing daily scores are historical system comparisons with different
+predictor access. They cannot establish independent national performance.
 
 The pilot uses 2018–2022 reports for nine Northwest stations to bound the 2019–2021 Spokane 17 SSW evaluation. Use UTC−8 year-round for this station. Temperature samples represent the clock hour and rainfall represents the following hour. All target fields disappear together in synthetic outages. Donor channels need at least 80% coverage over the pilot. The estimator fits a temperature residual and separate rainfall occurrence and positive amount models to unmasked hours. It preserves measured temperature and rain. [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) supplies ECMWF ERA5, nearest cell without elevation scaling. Preserve the response and URL files in `raw/era5`. Wind, radiation and dew point are ERA5 forcing, with dew point bounded at air temperature.
 
@@ -81,14 +77,13 @@ The daily importer streams NOAA's `ghcnd_all.tar.gz` and uses the companion `ghc
 
 ## Optional daily PRISM predictors for the hourly pilot
 
-Use the same environment, masked fixture and WEPPCLIFF checkout as above.
+The earlier PRISM experiment reused the Spokane masked fixture.
 The fetch step uses the [WEPPpy PRISM transport](https://github.com/rogerlew/wepppy/tree/d90a2f86e300ff338c035e2aa8805fabe2f6c014/wepppy/climates/prism)
 at a pinned revision. Only acquisition requires pyproj.
 
 ```sh
 uv pip install pyproj==3.8.0
 WEPPPY="$HOME/src/wepppy" sh research/ghcn/prism_fetch.sh
-sh research/ghcn/hourly_pilot.sh "$h/spokane-prism" --prism
 ```
 
 Keep the [PRISM Climate Group, Oregon State University](https://prism.oregonstate.edu/data/)

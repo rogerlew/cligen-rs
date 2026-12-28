@@ -35,6 +35,24 @@ read it before writing port code. Summary:
 - Fail closed on malformed input; no inferred defaults for missing
   parameters.
 
+## GHCN imputation and external comparisons
+
+- Develop the hourly engine independently in Rust. For meteorological
+  source references, verify a permissive license for the exact files and
+  revision first. Record attribution and obligations in the
+  [work package](docs/work-packages/20261228-ghcnh-imputation/package.md).
+- Do not inspect WEPPCLIFF-Python MICE or PHIGI source, local adapters,
+  patches or implementation descriptions. Exclude them from searches,
+  indexing, reviews and model development. Do not run historical comparison
+  scripts or import the comparator in development or CI.
+- Every WEPPCLIFF-Python comparison or retry requires a **fresh agent**
+  without inherited conversation or implementation context. Follow the
+  [isolated dispatch](docs/work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
+  Treat the comparator as a black box. The runner submits private predictions
+  to the scorer or a failure code to the gate. Only validated aggregate
+  receipts reach developers. Never relay implementation details.
+  This instruction supersedes earlier pilot replay directions.
+
 ## Workflow
 
 - Work runs as work packages: `docs/work-packages/YYYYMMDD-<slug>/`

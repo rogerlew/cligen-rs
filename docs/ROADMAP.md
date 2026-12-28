@@ -16,10 +16,14 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-[Complete the GHCN-Hourly archive](exec-plans/20261226-ghcn.md) for 1980–2025.
-Verify source coverage and station boundaries, investigate the Spokane pilot's
-wet-hour deficit and freeze independent evaluation before national comparisons.
-Reserve 1996–2025 for future normals and station parameter generation.
+Build the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
+for 1980–2025. Start with a fast development scorer, then test station
+selection, neighboring observations, ERA5 and terrain. Resolve the Spokane
+wet-hour and volume deficits. Keep external comparisons isolated under
+the [fresh-agent protocol](work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
+Freeze independent evaluation before national confirmation. Reserve
+1996–2025 for future normals and station parameter generation.
+Follow the [campaign plan](exec-plans/20261226-ghcn.md).
 
 ## 2027 US station database and stochastic forcing
 

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GHCNh external daily benchmark aggregate receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "request_sha256", "method", "status"],
+  "properties": {
+    "version": {"const": 1},
+    "request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
+    "method": {"enum": ["MICE", "PHIGI"]},
+    "status": {"enum": ["ok", "isolation_unavailable", "identity_mismatch",
+      "entrypoint_unavailable", "input_invalid", "run_failed", "output_invalid", "scoring_failed"]},
+    "days": {"type": "integer", "minimum": 1},
+    "sites": {"type": "integer", "minimum": 1},
+    "tmin_c": {"$ref": "#/$defs/metrics"},
+    "tmax_c": {"$ref": "#/$defs/metrics"},
+    "precip_mm": {"$ref": "#/$defs/metrics"},
+    "elapsed_ms": {"type": "integer", "minimum": 0}
+  },
+  "if": {"properties": {"status": {"const": "ok"}}},
+  "then": {"required": ["days", "sites", "tmin_c", "tmax_c", "precip_mm", "elapsed_ms"]},
+  "else": {"maxProperties": 4},
+  "$defs": {
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bias", "mae", "rmse"],
+      "properties": {
+        "bias": {"type": "number"},
+        "mae": {"type": "number", "minimum": 0},
+        "rmse": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

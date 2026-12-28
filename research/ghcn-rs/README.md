@@ -6,6 +6,11 @@ masking. Polars reads and writes Parquet. DuckDB publishes the databases
 and runs the aggregate checks. This standalone crate keeps Polars out of
 the CLIGEN build.
 
+The [imputation work package](../../docs/work-packages/20261228-ghcnh-imputation/package.md)
+defines the next stage. External comparisons require the
+[fresh-agent protocol](../../docs/work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
+The commands below run only the existing archive workflow.
+
 ## Edit and run
 
 From the repository root, with the [pinned NOAA cache](../ghcn/README.md#historical-download-and-pilot-tooling)
