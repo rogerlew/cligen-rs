@@ -26,7 +26,7 @@ the [fresh-agent protocol](work-packages/20261228-ghcnh-imputation/benchmark-dis
 Interpret the [timed 41-site hourly benchmark](work-packages/20261228-ghcnh-imputation/artifacts/hourly-comparison.md) separately from daily delivery.
 Use the [chained imputation results](work-packages/20261228-ghcnh-imputation/artifacts/epistat-results.md) to check wet recall and volume bias in long gaps.
 Retain T14 with T13 fallback as the selected candidate. The [64-station validation](work-packages/20261228-temperature-validation/results.md) found mixed hourly evidence for T14. Address midnight continuity on development data. Disclose possible reuse of station observations in PRISM and ERA5 when reporting retrospective accuracy.
-Retain [H11](work-packages/20261228-h11/results.md) as an hourly RH candidate. Keep H10 available for daily forcing and dew point. Check short gaps and week-long outages on new windows before changing the regional rules.
+Use [H11](work-packages/20261228-h11/results.md) as the hourly RH comparison and [H12](work-packages/20261228-h12/results.md) for dew point and daily means. Test whether proximity to visible moisture improves long gaps on fresh windows. Check continuity when switching methods.
 Freeze independent evaluation before national confirmation. Reserve
 1996–2025 for future normals and station parameter generation.
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).

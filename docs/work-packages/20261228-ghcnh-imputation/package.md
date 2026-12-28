@@ -16,6 +16,9 @@ in Alaska and Hawaii.
 The [H11 trial](../20261228-h11/results.md) on 48 new continental sites
 found lower hourly RH error during grid outages, with a small increase
 in daily RH and dew-point errors. The primary interval included zero.
+The [H12 duration trial](../20261228-h12/results.md) found that H9
+also helped near the ends of long gaps. H12 beat H10 in the continental
+outage comparison and had lower daily errors than H11.
 
 The separate [64-station validation](../20261228-temperature-validation/results.md)
 evaluated T14 with T13 fallback. Preserve that split outside development.

@@ -726,3 +726,51 @@ selected humidity channels. Only an answer digest goes into answers.csv.
 In summary.csv the delta is H11 minus the method numbered in control.
 The combined groups natural and grid_off use each outside station once.
 The two continental comparisons reuse the same masks and truth.
+
+## H12 validation
+
+[H12](../../docs/work-packages/20261228-h12/package.md) selects the
+humidity estimator from grid availability and the duration of a gap
+in the masked station moisture observations. Use the H11 validation
+environment, national masks, 3DEP terrain and cache. Run at repository
+root on macOS. This replays the original scored keys.
+
+```sh
+set -eu
+r=research/ghcn-rs/h12
+p=docs/work-packages/20261228-h12
+s="$PWD/$p/raw"
+a="$PWD/$p/artifacts"
+n="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national"
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+export PATH="$n/bin:$PATH"
+shasum -a256 -c "$a/implementation.sha256"
+w=$(mktemp -d "$s/replay-XXXXXX")
+q="$w/protocol"
+"$r/bind.sh" "$q"
+(cd "$q" && shasum -a256 -c "$a/protocol.sha256")
+"$q/stage.sh" "$w/stage" "$s"
+sed "s|@A@|$a|g;s|@N@|$n|g" "$r/natural.sql" > "$w/natural.sql"
+(cd "$w" && duckdb -no-agent -batch -bail :memory: < natural.sql)
+cmp "$w/natural.csv" "$a/natural.csv"
+"$r/check-score.sh" "$w/stage" "$w/check"
+"$q/build.sh" "$w/build"
+"$q/predict.zsh" "$w/build" "$w/stage" "$w/run"
+"$q/score.sh" "$w/stage" "$w/run" "$w/results" locked
+for f in routes answers scores summary duration
+do
+    cmp "$w/results/$f.csv" "$a/$f.csv"
+done
+```
+
+The bound trial uses the same bulk weather procedure as H10 with
+2007–2010 annual ERA5 strips and the H12 locations and targets.
+Run the generated select.sh in a fresh staging directory before
+extracting strips. To refresh PRISM and normalize those extracts,
+supply only the absolute stage path to stage.sh. Normalized weather
+hashes must match. Source revisions may require the saved offline cache.
+The synthetic check exercises the scorer with known short-gap errors.
+The independent SQL routing audit derives bracketing times from masked
+station channels. No test width or forecast error enters prediction.
+The [duration report](../../docs/work-packages/20261228-h12/results.md)
+distinguishes gap length, distance to an anchor and artificial mask size.

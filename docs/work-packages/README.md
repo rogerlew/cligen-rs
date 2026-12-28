@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261228-h12](20261228-h12/results.md) | EXECUTED-COMPLETE — Using H9 on short bracketed gaps beat H10 at 47 of 48 fresh sites without PRISM. H11 retained lower hourly RH error. H12 improved daily means and dew point. |
 | [20261228-h11](20261228-h11/results.md) | EXECUTED-COMPLETE — H11 matched H10 at normal coverage. During a continental PRISM outage H11 lowered hourly RH MAE at 38 of 48 new sites, with a 95% interval crossing zero. |
 | [20261228-humidity-validation](20261228-humidity-validation/results.md) | EXECUTED-COMPLETE — H10 improved RH with normal coverage. H9 also beat H6 when PRISM was removed from 48 continental sites. Evidence for H6 in Alaska and Hawaii is provisional. |
 | [20261228-humidity](20261228-humidity/results.md) | EXECUTED-COMPLETE — Joint RH and dew point, 47 development stations. H8 led the planned comparison. H9 preserved temperature accuracy and remains exploratory. |
