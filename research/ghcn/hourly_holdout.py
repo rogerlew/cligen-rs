@@ -1,6 +1,8 @@
 """Sample site outages across screened elements. Separate input and answer files."""
 
 import argparse
+from itertools import groupby
+from operator import itemgetter
 from pathlib import Path
 
 import duckdb
@@ -40,6 +42,23 @@ def blocked(index, values, sid):
     return chosen
 
 
+def records(db):
+    # Panel construction appends each station's channels in one transaction.
+    # Stream once instead of decompressing a large list column once per station.
+    db.execute("set threads=1; set preserve_insertion_order=true")
+    batches = db.sql(
+        "select station,element,first_hour,vals from panels"
+    ).to_arrow_reader(4)
+    for batch in batches:
+        for station, element, start, values in zip(*batch.columns):
+            yield (
+                station.as_py(),
+                element.as_py(),
+                start.as_py(),
+                values.values.to_numpy(zero_copy_only=False),
+            )
+
+
 def build(folder, regional):
     outputs = [
         folder / "masked.duckdb",
@@ -49,12 +68,9 @@ def build(folder, regional):
     if any(p.exists() or p.with_suffix(".building").exists() for p in outputs):
         raise FileExistsError("use a new fixture directory")
     with duckdb.connect(str(folder / "panels.duckdb"), read_only=True) as c:
-        stations = [
-            r[0]
-            for r in c.execute(
-                "select distinct station from panels order by 1"
-            ).fetchall()
-        ]
+        stations = {
+            r[0] for r in c.execute("select distinct station from panels").fetchall()
+        }
         if (
             not regional
             and c.execute("select count(*) from processed").fetchone()[0]
@@ -71,7 +87,11 @@ def build(folder, regional):
             db.execute(
                 "create table answers(station varchar, element varchar, utc timestamp, actual double)"
             )
-        for sid in stations:
+        pending = stations.copy()
+        for sid, series in groupby(records(c), key=itemgetter(0)):
+            if sid not in pending:
+                raise ValueError("noncontiguous station in panels")
+            pending.remove(sid)
             # All early regional data are for development only.
             split = (
                 "dev"
@@ -79,10 +99,9 @@ def build(folder, regional):
                 else ("test" if number("hour-test:" + sid) % 5 == 0 else "dev")
             )
             data = {}
-            for key, start, vals in c.execute(
-                "select element,first_hour,vals from panels where station=? order by 1",
-                [sid],
-            ).fetchall():
+            for _, key, start, vals in sorted(series, key=itemgetter(1)):
+                if key in data:
+                    raise ValueError("duplicate panel")
                 data[key] = pd.Series(
                     vals,
                     index=pd.date_range(start, periods=len(vals), freq="h"),
@@ -90,10 +109,14 @@ def build(folder, regional):
                 )
             frame = pd.DataFrame(data).asfreq("h")
             hide = blocked(frame.index, frame.to_numpy(), sid)
-            for a, b in gaps(pd.Series(np.where(hide, np.nan, 0))):
+            starts, ends = gaps(pd.Series(np.where(hide, np.nan, 0))).T
+            if len(starts):
+                outages = pd.DataFrame(  # noqa: F841 - DuckDB replacement scan
+                    {"start_hour": frame.index[starts], "hours": ends - starts}
+                )
                 f.execute(
-                    "insert into blocks values (?,?,?,?)",
-                    [sid, frame.index[a].to_pydatetime(), int(b - a), split],
+                    "insert into blocks select ?, start_hour, hours, ? from outages",
+                    [sid, split],
                 )
             for key, v in data.items():
                 mask = pd.Series(hide, index=frame.index).loc[v.index]
@@ -111,6 +134,10 @@ def build(folder, regional):
                     "insert into inputs select ?,?,?,list(val order by pos),? from masked",
                     [sid, key, v.index[0].to_pydatetime(), split],
                 )
+            if len(pending) % 100 == 0:
+                print("remaining stations", len(pending), flush=True)
+        if pending:
+            raise ValueError("incomplete panel scan")
         print(
             len(stations),
             "sites",

@@ -100,3 +100,38 @@ measured hours to match grid totals. Use the original model for 1980 or
 outside coverage. PRISM uses station observations, so a masked station may
 still influence the grid. Keep this comparison separate from independent
 validation.
+
+## National screening and holdout replay
+
+Use the activated research environment from the repository root. Keep
+the regional and national output directories separate. Start with the
+complete NOAA cache and its original manifest and receipts.
+
+```sh
+pkg=docs/work-packages/20261226-ghcn
+export PYTHONPATH="$PWD"
+python -m research.ghcn.hourly_views
+python "$pkg/artifacts/verify_hourly.py"
+python "$pkg/artifacts/screen_national.py"
+python "$pkg/artifacts/rain_regimes.py"
+python -m research.ghcn.hourly_holdout
+python "$pkg/artifacts/national_summary.py"
+```
+
+The file audit reads every file and verifies both digests, the report
+count, required fields, and station and year bounds from Parquet metadata.
+The six-worker screen runs the same rules as `hourly_panels` over disjoint
+sets of whole stations. Use either screen on a fresh national directory.
+The parallel screen stages per-worker databases in `national/part*/national`
+and links to the same source Parquet. Repeat after interruption to resume
+at completed stations. Inspect any partial `panels.building` before moving
+it aside. Merge only after all workers have closed their databases.
+
+The holdout builder reads consecutive station records in order. It stops
+on duplicate or interleaved panels. Keep all three fixture databases
+together and separate answers from prediction inputs. If interrupted,
+move the incomplete fixture files aside and repeat from the screened
+panels. The summary reads only panel metadata, masked inputs and outage
+blocks. It checks block masking, support endpoints and missing-hour totals.
+The provisional test split is for future evaluation after the exposure
+audit. Leave the reserved answers sealed.

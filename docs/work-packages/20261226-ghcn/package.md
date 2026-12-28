@@ -162,3 +162,24 @@ tile sizes, receipt entries and local VRT paths. Thirteen final SHA-256
 samples passed and GDAL returned the same Spokane pixel from both sources.
 No blocking findings. The additional current listing outside the selected
 one-arc-second product was excluded from the 644 count.
+
+## National processing
+
+The [national replay](../../../research/ghcn/README.md#national-screening-and-holdout-replay)
+uses the original screening policy. Calendar preflight matched all 46
+years, 166,575 station-year files, 5,543 station IDs, 85,149,768,186 bytes
+and 3,690,678,711 source reports. The refreshed catalog resolved every
+station, and every receipt matched the pinned inventory by ID, year and
+size. The study axis has 403,248 UTC hours. Report counts include subhourly
+records. Only accepted hours inside each element's support enter coverage.
+Use the same month and year mask rules as in the pilot.
+
+The throughput change partitions whole station histories by decreasing
+report count in six round-robin groups. Each worker runs the existing
+station audit. The holdout builder now streams the arrays in contiguous
+station groups and inserts outage blocks in batches. The seeds, durations,
+role assignments and measurement policy are unchanged. Regional replay
+matched all masked input rows, blocks and development answers by bidirectional
+multiset difference. The initial file recheck retained too many footer
+allocations, so it was stopped and started again from the beginning in
+batches of 1,600 files with a fresh worker per batch.
