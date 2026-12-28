@@ -110,6 +110,14 @@ fn shrink(cell: Sum, prior: Estimate, donors: u8) -> Estimate {
         donors,
     }
 }
+fn quantile_map(x: f64, ordered_inputs: &[f64], ordered_obs: &[f64]) -> f64 {
+    if x == 0. {
+        return 0.;
+    }
+    let lo = ordered_inputs.partition_point(|&v| v < x);
+    let hi = ordered_inputs.partition_point(|&v| v <= x);
+    ordered_obs[((lo + hi) / 2).min(ordered_obs.len() - 1)]
+}
 fn forecast(x: &[u8], grid: &[u8], edges: &[Edge], k: usize, months: &[usize]) -> Result<Vec<u8>> {
     let mut samples = [0usize; 288];
     let mut sums = [0.; 288];
@@ -118,6 +126,8 @@ fn forecast(x: &[u8], grid: &[u8], edges: &[Edge], k: usize, months: &[usize]) -
     let mut simulated = [0.; 2];
     let mut visible = 0;
     let mut joint = [Sum::default(); 20];
+    let mut inputs = Vec::new();
+    let mut observations = Vec::new();
     for i in 0..LEN {
         let y = num(&x[8 * i..]);
         if y.is_nan() {
@@ -133,6 +143,8 @@ fn forecast(x: &[u8], grid: &[u8], edges: &[Edge], k: usize, months: &[usize]) -
             sums[b] += y;
             wet[b] += usize::from(y > 0.);
             let forecasts = gauges(edges, i, Estimate::new(raw));
+            inputs.push((raw + forecasts[1].value) * 0.5);
+            observations.push(y);
             let cell = &mut joint[group(b, forecasts[1])];
             cell.amount += y;
             cell.wet += f64::from(y > 0.);
@@ -143,6 +155,8 @@ fn forecast(x: &[u8], grid: &[u8], edges: &[Edge], k: usize, months: &[usize]) -
         }
     }
     ensure!(visible > 0);
+    inputs.sort_unstable_by(f64::total_cmp);
+    observations.sort_unstable_by(f64::total_cmp);
     let scalars = simulated.map(|v| if v > 0. { amount / v } else { 1. });
     let mut expected = 0.;
     if k == 1 {
@@ -185,6 +199,12 @@ fn forecast(x: &[u8], grid: &[u8], edges: &[Edge], k: usize, months: &[usize]) -
             let mixed = shrink(joint[group(b, g[1])], corrected, g[1].donors);
             mixed.write(&mut out);
             mixed.scaled(joint_scalar).write(&mut out);
+            let mapped = quantile_map((z + g[1].value) * 0.5, &inputs, &observations);
+            Estimate {
+                donors: g[1].donors,
+                ..Estimate::new(mapped)
+            }
+            .write(&mut out);
         }
     }
     Ok(out)
@@ -264,6 +284,14 @@ pub fn run(inputs: &Path, out: &Path) -> Result<()> {
     Ok(())
 }
 
+#[test]
+fn ties_dry_and_extremes() {
+    let input = [0., 1., 1., 3.];
+    let obs = [0., 0., 0.2, 4.];
+    assert_eq!(quantile_map(0., &input, &obs), 0.);
+    assert_eq!(quantile_map(1., &input, &obs), 0.2);
+    assert_eq!(quantile_map(10., &input, &obs), 4.);
+}
 #[test]
 fn conditional_fallback_and_shrinkage() {
     let raw = Estimate::new(1.);

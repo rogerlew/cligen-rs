@@ -1,6 +1,6 @@
 //! Independent development scorer. Never run inside the estimator.
 use super::*;
-const METHODS: [&str; 9] = [
+const METHODS: [&str; 10] = [
     "era5",
     "corrected_era5",
     "full",
@@ -10,6 +10,7 @@ const METHODS: [&str; 9] = [
     "scaled_terrain",
     "joint",
     "joint_scaled",
+    "rank",
 ];
 #[derive(Clone, Copy)]
 struct Sample {
