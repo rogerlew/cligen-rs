@@ -23,6 +23,11 @@ neighboring hours, visible gap boundaries and 32 sampled sequences per
 site. Boundary conditions helped most on short outages. Samples improved
 heavy-rain statistics but frequently placed storms at the wrong time.
 
+The [daily PRISM study](artifacts/prism-results.md) tested missing-hour
+rainfall budgets at 41 sites, with the bridge unchanged at nine others.
+Correcting daily totals improved 30-day gaps. Target exposure through
+the grid remains possible.
+
 ## Objective
 
 Recover weather during internal outages without modifying measurements.

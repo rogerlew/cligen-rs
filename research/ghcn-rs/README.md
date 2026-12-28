@@ -295,3 +295,37 @@ rain="$CARGO_TARGET_DIR/release/ghcn-rain"
 [Measured results](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/storm-results.md)
 cover gap length, wet-hour accuracy, event timing, rainfall extremes
 and the limits of individual weather realizations.
+
+## Daily PRISM constraints
+
+Use the [annual gauge fixture and build environment](#annual-rain-gauges)
+including `fx`, `r`, `p` and `work`. Run at the repository root with
+DuckDB 2.0.1 on PATH. Acquisition uses curl and jq. Four serial
+[PRISM Explorer](https://prism.oregonstate.edu/explorer/bulk.php)
+requests obtain precipitation at 41 CONUS sites. Existing raw CSVs
+are reused. The stage command checks metadata and normalized dates,
+locations, amounts and digests. It regenerates the frozen bridge under
+the macOS sandbox, then installs or verifies the PRISM fixture.
+A changed normalized series or forecast needs a new experiment identity.
+
+```sh
+set -e
+shasum -a 256 -c "$p/artifacts/prism-implementation.sha256"
+"$r/stage-prism-window.sh" "$fx"
+trial=$(mktemp -d "$work/prism-run-XXXXXX")
+"$r/replay-prism-window.sh" "$fx" "$trial/replay"
+RAYON_NUM_THREADS=1 "$r/replay-prism-window.sh" "$fx" "$trial/single"
+```
+
+For model edits, reuse the staged bridge and choose a fresh output name.
+The first two commands after the binary assignment form the timed loop.
+Use `audit`, `blocks` and `events` in place of `daily` for other diagnostics.
+
+```sh
+rain="$CARGO_TARGET_DIR/release/ghcn-rain"
+"$r/predict-macos.sh" "$rain" "$fx" "$trial/change" prism
+"$rain" score "$fx" "$trial/change" prism > "$trial/score.csv"
+"$rain" daily "$fx" "$trial/change" prism > "$trial/daily.csv"
+```
+
+See the [paired results and exposure limitations](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/prism-results.md).
