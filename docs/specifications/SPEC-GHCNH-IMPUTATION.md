@@ -173,3 +173,16 @@ digests, ordering and coverage, then emits station and pooled CSV
 records for hidden accepted values. [Evaluation details](../work-packages/20261228-ghcnh-imputation/artifacts/window-results.md)
 define training periods and metrics. These sparse files are internal
 development artifacts. They cannot serve as CLIGEN forcing.
+
+### Conditional storm experiment
+
+Use the annual precipitation launcher with scope `storm`. This uses the
+same 50 stations, hours, masks and binary encoding as `fifty`, with five
+method triples in order of ERA5, local, context, free and bridge.
+The [frozen experiment](../work-packages/20261228-ghcnh-imputation/artifacts/storm-plan.json)
+defines fitting, terms and controls. `score` uses the annual CSV format.
+Scorer actions `events`, `blocks` and `thresholds` take the same arguments
+and only accept storm scope. Emit the regional event table, annual CSV
+with block length in place of station ID and the regional threshold table
+for bridge respectively. Include a second bridge event diagnostic at
+one third, without changing expected amounts or the primary wet threshold.
