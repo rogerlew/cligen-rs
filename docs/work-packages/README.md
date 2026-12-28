@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261228-solar](20261228-solar/results.md) | EXECUTED-COMPLETE — Six solar estimates tested on 29 USCRN development stations. Same-hour corrections with nearby observations led daylight MAE. |
 | [20261228-thermo-comparison](20261228-thermo-comparison/results.md) | EXECUTED-COMPLETE — Blind MICE and PHIGI comparisons on daily temperature extremes and mean dew point, 615 matched days at 18 development sites. |
 | [20261228-air-taper](20261228-air-taper/results.md) | EXECUTED-COMPLETE — The guarded taper preserved daily extrema. Its switch gain was uncertain and adjoining error rose slightly. Neither taper met the adoption criteria. |
 | [20261228-prism-outages](20261228-prism-outages/results.md) | EXECUTED-COMPLETE — Partial PRISM improved overall hourly and daily estimates. Switching air models increased hourly change error by 0.256 °C. The RH switch result remains unresolved. |

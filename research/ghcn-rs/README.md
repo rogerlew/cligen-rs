@@ -985,3 +985,37 @@ automatically on the basis of the local approval marker at
 revokes automatic provisioning. The project does not distribute a
 user's approval or change upstream software. Contributor agreements
 are outside the scope of the authorization.
+
+## Solar development experiment
+
+From the repository root on macOS, run
+`bash research/ghcn-rs/solar/replay.sh`. It verifies the staged cache,
+runs the six candidates with ten and one workers in separate sandboxes,
+verifies each forecast digest and reproduces the [scores](../../docs/work-packages/20261228-solar/results.md).
+Requires the existing DuckDB CLI in the national work directory.
+
+For a fresh stage, leave the fixture directory absent. Reuse the original
+national development masks and obtain the NOAA and grid inputs as follows.
+
+```sh
+p=docs/work-packages/20261228-solar
+raw="$PWD/$p/raw"
+mkdir -p "$raw/era"
+bash research/ghcn-rs/solar/fetch.sh "$raw"
+awk -F, 'NR==FNR{split($1,s," ");a[s[1]];next}$1 in a{print $1,$2,$3}' \
+  research/ghcn-rs/solar/stations docs/work-packages/20261228-humidity/artifacts/sites.csv > "$raw/era/points"
+```
+
+Use the [external point extraction procedure](#joint-humidity-and-dew-point)
+on Copernicus ERA5 via Open-Meteo. In the new `era` directory run the
+standalone point reader with the field set to `shortwave_radiation`.
+The input URLs are
+`https://openmeteo.s3.amazonaws.com/data/copernicus_era5/shortwave_radiation/<strip>.om`.
+Extract every hour at the nearest 0.25° cell in points order, no
+elevation adjustment. Write each strip as row-major little-endian
+float32 in `<strip>.bin`. The shapes for year_2019, year_2020, year_2021
+and chunk_904 are 29 × (8760, 8784, 8760, 504) respectively. The
+standalone transport used @openmeteo/file-reader 0.0.21, outside the
+Rust implementation. Replay checks [transport hashes](../../docs/work-packages/20261228-solar/artifacts/source.sha256)
+before converting. Upstream data revisions require a new fixture.
+Raw downloads, caches and forecasts stay in ignored storage.

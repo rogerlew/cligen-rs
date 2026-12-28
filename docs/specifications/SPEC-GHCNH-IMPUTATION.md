@@ -427,3 +427,16 @@ requires matching full local-day manifests for Tmin, Tmax and mean
 observed Td. Use the [closed aggregate schema](ghcnh-thermo-v1.schema.json)
 and validate the method, request digest, complete key coverage,
 scorer attestation and finite metric bounds before release.
+
+## Solar development experiment
+
+[Hourly solar](../work-packages/20261228-solar/package.md) uses a private
+research binary, ghcn-solar. Stage writes one Parquet file per site in
+each of inputs and private with a JSON digest sidecar. Each ordered UTC
+hour has an explicit index. The input contains masked USCRN solar and
+ERA5 shortwave in W/m². Private data carry the original accepted channel,
+block lengths and local standard clock offset. Predict reads inputs only,
+preserves observations and returns S0–S5 hourly means in W/m². It rejects inputs
+without visible endpoints. Multiply by 3,600 for J/m². Scoring uses private
+data only after prediction. This does not change climate Parquet or
+assign an observed channel to sites lacking a radiation sensor.
