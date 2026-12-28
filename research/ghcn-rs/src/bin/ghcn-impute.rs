@@ -114,8 +114,20 @@ fn roster(root: &Path) -> Result<BTreeMap<String, (bool, String)>> {
     }
     Ok(entries)
 }
+fn scope(selection: &str) -> &str {
+    selection
+        .split_once(':')
+        .map_or(selection, |(_, scope)| scope)
+}
+fn spatial(selection: &str) -> bool {
+    selection.starts_with("neighbors:") || selection.starts_with("taper:")
+}
 fn keys(roster: &BTreeMap<String, (bool, String)>, selection: &str) -> Result<Vec<String>> {
-    let selection = selection.strip_prefix("neighbors:").unwrap_or(selection);
+    ensure!(
+        !selection.contains(':') || spatial(selection),
+        "unknown experiment"
+    );
+    let selection = scope(selection);
     let mut list = Vec::new();
     for (key, (subset, _)) in roster {
         let id = &key[..11];

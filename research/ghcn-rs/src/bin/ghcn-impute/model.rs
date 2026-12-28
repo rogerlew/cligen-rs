@@ -83,6 +83,7 @@ impl Channel {
         rain: bool,
         months: &[usize],
         donors: Option<&[(&Channel, f64)]>,
+        taper: bool,
     ) -> Vec<u8> {
         let mut bytes = Vec::new();
         let mut left = 0;
@@ -90,6 +91,20 @@ impl Channel {
             if v.is_nan() {
                 continue;
             }
+            // Interpolate the observed residual near each gap edge. At six
+            // hours and beyond, give that endpoint no further influence.
+            let correction = if taper && !rain && right > left + 1 {
+                let residual = |i: usize| {
+                    let t = self.a + i;
+                    self.x[i]
+                        - self
+                            .estimate(t, bin(t, months), false, donors.unwrap_or_default())
+                            .0
+                };
+                Some((residual(left), residual(right)))
+            } else {
+                None
+            };
             for i in left + 1..right {
                 let t = self.a + i;
                 let base = if rain {
@@ -97,8 +112,13 @@ impl Channel {
                 } else {
                     self.x[left] + (v - self.x[left]) * (i - left) as f64 / (right - left) as f64
                 };
-                let (mean, p, n) =
+                let (mut mean, p, n) =
                     self.estimate(t, bin(t, months), rain, donors.unwrap_or_default());
+                if let Some((l, r)) = correction {
+                    let f = (i - left) as f64 / (right - left) as f64;
+                    mean += l * (1. - f) * (6usize.saturating_sub(i - left) as f64 / 5.)
+                        + r * f * (6usize.saturating_sub(right - i) as f64 / 5.);
+                }
                 put_u32(&mut bytes, t);
                 for y in [base, mean, p] {
                     bytes.extend(y.to_le_bytes());
@@ -115,7 +135,7 @@ impl Channel {
 
 #[cfg(test)]
 pub(super) fn predict(a: usize, x: &[f64], rain: bool, months: &[usize]) -> Result<Vec<u8>> {
-    Ok(Channel::new(a, x.to_vec(), rain, months)?.forecast(rain, months, None))
+    Ok(Channel::new(a, x.to_vec(), rain, months)?.forecast(rain, months, None, false))
 }
 
 type Edges = BTreeMap<String, Vec<(String, f64)>>;
@@ -150,7 +170,7 @@ pub fn run(inputs: &Path, out: &Path, selection: &str) -> Result<()> {
     );
     let roster = roster(inputs)?;
     let list = keys(&roster, selection)?;
-    let spatial = selection.starts_with("neighbors:");
+    let spatial = spatial(selection);
     let graph = if spatial {
         neighbors(inputs)?
     } else {
@@ -190,12 +210,14 @@ pub fn run(inputs: &Path, out: &Path, selection: &str) -> Result<()> {
                 key.ends_with(".precipitation"),
                 &months,
                 spatial.then_some(&donors),
+                selection.starts_with("taper:"),
             );
             fs::write(work.join(key), &bytes)?;
             Ok(format!("{key},{},{}\n", roster[key].1, digest(&bytes)))
         })
         .collect::<Result<Vec<_>>>()?;
     fs::write(work.join("frozen.csv"), files.concat())?;
+    fs::write(work.join("scope"), selection)?;
     fs::rename(work, out)?;
     eprintln!("{} prediction files", list.len());
     Ok(())
@@ -234,5 +256,21 @@ fn available_donors_only() -> Result<()> {
         (1.5, 0.75, 2)
     );
     assert_eq!(target.estimate(1, 1, true, &[(&late, 1.)]), (6., 1., 0));
+    Ok(())
+}
+
+#[test]
+fn taper_only_affects_gap_edges() -> Result<()> {
+    let months = axis();
+    let mut values = vec![f64::NAN; 15];
+    values[0] = 1.;
+    values[14] = 15.;
+    values.extend([8.; 24]);
+    let x = Channel::new(0, values, false, &months)?;
+    let rows = x.forecast(false, &months, Some(&[]), true);
+    let y: Vec<_> = rows.chunks_exact(29).map(|p| number(&p[12..])).collect();
+    assert_eq!(y.len(), 13);
+    assert_eq!(&y[5..8], &[8.; 3]);
+    assert!(y[0] < 8. && y[12] > 8.);
     Ok(())
 }

@@ -124,7 +124,11 @@ fn manifest(p: &Path) -> Result<BTreeMap<String, (String, String)>> {
     Ok(map)
 }
 pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
-    let spatial = selection.starts_with("neighbors:");
+    ensure!(
+        fs::read_to_string(pred.join("scope"))? == selection,
+        "experiment mismatch"
+    );
+    let spatial = spatial(selection);
     let list = keys(&roster(&fx.join("inputs"))?, selection)?;
     let private = fx.join("private");
     verified(&private.join("manifest.csv"), PRIVATE)?;
@@ -160,7 +164,7 @@ pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
         }
         count[*k] += usize::from(scores[0][5].n > 0);
     }
-    if selection == "all" {
+    if scope(selection) == "all" {
         ensure!(pooled[0][0][5].n == 12974012 && pooled[1][0][5].n == 1731867);
     }
     let mut out = std::io::BufWriter::new(std::io::stdout().lock());
@@ -178,6 +182,7 @@ pub fn run(fx: &Path, pred: &Path, selection: &str) -> Result<()> {
             let method = match (k, i) {
                 (0, 0) => "linear",
                 (1, 0) => "dry",
+                (0, 1) if selection.starts_with("taper:") => "taper",
                 _ if spatial => "neighbors",
                 _ => "climatology",
             };

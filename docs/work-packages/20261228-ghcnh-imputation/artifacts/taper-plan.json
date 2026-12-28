@@ -1,0 +1,7 @@
+{
+  "parent":"retrospective-neighbors-v1",
+  "stage":"taper-v1",
+  "hypothesis":"Observed endpoint errors carry information about the local departures nearest to the outage. Reduce short-gap temperature MAE compared with untapered neighbors without raising overall station MAE.",
+  "rule":"At an interior slot add each endpoint's temperature residual against the spatial prediction times the ordinary linear interpolation weight and max(0, (6 - hours_from_endpoint)/5). Use actual visible gap edges, never the nominal block length.",
+  "controls":"Keep donor rules, development cells and rain predictions fixed. Compare one-hour results to simple linear interpolation as well. Descriptive follow-up on the same development set."
+}
