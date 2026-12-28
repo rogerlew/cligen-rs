@@ -150,13 +150,25 @@ fn registry(path: &Path, private: bool) -> Result<BTreeMap<String, String>> {
     }
     Ok(map)
 }
-pub fn run(private: &Path, pred: &Path) -> Result<()> {
+#[path = "events.rs"]
+mod events;
+
+pub fn run(private: &Path, pred: &Path, storms: bool) -> Result<()> {
     let manifest = registry(&private.join("manifest.csv"), true)?;
+    if storms {
+        checked(
+            &pred.join("frozen.csv"),
+            "5253a415bef58dccccffa7e962ad86dccafbf6c69f5bf07f17d6a9a29671c808",
+        )?;
+    }
     let frozen = registry(&pred.join("frozen.csv"), false)?;
     ensure!(frozen.len() == 100);
     let mut report = String::from(
         "scope,field,method,hours,bias,mae,rmse,actual_mm,predicted_mm,hits,misses,false_wet,brier,p99_actual,p99_predicted,no_donor\n",
     );
+    if storms {
+        report = events::HEADER.to_owned();
+    }
     let sites: Vec<_> = ids().into_iter().collect();
     for (k, expected) in [57719, 57553].into_iter().enumerate() {
         let results = sites
@@ -175,6 +187,21 @@ pub fn run(private: &Path, pred: &Path) -> Result<()> {
             })
             .collect::<Result<Vec<_>>>()?;
         for m in 0..results[0].len() {
+            if storms {
+                if k == 1 {
+                    let mut pooled = events::Stats::default();
+                    for (&id, site) in sites.iter().zip(&results) {
+                        let stats = events::Stats::from_station(&site[m]);
+                        report.push_str(&stats.line(id, METHODS[m]));
+                        pooled.merge(stats);
+                    }
+                    ensure!(pooled.hours == expected && pooled.wet.len() == 3745);
+                    report.push_str(&pooled.line("all", METHODS[m]));
+                } else {
+                    ensure!(results.iter().map(|site| site[m].len()).sum::<usize>() == expected);
+                }
+                continue;
+            }
             let mut all = Vec::with_capacity(expected);
             let mut rest = Vec::new();
             for (&id, site) in sites.iter().zip(&results) {

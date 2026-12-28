@@ -180,8 +180,11 @@ fn main() -> Result<()> {
     {
         ["pack", inputs, cache] => pack(Path::new(inputs), Path::new(cache))?,
         ["predict", inputs, out, "regions"] => model::run(Path::new(inputs), Path::new(out))?,
-        ["score", private, out] => score::run(Path::new(private), Path::new(out))?,
-        _ => bail!("pack INPUTS CACHE | predict INPUTS OUTPUT regions | score PRIVATE OUTPUT"),
+        ["score", private, out] => score::run(Path::new(private), Path::new(out), false)?,
+        ["events", private, out] => score::run(Path::new(private), Path::new(out), true)?,
+        _ => bail!(
+            "pack INPUTS CACHE | predict INPUTS OUTPUT regions | score PRIVATE OUTPUT | events PRIVATE OUTPUT"
+        ),
     }
     eprintln!(
         "{} workers, {:.4}s",
