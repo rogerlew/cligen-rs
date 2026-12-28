@@ -440,3 +440,14 @@ preserves observations and returns S0–S5 hourly means in W/m². It rejects inp
 without visible endpoints. Multiply by 3,600 for J/m². Scoring uses private
 data only after prediction. This does not change climate Parquet or
 assign an observed channel to sites lacking a radiation sensor.
+
+### Solar validation
+
+The private [solar validation](../work-packages/20261228-solar-validation/package.md)
+uses `stage-validation RAW MASK_ROOT` with annual 2015–2018 grid strips
+and the same station and unit checks as development. Station metadata
+include the mask role. The fixed standard offset comes from the first
+NOAA interval and must agree throughout. Exclude stations without
+visible endpoints or 85% visible hours. `predict INPUTS OUT validation`
+requires pinned masked inputs, emits S0–S2 only and has no access to
+block lengths or answers. The validation scorer uses locked predictions.

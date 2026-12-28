@@ -14,10 +14,11 @@ fn observations(
     lat: f64,
     lon: f64,
     offset: i64,
+    window: Window,
 ) -> Result<Vec<Option<f64>>> {
-    let first = at(1980) + Duration::hours(FIRST.into());
+    let first = at(1980) + Duration::hours(window.first().into());
     let mut obs = vec![];
-    for year in 2019..=2022 {
+    for year in window.year()..=window.year() + 3 {
         let f = fs::File::open(raw.join(format!("noaa/CRNH0203-{year}-{name}.txt")))?;
         let mut hour = at(year);
         for line in BufReader::new(f).lines() {
@@ -63,12 +64,12 @@ fn observations(
     bail!("short series {id}")
 }
 use chrono::NaiveDateTime;
-fn blocks(dev: &Path, id: &str) -> Result<Vec<i32>> {
+fn blocks(dev: &Path, id: &str, role: &str, window: Window) -> Result<Vec<i32>> {
     let mut mask = vec![0; N];
     for row in fs::read_to_string(dev.join(id).join("blocks.csv"))?.lines() {
         let f: Vec<_> = row.split(',').collect();
-        ensure!(f.len() == 4 && f[0] == id && f[3] == "dev");
-        let start = f[1].parse::<i32>()? - FIRST;
+        ensure!(f.len() == 4 && f[0] == id && f[3] == role);
+        let start = f[1].parse::<i32>()? - window.first();
         let len = f[2].parse::<i32>()?;
         ensure!(len > 0);
         for i in start.max(0)..(start + len).min(N as i32) {
@@ -79,44 +80,99 @@ fn blocks(dev: &Path, id: &str) -> Result<Vec<i32>> {
     Ok(mask)
 }
 
-pub(super) fn stage(raw: &Path, dev: &Path) -> Result<()> {
+// A missing first interval makes a station ineligible. Never extend its record.
+fn standard_offset(raw: &Path, id: &str, name: &str, window: Window) -> Result<Option<i32>> {
+    if window == Window::Development {
+        let line = OFFSETS
+            .lines()
+            .find(|l| l.starts_with(id))
+            .context("offset")?;
+        return Ok(Some(
+            line.rsplit(',').next().context("offset field")?.parse()?,
+        ));
+    }
+    let f = fs::File::open(raw.join(format!("noaa/CRNH0203-2015-{name}.txt")))?;
+    let line = BufReader::new(f)
+        .lines()
+        .next()
+        .context("empty NOAA year")??;
+    ensure!(line.get(0..5) == Some(&id[6..]));
+    let end = NaiveDateTime::parse_from_str(line.get(6..19).context("first UTC")?, "%Y%m%d %H%M")?;
+    if end > at(2015) + Duration::hours(9) {
+        return Ok(None);
+    }
+    let local =
+        NaiveDateTime::parse_from_str(line.get(20..33).context("local offset")?, "%Y%m%d %H%M")?;
+    let hours = (local - end).num_hours();
+    ensure!((-11..=-4).contains(&hours) && local == end + Duration::hours(hours));
+    Ok(Some(hours as i32))
+}
+
+pub(super) fn stage(raw: &Path, dev: &Path, window: Window) -> Result<()> {
     let root = raw.join("fixture");
     fs::create_dir(&root)?;
     for dir in ["inputs", "private"] {
         fs::create_dir(root.join(dir))?;
     }
-    let strips = [
-        ("year_2019", 8760),
-        ("year_2020", 8784),
-        ("year_2021", 8760),
-        ("chunk_904", 504),
-    ]
+    let sites = window.sites();
+    let size = sites.lines().count();
+    let strips = match window {
+        Window::Validation => [
+            ("year_2015", 8760),
+            ("year_2016", 8784),
+            ("year_2017", 8760),
+            ("year_2018", 8760),
+        ],
+        Window::Development => [
+            ("year_2019", 8760),
+            ("year_2020", 8784),
+            ("year_2021", 8760),
+            ("chunk_904", 504),
+        ],
+    }
     .map(|(name, n)| -> Result<_> {
         let bytes = fs::read(raw.join(format!("era/{name}.bin")))?;
-        ensure!(bytes.len() == 29 * n * 4);
+        ensure!(bytes.len() == size * n * 4);
         Ok((bytes, n))
     })
     .into_iter()
     .collect::<Result<Vec<_>>>()?;
     let points = fs::read_to_string(raw.join("era/points"))?;
-    ensure!(points.lines().count() == 29 && SITES.lines().count() == 29);
-    let rows: Vec<_> = SITES.lines().zip(points.lines()).enumerate().collect();
+    ensure!(points.lines().count() == size);
+    let rows: Vec<_> = sites.lines().zip(points.lines()).enumerate().collect();
     let reports = rows
         .par_iter()
         .map(|&(j, (row, point))| -> Result<_> {
-            let (id, name) = row.split_once(' ').context("site")?;
+            let fields: Vec<_> = row.split_ascii_whitespace().collect();
+            ensure!(fields.len()==if window==Window::Development {2}else{5});
+            let (id, name) = (fields[0], fields[1]);
+            let role = if window == Window::Development {
+                "dev"
+            } else {
+                fields[2]
+            };
+            ensure!(matches!(role, "dev" | "test"));
             let p: Vec<_> = point.split_whitespace().collect();
             ensure!(p.len() == 3 && p[0] == id);
-            let offset = OFFSETS
-                .lines()
-                .find(|l| l.starts_with(id))
-                .context("offset")?
-                .rsplit(',')
-                .next()
-                .unwrap()
-                .parse::<i32>()?;
-            let truth = observations(raw, id, name, p[1].parse()?, p[2].parse()?, offset.into())?;
-            let mask = blocks(dev, id)?;
+            if window==Window::Validation {ensure!(p[1..]==fields[3..],"ERA5 point mismatch {id}");}
+            let Some(offset)=standard_offset(raw,id,name,window)? else{
+                return Ok(format!("{id},,,,{role},,late-start"));
+            };
+            let truth = observations(
+                raw,
+                id,
+                name,
+                p[1].parse()?,
+                p[2].parse()?,
+                offset.into(),
+                window,
+            )?;
+            let dir = if window == Window::Validation {
+                dev.join(role)
+            } else {
+                dev.to_owned()
+            };
+            let mask = blocks(&dir, id, role, window)?;
             let visible = truth
                 .iter()
                 .zip(&mask)
@@ -124,7 +180,7 @@ pub(super) fn stage(raw: &Path, dev: &Path) -> Result<()> {
                 .collect::<Vec<_>>();
             let mut era = Vec::with_capacity(N);
             for (k, (bytes, n)) in strips.iter().enumerate() {
-                let range = strip_hours(k, *n);
+                let range = strip_hours(k, *n, window);
                 for i in range {
                     let b = 4 * (j * n + i);
                     let x = f32::from_le_bytes(bytes[b..b + 4].try_into()?) as f64;
@@ -137,22 +193,47 @@ pub(super) fn stage(raw: &Path, dev: &Path) -> Result<()> {
             let hidden = valid - visible.iter().flatten().count();
             let blocked = mask.iter().filter(|&&m| m > 0).count();
             let report = format!("{id},{valid},{blocked},{hidden}");
+            let report = if window == Window::Validation {
+                ensure!(blocked > 0);
+                let status = if visible[0].is_none() || visible[N - 1].is_none() {
+                    "endpoints"
+                } else if (valid - hidden) * 100 < N * 85 {
+                    "coverage"
+                } else {
+                    "included"
+                };
+                let r = format!("{report},{role},{offset},{status}");
+                if status != "included" {
+                    return Ok(r);
+                }
+                r
+            } else {
+                report
+            };
             write(
                 &root.join("inputs"),
                 id,
                 "masked",
-                df!("hour"=>axis(),"obs"=>visible,"era"=>era)?,
+                df!("hour"=>window.axis(),"obs"=>visible,"era"=>era)?,
             )?;
             write(
                 &root.join("private"),
                 id,
                 "reference",
-                df!("hour"=>axis(),"truth"=>truth,"block"=>mask,"offset_hours"=>vec![offset;N])?,
+                df!("hour"=>window.axis(),"truth"=>truth,"block"=>mask,"offset_hours"=>vec![offset;N])?,
             )?;
             Ok(report)
         })
         .collect::<Result<Vec<_>>>()?;
-    println!("station,accepted,blocked,hidden\n{}", reports.join("\n"));
+    let extra = if window == Window::Validation {
+        ",role,offset_hours,status"
+    } else {
+        ""
+    };
+    println!(
+        "station,accepted,blocked,hidden{extra}\n{}",
+        reports.join("\n")
+    );
     Ok(())
 }
 
@@ -161,9 +242,10 @@ const OFFSETS: &str = include_str!(
 );
 // Interval starts begin at 08Z. The first shortwave field ends at 09Z.
 // Chunk 904 starts 216 hours before 2022-01-01 00Z.
-fn strip_hours(k: usize, n: usize) -> std::ops::Range<usize> {
+fn strip_hours(k: usize, n: usize, window: Window) -> std::ops::Range<usize> {
     match k {
         0 => 9..n,
+        3 if window == Window::Validation => 0..9,
         3 => 216..225,
         _ => 0..n,
     }
@@ -172,8 +254,24 @@ fn strip_hours(k: usize, n: usize) -> std::ops::Range<usize> {
 mod tests {
     use super::*;
     #[test]
+    fn validation_clock() {
+        let start = at(1980) + Duration::hours(Window::Validation.first().into());
+        assert_eq!(start, at(2015) + Duration::hours(8));
+        let mut i = 0;
+        for (k, n) in [8760, 8784, 8760, 8760].into_iter().enumerate() {
+            for t in strip_hours(k, n, Window::Validation) {
+                assert_eq!(
+                    at(2015 + k as i32) + Duration::hours(t as i64),
+                    start + Duration::hours(i + 1)
+                );
+                i += 1;
+            }
+        }
+        assert_eq!(i, N as i64);
+    }
+    #[test]
     fn leap_and_shortwave_clock() {
-        let start = at(1980) + Duration::hours(FIRST.into());
+        let start = at(1980) + Duration::hours(Window::Development.first().into());
         assert_eq!(start, at(2019) + Duration::hours(8));
         assert_eq!(
             start + Duration::hours(N as i64),
@@ -187,7 +285,7 @@ mod tests {
         ];
         let mut i = 0i64;
         for (k, n) in [8760, 8784, 8760, 504].into_iter().enumerate() {
-            for t in strip_hours(k, n) {
+            for t in strip_hours(k, n, Window::Development) {
                 assert_eq!(
                     starts[k] + Duration::hours(t as i64),
                     start + Duration::hours(i + 1)

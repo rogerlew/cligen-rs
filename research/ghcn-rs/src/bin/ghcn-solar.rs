@@ -1,4 +1,4 @@
-//! Development experiment on the measured USCRN shortwave channel.
+//! Development and validation on the measured USCRN shortwave channel.
 use anyhow::{Context, Result, bail, ensure};
 use chrono::{Duration, NaiveDate};
 use polars_core::prelude::*;
@@ -9,7 +9,34 @@ use std::{fs, io::Cursor, path::Path, time::Instant};
 #[path = "solar/stage.rs"]
 mod stage;
 const N: usize = 26304;
-const FIRST: i32 = 341888;
+#[derive(Clone, Copy, PartialEq)]
+enum Window {
+    Development,
+    Validation,
+}
+impl Window {
+    fn first(self) -> i32 {
+        match self {
+            Self::Development => 341888,
+            Self::Validation => 306824,
+        }
+    }
+    fn year(self) -> i32 {
+        match self {
+            Self::Development => 2019,
+            Self::Validation => 2015,
+        }
+    }
+    fn sites(self) -> &'static str {
+        match self {
+            Self::Development => SITES,
+            Self::Validation => include_str!("../../solar-validation/targets"),
+        }
+    }
+    fn axis(self) -> Vec<i32> {
+        (self.first()..self.first() + N as i32).collect()
+    }
+}
 const SITES: &str = include_str!("../../solar/stations");
 fn write(dir: &Path, id: &str, kind: &str, mut df: DataFrame) -> Result<()> {
     let file = dir.join(format!("{id}.parquet"));
@@ -25,28 +52,54 @@ fn write(dir: &Path, id: &str, kind: &str, mut df: DataFrame) -> Result<()> {
     )?;
     Ok(())
 }
-fn axis() -> Vec<i32> {
-    (FIRST..FIRST + N as i32).collect()
-}
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
-        Some("stage") if args.len() == 4 => stage::stage(Path::new(&args[2]), Path::new(&args[3])),
-        Some("predict") if args.len() == 5 && args[4] == "all" => {
-            run(Path::new(&args[2]), Path::new(&args[3]))
+        Some("stage") if args.len() == 4 => stage::stage(
+            Path::new(&args[2]),
+            Path::new(&args[3]),
+            Window::Development,
+        ),
+        Some("stage-validation") if args.len() == 4 => {
+            stage::stage(Path::new(&args[2]), Path::new(&args[3]), Window::Validation)
         }
-        _ => bail!("expected stage RAW NATIONAL_DEV or predict INPUTS OUT all"),
+        Some("predict") if args.len() == 5 && args[4] == "validation" => {
+            run(Path::new(&args[2]), Path::new(&args[3]), Window::Validation)
+        }
+        Some("predict") if args.len() == 5 && args[4] == "all" => run(
+            Path::new(&args[2]),
+            Path::new(&args[3]),
+            Window::Development,
+        ),
+        _ => bail!(
+            "expected stage RAW NATIONAL_DEV, stage-validation RAW MASK_ROOT, or predict INPUTS OUT all|validation"
+        ),
     }
 }
 
 #[path = "solar/model.rs"]
 mod model;
-fn run(inputs: &Path, dest: &Path) -> Result<()> {
+fn run(inputs: &Path, dest: &Path, window: Window) -> Result<()> {
     let start = Instant::now();
-    let pins =
-        include_str!("../../../../docs/work-packages/20261228-solar/artifacts/fixture.sha256");
+    let pins = match window {
+        Window::Development => {
+            include_str!("../../../../docs/work-packages/20261228-solar/artifacts/fixture.sha256")
+        }
+        Window::Validation => include_str!(
+            "../../../../docs/work-packages/20261228-solar-validation/artifacts/inputs.sha256"
+        ),
+    };
     fs::create_dir(dest)?;
-    SITES.par_lines().try_for_each(|line| -> Result<()> {
+    let selected: Vec<_> = window
+        .sites()
+        .lines()
+        .filter(|line| {
+            window == Window::Development
+                || pins.contains(&format!("inputs/{}.parquet", &line[..11]))
+        })
+        .collect();
+    ensure!(!selected.is_empty());
+    selected.par_iter().try_for_each(|line| -> Result<()> {
         let id = line.split_once(' ').context("station")?.0;
         let mut data = vec![];
         for ext in ["json", "parquet"] {
@@ -65,7 +118,12 @@ fn run(inputs: &Path, dest: &Path) -> Result<()> {
             .map(|x| x.unwrap_or(f64::NAN))
             .collect();
         let era: Vec<_> = df.column("era")?.f64()?.into_no_null_iter().collect();
-        write(dest, id, "predictions", model::predict(id, &obs, &era)?)
+        write(
+            dest,
+            id,
+            "predictions",
+            model::predict(id, &obs, &era, window)?,
+        )
     })?;
     eprintln!(
         "{} workers {:.6} s",

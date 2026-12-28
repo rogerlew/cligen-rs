@@ -1019,3 +1019,33 @@ standalone transport used @openmeteo/file-reader 0.0.21, outside the
 Rust implementation. Replay checks [transport hashes](../../docs/work-packages/20261228-solar/artifacts/source.sha256)
 before converting. Upstream data revisions require a new fixture.
 Raw downloads, caches and forecasts stay in ignored storage.
+
+## Independent S2 solar validation
+
+From the repository root on macOS with the validation fixture available,
+run `bash research/ghcn-rs/solar-validation/replay.sh`. The script builds
+the locked release binary, runs isolated inference with ten and one
+workers and verifies all forecast hashes before scoring. Use
+`--restage` to verify the cohort and rebuild the fixture separately
+from the cached sources. See the [validation report](../../docs/work-packages/20261228-solar-validation/results.md).
+
+For a new download use the existing national masks, station catalog
+and CLI described above. The original station lists must be available.
+
+```sh
+v=research/ghcn-rs/solar-validation
+raw="$PWD/docs/work-packages/20261228-solar-validation/raw"
+bash "$v/select.sh"
+cmp "$v/targets" "$raw/targets"
+bash "$v/fetch.sh" "$raw"
+mkdir -p "$raw/era"
+awk '{print $1,$4,$5}' "$v/targets" > "$raw/era/points"
+```
+
+Repeat the [solar grid extraction](#solar-development-experiment) in
+that era directory with the 94 new points and annual strips year_2015,
+year_2016, year_2017 and year_2018 (8760, 8784, 8760, 8760 hours).
+The first interval starts 2015-01-01 08Z. The first source value ends
+at 09Z. Include hours 0 through 8 of 2018 to cover the final intervals.
+Run replay after extraction. The source manifests are pinned to the
+original snapshot. Revisions require a new validation identifier.

@@ -115,7 +115,7 @@ fn estimate(y: f64, grid: f64, light: f64, bias: f64, adj: f64, pmm: [f64; 2]) -
     ]
 }
 
-pub(super) fn predict(id: &str, obs: &[f64], era: &[f64]) -> Result<DataFrame> {
+pub(super) fn predict(id: &str, obs: &[f64], era: &[f64], window: Window) -> Result<DataFrame> {
     // The pinned experiment requires support across the entire interval.
     ensure!(obs.len() == N && era.len() == N && obs[0].is_finite() && obs[N - 1].is_finite());
     let light: Vec<_> = (0..N).map(|i| envelope(era, i)).collect();
@@ -128,9 +128,16 @@ pub(super) fn predict(id: &str, obs: &[f64], era: &[f64]) -> Result<DataFrame> {
             }
         })
         .collect();
-    let a = mice(id, obs, era, &light, None)?;
-    let b = mice(id, obs, era, &light, Some(&bias))?;
-    let mut result = df!("hour"=>axis(),"light"=>&light)?;
+    let pmm = if window == Window::Development {
+        Some((
+            mice(id, obs, era, &light, None)?,
+            mice(id, obs, era, &light, Some(&bias))?,
+        ))
+    } else {
+        None
+    };
+    let count = if pmm.is_some() { 6 } else { 3 };
+    let mut result = df!("hour"=>window.axis(),"light"=>&light)?;
     let mut cols: [Vec<f64>; 6] = std::array::from_fn(|_| Vec::with_capacity(N));
     for i in 0..N {
         let pred = estimate(
@@ -139,14 +146,14 @@ pub(super) fn predict(id: &str, obs: &[f64], era: &[f64]) -> Result<DataFrame> {
             light[i],
             bias[i],
             edges(obs, era, i, bias[i]),
-            [a[i], b[i]],
+            pmm.as_ref().map_or([0.; 2], |(a, b)| [a[i], b[i]]),
         );
-        for (c, x) in cols.iter_mut().zip(pred) {
+        for (c, x) in cols.iter_mut().take(count).zip(pred) {
             ensure!(x.is_finite() && x >= 0.);
             c.push(x);
         }
     }
-    for (k, v) in cols.into_iter().enumerate() {
+    for (k, v) in cols.into_iter().take(count).enumerate() {
         result.with_column(Series::new(format!("S{k}").into(), v).into())?;
     }
     Ok(result)
@@ -185,6 +192,6 @@ fn refuse_to_extend_support() {
     for index in [0, N - 1] {
         let mut obs = vec![1.; N];
         obs[index] = f64::NAN;
-        assert!(predict("test", &obs, &era).is_err());
+        assert!(predict("test", &obs, &era, Window::Development).is_err());
     }
 }
