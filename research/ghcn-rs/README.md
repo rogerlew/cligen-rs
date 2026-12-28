@@ -944,3 +944,44 @@ mkdir "$w/diagnostic"
   done
 )
 ```
+
+## Daily thermal comparison
+
+The [thermal benchmark](../../docs/work-packages/20261228-thermo-comparison/package.md)
+uses 18 original development stations, masked local-day fields, and
+frozen Rust D forecasts. From the repository root on macOS, with the
+national DuckDB binary on PATH, verify the closed receipt checks and
+rebuild the native scores and masked input hashes offline.
+
+```sh
+export PATH="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH"
+node research/ghcn-rs/thermo-comparison/test.mjs
+research/ghcn-rs/thermo-comparison/replay.sh
+```
+
+The offline weather cache lives under the ignored work package
+`raw/bulk` directory. For rebuilding it use the H10 nearest-point
+bulk ERA5 procedure in humidity site order. Save points and the
+shortwave_radiation, wind_u_component_10m, wind_v_component_10m and
+precipitation strips in matching field directories. Use year_2019,
+year_2020, year_2021 and chunk_904 for the extra UTC hours. Compile
+`weather.rs` with Rust 2024 and run from the bulk directory, sending
+its stdout to weather.ndjson. The stage script takes that absolute
+directory and verifies the existing station and forecast digests.
+The replay restores these strips from the normalized Parquet file
+for just the 18 paired sites. Temporary daily files are private,
+short-lived inputs to the external software.
+
+Only fresh isolated agents may run the external comparisons. Follow
+the [dispatch rules](../../docs/work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
+The coordinator binds a single-use local socket to a sealed invocation,
+verifies hashes, runs separate station sandboxes and releases only
+validated aggregates. Invocation files and private outputs are disposable.
+
+For the authorizing user, `provision-license.sh` installs a benchmark-only
+launcher in the disposable 2.1.1 runtime. The launcher passes `-la y`
+automatically on the basis of the local approval marker at
+`~/.config/cligen-rs/weppcliff-benchmark-2.1.1`. Removing that marker
+revokes automatic provisioning. The project does not distribute a
+user's approval or change upstream software. Contributor agreements
+are outside the scope of the authorization.

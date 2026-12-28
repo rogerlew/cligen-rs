@@ -263,7 +263,9 @@ Keep the pilot's borrowed storm parameters out of performance claims.
 
 The operator also requested a separate [hourly precipitation comparison](artifacts/hourly-comparison.md)
 on all original hidden hours at the 41 PRISM-covered stations. MICE and PHIGI
-both passed the hourly receipt checks. The daily evaluation remains open.
+both passed the hourly receipt checks. The [daily thermal comparison](../20261228-thermo-comparison/results.md)
+matched temperature extrema and mean dew point on 615 site-days.
+The combined daily rain and temperature receipt remains separate.
 
 ## Scorecard and decision rule
 
