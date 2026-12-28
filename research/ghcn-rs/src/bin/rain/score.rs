@@ -170,7 +170,7 @@ fn score(truth: &[u8], est: &[u8], window: bool) -> Result<Vec<Stats>> {
 }
 pub(super) fn run(fx: &Path, pred: &Path, scope: &str, action: &str) -> Result<()> {
     ensure!(
-        action == "score" || scope == "storm",
+        action == "score" || scope == "storm" || (action == "events" && scope == "draws"),
         "diagnostics require storm scope"
     );
     let cohort = Cohort::load(&fx.join("inputs"), scope)?;
@@ -198,13 +198,18 @@ pub(super) fn run(fx: &Path, pred: &Path, scope: &str, action: &str) -> Result<(
         let est = checked(&pred.join(id), &frozen[id])?;
         Ok((truth, est))
     };
-    if scope == "storm" {
+    if matches!(scope, "storm" | "draws") {
         let samples = cohort
             .selected
             .par_iter()
             .map(|id| -> Result<_> {
                 let (truth, est) = load(id)?;
-                let mut rows = vec![Vec::new(); storm::METHODS.len()];
+                let k = if scope == "draws" {
+                    storm::MEMBERS
+                } else {
+                    storm::METHODS.len()
+                };
+                let mut rows = vec![Vec::new(); k];
                 visit(&truth, &est, true, rows.len(), |j, hour, width, y, f| {
                     rows[j].push(Sample {
                         hour,
@@ -215,10 +220,24 @@ pub(super) fn run(fx: &Path, pred: &Path, scope: &str, action: &str) -> Result<(
                         n: f.n,
                     });
                 })?;
+                if scope == "draws" {
+                    let mut mean = rows[0].clone();
+                    for (i, r) in mean.iter_mut().enumerate() {
+                        r.x = 0.;
+                        r.p = 0.;
+                        for member in &rows {
+                            let v = member[i];
+                            ensure!(v.p == f64::from(v.x > 0.) && v.n == r.n);
+                            r.x += v.x / k as f64;
+                            r.p += v.p / k as f64;
+                        }
+                    }
+                    rows.push(mean);
+                }
                 Ok((id.as_str(), rows))
             })
             .collect::<Result<Vec<_>>>()?;
-        return diagnostics(action, &samples);
+        return diagnostics(action, &samples, scope == "draws");
     }
     let mut scores = cohort
         .selected
@@ -277,7 +296,7 @@ fn no_natural_gaps_or_extra_keys() {
 
 const HEADER: &str = "station,method,n,bias,mae,rmse,truth_mm,predicted_mm,hits,misses,false_wet,precision,recall,brier,zero,one,truth_p99,predicted_p99";
 
-fn diagnostics(action: &str, sites: &[(&str, Vec<Vec<Sample>>)]) -> Result<()> {
+fn diagnostics(action: &str, sites: &[(&str, Vec<Vec<Sample>>)], draws: bool) -> Result<()> {
     ensure!(
         sites.len() == 50
             && sites.iter().map(|(_, m)| m[0].len()).sum::<usize>() == 57553
@@ -289,6 +308,44 @@ fn diagnostics(action: &str, sites: &[(&str, Vec<Vec<Sample>>)]) -> Result<()> {
                 == 3745
     );
     let mut out = BufWriter::new(std::io::stdout().lock());
+    if draws {
+        if action == "events" {
+            out.write_all(events::HEADER.as_bytes())?;
+        } else {
+            writeln!(out, "{HEADER}")?;
+        }
+        for j in 0..=storm::MEMBERS {
+            let name = if j == storm::MEMBERS {
+                String::from("mean")
+            } else {
+                format!("draw{j:02}")
+            };
+            if action == "events" {
+                let mut total = events::Stats::default();
+                for (_, m) in sites {
+                    total.merge(events::Stats::from_station(&m[j]));
+                }
+                out.write_all(total.line("all", &name).as_bytes())?;
+            } else {
+                let mut total = Stats::default();
+                for (_, m) in sites {
+                    for r in &m[j] {
+                        total.add(
+                            r.y,
+                            Forecast {
+                                mm: r.x,
+                                p: r.p,
+                                n: r.n,
+                            },
+                        );
+                    }
+                }
+                total.report(&mut out, "pooled", &name)?;
+            }
+        }
+        out.flush()?;
+        return Ok(());
+    }
     match action {
         "thresholds" => {
             let mut report = String::from(events::THRESHOLD_HEADER);

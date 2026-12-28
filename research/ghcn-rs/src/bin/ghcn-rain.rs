@@ -131,7 +131,7 @@ impl Cohort {
             }
             targets.insert(r[0].to_owned(), r[3].to_owned());
             if scope == "all"
-                || (matches!(scope, "storm" | "fifty" | "prior") && &r[2] == "1")
+                || (matches!(scope, "draws" | "storm" | "fifty" | "prior") && &r[2] == "1")
                 || scope == &r[0]
             {
                 selected.insert(r[0].to_owned());
@@ -142,7 +142,7 @@ impl Cohort {
                 && selected.len()
                     == match scope {
                         "all" => 202,
-                        "fifty" | "prior" | "storm" => 50,
+                        "fifty" | "prior" | "storm" | "draws" => 50,
                         _ => 1,
                     },
             "wrong cohort"
@@ -407,7 +407,7 @@ fn infer(inputs: &Path, out: &Path, scope: &str) -> Result<()> {
     let cohort = Cohort::load(inputs, scope)?;
     let axis = Axis::new();
     let (edges, data) = network(inputs, &cohort)?;
-    let grid = if matches!(scope, "fifty" | "prior" | "storm") {
+    let grid = if matches!(scope, "fifty" | "prior" | "storm" | "draws") {
         era(inputs, &cohort)?
     } else {
         BTreeMap::new()
@@ -420,8 +420,15 @@ fn infer(inputs: &Path, out: &Path, scope: &str) -> Result<()> {
         .par_iter()
         .map(|id| -> Result<_> {
             let links = edges.get(id).map_or(&[][..], Vec::as_slice);
-            let bytes = if scope == "storm" {
-                storm::predict(&data[id], links, &data, &axis, &grid[id])?
+            let bytes = if matches!(scope, "storm" | "draws") {
+                storm::predict(
+                    &data[id],
+                    links,
+                    &data,
+                    &axis,
+                    &grid[id],
+                    (scope == "draws").then_some(id.as_str()),
+                )?
             } else {
                 predict(
                     &data[id],

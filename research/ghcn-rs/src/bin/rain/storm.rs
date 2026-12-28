@@ -1,6 +1,9 @@
 //! Weather-dependent two-state transitions in the masked 50-site window.
 use super::*;
 
+#[path = "draws.rs"]
+mod draws;
+pub(super) const MEMBERS: usize = 32;
 pub(super) const METHODS: [&str; 5] = ["era5", "local", "context", "free", "bridge"];
 
 fn dot<const N: usize>(a: &[f64; N], b: &[f64; N]) -> f64 {
@@ -130,7 +133,7 @@ fn fit<const N: usize>(
 
 // Return both the unconditioned and observation-conditioned marginal probabilities.
 // T[i][s] = P(wet at i | previous state s, weather at i).
-fn smooth(transitions: &[[f64; 2]], target: &[f64], prior: f64) -> Vec<[f64; 2]> {
+fn smooth(transitions: &[[f64; 2]], target: &[f64], prior: f64) -> (Vec<[f64; 2]>, Vec<[f64; 2]>) {
     let mut p = Vec::with_capacity(target.len());
     let mut prev = [prior; 2];
     for (&[dry, wet], &obs) in transitions.iter().zip(target) {
@@ -140,6 +143,8 @@ fn smooth(transitions: &[[f64; 2]], target: &[f64], prior: f64) -> Vec<[f64; 2]>
         }
         p.push(prev);
     }
+    let mut reverse = vec![[0.; 2]; p.len()];
+    reverse[p.len() - 1] = [prev[1]; 2];
     for i in (1..p.len()).rev() {
         if target[i - 1].is_finite() {
             continue;
@@ -150,9 +155,10 @@ fn smooth(transitions: &[[f64; 2]], target: &[f64], prior: f64) -> Vec<[f64; 2]>
         // Bayes' rule for each possible next state, averaged under its smoothed posterior.
         let yes = a * wet / (a * wet + (1. - a) * dry);
         let no = a * (1. - wet) / (a * (1. - wet) + (1. - a) * (1. - dry));
+        reverse[i - 1] = [no, yes];
         p[i - 1][1] = q * yes + (1. - q) * no;
     }
-    p
+    (p, reverse)
 }
 
 fn group(mm: f64) -> usize {
@@ -187,7 +193,7 @@ impl Weather {
         )
     }
 }
-fn model(target: &[f64], weather: &[Weather]) -> Result<Vec<u8>> {
+fn model(target: &[f64], weather: &[Weather], draw_id: Option<&str>) -> Result<Vec<u8>> {
     ensure!(weather.len() == target.len() && target.len() >= 2);
     let mut station = Training::default();
     let mut groups = [Training::default(); 5];
@@ -229,7 +235,10 @@ fn model(target: &[f64], weather: &[Weather]) -> Result<Vec<u8>> {
             [z, z + state[16]].map(|s| sigmoid(s).clamp(1e-12, 1. - 1e-12))
         })
         .collect();
-    let probabilities = smooth(&transitions, target, station.wet / station.n);
+    let (probabilities, reverse) = smooth(&transitions, target, station.wet / station.n);
+    if let Some(id) = draw_id {
+        return draws::simulate(id, target, weather, &reverse);
+    }
     let mut bytes = Vec::new();
     for (i, w) in weather.iter().enumerate() {
         if target[i].is_finite() {
@@ -264,6 +273,7 @@ pub(super) fn predict(
     data: &BTreeMap<String, Gauge>,
     axis: &Axis,
     grid: &[f64],
+    draw_id: Option<&str>,
 ) -> Result<Vec<u8>> {
     ensure!(x.start <= FIRST && x.start + x.x.len() >= END && grid.len() == END - FIRST);
     let mut weather = Vec::with_capacity(grid.len());
@@ -280,7 +290,7 @@ pub(super) fn predict(
             gauge: estimate(&pool, t, Forecast::default()),
         });
     }
-    model(&x.x[FIRST - x.start..END - x.start], &weather)
+    model(&x.x[FIRST - x.start..END - x.start], &weather, draw_id)
 }
 
 #[cfg(test)]
@@ -293,7 +303,7 @@ mod tests {
         let prior = 0.25;
         let nan = f64::NAN;
         let masked = [nan; 4];
-        let unanchored = smooth(&t, &masked, prior);
+        let unanchored = smooth(&t, &masked, prior).0;
         for obs in [
             masked,
             [1., nan, nan, 0.],
@@ -323,7 +333,7 @@ mod tests {
                     }
                 }
             }
-            for (i, p) in smooth(&t, &obs, prior).iter().enumerate() {
+            for (i, p) in smooth(&t, &obs, prior).0.iter().enumerate() {
                 assert_eq!(p[0], unanchored[i][0]);
                 assert!((p[1] - posterior[i] / total).abs() < 1e-12);
             }
