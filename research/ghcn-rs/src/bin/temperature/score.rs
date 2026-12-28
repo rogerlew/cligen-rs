@@ -1,5 +1,7 @@
 //! Join the held-out development truth only after prediction files are frozen.
 use super::*;
+#[path = "validate_score.rs"]
+pub(super) mod validate;
 struct Cases {
     visible: Vec<f64>,
     reference: Vec<f64>,
@@ -150,11 +152,14 @@ impl Metrics {
     }
     fn write(self, k: usize) {
         println!("method,group_id,metric,n,bias,mae,rmse");
+        self.report(&format!("T{k}"));
+    }
+    fn report(self, name: &str) {
         for (g, m) in self.0 {
             for (label, s) in m {
                 let n = s.n as f64;
                 println!(
-                    "T{k},{g},{label},{},{:.10},{:.10},{:.10}",
+                    "{name},{g},{label},{},{:.10},{:.10},{:.10}",
                     s.n,
                     s.sum / n,
                     s.abs / n,
@@ -169,6 +174,15 @@ struct Forecast {
     daily: BTreeMap<usize, [f64; 2]>,
 }
 fn parse(bytes: &[u8], visible: &[f64], west: usize, direct: bool) -> Result<Forecast> {
+    parse_at(bytes, visible, west, direct, FIRST)
+}
+fn parse_at(
+    bytes: &[u8],
+    visible: &[f64],
+    west: usize,
+    direct: bool,
+    start: usize,
+) -> Result<Forecast> {
     let step = if direct { 20 } else { 12 };
     ensure!(bytes.len().is_multiple_of(step));
     let mut rows = bytes.chunks_exact(step);
@@ -177,7 +191,7 @@ fn parse(bytes: &[u8], visible: &[f64], west: usize, direct: bool) -> Result<For
     if let Some(p) = hourly.as_mut() {
         for (i, v) in p.iter_mut().enumerate().filter(|(_, v)| v.is_nan()) {
             let row = rows.next().context("missing forecast")?;
-            ensure!(int(row) == FIRST + i);
+            ensure!(int(row) == start + i);
             *v = num(&row[4..]);
             ensure!(v.is_finite());
         }
@@ -191,7 +205,7 @@ fn parse(bytes: &[u8], visible: &[f64], west: usize, direct: bool) -> Result<For
             extremes(&p[d..d + 24])
         } else {
             let row = rows.next().context("missing day")?;
-            ensure!(int(row) == FIRST + d);
+            ensure!(int(row) == start + d);
             [num(&row[4..]), num(&row[12..])]
         };
         let bound = extremes(x);

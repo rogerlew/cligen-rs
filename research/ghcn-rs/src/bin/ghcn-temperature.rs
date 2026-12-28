@@ -23,10 +23,21 @@ macro_rules! artifact {
         ))
     };
 }
+macro_rules! validation_file {
+    ($name:literal) => {
+        include_str!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../docs/work-packages/20261228-temperature-validation/artifacts/",
+            $name
+        ))
+    };
+}
 #[path = "temperature/model.rs"]
 mod model;
 #[path = "temperature/score.rs"]
 mod score;
+#[path = "temperature/validation.rs"]
+mod validation;
 type Map<T> = BTreeMap<String, T>;
 fn hash(b: &[u8]) -> String {
     format!("{:x}", Sha256::digest(b))
@@ -86,16 +97,24 @@ struct Site {
     covered: bool,
 }
 fn sites() -> Result<Map<Site>> {
+    let m = read_sites(
+        artifact!("temperature-offsets.csv"),
+        artifact!("regional-sites.csv"),
+    )?;
+    ensure!(m.len() == 50 && m.values().filter(|s| s.covered).count() == 41);
+    Ok(m)
+}
+fn read_sites(zone_list: &str, site_list: &str) -> Result<Map<Site>> {
     let mut m = Map::new();
     let mut offsets = Map::new();
-    for r in csv::Reader::from_reader(artifact!("temperature-offsets.csv").as_bytes()).records() {
+    for r in csv::Reader::from_reader(zone_list.as_bytes()).records() {
         let r = r?;
         let west = -r[2].parse::<i32>()?;
         ensure!(
             (5..=10).contains(&west) && offsets.insert(r[0].to_string(), west as usize).is_none()
         );
     }
-    for r in csv::Reader::from_reader(artifact!("regional-sites.csv").as_bytes()).records() {
+    for r in csv::Reader::from_reader(site_list.as_bytes()).records() {
         let r = r?;
         let s = Site {
             z: r[3].parse()?,
@@ -104,7 +123,7 @@ fn sites() -> Result<Map<Site>> {
         };
         ensure!(m.insert(r[0].to_string(), s).is_none());
     }
-    ensure!(m.len() == 50 && m.values().filter(|s| s.covered).count() == 41);
+    ensure!(m.len() == offsets.len());
     Ok(m)
 }
 fn days(west: usize) -> impl Iterator<Item = usize> {
@@ -117,9 +136,13 @@ fn extremes(x: &[f64]) -> [f64; 2] {
             [a.min(v), b.max(v)]
         })
 }
+#[cfg(test)]
 fn put(out: &mut Vec<u8>, i: usize, v: &[f64]) -> Result<()> {
+    put_at(out, FIRST, i, v)
+}
+fn put_at(out: &mut Vec<u8>, start: usize, i: usize, v: &[f64]) -> Result<()> {
     ensure!(i < N && v.iter().all(|t| t.is_finite()));
-    out.extend(((FIRST + i) as u32).to_le_bytes());
+    out.extend(((start + i) as u32).to_le_bytes());
     for x in v {
         out.extend(x.to_le_bytes());
     }
@@ -150,7 +173,14 @@ fn main() -> Result<()> {
                 matches!(fs::File::open(probe),Err(e) if e.kind()==std::io::ErrorKind::PermissionDenied),
                 "use isolated launcher"
             );
-            model::run(dir, Path::new(out), arm(k)?)
+            if k.starts_with('V') {
+                model::validate::predict(dir, Path::new(out), validation::method(k)?)
+            } else {
+                model::run(dir, Path::new(out), arm(k)?)
+            }
+        }
+        [cmd, fx, out] if cmd == "validate" || cmd == "audit-validation" => {
+            score::validate::run(Path::new(fx), Path::new(out), cmd == "validate")
         }
         [cmd, fx, out, k] if cmd == "score" || cmd == "diagnose" => {
             score::run(Path::new(fx), Path::new(out), arm(k)?, cmd == "diagnose")

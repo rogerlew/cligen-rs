@@ -6,6 +6,8 @@ use polars_io::prelude::{ParallelStrategy, ParquetReader, SerReader};
 use std::io::Cursor;
 #[path = "chained.rs"]
 mod chained;
+#[path = "validate_predict.rs"]
+pub(super) mod validate;
 
 fn table(inputs: &Path, product: &str) -> Result<DataFrame> {
     let mut raw = None;
@@ -26,6 +28,9 @@ fn table(inputs: &Path, product: &str) -> Result<DataFrame> {
 }
 fn read_grid(dir: &Path, prism: bool) -> Result<Map<Vec<[f64; 2]>>> {
     let df = table(dir, if prism { "prism" } else { "era" })?;
+    unpack_grid(&df, prism, if prism { 41 } else { 312 })
+}
+fn unpack_grid(df: &DataFrame, prism: bool, count: usize) -> Result<Map<Vec<[f64; 2]>>> {
     let id = df.column("station")?.str()?;
     let idx = df.column("idx")?.i32()?;
     let x = df.column(if prism { "tmin" } else { "temp" })?.f64()?;
@@ -46,20 +51,26 @@ fn read_grid(dir: &Path, prism: bool) -> Result<Map<Vec<[f64; 2]>>> {
         }
         ensure!(map.insert(name.to_string(), rows).is_none());
     }
-    ensure!(map.len() == if prism { 41 } else { 312 });
+    ensure!(map.len() == count);
     Ok(map)
 }
 struct Axis {
+    start: usize,
     bin: Vec<usize>,
     season: Vec<[f64; 4]>,
 }
 impl Axis {
     fn new() -> Self {
+        Self::at(FIRST)
+    }
+    fn at(start: usize) -> Self {
+        // Day offsets and PRISM labels share the same UTC phase in both windows.
+        assert_eq!(start % 24, FIRST % 24);
         let mut bin = Vec::new();
         let mut season = Vec::new();
         let base = NaiveDate::from_ymd_opt(1980, 1, 1).unwrap();
         for i in 0..N {
-            let t = FIRST + i;
+            let t = start + i;
             let d = base + chrono::Duration::days((t / 24) as i64);
             bin.push(d.month0() as usize * 24 + t % 24);
             let tau = std::f64::consts::TAU;
@@ -67,7 +78,7 @@ impl Axis {
             let (c, e) = (tau * (t % 24) as f64 / 24.).sin_cos();
             season.push([a, b, c, e]);
         }
-        Self { bin, season }
+        Self { start, bin, season }
     }
 }
 #[derive(Default, Clone, Copy)]
@@ -122,9 +133,9 @@ struct Land {
     north: f64,
     pos: f64,
 }
-fn terrain() -> Result<Map<Land>> {
+fn terrain(rows: &str) -> Result<Map<Land>> {
     let mut m = Map::new();
-    for r in csv::Reader::from_reader(artifact!("temperature-terrain.csv").as_bytes()).records() {
+    for r in csv::Reader::from_reader(rows.as_bytes()).records() {
         let r = r?;
         ensure!(&r[1] == "1");
         m.insert(
@@ -145,9 +156,16 @@ struct Edge {
     z: f64,
 }
 fn graph(sites: &Map<Site>) -> Result<Map<Vec<Edge>>> {
-    let land = terrain()?;
+    graph_from(
+        sites,
+        artifact!("temperature-terrain.csv"),
+        artifact!("temperature-edges.csv"),
+    )
+}
+fn graph_from(sites: &Map<Site>, land_rows: &str, links: &str) -> Result<Map<Vec<Edge>>> {
+    let land = terrain(land_rows)?;
     let mut edges = Map::<Vec<Edge>>::new();
-    for r in csv::Reader::from_reader(artifact!("temperature-edges.csv").as_bytes()).records() {
+    for r in csv::Reader::from_reader(links.as_bytes()).records() {
         let r = r?;
         let a = &r[0];
         let d = &r[1];
@@ -423,7 +441,7 @@ impl Inputs {
             if k == 9 {
                 let mut bytes = Vec::new();
                 for (d, pair) in pairs {
-                    put(&mut bytes, d, &pair)?;
+                    put_at(&mut bytes, self.axis.start, d, &pair)?;
                 }
                 return Ok(bytes);
             }
@@ -451,7 +469,7 @@ impl Inputs {
         let mut out = Vec::new();
         for (i, v) in pred.into_iter().enumerate() {
             if x[i].is_nan() {
-                put(&mut out, i, &[v])?;
+                put_at(&mut out, self.axis.start, i, &[v])?;
             }
         }
         Ok(out)

@@ -321,3 +321,19 @@ with the T0–T9 results. All hybrid decisions must use visible observations
 and fixed site coverage. The diagnostic groups include the nine stations
 outside PRISM coverage, isolated missing hours, fully missing local days
 and signed errors of consecutive hourly differences across local midnight.
+
+## Separate temperature validation
+
+The [validation package](../work-packages/20261228-temperature-validation/package.md)
+owns the selected 64 test channels in a later window. The development
+commands remain restricted to their original split. Use `predict` with
+V2, V6, V7, V8, V13 or V14 inside the same isolated launcher and only the
+validation input directory. V14 routes to T14 or T13 according to static
+coverage and V8 routes to T8 or T7. The other methods retain their
+original definitions. All emit hourly records with absolute UTC indices.
+`audit-validation FIXTURE FORECASTS` checks the entire prediction set
+and counts eligible days using only the independent missingness index.
+The separate `validation/score.sh` verifies frozen implementation, forecast
+and case receipts, projects only the selected station-temperature hours
+and invokes `validate FIXTURE FORECASTS`. It must never provide answers
+to the predictor. Any future model change requires a different holdout.
