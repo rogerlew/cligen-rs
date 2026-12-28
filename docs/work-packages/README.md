@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261228-h11](20261228-h11/results.md) | EXECUTED-COMPLETE — H11 matched H10 at normal coverage. During a continental PRISM outage H11 lowered hourly RH MAE at 38 of 48 new sites, with a 95% interval crossing zero. |
 | [20261228-humidity-validation](20261228-humidity-validation/results.md) | EXECUTED-COMPLETE — H10 improved RH with normal coverage. H9 also beat H6 when PRISM was removed from 48 continental sites. Evidence for H6 in Alaska and Hawaii is provisional. |
 | [20261228-humidity](20261228-humidity/results.md) | EXECUTED-COMPLETE — Joint RH and dew point, 47 development stations. H8 led the planned comparison. H9 preserved temperature accuracy and remains exploratory. |
 | [20261228-temperature-validation](20261228-temperature-validation/results.md) | EXECUTED-COMPLETE — 64 new stations. T13 passed in Alaska and Hawaii. T14 missed the hourly MAE criterion. Possible station reuse in the grids is a documented limitation. |

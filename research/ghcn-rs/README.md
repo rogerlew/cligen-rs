@@ -674,3 +674,55 @@ five prior cached station series. The [transport receipt](../../docs/work-packag
 includes the original PRISM responses before disposal. The time zones
 came from geo-tz 8.1.11 coordinate lookup. Stage checks the pinned
 standard offsets against January zone rules for 2015 through 2018.
+
+## H11 validation
+
+H11 keeps H9 on continental U.S. stations through a full PRISM outage
+and H6 in Alaska and Hawaii. The [design and forecast lock](../../docs/work-packages/20261228-h11/package.md)
+uses a separate 2011–2013 window. The replay uses the macOS requirements
+from [H10 validation](#h10-validation) and the national mask, terrain,
+and ignored weather cache. Run from the repository root.
+
+```sh
+set -eu
+r=research/ghcn-rs/h11
+p=docs/work-packages/20261228-h11
+s="$PWD/$p/raw"
+a="$PWD/$p/artifacts"
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+export PATH="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH"
+shasum -a256 -c "$a/implementation.sha256"
+w=$(mktemp -d "$s/replay-XXXXXX")
+q="$w/protocol"
+"$r/bind.sh" "$q"
+(cd "$q" && shasum -a256 -c "$a/protocol.sha256")
+"$q/stage.sh" "$w/stage" "$s"
+"$r/check-score.sh" "$w/stage" "$w/check"
+"$q/build.sh" "$w/build"
+"$q/predict.zsh" "$w/build" "$w/stage" "$w/run"
+"$q/score.sh" "$w/stage" "$w/run" "$w/results" locked
+for f in routes answers scores summary
+do
+    cmp "$w/results/$f.csv" "$a/$f.csv"
+done
+```
+
+The launcher binds the H10 scripts to the new calendar, roster, and
+four-method Rust writer. It regenerates the new and returning groups
+from prior public site lists. The build checks generated Rust source
+digests before compilation. The offline stage reproduces the selected
+weather channels from masked observations and reuses the pinned ERA5 and
+PRISM caches. To rebuild those caches, follow the H10 bulk instructions
+with the H11 launcher, locations and targets, using 2011 through 2014
+inclusive for the source strips. Use stage.sh with only the fresh stage
+path after populating transport. This requests PRISM again. Published
+weather snapshots can change. The run requires identical normalized
+Parquet and JSON hashes.
+
+The synthetic check injects a known one-point contrast without reading
+answers. The separate locked scorer verifies prediction hashes, routing,
+bounds, and preservation of visible reports before projecting the
+selected humidity channels. Only an answer digest goes into answers.csv.
+In summary.csv the delta is H11 minus the method numbered in control.
+The combined groups natural and grid_off use each outside station once.
+The two continental comparisons reuse the same masks and truth.
