@@ -2,7 +2,11 @@
 
 Use [NOAA GHCN-Hourly](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly) for observed forcing. The study window is 1980–2025. Each element at each station has its own first and last accepted hour. Only internal gaps can be filled. The separate 1996–2025 window applies to future station normals and parameter files.
 
-## Rebuild the archive
+## National screening and holdout replay
+
+Use the [Rust and Polars workflow](../ghcn-rs/README.md) for current processing. The same executable runs one station, the nine-site pilot or the complete archive. See [national results](../../docs/work-packages/20261226-ghcn/package.md#national-processing) for coverage, runtime and verification. The earlier acquisition and regional experiment commands below document the source cache and reference fixtures.
+
+## Historical download and pilot tooling
 
 Run from the cligen-rs repository root on macOS or Linux. Python 3.12 is the tested runtime. All bulk data and derived databases belong under the ignored work-package raw directory.
 
@@ -34,16 +38,16 @@ FROM reports WHERE filename LIKE '%/GHCNh_USW00004136_2020.parquet'
 ORDER BY date LIMIT 24;
 ```
 
-## Screen station histories
+## Earlier regional screen
 
 ```sh
 python -m research.ghcn.hourly_panels --regional
 python -m research.ghcn.hourly_holdout --regional
 ```
 
-The regional run covers the nine IDs in `hourly_db.PILOTS` across the full window. Omit `--regional` for the national run. Screening resumes by station and skips stations whose expected files are still arriving. Use a fresh result directory after a change to data or policy. Require all intended stations in `processed` before drawing conclusions.
+The regional run covers the nine IDs in `hourly_db.PILOTS` across the full window. Keep these regional databases as the reference for the Rust parity check.
 
-- `region/panels.duckdb` or `national/panels.duckdb` stores quality summaries, internal outages, eligible arrays, and the joint temperature and precipitation view `targets`. Arrays begin at `first_hour`. An absent series has no support. The nominal UTC study axis has 403,248 hours, including 12 leap days. An end-stamped report at 2026-01-01 00 UTC would close the final hour, but it lies outside the source files. Leave that boundary clipped.
+- `region/panels.duckdb` stores quality summaries, internal outages, eligible arrays, and the joint temperature and precipitation view `targets`. Arrays begin at `first_hour`. An absent series has no support. The nominal UTC study axis has 403,248 hours, including 12 leap days. An end-stamped report at 2026-01-01 00 UTC would close the final hour, but it lies outside the source files. Leave that boundary clipped.
 - [NOAA documentation](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh_DOCUMENTATION.pdf), sections V–IX, governs report codes. `hours.py` implements a conservative subset. For airport running totals take the final report within the hour and require minute 45 or later. Reject a failed final report. Shift top-of-hour totals from sources 345 and 382 back one hour. Reject multi-hour accumulations and unsupported conventions. Use the nearest clock hour for instantaneous reports. Raw observations and flags remain available. Some apparent gaps reflect these rules. Source flags alone cannot certify outliers.
 - Provisional per-element thresholds are 87,660 accepted hours, 90% coverage, maximum gap 2,160 hours and at most 5% of hours in gaps of at least 720 hours. Joint targets also require 87,660 overlapping hours. These screens are for sensitivity analysis. They can exclude a useful modern segment when a station has an early outage.
 - `masked.duckdb` holds station-wide blocks and masked inputs with fixed seeds. The development and reserved answer files stay separate. Regional records are development only. National roles are provisional station splits. Before confirmation, remove colocated aliases, freeze spatial and chronological exclusions, and audit assimilation and station exposure. Never hand answer files or the original target panel to the estimator.

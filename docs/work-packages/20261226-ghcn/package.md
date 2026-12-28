@@ -174,12 +174,65 @@ size. The study axis has 403,248 UTC hours. Report counts include subhourly
 records. Only accepted hours inside each element's support enter coverage.
 Use the same month and year mask rules as in the pilot.
 
-The throughput change partitions whole station histories by decreasing
-report count in six round-robin groups. Each worker runs the existing
-station audit. The holdout builder now streams the arrays in contiguous
-station groups and inserts outage blocks in batches. The seeds, durations,
-role assignments and measurement policy are unchanged. Regional replay
-matched all masked input rows, blocks and development answers by bidirectional
-multiset difference. The initial file recheck retained too many footer
-allocations, so it was stopped and started again from the beginning in
-batches of 1,600 files with a fresh worker per batch.
+The Rust build at `52d3c92` verified each original file against the manifest
+ETag, receipt SHA-256, byte and row counts, station ID and year. It screened
+all 5,543 stations. Of these, 5,533 had at least one accepted observation
+among the six fields. Each series stops at its first and last accepted
+hours. Imputation outside those bounds is prohibited.
+
+### National results
+
+- [Screening](artifacts/national-screening.csv) retained 6,151 of 20,898
+  station series at 1,672 stations. Failure counts can overlap. We required
+  87,660 valid hours, 90% coverage, no gap over 2,160 hours and at most 5%
+  of the span in gaps of at least 720 hours.
+- [Outage durations](artifacts/national-gaps.csv) cover 113,439,021 internal
+  gaps. Eligible series had 1,527,344,000 valid hours in a combined span of
+  1,575,451,853 hours. Their 14,940,215 gaps account for 48,107,853 missing
+  hours. Single hours make up 68.6% of gaps and 21.3% of missing hours.
+  The [monthly table](artifacts/national-outage-starts.csv) assigns each
+  entire gap to its UTC start month.
+- [Precipitation reporting](artifacts/national-rain-regimes.csv) limits the
+  joint sample. Among 841,095,070 non-null precipitation reports, 358,544,634
+  carry source 382 and measurement code Z through 2014. We excluded those
+  assumed zeros. Several reports can refer to one hour, so this count
+  cannot measure how many hours the exclusion cost.
+- [Segment sensitivity](artifacts/national-segments.csv) shows that 1,517
+  stations qualify for temperature and 257 for precipitation. Only 202
+  qualify for both with at least 87,660 overlapping hours. Splitting at
+  gaps longer than 90 days, applying the same criteria per segment and
+  requiring the same overlap raises the joint count to 401. The published
+  fixture retains the full-record policy pending review.
+- [Holdouts](artifacts/national-holdout.csv) cover 1,356 development and
+  316 provisional test stations. The 573,234 station-wide blocks span
+  17,408,448 station-hours. Subtracting visible values from accepted counts
+  in the [masked inputs](artifacts/national-inputs.csv) gives 52,988,753
+  hidden development values and 12,671,994 hidden test values across all
+  elements. Only the development answers were queried for verification.
+  Spatial alias, temporal and predictor exposure audits remain open.
+
+### Runtime and verification
+
+The 10-worker release build took 186.98 seconds wall time with a fresh
+output directory. Screening took 157.62 seconds, masking 22.76 seconds and
+DuckDB publication 6.32 seconds. A national checkpoint check took 0.33
+seconds without publication. The [development timings and replay](../../../research/ghcn-rs/README.md)
+separate work on new masks from cache checks. The panels and inputs views
+require the backing screen and mask directories at their original paths.
+
+The panel, gap, block and segment checks passed. All six summary files
+matched the preceding build byte for byte. The SQL precipitation audit
+reproduced the raw report counts byte for byte. Bidirectional multiset
+comparisons found zero differences from the earlier nine-site reference
+for quality, gaps, panels, inputs, blocks and development answers. Root
+and research formatting, Clippy and test gates passed.
+
+Independent reviewer `national_review` examined the initial partitioned
+approach at `155eef3`, Rust replacement `4108e4c` and follow-up `52d3c92`.
+The Rust replacement removed the stale partition reuse risk. The reviewer
+independently confirmed regional parity. We documented the backing Parquet
+dependency, distinguished raw reports from missing hours and added ETag
+and station checks. No blocking findings remained. For complete source
+verification use a fresh output directory, since checkpoint reuse checks
+filenames and lengths only. These results qualify the development fixture.
+National imputation skill and eligibility for production remain open.

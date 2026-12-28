@@ -1,0 +1,61 @@
+element,eligible,duration,gaps,missing_hours
+dew_point_temperature,false,1h,3993020,3993020
+dew_point_temperature,false,2-23h,5022719,35788099
+dew_point_temperature,false,1d to <7d,190819,10937902
+dew_point_temperature,false,7d to <30d,19327,6537222
+dew_point_temperature,false,30d+,10190,53002627
+dew_point_temperature,true,1h,1800703,1800703
+dew_point_temperature,true,2-23h,833869,4380699
+dew_point_temperature,true,1d to <7d,33807,1833121
+dew_point_temperature,true,7d to <30d,3137,985081
+dew_point_temperature,true,30d+,637,738448
+precipitation,false,1h,3076756,3076756
+precipitation,false,2-23h,4511152,33523300
+precipitation,false,1d to <7d,2616182,190650542
+precipitation,false,7d to <30d,803963,241189460
+precipitation,false,30d+,109117,217499070
+precipitation,true,1h,408391,408391
+precipitation,true,2-23h,79028,363488
+precipitation,true,1d to <7d,7362,424392
+precipitation,true,7d to <30d,1024,304388
+precipitation,true,30d+,136,152451
+relative_humidity,false,1h,4001577,4001577
+relative_humidity,false,2-23h,5018629,35819856
+relative_humidity,false,1d to <7d,191326,10971695
+relative_humidity,false,7d to <30d,19187,6470022
+relative_humidity,false,30d+,10026,52466649
+relative_humidity,true,1h,1788997,1788997
+relative_humidity,true,2-23h,819076,4297500
+relative_humidity,true,1d to <7d,33178,1804956
+relative_humidity,true,7d to <30d,3160,993924
+relative_humidity,true,30d+,656,763991
+temperature,false,1h,4649719,4649719
+temperature,false,2-23h,5497359,39208826
+temperature,false,1d to <7d,207814,11957642
+temperature,false,7d to <30d,20068,6689202
+temperature,false,30d+,8647,50789420
+temperature,true,1h,2073948,2073948
+temperature,true,2-23h,895275,4540416
+temperature,true,1d to <7d,36422,1975539
+temperature,true,7d to <30d,3553,1132798
+temperature,true,30d+,754,887209
+wind_direction,false,1h,23422423,23422423
+wind_direction,false,2-23h,23509240,123795363
+wind_direction,false,1d to <7d,351463,18129747
+wind_direction,false,7d to <30d,20390,6523413
+wind_direction,false,30d+,7323,47524360
+wind_direction,true,1h,1844030,1844030
+wind_direction,true,2-23h,947896,3169960
+wind_direction,true,1d to <7d,6709,345356
+wind_direction,true,7d to <30d,677,220651
+wind_direction,true,30d+,120,142182
+wind_speed,false,1h,5097609,5097609
+wind_speed,false,2-23h,5894067,41505779
+wind_speed,false,1d to <7d,195732,11214320
+wind_speed,false,7d to <30d,16086,5247479
+wind_speed,false,30d+,6876,50592028
+wind_speed,true,1h,2325612,2325612
+wind_speed,true,2-23h,954851,4748532
+wind_speed,true,1d to <7d,33295,1791514
+wind_speed,true,7d to <30d,3194,1021302
+wind_speed,true,30d+,718,848274

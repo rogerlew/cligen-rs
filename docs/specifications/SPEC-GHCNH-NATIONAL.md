@@ -3,7 +3,9 @@
 The standalone Rust executable in `research/ghcn-rs` consumes the pinned
 1980–2025 GHCNh manifest, receipts and native Parquet cache. Pass the hourly
 root then a fresh work directory. Select complete stations for a smoke test
-by appending their IDs. Never combine smoke results with a national build.
+by appending their IDs or use `--pilot` for the nine development sites.
+Use `--publish` alone after the two paths to build national DuckDB files.
+Keep smoke results separate from a national build.
 Default parallelism is one station worker per available logical CPU.
 The process must fail on bad input and publish station outputs atomically.
 
