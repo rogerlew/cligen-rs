@@ -7,6 +7,10 @@ and gauge experiments. [Replay](../../../research/ghcn-rs/README.md#masked-predi
 the nine reports using the cached fixture. The [earlier package](../20261226-ghcn/package.md#national-processing)
 owns the measured archive, pilot results and screening times.
 
+The [joint humidity experiment](../20261228-humidity/results.md) compares ten
+methods on 47 development stations. H8 led the planned comparison. The
+exploratory H9 preserved the temperature scores.
+
 The separate [64-station validation](../20261228-temperature-validation/results.md)
 evaluated T14 with T13 fallback. Preserve that split outside development.
 

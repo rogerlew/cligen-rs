@@ -337,3 +337,27 @@ The separate `validation/score.sh` verifies frozen implementation, forecast
 and case receipts, projects only the selected station-temperature hours
 and invokes `validate FIXTURE FORECASTS`. It must never provide answers
 to the predictor. Any future model change requires a different holdout.
+
+## Development humidity
+
+The [joint humidity study](../work-packages/20261228-humidity/package.md)
+uses `ghcn-humidity predict INPUTS NEW_DIRECTORY C|D` inside the macOS
+sandbox. One pass fits H0–H8 and exploratory H9. The conditional C inputs may include station
+temperature within artificial blocks. D receives only masked station
+series and frozen temperature predictions. No masked moisture labels
+enter either run. A separate `score FIXTURE C_DIRECTORY D_DIRECTORY`
+process validates manifests, compares against development answers and
+evaluates A/B conversion controls. Store internal missing hours by site
+and method in Parquet with JSON metadata. Preserve accepted inputs. Mark
+modeled, derived and observed components, distinguish latent dew point
+when a station lacks a supported channel and never label it observed.
+This is a research format, separate from the delivery interface.
+
+Each output row identifies the integer method (0–9) and absolute UTC
+hour since 1980-01-01. Store air temperature `t` and dew point `td` in
+°C, `rh` in percent, vapor pressure `e` and deficit `vpd` in kPa. Write
+rows when T, RH or supported Td was missing in the masked record.
+The low three bits of `flags` mark estimates for T, RH and Td in order.
+Bit 3 identifies latent Td, bit 4 a conversion from companions, bit 5
+an inconsistent observation pair and bit 6 a zero RH report that has
+no finite logarithmic inverse. Preserve observed values in those cases.

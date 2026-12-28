@@ -540,3 +540,76 @@ It checks the source and forecast locks and the blind audit before
 opening the selected station files. Keep private inputs and results
 under ignored local storage. The original development commands have no
 access to this package's answers during prediction.
+
+## Joint humidity and dew point
+
+See the [plan](../../docs/work-packages/20261228-humidity/package.md) and
+[results](../../docs/work-packages/20261228-humidity/results.md). From
+the repository root on macOS, use Rust 1.95.0, DuckDB CLI 2.0.1, jq,
+Bash and zsh. The original sealed stage is under ignored local storage.
+The following replay reads it offline and requires a new output directory.
+
+```sh
+r=research/ghcn-rs
+p=docs/work-packages/20261228-humidity
+s="$PWD/$p/raw"
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+export PATH="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH"
+shasum -a 256 -c "$p/artifacts/implementation.sha256"
+cargo build --release --locked --manifest-path "$r/Cargo.toml" --bin ghcn-humidity
+tool="$CARGO_TARGET_DIR/release/ghcn-humidity"
+mkdir -p "$s"
+run=$(mktemp -d "$s/replay-XXXXXX")
+"$r/humidity/replay.sh" "$tool" "$s/rebuilt" "$run/predictions"
+```
+
+To recreate the stage, first build the national development mask
+`1397b0e217b4e086`, the development weather and donor caches and the
+[temperature hybrid](#temperature-hybrid) forecasts. Point `air` at the
+directory containing T13 and T14. The paths below are the original
+local paths. Use a fresh directory for each rebuild.
+
+```sh
+base="$PWD/docs/work-packages/20261228-ghcnh-imputation/raw"
+air="$base/hybrid/first/10-1"
+stage=$(mktemp -d "$s/stage-XXXXXX")
+if test -f "$s/transport/year_2019.bin"
+then
+  mkdir "$stage/transport"
+  cp "$s"/transport/year_*.bin "$s/transport/chunk_904.bin" "$stage/transport/"
+fi
+"$r/humidity/stage.sh" "$stage" "$base/final" "$air"
+"$r/humidity/replay.sh" "$tool" "$stage" "$stage/predictions"
+```
+
+Staging checks the development support and keys before downloading PRISM
+AN91d daily mean dew point. It reuses local bulk ERA5 strips when present.
+The alternative Open-Meteo archive API path requests the same nearest
+cells with elevation correction disabled. Quota prevented a full test of
+that path. Input and truth hashes must match even after a fresh download.
+A changed upstream snapshot or Parquet encoding can prevent an exact
+replay. Keep the sealed Parquet cache and JSON sidecars. The staging script
+deletes temporary weather responses only after verifying the result.
+
+For the recorded run an external transport utility
+(`@openmeteo/file-reader` 0.0.21, GPL-2.0-only, neither linked nor
+distributed here) extracted point strips from
+`https://openmeteo.s3.amazonaws.com/data/copernicus_era5/dew_point_2m/`.
+Read `year_2019.om`, `year_2020.om`, `year_2021.om` and `chunk_904.om` as
+721 × 1440 × hours arrays. In the sorted `transport/points` order generated
+by staging, use zero-based row round(4 × (latitude + 90)), column
+round(4 × (longitude + 180)). Store one complete time series per point
+as little-endian float32 in each corresponding .bin file, no header.
+The Rust normalizer uses hours [216,224) of the 504-hour chunk for the
+first eight hours of 2022. The same extraction on air temperature matched
+all 999,552 values in 38 cached target series at 0.1 °C precision.
+The [transport hashes](../../docs/work-packages/20261228-humidity/artifacts/transport.sha256)
+identify the original extracts before normalization.
+
+Prediction runs in the macOS sandbox. Only C can read the conditional
+temperature projection. Both masks use three ten-worker runs and one
+single-worker run, with one Polars thread per process. The driver compares
+all outputs, checks frozen forecast hashes and runs the scorer separately.
+It verifies the final scores and summaries and reproduces the H0–H8 score
+digest by excluding H9. The original timing and forecast receipts under
+`artifacts/initial/` are historical records.
