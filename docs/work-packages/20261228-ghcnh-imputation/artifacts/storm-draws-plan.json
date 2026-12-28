@@ -1,0 +1,9 @@
+{
+  "id":"conditional-storm-draws-v1",
+  "motivation":"The bridge mean predicts near-correct total volume but p99 on measured wet hours was 4.58 vs 9.7 mm. Test the distribution and timing of individual storm realizations. Retain the analytic estimate as the probabilistic control.",
+  "scope":"Identical conditional-storm-v1 inputs and model. 32 draws. No parameter search, member selection, external comparison or promotion.",
+  "sequence":"Forward filter and backward simulation of each complete station sequence conditional on visible wet and dry states. At each missing hour sample occurrence given next state and the earlier filtered probability. Preserve visible states, including interior observations. Sample all missing hours including natural outages before scoring.",
+  "amount":"On wet draws, sample uniformly from visible positive station amounts in the joint gauge/ERA5 bin with probability n/(n+8), otherwise back off to ERA5 group under the same rule then to all positive visible station amounts. This has the fitted conditional mean. Amount noise is independent given weather and sampled state. No storm or daily total constraint.",
+  "stream":"SHA-256 of ASCII storm-v1 then 11-byte station ID then little endian u32 member and little endian u32 absolute hour. Two consecutive little endian u64 words shifted right by 11 and divided by 2^53 for state and hierarchical amount selection respectively. Rescale the amount uniform within each fallback interval.",
+  "diagnostics":"Report all pooled member scores and event counts, and the mean ensemble prediction. Compare median and range over realizations for volume, all-hour p99, observed-wet p99, rolling peaks, spell counts, misses, false alarms, timing and hourly errors against analytic bridge and observations. A binary member Brier score is a disagreement rate. The mean uses wet fraction for probabilistic evaluation. These draws describe conditional variability only."
+}

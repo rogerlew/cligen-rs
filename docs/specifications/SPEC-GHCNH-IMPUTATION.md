@@ -215,3 +215,13 @@ over the entire interval. All numeric records are little-endian.
   [frozen definitions](../work-packages/20261228-ghcnh-imputation/artifacts/regional-development.md#storm-limits).
   These commands are limited to the frozen experiment. Changed estimates
   require a separate experiment identity and prediction digest.
+
+### Conditional storm draws
+
+Scope `draws` uses the same development window and missing keys as
+`storm`. Each forecast has 32 method triples in ascending member order
+starting at zero. The amount is the sampled nonnegative mm and the
+probability slot holds its binary occurrence. Each series uses a common
+station-specific transition fit. Actions `score` and `events` pool all
+50 stations separately by member, then report the ensemble mean amounts
+and wet frequencies under `mean`. See the [sampling plan](../work-packages/20261228-ghcnh-imputation/artifacts/storm-draws-plan.json).
