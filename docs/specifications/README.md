@@ -28,7 +28,7 @@ machinery without an ADR.
 
 | Spec | Surface | Status |
 |---|---|---|
-| [SPEC-GHCNH-IMPUTATION](SPEC-GHCNH-IMPUTATION.md) | Hourly reconstruction, daily projection and [aggregate benchmark receipt](ghcnh-comparison-v1.schema.json) | proposed research interface |
+| [SPEC-GHCNH-IMPUTATION](SPEC-GHCNH-IMPUTATION.md) | Hourly reconstruction, daily projection and [daily](ghcnh-comparison-v1.schema.json) and [hourly rain](ghcnh-precip-comparison-v1.schema.json) receipts | proposed research interface |
 | [SPEC-GHCNH-NATIONAL](SPEC-GHCNH-NATIONAL.md) | Rust station screening and holdout | research only |
 | [SPEC-GHCNH-PRISM](SPEC-GHCNH-PRISM.md) | Spokane hourly pilot with daily PRISM predictors | research only |
 | [SPEC-EXECUTABLE-METADATA](SPEC-EXECUTABLE-METADATA.md) | Capability query and executable sidecars | active (probe v3, sidecars v1–2) |

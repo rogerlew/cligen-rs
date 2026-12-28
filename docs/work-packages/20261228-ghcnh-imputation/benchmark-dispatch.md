@@ -1,12 +1,12 @@
-# External daily comparison protocol
+# External comparison protocol
 
-This is a future dispatch template. No benchmark is authorized by opening
+This is a dispatch template. No benchmark is authorized by opening
 this document. The operator requires independent development and an isolated
 black-box run for every WEPPCLIFF-Python comparison. The operator cited the
 [upstream contributor agreement](https://github.com/ryanpmcg/WEPPCLIFF-Python/blob/main/CLA.md).
 This is a project boundary, with no legal interpretation of that agreement.
 
-## Coordinator checklist
+## Daily comparison checklist
 
 1. Freeze the Rust candidate predictions before comparison. Use only
    development cases for this package. Select site-days with all 24 local
@@ -44,6 +44,25 @@ This is a project boundary, with no legal interpretation of that agreement.
    minus observation) and is the sole issuer of authenticated success
    receipts. It sends them to the gate via a private file. No comparator output
    goes directly into a developer's context.
+
+## Hourly precipitation requests
+
+For a precipitation-only request, apply the checklist with these changes.
+
+- Freeze the original hidden precipitation keys and the hourly predictions.
+  Select every masked hour with accepted truth on the specified stations
+  in the evaluation window. Preserve the original masks and all dry cases.
+  Temperature availability and whole-day coverage do not affect selection.
+- Export masked interval precipitation in mm with an explicit clock and
+  interval-end convention. Keep natural gaps blank. Register any other
+  predictor, including daily weather fields, and exclude precipitation
+  totals derived from the answers.
+- Bind site and hour counts to the request. The scorer verifies time
+  alignment against visible rain, rejects missing or duplicate target
+  predictions and pools errors across the entire manifest. Use the
+  [hourly receipt](../../specifications/ghcnh-precip-comparison-v1.schema.json)
+  in place of the daily schema. Apply all release checks to station-hours.
+  Do not infer zero from an absent prediction.
 
 ## Fresh-agent instructions
 

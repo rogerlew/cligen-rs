@@ -99,14 +99,24 @@ on masked days. Check mapped values and masks after CLIGEN v2 readback.
 Keep hourly Parquet alongside daily output. The daily file cannot preserve
 within-day storm timing.
 
-External controls receive a separate, masked daily projection through
+Daily controls receive a separate, masked daily projection through
 the [fresh-agent protocol](../work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
-The [aggregate receipt](ghcnh-comparison-v1.schema.json) is the only allowed
+The [daily receipt](ghcnh-comparison-v1.schema.json) is the only allowed
 result. Its request digest binds the method, version, inputs and scorer.
 A successful receipt reports elapsed milliseconds, unique site count,
 complete site-day count and pooled daily signed bias, MAE and RMSE for
 Tmin, Tmax and precipitation. Failure receipts contain only the version,
 request digest, method and status. No free text is accepted.
+
+The [hourly precipitation receipt](ghcnh-precip-comparison-v1.schema.json)
+covers a separate request type. Use every original hidden precipitation
+hour with an accepted observation within the frozen station window.
+Preserve dry hours. Score each station and hour exactly once, with equal
+weight per hour. Exclude naturally missing data. Require identical case
+keys across methods. For success replace `days` with `hours` and report
+only precipitation errors in millimeters per one-hour interval. Bias is
+prediction minus observation. Apply the same failure and isolation rules
+as for daily comparisons. The request pins the expected counts and clock.
 
 ## Implemented development cache at 522846f
 
