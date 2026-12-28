@@ -15,6 +15,8 @@ For W0–W3 see the [wind replay](../../docs/work-packages/20261228-wind/package
 and [development results](../../docs/work-packages/20261228-wind/results.md).
 The [W4 and W5 station experiments](../../docs/work-packages/20261228-wind-hybrid/package.md#reproduce)
 reuse the masked wind inputs with new outage schedules.
+The [blind daily wind comparison](../../docs/work-packages/20261228-wind-comparison/results.md)
+uses the second schedule and scores frozen W5G on complete hidden days.
 
 ## Edit and run
 

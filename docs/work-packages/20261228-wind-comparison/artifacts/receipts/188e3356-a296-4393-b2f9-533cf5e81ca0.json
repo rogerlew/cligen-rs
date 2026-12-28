@@ -1,0 +1,1 @@
+{"version":1,"request_sha256":"49800c689a10ab69f6a3c7f84fed3ebed3bf71d878ea8a9d77b3c8ac0e577115","method":"MICE","status":"ok","sites":40,"days":1485,"direction_days":1476,"wind_ms":{"bias":-0.06796576879910184,"mae":1.599873737373736,"rmse":2.1574620943271885},"wind_deg":{"bias":-0.8245899805014418,"mae":75.53353853142379,"rmse":93.14997776484752},"elapsed_ms":32408}

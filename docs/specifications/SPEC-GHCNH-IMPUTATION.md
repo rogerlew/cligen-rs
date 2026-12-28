@@ -536,3 +536,23 @@ triple when the W5 change in calm classification fails the station
 support check in the protocol. Rebuild all controls using the same
 reduced network. No earlier holdout keys are eligible as truth or
 training.
+
+### Blind daily wind comparison
+
+The [wind benchmark](../work-packages/20261228-wind-comparison/package.md)
+uses the [closed daily receipt](ghcnh-wind-v1.schema.json). Use all
+7,641 eligible scalar wind days at 169 stations with a fixed 7,598-day
+subset for bearings. A submission contains exactly date, wind_ms and
+wind_deg for all 1,096 dates per site. A missing estimate on a required
+key rejects the batch. Speed must be within [0,100] m/s and bearing
+within [0,360] degrees. Omitted nontarget values may be blank. Require
+98% per-site agreement on visible data within 0.1 m/s and 1° circular
+with 0.000001 numerical tolerance. Wrap signed degree differences into
+[−180,180) before scoring, pool days equally and report the separate
+denominators. The gate verifies metric and timing bounds, authentication,
+request identity and closed shape. Keep timing on failures separate
+and retain no private comparator output.
+
+After a full run failure, the five [fixed station groups](../work-packages/20261228-wind-comparison/package.md#registered-fallback-cohorts)
+may also be registered individually. Bind each request to its own exact
+counts and fixture digests. Only complete groups receive metrics.

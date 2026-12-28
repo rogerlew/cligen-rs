@@ -144,3 +144,17 @@ Use the per-user [provisioner](../../../research/ghcn-rs/thermo-comparison/provi
 in a disposable environment. While that authorization exists, do
 not request it again. This does not authorize signing agreements,
 changing upstream software, or making submissions.
+
+## Daily wind comparison
+
+For the [wind request](../20261228-wind-comparison/package.md) use the
+[wind-only receipt](../../specifications/ghcnh-wind-v1.schema.json)
+and retain the daily isolation and registration requirements. Replace
+the joint precipitation and thermal screen with a complete 24-hour
+hidden wind screen. The daily wind roles are scalar speed and resultant
+direction. Freeze the supported direction subset before dispatch and
+retain all speed days. Disclose these denominators and the different
+predictor access. Never send grid winds or partial wind days. Require
+the full calendar and checks for both wind fields as defined by the
+[research spec](../../specifications/SPEC-GHCNH-IMPUTATION.md#blind-daily-wind-comparison).
+The existing authorized local provisioner also applies here.
