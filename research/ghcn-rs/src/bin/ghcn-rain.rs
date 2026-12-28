@@ -19,6 +19,7 @@ const ANNUAL: &str = "ae85cf1221baa5271110ed8d52f1c9a6424381e625b394288f8374c71c
 const EDGES: &str = "6f2451fba848f22ffac4cf622b50ce30cf5e5f3ab16ea23a0975cfa165eb3007";
 const GRID: &str = "cc8b20120fe1938a271fd18316a8f27e00ed97c16db73a071be74e75c81db0df";
 const HOURS: usize = 403248;
+const CUTOFF: usize = 341880;
 const FIRST: usize = 341888;
 const END: usize = 368192;
 fn hash(b: &[u8]) -> String {
@@ -127,7 +128,10 @@ impl Cohort {
                 continue;
             }
             targets.insert(r[0].to_owned(), r[3].to_owned());
-            if scope == "all" || (scope == "fifty" && &r[2] == "1") || scope == &r[0] {
+            if scope == "all"
+                || (matches!(scope, "fifty" | "prior") && &r[2] == "1")
+                || scope == &r[0]
+            {
                 selected.insert(r[0].to_owned());
             }
         }
@@ -136,7 +140,7 @@ impl Cohort {
                 && selected.len()
                     == match scope {
                         "all" => 202,
-                        "fifty" => 50,
+                        "fifty" | "prior" => 50,
                         _ => 1,
                     },
             "wrong cohort"
@@ -294,16 +298,22 @@ fn predict(
     edges: &[(usize, String)],
     data: &BTreeMap<String, Gauge>,
     axis: &Axis,
-    grid: Option<&Vec<f64>>,
+    grid: Option<&[f64]>,
+    prior_only: bool,
 ) -> Result<Vec<u8>> {
+    let train_end = if prior_only { CUTOFF } else { HOURS };
     let mut by_hour = [Training::default(); 288];
     let mut all = Training::default();
     for (i, &v) in x.x.iter().enumerate() {
+        if x.start + i >= train_end {
+            break;
+        }
         if v.is_finite() {
             by_hour[axis.bin(x.start + i)].add(v);
             all.add(v);
         }
     }
+    ensure!(all.n > 0., "no visible training history");
     let default = all.fit(Forecast::default(), 0.);
     let pool = |year: Option<usize>| -> Pool<'_> {
         edges
@@ -325,7 +335,7 @@ fn predict(
     let mut prev = 0;
     let bounds = if grid.is_some() {
         ensure!(x.start <= FIRST && x.start + x.x.len() >= END);
-        FIRST..END
+        (if prior_only { x.start } else { FIRST })..END
     } else {
         x.start..x.start + x.x.len()
     };
@@ -337,12 +347,15 @@ fn predict(
         }
         let f = estimate(&selected, t, Forecast::default());
         if let Some(v) = x.value(t) {
-            if f.n > 0 {
+            if t < train_end && f.n > 0 {
                 fit[f.group()].add(v);
                 measured += v;
                 estimated += f.mm;
             }
         } else {
+            if grid.is_some() && t < FIRST {
+                continue;
+            }
             let fallback = by_hour[axis.bin(t)].fit(default, 0.);
             let base = estimate(&old, t, fallback);
             pending.push((t, base, if f.n == 0 { fallback } else { f }));
@@ -388,7 +401,7 @@ fn infer(inputs: &Path, out: &Path, scope: &str) -> Result<()> {
     let cohort = Cohort::load(inputs, scope)?;
     let axis = Axis::new();
     let (edges, data) = network(inputs, &cohort)?;
-    let grid = if scope == "fifty" {
+    let grid = if matches!(scope, "fifty" | "prior") {
         era(inputs, &cohort)?
     } else {
         BTreeMap::new()
@@ -405,7 +418,8 @@ fn infer(inputs: &Path, out: &Path, scope: &str) -> Result<()> {
                 edges.get(id).map_or(&[], Vec::as_slice),
                 &data,
                 &axis,
-                grid.get(id),
+                grid.get(id).map(Vec::as_slice),
+                scope == "prior",
             )?;
             fs::write(temp.join(id), &bytes)?;
             Ok(format!("{id},{}\n", hash(&bytes)))
@@ -474,6 +488,7 @@ mod tests {
             &gauges,
             &Axis::new(),
             None,
+            false,
         )
         .unwrap();
         let rows: Vec<_> = raw.chunks_exact(72).collect();
@@ -486,4 +501,45 @@ mod tests {
             assert_eq!(num(&r[29..]), num(&r[63..]));
         }
     }
+}
+
+#[test]
+fn later_target_values_cannot_affect_prior_fit() {
+    let axis = Axis::new();
+    assert_eq!(hours(2019), CUTOFF);
+    let a = CUTOFF - 8760;
+    let mut x = Gauge {
+        start: a,
+        x: vec![1.; END - a],
+        active: BTreeSet::new(),
+    };
+    let grid = vec![2.; END - FIRST];
+    x.x[FIRST - a + 10] = f64::NAN;
+    let donor = Gauge {
+        start: a,
+        x: vec![2.; END - a],
+        active: BTreeSet::new(),
+    };
+    let data = BTreeMap::from([("donor".to_string(), donor)]);
+    let run = |x: &Gauge, prior| {
+        predict(
+            x,
+            &[(25000, "donor".to_string())],
+            &data,
+            &axis,
+            Some(&grid),
+            prior,
+        )
+        .unwrap()
+    };
+    let before = run(&x, true);
+    let ordinary = run(&x, false);
+    assert_eq!(before.len(), 106);
+    for v in &mut x.x[CUTOFF - a..] {
+        if v.is_finite() {
+            *v = 100.;
+        }
+    }
+    assert_eq!(before, run(&x, true));
+    assert_ne!(ordinary, run(&x, false));
 }

@@ -1,10 +1,13 @@
 -- Validate padded source clocks before shifting totals. Run from the ERA cache.
 CREATE TEMP TABLE grid AS
-SELECT split_part(filename,'.',1) AS id,
+SELECT split_part(api.filename,'.',1) AS id,
   unnest(hourly.time)::timestamp AS stamp,
   unnest(hourly.precipitation)::DOUBLE AS rain
-FROM read_json_auto('USW*.json',filename=true)
-WHERE utc_offset_seconds=0 AND hourly_units.precipitation='mm';
+FROM read_json_auto('USW*.json',filename=true) AS api
+JOIN read_csv('../../../artifacts/regional-sites.csv') ON split_part(api.filename,'.',1)=station
+WHERE abs(latitude-lat)<=0.125001 AND abs(longitude-lon)<=0.125001
+  AND latitude*4=round(latitude*4) AND longitude*4=round(longitude*4)
+  AND utc_offset_seconds=0 AND hourly_units.precipitation='mm';
 CREATE TEMP TABLE clock AS
 SELECT id,count(*) AS rows, count(DISTINCT stamp) AS hours,
        countif(stamp=date_trunc('hour',stamp) AND rain>=0 AND isfinite(rain)) AS ok

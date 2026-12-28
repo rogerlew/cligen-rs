@@ -169,7 +169,7 @@ pub(super) fn run(fx: &Path, pred: &Path, scope: &str) -> Result<()> {
         .map(|id| -> Result<_> {
             let truth = checked(&private.join(format!("{id}.precipitation")), &labels[id])?;
             let est = checked(&pred.join(id), &frozen[id])?;
-            Ok((id, score(&truth, &est, scope == "fifty")?))
+            Ok((id, score(&truth, &est, matches!(scope, "fifty" | "prior"))?))
         })
         .collect::<Result<Vec<_>>>()?;
     let mut pooled: Vec<Stats> = (0..scores[0].1.len()).map(|_| Stats::default()).collect();
@@ -187,7 +187,7 @@ pub(super) fn run(fx: &Path, pred: &Path, scope: &str) -> Result<()> {
     for (i, stats) in pooled.iter_mut().enumerate() {
         match scope {
             "all" => ensure!(stats.count == 1731867),
-            "fifty" => ensure!(stats.count == 57553),
+            "fifty" | "prior" => ensure!(stats.count == 57553),
             _ => {}
         }
         stats.report(&mut out, "pooled", METHODS[i])?;
