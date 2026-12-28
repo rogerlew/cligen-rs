@@ -45,9 +45,10 @@ struct Input {
     rows: usize,
     bytes: u64,
     sha: String,
+    etag: String,
 }
 
-fn inventory(root: &Path) -> Result<BTreeMap<String, Vec<Input>>> {
+fn inventory(root: &Path, ids: &[String]) -> Result<BTreeMap<String, Vec<Input>>> {
     let manifest = fs::read(root.join("manifest.csv"))?;
     ensure!(
         format!("{:x}", Sha256::digest(&manifest)) == MANIFEST,
@@ -56,6 +57,9 @@ fn inventory(root: &Path) -> Result<BTreeMap<String, Vec<Input>>> {
     let mut counts = BTreeMap::new();
     for row in csv::Reader::from_path(root.join("receipts.csv"))?.records() {
         let row = row?;
+        if !ids.is_empty() && !ids.iter().any(|s| s == &row[1]) {
+            continue;
+        }
         ensure!(
             counts
                 .insert(
@@ -73,6 +77,9 @@ fn inventory(root: &Path) -> Result<BTreeMap<String, Vec<Input>>> {
     let mut map: BTreeMap<String, Vec<Input>> = BTreeMap::new();
     for row in csv::Reader::from_reader(manifest.as_slice()).records() {
         let row = row?;
+        if !ids.is_empty() && !ids.iter().any(|s| s == &row[1]) {
+            continue;
+        }
         let (bytes, rows, sha) = counts
             .remove(&(row[1].to_owned(), row[0].to_owned()))
             .context("missing receipt")?;
@@ -87,12 +94,14 @@ fn inventory(root: &Path) -> Result<BTreeMap<String, Vec<Input>>> {
             rows,
             bytes,
             sha,
+            etag: row[3].to_owned(),
         });
     }
     ensure!(
         counts.is_empty()
-            && map.len() == 5543
-            && map.values().flatten().map(|p| p.rows).sum::<usize>() == 3690678711,
+            && (!ids.is_empty()
+                || (map.len() == 5543
+                    && map.values().flatten().map(|p| p.rows).sum::<usize>() == 3690678711)),
         "incomplete archive"
     );
     Ok(map)
@@ -105,21 +114,51 @@ fn write(path: &Path, mut df: DataFrame) -> Result<()> {
     Ok(())
 }
 
+fn receipt(folder: &Path) -> Result<String> {
+    let mut lines = vec![MANIFEST.to_owned()];
+    for file in fs::read_dir(folder)? {
+        let entry = file?;
+        if entry.file_name() != "complete" && !entry.file_name().to_string_lossy().starts_with('.')
+        {
+            lines.push(format!(
+                "{} {}",
+                entry.file_name().to_string_lossy(),
+                entry.metadata()?.len()
+            ));
+        }
+    }
+    lines.sort();
+    Ok(lines.join("\n"))
+}
+
+fn ready(folder: &Path) -> Result<bool> {
+    if !folder.exists() {
+        return Ok(false);
+    }
+    ensure!(
+        fs::read_to_string(folder.join("complete"))? == receipt(folder)?,
+        "incomplete cache at {}",
+        folder.display()
+    );
+    Ok(true)
+}
+
 fn process(base: &Path, sid: &str, inputs: &[Input]) -> Result<()> {
     let out = base.join(sid);
-    if out.join("complete").exists() {
+    if ready(&out)? {
         return Ok(());
     }
+    ensure!(!inputs.is_empty(), "no raw inputs");
     let tmp = base.join(format!(".{sid}.tmp"));
     fs::create_dir_all(&tmp)?;
     let mut station = Station::new();
     for input in inputs {
         station
-            .ingest(input)
+            .ingest(input, sid)
             .with_context(|| input.path.display().to_string())?;
     }
     station.save(sid, &tmp)?;
-    fs::write(tmp.join("complete"), MANIFEST)?;
+    fs::write(tmp.join("complete"), receipt(&tmp)?)?;
     fs::rename(tmp, out)?;
     Ok(())
 }
@@ -141,15 +180,6 @@ fn main() -> Result<()> {
         "publish requires a national build"
     );
     let start = Instant::now();
-    let mut jobs: Vec<_> = inventory(&root)?
-        .into_iter()
-        .filter(|(sid, _)| ids.is_empty() || ids.contains(sid))
-        .collect();
-    ensure!(
-        ids.is_empty() || ids.len() == jobs.len(),
-        "unknown or duplicated station"
-    );
-    jobs.sort_by_key(|(_, files)| std::cmp::Reverse(files.iter().map(|p| p.rows).sum::<usize>()));
     fs::create_dir_all(&base)?;
     let lock = File::create(base.join("screen.lock"))?;
     fs2::FileExt::try_lock_exclusive(&lock)?;
@@ -157,6 +187,7 @@ fn main() -> Result<()> {
         "{:x}",
         Sha256::new()
             .chain_update(MANIFEST)
+            .chain_update(include_bytes!("../Cargo.lock"))
             .chain_update(include_bytes!("screen.rs"))
             .chain_update(FIELDS.join(","))
             .chain_update(HOURS.to_le_bytes())
@@ -174,6 +205,28 @@ fn main() -> Result<()> {
     let screen = base.join(format!("screen-{}", &screen_key[..16]));
     let masks = base.join(format!("mask-{}", &mask_key[..16]));
     fs::create_dir_all(&screen)?;
+    ids.sort();
+    ensure!(
+        ids.windows(2).all(|p| p[0] != p[1])
+            && ids.iter().all(|s| s.starts_with("US")
+                && s.len() == 11
+                && s.bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')),
+        "invalid or repeated station"
+    );
+    // With a pinned archive a hot development run only needs the selected
+    // station receipts. A mask-only edit never needs the NOAA files.
+    let mut jobs: Vec<_> = if !ids.is_empty()
+        && ids
+            .iter()
+            .all(|s| screen.join(s).join("complete").is_file())
+    {
+        ids.iter().map(|s| (s.clone(), Vec::new())).collect()
+    } else {
+        inventory(&root, &ids)?.into_iter().collect()
+    };
+    ensure!(ids.is_empty() || jobs.len() == ids.len(), "unknown station");
+    jobs.sort_by_key(|(_, files)| std::cmp::Reverse(files.iter().map(|p| p.rows).sum::<usize>()));
     let pool = rayon::ThreadPoolBuilder::new()
         .num_threads(std::thread::available_parallelism()?.get())
         .build()?;

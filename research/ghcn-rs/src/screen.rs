@@ -123,9 +123,10 @@ impl Station {
             ending: Default::default(),
         }
     }
-    pub fn ingest(&mut self, file: &Input) -> Result<()> {
+    pub fn ingest(&mut self, file: &Input, id: &str) -> Result<()> {
         let mut cols = vec![
             "DATE".to_string(),
+            "STATION".to_string(),
             "precipitation_Report_Type".into(),
             "precipitation_Measurement_Code".into(),
         ];
@@ -138,7 +139,9 @@ impl Station {
         }
         let data = fs::read(&file.path)?;
         ensure!(
-            data.len() as u64 == file.bytes && format!("{:x}", Sha256::digest(&data)) == file.sha,
+            data.len() as u64 == file.bytes
+                && format!("{:x}", Sha256::digest(&data)) == file.sha
+                && format!("{:x}", md5::Md5::digest(&data)) == file.etag,
             "receipt mismatch"
         );
         let f = std::io::Cursor::new(data);
@@ -147,6 +150,10 @@ impl Station {
             .read_parallel(ParallelStrategy::None)
             .finish()?;
         ensure!(df.height() == file.rows, "report count mismatch");
+        ensure!(
+            df.column("STATION")?.str()?.iter().all(|s| s == Some(id)),
+            "station mismatch"
+        );
         let ts = times(df.column("DATE")?, file.year)?;
         for (k, name) in FIELDS.iter().enumerate() {
             let numeric = df.column(name)?.cast(&DataType::Float64)?;

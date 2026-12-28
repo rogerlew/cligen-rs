@@ -62,7 +62,7 @@ pub fn build(base: &Path, masks: &Path, id: &str) -> Result<()> {
     let role = role(id);
     let parent = masks.join(role);
     let out = parent.join(id);
-    if out.join("complete").exists() {
+    if ready(&out)? {
         return Ok(());
     }
     let tmp = parent.join(format!(".{id}.tmp"));
@@ -128,7 +128,7 @@ pub fn build(base: &Path, masks: &Path, id: &str) -> Result<()> {
         df!("element"=>rows.iter().map(|r|r.key.as_str()).collect::<Vec<_>>(),
         "a"=>rows.iter().map(|r|r.start as i32).collect::<Vec<_>>(),"vals"=>masked)?,
     )?;
-    fs::write(tmp.join("complete"), MANIFEST)?;
+    fs::write(tmp.join("complete"), receipt(&tmp)?)?;
     fs::rename(tmp, out)?;
     Ok(())
 }

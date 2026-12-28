@@ -16,7 +16,8 @@ For airport precipitation use the last report, requiring minute 45 or later.
 Discard a failed last report. Top-of-hour 345 and 382 totals cover the prior
 hour. Use null for missing values and leave assumed zeros excluded.
 
-Local staging data are disposable. The published DuckDB files preserve the
+Keep the screen and mask directories in place. The panels and masked inputs are
+DuckDB views over their absolute Parquet paths. The databases preserve the
 research schemas for processed stations, quality, gaps, panels, joint targets,
 masked inputs, blocks and separate development and reserved answers. Never
 use answers during model fitting. Record the input digest, dimensions,
