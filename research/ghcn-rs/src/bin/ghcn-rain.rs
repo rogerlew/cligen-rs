@@ -9,6 +9,8 @@ use std::{
     path::Path,
     time::Instant,
 };
+#[path = "rain/prism.rs"]
+mod prism;
 #[path = "rain/score.rs"]
 mod score;
 #[path = "rain/storm.rs"]
@@ -131,7 +133,8 @@ impl Cohort {
             }
             targets.insert(r[0].to_owned(), r[3].to_owned());
             if scope == "all"
-                || (matches!(scope, "draws" | "storm" | "fifty" | "prior") && &r[2] == "1")
+                || (matches!(scope, "draws" | "storm" | "fifty" | "prior" | "prism")
+                    && &r[2] == "1")
                 || scope == &r[0]
             {
                 selected.insert(r[0].to_owned());
@@ -142,7 +145,7 @@ impl Cohort {
                 && selected.len()
                     == match scope {
                         "all" => 202,
-                        "fifty" | "prior" | "storm" | "draws" => 50,
+                        "fifty" | "prior" | "storm" | "draws" | "prism" => 50,
                         _ => 1,
                     },
             "wrong cohort"
@@ -405,6 +408,12 @@ fn infer(inputs: &Path, out: &Path, scope: &str) -> Result<()> {
         "use isolated launcher"
     );
     let cohort = Cohort::load(inputs, scope)?;
+    if scope == "prism" {
+        let source = prism::Source::load(inputs, &cohort)?;
+        return publish(&cohort, out, scope, |id| {
+            source.predict(inputs, &cohort, id)
+        });
+    }
     let axis = Axis::new();
     let (edges, data) = network(inputs, &cohort)?;
     let grid = if matches!(scope, "fifty" | "prior" | "storm" | "draws") {
@@ -412,6 +421,36 @@ fn infer(inputs: &Path, out: &Path, scope: &str) -> Result<()> {
     } else {
         BTreeMap::new()
     };
+    publish(&cohort, out, scope, |id| {
+        let links = edges.get(id).map_or(&[][..], Vec::as_slice);
+        if matches!(scope, "storm" | "draws") {
+            storm::predict(
+                &data[id],
+                links,
+                &data,
+                &axis,
+                &grid[id],
+                (scope == "draws").then_some(id.as_str()),
+            )
+        } else {
+            predict(
+                &data[id],
+                links,
+                &data,
+                &axis,
+                grid.get(id).map(Vec::as_slice),
+                scope == "prior",
+            )
+        }
+    })
+}
+
+fn publish(
+    cohort: &Cohort,
+    out: &Path,
+    scope: &str,
+    predict: impl Fn(&String) -> Result<Vec<u8>> + Sync,
+) -> Result<()> {
     let temp = out.with_extension("building");
     ensure!(!out.exists());
     fs::create_dir(&temp)?;
@@ -419,26 +458,7 @@ fn infer(inputs: &Path, out: &Path, scope: &str) -> Result<()> {
         .selected
         .par_iter()
         .map(|id| -> Result<_> {
-            let links = edges.get(id).map_or(&[][..], Vec::as_slice);
-            let bytes = if matches!(scope, "storm" | "draws") {
-                storm::predict(
-                    &data[id],
-                    links,
-                    &data,
-                    &axis,
-                    &grid[id],
-                    (scope == "draws").then_some(id.as_str()),
-                )?
-            } else {
-                predict(
-                    &data[id],
-                    links,
-                    &data,
-                    &axis,
-                    grid.get(id).map(Vec::as_slice),
-                    scope == "prior",
-                )?
-            };
+            let bytes = predict(id)?;
             fs::write(temp.join(id), &bytes)?;
             Ok(format!("{id},{}\n", hash(&bytes)))
         })
@@ -456,7 +476,7 @@ fn main() -> Result<()> {
     };
     match action.as_str() {
         "predict" => infer(Path::new(input), Path::new(out), scope)?,
-        "score" | "blocks" | "events" | "thresholds" => {
+        "score" | "blocks" | "events" | "thresholds" | "audit" | "daily" => {
             score::run(Path::new(input), Path::new(out), scope, action)?
         }
         _ => bail!("invalid action"),

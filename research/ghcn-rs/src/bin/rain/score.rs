@@ -3,6 +3,8 @@ use super::*;
 use std::io::{BufWriter, Write};
 #[path = "../ghcn-regions/events.rs"]
 mod events;
+#[path = "prism_score.rs"]
+mod prism_score;
 
 #[derive(Clone, Copy)]
 struct Sample {
@@ -170,8 +172,14 @@ fn score(truth: &[u8], est: &[u8], window: bool) -> Result<Vec<Stats>> {
 }
 pub(super) fn run(fx: &Path, pred: &Path, scope: &str, action: &str) -> Result<()> {
     ensure!(
-        action == "score" || scope == "storm" || (action == "events" && scope == "draws"),
-        "diagnostics require storm scope"
+        action == "score"
+            || matches!(
+                (scope, action),
+                ("storm", "blocks" | "events" | "thresholds")
+                    | ("prism", "blocks" | "events" | "daily" | "audit")
+                    | ("draws", "events")
+            ),
+        "unsupported scope for this diagnostic"
     );
     let cohort = Cohort::load(&fx.join("inputs"), scope)?;
     ensure!(fs::read_to_string(pred.join("scope"))? == scope);
@@ -198,13 +206,15 @@ pub(super) fn run(fx: &Path, pred: &Path, scope: &str, action: &str) -> Result<(
         let est = checked(&pred.join(id), &frozen[id])?;
         Ok((truth, est))
     };
-    if matches!(scope, "storm" | "draws") {
+    if matches!(scope, "storm" | "draws" | "prism") {
         let samples = cohort
             .selected
             .par_iter()
             .map(|id| -> Result<_> {
                 let (truth, est) = load(id)?;
-                let k = if scope == "draws" {
+                let k = if scope == "prism" {
+                    prism::METHODS.len()
+                } else if scope == "draws" {
                     storm::MEMBERS
                 } else {
                     storm::METHODS.len()
@@ -237,6 +247,9 @@ pub(super) fn run(fx: &Path, pred: &Path, scope: &str, action: &str) -> Result<(
                 Ok((id.as_str(), rows))
             })
             .collect::<Result<Vec<_>>>()?;
+        if scope == "prism" {
+            return prism_score::report(&fx.join("inputs"), &cohort, action, &samples);
+        }
         return diagnostics(action, &samples, scope == "draws");
     }
     let mut scores = cohort
