@@ -21,7 +21,6 @@ const PRIVATE: &str = "c7c76b36ba50dcd089f6daf22650aa7654843fd33c12c23d153698280
 const GRAPH: &str = "054f6bb477b4d80c7775653c60a28a64b8fcce82c8d0b5ac8a618c329ff5c70d";
 const ANNUAL: &str = "ae85cf1221baa5271110ed8d52f1c9a6424381e625b394288f8374c71ce7cd3c";
 const EDGES: &str = "6f2451fba848f22ffac4cf622b50ce30cf5e5f3ab16ea23a0975cfa165eb3007";
-const GRID: &str = "cc8b20120fe1938a271fd18316a8f27e00ed97c16db73a071be74e75c81db0df";
 const HOURS: usize = 403248;
 const CUTOFF: usize = 341880;
 const FIRST: usize = 341888;
@@ -214,19 +213,9 @@ fn network(root: &Path, cohort: &Cohort) -> Result<(Edges, BTreeMap<String, Gaug
     Ok((edges, data))
 }
 fn era(inputs: &Path, cohort: &Cohort) -> Result<BTreeMap<String, Vec<f64>>> {
-    let mut grid = BTreeMap::<String, Vec<f64>>::new();
-    let raw = checked(&inputs.join("annual/era.csv"), GRID)?;
-    for r in csv::Reader::from_reader(raw.as_slice()).records() {
-        let r = r?;
-        ensure!(cohort.selected.contains(&r[0]));
-        let x = grid.entry(r[0].to_owned()).or_default();
-        let t = r[1].parse::<usize>()?;
-        let rain = r[2].parse::<f64>()?;
-        ensure!(t == FIRST + x.len() && t < END && rain.is_finite() && rain >= 0.);
-        x.push(rain);
-    }
-    ensure!(grid.len() == 50 && grid.values().all(|x| x.len() == END - FIRST));
-    Ok(grid)
+    let grid = ghcn_hourly::weather::Product::Era5.load(inputs)?;
+    ensure!(grid.keys().eq(cohort.selected.iter()));
+    Ok(grid.into_iter().map(|(id, v)| (id, v.rain)).collect())
 }
 #[derive(Default, Clone, Copy)]
 struct Forecast {

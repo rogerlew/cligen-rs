@@ -1,7 +1,6 @@
 //! Constrain only missing hour starts in complete noon-to-noon PRISM days.
 use super::*;
 
-const NORMALIZED: &str = "f3ada1e86eb7230a4247a113265d54fae90b912cc9aca05cee01ba405e324825";
 const STORM: &str = "8002f64bc9f390432095603c739310aadd325e5adfd7f3394bcb01928fada708";
 pub(super) const METHODS: [&str; 6] = [
     "bridge",
@@ -53,20 +52,9 @@ pub(super) fn calibration(days: &[Day]) -> Result<Option<(f64, f64)>> {
 impl Source {
     pub fn load(inputs: &Path, cohort: &Cohort) -> Result<Self> {
         let root = inputs.join("prism");
-        let raw = checked(&root.join("normalized.csv"), NORMALIZED)?;
-        let first = NaiveDate::from_ymd_opt(2019, 1, 1).unwrap();
-        let mut grid = BTreeMap::<String, Vec<f64>>::new();
-        for r in csv::Reader::from_reader(raw.as_slice()).records() {
-            let r = r?;
-            let id = &r[0];
-            ensure!(cohort.selected.contains(id));
-            let daily = grid.entry(id.into()).or_default();
-            let date = NaiveDate::parse_from_str(&r[1], "%Y-%m-%d")?;
-            let mm = r[2].parse::<f64>()?;
-            ensure!((date - first).num_days() == daily.len() as i64 && mm.is_finite() && mm >= 0.);
-            daily.push(mm);
-        }
-        ensure!(grid.len() == 41 && grid.values().all(|v| v.len() == DAYS));
+        let source = ghcn_hourly::weather::Product::Prism.load(inputs)?;
+        ensure!(source.keys().all(|id| cohort.selected.contains(id)));
+        let grid = source.into_iter().map(|(id, v)| (id, v.rain)).collect();
         let manifest = String::from_utf8(checked(&root.join("frozen.csv"), STORM)?)?;
         let mut forecasts = Map::new();
         for row in manifest.lines() {

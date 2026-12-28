@@ -251,3 +251,25 @@ appends corrected_half and corrected_fraction triples to the original
 four in the same scope. Audit additionally reports visible training
 totals and ratios for the covered stations. Uncovered rows have empty
 training fields. Rebuild predictions when switching between revisions.
+
+### Local weather cache v1
+
+Under the isolated fixture's inputs directory, store each normalized
+series as `weather-v1/{era5,era5-donors,prism}/STATION.parquet` with
+a matching `STATION.json`. Keep external weather separate from station
+observations, masks, fits and private answers. The 50 ERA5 stations
+use 26,304 UTC start hours [341888,368192) since 1980-01-01 and store
+2 m temperature and hourly precipitation. Eight additional ERA5 donors
+use the same clock and temperature only. The 41 PRISM sites use the
+1,097 ISO dates from 2019-01-01 through 2022-01-01, with each label
+ending at noon UTC. Use f64 for degrees C and mm. Do not round.
+
+`ghcn-weather build INPUTS PRODUCT` consumes the corresponding pinned
+normalization on stdin. Validate identity, complete time axes, fields,
+units, finite values and logical hashes before publishing a complete
+product directory by rename. `verify` checks a local product offline.
+Sidecars identify site, coordinates, source, temporal conventions, units,
+schema, coverage, normalized source digest and Parquet digest. Reject
+missing, changed, reordered or incompatible input. Use the original
+forecast identities and reports to test migration. Never substitute one
+product for the other. Keep predictions and scoring separate.

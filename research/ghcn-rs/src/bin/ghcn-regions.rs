@@ -72,28 +72,13 @@ fn append(data: &mut Vec<u8>, label: &str, values: &[f64]) -> Result<()> {
 
 // Work only with the masked development projection. No truth or original panels.
 fn pack(inputs: &Path, cache: &Path) -> Result<()> {
-    let era = checked(
-        &cache.join("era.csv"),
-        "ef85a119ddc674d05dee0acb3783670a86cccdaf7780fd581313260e3adfe17a",
-    )?;
-    let mut grid: BTreeMap<String, [Vec<f64>; 2]> = BTreeMap::new();
-    for row in csv::Reader::from_reader(era.as_slice()).records() {
-        let r = row?;
-        let pair = grid.entry(r[0].to_owned()).or_default();
-        ensure!(r[1].parse::<usize>()? == START + pair[0].len());
-        for k in 0..2 {
-            let x = r[k + 2].parse::<f64>()?;
-            ensure!(x.is_finite() && (k == 0 || x >= 0.));
-            pair[k].push(x);
-        }
-    }
+    let grid = ghcn_hourly::weather::Product::Era5.load(inputs)?;
     let sites = ids();
     ensure!(sites.len() == 50 && grid.keys().map(String::as_str).eq(sites.iter().copied()));
     let mut data = Vec::new();
-    for (id, pair) in grid {
-        for (k, values) in pair.iter().enumerate() {
-            append(&mut data, &series_key(&id, k, true), values)?;
-        }
+    for (id, v) in grid {
+        append(&mut data, &series_key(&id, 0, true), &v.temp)?;
+        append(&mut data, &series_key(&id, 1, true), &v.rain)?;
     }
     let mut native = BTreeSet::new();
     let mut short = BTreeSet::new();

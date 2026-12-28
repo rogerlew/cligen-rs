@@ -4,7 +4,6 @@ pub const START: usize = 341888;
 pub const LEN: usize = 26304;
 pub const HYBRID: &str = "hybrid:USW00004136";
 pub const SELECT: &str = "era5:USW00004136";
-const HASH: &str = "11f4415e163aa1421818c82dfd6eb90fd50fa094c9fb3ba9a12098c3d2110cc2";
 pub fn contains(t: usize) -> bool {
     (START..START + LEN).contains(&t)
 }
@@ -32,23 +31,11 @@ pub struct Donor<'a> {
 
 // Remove each donor's own systematic forecast bias before pooling departures.
 fn corrections(inputs: &Path, donors: &[Donor], months: &[usize]) -> Result<Vec<(f64, u8)>> {
-    let bytes = verified(
-        &inputs.join("donors.csv"),
-        "a0c79d890b9bb89f027b60407b67d2ab546632310df369e739e94b366c62ee96",
-    )?;
-    let mut points: BTreeMap<String, Vec<f64>> = BTreeMap::new();
-    for row in csv::Reader::from_reader(bytes.as_slice()).records() {
-        let r = row?;
-        let cells = points.entry(r[0].to_owned()).or_default();
-        let t = r[1].parse::<usize>()?;
-        let v = r[2].parse::<f64>()?;
-        ensure!(contains(t) && t == START + cells.len() && v.is_finite());
-        cells.push(v);
-    }
+    let mut points = ghcn_hourly::weather::Product::Donors.load(inputs)?;
     ensure!(donors.len() == 8 && points.len() == donors.len());
     let mut rows = vec![(0., 0., 0u8); LEN];
     for donor in donors {
-        let grid = points.remove(donor.id).context("missing ERA5 donor")?;
+        let grid = points.remove(donor.id).context("missing ERA5 donor")?.temp;
         ensure!(grid.len() == LEN);
         let mut count = [0usize; 288];
         let mut sum = [0.; 288];
@@ -92,21 +79,15 @@ pub fn forecast(
         .as_ref()
         .map(|other| corrections(inputs, other, months))
         .transpose()?;
-    let bytes = verified(&inputs.join("era5.csv"), HASH)?;
+    let series = ghcn_hourly::weather::Product::Era5.station(inputs, "USW00004136")?;
+    let values = if rain { series.rain } else { series.temp };
     ensure!(a <= START && a + obs.len() >= START + LEN);
     let mut cells = Vec::with_capacity(LEN);
     let mut sums = [0.; 288];
     let mut wet = [0usize; 288];
     let mut n = [0usize; 288];
-    for (i, row) in csv::Reader::from_reader(bytes.as_slice())
-        .records()
-        .enumerate()
-    {
-        let row = row?;
-        let t = row[0].parse::<usize>()?;
-        ensure!(contains(t) && t == START + i);
-        let x = row[1 + usize::from(rain)].parse::<f64>()?;
-        ensure!(x.is_finite() && (!rain || x >= 0.));
+    for (i, x) in values.into_iter().enumerate() {
+        let t = START + i;
         let b = bin(t, x, rain, months);
         let v = obs[t - a];
         if v.is_finite() {

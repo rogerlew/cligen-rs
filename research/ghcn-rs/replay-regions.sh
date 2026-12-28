@@ -18,7 +18,7 @@ export CARGO_TARGET_DIR="$PWD/target/ghcn-rs" POLARS_MAX_THREADS=1
 reg="$CARGO_TARGET_DIR/release/ghcn-regions"
 mkdir -p "$cache"
 mkdir "$trial"
-cargo build --release --locked --manifest-path "$r/Cargo.toml" --bin ghcn-hourly --bin ghcn-regions
+cargo build --release --locked --manifest-path "$r/Cargo.toml" --bin ghcn-hourly --bin ghcn-regions --bin ghcn-weather
 
 query() {
     printf "SET VARIABLE roster='%s'; SET VARIABLE edges='%s'; SET VARIABLE sites='%s'; SET VARIABLE scores='%s';\n" \
@@ -30,8 +30,7 @@ cmp "$trial/preflight.txt" "$a/regional-preflight.txt"
 (cd "$n" && query network -csv) > "$trial/network.csv"
 "$r/region-terrain.sh" "$trial/network.csv" "$raw/ned1/2024/ned1-2024.vrt" "$trial/dem"
 cmp "$trial/dem/edges.csv" "$a/regional-edges.csv"
-"$r/fetch-region.sh"
-(cd "$cache/era" && query era -csv) > "$trial/era.csv"
+PATH="$n/bin:$PATH" "$r/stage-weather.sh" "$fx" era5
 "$CARGO_TARGET_DIR/release/ghcn-hourly" "$h" "$trial/observations.bin" --regional-gauges
 "$reg" pack "$fx/inputs" "$trial"
 "$r/predict-macos.sh" "$reg" "$fx" "$trial/pred" regions
