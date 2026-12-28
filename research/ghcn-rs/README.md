@@ -248,7 +248,7 @@ run the following with an unused run name.
 
 ```sh
 p=docs/work-packages/20261228-ghcnh-imputation
-shasum -a 256 -c "$p/artifacts/regional-implementation.sha256"
+shasum -a 256 -c "$p/artifacts/weather-implementation.sha256"
 research/ghcn-rs/replay-regions.sh regional01
 research/ghcn-rs/time-regions.zsh
 ```
@@ -273,7 +273,7 @@ tracked manifests, hourly scores, event diagnostics and summaries.
 
 ```sh
 set -e
-shasum -a 256 -c "$p/artifacts/storm-implementation.sha256"
+shasum -a 256 -c "$p/artifacts/weather-implementation.sha256"
 trial=$(mktemp -d "$work/storm-run-XXXXXX")
 "$r/replay-storm.sh" "$fx" "$trial/replay"
 RAYON_NUM_THREADS=1 "$r/replay-storm.sh" "$fx" "$trial/single"
@@ -302,7 +302,7 @@ Use the [annual gauge fixture and build environment](#annual-rain-gauges)
 including `fx`, `r`, `p` and `work`. Run at the repository root with
 DuckDB 2.0.1 on PATH. Acquisition uses curl and jq. Four serial
 [PRISM Explorer](https://prism.oregonstate.edu/explorer/bulk.php)
-requests obtain precipitation at 41 CONUS sites. Existing raw CSVs
+requests obtain precipitation at 41 CONUS sites. Existing Parquet sources
 are reused. The stage command checks metadata and normalized dates,
 locations, amounts and digests. It regenerates the frozen bridge under
 the macOS sandbox, then installs or verifies the PRISM fixture.
@@ -310,7 +310,7 @@ A changed normalized series or forecast needs a new experiment identity.
 
 ```sh
 set -e
-shasum -a 256 -c "$p/artifacts/prism-implementation.sha256"
+shasum -a 256 -c "$p/artifacts/weather-implementation.sha256"
 "$r/stage-prism-window.sh" "$fx"
 trial=$(mktemp -d "$work/prism-run-XXXXXX")
 "$r/replay-prism-window.sh" "$fx" "$trial/replay"
@@ -329,3 +329,56 @@ rain="$CARGO_TARGET_DIR/release/ghcn-rain"
 ```
 
 See the [paired results and exposure limitations](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/prism-results.md).
+
+## Local PRISM and ERA5 cache
+
+From the repository root, use the masked fixture and locked release
+environment. These commands work with the current development window.
+
+```sh
+set -e
+r=research/ghcn-rs
+p=docs/work-packages/20261228-ghcnh-imputation
+fx="$PWD/$p/raw/final"
+export PATH="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH"
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs" POLARS_MAX_THREADS=1
+cargo build --release --locked --manifest-path "$r/Cargo.toml"
+"$r/stage-weather.sh" "$fx"
+"$r/verify-weather.sh" "$fx"
+```
+
+On a hit the stager verifies the files offline. On a miss it uses local
+sources first and downloads any missing responses. Supply `era5`,
+`era5-donors` or `prism` after the fixture path to stage only one product.
+For an offline check without any acquisition, use `verify-weather.sh`
+alone. It checks all 99 pairs in Rust, then independently streams all five
+original projections through DuckDB and SHA-256. No weather CSV is saved.
+For a pre-migration fixture, run the stager followed by
+`"$r/verify-weather.sh" "$fx" --retire-fixture-csv` before verifying
+the annual and PRISM stages. Only matching legacy weather tables are
+removed. The station roster and experiment reports remain available.
+
+Each station has a Parquet file and JSON sidecar in
+`$fx/inputs/weather-v1/PRODUCT/`. The sidecar identifies the requested
+coordinates, source, time convention, units, coverage and checksums.
+Any missing part or mismatch stops the run. Rebuild in a fresh fixture
+when inputs change. The cache contains external predictors only.
+
+```sh
+cd "$fx/inputs/weather-v1"
+duckdb -no-agent :memory: "SELECT station,
+  TIMESTAMP '1980-01-01' + utc_hour * INTERVAL 1 HOUR AS start_utc,
+  temperature_2m_c, precipitation_mm
+  FROM read_parquet('era5/USW00004136.parquet') ORDER BY utc_hour LIMIT 5"
+duckdb -no-agent :memory: "SELECT station, prism_date, precipitation_mm
+  FROM read_parquet('prism/USW00004136.parquet') ORDER BY prism_date LIMIT 5"
+```
+
+The original PRISM deliveries are also stored as typed Parquet plus JSON
+under `raw/prism-window`. The older Spokane delivery is in
+`docs/work-packages/20261226-ghcn/raw/prism/r302c899`. In the relevant
+source directory, run the absolute path of `research/ghcn-rs/prism-source.sh`
+with `verify 2019` (or `verify data` for Spokane). Use `export` instead
+of `verify` to stream the original provider format to a legacy consumer.
+
+See [migration evidence and timing](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/weather-cache.md).

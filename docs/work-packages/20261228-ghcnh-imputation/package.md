@@ -28,6 +28,10 @@ rainfall budgets at 41 sites, with the bridge unchanged at nine others.
 Correcting daily totals improved 30-day gaps. Target exposure through
 the grid remains possible.
 
+The [local Parquet cache](artifacts/weather-cache.md) covers ERA5 and
+PRISM for the development window. Every station series has a JSON
+sidecar. Source and prediction parity passed after CSV retirement.
+
 ## Objective
 
 Recover weather during internal outages without modifying measurements.
