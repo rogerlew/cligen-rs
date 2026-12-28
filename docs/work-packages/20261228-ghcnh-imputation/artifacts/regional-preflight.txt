@@ -1,0 +1,5 @@
+clock
+ok
+element|sites|support|original_gaps|masked|visible|no_cases
+precipitation|50|1315200|16206|57553|1241441|0
+temperature|50|1315200|7892|57719|1249589|0

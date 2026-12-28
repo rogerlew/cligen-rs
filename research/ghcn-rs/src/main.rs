@@ -14,6 +14,7 @@ use std::{
 
 mod mask;
 mod publish;
+mod regional;
 mod rng;
 // Keep the original screen source and its cache identity unchanged. The
 // separate pilot exporter needs a clipped view before the full-record filter.
@@ -189,6 +190,9 @@ fn main() -> Result<()> {
     let mut ids: Vec<_> = args.collect();
     if ids == ["--spokane-donors"] {
         return donor::export(&root, &base);
+    }
+    if ids == ["--regional-gauges"] {
+        return regional::export(&root, &base);
     }
     let publish = ids.first().is_some_and(|v| v == "--publish");
     if publish {
