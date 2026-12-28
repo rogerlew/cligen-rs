@@ -470,3 +470,15 @@ predeclared partitions of the daily manifest (20 sites and 769 days,
 or 7 sites and 239 days). Each requires a fresh registration, exact
 coverage of its partition and the original per-site agreement check.
 A partition cannot issue a full-panel result.
+
+## Solar forcing experiment
+
+The [whole-station holdout](../work-packages/20261228-solar-forcing/package.md)
+uses the private Rust research binary ghcn-solar-forcing. Pack creates
+one source Parquet per USCRN station. Separate prediction directories
+contain target station coordinates and ERA5 hourly shortwave, plus
+permitted training stations in Parquet. All axes are ordered UTC
+interval starts. F0–F4 research estimates are hourly means in W/m².
+The standalone application export stores explicitly labeled forcing
+energy in J/m², method and donor counts. An unmeasured station has no
+observed or imputed radiation rows. No change to the climate v2 schema.

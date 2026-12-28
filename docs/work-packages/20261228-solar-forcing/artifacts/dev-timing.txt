@@ -1,0 +1,10 @@
+19 stations 10 workers 0.131713 s
+23 stations 10 workers 0.142784 s
+17 stations 10 workers 0.139000 s
+23 stations 10 workers 0.142076 s
+24 stations 10 workers 0.147044 s
+19 stations 1 workers 0.226358 s
+23 stations 1 workers 0.247217 s
+17 stations 1 workers 0.214040 s
+23 stations 1 workers 0.243203 s
+24 stations 1 workers 0.250674 s

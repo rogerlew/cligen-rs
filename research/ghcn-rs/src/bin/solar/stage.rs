@@ -91,14 +91,17 @@ fn standard_offset(raw: &Path, id: &str, name: &str, window: Window) -> Result<O
             line.rsplit(',').next().context("offset field")?.parse()?,
         ));
     }
-    let f = fs::File::open(raw.join(format!("noaa/CRNH0203-2015-{name}.txt")))?;
+    source_offset(raw, id, name, 2015)
+}
+fn source_offset(raw: &Path, id: &str, name: &str, year: i32) -> Result<Option<i32>> {
+    let f = fs::File::open(raw.join(format!("noaa/CRNH0203-{year}-{name}.txt")))?;
     let line = BufReader::new(f)
         .lines()
         .next()
         .context("empty NOAA year")??;
     ensure!(line.get(0..5) == Some(&id[6..]));
     let end = NaiveDateTime::parse_from_str(line.get(6..19).context("first UTC")?, "%Y%m%d %H%M")?;
-    if end > at(2015) + Duration::hours(9) {
+    if end > at(year) + Duration::hours(9) {
         return Ok(None);
     }
     let local =
@@ -116,27 +119,7 @@ pub(super) fn stage(raw: &Path, dev: &Path, window: Window) -> Result<()> {
     }
     let sites = window.sites();
     let size = sites.lines().count();
-    let strips = match window {
-        Window::Validation => [
-            ("year_2015", 8760),
-            ("year_2016", 8784),
-            ("year_2017", 8760),
-            ("year_2018", 8760),
-        ],
-        Window::Development => [
-            ("year_2019", 8760),
-            ("year_2020", 8784),
-            ("year_2021", 8760),
-            ("chunk_904", 504),
-        ],
-    }
-    .map(|(name, n)| -> Result<_> {
-        let bytes = fs::read(raw.join(format!("era/{name}.bin")))?;
-        ensure!(bytes.len() == size * n * 4);
-        Ok((bytes, n))
-    })
-    .into_iter()
-    .collect::<Result<Vec<_>>>()?;
+    let strips = read_strips(raw, size, window)?;
     let points = fs::read_to_string(raw.join("era/points"))?;
     ensure!(points.lines().count() == size);
     let rows: Vec<_> = sites.lines().zip(points.lines()).enumerate().collect();
@@ -178,17 +161,7 @@ pub(super) fn stage(raw: &Path, dev: &Path, window: Window) -> Result<()> {
                 .zip(&mask)
                 .map(|(&v, &m)| if m == 0 { v } else { None })
                 .collect::<Vec<_>>();
-            let mut era = Vec::with_capacity(N);
-            for (k, (bytes, n)) in strips.iter().enumerate() {
-                let range = strip_hours(k, *n, window);
-                for i in range {
-                    let b = 4 * (j * n + i);
-                    let x = f32::from_le_bytes(bytes[b..b + 4].try_into()?) as f64;
-                    ensure!(x.is_finite() && (0.0..=1600.0).contains(&x), "{id} era {x}");
-                    era.push(x);
-                }
-            }
-            ensure!(era.len() == N);
+            let era=grid_series(&strips,j,window,id)?;
             let valid = truth.iter().flatten().count();
             let hidden = valid - visible.iter().flatten().count();
             let blocked = mask.iter().filter(|&&m| m > 0).count();
@@ -295,4 +268,101 @@ mod tests {
         }
         assert_eq!(i, N as i64);
     }
+}
+
+fn read_strips(raw: &Path, size: usize, window: Window) -> Result<Vec<(Vec<u8>, usize)>> {
+    let strips = match window {
+        Window::Validation => [
+            ("year_2015", 8760),
+            ("year_2016", 8784),
+            ("year_2017", 8760),
+            ("year_2018", 8760),
+        ],
+        Window::Development => [
+            ("year_2019", 8760),
+            ("year_2020", 8784),
+            ("year_2021", 8760),
+            ("chunk_904", 504),
+        ],
+    }
+    .map(|(name, n)| -> Result<_> {
+        let bytes = fs::read(raw.join(format!("era/{name}.bin")))?;
+        ensure!(bytes.len() == size * n * 4);
+        Ok((bytes, n))
+    })
+    .into_iter()
+    .collect::<Result<Vec<_>>>()?;
+    Ok(strips)
+}
+fn grid_series(
+    strips: &[(Vec<u8>, usize)],
+    j: usize,
+    window: Window,
+    id: &str,
+) -> Result<Vec<f64>> {
+    let mut era = Vec::with_capacity(N);
+    for (k, (bytes, n)) in strips.iter().enumerate() {
+        let range = strip_hours(k, *n, window);
+        for i in range {
+            let b = 4 * (j * n + i);
+            let x = f32::from_le_bytes(bytes[b..b + 4].try_into()?) as f64;
+            ensure!(x.is_finite() && (0.0..=1600.0).contains(&x), "{id} era {x}");
+            era.push(x);
+        }
+    }
+    ensure!(era.len() == N);
+    Ok(era)
+}
+
+pub(super) fn pack_forcing(raw: &Path) -> Result<()> {
+    let window = Window::Development;
+    let stations = include_str!("../../../solar-forcing/stations");
+    let points = fs::read_to_string(raw.join("era/points"))?;
+    ensure!(stations.lines().count() == 142 && points.lines().count() == 142);
+    let strips = read_strips(raw, 142, window)?;
+    let output = raw.join("source");
+    fs::create_dir(&output)?;
+    let jobs: Vec<_> = stations.lines().zip(points.lines()).enumerate().collect();
+    let rows = jobs
+        .par_iter()
+        .map(|&(j, (line, point))| -> Result<_> {
+            let f: Vec<_> = line.split_whitespace().collect();
+            ensure!(f.len() == 4 && point == format!("{} {} {}", f[0], f[2], f[3]));
+            let (id, name) = (f[0], f[1]);
+            let offset = source_offset(raw, id, name, 2019)?.context("late start")?;
+            let truth = observations(
+                raw,
+                id,
+                name,
+                f[2].parse()?,
+                f[3].parse()?,
+                offset.into(),
+                window,
+            )?;
+            let era = grid_series(&strips, j, window, id)?;
+            let accepted = truth.iter().flatten().count();
+            let status = if accepted == 0 {
+                "unmeasured"
+            } else if truth[0].is_none() || truth[N - 1].is_none() {
+                "endpoints"
+            } else if accepted * 100 < N * 85 {
+                "coverage"
+            } else {
+                "included"
+            };
+            let row = format!("{id},{},{},{offset},{accepted},{status}", f[2], f[3]);
+            write(
+                &output,
+                id,
+                "reference",
+                df!("hour"=>window.axis(),"truth"=>truth,"era"=>era)?,
+            )?;
+            Ok(row)
+        })
+        .collect::<Result<Vec<_>>>()?;
+    println!(
+        "station,lat,lon,offset_hours,accepted,status\n{}",
+        rows.join("\n")
+    );
+    Ok(())
 }

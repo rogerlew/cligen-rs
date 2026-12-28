@@ -55,6 +55,7 @@ fn write(dir: &Path, id: &str, kind: &str, mut df: DataFrame) -> Result<()> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
+        Some("pack-forcing") if args.len() == 3 => stage::pack_forcing(Path::new(&args[2])),
         Some("stage") if args.len() == 4 => stage::stage(
             Path::new(&args[2]),
             Path::new(&args[3]),
@@ -72,7 +73,7 @@ fn main() -> Result<()> {
             Window::Development,
         ),
         _ => bail!(
-            "expected stage RAW NATIONAL_DEV, stage-validation RAW MASK_ROOT, or predict INPUTS OUT all|validation"
+            "expected pack-forcing RAW, stage RAW NATIONAL_DEV, stage-validation RAW MASK_ROOT, or predict INPUTS OUT all|validation"
         ),
     }
 }
