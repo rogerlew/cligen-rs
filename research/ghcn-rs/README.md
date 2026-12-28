@@ -11,6 +11,9 @@ records development progress and remaining stages. External comparisons require 
 [fresh-agent protocol](../../docs/work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
 The commands below run only the existing archive workflow.
 
+For W0–W3 see the [wind replay](../../docs/work-packages/20261228-wind/package.md#implementation-and-replay)
+and [development results](../../docs/work-packages/20261228-wind/results.md).
+
 ## Edit and run
 
 From the repository root, with the [pinned NOAA cache](../ghcn/README.md#historical-download-and-pilot-tooling)

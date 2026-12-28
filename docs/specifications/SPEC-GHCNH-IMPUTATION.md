@@ -498,3 +498,21 @@ The count refers to distinct contributing historical stations. The
 JSON sidecar binds target, donor and output identities. This is a
 retrospective research interface within 1980–2025, validated only
 over the three-year test window.
+
+## Wind development scope
+
+[W0–W3](../work-packages/20261228-wind/package.md) add a separate visible-only
+research experiment. `ghcn-wind pack WORK` reads the sorted development
+location table, DEM ray samples and little-endian hourly OM extracts.
+It writes station/hour ERA5 east and north components (m/s) as Parquet
+with a JSON receipt and a station terrain table. `ghcn-wind predict
+INPUTS DEST SCOPE` runs under the existing macOS sandbox per gap,
+station or HUC2 fold. Inputs are the common external fields, ordered
+station roles with inclusive support bounds and visible training triples
+(station, UTC hour, speed and meteorological bearing). Missing keys are
+unavailable. Calm bearing is internally ignored. No target reports enter
+spatial inputs. DEST contains one Parquet per target with contiguous
+supported hours, scalar speed, nullable from-bearing, resultant magnitude
+and donor diagnostics. These are counterfactual development predictions.
+Only the scorer intersects them with eligible holdout keys. They never
+replace observations or feed the daily writer.

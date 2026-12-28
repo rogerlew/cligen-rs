@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261228-wind](20261228-wind/results.md) | EXECUTED-HOLD-SPATIAL — W2 led W0–W3 over outages, sites and drainage regions at 169 stations. Regional vector RMSE improved 0.967%, below 1%. |
 | [20261228-wind-architecture](20261228-wind-architecture/package.md) | EXECUTED-COMPLETE — Literature review and input inventory for hourly wind and hillslope forcing. Proposed tests cover gaps, entire stations and basins. |
 | [20261228-solar-forcing](20261228-solar-forcing/results.md) | EXECUTED-COMPLETE — Whole-station solar holdouts at 124 sites. F4 transferred earlier calibration to 18 separate confirmation stations and produced 34 unmeasured-site examples. |
 | [20261228-solar-comparison](20261228-solar-comparison/results.md) | EXECUTED-HOLD-FULL-COVERAGE — MICE scored on seven sites and 239 days. Full-panel visible agreement failed. PHIGI preflight failed. |
