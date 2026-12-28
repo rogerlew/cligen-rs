@@ -163,7 +163,7 @@ pub fn run(fx: &Path, pred: &Path, selection: &str, window: bool) -> Result<()> 
             );
             let k = field(&key[12..])?;
             let width = if spatial { 29 } else { 28 };
-            if window && selection != era::SELECT {
+            if window && !matches!(selection, era::SELECT | era::HYBRID | era::GAUGES) {
                 ensure!(bytes.len().is_multiple_of(width));
                 let clipped: Vec<_> = bytes
                     .chunks_exact(width)
@@ -207,7 +207,8 @@ pub fn run(fx: &Path, pred: &Path, selection: &str, window: bool) -> Result<()> 
     for (k, variable) in pooled.iter().enumerate() {
         for (i, series) in variable.iter().enumerate() {
             let method = match (k, i) {
-                (_, 0) if selection == era::SELECT || selection == era::HYBRID => "era5",
+                (_, 0) if matches!(selection, era::SELECT | era::HYBRID | era::GAUGES) => "era5",
+                (_, 1) if selection == era::GAUGES => "gauges",
                 (_, 1) if selection == era::HYBRID => "era5_neighbors",
                 (_, 1) if selection == era::SELECT => "era5_corrected",
                 (0, 0) => "linear",

@@ -15,7 +15,26 @@ use std::{
 mod mask;
 mod publish;
 mod rng;
-mod screen;
+// Keep the original screen source and its cache identity unchanged. The
+// separate pilot exporter needs a clipped view before the full-record filter.
+mod screen {
+    pub(super) fn pilot_rain(station: Station, start: usize, end: usize) -> Vec<f64> {
+        (start..end)
+            .map(|i| {
+                station
+                    .ending
+                    .values
+                    .get(i)
+                    .copied()
+                    .filter(|x| x.is_finite())
+                    .or_else(|| station.vars[1].values.get(i).copied())
+                    .unwrap_or(f64::NAN)
+            })
+            .collect()
+    }
+    include!("screen.rs");
+}
+mod donor;
 use screen::Station;
 
 const MANIFEST: &str = "272ed20f3dc151f8e11b4abc9ebb7b0f02082fa1472852355bd08678758b4588";
@@ -168,6 +187,9 @@ fn main() -> Result<()> {
     let root = PathBuf::from(args.next().context("missing hourly root")?);
     let base = PathBuf::from(args.next().context("missing output directory")?);
     let mut ids: Vec<_> = args.collect();
+    if ids == ["--spokane-donors"] {
+        return donor::export(&root, &base);
+    }
     let publish = ids.first().is_some_and(|v| v == "--publish");
     if publish {
         ids.remove(0);

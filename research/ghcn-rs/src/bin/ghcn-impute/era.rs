@@ -157,3 +157,65 @@ fn local_years() {
             && !contains(START + LEN)
     );
 }
+
+pub const GAUGES: &str = "gauges:USW00004136";
+pub fn gauges(inputs: &Path, a: usize, x: &[f64], months: &[usize]) -> Result<Vec<u8>> {
+    const STRIDE: usize = 11 + 8 * LEN;
+    let data = verified(
+        &inputs.join("gauges.bin"),
+        "4a9abfaacc0370dbf8717945574053b6488774902c61b6ed837effaf7b0a96be",
+    )?;
+    ensure!(data.len() == 5 * STRIDE);
+    let graph = verified(&inputs.join("graph.csv"), GRAPH)?;
+    let mut weight = BTreeMap::new();
+    for row in csv::ReaderBuilder::new()
+        .has_headers(false)
+        .from_reader(graph.as_slice())
+        .records()
+    {
+        let r = row?;
+        if &r[0] != "USW00004136.temperature" {
+            continue;
+        }
+        let d = r[2].parse::<f64>()?;
+        if d > 1000. && d <= 150000. {
+            weight.insert(r[1][..11].to_owned(), 1. / d.powi(2));
+        }
+    }
+    let mut donors = Vec::new();
+    for record in data.chunks_exact(STRIDE) {
+        let id = std::str::from_utf8(&record[..11])?;
+        let w = weight.remove(id).context("unapproved or duplicate donor")?;
+        donors.push((w, &record[11..]));
+    }
+    let control = forecast(inputs, a, x, true, months, None)?;
+    let mut out = Vec::new();
+    for row in control.chunks_exact(28) {
+        let offset = (int(row) - START) * 8;
+        let raw = number(&row[4..]);
+        let (mut sum, mut rain, mut wet, mut count) = (0., 0., 0., 0u8);
+        for &(w, series) in &donors {
+            let value = number(&series[offset..]);
+            if value.is_nan() {
+                continue;
+            }
+            ensure!(value.is_finite() && value >= 0.);
+            count += 1;
+            sum += w;
+            rain += w * value;
+            if value > 0. {
+                wet += w;
+            }
+        }
+        let (y, p) = if count > 0 {
+            (rain / sum, wet / sum)
+        } else {
+            (raw, f64::from(raw > 0.))
+        };
+        out.extend(&row[..12]);
+        out.extend(y.to_le_bytes());
+        out.extend(p.to_le_bytes());
+        out.push(count);
+    }
+    Ok(out)
+}

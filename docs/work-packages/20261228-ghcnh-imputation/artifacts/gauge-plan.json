@@ -1,0 +1,7 @@
+{
+  "scope":"gauges:USW00004136",
+  "hypothesis":"During the local 2019 to 2021 pilot, can shorter donor histories recover wet hours missed by the full-record donor screen?",
+  "selection":"Among eight nearest development temperature donors use only those within 150 km whose screened precipitation covers at least 95% of the pilot before synthetic masking. Exclude all station-wide synthetic outages.",
+  "model":"Same-hour inverse squared distance on available accepted observations. Mean amount and fraction wet. If no donor, use raw ERA5. Threshold at 0.5.",
+  "comparison":"Unmodified ERA5 and full-record neighbors on identical masked Spokane rain hours. Report MAE, RMSE, volume bias, false wet and missed wet hours. No change to target eligibility."
+}

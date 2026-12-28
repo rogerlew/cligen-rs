@@ -206,7 +206,9 @@ pub fn run(inputs: &Path, out: &Path, selection: &str) -> Result<()> {
                 .flatten()
                 .map(|(id, w)| (&channels[id], *w))
                 .collect();
-            let bytes = if selection == era::SELECT || selection == era::HYBRID {
+            let bytes = if selection == era::GAUGES {
+                era::gauges(inputs, channels[key].a, &channels[key].x, &months)?
+            } else if selection == era::SELECT || selection == era::HYBRID {
                 era::forecast(
                     inputs,
                     channels[key].a,

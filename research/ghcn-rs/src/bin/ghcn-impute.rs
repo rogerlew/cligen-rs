@@ -125,6 +125,7 @@ fn spatial(selection: &str) -> bool {
     selection.starts_with("neighbors:")
         || selection.starts_with("taper:")
         || selection == era::HYBRID
+        || selection == era::GAUGES
 }
 fn keys(roster: &BTreeMap<String, (bool, String)>, selection: &str) -> Result<Vec<String>> {
     ensure!(
@@ -134,6 +135,9 @@ fn keys(roster: &BTreeMap<String, (bool, String)>, selection: &str) -> Result<Ve
     let requested = scope(selection);
     let mut list = Vec::new();
     for (key, (subset, _)) in roster {
+        if selection == era::GAUGES && !key.ends_with(".precipitation") {
+            continue;
+        }
         if selection == era::HYBRID && !key.ends_with(".temperature") {
             continue;
         }
@@ -170,7 +174,7 @@ fn main() -> Result<()> {
             Path::new(fixture),
             Path::new(pred),
             selection,
-            *selection == era::SELECT || *selection == era::HYBRID,
+            *selection == era::SELECT || *selection == era::HYBRID || *selection == era::GAUGES,
         )?,
         ["score-window", fixture, pred, selection] => {
             ensure!(scope(selection) == PILOTS[0]);
@@ -224,4 +228,8 @@ fn hybrid_requests_temperature_only() {
         ["USW00004136.temperature"]
     );
     assert_eq!(keys(&roster, era::SELECT).unwrap().len(), 2);
+    assert_eq!(
+        keys(&roster, era::GAUGES).unwrap(),
+        ["USW00004136.precipitation"]
+    );
 }
