@@ -147,3 +147,29 @@ key is an 11-character station ID, a dot and the element name.
 A changed graph, mask, roster or support requires a distinct reviewed
 fixture and digest set. A changed model requires new predictions. Never
 replace the national archive or edit the held-out values to fit a run.
+
+### Annual precipitation experiment
+
+`ghcn-hourly HOURLY OUTPUT --annual-donors ACCEPTED_CSV` exports the
+approved development-only gauge years. Each file is a sequence of
+little-endian i32 years followed by one f64 per UTC hour of that year.
+Nonfinite entries are unavailable. The manifest pins every gauge.
+The [staging script](../../research/ghcn-rs/stage-annual.sh) adds
+the distance graph and normalized ERA5 under `inputs/annual`.
+
+`ghcn-rain predict INPUTS NEW_DIRECTORY SCOPE` requires the isolated
+launcher. Select a precipitation station ID or `all` for full support.
+Use `fifty` for the paired 50-site interval [341888, 368192), or `prior`
+for the same keys with all target fits restricted to hours below 341880.
+All offsets count from 1980-01-01 00:00 UTC. Each missing hour inside
+support has one little-endian u32 offset followed by method triples
+of expected mm (f64), wet probability (f64) and gauge count (u8).
+The order is full, annual, calibrated, scaled. The two 50-site modes
+append ERA5 and annual with ERA5 fallback. The count is zero for ERA5.
+`frozen.csv` records station IDs and prediction digests.
+
+`ghcn-rain score FIXTURE DIRECTORY SCOPE` checks scope, prediction
+digests, ordering and coverage, then emits station and pooled CSV
+records for hidden accepted values. [Evaluation details](../work-packages/20261228-ghcnh-imputation/artifacts/window-results.md)
+define training periods and metrics. These sparse files are internal
+development artifacts. They cannot serve as CLIGEN forcing.

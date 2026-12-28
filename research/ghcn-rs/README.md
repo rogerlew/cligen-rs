@@ -205,3 +205,35 @@ verification run. Inspect partial `.building` directories after interruption
 and use a fresh name. Preserve the national inputs, original mask directories
 and the fixture. Scratch predictions can be discarded after comparison.
 See [measured results and limitations](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/development.md).
+
+## Annual rain gauges
+
+Start with the [masked development fixture](#masked-prediction-and-scoring)
+and its build environment, including `fx`, `work`, `r`, the locked release
+binaries and DuckDB 2.0.1 on PATH. This extension requires the national
+NOAA cache, station catalog, panel summaries and development masks. It
+does not require the Spokane feature export. Run from the repository root
+on macOS. The staging command fetches uncached ERA5 requests, verifies
+normalized inputs, and either installs or byte-compares `inputs/annual`.
+Reuse that directory for model edits.
+
+```sh
+set -e
+"$r/stage-annual.sh" "$fx"
+trial=$(mktemp -d "$work/annual-run-XXXXXX")
+"$r/replay-annual.sh" "$fx" "$trial/replay"
+```
+
+For a fast single-site experiment or a changed model, choose a fresh
+output directory and run prediction and scoring separately. Replace
+`USW00004136` with `all`, `fifty` or `prior` for a full experiment.
+
+```sh
+rain="$CARGO_TARGET_DIR/release/ghcn-rain"
+scope=USW00004136
+"$r/predict-macos.sh" "$rain" "$fx" "$trial/$scope" "$scope"
+"$rain" score "$fx" "$trial/$scope" "$scope" > "$trial/$scope.csv"
+```
+
+See the [annual gauge results](../../docs/work-packages/20261228-ghcnh-imputation/artifacts/window-results.md)
+for cohort definitions, timing trials, source attribution and limitations.

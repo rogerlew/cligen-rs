@@ -7,6 +7,10 @@ and gauge experiments. [Replay](../../../research/ghcn-rs/README.md#masked-predi
 the nine reports using the cached fixture. The [earlier package](../20261226-ghcn/package.md#national-processing)
 owns the measured archive, pilot results and screening times.
 
+The [annual rain gauge experiment](artifacts/window-results.md) extends
+the development network across all 202 precipitation targets. It records
+the 50-site ERA5 sensitivity, performance and independent review.
+
 ## Objective
 
 Recover weather during internal outages without modifying measurements.
