@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261228-air-taper](20261228-air-taper/results.md) | EXECUTED-COMPLETE — The guarded taper preserved daily extrema. Its switch gain was uncertain and adjoining error rose slightly. Neither taper met the adoption criteria. |
 | [20261228-prism-outages](20261228-prism-outages/results.md) | EXECUTED-COMPLETE — Partial PRISM improved overall hourly and daily estimates. Switching air models increased hourly change error by 0.256 °C. The RH switch result remains unresolved. |
 | [20261228-h13](20261228-h13/results.md) | EXECUTED-COMPLETE — Blending near observed moisture beat H12 on outage RH at all 18 first-time sites and improved transition accuracy. Hourly RH versus H11 remains unresolved. |
 | [20261228-h12](20261228-h12/results.md) | EXECUTED-COMPLETE — Using H9 on short bracketed gaps beat H10 at 47 of 48 fresh sites without PRISM. H11 retained lower hourly RH error. H12 improved daily means and dew point. |

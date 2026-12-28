@@ -26,7 +26,7 @@ the [fresh-agent protocol](work-packages/20261228-ghcnh-imputation/benchmark-dis
 Interpret the [timed 41-site hourly benchmark](work-packages/20261228-ghcnh-imputation/artifacts/hourly-comparison.md) separately from daily delivery.
 Use the [chained imputation results](work-packages/20261228-ghcnh-imputation/artifacts/epistat-results.md) to check wet recall and volume bias in long gaps.
 Retain T14 with T13 fallback as the selected candidate. The [64-station validation](work-packages/20261228-temperature-validation/results.md) found mixed hourly evidence for T14. Address midnight continuity on development data. Disclose possible reuse of station observations in PRISM and ERA5 when reporting retrospective accuracy.
-Evaluate a covered-side T13/T14 taper on separate dates after the [partial PRISM outage trial](work-packages/20261228-prism-outages/results.md). Check switch errors and preserve the daily extrema gains. Keep H11 as a moisture continuity control.
+Keep partial PRISM switching experimental after the [six-hour taper trial](work-packages/20261228-air-taper/results.md). Any replacement must jointly check changes at the switch, adjoining hours and daily extrema on separate dates.
 Freeze independent evaluation before national confirmation. Reserve
 1996–2025 for future normals and station parameter generation.
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).

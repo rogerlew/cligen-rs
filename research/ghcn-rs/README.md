@@ -881,3 +881,66 @@ diag="$PWD/$r/disagreement.sql"
 (cd "$w/diagnostic" && cat "$w/results/blind.sql" "$diag" | duckdb -no-agent -batch -bail :memory:)
 cmp "$w/diagnostic/disagreement.csv" "$a/disagreement.csv"
 ```
+
+## Six-hour temperature taper validation
+
+Use the [H10 environment](#h10-validation), the national station masks,
+2024 terrain and the taper weather cache. The [plan](../../docs/work-packages/20261228-air-taper/package.md)
+and [report](../../docs/work-packages/20261228-air-taper/results.md)
+describe a scored experiment. Run from the repository root on macOS.
+
+```sh
+set -eu
+r=research/ghcn-rs/air-taper
+p=docs/work-packages/20261228-air-taper
+s="$PWD/$p/raw"
+a="$PWD/$p/artifacts"
+n="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national"
+export CARGO_TARGET_DIR="$PWD/target/ghcn-rs"
+export PATH="$n/bin:$PATH"
+shasum -a256 -c "$a/implementation.sha256"
+w=$(mktemp -d "$s/replay-XXXXXX")
+q="$w/protocol"
+"$r/bind.sh" "$q"
+(cd "$q" && shasum -a256 -c "$a/protocol.sha256")
+"$q/stage.sh" "$w/stage" "$s"
+"$q/build.sh" "$w/build"
+sed 's/^for job in 10-1 10-2 10-3 1-1;do$/for job in 10-1;do/' "$q/predict.zsh" > "$w/quick.zsh"
+zsh "$w/quick.zsh" "$w/build" "$w/stage" "$w/run"
+"$q/score.sh" "$w/stage" "$w/run" "$w/mock" synthetic
+"$q/score.sh" "$w/stage" "$w/run" "$w/results" locked
+for f in routes taper answers scores summary primary
+do
+    cmp "$w/results/$f.csv" "$a/$f.csv"
+done
+```
+
+The fast replay runs all five forecasts once at ten workers. To repeat
+the timing series and single-worker parity checks, use the original
+`"$q/predict.zsh"` in place of `zsh "$w/quick.zsh"`. Both paths verify
+the same forecast hashes. The air decoder checks the sparse Rust
+temperature outputs before the humidity resolver. The scoring run
+checks the resolved daily extrema independently.
+
+For a fresh cache follow the [partial outage procedure](#partial-prism-outage-validation)
+using this package's generated select.sh and stage.sh with 1995–1998
+annual strips. Include 8,784 hours in 1996. Upstream product changes
+may require the original local cache for exact replay.
+
+For the descriptive post-score table, use the same verified replay
+directory. This step also verifies the answer digest and station rows.
+
+```sh
+diag="$PWD/$r/diagnostic.sql"
+mkdir "$w/diagnostic"
+(
+  cd "$w/diagnostic"
+  ../results/air_keys "$w/run/10-1" "$a/sites.csv" > air.ndjson
+  cat ../results/blind.sql ../results/project.sql "$q/score.sql" "$diag" | duckdb -no-agent -batch -bail -csv :memory:
+  rm air.ndjson
+  for f in routes taper answers scores summary primary guard
+  do
+      cmp "$f.csv" "$a/$f.csv"
+  done
+)
+```

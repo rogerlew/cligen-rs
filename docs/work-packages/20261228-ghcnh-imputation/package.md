@@ -27,6 +27,9 @@ The [partial PRISM outage trial](../20261228-prism-outages/results.md)
 found better daily extrema with intermittent coverage, but switching
 between T13 and T14 raised air change MAE by 0.256 °C. Test a gradual
 transition before adopting partial coverage.
+The [six-hour air taper trial](../20261228-air-taper/results.md)
+found an uncertain switch gain with a small adjoining penalty when
+extrema were protected. Neither taper met all adoption criteria.
 
 The separate [64-station validation](../20261228-temperature-validation/results.md)
 evaluated T14 with T13 fallback. Preserve that split outside development.
