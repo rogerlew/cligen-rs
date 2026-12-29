@@ -47,6 +47,9 @@ run `bash research/ghcn-rs/intensity/rate/replay.sh` with the same cache.
 For the [completed 2018 R2 stability check](../../docs/work-packages/20261229-rate-validation/results.md#data-and-replay),
 run `bash research/ghcn-rs/intensity/validation/replay.sh` with the continuity cache. The script fetches missing 2018 NOAA inputs.
 
+For [station dates and year counts](../../docs/work-packages/20261229-station-records/package.md),
+run `bash research/ghcn-rs/station-records/replay.sh` with the national metadata and I0 timezone dependencies.
+
 ## Edit and run
 
 From the repository root, with the [pinned NOAA cache](../ghcn/README.md#historical-download-and-pilot-tooling)
