@@ -46,6 +46,7 @@ pub(super) struct Experiment {
     // Only P3–P5 need fitted pairs. P6 and P7 reuse Profile directly.
     pairs: Option<Vec<Vec<Pair>>>,
     taper_raw: bool,
+    validation: bool,
     prism: Option<Vec<prism::Prism>>,
     cells: Vec<String>,
     rain: BTreeMap<String, Vec<f64>>,
@@ -145,10 +146,11 @@ impl Experiment {
             elevations.push(z);
         }
         let keys = cells.iter().cloned().collect::<BTreeSet<_>>();
-        ensure!(keys.len() == 404);
+        let validation = suite == Suite::Validation;
+        ensure!(keys.len() == if validation { 479 } else { 404 });
         let rain = keys
             .par_iter()
-            .map(|k| Ok((k.clone(), rain_grid::load(k)?)))
+            .map(|k| Ok((k.clone(), rain_grid::load(k, validation)?)))
             .collect::<Result<BTreeMap<_, _>>>()?;
         let pairs = (suite == Suite::Experiments).then(|| {
             panel
@@ -163,15 +165,16 @@ impl Experiment {
                 })
                 .collect()
         });
-        let prism = (suite == Suite::Prism)
-            .then(|| prism::Prism::load(panel, &cells, &rain))
+        let prism = (suite == Suite::Prism || validation)
+            .then(|| prism::Prism::load(panel, &cells, &rain, validation))
             .transpose()?;
         Ok(Self {
             pairs,
             cells,
             rain,
             prism,
-            taper_raw: matches!(suite, Suite::P7 | Suite::Prism),
+            validation,
+            taper_raw: matches!(suite, Suite::P7 | Suite::Prism | Suite::Validation),
         })
     }
 
@@ -182,7 +185,7 @@ impl Experiment {
         start: usize,
         profiles: &[Profile],
         total: Option<f64>,
-    ) -> Vec<Vec<f64>> {
+    ) -> (Vec<Vec<f64>>, bool) {
         let site = &panel.sites[sid];
         let rain = &self.rain[&self.cells[sid]];
         let n = if self.pairs.is_some() { 3 } else { 1 };
@@ -220,7 +223,7 @@ impl Experiment {
             if site.offset == -8 {
                 return grid[sid].paths(
                     rain,
-                    &panel.months,
+                    (!self.validation).then_some(&panel.months),
                     start,
                     (&days[0], &shapes),
                     total,
@@ -231,27 +234,33 @@ impl Experiment {
             if let Some(budget) = total {
                 normalize(&mut days[0], budget);
             }
-            return vec![prism::distribute(&days[0], &shapes); 3];
+            return (
+                vec![prism::distribute(&days[0], &shapes); if self.validation { 2 } else { 3 }],
+                true,
+            );
         }
-        days.into_iter()
-            .enumerate()
-            .map(|(k, mut amounts)| {
-                if let Some(budget) = total {
-                    normalize(&mut amounts, budget)
-                }
-                let mut out = Vec::with_capacity(profiles.len() * DAY);
-                for (i, &mm) in amounts.iter().enumerate() {
-                    // The final candidate in each suite uses grid timing.
-                    let weights = if k + 1 == n {
-                        shapes[i]
-                    } else {
-                        profiles[i].weights
-                    };
-                    out.extend(weights.map(|x| x * mm));
-                }
-                out
-            })
-            .collect()
+        (
+            days.into_iter()
+                .enumerate()
+                .map(|(k, mut amounts)| {
+                    if let Some(budget) = total {
+                        normalize(&mut amounts, budget)
+                    }
+                    let mut out = Vec::with_capacity(profiles.len() * DAY);
+                    for (i, &mm) in amounts.iter().enumerate() {
+                        // The final candidate in each suite uses grid timing.
+                        let weights = if k + 1 == n {
+                            shapes[i]
+                        } else {
+                            profiles[i].weights
+                        };
+                        out.extend(weights.map(|x| x * mm));
+                    }
+                    out
+                })
+                .collect(),
+            false,
+        )
     }
 }
 

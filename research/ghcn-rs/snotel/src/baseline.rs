@@ -74,13 +74,13 @@ fn series(df: DataFrame, sites: &mut [Site], hourly: bool) -> Result<()> {
     Ok(())
 }
 
-fn sites(months: &[usize]) -> Result<Vec<Site>> {
+fn sites(months: &[usize], validation: bool) -> Result<Vec<Site>> {
     let df = frame("sites.parquet")?;
     let mut sites = vec![];
     for i in 0..df.height() {
         let coord = |name: &str| df.column(name)?.f64()?.get(i).context("coordinate");
         let span = index(&df, "lo", i)?..index(&df, "stop", i)?;
-        ensure!(index(&df, "sid", i)? == i && span.end <= END && !span.is_empty());
+        ensure!(index(&df, "sid", i)? == i && span.end <= months.len() * DAY && !span.is_empty());
         sites.push(Site {
             lat: coord("lat")?,
             lon: coord("lon")?,
@@ -93,6 +93,9 @@ fn sites(months: &[usize]) -> Result<Vec<Site>> {
     }
     series(frame("days.parquet")?, &mut sites, false)?;
     series(frame("hours.parquet")?, &mut sites, true)?;
+    if validation {
+        return Ok(sites);
+    }
     for site in &mut sites {
         let mut n = [0; 12];
         for (i, &x) in site.daily.iter().enumerate().filter(|(_, x)| x.is_finite()) {
@@ -108,11 +111,11 @@ fn sites(months: &[usize]) -> Result<Vec<Site>> {
     Ok(sites)
 }
 
-fn peers(sites: &[Site], i: usize) -> Vec<(usize, f64)> {
+fn peers(sites: &[Site], i: usize, reserved: &[bool]) -> Vec<(usize, f64)> {
     let a = &sites[i];
     let mut near = Vec::new();
     for (j, b) in sites.iter().enumerate() {
-        if a.offset != b.offset || i == j {
+        if reserved[j] || a.offset != b.offset || i == j {
             continue;
         }
         let h = ((a.lat - b.lat).to_radians() / 2.).sin().powi(2)
@@ -219,6 +222,7 @@ struct Output {
     timed: Vec<i32>,
     bounded: Vec<bool>,
     flat: Vec<bool>,
+    fallback: Vec<bool>,
     gauge: [Vec<Option<f64>>; 3],
     rain: [Vec<f64>; 3],
 }
@@ -336,7 +340,7 @@ impl Panel {
         };
         let total = budget(left, right);
         let flat = total.is_some_and(|x| x > 0.) && peer.iter().sum::<f64>() == 0.;
-        let paths = if let Some(exp) = extra {
+        let (paths, fallback) = if let Some(exp) = extra {
             exp.predict(self, sid, a, &profiles, total)
         } else {
             let mut uniform = peer.clone();
@@ -361,7 +365,7 @@ impl Panel {
                 }
                 paths.push(rain);
             }
-            paths
+            (paths, false)
         };
         for (model, rain) in paths.into_iter().enumerate() {
             if (extra.is_some() || model != 1)
@@ -384,13 +388,14 @@ impl Panel {
             out.timed.push(p.timed);
             out.bounded.push(total.is_some());
             out.flat.push(flat);
+            out.fallback.push(fallback);
         }
         Ok(())
     }
 }
-fn calendar() -> (Vec<usize>, Vec<bool>) {
+fn calendar(end: usize) -> (Vec<usize>, Vec<bool>) {
     let start = NaiveDate::from_ymd_opt(1980, 1, 1).unwrap();
-    (0..END / DAY)
+    (0..end / DAY)
         .map(|d| {
             let date = start + Days::new(d as u64);
             (
@@ -407,11 +412,27 @@ pub enum Suite {
     P6,
     P7,
     Prism,
+    Validation,
 }
 pub fn run(suite: Suite) -> Result<()> {
-    let (months, resets) = calendar();
-    let sites = sites(&months)?;
-    let peers = (0..sites.len()).map(|i| peers(&sites, i)).collect();
+    let validation = suite == Suite::Validation;
+    let (months, resets) = calendar(if validation {
+        rain_grid::VALIDATION_END
+    } else {
+        END
+    });
+    let sites = sites(&months, validation)?;
+    let mut reserved = vec![false; sites.len()];
+    if validation {
+        let df = frame("sites.parquet")?;
+        let flags = df.column("reserved_site")?.bool()?;
+        ensure!(flags.null_count() == 0 && flags.len() == 652);
+        reserved = flags.iter().flatten().collect();
+        ensure!(reserved.iter().filter(|&&r| r).count() == 118);
+    }
+    let peers = (0..sites.len())
+        .map(|i| peers(&sites, i, &reserved))
+        .collect();
     let panel = Panel {
         sites,
         peers,
@@ -436,7 +457,9 @@ pub fn run(suite: Suite) -> Result<()> {
             }
             let [g0, g1, g2] = o.gauge;
             let [p0, p1, p2] = o.rain;
-            let mut df = if suite == Suite::Prism {
+            let mut df = if validation {
+        df!("block"=>o.block,"t"=>o.t,"donors"=>o.donors,"timed"=>o.timed,"bounded"=>o.bounded,"fallback"=>o.fallback,"g7"=>g0,"g8"=>g1,"p7"=>p0,"p8"=>p1)?
+        }else if suite == Suite::Prism {
                 df!("block"=>o.block,"t"=>o.t,"g8"=>g0,"g9"=>g1,"g10"=>g2,
                     "p8"=>p0,"p9"=>p1,"p10"=>p2)?
             } else if suite == Suite::P7 {
@@ -457,7 +480,7 @@ pub fn run(suite: Suite) -> Result<()> {
             Ok(())
         })?;
     println!(
-        "predicted {} development blocks on {} workers",
+        "predicted {} blocks on {} workers",
         cases.height(),
         rayon::current_num_threads()
     );
@@ -482,7 +505,7 @@ mod tests {
     }
     #[test]
     fn dates_and_reset() {
-        let (m, r) = calendar();
+        let (m, r) = calendar(END);
         assert_eq!(m.len() * DAY, END);
         assert_eq!(m[14610 + 59], 1);
         assert_eq!(m[14610 + 60], 2);

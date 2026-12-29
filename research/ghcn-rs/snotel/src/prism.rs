@@ -37,7 +37,7 @@ impl Stats {
 // 20:00–24:00 of the first grid interval and 00:00–20:00 of the next,
 // in hours since each interval began. Never divide by a partial ERA5 day.
 fn aligned(labels: &[f64], era: &[f64], d: usize) -> [f64; DAY] {
-    assert!((1..DAYS - 1).contains(&d));
+    assert!(d > 0 && d + 1 < labels.len() && (d + 1) * DAY + 12 <= era.len());
     let split = d * DAY + 12;
     let mut out = [0.; DAY];
     for (dst, grid, mm, offset) in [
@@ -65,6 +65,7 @@ impl Prism {
         panel: &Panel,
         cells: &[String],
         rain: &BTreeMap<String, Vec<f64>>,
+        validation: bool,
     ) -> Result<Vec<Self>> {
         let n = panel.sites.len();
         let mut data = (0..n).map(|_| Self::default()).collect::<Vec<_>>();
@@ -82,6 +83,19 @@ impl Prism {
                 "missing or duplicate PRISM date"
             );
             site.labels.push(mm.context("missing PRISM amount")?);
+        }
+        if validation {
+            for (site, p) in panel.sites.iter().zip(&data) {
+                ensure!(
+                    p.labels.len()
+                        == if site.offset == -9 {
+                            0
+                        } else {
+                            (rain_grid::VALIDATION_END - rain_grid::START) / DAY
+                        }
+                );
+            }
+            return Ok(data);
         }
         let cal = frame("calibration.parquet")?;
         let mut dates = vec![vec![]; n];
@@ -137,12 +151,12 @@ impl Prism {
     pub(super) fn paths(
         &self,
         era: &[f64],
-        months: &[usize],
+        months: Option<&[usize]>,
         start: usize,
         base: (&[f64], &[[f64; DAY]]),
         budget: Option<f64>,
         outage: bool,
-    ) -> Vec<Vec<f64>> {
+    ) -> (Vec<Vec<f64>>, bool) {
         let (p7, shapes) = base;
         let mut direct = Vec::with_capacity(p7.len() * DAY);
         let mut hybrid = [Vec::with_capacity(p7.len()), Vec::with_capacity(p7.len())];
@@ -158,6 +172,7 @@ impl Prism {
                 normalize(&mut block, base);
             }
             direct.extend(block);
+            let Some(months) = months else { continue };
             let factor = self.factors[season(months[d])][bin(rain)];
             for (v, scale) in hybrid.iter_mut().zip([1., factor]) {
                 v.push(if outage {
@@ -167,23 +182,35 @@ impl Prism {
                 });
             }
         }
+        let mut used_fallback = false;
         if let Some(total) = budget {
             if direct.iter().sum::<f64>() == 0. && total > 0. {
+                used_fallback = true;
                 let mut fallback = p7.to_vec();
                 normalize(&mut fallback, total);
                 direct = distribute(&fallback, shapes);
             } else {
                 normalize(&mut direct, total);
             }
-            for v in &mut hybrid {
+            for v in hybrid.iter_mut().filter(|_| months.is_some()) {
                 normalize(v, total);
             }
         }
-        vec![
-            direct,
-            distribute(&hybrid[0], shapes),
-            distribute(&hybrid[1], shapes),
-        ]
+        if months.is_none() {
+            let mut reference = p7.to_vec();
+            if let Some(total) = budget {
+                normalize(&mut reference, total);
+            }
+            return (vec![distribute(&reference, shapes), direct], used_fallback);
+        }
+        (
+            vec![
+                direct,
+                distribute(&hybrid[0], shapes),
+                distribute(&hybrid[1], shapes),
+            ],
+            used_fallback,
+        )
     }
 }
 
@@ -214,6 +241,27 @@ mod tests {
         assert_eq!(split[4], 48.);
         assert_eq!(split.iter().sum::<f64>(), 72.);
         assert_eq!(aligned(&labels, &era, DAYS - 2), [0.; DAY]);
+    }
+    #[test]
+    fn validation_tail_and_budget_fallback() {
+        let n = (rain_grid::VALIDATION_END - rain_grid::START) / DAY;
+        let mut grid = Prism {
+            labels: vec![0.; n],
+            ..Prism::default()
+        };
+        let era = vec![0.; n * DAY + 9];
+        let last = rain_grid::VALIDATION_END - 2 * DAY;
+        let shapes = [[1. / 24.; 24]; 2];
+        let (paths, fallback) =
+            grid.paths(&era, None, last - DAY, (&[1., 3.], &shapes), Some(8.), true);
+        assert!(fallback);
+        assert_eq!(paths[0], paths[1]);
+        assert!((paths[1][DAY..].iter().sum::<f64>() - 6.).abs() < 1e-10);
+        grid.labels[n - 1] = 24.;
+        let (paths, fallback) = grid.paths(&era, None, last, (&[2.], &shapes[..1]), None, true);
+        assert!(!fallback);
+        assert_eq!(&paths[1][..4], &[0.; 4]);
+        assert_eq!(&paths[1][4..], &[1.; 20]);
     }
     #[test]
     fn fit_shrinkage() {

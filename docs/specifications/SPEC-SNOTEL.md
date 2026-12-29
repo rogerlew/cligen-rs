@@ -302,3 +302,26 @@ P8 uses PRISM amounts with ERA5 timing. P9 and P10 use P7 timing
 with raw and site-corrected PRISM daily weights respectively.
 Keep PRISM-exposed development results separate from independent
 evidence.
+
+## Fixed P8 and P7 validation
+
+The [protocol](../work-packages/20261229-snotel-validation/protocol.md)
+defines the reserved station, time and joint comparisons. Run `validation.sh`
+to reconstruct forecasts and verify checksums without scoring. Use
+`validation-grid` for the 479-cell ERA5 cache. Require ten overlapping
+end stamps at the 2022 seam. Retain 263,001 intervals from 1996-01-01 UTC,
+including the nine-hour tail. Join daily PRISM at 622 sites on the
+1996–2025 calendar and check the 508 overlapping 2022-01-01 records.
+Fail if either input has holes. Treat Alaska as outside PRISM coverage.
+
+`validate-rain` reads only the masked context and grids. Exclude reserved
+sites before ranking donors. Skip all calibration. Run P7 as a reference
+and use its output for Alaska and for a positive guarded outage budget
+with zero aligned PRISM signal. Preserve the P8 rule for a controlled day
+without grid rain. Use local ERA5 timing or uniform weights if ERA5 is dry.
+Emit `block,t,donors,timed,bounded,fallback,g7,g8,p7,p8` for every core hour.
+`bounded` means that the two gauge anchors provide a usable outage budget.
+`fallback` flags the entire block when P7 replaces P8. The g columns are
+gauge states in mm on hidden intervals, and the p columns are hourly
+precipitation in mm. Score only with the separate aggregate SQL after
+freezing the inputs, code, protocol and predictions.
