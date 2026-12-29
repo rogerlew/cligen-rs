@@ -68,6 +68,8 @@ Run `bash research/ghcn-rs/snotel/p7.sh` to isolate the [P7 wet-day taper](../..
 
 Run `bash research/ghcn-rs/snotel/prism.sh` for the [P8–P10 reconstruction comparison](../../docs/work-packages/20261229-snotel-prism/package.md). A cold run retrieves daily PRISM precipitation for the continental development sites. The cache is separate from the GHCNh point extracts.
 
+Run `bash research/ghcn-rs/snotel/validation.sh` after preparing the development caches to replay [P8 with P7 fallback](../../docs/work-packages/20261229-snotel-validation/package.md). This checks masked prediction hashes and daily conservation without opening a key. All three SNOTEL v1 reserved folds have been scored.
+
 For the [national database](../../docs/work-packages/20261229-station-national/package.md), run `bash research/ghcn-rs/station-national/replay.sh` from the repository root with the screened national inputs and forcing caches documented there. The command writes a standalone `climate.duckdb` with 202 stations. Read the [schema and masks](../../docs/specifications/SPEC-STATION-CLIMATE.md) before treating any channel as observed.
 
 For the [50-station pilot](../../docs/work-packages/20261229-station-reconstruction/package.md), run `bash research/ghcn-rs/station-reconstruction/replay.sh` at repository root. Open the resulting `climate.duckdb` read-only. See the [schema and flags](../../docs/specifications/SPEC-STATION-CLIMATE.md).

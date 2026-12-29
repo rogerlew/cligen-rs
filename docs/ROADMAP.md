@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-Freeze the [P8 daily reconstruction and P7 fallback](work-packages/20261229-snotel-prism/package.md) and validation criteria before scoring reserved SNOTEL stations and years. Check true gaps separately where the target did not feed PRISM. Evaluate timing with more direct hourly stations before integration.
+Check [P8 with P7 fallback](work-packages/20261229-snotel-validation/package.md) where the target gauge did not feed PRISM. Evaluate timing with more direct hourly stations before integration. The SNOTEL v1 station and time folds have been scored.
 
 Extend the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
 for 1980–2025. Freeze station and time exclusions and test gauge lags
