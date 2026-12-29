@@ -325,3 +325,33 @@ Emit `block,t,donors,timed,bounded,fallback,g7,g8,p7,p8` for every core hour.
 gauge states in mm on hidden intervals, and the p columns are hourly
 precipitation in mm. Score only with the separate aggregate SQL after
 freezing the inputs, code, protocol and predictions.
+
+## Temperature development v1
+
+Run [temperature.sh](../../research/ghcn-rs/snotel/temperature.sh) after
+preparing the screened snapshot and v1 cohort. The [experiment](../work-packages/20261229-snotel-temperature/package.md)
+uses only the 534 development station windows before 2022. Use TOBS::1,
+TMIN::1 and TMAX::1 in °C. Preserve visible V, C and E. A daily pair
+is eligible only when ordered. Exclude E daily controls from S6 and S7.
+Use monthly calibration on fully visible intervals with at least 30
+pairs. Daily extrema in the archive are the extrema of the hourly series.
+
+`temperature-mask` writes the simultaneous mask and separate development
+labels. `temperature-grid` caches 404 instantaneous ERA5 cells. Use the
+station UTC offset with no interval shift. PRISM is continental only.
+The 24 hours starting 04 local belong to the label ending the following
+day at 12 UTC. `temperature-predict` reads masked inputs. Compare checksums
+before scoring. `temperature-restore` rejoins the development labels after
+scoring. `temperature-fill` refits using observed records. Publish only
+internal temperatures from first through last accepted observation.
+
+The local `raw/temperature.duckdb` contains `metadata`, `stations`,
+`methods`, `samples` and `daily`. Use `station_hours` for station ID,
+local time, observed °C, QC, final °C, method and review flag. Use
+`station_days` for local date, extrema, review and filled hour counts
+on complete days. The integer hour axis in `hourly` starts at local
+1980-01-01. `stations.first_t` and `stop_t` bound temperature support
+with an exclusive stop. QC 3, 2 and 1 mean V, C and E. QC 0 means filled.
+The method identifies the last adjustment that changed the estimate.
+Review flags mark >15 °C disagreement with locally corrected ERA5 before
+the final fallback. They do not establish that an observation is wrong.

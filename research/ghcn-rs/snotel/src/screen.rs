@@ -6,6 +6,8 @@ use std::ops::Range;
 
 #[path = "precip.rs"]
 pub(crate) mod precip;
+#[path = "temperature.rs"]
+pub(crate) mod temperature;
 
 const DAYS: usize = 16802;
 const EPOCH: i32 = 87648;
@@ -194,7 +196,7 @@ fn load(site: &Site, data: &mut [Signal]) -> Result<()> {
             let field = &mut data[k];
             if field.v.is_empty() {
                 field.v = vec![f64::NAN; limit];
-                if matches!(k, 1 | 2 | 15) {
+                if matches!(k, 0..=2 | 15..=17) {
                     field.grades = vec![0; limit];
                 }
                 if matches!(k, 0 | 1 | 15) {

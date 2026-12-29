@@ -286,6 +286,18 @@ fn main() -> Result<()> {
     if mode == "rain-grid" || mode == "validation-grid" {
         return rain_grid::run(mode == "validation-grid");
     }
+    if matches!(mode.as_str(), "temperature-predict" | "temperature-fill") {
+        return screen::temperature::model::run(mode == "temperature-fill");
+    }
+    if mode == "temperature-restore" {
+        return screen::temperature::restore();
+    }
+    if mode == "temperature-grid" {
+        return screen::temperature::grid();
+    }
+    if mode == "temperature-mask" {
+        return screen::temperature::mask();
+    }
     if mode == "screen" {
         return screen::run();
     }
@@ -315,7 +327,7 @@ fn main() -> Result<()> {
         "verify" => Action::Verify,
         "prune" => Action::Prune,
         _ => bail!(
-            "expected pack, verify, prune, one, prune-one, grid, screen, precip, baselines, rain-grid, experiments, p6, p7, prism, validation-grid, validate-rain or pilot"
+            "expected pack, verify, prune, one, prune-one, grid, screen, precip, baselines, rain-grid, experiments, p6, p7, prism, validation-grid, validate-rain, temperature-mask, temperature-grid, temperature-predict, temperature-restore, temperature-fill or pilot"
         ),
     };
     let jobs = fs::read_to_string("queue")?;

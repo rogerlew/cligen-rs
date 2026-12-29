@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-snotel-temperature](20261229-snotel-temperature/package.md) | EXECUTED-COMPLETE — S0–S7 development holdouts and hourly reconstruction at 534 sites. Separate daily controls and complete outage estimates. |
 | [20261229-snotel-validation](20261229-snotel-validation/package.md) | EXECUTED-COMPLETE — P8 with P7 fallback reduced daily MAE in all three reserved folds. Direct hourly evidence remains limited to one station. |
 | [20261229-snotel-prism](20261229-snotel-prism/package.md) | EXECUTED-COMPLETE — P8–P10 daily PRISM reconstruction, 508 continental sites and 26 Alaska fallback checks. |
 | [20261229-snotel-p7](20261229-snotel-p7/package.md) | EXECUTED-COMPLETE — Isolated the wet-day taper on the 534-station development panel. |
