@@ -78,3 +78,96 @@ observations and support endpoints. `*_era`, `*_local` and `*_hybrid` are
 development estimates. Never score `*_filled` against its inputs. Block
 length zero in `scores` denotes the pooled result. `rain_days` checks mass
 independently of timing skill. There is no month or year eligibility grade.
+
+## Screening v1
+
+The [screening record](../work-packages/20261229-snotel-screen/package.md) uses
+the 934-site roster. Include local 1980-01-01 00 through 2025-12-31 23
+and clip to inclusive station operating dates. Daily labels represent
+whole local days. Accept the following midnight for interval-ending
+values only. Do not backfill an absent station or mask away differences
+in channel start and end dates.
+
+Within each channel's first and last usable labels, count every interior
+missing slot. Express lengths in hours. A daily slot contributes 24
+hours of daily support but supplies no hourly observation. Follow the
+GHCNh full-span rule of at least 87,660 accepted hours, at least 90%
+coverage, longest gap at most 2,160 hours, and at most 5% of the span
+in gaps lasting at least 720 hours. Compare a separate sensitivity run
+that splits at gaps longer than 2,160 hours and reapplies the same tests
+inside each segment. A segment cannot authorize bridging its boundary.
+
+Require individually eligible air temperature and daily PRCP with
+at least 87,660 hours of common span for a temperature and daily rain
+candidate. Also report the subset with eligible hourly PREC and the
+same three-way overlap. These groups indicate potential forcing
+coverage only. Report observed joint availability independently.
+Preserve secondary sensors separately. Never pool them to claim
+primary eligibility. Report calendar counts and missing time by
+month of occurrence. Assign each gap event to its start month.
+
+### Field definitions
+
+Use station standard clocks. On the hourly axis intersect the study
+window with the published start and end timestamps, inclusive at the
+source resolution. Exclude intervals starting before opening or ending
+after closure. Apply the inclusive operating dates to daily labels.
+Only a terminal interval end may come from 2026. The seven instantaneous
+or mean weather inputs follow the development rules above. Accept V, C
+or E and finite values, collapse agreeing copies and reject labels with
+conflicting accepted values before range checks. See `CHANNELS` in
+`research/ghcn-rs/snotel/src/screen.rs` for the full list of elements,
+native units, ordinals and inclusive limits. Agency edits and estimates
+may contribute. Coverage alone cannot establish sensor fidelity.
+
+* `temp` is TOBS. `rain_day` is daily PRCP. `gauge` is the instantaneous
+  PREC state. `gauge_pair` requires consecutive PREC, a 0–6 inch
+  change and no October 1 reset. It measures availability of potential
+  timing information only. `rain_direct` is hourly PRCP.
+* `humidity` accepts RHUM at the hour or the following end-stamped
+  RHUMV. `dewpoint` uses DPTP. `wind_speed` uses mean WSPDV.
+  `wind_vector` requires speed and either calm or valid WDIRV.
+  `solar` accepts either SRADV or SWINV, retained at the interval start.
+* `swe` and `snow_depth` use WTEQ and SNWD. `swe_day` and `depth_day`
+  are their daily counterparts. `tmin_day` and `tmax_day` are independent
+  accepted labels. `extrema_day` requires both with minimum ≤ maximum.
+* `temp_99`, `temp_2`, `gauge_2` and `rain_day_2` track alternate ordinals.
+  Do not assume independence from primary values.
+* `joint` requires simultaneously accepted hourly temperature, hourly
+  gauge state and that day's total. `hourly_era` restricts this mask to
+  the first through last calendar years having joint values on ≥90%
+  of **all** calendar hours. Retain every intervening year. Trim only
+  the two outer boundaries to jointly accepted observations. Apply
+  the same full-span tests to that window. This is a retrospective
+  selection diagnostic. It does not replace the full-record rules.
+* `monthly.period_h` is a descriptive test. With ≥28 days of in-support
+  time, try periods 1, 2, 3, 4, 6, 8, 12 and 24 hours and all possible
+  local phases. Require ≥90% of observations on the grid and ≥90% of
+  the grid observed. Zero means no match or insufficient evidence.
+  `off_schedule_missing_h` counts missing hours outside the matched
+  grid. No hour changes its observed status because of this test.
+
+### Standalone database
+
+Run `bash research/ghcn-rs/snotel/screen.sh`. In `station-screen.duckdb`,
+`quality` holds one row for every station and field including zero-support
+channels. `segments` uses the same schema. `first_h` and `end_h` are
+relative to 1980-01-01 00 local, start inclusive and end exclusive.
+`last_local` names the last accepted slot. `gaps` uses start index and
+duration. `outages` adds timestamps and `gap_summary` groups events by
+local start month and duration. `monthly` and `annual` allocate missing
+time to the actual months and years intersected. Exposure in these
+tables excludes unsupported tails, while `annual.calendar_h` includes
+the entire year.
+
+`station_screen` provides the roster and candidate flags. `candidates`
+contains common windows under the full and split policies. For the
+hourly-era candidates, `era_availability` separates unsupported from
+missing hours inside the candidate window. `era_missing` counts each
+missing joint hour exactly once, including its component statuses,
+reported wet/dry day and whether it belongs to a gap from 01 through
+23. `era_gauge_flags` counts raw gauge rows before range checks.
+`input_qc` counts source labels within the analysis calendar, including
+the end stamp, before clipping to station lifetimes. `alternates`
+uses native slots. `sources` and `acquisition` preserve queue history.
+All grade flags here describe record availability only.

@@ -1,6 +1,6 @@
 # SNOTEL acquisition and exploratory imputation
 
-Work in progress on `feat/ghcn` from `cd4f5b6`. Catalog all NRCS AWDB
+**EXECUTED-HOLD-SOURCE** on `feat/ghcn` from `cd4f5b6`. Catalog all NRCS AWDB
 SNTL data, including inactive sites, heights, depths and ordinals.
 Preserve previously collected observations and finish only the daily
 weather controls and secondary hourly weather sensors.
@@ -25,7 +25,14 @@ the [NRCS flag descriptions](https://www.nrcs.usda.gov/resources/data-and-report
 and [midnight editing guidance](https://www.nrcs.usda.gov/state-offices/montana/montana-snow-survey/frequently-asked-snow-survey-questions-montana)
 when interpreting edits. Values remain subject to agency revision.
 
-## Ran — capture in progress
+## Ran — frozen snapshot
+
+The narrowed queue exhausted three passes with 2,863 complete,
+two partial and five unreturned jobs. NRCS returned HTTP 500 on
+SNWD ordinals 3–5 at four sites and PRCP ordinal 2 at 667:MT:SNTL.
+Retry these sensors in a separate revision if the source changes.
+The [screening package](../20261229-snotel-screen/package.md) pins
+the current snapshot. Leave it unchanged for reproduction.
 
 The [archive contract](../../specifications/SPEC-SNOTEL.md) separates
 source labels from reconstructed intervals. The schedule covers all

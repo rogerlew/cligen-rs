@@ -1,6 +1,7 @@
 //! NRCS AWDB archive. Preserve edited, original and suspect readings separately.
 mod grid;
 mod impute;
+mod screen;
 use anyhow::{Context, Result, bail, ensure};
 use chrono::{NaiveDate, NaiveDateTime};
 use polars_core::prelude::*;
@@ -262,6 +263,9 @@ fn main() -> Result<()> {
     let mode = std::env::args()
         .nth(1)
         .context("missing archive operation")?;
+    if mode == "screen" {
+        return screen::run();
+    }
     if mode == "pilot" {
         return impute::run();
     }
@@ -284,7 +288,7 @@ fn main() -> Result<()> {
         "pack" => Action::Pack,
         "verify" => Action::Verify,
         "prune" => Action::Prune,
-        _ => bail!("expected pack, verify, prune, one, prune-one, grid or pilot"),
+        _ => bail!("expected pack, verify, prune, one, prune-one, grid, screen or pilot"),
     };
     let jobs = fs::read_to_string("queue")?;
     let results: Vec<_> = jobs

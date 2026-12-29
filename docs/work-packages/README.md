@@ -24,7 +24,8 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
-| [20261229-snotel](20261229-snotel/package.md) | ACTIVE — NRCS daily and hourly weather acquisition and development on 881 stations. |
+| [20261229-snotel-screen](20261229-snotel-screen/package.md) | EXECUTED-COMPLETE — 934 stations, channel eligibility and gap characterization, 643 hourly-era candidates. |
+| [20261229-snotel](20261229-snotel/package.md) | EXECUTED-HOLD-SOURCE — Weather snapshot retained with seven unresolved NRCS requests. Retry individually if upstream availability changes. |
 | [20261229-station-national](20261229-station-national/package.md) | EXECUTED-COMPLETE — Native DuckDB v2 with 39,857,321 hours, 202 stations, humidity extrema and element support. |
 | [20261229-station-reconstruction](20261229-station-reconstruction/package.md) | EXECUTED-COMPLETE — Native DuckDB with 11,512,696 reconstructed hours, observed inputs, monthly climate statistics and masks for 50 stations. |
 | [20261229-station-archive](20261229-station-archive/package.md) | EXECUTED-COMPLETE — Built the observed 50-station DuckDB archive with daily RH extrema, 600 monthly summaries and explicit support masks. |
