@@ -1,0 +1,13 @@
+--- a/examples/wind-hybrid.rs
++++ b/examples/wind-hybrid.rs
+@@ -14,0 +15,3 @@
++#[path = "../hybrid.rs"]
++mod hybrid;
++
+@@ -170,0 +174,3 @@
++    if mode.starts_with("hybrid-") {
++        return hybrid::run(&r, &mode);
++    }
+@@ -399 +405 @@
+-        if site.speed.is_some() {
++        if fill && site.speed.is_some() {
