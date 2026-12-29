@@ -73,6 +73,7 @@ shasum -a256 natural/{pred,s8}/*.parquet | shasum -a256 | cmp - "$expected/natur
 run_limited duckdb -list -cmd "SET VARIABLE filled='filled/*.parquet'" < "$src/s8-diagnostics.sql"
 (cd challenge;run_limited duckdb -list -cmd "SET VARIABLE filled='../filled/*.parquet'" < "$src/s8-diagnostics.sql")
 run_limited duckdb -list temperature.duckdb < "$src/s8-db.sql"
+run_limited duckdb -readonly -list temperature.duckdb < "$src/s8-signature.sql" > reports/database.csv
 for file in "$expected/"*.csv;do
  name=${file##*/}
  case "$name" in
@@ -80,7 +81,10 @@ for file in "$expected/"*.csv;do
    *) cmp "$file" "reports/$name" ;;
  esac
 done
-if [[ ! -e "$s8/raw/temperature.duckdb" ]];then
+if [[ -e "$s8/raw/temperature.duckdb" ]];then
+ run_limited duckdb -readonly -list "$s8/raw/temperature.duckdb" < "$src/s8-signature.sql" > existing.csv
+ cmp reports/database.csv existing.csv
+else
  chmod 400 temperature.duckdb
  mv temperature.duckdb "$s8/raw/"
 fi
