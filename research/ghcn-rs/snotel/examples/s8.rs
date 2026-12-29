@@ -1,4 +1,4 @@
-//! S8 development overlay. The upstream S7 run validates axes, units, grids and QC.
+//! S8 temperature overlay. The upstream S7 run validates axes, units, grids and QC.
 use anyhow::{Context, Result, ensure};
 use chrono::{Datelike, Days, NaiveDate};
 use polars_core::prelude::*;
@@ -11,6 +11,7 @@ use std::{
 
 type Pair = [f64; 2];
 const FIRST: usize = 140256; // Hours from 1980 to 1996 UTC
+const FIT_END: usize = 368184; // 2022-01-01, exclusive
 fn read(path: impl AsRef<Path>) -> Result<DataFrame> {
     Ok(ParquetReader::new(File::open(path)?)
         .read_parallel(ParallelStrategy::None)
@@ -106,7 +107,7 @@ impl Fit {
 }
 fn fit(days: &[Control], lo: usize, x: &[f64]) -> [Fit; 12] {
     let mut fits = [Fit::default(); 12];
-    for c in days.iter().filter(|c| !c.estimated) {
+    for c in days.iter().filter(|c| !c.estimated && c.day * 24 < FIT_END) {
         let i = c.day * 24 - lo;
         let visible = &x[i..i + 24];
         if visible.iter().all(|v| v.is_finite()) {
@@ -136,7 +137,12 @@ fn baseline(roster: &DataFrame, sid: usize, lo: usize, x: &[f64]) -> Result<Vec<
     ensure!(base.len() == x.len());
     let mut bins = [(0., 0usize); 288];
     let bin = |i: usize| month((lo + i) / 24) * 24 + (lo + i) % 24;
-    for (i, v) in x.iter().enumerate().filter(|(_, v)| v.is_finite()) {
+    for (i, v) in x
+        .iter()
+        .take(FIT_END.saturating_sub(lo))
+        .enumerate()
+        .filter(|(_, v)| v.is_finite())
+    {
         let b = &mut bins[bin(i)];
         b.0 += v - base[i];
         b.1 += 1;
@@ -289,10 +295,11 @@ fn predict(
     )
 }
 fn main() -> Result<()> {
-    let mask = match std::env::args().nth(1).as_deref() {
-        Some("challenge") => true,
-        Some("predict") => false,
-        _ => anyhow::bail!("expected challenge or predict"),
+    let (mask, n) = match std::env::args().nth(1).as_deref() {
+        Some("challenge") => (true, 534),
+        Some("predict") => (false, 534),
+        Some("validate") => (false, 693),
+        _ => anyhow::bail!("expected challenge, predict or validate"),
     };
     if mask {
         for d in ["challenge", "challenge/masked", "challenge/key"] {
@@ -302,7 +309,7 @@ fn main() -> Result<()> {
         fs::create_dir("s8")?;
     }
     let r = read("stations.parquet")?;
-    ensure!(r.height() == 534);
+    ensure!(r.height() == n);
     (0..r.height()).into_par_iter().try_for_each(|sid| {
         let df = read(format!("masked/{sid}.parquet"))?;
         let lo = integer(&r, "lo", sid)? as usize;
@@ -333,6 +340,17 @@ mod tests {
         assert_eq!(fit(&days, 0, &x)[0].adjusted([-2., 2.]), Some([-1., 1.]));
         x[0] = f64::NAN;
         assert!(fit(&days, 0, &x)[0].adjusted([-2., 2.]).is_none());
+    }
+    #[test]
+    fn future_days_never_enter_the_monthly_fit() {
+        let days = (0..31)
+            .map(|d| Control {
+                day: FIT_END / 24 + d,
+                pair: [0., 1.],
+                estimated: false,
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(fit(&days, FIT_END, &[1.; 744])[0].count, 0);
     }
     #[test]
     fn whole_day_checks_each_profile_and_each_hour() {

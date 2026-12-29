@@ -393,3 +393,13 @@ admits a partial day and 5 admits a full day. See the
 [development protocol](../work-packages/20261229-snotel-s8/protocol.md).
 The separate development DuckDB retains S7 flags and methods, adding
 method 5 only for changed values. No production or validation input changes.
+
+## S8 validation
+
+`bash research/ghcn-rs/snotel/s8-validation.sh` replays the
+[transfer protocol](../work-packages/20261229-snotel-s8-validation/protocol.md)
+without scoring. Extend the 652-site thermal panel with 41 temperature-only
+sites. Preserve the v1 calendar and masked hours, generate new local-day
+targets, and fit both S8 calibrations only through 2021. Keep the same
+prediction and route schema. Only the separate aggregate scorer reads the
+new sealed projection.
