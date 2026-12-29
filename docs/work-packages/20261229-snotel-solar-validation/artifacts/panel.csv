@@ -1,0 +1,7 @@
+reserved_site,donor,element,late,readings,sites
+false,false,SWINV::1,true,297622,46
+false,true,SRADV::1,false,3009692,36
+false,true,SRADV::1,true,435962,25
+true,false,SRADV::1,false,1178682,15
+true,false,SRADV::1,true,236307,14
+true,false,SWINV::1,true,91489,14
