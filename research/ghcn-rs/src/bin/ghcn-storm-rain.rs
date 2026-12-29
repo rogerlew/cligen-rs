@@ -1,8 +1,10 @@
-//! I3 development benchmark. The index step has no subhourly inputs.
+//! I3 and I4 development benchmark. The index step has no subhourly inputs.
 #[path = "ghcn-storm-rain/model.rs"]
 mod model;
 #[path = "ghcn-storm-rain/score.rs"]
 mod score;
+#[path = "ghcn-storm-rain/surface.rs"]
+mod surface;
 #[cfg(test)]
 #[path = "ghcn-storm-rain/tests.rs"]
 mod tests;
@@ -214,17 +216,30 @@ fn forecast(out: &Path, all: &[Storm], obs: &[Vec<i32>], ids: &[Vec<i32>]) -> Re
 fn main() -> Result<()> {
     let now = Instant::now();
     let args: Vec<_> = std::env::args().collect();
-    ensure!(args.len() == 4, "index|predict|score DEV_STAGE RUN");
+    ensure!(
+        args.len() == 4,
+        "index|predict|score|surface|condition|compare DEV_STAGE RUN"
+    );
     let (src, out) = (Path::new(&args[2]), Path::new(&args[3]));
     let (sites, all) = load(src)?;
-    if args[1] == "index" {
+    if args[1] == "surface" {
+        surface::stage(src, out, &sites, &all)?;
+    } else if args[1] == "index" {
         index(out, &sites, &all)?;
     } else {
         let ids = neighbors(out, &sites, &all)?;
         let obs = observations(src, &sites, &all)?;
         match args[1].as_str() {
             "predict" => forecast(out, &all, &obs, &ids)?,
-            "score" => score::run(out, &sites, &all, &obs)?,
+            "score" => score::run(out, &sites, &all, &obs, None)?,
+            "condition" => surface::predict(out, &all, &obs, &ids)?,
+            "compare" => score::run(
+                out,
+                &sites,
+                &all,
+                &obs,
+                Some(read(&out.join("rain.parquet"))?),
+            )?,
             _ => anyhow::bail!("unexpected mode"),
         }
     }

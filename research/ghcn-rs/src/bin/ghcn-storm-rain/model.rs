@@ -85,8 +85,11 @@ pub fn mix(mut x: u64) -> u64 {
     x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);
     x ^ (x >> 31)
 }
+pub fn counter(key: u64, j: usize) -> u64 {
+    mix((1 << 62) ^ ((key << 8) | j as u64) ^ SEED)
+}
 pub fn draw(key: u64, j: usize) -> usize {
-    (mix((1 << 62) ^ ((key << 8) | j as u64) ^ SEED) >> 58) as usize
+    (counter(key, j) >> 58) as usize
 }
 pub fn nearest(q: &Storm, all: &[Storm], eligible: &[bool]) -> Vec<i32> {
     let mut distances = Vec::with_capacity(all.len());
@@ -128,6 +131,18 @@ pub fn reconstruct(
     single: &mut [i32],
     multi: &mut [i32],
 ) {
+    allocate_event(q, d, obs, Some((width, single)), multi)
+}
+pub fn multi_only(q: &Storm, d: &Storm, obs: &[i32], multi: &mut [i32]) {
+    allocate_event(q, d, obs, None, multi)
+}
+fn allocate_event(
+    q: &Storm,
+    d: &Storm,
+    obs: &[i32],
+    mut pulse: Option<(usize, &mut [i32])>,
+    multi: &mut [i32],
+) {
     // Scratch buffers are private to one query. Dry bins start and stay zero.
     for (j, &t) in q.wet.iter().enumerate() {
         let k = q.donor_hour(j, d);
@@ -135,6 +150,10 @@ pub fn reconstruct(
         let sum = d.h[k];
         let total = q.h[t] * SCALE;
         allocate(&mut multi[12 * t..12 * t + 12], total, weights, sum);
+        let Some((width, single)) = pulse.as_mut() else {
+            continue;
+        };
+        let width = *width;
         // Nearest integral start to centroid - width/2. Half-bin ties go later.
         let moment = weights
             .iter()

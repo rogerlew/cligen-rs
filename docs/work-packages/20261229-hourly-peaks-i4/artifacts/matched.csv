@@ -1,0 +1,5 @@
+days,weight,model,control,replicates,low_pct,high_pct
+7,site,pressure,same_donors_flat_pressure,2000,-0.453685,0.401356
+7,pooled,pressure,same_donors_flat_pressure,2000,-0.341752,0.466814
+14,site,pressure,same_donors_flat_pressure,2000,-0.423976,0.401355
+14,pooled,pressure,same_donors_flat_pressure,2000,-0.322027,0.461339

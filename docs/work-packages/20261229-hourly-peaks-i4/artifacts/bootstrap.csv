@@ -1,0 +1,13 @@
+days,weight,model,control,replicates,low_pct,high_pct
+7,site,local,rain,2000,0.715236,1.561490
+7,site,pressure,rain,2000,0.431528,1.532578
+7,site,pressure,local,2000,-0.571746,0.311537
+7,pooled,local,rain,2000,0.725265,1.524763
+7,pooled,pressure,rain,2000,0.558228,1.619383
+7,pooled,pressure,local,2000,-0.459184,0.361012
+14,site,local,rain,2000,0.698506,1.542962
+14,site,pressure,rain,2000,0.480353,1.517643
+14,site,pressure,local,2000,-0.538895,0.279455
+14,pooled,local,rain,2000,0.720137,1.514497
+14,pooled,pressure,rain,2000,0.554539,1.592768
+14,pooled,pressure,local,2000,-0.421827,0.354510

@@ -27,6 +27,8 @@ run `bash research/ghcn-rs/intensity/i2/replay.sh`. The initial run downloads
 NOAA and DWD archives. Later runs reuse the ignored source cache.
 For [I3 rainfall-only reconstruction](../../docs/work-packages/20261229-hourly-peaks-i3/package.md#replay-and-representation),
 run `bash research/ghcn-rs/intensity/i3/replay.sh` with the I2 development fixture.
+For [I4 prestorm surface conditions](../../docs/work-packages/20261229-hourly-peaks-i4/package.md#replay),
+run `bash research/ghcn-rs/intensity/i4/replay.sh` with the USCRN cache and national GHCNh archive.
 
 ## Edit and run
 

@@ -63,6 +63,7 @@ fn evaluate(
     x: &[i32],
     serialized: &[i32],
     first: &[i32],
+    rain: Option<Vec<i32>>,
 ) -> Result<(Member, [Metrics; 3])> {
     let h = q.max() * SCALE;
     let u = uniform(q);
@@ -75,7 +76,13 @@ fn evaluate(
         .collect();
     ensure!(ties.first() == Some(&truth[2]));
     let mut scores = [[0.; 12]; 3];
-    scores[0] = metrics(&[summary(&u); N], truth, &ties, h);
+    let base = if let Some(r) = rain {
+        ensure!(r.len() == N * 8);
+        std::array::from_fn(|i| r[8 * i + 4..8 * i + 8].try_into().unwrap())
+    } else {
+        [summary(&u); N]
+    };
+    scores[0] = metrics(&base, truth, &ties, h);
     for k in 0..2 {
         let values: [Member; N] = std::array::from_fn(|i| {
             let j = 8 * i + 4 * k;
@@ -98,7 +105,19 @@ fn evaluate(
     Ok((truth, scores))
 }
 type Row = (Member, [Metrics; 3]);
-pub(super) fn run(out: &Path, sites: &[Site], all: &[Storm], obs: &[Vec<i32>]) -> Result<()> {
+pub(super) fn run(
+    out: &Path,
+    sites: &[Site],
+    all: &[Storm],
+    obs: &[Vec<i32>],
+    rain: Option<DataFrame>,
+) -> Result<()> {
+    let names = if let Some(ref frame) = rain {
+        ensure!(frame.height() == all.len());
+        ["rain", "local", "pressure"]
+    } else {
+        NAMES
+    };
     let df = read(&out.join("draws.parquet"))?;
     ensure!(df.height() == all.len());
     let mut p: Vec<_> = obs.iter().map(|x| summary(x)[0] * SCALE).collect();
@@ -114,12 +133,18 @@ pub(super) fn run(out: &Path, sites: &[Site], all: &[Storm], obs: &[Vec<i32>]) -
                 &obs[i],
                 &list(&df, "summaries", i)?,
                 &list(&df, "first", i)?,
+                if let Some(ref frame) = rain {
+                    ensure!(frame.column("key")?.u64()?.get(i) == Some(q.key));
+                    Some(list(frame, "summaries", i)?)
+                } else {
+                    None
+                },
             )
         })
         .collect::<Result<_>>()?;
     let n = all.len() * 3;
     let keys: Vec<_> = all.iter().flat_map(|q| [q.key; 3]).collect();
-    let labels: Vec<_> = NAMES.into_iter().cycle().take(n).collect();
+    let labels: Vec<_> = names.into_iter().cycle().take(n).collect();
     let info = |f: fn(&Site) -> &str| {
         all.iter()
             .flat_map(|q| [f(&sites[q.site]); 3])
@@ -177,7 +202,7 @@ pub(super) fn run(out: &Path, sites: &[Site], all: &[Storm], obs: &[Vec<i32>]) -
                 writeln!(
                     f,
                     "{days},{name},{},{},{B},{:.6},{:.6}",
-                    NAMES[m], NAMES[c], gains[49], gains[1949]
+                    names[m], names[c], gains[49], gains[1949]
                 )?;
             }
         }
