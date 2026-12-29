@@ -24,3 +24,12 @@ COPY (SELECT fold,qc,sites,days,
  max(station_mae) FILTER(model='s8') AS s8
  FROM subset WHERE control='estimated' GROUP BY ALL ORDER BY qc DESC,fold)
  TO 'estimated.csv' (HEADER);
+-- Descriptive pooling across folds uses published six-place means.
+COPY (WITH h AS (
+ SELECT grade,model,sum(hours) AS hours,round(sum(hours*mae)/sum(hours),5) AS hourly_mae,
+ sum(errors_over_10) AS severe FROM hours GROUP BY 1,2),
+ d AS (SELECT qc AS grade,model,sum(days) AS days,sum(crossing_errors) AS freeze_errors,
+ round(sum(days*tmin_mae)/sum(days),5) AS tmin_mae,
+ round(sum(days*tmax_mae)/sum(days),5) AS tmax_mae FROM days GROUP BY 1,2)
+ SELECT * FROM h FULL JOIN d USING(grade,model) ORDER BY grade DESC,model)
+ TO 'pooled.csv' (HEADER);
