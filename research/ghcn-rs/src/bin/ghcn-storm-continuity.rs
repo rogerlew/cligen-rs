@@ -6,6 +6,8 @@ mod fit;
 #[allow(dead_code)]
 #[path = "ghcn-storm-rain/model.rs"]
 mod model;
+#[path = "ghcn-storm-continuity/rate.rs"]
+mod rate;
 #[path = "ghcn-storm-continuity/score.rs"]
 mod score;
 
@@ -228,15 +230,25 @@ fn replay(root: &Path, events: &[Event]) -> Result<(Vec<Case>, Vec<Forecast>)> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().collect();
     let diagnostic = args.len() == 4 && args[3] == "--burst";
+    let rate_only = args.len() == 4 && args[3] == "--rate";
     ensure!(
-        args.len() == 3 || diagnostic,
-        "expected input and new output directory [--burst]"
+        args.len() == 3 || diagnostic || rate_only,
+        "expected input and new output directory [--burst|--rate]"
     );
     let root = Path::new(&args[1]);
     let out = Path::new(&args[2]);
     std::fs::create_dir(out)?;
     let t = Instant::now();
     let (sites, events) = load(root)?;
+    if rate_only {
+        rate::run(root, out, &sites, &events)?;
+        eprintln!(
+            "{} threads, event rate {:?}",
+            rayon::current_num_threads(),
+            t.elapsed()
+        );
+        return Ok(());
+    }
     if diagnostic {
         burst::run(root, out, &sites, events)?;
         eprintln!(

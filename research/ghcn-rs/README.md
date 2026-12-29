@@ -42,6 +42,8 @@ For [hourly burst identification](../../docs/work-packages/20261229-storm-contin
 run `bash research/ghcn-rs/intensity/continuity/replay.sh` with the I3 and I4R development outputs and national masked hourly inputs.
 For [burst intensity and clock sensitivity](../../docs/work-packages/20261229-burst-intensity/package.md#replay),
 run `bash research/ghcn-rs/intensity/burst/replay.sh` with the verified continuity cache.
+For [whole-event peak rate estimation](../../docs/work-packages/20261229-burst-rate/package.md#replay-and-attribution),
+run `bash research/ghcn-rs/intensity/rate/replay.sh` with the same cache.
 
 ## Edit and run
 

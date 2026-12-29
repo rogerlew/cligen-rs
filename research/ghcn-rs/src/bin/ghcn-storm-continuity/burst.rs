@@ -6,7 +6,7 @@ const RATE: f64 = 50. * SCALE as f64; // ticks per mm/h of half-hour intensity
 // Offset k represents clock hours starting k five-minute bins past UTC.
 // The first and last partial intervals contain only dry margin. The six
 // padding slots for I3 are structural, never new weather observations.
-fn shift(q: &Storm, obs: &[i32], k: usize) -> Result<(Storm, Vec<i32>)> {
+pub(super) fn shift(q: &Storm, obs: &[i32], k: usize) -> Result<(Storm, Vec<i32>)> {
     ensure!(k < 12 && obs.len() == 12 * q.h.len());
     let first = obs.iter().position(|&v| v > 0).context("empty storm")?;
     let last = obs.iter().rposition(|&v| v > 0).unwrap();

@@ -120,11 +120,11 @@ fn counts(n: usize, stream: u64) -> Vec<u32> {
 }
 // Resample contributing gauges and common seven-day blocks. Empty
 // gauge replicas are dropped. Within each replicate denominators cancel.
-type Loss = [[f64; 3]; 7];
-fn aggregate(
+pub(super) type Loss = [[f64; 3]; 7];
+pub(super) fn aggregate(
     groups: &[Vec<usize>],
     cases: &[Case],
-    scores: &[Scores],
+    scores: &[Loss],
     hours: usize,
     rep: Option<usize>,
 ) -> Loss {
@@ -150,9 +150,9 @@ fn aggregate(
             }
             n += w;
             for (v, s) in sum.iter_mut().zip(&scores[i]) {
-                v[0] += w * s.brier;
-                v[1] += w * s.burst;
-                v[2] += w * s.crps;
+                for k in 0..3 {
+                    v[k] += w * s[k];
+                }
             }
         }
         if n > 0. {
@@ -171,6 +171,16 @@ fn bootstrap(out: &Path, sites: &[Site], cases: &[Case], scores: &[Scores]) -> R
         groups[c.site].push(i);
     }
     groups.retain(|g| !g.is_empty());
+    let losses: Vec<Loss> = scores
+        .iter()
+        .map(|set| {
+            std::array::from_fn(|i| {
+                let s = &set[i];
+                [s.brier, s.burst, s.crps]
+            })
+        })
+        .collect();
+    let scores = losses.as_slice();
     let point = aggregate(&groups, cases, scores, 168, None);
     let mut csv = csv::Writer::from_path(out.join("bootstrap.csv"))?;
     csv.write_record([

@@ -43,7 +43,7 @@ fn factor<const D: usize>(x: &[[f64; D]], train: &[usize], ridge: [f64; D]) -> [
     }
     l
 }
-fn solve<const D: usize>(l: &[[f64; D]; D], mut g: [f64; D]) -> [f64; D] {
+pub(super) fn solve<const D: usize>(l: &[[f64; D]; D], mut g: [f64; D]) -> [f64; D] {
     for j in 0..D {
         g[j] = (g[j] - dot(&l[j][..j], &g[..j])) / l[j][j];
     }
@@ -118,15 +118,15 @@ fn fit<const D: usize>(
     }
     anyhow::bail!("C{group} did not converge")
 }
-struct Fold<'a> {
+pub(super) struct Fold<'a> {
     state: &'a str,
     block: i32,
-    test: Vec<usize>,
-    train: Vec<usize>,
+    pub(super) test: Vec<usize>,
+    pub(super) train: Vec<usize>,
     lo: i32,
     hi: i32,
 }
-fn folds<'a>(sites: &'a [Site], rows: &[Case]) -> Vec<Fold<'a>> {
+pub(super) fn folds<'a>(sites: &'a [Site], rows: &[Case]) -> Vec<Fold<'a>> {
     let mut keys = BTreeMap::new();
     for (i, row) in rows.iter().enumerate() {
         keys.entry((sites[row.site].state.as_str(), (row.start + 6) / (24 * 180)))
