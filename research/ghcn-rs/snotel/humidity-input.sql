@@ -31,6 +31,8 @@ WITH span AS (SELECT id,sid,field,greatest(first_h,first_t) AS a,least(end_h,sto
  UNION ALL SELECT sid,'dewpoint',count(dew) FROM obs GROUP BY 1)
  SELECT if(countif(coalesce(e.k,0)<>coalesce(c.k,0))=0,'pass',error('humidity screen mismatch')) AS preserved
  FROM expected e FULL JOIN counts c USING(sid,field);
+COPY (SELECT sid,t,mean_rh,qm FROM obs WHERE instant IS NOT NULL AND mean_rh IS NOT NULL
+ ORDER BY sid,t) TO 'alternate.parquet';
 CREATE TEMP TABLE panel AS SELECT s.*,a.rh_first,a.rh_stop,a.td_first,a.td_stop FROM air.stations s
  LEFT JOIN (SELECT sid,min(t) FILTER(coalesce(instant,mean_rh) IS NOT NULL) AS rh_first,
  max(t) FILTER(coalesce(instant,mean_rh) IS NOT NULL)+1 AS rh_stop,

@@ -531,7 +531,7 @@ impl Weather {
             let anchor = physics::anchor(t, x, d);
             let estimate = if anchor.is_finite() || d.is_finite() {
                 anchor
-            } else if observed_site {
+            } else if observed_site && !self.review[i] {
                 from_rh(t, self.candidates(i, &peers)[5])
             } else {
                 from_rh(t, bounded(self.blend[i] + peer(self.lo + i, &peers)))
@@ -556,6 +556,8 @@ impl Weather {
                 self.source[i]
             } else if d.is_finite() {
                 3
+            } else if observed_site && self.review[i] {
+                7
             } else if observed_site {
                 5
             } else {

@@ -6,11 +6,14 @@ CREATE TABLE metadata AS SELECT 'SNOTEL-moisture-development-v1' AS archive,'S8'
  'percent' AS rh_units,'degC' AS temperature_units,'kPa' AS pressure_units,
  'NRCS AWDB, Copernicus ERA5 via Open-Meteo, Oregon State University PRISM AN91d' AS sources;
 CREATE TABLE routes AS FROM (VALUES (1,'observed instantaneous RHUM'),(2,'observed preceding-hour mean RHUMV'),
- (3,'derived from observed DPTP'),(5,'R5 inside RH record'),(6,'R6 no local RH record')) m(route,meaning);
+ (3,'derived from observed DPTP'),(5,'R5 inside RH record'),(6,'R6 no local RH record'),
+ (7,'R6 fallback on flagged S8 air')) m(route,meaning);
 CREATE TABLE flag_bits AS FROM (VALUES (1,'S8 reconstructed air'),(2,'RH unobserved'),(4,'dew point unobserved'),
  (8,'no DPTP record'),(16,'derived companion'),(32,'observed inconsistency'),(64,'observed zero RH')) f(mask,meaning);
 CREATE TABLE stations AS SELECT *,coalesce(rh_first,first_t) AS start_h,coalesce(rh_stop,stop_t) AS end_h,
  rh_first IS NULL AS sensorless FROM 'stations.parquet';
+CREATE TABLE alternate_rhumv AS FROM 'alternate.parquet';
+SELECT if(count(*)=2182,'pass',error('RHUMV overlap')) AS overlap_check FROM alternate_rhumv;
 CREATE TABLE samples AS SELECT sid,t,temp,air_method::TINYINT AS air_method,review,rh,dew,vapor,vpd,
  route::TINYINT AS route,qr::TINYINT AS qr,qd::TINYINT AS qd,flags::TINYINT AS flags FROM 'filled/*.parquet';
 CHECKPOINT;
@@ -32,6 +35,7 @@ SELECT if(count(observed_rh)=4302057 AND count(observed_dew)=61325 AND countif(
  temp+rh+dew+vapor+vpd+flags IS NULL OR NOT isfinite(temp+rh+dew+vapor+vpd) OR rh NOT BETWEEN 0 AND 100
  OR vpd<0 OR vapor<=0 OR (dew>temp AND (qd=0 OR (flags&32)=0))
  OR ((flags&64)>0)<>(rh=0) OR ((flags&1)>0)<>(air_method>0)
+ OR (route=7)<>(review AND route IN (5,7))
  OR (route IN (1,2))<>(qr>0) OR ((flags&2)>0)<>(qr=0) OR ((flags&4)>0)<>(qd=0)
  OR (route=3)<>(qr=0 AND qd>0))=0,'pass',error('moisture closure')) AS coverage FROM hourly;
 -- Compare original support and every retained value, grade and sensor code.

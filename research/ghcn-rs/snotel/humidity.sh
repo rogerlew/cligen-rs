@@ -58,6 +58,7 @@ run_limited duckdb -list < "$src/humidity-score.sql"
 time run_limited "$exe" fill
 shasum -a256 filled/*.parquet | shasum -a256 | cmp - "$art/filled.sha256"
 time run_limited duckdb -list humidity.duckdb < "$src/humidity-db.sql"
+run_limited duckdb -readonly -list humidity.duckdb < "$src/humidity-diagnostics.sql"
 run_limited duckdb -readonly -list humidity.duckdb < "$src/humidity-signature.sql" > reports/database.csv
 for file in "$art/"*.csv;do cmp "$file" "reports/${file##*/}";done
 if [[ -e "$raw/humidity.duckdb" ]];then
