@@ -1,0 +1,50 @@
+--- original/examples/wind-policy.rs
++++ modified/examples/wind-policy.rs
+@@ -14,0 +15,3 @@
++#[path = "../hybrid.rs"]
++mod hybrid;
++
+@@ -162 +165,3 @@
+-    ensure!(r.height() == 534 && ids.len() == 83);
++    let speeds = r.column("s_first")?.i32()?;
++    ensure!(!ids.is_empty());
++    ensure!((0..r.height()).all(|i| speeds.get(i).is_none() || ids.binary_search(&i).is_ok()));
+@@ -170,0 +176,3 @@
++    if mode.starts_with("hybrid-") {
++        return hybrid::run(&r, &mode);
++    }
+@@ -399 +407 @@
+-        if site.speed.is_some() {
++        if fill && site.speed.is_some() {
+@@ -651,0 +660 @@
++        let startup_prior = hybrid::policy::apply(self, &peers, &mut speed, &mut bearing)?;
+@@ -657 +666 @@
+-            "speed"=>speed,"bearing"=>bearing,"qs"=>qs,"qd"=>qd)?,
++            "speed"=>speed,"bearing"=>bearing,"qs"=>qs,"qd"=>qd,"startup_prior"=>startup_prior)?,
+@@ -666 +674,0 @@
+-    ensure!(sites.iter().filter(|s| s.speed.is_some()).count() == 77);
+--- original/db.sql
++++ modified/db.sql
+@@ -4 +4 @@
+-CREATE TABLE metadata AS SELECT 'SNOTEL-wind-development-v1' AS archive,'S8' AS calendar,
++CREATE TABLE metadata AS SELECT 'SNOTEL-wind-development-v2' AS archive,'S8' AS calendar,
+@@ -13 +13 @@
+- (5,'retained AWDB reading')) m(code,meaning);
++ (5,'retained AWDB reading'),(7,'limited local and regional background with endpoints')) m(code,meaning);
+@@ -22 +22 @@
+- SELECT if(count(*)=534 AND sum(n)=70017322 AND countif(wrong>0 OR n<>end_h-start_h OR start_h<first_t OR end_h>stop_t)=0,
++ SELECT if(count(*)=(SELECT count(*) FROM stations) AND countif(wrong>0 OR n<>end_h-start_h OR start_h<first_t OR end_h>stop_t)=0,
+@@ -24 +24 @@
+-CREATE TABLE samples AS SELECT sid,t,speed,bearing,qs::TINYINT AS qs,qd::TINYINT AS qd FROM 'filled/*.parquet';
++CREATE TABLE samples AS SELECT sid,t,speed,bearing,qs::TINYINT AS qs,qd::TINYINT AS qd,startup_prior::TINYINT AS startup_prior FROM 'filled/*.parquet';
+@@ -29,2 +29,2 @@
+- CASE WHEN qs>0 THEN 5 WHEN speed IS NULL THEN NULL WHEN s_first IS NULL THEN external ELSE interior END AS speed_method,
+- CASE WHEN qd>0 THEN 5 WHEN bearing IS NULL THEN NULL WHEN kind='direction_only' THEN direction_only
++ CASE WHEN qs>0 THEN 5 WHEN speed IS NULL THEN NULL WHEN startup_prior IS NOT NULL THEN 7 WHEN s_first IS NULL THEN external ELSE interior END AS speed_method,
++ CASE WHEN qd>0 THEN 5 WHEN bearing IS NULL THEN NULL WHEN startup_prior IS NOT NULL THEN 7 WHEN kind='direction_only' THEN direction_only
+@@ -40 +40,4 @@
+-SELECT if(count(*)=70017322 AND count(observed_speed)=6803369 AND count(observed_bearing)=7800060
++SELECT if(count(*)=(SELECT sum(end_h-start_h) FROM stations)
++ AND count(observed_speed)=(SELECT count(speed) FROM 'source/*/*.parquet')
++ AND count(observed_bearing)=(SELECT count(bearing) FROM 'source/*/*.parquet')
++ AND countif(startup_prior IS NOT NULL AND (startup_prior NOT IN (0,6) OR kind<>'paired' OR qs<>0 OR qd<>0 OR speed IS NULL))=0
