@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-Freeze the [SNOTEL temperature](work-packages/20261229-snotel-temperature/package.md) candidate and validation criteria before using other stations and 2022–2025. Check hours with large station–grid discrepancies, missing daily controls and cold inversions separately.
+Investigate estimated daily controls and large station–grid discrepancies on SNOTEL development data. The [S7 validation](work-packages/20261229-snotel-temperature-validation/package.md) consumed all three v1 temperature folds. Seek fresh evidence before promoting a revised candidate.
 
 Check [P8 with P7 fallback](work-packages/20261229-snotel-validation/package.md) where the target gauge did not feed PRISM. Evaluate timing with more direct hourly stations before integration. The SNOTEL v1 station and time folds have been scored.
 
