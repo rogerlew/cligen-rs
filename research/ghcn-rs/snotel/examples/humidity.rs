@@ -12,6 +12,9 @@ use std::{
     path::Path,
 };
 
+#[path = "humidity/validation.rs"]
+mod validation;
+const FULL: usize = 403248;
 const FIRST: usize = 140256;
 const END: usize = 368184;
 const NAN: f64 = f64::NAN;
@@ -70,9 +73,9 @@ fn rank(id: &str, n: usize) -> usize {
     let hash = Sha256::digest(format!("sntl-moisture-v1/{id}/{n}"));
     u64::from_be_bytes(hash[..8].try_into().unwrap()) as usize
 }
-fn blocks(id: &str, lo: usize, mut visible: Vec<bool>) -> Vec<Range<usize>> {
+fn blocks(id: &str, lo: usize, mut visible: Vec<bool>, years: Range<i32>) -> Vec<Range<usize>> {
     let mut gaps = vec![];
-    for year in 1996..=2021 {
+    for year in years {
         let mut days = (jan(year).max(lo.next_multiple_of(24))
             ..jan(year + 1).min(lo + visible.len()))
             .step_by(24)
@@ -111,7 +114,7 @@ fn blocks(id: &str, lo: usize, mut visible: Vec<bool>) -> Vec<Range<usize>> {
     gaps.sort_by_key(|g| g.start);
     gaps
 }
-fn mask(r: &DataFrame, sid: usize) -> Result<()> {
+fn mask(r: &DataFrame, sid: usize, validation: bool) -> Result<()> {
     let src = read(format!("source/sid={sid}/data_0.parquet"))?;
     let lo = integer(r, "first_t", sid)? as usize;
     let mut visible = vec![false; integer(r, "stop_t", sid)? as usize - lo];
@@ -120,7 +123,12 @@ fn mask(r: &DataFrame, sid: usize) -> Result<()> {
     for (i, tick) in t.into_no_null_iter().enumerate() {
         visible[tick as usize - lo] = rh.get(i).is_some();
     }
-    let gaps = blocks(string(r, "id", sid)?, lo, visible);
+    let years = if validation {
+        validation::availability(r, sid, lo, &mut visible)?
+    } else {
+        1996..2022
+    };
+    let gaps = blocks(string(r, "id", sid)?, lo, visible, years);
     let mut hidden = vec![false; integer(r, "stop_t", sid)? as usize - lo];
     let mut a = vec![];
     let mut b = vec![];
@@ -144,6 +152,9 @@ fn mask(r: &DataFrame, sid: usize) -> Result<()> {
 }
 fn main() -> Result<()> {
     let mode = std::env::args().nth(1).context("mode")?;
+    if mode.starts_with("validate-") {
+        return validation::run(&mode);
+    }
     if mode == "grid" {
         return grid();
     }
@@ -159,7 +170,7 @@ fn main() -> Result<()> {
             for d in ["blocks", "key", "masked"] {
                 fs::create_dir(d)?;
             }
-            active.par_iter().try_for_each(|&i| mask(&r, i))
+            active.par_iter().try_for_each(|&i| mask(&r, i, false))
         }
         "fill" => run(&r, &active, true),
         "predict" => run(&r, &active, false),
@@ -170,7 +181,7 @@ fn main() -> Result<()> {
 #[path = "../../src/bin/humidity/physics.rs"]
 mod physics;
 use physics::{from_rh, humidity};
-fn era(dir: &str, cell: &str, name: &str, column: &str) -> Result<Vec<f64>> {
+fn era(dir: &str, cell: &str, name: &str, column: &str, end: usize) -> Result<Vec<f64>> {
     let path = format!("{dir}/{cell}.parquet");
     let m: Value = serde_json::from_slice(&fs::read(format!("{dir}/{cell}.json"))?)?;
     ensure!(
@@ -179,7 +190,7 @@ fn era(dir: &str, cell: &str, name: &str, column: &str) -> Result<Vec<f64>> {
             && m["first_utc"] == "1996-01-01T00:00Z"
             && m["shift"] == 0
             && m["units"] == "degC"
-            && m["hours"] == END - FIRST + 9
+            && m["hours"] == end - FIRST + 9
             && m["sha256"] == digest(&path)?
     );
     let x = read(path)?
@@ -188,10 +199,12 @@ fn era(dir: &str, cell: &str, name: &str, column: &str) -> Result<Vec<f64>> {
         .into_no_null_iter()
         .map(f64::from)
         .collect::<Vec<_>>();
-    ensure!(x.len() == END - FIRST + 9 && x.iter().all(|v| (-120.0..65.).contains(v)));
+    ensure!(x.len() == end - FIRST + 9 && x.iter().all(|v| (-120.0..65.).contains(v)));
     Ok(x)
 }
 fn daily(r: &DataFrame) -> Result<Vec<Vec<f64>>> {
+    let extended = r.height() == 693;
+    let (count, sites) = if extended { (10958, 70) } else { (9498, 508) };
     let m: Value = serde_json::from_slice(&fs::read("prism/dew.json")?)?;
     ensure!(
         m["sha256"] == digest("prism/dew.parquet")?
@@ -199,8 +212,8 @@ fn daily(r: &DataFrame) -> Result<Vec<Vec<f64>>> {
             && m["variable"] == "tdmean"
             && m["product"] == "AN91d"
             && m["end_utc"] == 12
-            && m["days"] == 9498
-            && m["stations"] == 508
+            && m["days"] == count
+            && m["stations"] == sites
     );
     let p = ParquetReader::new(File::open("prism/dew.parquet")?)
         .with_columns(Some(["id", "lat", "lon", "td"].map(String::from).to_vec()))
@@ -210,7 +223,15 @@ fn daily(r: &DataFrame) -> Result<Vec<Vec<f64>>> {
     let ids = p.column("id")?.str()?;
     let values = p.column("td")?.f64()?;
     let mut k = 0;
-    for (sid, v) in days.iter_mut().enumerate() {
+    let mut rows = (0..r.height())
+        .map(|i| Ok((string(r, "id", i)?, i)))
+        .collect::<Result<Vec<_>>>()?;
+    rows.sort_unstable();
+    for (_, sid) in rows {
+        if extended && r.column("rh_first")?.i32()?.get(sid).is_none() {
+            continue;
+        }
+        let v = &mut days[sid];
         if integer(r, "utc_offset", sid)? == -9 {
             continue;
         }
@@ -218,7 +239,7 @@ fn daily(r: &DataFrame) -> Result<Vec<Vec<f64>>> {
         for name in ["lat", "lon"] {
             ensure!(p.column(name)?.f64()?.get(k) == r.column(name)?.f64()?.get(sid));
         }
-        for _ in 0..9498 {
+        for _ in 0..count {
             ensure!(ids.get(k) == Some(id));
             v.push(values.get(k).context("tdmean")?);
             k += 1;
@@ -236,6 +257,7 @@ fn bounded(rh: f64) -> f64 {
     rh.clamp(0.5, 100.)
 }
 struct Weather {
+    donor: bool,
     sid: usize,
     lo: usize,
     west: usize,
@@ -261,17 +283,18 @@ impl Weather {
         let lo = integer(r, "first_t", sid)? as usize;
         let stop = integer(r, "stop_t", sid)? as usize;
         let west = (-integer(r, "utc_offset", sid)?) as usize;
+        let end = if r.height() == 693 { FULL } else { END };
         ensure!(
             lo >= FIRST
-                && stop <= END
+                && stop <= end
                 && stop > lo
                 && matches!(west, 8 | 9)
                 && days.is_empty() == (west == 9)
         );
         let n = stop - lo;
         let cell = string(r, "cell", sid)?;
-        let ta = era("airgrid", cell, "temperature_2m", "temp")?;
-        let td = era("grid", cell, "dew_point_2m", "dew")?;
+        let ta = era("airgrid", cell, "temperature_2m", "temp", end)?;
+        let td = era("grid", cell, "dew_point_2m", "dew", end)?;
         let df = read(format!("temperature/sid={sid}/data_0.parquet"))?;
         ensure!(df.height() == n);
         let mut air = vec![NAN; n];
@@ -312,6 +335,7 @@ impl Weather {
         }
         let coord = |k: &str| r.column(k)?.f64()?.get(sid).context("coordinate");
         let mut s = Self {
+            donor: end == END || r.column("donor")?.bool()?.get(sid).context("donor")?,
             sid,
             lo,
             west,
@@ -363,7 +387,13 @@ impl Weather {
                 * 24
                 + h % 24
         };
-        for (i, &rh) in self.rh.iter().enumerate().filter(|(_, v)| **v > 0.) {
+        for (i, &rh) in self
+            .rh
+            .iter()
+            .take(END.saturating_sub(self.lo))
+            .enumerate()
+            .filter(|(_, v)| **v > 0.)
+        {
             let e = (rh - self.blend[i]).clamp(-40., 40.);
             let b = &mut bins[bin(i)];
             b.0 += e;
@@ -386,7 +416,7 @@ impl Weather {
         let mut out = vec![];
         for p in sites
             .iter()
-            .filter(|p| p.sid != self.sid && p.west == self.west)
+            .filter(|p| p.donor && p.sid != self.sid && p.west == self.west)
         {
             let h = ((self.lat - p.lat).to_radians() / 2.).sin().powi(2)
                 + self.lat.to_radians().cos()
@@ -600,7 +630,7 @@ mod tests {
     fn holdouts_are_anchored_and_respect_natural_gaps() {
         let mut x = vec![true; jan(2021) - jan(2020)];
         x[1400..2500].fill(false);
-        let gaps = blocks("a", jan(2020), x.clone());
+        let gaps = blocks("a", jan(2020), x.clone(), 1996..2022);
         assert_eq!(gaps.len(), 7);
         assert!(gaps.windows(2).all(|p| p[0].end < p[1].start));
         for g in gaps {

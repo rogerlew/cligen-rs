@@ -414,3 +414,13 @@ instantaneous and interval-mean RH source codes and independent grades.
 RH is percent, temperature and dew point °C, pressure and vapor pressure
 deficit kPa. Distinguish measured support and stations without humidity
 sensors in views. Preserve observed values and mark inconsistencies.
+
+## R5 and R6 validation
+
+`bash research/ghcn-rs/snotel/r-validation.sh` rebuilds the
+[humidity validation](../work-packages/20261229-snotel-humidity-validation/protocol.md)
+masks and both sets of predictions without opening moisture answers.
+The validation run uses the 693-site temperature roster. Keep prior
+temperature masks in force. Apply weather calibration only through
+2021. Use 47 eligible humidity donors. The scorer reads the separate
+answer projection once after freezing the paired predictions.
