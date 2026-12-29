@@ -110,7 +110,7 @@ pub(super) fn run(
     bootstrap(out, sites, cases, &scores)
 }
 
-fn counts(n: usize, stream: u64) -> Vec<u32> {
+pub(super) fn counts(n: usize, stream: u64) -> Vec<u32> {
     let mut result = vec![0; n];
     for i in 0..n {
         let x = mix((1 << 63) ^ SEED ^ ((stream << 32) | i as u64));

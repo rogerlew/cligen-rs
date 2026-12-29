@@ -1,5 +1,7 @@
 //! Rate-only CDF regression. Time and class of the peak never enter the loss.
 use super::*;
+#[path = "rate/validation.rs"]
+pub(super) mod validation;
 
 const STEPS: usize = 200;
 const BINS: usize = STEPS * 3;
@@ -14,6 +16,14 @@ struct Rain {
     bin: usize,
 }
 fn rain(q: &Storm, y: i32) -> Rain {
+    let mut row = hourly(q);
+    let h = row.h;
+    assert!(h <= 2 * y && y <= row.pair);
+    // y is the measured half-hour depth in hundredths of a millimeter.
+    row.bin = ((2 * y - h) as usize * STEPS + h as usize / 2) / h as usize;
+    row
+}
+fn hourly(q: &Storm) -> Rain {
     let h = q.max();
     let p = q.h.iter().position(|&v| v == h).unwrap();
     let left = q.h[p - 1] >= q.h[p + 1];
@@ -23,10 +33,6 @@ fn rain(q: &Storm, y: i32) -> Rain {
     let total = q.h.iter().sum::<i32>();
     let ratio = f64::from(other) / f64::from(h);
     let log_h = (f64::from(h) / 100.).ln();
-    // y is half-hour depth in hundredths of a millimeter. The fitted
-    // category is the nearest grid point to the rate ratio 2y/H.
-    assert!(h <= 2 * y && y <= pair);
-    let bin = ((2 * y - h) as usize * STEPS + h as usize / 2) / h as usize;
     let x = [
         log_h,
         ratio,
@@ -42,7 +48,7 @@ fn rain(q: &Storm, y: i32) -> Rain {
         f64::from(pair) / f64::from(h),
         1.,
     ];
-    Rain { x, h, pair, bin }
+    Rain { x, h, pair, bin: 0 }
 }
 
 struct Example {

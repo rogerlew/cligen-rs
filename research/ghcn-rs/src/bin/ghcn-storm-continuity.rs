@@ -229,6 +229,9 @@ fn replay(root: &Path, events: &[Event]) -> Result<(Vec<Case>, Vec<Forecast>)> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().collect();
+    if args.len() == 5 {
+        return rate::validation::run(&args[1..]);
+    }
     let diagnostic = args.len() == 4 && args[3] == "--burst";
     let rate_only = args.len() == 4 && args[3] == "--rate";
     ensure!(
