@@ -246,3 +246,21 @@ or difference through the October reset. Daily controls and cumulative
 states can disagree, so evaluate them separately. Run scoring in a new
 process after hashing predictions. Only the scorer may read the development
 key.
+
+## P3–P5 development experiments
+
+The [experiment](../work-packages/20261229-snotel-p345/package.md)
+uses P2's masked roster and fixed guard budgets. `rain-grid` packs the
+404 development cells as precipitation in mm with JSON sidecars.
+Each series begins at 1996-01-01 00 UTC, includes 227,928 hours through
+2021 and nine more intervals to cover the final local day. Use a single
+one-hour shift from interval end to interval start. Reject missing,
+misaligned or corrupt grid data. Neither local reporting days nor
+station support change with the addition of ERA5.
+
+`experiments` reads the same masked views as `baselines` plus station
+elevations and grid precipitation. P3–P5 preserve observed daily totals
+and the P2 guarded gauge budget whenever available. Return `g3–g5`
+for masked gauge states and `p3–p5` for interval rain on every
+development core hour. Score in a separate process paired to frozen
+P2 predictions by block and local hour.

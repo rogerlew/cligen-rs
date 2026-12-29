@@ -2,6 +2,7 @@
 mod baseline;
 mod grid;
 mod impute;
+mod rain_grid;
 mod screen;
 use anyhow::{Context, Result, bail, ensure};
 use chrono::{NaiveDate, NaiveDateTime};
@@ -265,7 +266,13 @@ fn main() -> Result<()> {
         .nth(1)
         .context("missing archive operation")?;
     if mode == "baselines" {
-        return baseline::run();
+        return baseline::run(false);
+    }
+    if mode == "experiments" {
+        return baseline::run(true);
+    }
+    if mode == "rain-grid" {
+        return rain_grid::run();
     }
     if mode == "screen" {
         return screen::run();
@@ -296,7 +303,7 @@ fn main() -> Result<()> {
         "verify" => Action::Verify,
         "prune" => Action::Prune,
         _ => bail!(
-            "expected pack, verify, prune, one, prune-one, grid, screen, precip, baselines or pilot"
+            "expected pack, verify, prune, one, prune-one, grid, screen, precip, baselines, rain-grid, experiments or pilot"
         ),
     };
     let jobs = fs::read_to_string("queue")?;

@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-Use the [SNOTEL P2 daily baseline](work-packages/20261229-snotel-baselines/package.md) to test wet-day selection and heavy-day bias. Evaluate hourly timing separately with more direct stations before integration.
+Compare P2 plus ERA5 directly with [SNOTEL P5](work-packages/20261229-snotel-p345/package.md) before freezing a daily outage method. Evaluate hourly timing with more direct stations before integration.
 
 Extend the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
 for 1980–2025. Freeze station and time exclusions and test gauge lags

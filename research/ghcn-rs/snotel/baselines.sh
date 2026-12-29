@@ -24,7 +24,7 @@ time "$bin" baselines
 shasum -a256 pred/*.parquet > predictions.sha256
 cmp predictions.sha256 "$pkg/artifacts/predictions.sha256"
 # Only this process opens the development key.
-time duckdb -list -readonly "$fixture/development.duckdb" < "$src/baseline-score.sql"
+time cat "$src/baseline-score.sql" "$src/precip-metrics.sql" | duckdb -list -readonly "$fixture/development.duckdb"
 for expected in "$pkg/artifacts/"*.csv; do
  cmp "$expected" "reports/${expected##*/}"
 done

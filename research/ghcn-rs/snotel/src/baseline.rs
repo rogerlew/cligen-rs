@@ -2,6 +2,9 @@
 use super::*;
 use chrono::{Datelike, Days};
 use std::ops::Range;
+#[path = "experiment.rs"]
+mod experiment;
+use experiment::Experiment;
 
 const END: usize = 368184; // First excluded local hour, 2022-01-01.
 const DAY: usize = 24;
@@ -269,7 +272,13 @@ struct Panel {
     resets: Vec<bool>,
 }
 impl Panel {
-    fn predict(&self, cases: &DataFrame, i: usize, out: &mut Output) -> Result<()> {
+    fn predict(
+        &self,
+        cases: &DataFrame,
+        i: usize,
+        out: &mut Output,
+        extra: Option<&Experiment>,
+    ) -> Result<()> {
         let get = |key| index(cases, key, i);
         let sid = get("sid")?;
         let site = &self.sites[sid];
@@ -319,26 +328,35 @@ impl Panel {
         };
         let total = budget(left, right);
         let flat = total.is_some_and(|x| x > 0.) && peer.iter().sum::<f64>() == 0.;
-        let mut uniform = peer.clone();
-        let mut constrained = peer.clone();
-        if let Some(mm) = total {
-            uniform.fill(mm / profiles.len() as f64);
-            normalize(&mut constrained, mm);
-        } else if outage {
-            for (k, x) in uniform.iter_mut().enumerate() {
-                *x = site.normal[self.months[a / DAY + k]]
+        let paths = if let Some(exp) = extra {
+            exp.predict(self, sid, a, &profiles, total)
+        } else {
+            let mut uniform = peer.clone();
+            let mut constrained = peer.clone();
+            if let Some(mm) = total {
+                uniform.fill(mm / profiles.len() as f64);
+                normalize(&mut constrained, mm);
+            } else if outage {
+                for (k, x) in uniform.iter_mut().enumerate() {
+                    *x = site.normal[self.months[a / DAY + k]]
+                }
             }
-        }
-        for (model, days) in [uniform, peer, constrained].into_iter().enumerate() {
-            let mut rain = Vec::with_capacity(b - a);
-            for (p, amount) in profiles.iter().zip(days) {
-                rain.extend(if model == 0 {
-                    [amount / 24.; 24]
-                } else {
-                    p.weights.map(|x| x * amount)
-                });
+            let mut paths: [Vec<f64>; 3] = std::array::from_fn(|_| Vec::new());
+            for (model, days) in [uniform, peer, constrained].into_iter().enumerate() {
+                let mut rain = Vec::with_capacity(b - a);
+                for (p, amount) in profiles.iter().zip(days) {
+                    rain.extend(if model == 0 {
+                        [amount / 24.; 24]
+                    } else {
+                        p.weights.map(|x| x * amount)
+                    });
+                }
+                paths[model] = rain;
             }
-            if model != 1
+            paths
+        };
+        for (model, rain) in paths.into_iter().enumerate() {
+            if (extra.is_some() || model != 1)
                 && let Some(mm) = total
             {
                 ensure!((rain.iter().sum::<f64>() - mm).abs() < 1e-7, "budget");
@@ -374,7 +392,7 @@ fn calendar() -> (Vec<usize>, Vec<bool>) {
         })
         .unzip()
 }
-pub fn run() -> Result<()> {
+pub fn run(experiment: bool) -> Result<()> {
     let (months, resets) = calendar();
     let sites = sites(&months)?;
     let peers = (0..sites.len()).map(|i| peers(&sites, i)).collect();
@@ -385,6 +403,7 @@ pub fn run() -> Result<()> {
         resets,
     };
     let cases = frame("cases.parquet")?;
+    let extra = experiment.then(|| Experiment::new(&panel)).transpose()?;
     fs::create_dir("pred")?;
     (0..cases.height())
         .into_par_iter()
@@ -394,14 +413,19 @@ pub fn run() -> Result<()> {
             let mut o = Output::default();
             for i in idx {
                 panel
-                    .predict(&cases, i, &mut o)
+                    .predict(&cases, i, &mut o, extra.as_ref())
                     .with_context(|| format!("case {i}"))?;
             }
             let [g0, g1, g2] = o.gauge;
             let [p0, p1, p2] = o.rain;
-            let mut df = df!("block"=>o.block,"t"=>o.t,"donors"=>o.donors,"timed"=>o.timed,
+            let mut df = if experiment {
+                df!("block"=>o.block,"t"=>o.t,"g3"=>g0,"g4"=>g1,"g5"=>g2,
+                    "p3"=>p0,"p4"=>p1,"p5"=>p2)?
+            } else {
+                df!("block"=>o.block,"t"=>o.t,"donors"=>o.donors,"timed"=>o.timed,
             "bounded"=>o.bounded,"flat"=>o.flat,
-            "g0"=>g0,"g1"=>g1,"g2"=>g2,"p0"=>p0,"p1"=>p1,"p2"=>p2)?;
+            "g0"=>g0,"g1"=>g1,"g2"=>g2,"p0"=>p0,"p1"=>p1,"p2"=>p2)?
+            };
             ParquetWriter::new(File::create(format!("pred/{part:03}.parquet"))?)
                 .set_parallel(false)
                 .finish(&mut df)?;

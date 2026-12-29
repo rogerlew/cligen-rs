@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-snotel-p345](20261229-snotel-p345/package.md) | EXECUTED-COMPLETE — P3–P5 paired with P2, full ERA5 development coverage. |
 | [20261229-snotel-baselines](20261229-snotel-baselines/package.md) | EXECUTED-COMPLETE — P0–P2 precipitation development results across 534 stations. |
 | [20261229-snotel-precip](20261229-snotel-precip/package.md) | EXECUTED-COMPLETE — 652 stations, 173,167 precipitation holdouts and separate development and reserved keys. |
 | [20261229-snotel-screen](20261229-snotel-screen/package.md) | EXECUTED-COMPLETE — 934 stations, channel eligibility and gap characterization, 643 hourly-era candidates. |
