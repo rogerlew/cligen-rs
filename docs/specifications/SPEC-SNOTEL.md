@@ -450,3 +450,7 @@ For a paired site, consider each complete run of missing speed inside its speed 
 In the policy database, `startup_prior` is nullable. It records 0 or 6 only on N7 rows. Code 7 in `speed_method` or `bearing_method` denotes an emitted N7 estimate. Calm has no inferred bearing. The metadata fields `interior`, `external` and `direction_only` describe defaults. See the [acceptance checks](../work-packages/20261229-snotel-wind-policy/protocol.md).
 
 The internal `wind-policy-stage.sh` takes a fresh working directory containing preflighted `stations.parquet`, `source/sid=*/data_0.parquet` and `grid/` in the same format as `wind-input.sql` and the S8 grid cache. Require dense zero-based station indices in order, at least one bearing sensor and no speed-only sites. Keep the S8 grid coverage and clocks. It writes `filled/` and `policy.duckdb` for further QC. The outer replay owns snapshot identity, warning checks and publication.
+
+## SNOTEL solar development
+
+Run `bash research/ghcn-rs/snotel/solar.sh` for the [shortwave development panel](../work-packages/20261229-snotel-solar/protocol.md). The solar archive uses S8 `sid,t`, local standard hour beginning, W/m² hourly mean downwelling shortwave, and MJ/m² for complete local days. Use the original grades 3 verified, 2 corrected, 1 agency estimate, 0 missing. Keep measured records inside their half-open channel ranges. Separate `modeled` estimates over air support for sites without any in-window reading. Preserve source values and warning flags. No inferred sensor installation date.
