@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-snotel-wind-policy](20261229-snotel-wind-policy/package.md) | EXECUTED-COMPLETE — Route joint wind gaps with two anchors and exactly zero or six prior vectors to N7. All 70,017,322 existing hours retain their original estimates and grades. |
 | [20261229-snotel-wind-hybrid](20261229-snotel-wind-hybrid/package.md) | EXECUTED-COMPLETE — N7 improved both metrics at zero and six simulated prior hours on a separate group of 25 stations. Keep the existing archive. |
 | [20261229-snotel-wind-validation](20261229-snotel-wind-validation/package.md) | EXECUTED-COMPLETE — N2 and N4 beat ERA5 on speed and vector error in four independent tests. Strong winds remain underestimated. |
 | [20261229-snotel-wind](20261229-snotel-wind/package.md) | EXECUTED-COMPLETE — N2 for interior wind gaps and N4 for modeled wind. Replayed the 534-site archive with separate wind quality flags. |
