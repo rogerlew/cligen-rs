@@ -403,3 +403,14 @@ sites. Preserve the v1 calendar and masked hours, generate new local-day
 targets, and fit both S8 calibrations only through 2021. Keep the same
 prediction and route schema. Only the separate aggregate scorer reads the
 new sealed projection.
+
+## Humidity development
+
+Run `bash research/ghcn-rs/snotel/humidity.sh` with the S8 development
+archive and temperature grids. Use the [joint holdout protocol](../work-packages/20261229-snotel-humidity/protocol.md).
+Rust example `humidity` provides `grid`, `mask`, `predict` and `fill` stages.
+The research DuckDB uses `sid,t` on the S8 local standard clock. Keep
+instantaneous and interval-mean RH source codes and independent grades.
+RH is percent, temperature and dew point °C, pressure and vapor pressure
+deficit kPa. Distinguish measured support and stations without humidity
+sensors in views. Preserve observed values and mark inconsistencies.
