@@ -18,7 +18,7 @@ axes. A revision of one does not imply a revision of another.
 
 For SNOTEL forcing, use [guarded R5 within humidity records and separately labeled R6 estimates](work-packages/20261229-snotel-humidity-validation/package.md) where humidity is unavailable. Review prolonged zero reports before using derived vapor pressure. Check transfer in Alaska during concurrent temperature outages before making regional claims for R6. The humidity validation targets are spent.
 
-Next, inventory SNOTEL wind speed, direction and sensor height. Establish usable record spans and paired holdouts before selecting a wind reconstruction.
+Independently test [SNOTEL wind N2 and N4](work-packages/20261229-snotel-wind/package.md) at reserved sites and in later years. Separate the no-history simulation from gap filling. Report performance during strong winds and where source maxima conflict with hourly means. Review the affected sensor periods before integration.
 
 Use [validated S8](work-packages/20261229-snotel-s8-validation/package.md) for retrospective SNOTEL temperature reconstruction within observed support. Retain the fallback when native controls are absent. Audit control provenance and availability during genuine sensor failures before making outage claims. Temperature v1 and v2 targets are spent.
 

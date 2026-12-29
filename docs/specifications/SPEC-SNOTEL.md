@@ -424,3 +424,11 @@ The validation run uses the 693-site temperature roster. Keep prior
 temperature masks in force. Apply weather calibration only through
 2021. Use 47 eligible humidity donors. The scorer reads the separate
 answer projection once after freezing the paired predictions.
+
+## SNOTEL wind development
+
+Run `bash research/ghcn-rs/snotel/wind-archive.sh` with the screened AWDB snapshot and S8 development database. The [protocol](../work-packages/20261229-snotel-wind/protocol.md) fixes the tests and selection rule. Rust example `wind` packs the grid, masks both channels, predicts the held intervals and refits on all available development observations. The grid contains Copernicus ERA5 10 m eastward and northward components in m/s, sampled through 09 UTC 1 January 2022. Average the two bracketing vectors for each local hourly interval.
+
+Use the S8 `sid,t` keys. `s_first,s_stop` and `d_first,d_stop` are separate half-open channel ranges. Restrict measured channels to those ranges. Model missing speed at direction-only sites over the direction record. At sites with neither sensor label estimates separately and stay within S8 air support. Preserve WSPDV converted from mph with factor 0.44704 and WDIRV in degrees, with `qs,qd` codes 3 verified, 2 corrected, 1 estimated and 0 missing. Retain original 0 and 360 bearings. The `direction` view column is the meteorological direction from which wind blows, normalized to [0,360) for positive speeds only. Calm has zero vector components and undefined direction. No sensor height is inferred.
+
+Use `reviewed_hours` for the additional post-fit wind checks. Join the same station and hour to `wind_review` for flagged hours only. In `review_flags`, set bit 1 for speed ≥30 m/s, bit 2 if speed exceeds the WSPDX::1 maximum by more than 5 m/s and bit 4 on a run of at least 24 consecutive reported zero speeds. Apply the same local clock, grades and duplicate rules to hourly maxima and screen to 0–200 mph. The diagnostic is available at paired sites only and does not change the reconstruction. See `wind_review_reasons` in the archive.

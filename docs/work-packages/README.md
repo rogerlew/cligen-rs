@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-snotel-wind](20261229-snotel-wind/package.md) | EXECUTED-COMPLETE — N2 for interior wind gaps and N4 for modeled wind. Replayed the 534-site archive with separate wind quality flags. |
 | [20261229-snotel-humidity-validation](20261229-snotel-humidity-validation/package.md) | EXECUTED-COMPLETE — R5 and R6 passed all four RH tests with measured and reconstructed air. Sensorless transfer remains simulated. |
 | [20261229-snotel-humidity](20261229-snotel-humidity/package.md) | EXECUTED-COMPLETE — Joint RH and dew point development on 47 observed sites with separately labeled estimates for 487 sites without RH. |
 | [20261229-snotel-s8-validation](20261229-snotel-s8-validation/package.md) | EXECUTED-COMPLETE — S8 passed five temperature comparisons against S4 on 1,783,794 new targets, including transfer to 41 additional sites. |
