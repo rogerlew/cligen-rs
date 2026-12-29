@@ -440,3 +440,11 @@ Use `reviewed_hours` for the additional post-fit wind checks. Join the same stat
 ## Limited-history wind development
 
 `bash research/ghcn-rs/snotel/wind-hybrid.sh` replays the [N5–N7 experiment](../work-packages/20261229-snotel-wind-hybrid/protocol.md) on development stations. Never reuse original target days. Keep the same immediate endpoints for each trial and count usable calibration vectors strictly before the left endpoint. Compare N2, N4 and the three hybrids on identical targets. Freeze the choice before scoring the second group of stations. The experiment does not change the wind archive.
+
+## Wind policy for subsequent S8 builds
+
+Run `bash research/ghcn-rs/snotel/wind-policy.sh [new.duckdb]` to check the policy against the pinned development panel. Without an output path discard the scratch database. Publish only to a new path. The historical replay and archive remain v1.
+
+For a paired site, consider each complete run of missing speed inside its speed record. Require missing bearing throughout, coverage inside the bearing record and usable observed wind at both adjacent hours. Count valid observed vectors strictly before the left anchor, including calm without bearing. At exactly 0 or 6 use N7 with those vectors, the two anchors and N4 peers. Use N2 elsewhere. Keep N4 for absent speed sensors and the circular bridge for direction-only gaps.
+
+In the policy database, `startup_prior` is nullable. It records 0 or 6 only on N7 rows. Code 7 in `speed_method` or `bearing_method` denotes an emitted N7 estimate. Calm has no inferred bearing. The metadata fields `interior`, `external` and `direction_only` describe defaults. See the [acceptance checks](../work-packages/20261229-snotel-wind-policy/protocol.md).
