@@ -1,0 +1,4 @@
+kind,method,sites,hours,daylight_hours,review_hours,mean_wm2,max_wm2
+measured,3,36,555564,116975,6396,20.66141,995.90138
+measured,6,36,3009695,1849438,37746,103.98122,1500.0
+modeled,5,498,68481583,37213048,0,184.7897,1110.00667
