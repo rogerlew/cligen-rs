@@ -16,6 +16,8 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
+Finish the [SNOTEL archive](work-packages/20261229-snotel/package.md), reconcile missing series and validate mountain station forcing on independent years before integration.
+
 Extend the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
 for 1980–2025. Freeze station and time exclusions and test gauge lags
 against the [regional storm controls](work-packages/20261228-ghcnh-imputation/artifacts/regional-development.md).

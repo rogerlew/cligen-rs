@@ -52,6 +52,8 @@ run `bash research/ghcn-rs/station-records/replay.sh` with the national metadata
 
 For the [50-station parameter pilot roster](../../docs/work-packages/20261229-station-pilot/package.md), run `bash research/ghcn-rs/station-records/pilot.sh` with the national metadata and I0 cache.
 For the [observational station archive](../../docs/work-packages/20261229-station-archive/package.md), run `bash research/ghcn-rs/station-archive/replay.sh`. The DuckDB includes daily and monthly RH extrema. Keep these unmasked measurements out of imputation experiments.
+The standalone [SNOTEL workflow](../../docs/work-packages/20261229-snotel/package.md) covers acquisition, recovery, hash checks and development DuckDB replay. Keep this cache separate from the GHCNh database.
+
 For the [national database](../../docs/work-packages/20261229-station-national/package.md), run `bash research/ghcn-rs/station-national/replay.sh` from the repository root with the screened national inputs and forcing caches documented there. The command writes a standalone `climate.duckdb` with 202 stations. Read the [schema and masks](../../docs/specifications/SPEC-STATION-CLIMATE.md) before treating any channel as observed.
 
 For the [50-station pilot](../../docs/work-packages/20261229-station-reconstruction/package.md), run `bash research/ghcn-rs/station-reconstruction/replay.sh` at repository root. Open the resulting `climate.duckdb` read-only. See the [schema and flags](../../docs/specifications/SPEC-STATION-CLIMATE.md).
