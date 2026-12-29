@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-snotel-s8](20261229-snotel-s8/package.md) | EXECUTED-COMPLETE — Guarded estimated temperature extrema improved both development tests against S7. Await fresh confirmation. |
 | [20261229-snotel-temperature-validation](20261229-snotel-temperature-validation/package.md) | EXECUTED-COMPLETE — S7 passed the hourly tolerance but missed the daily extrema criterion in both later-year folds. Hold promotion. |
 | [20261229-snotel-temperature](20261229-snotel-temperature/package.md) | EXECUTED-COMPLETE — S0–S7 development holdouts and hourly reconstruction at 534 sites. Separate daily controls and complete outage estimates. |
 | [20261229-snotel-validation](20261229-snotel-validation/package.md) | EXECUTED-COMPLETE — P8 with P7 fallback reduced daily MAE in all three reserved folds. Direct hourly evidence remains limited to one station. |

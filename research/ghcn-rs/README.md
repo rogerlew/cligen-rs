@@ -74,6 +74,8 @@ Run `bash research/ghcn-rs/snotel/temperature.sh` after preparing the screened r
 
 Run `bash research/ghcn-rs/snotel/thermal-validation.sh` with the development caches to verify [S7 validation forecasts](../../docs/work-packages/20261229-snotel-temperature-validation/package.md) without reopening the temperature key. S7 missed the daily criterion in two folds and remains exploratory.
 
+Run `bash research/ghcn-rs/snotel/s8.sh` with the same development caches to replay [S8](../../docs/work-packages/20261229-snotel-s8/package.md). It checks estimated daily extrema, repeats the development tests with extra 24-hour gaps and builds a separate DuckDB. Run `cargo test --manifest-path research/ghcn-rs/snotel/Cargo.toml --example s8` for its guard tests.
+
 For the [national database](../../docs/work-packages/20261229-station-national/package.md), run `bash research/ghcn-rs/station-national/replay.sh` from the repository root with the screened national inputs and forcing caches documented there. The command writes a standalone `climate.duckdb` with 202 stations. Read the [schema and masks](../../docs/specifications/SPEC-STATION-CLIMATE.md) before treating any channel as observed.
 
 For the [50-station pilot](../../docs/work-packages/20261229-station-reconstruction/package.md), run `bash research/ghcn-rs/station-reconstruction/replay.sh` at repository root. Open the resulting `climate.duckdb` read-only. See the [schema and flags](../../docs/specifications/SPEC-STATION-CLIMATE.md).

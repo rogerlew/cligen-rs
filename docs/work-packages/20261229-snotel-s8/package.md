@@ -32,3 +32,9 @@ On [natural gaps](artifacts/natural.csv), S8 changed 1,916 hours on partial days
 Run `bash research/ghcn-rs/snotel/s8.sh` after preparing the S7 development caches. The [replay](../../../research/ghcn-rs/snotel/s8.sh) checks both mask projections, paired forecasts, restored observations and reports. The ignored `raw/temperature.duckdb` retains the previous research schema and adds `decisions` for the 38,965 natural gap hours on eligible dates. Method 5 marks the 8,588 changed hours at 73 sites. See [SPEC-SNOTEL](../../specifications/SPEC-SNOTEL.md) for route codes.
 
 Fresh confirmation still needs previously unscored targets and evidence on how estimated extrema were produced. AWDB controls and PRISM may reuse the hidden measurements. These tests cannot establish performance during a real sensor failure where those upstream inputs disappear.
+
+## Verification and disposition
+
+EXECUTED-COMPLETE. The cached replay took 45.7 seconds with four Rust workers. The initial S7 forecast took 2.08 seconds and S8 added 1.26 seconds. Peak sampled process memory was 1,982 MiB with the 4 GiB watchdog active. The S7 validation freeze still verifies. Formatting, Clippy with warnings denied and default tests passed across the research crates and workspace, 419 passed and 10 ignored. All three dedicated S8 tests passed separately.
+
+Independent reviewer `continuity_review` checked `b329087..f28b10b` against the protocol and reconciled decisions, support, tails and aggregate errors. The reviewer found that replay initially left an existing local database unchecked. We added [row counts and order-independent signatures](artifacts/database.csv) for all six stored tables. Replay checked both the fresh build and existing file read-only. This compares logical contents, without checking view definitions or binary file layout. The reviewer verified that fix and the additional diagnostics through `c4b49fd`. No outstanding findings.
