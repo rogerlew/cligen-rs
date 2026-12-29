@@ -1,0 +1,6 @@
+panel,site_gain_pct,pooled_gain_pct,low_pct,high_pct,gain_ok,interval_ok,pooled_ok,brier_ok,tail_ok,coverage_ok,decision
+common,77.90660519180052,77.73995527036723,76.84877801102805,78.86708263009233,true,true,true,true,true,true,pass
+external,75.97646307397368,76.0098204151802,75.00045647585065,76.8734872733742,true,true,true,true,true,true,pass
+matched,75.47635617696146,75.51907074011191,74.44505879461467,76.39684253728316,true,true,true,true,true,true,pass
+spatial,80.28445862307315,80.37770988917535,78.47048398280138,81.68070061393088,true,true,true,true,true,true,pass
+temporal,77.82752685004206,77.71318742797048,76.80861968054151,78.83266949026489,true,true,true,true,true,true,pass
