@@ -44,6 +44,8 @@ For [burst intensity and clock sensitivity](../../docs/work-packages/20261229-bu
 run `bash research/ghcn-rs/intensity/burst/replay.sh` with the verified continuity cache.
 For [whole-event peak rate estimation](../../docs/work-packages/20261229-burst-rate/package.md#replay-and-attribution),
 run `bash research/ghcn-rs/intensity/rate/replay.sh` with the same cache.
+For the [completed 2018 R2 stability check](../../docs/work-packages/20261229-rate-validation/results.md#data-and-replay),
+run `bash research/ghcn-rs/intensity/validation/replay.sh` with the continuity cache. The script fetches missing 2018 NOAA inputs.
 
 ## Edit and run
 
