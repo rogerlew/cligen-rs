@@ -1,0 +1,11 @@
+fold,grade,daily_delta,hourly_delta,daily_pass,hourly_pass
+new_joint,2,-0.0127016,0.0062508,true,true
+new_joint,3,-0.0011621,-0.0110962,true,true
+new_station,2,-0.1539832,-0.0775962,true,true
+new_station,3,-0.0160765,-0.0053984,true,true
+repeat_joint,2,-0.0186017,0.0062974,true,true
+repeat_joint,3,-0.0094362,0.0036357,true,true
+repeat_station,2,-0.032762,-0.0009862,true,true
+repeat_station,3,-0.0327628,0.0018187,true,true
+time,2,-0.0214967,0.0083169,true,true
+time,3,-0.0141381,0.0089266,true,true
