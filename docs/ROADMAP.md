@@ -31,6 +31,7 @@ Freeze independent evaluation before national confirmation. Reserve
 1996–2025 for future normals and station parameter generation.
 Keep [I0 hourly peak adjustments](work-packages/20261229-hourly-peaks/results.md) external to generation. Check physical recovery against independent subhourly records before extending to unsupported climates.
 Keep Fullhart for supported stations after the [I7 station test](work-packages/20261229-hourly-peaks-i7/results.md). Test TimePk and summer peak bias on longer records with fresh confirmation. Evaluate [I6 multiple pulses](work-packages/20261229-hourly-peaks-i6/results.md) separately for WEPP-Forest replay against uniform forcing.
+Check the intensity of I3 members that capture [bursts across the hour](work-packages/20261229-storm-continuity/results.md). Use shifted aggregation clocks to test sensitivity to boundary placement.
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).
 
 ## 2027 US station database and stochastic forcing

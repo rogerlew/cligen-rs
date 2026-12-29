@@ -1,0 +1,8 @@
+model,support,sites,events,brier_gain_pct,burst_gain_pct,crps_gain_pct
+C1,available,108,2701,4.8971,11.625,2.30513
+C2,available,94,2680,0.17149,-0.21681,0.08396
+C3,available,41,1262,-0.97599,-1.11991,0.14027
+C3,two_wet,8,205,-2.12782,-2.4898,-0.50565
+C4,available,108,2760,5.06064,11.09305,2.30374
+C5,available,108,2760,4.85986,10.8022,2.41416
+C5,two_wet,8,205,0.53937,1.43034,-3.22176

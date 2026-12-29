@@ -38,6 +38,9 @@ run `bash research/ghcn-rs/intensity/i6/replay.sh` at the frozen implementation 
 For [I7 station parameter recovery](../../docs/work-packages/20261229-hourly-peaks-i7/package.md#replay-and-attribution),
 run `bash research/ghcn-rs/intensity/i7/replay.sh` with the I2 native cache and I6 forecasts. The script verifies the I0 map and produces research Parquet and a JSON sidecar.
 
+For [hourly burst identification](../../docs/work-packages/20261229-storm-continuity/package.md#replay-and-provenance),
+run `bash research/ghcn-rs/intensity/continuity/replay.sh` with the I3 and I4R development outputs and national masked hourly inputs.
+
 ## Edit and run
 
 From the repository root, with the [pinned NOAA cache](../ghcn/README.md#historical-download-and-pilot-tooling)

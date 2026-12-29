@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-storm-continuity](20261229-storm-continuity/results.md) | EXECUTED-COMPLETE — Tested six hourly classifiers on 2,761 heavy wet pairs. Combined fields improved peak CRPS by 4.31%. Keep I3. |
 | [20261229-heavy-storm-diagnostics](20261229-heavy-storm-diagnostics/results.md) | EXECUTED-COMPLETE — Of 63 U.S. peak underestimates exceeding 20 mm/h, 62 required an hour-boundary crossing. No model changes. |
 | [20261229-hourly-peaks-i7](20261229-hourly-peaks-i7/results.md) | EXECUTED-COMPLETE — Short-record station reconstruction reduced peak MAE but failed the primary bias rule. Retained Fullhart and advanced TimePk to longer-record testing. |
 | [20261229-hourly-peaks-i6](20261229-hourly-peaks-i6/results.md) | EXECUTED-COMPLETE — Independent event transfer passed all five comparisons. I3 reduced peak CRPS by 80.28% in held states. Timing and German interval coverage remain limitations. |
