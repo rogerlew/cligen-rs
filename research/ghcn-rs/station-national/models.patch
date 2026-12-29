@@ -1,0 +1,105 @@
+--- wind.rs
++++ wind.rs
+@@ -5,2 +5 @@
+-    let df = frame(format!("vectors/station={id}/data_0.parquet"))?;
+-    let hours = df.column("hr")?.i32()?;
++    let path = PathBuf::from(format!("vectors/station={id}/data_0.parquet"));
+@@ -8,8 +7,12 @@
+-    for ((t, speed), d) in hours
+-        .iter()
+-        .zip(col(&df, "speed")?)
+-        .zip(col(&df, "bearing")?)
+-    {
+-        let hr = t.context("wind hour")? as usize;
+-        ensure!((s.lo..s.hi).contains(&hr) && obs[hr - FIRST].is_none());
+-        obs[hr - FIRST] = Some(Wind::measured(speed, d));
++    if path.exists() {
++        let df = frame(&path)?;
++        let hours = df.column("hr")?.i32()?;
++        for ((t, speed), d) in hours
++            .iter()
++            .zip(col(&df, "speed")?)
++            .zip(col(&df, "bearing")?)
++        {
++            let hr = t.context("wind hour")? as usize;
++            ensure!((s.lo..s.hi).contains(&hr) && obs[hr - FIRST].is_none());
++            obs[hr - FIRST] = Some(Wind::measured(speed, d));
++        }
+@@ -70,0 +74,6 @@
++    // Preserve an observed scalar speed at sites without a usable paired history.
++    // Paired training data alone enter the neighbor graph.
++    let scalar = col(&frame(format!("obs/{}.parquet", site.id))?, "wind_speed")?;
++    let sparse = site.obs.iter().flatten().count() < 720;
++    let first = site.obs.iter().position(Option::is_some).unwrap_or(LEN);
++    let last = site.obs.iter().rposition(Option::is_some).unwrap_or(0);
+@@ -76,0 +86,3 @@
++            if !(first..=last).contains(&t) {
++                return w2[t];
++            }
+@@ -83 +95,9 @@
+-        let direction = if site.obs[t].is_some() && v.s > 0. {
++        let reported = scalar[t - site.start];
++        let speed_ms = if (sparse || !(first..=last).contains(&t)) && reported.is_finite() {
++            reported
++        } else {
++            v.s
++        };
++        let direction = if speed_ms == 0. {
++            None
++        } else if site.obs[t].is_some() && v.s > 0. {
+@@ -88 +108 @@
+-        let use_grid = v.s > 0. && direction.is_none();
++        let use_grid = speed_ms > 0. && direction.is_none();
+@@ -90,2 +110,2 @@
+-            [Some(t), t.checked_sub(1), Some(t + 1)]
+-                .into_iter()
++            (0..=24)
++                .flat_map(|k| [t.checked_sub(k), Some(t + k)])
+@@ -100 +120 @@
+-        speed.push(v.s);
++        speed.push(speed_ms);
+--- rain.rs
++++ rain.rs
+@@ -5,2 +5,3 @@
+-// Frozen pilot spike review only. Keep originals in the observation columns.
+-fn spike(y: f64) -> bool {
++// Preserve originals but exclude the repeated spikes from the amount pools.
++// The five high codes were identified at USW00003104 in February and January.
++fn spike(id: &str, y: f64) -> bool {
+@@ -7,0 +9 @@
++        || (id == "USW00003104" && matches!(y, 759.5 | 762.0 | 764.5 | 767.1 | 769.6))
+@@ -15 +17 @@
+-            if y.is_finite() && !spike(y) {
++            if y.is_finite() && !spike(&e.id, y) {
+@@ -35 +37 @@
+-        if spike(*y) {
++        if spike(id, *y) {
+@@ -61 +63 @@
+-    let transitions = transitions(&x, &weather)?;
++    let transitions = transitions(&x, &weather).with_context(|| id.clone())?;
+--- moist.rs
++++ moist.rs
+@@ -90,0 +91,3 @@
++    let mut observed = (0..s.len()).filter(|&i| o.rh[i].is_finite() || o.td[i].is_finite());
++    let first = observed.next().context("no humidity record")?;
++    let last = observed.next_back().unwrap_or(first);
+@@ -135 +138,7 @@
+-        let y = resolve(raw, air[i], td, true);
++        let supported = (first..=last).contains(&i);
++        let y = resolve(
++            raw,
++            air[i],
++            if supported { td } else { loc.era[i] },
++            supported,
++        );
+--- storm_kernel.rs
++++ storm_kernel.rs
+@@ -80,0 +81,2 @@
++        // Compensate the loss reduction so line search can resolve the final Newton step.
++        let mut correction = 0.;
+@@ -83 +85,4 @@
+-            value += r.count * (z.max(0.) + (-z.abs()).exp().ln_1p()) - r.wet * z;
++            let term = r.count * (z.max(0.) + (-z.abs()).exp().ln_1p()) - r.wet * z - correction;
++            let sum = value + term;
++            correction = (sum - value) - term;
++            value = sum;
