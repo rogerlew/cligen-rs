@@ -18,6 +18,9 @@ reuse the masked wind inputs with new outage schedules.
 The [blind daily wind comparison](../../docs/work-packages/20261228-wind-comparison/results.md)
 uses the second schedule and scores frozen W5G on complete hidden days.
 
+For the [I0 hourly peak experiment](../../docs/work-packages/20261229-hourly-peaks/package.md#replay-and-outputs),
+run `bash research/ghcn-rs/intensity/replay.sh` with the national masked archive.
+
 ## Edit and run
 
 From the repository root, with the [pinned NOAA cache](../ghcn/README.md#historical-download-and-pilot-tooling)

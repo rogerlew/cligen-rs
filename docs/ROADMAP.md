@@ -29,6 +29,7 @@ Retain T14 with T13 fallback as the selected candidate. The [64-station validati
 Keep partial PRISM switching experimental after the [six-hour taper trial](work-packages/20261228-air-taper/results.md). Any replacement must jointly check changes at the switch, adjoining hours and daily extrema on separate dates.
 Freeze independent evaluation before national confirmation. Reserve
 1996–2025 for future normals and station parameter generation.
+Keep [I0 hourly peak adjustments](work-packages/20261229-hourly-peaks/results.md) external to generation. Check physical recovery against independent subhourly records before extending to unsupported climates.
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).
 
 ## 2027 US station database and stochastic forcing

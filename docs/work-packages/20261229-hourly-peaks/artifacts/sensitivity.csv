@@ -1,0 +1,7 @@
+split,model,equal_station_mae,equal_class_mae
+class,pooled,0.0725303,0.15678571
+class,ridge,0.08844509,0.1240592
+class,train_mean,0.10914996,0.17169231
+tile,pooled,0.0725303,0.15678571
+tile,ridge,0.07090978,0.12098439
+tile,train_mean,0.07509913,0.15744426
