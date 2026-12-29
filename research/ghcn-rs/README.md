@@ -64,6 +64,8 @@ Run `bash research/ghcn-rs/snotel/experiments.sh` for the [P3–P5 comparison](.
 
 Run `bash research/ghcn-rs/snotel/p6.sh` to compare [P6](../../docs/work-packages/20261229-snotel-p6/package.md) with the frozen P2 and P5 predictions on identical development hours.
 
+Run `bash research/ghcn-rs/snotel/p7.sh` to isolate the [P7 wet-day taper](../../docs/work-packages/20261229-snotel-p7/package.md) against frozen P5 and P6 predictions.
+
 For the [national database](../../docs/work-packages/20261229-station-national/package.md), run `bash research/ghcn-rs/station-national/replay.sh` from the repository root with the screened national inputs and forcing caches documented there. The command writes a standalone `climate.duckdb` with 202 stations. Read the [schema and masks](../../docs/specifications/SPEC-STATION-CLIMATE.md) before treating any channel as observed.
 
 For the [50-station pilot](../../docs/work-packages/20261229-station-reconstruction/package.md), run `bash research/ghcn-rs/station-reconstruction/replay.sh` at repository root. Open the resulting `climate.duckdb` read-only. See the [schema and flags](../../docs/specifications/SPEC-STATION-CLIMATE.md).

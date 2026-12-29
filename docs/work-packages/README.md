@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-snotel-p7](20261229-snotel-p7/package.md) | EXECUTED-COMPLETE — Isolated the wet-day taper on the 534-station development panel. |
 | [20261229-snotel-p6](20261229-snotel-p6/package.md) | EXECUTED-COMPLETE — Paired P6 comparison with P2 and P5 across 534 development sites. |
 | [20261229-snotel-p345](20261229-snotel-p345/package.md) | EXECUTED-COMPLETE — P3–P5 paired with P2, full ERA5 development coverage. |
 | [20261229-snotel-baselines](20261229-snotel-baselines/package.md) | EXECUTED-COMPLETE — P0–P2 precipitation development results across 534 stations. |

@@ -274,3 +274,12 @@ Use the grid alone on days without a reporting peer. Skip the wet-day
 taper and all station-pair adjustments. Reuse P5's hourly timing and
 P2's guard and water-year rules. Emit `g6` and `p6` in mm by `block,t`
 and compare with the frozen P2 and P5 files on identical keys.
+
+## P7 development comparison
+
+[`p7`](../work-packages/20261229-snotel-p7/package.md) uses the P6
+peer and grid blend. Before gauge normalization apply P5's occurrence
+taper using the unadjusted peer weights. Keep grid-only days unchanged
+before normalization. Preserve the P5/P6 hourly distribution and all
+visible controls. Emit `g7` and `p7` in mm on the same `block,t` keys
+as P5 and P6.

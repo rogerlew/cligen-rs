@@ -274,6 +274,9 @@ fn main() -> Result<()> {
     if mode == "p6" {
         return baseline::run(baseline::Suite::P6);
     }
+    if mode == "p7" {
+        return baseline::run(baseline::Suite::P7);
+    }
     if mode == "rain-grid" {
         return rain_grid::run();
     }
@@ -306,7 +309,7 @@ fn main() -> Result<()> {
         "verify" => Action::Verify,
         "prune" => Action::Prune,
         _ => bail!(
-            "expected pack, verify, prune, one, prune-one, grid, screen, precip, baselines, rain-grid, experiments, p6 or pilot"
+            "expected pack, verify, prune, one, prune-one, grid, screen, precip, baselines, rain-grid, experiments, p6, p7 or pilot"
         ),
     };
     let jobs = fs::read_to_string("queue")?;

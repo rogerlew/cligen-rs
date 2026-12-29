@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-Test whether the wet-day taper alone preserves [SNOTEL P5's advantage over P6](work-packages/20261229-snotel-p6/package.md) before freezing a daily outage method. Evaluate hourly timing with more direct stations before integration.
+Freeze the [P7 daily outage candidate](work-packages/20261229-snotel-p7/package.md) and validation criteria before scoring reserved SNOTEL stations and years. Evaluate hourly timing with more direct stations before integration.
 
 Extend the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
 for 1980–2025. Freeze station and time exclusions and test gauge lags

@@ -41,8 +41,9 @@ fn fit(panel: &Panel, i: usize, j: usize, w: f64, dz: f64) -> Pair {
     }
 }
 pub(super) struct Experiment {
-    // P6 uses only the unadjusted peer mean from Profile.
+    // Only P3–P5 need fitted pairs. P6 and P7 reuse Profile directly.
     pairs: Option<Vec<Vec<Pair>>>,
+    taper_raw: bool,
     cells: Vec<String>,
     rain: BTreeMap<String, Vec<f64>>,
 }
@@ -73,18 +74,25 @@ impl Vote {
             return mm;
         }
         let amount = 0.75 * self.amount / self.weight + 0.25 * mm;
-        let agreement = (2. * self.wet / self.weight + (mm / 2.).min(1.)) / 3.;
-        taper(amount, agreement)
+        grid_taper(amount, self.wet / self.weight, mm)
     }
 }
 fn taper(mm: f64, vote: f64) -> f64 {
     mm * (2. * vote).min(1.)
 }
-fn untapered(p: &Profile, grid: f64) -> f64 {
+fn grid_taper(amount: f64, wet_share: f64, grid: f64) -> f64 {
+    taper(amount, (2. * wet_share + (grid / 2.).min(1.)) / 3.)
+}
+fn peer_grid(p: &Profile, grid: f64, apply_taper: bool) -> f64 {
     if p.donors == 0 {
         grid
     } else {
-        0.75 * p.amount + 0.25 * grid
+        let amount = 0.75 * p.amount + 0.25 * grid;
+        if apply_taper {
+            grid_taper(amount, p.wet_share, grid)
+        } else {
+            amount
+        }
     }
 }
 
@@ -122,7 +130,7 @@ impl Experiment {
                         )
             );
             cells.push(cell.to_string());
-            if suite == Suite::P6 {
+            if suite != Suite::Experiments {
                 continue;
             }
             let z = features
@@ -152,7 +160,12 @@ impl Experiment {
                 })
                 .collect()
         });
-        Ok(Self { pairs, cells, rain })
+        Ok(Self {
+            pairs,
+            cells,
+            rain,
+            taper_raw: suite == Suite::P7,
+        })
     }
 
     pub(super) fn predict(
@@ -181,7 +194,7 @@ impl Experiment {
                 continue;
             }
             let Some(pairs) = &self.pairs else {
-                days[0].push(untapered(p, mm));
+                days[0].push(peer_grid(p, mm, self.taper_raw));
                 continue;
             };
             let k = season(panel.months[t / DAY]);
@@ -204,7 +217,7 @@ impl Experiment {
                 }
                 let mut out = Vec::with_capacity(profiles.len() * DAY);
                 for (i, &mm) in amounts.iter().enumerate() {
-                    // The final candidate in each suite (P5 or P6) uses grid timing.
+                    // The final candidate in each suite uses grid timing.
                     let weights = if k + 1 == n {
                         shapes[i]
                     } else {
@@ -225,16 +238,34 @@ mod tests {
     fn untapered_peer_grid_blend() {
         let mut p = Profile {
             amount: 8.,
+            wet_share: 0.,
             weights: [1. / 24.; DAY],
             donors: 0,
             timed: 0,
         };
-        assert_eq!(untapered(&p, 4.), 4.);
+        assert_eq!(peer_grid(&p, 4., false), 4.);
         p.donors = 1;
-        assert_eq!(untapered(&p, 4.), 7.);
-        assert_eq!(untapered(&p, 0.), 6.);
+        assert_eq!(peer_grid(&p, 4., false), 7.);
+        assert_eq!(peer_grid(&p, 0., false), 6.);
         p.amount = 0.;
-        assert_eq!(untapered(&p, 4.), 1.);
+        assert_eq!(peer_grid(&p, 4., false), 1.);
+    }
+    #[test]
+    fn tapered_peer_grid_blend() {
+        let mut p = Profile {
+            amount: 2.,
+            wet_share: 0.,
+            weights: [1. / 24.; DAY],
+            donors: 0,
+            timed: 0,
+        };
+        assert_eq!(peer_grid(&p, 1., true), 1.);
+        p.donors = 2;
+        p.wet_share = 0.25;
+        assert_eq!(peer_grid(&p, 0., true), 0.5);
+        assert_eq!(peer_grid(&p, 2., true), 2.);
+        p.wet_share = 1.;
+        assert_eq!(peer_grid(&p, 0., true), 1.5);
     }
     #[test]
     fn utc_and_seasons() {
@@ -263,6 +294,7 @@ mod tests {
     fn grid_mass() {
         let mut p = Profile {
             amount: 0.,
+            wet_share: 0.,
             weights: [1. / 24.; DAY],
             donors: 1,
             timed: 0,

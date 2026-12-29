@@ -151,6 +151,7 @@ fn shape(site: &Site, t: usize, reset: bool) -> Option<[f64; DAY]> {
 
 struct Profile {
     amount: f64,
+    wet_share: f64,
     weights: [f64; DAY],
     donors: i32,
     timed: i32,
@@ -158,6 +159,7 @@ struct Profile {
 fn profile(sites: &[Site], near: &[(usize, f64)], t: usize, normal: f64, reset: bool) -> Profile {
     let mut p = Profile {
         amount: 0.,
+        wet_share: 0.,
         weights: [0.; DAY],
         donors: 0,
         timed: 0,
@@ -170,6 +172,9 @@ fn profile(sites: &[Site], near: &[(usize, f64)], t: usize, normal: f64, reset: 
         p.donors += 1;
         den += w;
         p.amount += mm * w;
+        if mm >= 0.254 - 1e-8 {
+            p.wet_share += w;
+        }
         if mm > 0.
             && let Some(s) = shape(&sites[i], t, reset)
         {
@@ -180,6 +185,9 @@ fn profile(sites: &[Site], near: &[(usize, f64)], t: usize, normal: f64, reset: 
         }
     }
     p.amount = if den > 0. { p.amount / den } else { normal };
+    if den > 0. {
+        p.wet_share /= den;
+    }
     normalize(&mut p.weights, 1.);
     p
 }
@@ -397,6 +405,7 @@ pub enum Suite {
     Baselines,
     Experiments,
     P6,
+    P7,
 }
 pub fn run(suite: Suite) -> Result<()> {
     let (months, resets) = calendar();
@@ -426,7 +435,9 @@ pub fn run(suite: Suite) -> Result<()> {
             }
             let [g0, g1, g2] = o.gauge;
             let [p0, p1, p2] = o.rain;
-            let mut df = if suite == Suite::P6 {
+            let mut df = if suite == Suite::P7 {
+                df!("block"=>o.block,"t"=>o.t,"g7"=>g0,"p7"=>p0)?
+            } else if suite == Suite::P6 {
                 df!("block"=>o.block,"t"=>o.t,"g6"=>g0,"p6"=>p0)?
             } else if suite == Suite::Experiments {
                 df!("block"=>o.block,"t"=>o.t,"g3"=>g0,"g4"=>g1,"g5"=>g2,
