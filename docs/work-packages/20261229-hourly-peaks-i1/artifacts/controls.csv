@@ -1,0 +1,5 @@
+id,shape,fixed_mm,rolling30_mm,rolling60_mm,peak_mm_h,concentration,alignment,k
+6600,steady_two_hours,10.0,5.0,10.0,10.0,1.0,1.0,1.0
+6601,separate_bursts,10.0,10.0,10.0,20.0,2.0,1.0,2.0
+6602,midnight_burst,10.0,20.0,20.0,40.0,2.0,2.0,4.0
+6603,steady_six_hours,3.3333333333333335,1.6666666666666667,3.3333333333333335,3.333333,1.0,1.0,1.0

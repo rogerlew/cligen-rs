@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-hourly-peaks-i1](20261229-hourly-peaks-i1/results.md) | EXECUTED-COMPLETE — 6,600 synthetic shifts and four controls. Exact hourly records bound peak rates but leave timing and concentration ambiguous. |
 | [20261229-event-reconstruction](20261229-event-reconstruction/package.md) | EXECUTED-COMPLETE — Proposed one hourly rainfall reconstruction component for WEPP-Forest event replay and CLIGEN station statistics. [Validation plan](20261229-event-reconstruction/artifacts/experiments.md). |
 | [20261229-hourly-peaks](20261229-hourly-peaks/results.md) | EXECUTED-COMPLETE — Assigned Fullhart factors to 5,326 US station IDs. Held-out class and tile results depend on weighting. Retain I0 outside generation. |
 | [20261228-wind-comparison](20261228-wind-comparison/results.md) | EXECUTED-PARTIAL — Blind daily MICE scores for 51 stations. W5G led on matched speed and bearing. No valid full-panel comparison. |

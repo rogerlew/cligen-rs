@@ -20,6 +20,8 @@ uses the second schedule and scores frozen W5G on complete hidden days.
 
 For the [I0 hourly peak experiment](../../docs/work-packages/20261229-hourly-peaks/package.md#replay-and-outputs),
 run `bash research/ghcn-rs/intensity/replay.sh` with the national masked archive.
+For [I1 synthetic peak bounds](../../docs/work-packages/20261229-hourly-peaks-i1/package.md#replay),
+run `bash research/ghcn-rs/intensity/i1/replay.sh`. It needs no weather archive.
 
 ## Edit and run
 

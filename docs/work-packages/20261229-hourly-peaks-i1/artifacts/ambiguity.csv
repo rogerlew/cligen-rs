@@ -1,0 +1,2 @@
+sequences,cases,repeated,repeated_cases,differing_peaks,differing_peak_cases,span_ge_1_mm_h,cases_ge_1_mm_h,differing_starts,differing_start_cases,no_common_start30,no_common_start60,differing_peaks60,differing_starts60,min_nonzero_span_mm_h,max_rate_span_mm_h
+3135,6600,444,3909,331,3454,331,3454,428,3872,219,118,169,423,2.5,30.0
