@@ -16,9 +16,9 @@ SELECT if(count(*)=(SELECT count(*) FROM receipts) AND countif(num_rows<>reading
  (NOT incomplete AND request<>concat_ws(' ',job,station,duration,y,z,elements)))=0,
  'pass',error('queue or Parquet mismatch')) AS audit FROM receipts JOIN requests USING(job)
  JOIN parquet_file_metadata(getvariable('packs')) ON file_name=replace(filename,'.json','.parquet');
-SELECT duration,count(*) AS requests,countif(NOT incomplete) AS packed,countif(incomplete) AS partial,
+SELECT duration,count(*) AS requests,count(*) FILTER (NOT incomplete) AS packed,count(*) FILTER (incomplete) AS partial,
  count(*)-count(r.job) AS pending,sum(coalesce(readings,0)) AS readings,
- sum(len(absent)) AS no_series_returned FROM requests LEFT JOIN receipts r USING(job)
+ coalesce(sum(len(absent)),0) AS no_series_returned FROM requests LEFT JOIN receipts r USING(job)
  GROUP BY duration ORDER BY duration;
 SELECT countif(NOT incomplete) AS packed,countif(incomplete) AS partial,count(DISTINCT station) AS stations,
  sum(readings) AS readings FROM requests JOIN receipts USING(job);

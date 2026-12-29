@@ -92,33 +92,89 @@ fn csv_key(s: &Value) -> Result<String> {
         .unwrap_or_default();
     Ok(format!("{code}:{h}:{n}"))
 }
-fn pack(line: &str, verify: bool) -> Result<bool> {
+#[derive(Clone, Copy, PartialEq)]
+enum Action {
+    Pack,
+    Verify,
+    Prune,
+}
+
+// Bind the retirement record to the exact receipt, including both original hashes.
+// A missing raw file alone is never evidence that it was deliberately retired.
+fn check_files(
+    line: &str,
+    src: &Path,
+    parquet: &Path,
+    receipt: &Path,
+    prune: bool,
+) -> Result<bool> {
+    let bytes = fs::read(receipt)?;
+    let r: Value = serde_json::from_slice(&bytes)?;
+    ensure!(
+        r["schema"] == "awdb-1" && r["request"] == line,
+        "receipt mismatch"
+    );
+    ensure!(
+        r["parquet_sha256"] == digest(parquet)?,
+        "Parquet digest mismatch"
+    );
+    let marker = receipt.with_extension("pruned");
+    let fingerprint = format!("{:x}\n", Sha256::digest(&bytes));
+    if !src.try_exists()? {
+        ensure!(
+            fs::read_to_string(&marker).context("missing source without retirement record")?
+                == fingerprint,
+            "retirement record mismatch"
+        );
+        return Ok(false);
+    }
+    ensure!(r["source_sha256"] == digest(src)?, "raw digest mismatch");
+    if !prune {
+        return Ok(false);
+    }
+    // If interrupted before unlinking, a retry verifies both files again.
+    let tmp = marker.with_extension("pruned.tmp");
+    fs::write(&tmp, fingerprint)?;
+    fs::rename(tmp, marker)?;
+    fs::remove_file(src)?;
+    Ok(true)
+}
+fn pack(line: &str, action: Action) -> Result<bool> {
     let fields: Vec<_> = line.split_ascii_whitespace().collect();
     ensure!(fields.len() == 6);
     let [key, id, freq, lo, hi, codes] = fields[..] else {
         unreachable!()
     };
+    ensure!(
+        [key, freq]
+            .iter()
+            .all(|s| s.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')),
+        "invalid archive path"
+    );
     let src = format!("raw-json/{key}.json.zst");
     let dest = format!("parquet/{freq}/{key}");
     let parquet = format!("{dest}.parquet");
     let sidecar = format!("{dest}.json");
     if Path::new(&sidecar).is_file() && Path::new(&parquet).is_file() {
-        if verify {
-            let r: Value = serde_json::from_slice(&fs::read(&sidecar)?)?;
-            ensure!(
-                r["request"] == line
-                    && r["source_sha256"] == digest(Path::new(&src))?
-                    && r["parquet_sha256"] == digest(Path::new(&parquet))?,
-                "digest mismatch {key}"
+        if action != Action::Pack {
+            return check_files(
+                line,
+                Path::new(&src),
+                Path::new(&parquet),
+                Path::new(&sidecar),
+                action == Action::Prune,
             );
         }
         return Ok(false);
     }
     if !Path::new(&src).is_file() {
-        ensure!(!verify, "pending {key}");
+        ensure!(action == Action::Pack, "pending {key}");
         return Ok(false);
     }
-    ensure!(!verify, "missing packed file or receipt {key}");
+    ensure!(
+        action == Action::Pack,
+        "missing packed file or receipt {key}"
+    );
     let (lo, hi) = (lo.parse()?, hi.parse()?);
     let bytes = zstd::decode_all(File::open(&src)?)?;
     // A timed-out request may have been split into independent element sets.
@@ -203,30 +259,47 @@ fn pack(line: &str, verify: bool) -> Result<bool> {
 }
 
 fn main() -> Result<()> {
-    let mode = std::env::args().nth(1).context("pack or verify")?;
+    let mode = std::env::args()
+        .nth(1)
+        .context("missing archive operation")?;
     if mode == "pilot" {
         return impute::run();
     }
     if mode == "grid" {
         return grid::run();
     }
-    if mode == "one" {
+    if matches!(mode.as_str(), "one" | "prune-one") {
+        let line = std::env::args().skip(2).collect::<Vec<_>>().join(" ");
         pack(
-            &std::env::args().skip(2).collect::<Vec<_>>().join(" "),
-            false,
+            &line,
+            if mode == "one" {
+                Action::Pack
+            } else {
+                Action::Prune
+            },
         )?;
         return Ok(());
     }
-    ensure!(matches!(mode.as_str(), "pack" | "verify"));
+    let action = match mode.as_str() {
+        "pack" => Action::Pack,
+        "verify" => Action::Verify,
+        "prune" => Action::Prune,
+        _ => bail!("expected pack, verify, prune, one, prune-one, grid or pilot"),
+    };
     let jobs = fs::read_to_string("queue")?;
     let results: Vec<_> = jobs
         .par_lines()
-        .map(|job| pack(job, mode == "verify").with_context(|| job.to_owned()))
+        .map(|job| pack(job, action).with_context(|| job.to_owned()))
         .collect();
     let count = results.iter().filter(|x| matches!(x, Ok(true))).count();
     let errors: Vec<_> = results.iter().filter_map(|r| r.as_ref().err()).collect();
     println!(
-        "new={count} errors={} requested={}",
+        "{}={count} errors={} requested={}",
+        if action == Action::Prune {
+            "pruned"
+        } else {
+            "new"
+        },
         errors.len(),
         results.len()
     );
@@ -242,6 +315,39 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn retirement_checks_every_file() -> Result<()> {
+        let dir = std::env::temp_dir().join(format!("snotel-retire-{}", std::process::id()));
+        fs::create_dir(&dir)?;
+        let src = dir.join("data.json.zst");
+        let parquet = dir.join("data.parquet");
+        let receipt = dir.join("data.json");
+        let check = |prune| check_files("job", &src, &parquet, &receipt, prune);
+        fs::write(&src, "original")?;
+        fs::write(&parquet, "packed")?;
+        let mut r = json!({"schema":"awdb-1","request":"job","source_sha256":digest(&src)?,"parquet_sha256":digest(&parquet)?});
+        fs::write(&receipt, serde_json::to_vec(&r)?)?;
+        fs::write(&parquet, "damaged")?;
+        assert!(check(true).is_err() && src.exists());
+        fs::write(&parquet, "packed")?;
+        fs::write(&src, "damaged")?;
+        assert!(check(true).is_err() && src.exists());
+        fs::remove_file(&src)?;
+        assert!(check(false).is_err());
+        fs::write(&src, "original")?;
+        assert!(!check(false)? && src.exists());
+        assert!(check(true)? && !src.exists());
+        assert!(!check(true)? && !check(false)?);
+        fs::write(&parquet, "damaged")?;
+        assert!(check(false).is_err());
+        fs::write(&parquet, "packed")?;
+        r["rows"] = json!(1);
+        fs::write(&receipt, serde_json::to_vec(&r)?)?;
+        assert!(check(false).is_err());
+        fs::remove_dir_all(dir)?;
+        Ok(())
+    }
 
     #[test]
     fn station_periods() -> Result<()> {

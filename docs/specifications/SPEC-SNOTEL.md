@@ -31,9 +31,19 @@ changes to generator behavior or to the national GHCNh database.
   no data returned. Never interpret it as a zero or as evidence that a
   sensor never existed. `partial/<job>` salvages readable elements after
   failure. Prefer a successful full retry over any partial copy.
-* An acquisition passes transport verification only after every job has
-  a matching receipt and both hashes verify. Audit missing element
-  windows separately before using the archive as a coverage claim.
+* With `prune-verified` enabled, the worker rechecks the request, raw and
+  Parquet hashes, then atomically publishes a sibling `.pruned` file
+  containing the SHA-256 of the exact receipt before removing the raw
+  response. Keep the three files together. Subsequent checks require
+  the Parquet hash and either the retained response hash or the matching
+  retirement record. A missing source without that record fails verification.
+  To recover lost Parquet after pruning, fetch the source again. NRCS
+  may have revised its contents since the first capture.
+* The original inventory remains intact. `weather/queue` covers the
+  outstanding daily weather and secondary hourly sensor-years selected by
+  `weather-queue.sql` at the cutover. Each queue passes transport verification
+  only when every request in it verifies. Keep absent series separate from
+  requests discarded by scope or failed in transport.
 
 ## Development DuckDB
 

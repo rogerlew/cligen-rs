@@ -34,3 +34,6 @@ cd "$work"
 echo "$key $2 $3 $4 $5 $completed" >queue
 if [[ -s parquet/$3/$key.json ]];then unlink "parquet/$3/$key.json";fi
 "$EXE" one "$key" "$2" "$3" "$4" "$5" "$completed"
+if [[ -f ../../prune-verified ]];then
+ "$EXE" prune-one "$key" "$2" "$3" "$4" "$5" "$completed"
+fi

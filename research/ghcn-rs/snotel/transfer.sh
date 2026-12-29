@@ -4,7 +4,11 @@ set -euo pipefail
 key=$1
 freq=$3
 dst="raw-json/$key.json.zst"
-[[ ! -s parquet/$3/$key.json || ! -s parquet/$3/$key.parquet || ! -s $dst ]] || exit 0
+if [[ -s parquet/$3/$key.json && -s parquet/$3/$key.parquet ]];then
+ # A retired response must never trigger another download on resume.
+ if [[ -f prune-verified ]];then exec "$EXE" prune-one "$@";fi
+ if [[ -s $dst || -s parquet/$3/$key.pruned ]];then exit 0;fi
+fi
 if [[ $(df -k . |awk 'NR==2{print $4}') -lt 6291456 ]];then
  echo "insufficient space" >&2
  exit 255
@@ -49,4 +53,5 @@ if ! fetch_elements "$dst" "$6";then
  exit 1
 fi
 "$EXE" one "$@" || { echo "pack_failed $key" >&2;exit 1; }
+if [[ -f prune-verified ]];then "$EXE" prune-one "$@";fi
 echo "packed $key"

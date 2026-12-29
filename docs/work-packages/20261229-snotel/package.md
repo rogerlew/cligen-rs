@@ -1,8 +1,9 @@
 # SNOTEL acquisition and exploratory imputation
 
-Work in progress on `feat/ghcn` from `cd4f5b6`. Pull all NRCS AWDB
-SNTL data, including inactive sites, all sensors, heights, depths, ordinals,
-quality flags, available original readings and reporting intervals.
+Work in progress on `feat/ghcn` from `cd4f5b6`. Catalog all NRCS AWDB
+SNTL data, including inactive sites, heights, depths and ordinals.
+Preserve previously collected observations and finish only the daily
+weather controls and secondary hourly weather sensors.
 Keep the raw period of record separate from the 1980–2025 observed
 application and the 1996–2025 station climate window.
 
@@ -33,13 +34,27 @@ source labels from reconstructed intervals. The schedule covers all
 return no values for one or more requested keys. A single-key retry
 for 898:WA:SNTL WDIRV::1 in 2019–2021 also returned an empty array.
 
-During acquisition, the audit at 06:26 UTC found 997 full receipts
-with both hashes verified, four partial responses, and 116,366,785
-rows including partials. This is a checkpoint. Two hourly requests
-had upstream unit errors for 328:MT:SNTL SRAD::1 and 797:CO:SNTL
-DIAG::3. NRCS also returned HTTP 500 for semimonthly SNDN::1 at
-1259:WA:SNTL and 672:WA:SNTL. Keep the successful siblings, retry
-failed elements and reconcile remaining gaps at the end of the pull.
+On December 29 at 15:00 UTC the operator narrowed the download. We
+stopped the original job and recovered successful segments from 18
+interrupted requests. The frozen base contains 1,428,273,211 rows from
+929 sites in 8,149 full and 798 partial requests. All 4,917 primary
+hourly requests were attempted. Two windows of SRAD::1 at 328:MT:SNTL
+and one of RHUMV::1 at 515:WA:SNTL remain partial. Empty responses are
+listed separately in the audit.
+
+After checking both hashes we removed compressed originals and
+verified every packed file again. We checked 3,280 sensor fragments
+byte for byte against the partial responses before removing redundant
+copies. The raw, partial and Parquet directories shrank by 5.79 GiB
+combined. Keep interrupted HTTP error bodies separate from observations.
+
+The remaining queue has 1,463 daily jobs at 424 sites and 1,407 hourly
+jobs at 797 sites. The query checks exact sensor-year coverage against
+the unfilled portion of the original requests. It excludes telemetry,
+soil probes and longer reporting intervals. For reads, combine the
+base with `weather/parquet` and both sets of salvaged partials. In each
+queue, use a complete receipt in preference to a partial with the same
+job ID.
 
 ### Replay from repository root
 
@@ -50,20 +65,28 @@ inventory and queue identity. Keep an existing snapshot to reproduce
 research results exactly. A later live download may differ.
 
 ```bash
+set -e
 src="$PWD/research/ghcn-rs/snotel"
 work="$PWD/docs/work-packages/20261229-snotel/raw"
 export PATH="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH"
 export CARGO_TARGET_DIR="$PWD/target/ghcn-rs" POLARS_MAX_THREADS=1
 bin="$CARGO_TARGET_DIR/release/ghcn-snotel"
 cargo build --manifest-path "$src/Cargo.toml" --release --locked
-bash "$src/catalog.sh" "$work"
-bash "$src/start.sh" "$work" "$bin"
+bash "$src/audit.sh" "$work" "$bin"
+# For this frozen base, initialize the weather queue once.
+if [[ ! -s "$work/weather/queue" ]]; then
+  mkdir -p "$work/weather"
+  (cd "$work" && duckdb -list <"$src/weather-queue.sql")
+  (cd "$work/weather" && shasum -a256 queue >catalog.sha256)
+fi
+touch "$work/weather/prune-verified"
+bash "$src/start.sh" "$work/weather" "$bin"
 ```
 
 The macOS launcher snapshots its scripts and executable for this
 login session. To resume a stopped job in the same session, run the
 last command again. After logout or reboot, start it again from
-the same cache. For foreground use run `bash "$src/receive.sh" "$work" "$bin"`
+the same cache. For foreground use run `bash "$src/receive.sh" "$work/weather" "$bin"`
 instead of the launcher. Use one writer. The 16 workers reuse published
 files, subdivide failed requests by sensor and retry incomplete jobs
 in up to three passes. They stop accepting work below 6 GiB free.
@@ -71,17 +94,20 @@ Inspect `bulk.err`, `unresolved.log` and the live audit. Error logs
 include earlier attempts. The audit gives the current state.
 
 ```bash
-bash "$src/audit.sh" "$work" "$bin"
-# After the writer finishes, verify the entire queue.
-(cd "$work" && "$bin" verify)
-# With the writer stopped, rebuild missing Parquet from retained raw frames.
-(cd "$work" && "$bin" pack && "$bin" verify)
+bash "$src/audit.sh" "$work/weather" "$bin"
+# After the writer finishes, verify the weather queue.
+(cd "$work/weather" && "$bin" verify)
 ```
 
 The audit checks file row counts, lists incomplete jobs in
 `audit/remaining.parquet` and records missing sensor responses in
 `audit/absent.parquet`. Omit the last argument to skip hashing completed
-jobs. The bulk run writes `verified` only on successful full transport.
+jobs. The bulk run writes `verified` only on successful full transport
+for that queue. The base queue intentionally has skipped requests.
+To reproduce the original inventory in a new cache, run
+`bash "$src/catalog.sh" "$new_cache"`. The weather continuation depends
+on the frozen base and its audit. A catalog alone cannot reproduce which
+requests had completed at cutover.
 
 ## Ran — 2019–2021 development
 
@@ -166,7 +192,7 @@ that the archive is incomplete and the cohort is exploratory.
 
 ## Exit criteria
 
-Reconcile all outstanding requests and document any unrecoverable
+Reconcile outstanding weather requests and document any unrecoverable
 source omissions. Screen 1980–2025 by channel and gap length. Reserve
 independent dates and stations before selecting production methods.
 Check storm timing against independent hourly gauges, then validate

@@ -6,7 +6,11 @@ work=$1
 bin=$2
 label=org.cligen.snotel.bulk
 [[ $work == /* && $bin == /* && -x $bin && -s $work/queue ]]
-if launchctl print "gui/$(id -u)/$label" >/dev/null 2>&1;then
+if loaded=$(launchctl print "gui/$(id -u)/$label" 2>/dev/null);then
+ if ! grep -Fq "path = $work/$label.plist" <<< "$loaded";then
+   echo "Another SNOTEL queue is loaded. Check launchctl print gui/$(id -u)/$label." >&2
+   exit 1
+ fi
  launchctl kickstart "gui/$(id -u)/$label"
  exit 0
 fi

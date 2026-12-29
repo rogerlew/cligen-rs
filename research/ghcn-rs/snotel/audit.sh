@@ -7,7 +7,7 @@ mkdir -p audit
 shasum -a256 -c catalog.sha256 >audit/catalog.check
 duckdb -list <"$src/status.sql"
 if [[ -n ${2:-} ]];then
- # Verify original and packed hashes for every complete request in the snapshot.
+ # Verify packed hashes and either original hashes or retirement records.
  exe=$2
  for path in raw-json parquet;do
    [[ -L audit/$path ]] || ln -s "../$path" audit/
