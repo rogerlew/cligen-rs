@@ -116,20 +116,20 @@ fn weight(q: Weather, d: Weather, pressure: bool) -> Option<f64> {
     Some((-0.5 * dist).exp())
 }
 #[derive(Clone)]
-struct Pool {
+pub(super) struct Pool {
     cdf: [f64; K],
-    level: i32,
-    effective: f64,
+    pub(super) level: i32,
+    pub(super) effective: f64,
 }
 impl Pool {
-    fn rain() -> Self {
+    pub(super) fn rain() -> Self {
         Self {
             cdf: std::array::from_fn(|i| (i + 1) as f64 / K as f64),
             level: 0,
             effective: K as f64,
         }
     }
-    fn update(&self, weights: [Option<f64>; K], level: i32) -> Self {
+    pub(super) fn update(&self, weights: [Option<f64>; K], level: i32) -> Self {
         if weights.iter().flatten().count() < 32 {
             return self.clone();
         }
@@ -156,7 +156,7 @@ fn pools(q: Weather, donors: &[Weather; K]) -> [Pool; 2] {
     let pressure = local.update(donors.map(|d| weight(q, d, true)), 2);
     [local, pressure]
 }
-fn sample(
+pub(super) fn sample(
     q: &Storm,
     ids: &[i32],
     all: &[Storm],

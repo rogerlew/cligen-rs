@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-hourly-peaks-i5](20261229-hourly-peaks-i5/results.md) | EXECUTED-COMPLETE — Joint ERA5 weighting worsened peak CRPS by 1.73% on development storms. No atmospheric or terrain model cleared the threshold. Retained I3. |
 | [20261229-hourly-peaks-i4r](20261229-hourly-peaks-i4r/results.md) | EXECUTED-COMPLETE — Retrospective local weather improved peak CRPS by 1.81% on development storms without improving peak timing. Retained I3. |
 | [20261229-hourly-peaks-i4](20261229-hourly-peaks-i4/results.md) | EXECUTED-COMPLETE — Prestorm weather improved development CRPS by about 1%. Retained the I3 rainfall control. |
 | [20261229-hourly-peaks-i3](20261229-hourly-peaks-i3/results.md) | EXECUTED-COMPLETE — Rainfall-only reconstruction reduced equal-site peak CRPS by 78.09% over uniform forcing on development folds. Timing remains uncertain. |

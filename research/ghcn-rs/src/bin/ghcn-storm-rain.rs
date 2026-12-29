@@ -1,4 +1,6 @@
-//! I3, I4 and I4R development benchmark. The index step has no subhourly inputs.
+//! I3–I5 development benchmark. The index step has no subhourly inputs.
+#[path = "ghcn-storm-rain/atmosphere.rs"]
+mod atmosphere;
 #[path = "ghcn-storm-rain/model.rs"]
 mod model;
 #[path = "ghcn-storm-rain/score.rs"]
@@ -218,11 +220,13 @@ fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
     ensure!(
         args.len() == 4,
-        "index|predict|score|surface|response|condition|retrospect|compare|contrasts DEV_STAGE RUN"
+        "index|predict|score|surface|response|condition|retrospect|compare|contrasts|era5|i5-predict-GROUP|i5-score-GROUP DEV_STAGE RUN"
     );
     let (src, out) = (Path::new(&args[2]), Path::new(&args[3]));
     let (sites, all) = load(src)?;
-    if matches!(args[1].as_str(), "surface" | "response") {
+    if args[1] == "era5" {
+        atmosphere::stage(&sites, &all, out)?;
+    } else if matches!(args[1].as_str(), "surface" | "response") {
         surface::stage(src, out, &sites, &all, args[1] == "response")?;
     } else if args[1] == "contrasts" {
         score::contrasts(out, sites.len(), &all)?;
@@ -233,7 +237,7 @@ fn main() -> Result<()> {
         let obs = observations(src, &sites, &all)?;
         match args[1].as_str() {
             "predict" => forecast(out, &all, &obs, &ids)?,
-            "score" => score::run(out, &sites, &all, &obs, None)?,
+            "score" => score::run(out, &sites, &all, &obs, None, None)?,
             "condition" | "retrospect" => {
                 surface::predict(out, &all, &obs, &ids, args[1] == "retrospect")?
             }
@@ -243,6 +247,18 @@ fn main() -> Result<()> {
                 &all,
                 &obs,
                 Some(read(&out.join("rain.parquet"))?),
+                None,
+            )?,
+            op if op.starts_with("i5-predict-") => {
+                atmosphere::predict(out, &all, &obs, &ids, &op["i5-predict-".len()..])?
+            }
+            op if op.starts_with("i5-score-") => score::run(
+                out,
+                &sites,
+                &all,
+                &obs,
+                Some(read(&out.join("rain.parquet"))?),
+                Some(atmosphere::names(&op["i5-score-".len()..])?),
             )?,
             _ => anyhow::bail!("unexpected mode"),
         }

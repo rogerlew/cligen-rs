@@ -1,0 +1,12 @@
+model,site_gain_pct,site_mae_gain_pct
+ascent,-1.081782,-0.865353
+early,-0.889763,-0.830355
+early_mask,-0.023248,-0.068844
+instability,0.065551,0.252291
+joint,-1.728193,-1.129541
+mask,-0.034627,-0.061958
+moisture,0.404232,0.902471
+motion,-0.031491,-0.082188
+rain,0.0,0.0
+terrain,-0.115961,-0.13518
+terrain_mask,-0.065582,-0.056588

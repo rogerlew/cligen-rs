@@ -111,15 +111,22 @@ pub(super) fn run(
     all: &[Storm],
     obs: &[Vec<i32>],
     rain: Option<DataFrame>,
+    labels: Option<[&str; 3]>,
 ) -> Result<()> {
     let names = if let Some(ref frame) = rain {
         ensure!(frame.height() == all.len());
-        ["rain", "local", "pressure"]
+        labels.unwrap_or(["rain", "local", "pressure"])
     } else {
         NAMES
     };
     let df = read(&out.join("draws.parquet"))?;
     ensure!(df.height() == all.len());
+    if let Some([_, a, b]) = labels {
+        for arm in [a, b] {
+            df.column(&format!("use_{arm}"))?;
+            df.column(&format!("ess_{arm}"))?;
+        }
+    }
     let mut p: Vec<_> = obs.iter().map(|x| summary(x)[0] * SCALE).collect();
     p.sort_unstable();
     ensure!(quantile(&p, 95) == TAIL && p.iter().filter(|&&v| v > TAIL).count() == 1588);

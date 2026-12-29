@@ -31,6 +31,8 @@ For [I4 prestorm surface conditions](../../docs/work-packages/20261229-hourly-pe
 run `bash research/ghcn-rs/intensity/i4/replay.sh` with the USCRN cache and national GHCNh archive.
 For [I4R retrospective weather](../../docs/work-packages/20261229-hourly-peaks-i4r/package.md#replay-and-provenance),
 run `bash research/ghcn-rs/intensity/i4r/replay.sh` with the same archives and the verified I4 run.
+For [I5 atmospheric and terrain predictors](../../docs/work-packages/20261229-hourly-peaks-i5/package.md#replay-and-provenance),
+run `JOBS=16 bash research/ghcn-rs/intensity/i5/replay.sh` with the I2 fixture, 2024 USGS mosaic, GDAL and c-blosc. The first run streams global WeatherBench 2 chunks and caches station slices.
 
 ## Edit and run
 
