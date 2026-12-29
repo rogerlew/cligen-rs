@@ -1,4 +1,4 @@
-//! I3–I5 development benchmark. The index step has no subhourly inputs.
+//! I3–I6 research benchmark. The index step has no subhourly inputs.
 #[path = "ghcn-storm-rain/atmosphere.rs"]
 mod atmosphere;
 #[path = "ghcn-storm-rain/model.rs"]
@@ -10,6 +10,8 @@ mod surface;
 #[cfg(test)]
 #[path = "ghcn-storm-rain/tests.rs"]
 mod tests;
+#[path = "ghcn-storm-rain/transfer.rs"]
+mod transfer;
 use anyhow::{Context, Result, ensure};
 use model::*;
 use polars_core::prelude::*;
@@ -220,11 +222,15 @@ fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
     ensure!(
         args.len() == 4,
-        "index|predict|score|surface|response|condition|retrospect|compare|contrasts|era5|i5-predict-GROUP|i5-score-GROUP DEV_STAGE RUN"
+        "index|predict|score|surface|response|condition|retrospect|compare|contrasts|era5|i5-predict-GROUP|i5-score-GROUP|i6-predict|i6-score STAGE RUN"
     );
     let (src, out) = (Path::new(&args[2]), Path::new(&args[3]));
     let (sites, all) = load(src)?;
-    if args[1] == "era5" {
+    if args[1] == "i6-predict" {
+        transfer::predict(src, out, &sites, &all)?;
+    } else if args[1] == "i6-score" {
+        transfer::verify(src, out)?;
+    } else if args[1] == "era5" {
         atmosphere::stage(&sites, &all, out)?;
     } else if matches!(args[1].as_str(), "surface" | "response") {
         surface::stage(src, out, &sites, &all, args[1] == "response")?;

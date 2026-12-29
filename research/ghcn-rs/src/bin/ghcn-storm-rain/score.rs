@@ -1,8 +1,8 @@
-//! Paired verification on serialized development forecasts.
+//! Paired verification on serialized forecasts.
 use super::*;
 use std::io::{BufWriter, Write};
 
-const NAMES: [&str; 3] = ["uniform", "single", "multi"];
+pub(super) const NAMES: [&str; 3] = ["uniform", "single", "multi"];
 const RATE: f64 = 2. / (SCALE as f64 * 100.);
 const B: usize = 2000;
 type Member = [i32; 4];
@@ -58,9 +58,9 @@ fn metrics(m: &[Member; N], obs: Member, ties: &[i32], h: i32) -> Metrics {
     ]
 }
 
-fn evaluate(
+pub(super) fn evaluate(
     q: &Storm,
-    x: &[i32],
+    observation: &Observation,
     serialized: &[i32],
     first: &[i32],
     rain: Option<Vec<i32>>,
@@ -68,12 +68,8 @@ fn evaluate(
     let h = q.max() * SCALE;
     let u = uniform(q);
     ensure!(valid(q, &u) && serialized.len() == N * 8 && first.len() == 2 * u.len());
-    let truth = summary(&x.iter().map(|&v| v * SCALE).collect::<Vec<_>>());
-    let ties: Vec<_> = x
-        .windows(6)
-        .enumerate()
-        .filter_map(|(i, w)| (w.iter().sum::<i32>() * SCALE == truth[0]).then_some(i as i32 * 5))
-        .collect();
+    let truth = observation.values;
+    let ties = observation.ties.as_slice();
     ensure!(ties.first() == Some(&truth[2]));
     let mut scores = [[0.; 12]; 3];
     let base = if let Some(r) = rain {
@@ -82,7 +78,7 @@ fn evaluate(
     } else {
         [summary(&u); N]
     };
-    scores[0] = metrics(&base, truth, &ties, h);
+    scores[0] = metrics(&base, truth, ties, h);
     for k in 0..2 {
         let values: [Member; N] = std::array::from_fn(|i| {
             let j = 8 * i + 4 * k;
@@ -100,11 +96,30 @@ fn evaluate(
             && t + 30 <= q.h.len() as i32 * 60
             && w > 0
             && w <= q.wet.len() as i32 * 60));
-        scores[k + 1] = metrics(&values, truth, &ties, h);
+        scores[k + 1] = metrics(&values, truth, ties, h);
     }
     Ok((truth, scores))
 }
-type Row = (Member, [Metrics; 3]);
+pub(super) type Row = (Member, [Metrics; 3]);
+
+pub(super) struct Observation {
+    pub values: Member,
+    pub ties: Vec<i32>,
+}
+
+impl Observation {
+    pub fn five(x: &[i32]) -> Self {
+        let values = summary(&x.iter().map(|&v| v * SCALE).collect::<Vec<_>>());
+        let ties = x
+            .windows(6)
+            .enumerate()
+            .filter_map(|(i, w)| {
+                (w.iter().sum::<i32>() * SCALE == values[0]).then_some(i as i32 * 5)
+            })
+            .collect();
+        Self { values, ties }
+    }
+}
 pub(super) fn run(
     out: &Path,
     sites: &[Site],
@@ -137,7 +152,7 @@ pub(super) fn run(
             ensure!(df.column("key")?.u64()?.get(i) == Some(q.key));
             evaluate(
                 q,
-                &obs[i],
+                &Observation::five(&obs[i]),
                 &list(&df, "summaries", i)?,
                 &list(&df, "first", i)?,
                 if let Some(ref frame) = rain {
@@ -149,6 +164,18 @@ pub(super) fn run(
             )
         })
         .collect::<Result<_>>()?;
+    publish(out, sites, all, &rows, names, 0..35016)
+}
+
+pub(super) fn publish(
+    out: &Path,
+    sites: &[Site],
+    all: &[Storm],
+    rows: &[Row],
+    names: [&str; 3],
+    hours: std::ops::Range<usize>,
+) -> Result<()> {
+    ensure!(all.len() == rows.len());
     let n = all.len() * 3;
     let keys: Vec<_> = all.iter().flat_map(|q| [q.key; 3]).collect();
     let labels: Vec<_> = names.into_iter().cycle().take(n).collect();
@@ -161,7 +188,7 @@ pub(super) fn run(
         df!("key"=>keys,"station"=>info(|s|&s.name),"state"=>info(|s|&s.state),"model"=>labels)?;
     let field = |f: fn(&Storm, &Member) -> i32| {
         all.iter()
-            .zip(&rows)
+            .zip(rows)
             .flat_map(|(q, r)| [f(q, &r.0); 3])
             .collect::<Vec<_>>()
     };
@@ -192,7 +219,14 @@ pub(super) fn run(
     }
     write(&out.join("scores.parquet"), frame)?;
     let errors: Vec<_> = rows.iter().map(|r| r.1.map(|m| m[0])).collect();
-    intervals(&out.join("bootstrap.csv"), sites.len(), all, &errors, names)
+    intervals(
+        &out.join("bootstrap.csv"),
+        sites.len(),
+        all,
+        &errors,
+        names,
+        hours,
+    )
 }
 fn intervals(
     path: &Path,
@@ -200,13 +234,14 @@ fn intervals(
     all: &[Storm],
     errors: &[[f64; 3]],
     names: [&str; 3],
+    hours: std::ops::Range<usize>,
 ) -> Result<()> {
     let mut f = BufWriter::new(File::create_new(path)?);
     writeln!(f, "days,weight,model,control,replicates,low_pct,high_pct")?;
     for days in [7, 14] {
         let reps: Vec<_> = (0..B)
             .into_par_iter()
-            .map(|i| bootstrap(sites, all, errors, days, i))
+            .map(|i| bootstrap(sites, all, errors, days, i, &hours))
             .collect();
         for (w, name) in ["site", "pooled"].iter().enumerate() {
             for (m, c) in [(1, 0), (2, 0), (2, 1)] {
@@ -216,11 +251,21 @@ fn intervals(
                     .collect();
                 ensure!(gains.iter().all(|v| v.is_finite()));
                 gains.sort_unstable_by(f64::total_cmp);
-                writeln!(
-                    f,
-                    "{days},{name},{},{},{B},{:.6},{:.6}",
-                    names[m], names[c], gains[49], gains[1949]
-                )?;
+                // Preserve the historical development receipts. I6 applies
+                // the sign gate to the full-precision lower limit.
+                if hours.end == 35016 {
+                    writeln!(
+                        f,
+                        "{days},{name},{},{},{B},{:.6},{:.6}",
+                        names[m], names[c], gains[49], gains[1949]
+                    )?;
+                } else {
+                    writeln!(
+                        f,
+                        "{days},{name},{},{},{B},{},{}",
+                        names[m], names[c], gains[49], gains[1949]
+                    )?;
+                }
             }
         }
     }
@@ -241,12 +286,14 @@ fn bootstrap(
     rows: &[[f64; 3]],
     days: usize,
     rep: usize,
+    hours: &std::ops::Range<usize>,
 ) -> [[f64; 3]; 2] {
     let s = counts(sites, 2 * rep as u64 + 1);
-    let t = counts(35016usize.div_ceil(24 * days), 2 * rep as u64 + 2);
+    let first = hours.start / (24 * days);
+    let t = counts(hours.end.div_ceil(24 * days) - first, 2 * rep as u64 + 2);
     let mut means = vec![[0.; 4]; sites];
     for (q, metrics) in all.iter().zip(rows) {
-        let w = f64::from(t[(q.span.start as usize + 6) / (24 * days)]);
+        let w = f64::from(t[(q.span.start as usize + 6) / (24 * days) - first]);
         let sum = &mut means[q.site];
         for k in 0..3 {
             sum[k] += w * metrics[k];
@@ -298,6 +345,7 @@ pub(super) fn contrasts(out: &Path, sites: usize, all: &[Storm]) -> Result<()> {
             all,
             &errors,
             ["prestorm", "matched_prestorm", "retro"],
+            0..35016,
         )?;
     }
     Ok(())
