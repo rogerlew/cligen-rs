@@ -2,6 +2,8 @@
 
 **Implemented cligen-rs handoff, downstream work deferred · 23 December 2026** · [A3 implementation package](work-packages/20261223-a3-observed-parquet/package.md) · [Normative specification](specifications/SPEC-OBSERVED-PARQUET.md)
 
+For proposed reconstruction from hourly amounts, see [storm timing and WEPP-Forest breakpoint replay](work-packages/20261229-event-reconstruction/package.md). That research path keeps subhourly sequences separate from the daily interface described here.
+
 **One daily Parquet file per observed series.** Any producer can use
 this interface. The runspec names the file and maps its columns to
 weather variables. The `source` label records provenance only.
