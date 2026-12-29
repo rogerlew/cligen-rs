@@ -80,6 +80,8 @@ Run `bash research/ghcn-rs/snotel/s8-validation.sh` with the S7 validation cache
 
 Run `bash research/ghcn-rs/snotel/humidity.sh` with the S8 development database for [joint RH and dew point reconstruction](../../docs/work-packages/20261229-snotel-humidity/package.md). Use `reconstructed` for stations with humidity records and `sensorless` for exploratory modeled series. The script verifies the database against a fresh replay.
 
+Run `bash docs/work-packages/20261229-snotel-humidity-validation/verify.sh` with the development humidity archive and prior temperature validation caches to [verify R5 and R6](../../docs/work-packages/20261229-snotel-humidity-validation/package.md). The replay checks both air conditions, visible zero runs and published summary tables without reopening held answers.
+
 For the [national database](../../docs/work-packages/20261229-station-national/package.md), run `bash research/ghcn-rs/station-national/replay.sh` from the repository root with the screened national inputs and forcing caches documented there. The command writes a standalone `climate.duckdb` with 202 stations. Read the [schema and masks](../../docs/specifications/SPEC-STATION-CLIMATE.md) before treating any channel as observed.
 
 For the [50-station pilot](../../docs/work-packages/20261229-station-reconstruction/package.md), run `bash research/ghcn-rs/station-reconstruction/replay.sh` at repository root. Open the resulting `climate.duckdb` read-only. See the [schema and flags](../../docs/specifications/SPEC-STATION-CLIMATE.md).

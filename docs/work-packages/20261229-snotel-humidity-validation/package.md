@@ -1,6 +1,6 @@
 # Independent validation of SNOTEL humidity
 
-**Use R5 for gaps inside an observed humidity record. Use R6 when the station lacks humidity history and label that series as modeled.** Both passed all four tests with measured air temperature and again with simultaneous temperature outages. The existing R5 safeguard also passed. Only six targets triggered it, so the test says little about choosing R6 specifically on flagged hours.
+**Use R5 for gaps inside an observed humidity record. Use R6 when the station lacks humidity history and label that series as modeled.** Both passed all four tests with measured air temperature and again with simultaneous temperature outages. The existing R5 safeguard also passed. It triggered on six targets with measured air and none during simultaneous outages, so the test says little about choosing R6 specifically on flagged hours.
 
 ## Results
 
@@ -34,7 +34,7 @@ A supplemental [audit of visible verified RH](artifacts/visible.csv) found 94,81
 
 ## What was independent
 
-The [S8 roster](../20261229-snotel-s8-validation/package.md) contains 693 sites, 82 with RH overlapping the actual air record. Of 47 original humidity donors, 35 supplied later targets. Another 18 temperature development sites contributed new humidity records and 15 of 17 reserved RH sites supplied eligible gaps. The 11 earlier reserved sites also contributed later targets. Screening had already examined availability. We omitted 2019–21 targets due to prior pilot work. All 1,783,794 prior **validation** temperature hours stayed masked. Earlier development history was available for calibration.
+The [S8 roster](../20261229-snotel-s8-validation/package.md) contains 693 sites, 82 with RH overlapping the actual air record. Of 47 original humidity donors, 35 supplied later targets. Another 18 temperature development sites contributed new humidity records and 15 of 17 reserved RH sites supplied eligible gaps. The 11 earlier reserved sites also contributed later targets. Screening had already examined availability. We omitted 2019–21 targets due to prior pilot work. Both prior temperature validation masks stayed in place, covering 1,552,862 v1 and 1,783,794 v2 hours (3,336,656 total). Earlier development history was available for calibration.
 
 We used the [development estimators](../20261229-snotel-humidity/package.md) unchanged. R5 combines daily-adjusted grid moisture, station calibration, nearby stations and a 12-hour endpoint bridge. Guarded R5 uses R6 on flagged air. R6 uses grid moisture and other stations. Reloading each target without any of its own moisture history reproduced every R6 estimate in both runs. Local air history was still available. The 487 development stations lacking RH cannot verify these modeled series directly.
 
@@ -59,3 +59,5 @@ The second command includes [the forecast replay](../../../research/ghcn-rs/snot
 ## Review
 
 `continuity_review` independently checked `40938f3..f7c036d` before scoring and `f7c036d..fbd0ff7` afterward. No blockers. The reviewer reconciled all 48 primary rows and 24 decisions. We clarified the distinction between prior validation masks and development history and documented the limited evidence for the air safeguard, the new-sensor losses, zero sensitivity and the simulated nature of R6.
+
+The same reviewer checked the supplemental analyses at `53b3258`. All 96 summary values reconciled. We corrected the narrative to include both temperature validation rounds and separated safeguard counts by air condition. We verified the latter using `SELECT count(*), countif(review)` on each set of forecast Parquet files before cleanup.

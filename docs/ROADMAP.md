@@ -16,7 +16,9 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-Independently validate [SNOTEL humidity](work-packages/20261229-snotel-humidity/package.md) at new sites and in later years. Separate the R5 interior gap test from the R6 simulation without target humidity history. Check simultaneous temperature outages and assess prolonged zero RH reports before using derived vapor pressure in forcing.
+For SNOTEL forcing, use [guarded R5 within humidity records and separately labeled R6 estimates](work-packages/20261229-snotel-humidity-validation/package.md) where humidity is unavailable. Review prolonged zero reports before using derived vapor pressure. Check transfer in Alaska during concurrent temperature outages before making regional claims for R6. The humidity validation targets are spent.
+
+Next, inventory SNOTEL wind speed, direction and sensor height. Establish usable record spans and paired holdouts before selecting a wind reconstruction.
 
 Use [validated S8](work-packages/20261229-snotel-s8-validation/package.md) for retrospective SNOTEL temperature reconstruction within observed support. Retain the fallback when native controls are absent. Audit control provenance and availability during genuine sensor failures before making outage claims. Temperature v1 and v2 targets are spent.
 

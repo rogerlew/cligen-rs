@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-snotel-humidity-validation](20261229-snotel-humidity-validation/package.md) | EXECUTED-COMPLETE — R5 and R6 passed all four RH tests with measured and reconstructed air. Sensorless transfer remains simulated. |
 | [20261229-snotel-humidity](20261229-snotel-humidity/package.md) | EXECUTED-COMPLETE — Joint RH and dew point development on 47 observed sites with separately labeled estimates for 487 sites without RH. |
 | [20261229-snotel-s8-validation](20261229-snotel-s8-validation/package.md) | EXECUTED-COMPLETE — S8 passed five temperature comparisons against S4 on 1,783,794 new targets, including transfer to 41 additional sites. |
 | [20261229-snotel-s8](20261229-snotel-s8/package.md) | EXECUTED-COMPLETE — Guarded estimated temperature extrema improved both development tests against S7. Followed by the v2 validation above. |
