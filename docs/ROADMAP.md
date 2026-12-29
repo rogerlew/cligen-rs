@@ -16,6 +16,8 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
+Independently validate [SNOTEL humidity](work-packages/20261229-snotel-humidity/package.md) at new sites and in later years. Separate the R5 interior gap test from the R6 simulation without target humidity history. Check simultaneous temperature outages and assess prolonged zero RH reports before using derived vapor pressure in forcing.
+
 Use [validated S8](work-packages/20261229-snotel-s8-validation/package.md) for retrospective SNOTEL temperature reconstruction within observed support. Retain the fallback when native controls are absent. Audit control provenance and availability during genuine sensor failures before making outage claims. Temperature v1 and v2 targets are spent.
 
 Check [P8 with P7 fallback](work-packages/20261229-snotel-validation/package.md) where the target gauge did not feed PRISM. Evaluate timing with more direct hourly stations before integration. The SNOTEL v1 station and time folds have been scored.
