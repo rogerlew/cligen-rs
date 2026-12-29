@@ -1,0 +1,15 @@
+# S7 independent validation protocol
+
+Frozen before scoring on 2026-12-29, base `84f6f89` on `feat/ghcn`. Validate the unchanged [S7 development policy](../20261229-snotel-temperature/package.md). No model selection, fitting to hidden labels, or changes to the production data. Freeze this protocol, code, masks, grid receipts and predictions in Git before the first reserved score. Only a separate aggregate scorer can open the temperature key after projection.
+
+## Transfer design
+
+Use the screened 652-station union and the [v1 station partition](../20261229-snotel-precip/package.md). Sample the same deterministic gaps as in development on reserved station-years only. Score the 118 reserved stations through 2018, the nonreserved sites in 2022–2025, and reserved sites in 2022–2025 separately. Omit 2019–2021 at reserved stations from scoring because of prior exploration. No reserved site can donate. Use all available development observations for context. All target hours and their quality codes are masked simultaneously. Check first and last accepted samples, actual calendar, overlap, fixed UTC offsets and the exact temperature screen. No extrapolation.
+
+S7 uses a local climatology. Use only visible pre-2022 history, including the station's own history, for every month/hour correction and monthly fit. Require complete pre-2022 days for extrema fits. Keep simultaneous unmasked development-site peer observations and visible endpoints for retrospective reconstruction. Evaluate the same gaps twice, with native controls available as in the archive, and with native controls disabled. The second path applies S7's physical bounds and disagreement fallback directly to S3. PRISM may incorporate the gauge. Neither test establishes independence from upstream station reuse or transfer to a site without local history.
+
+## Decision
+
+For each fold separately, primary grade V. Report C in parallel because it dominates the archive. Keep E descriptive and grade-mixed days separate. Use only complete 24-hour held days of a single grade for that grade's extrema. The reference with native controls is S4, the strongest verified hourly development alternative. Require complete coverage, lower equal-station mean of Tmin and Tmax MAEs and pooled hourly MAE no more than 0.05 °C above S4 in each fold. The 0.05 °C is a practical tolerance for the hourly tradeoff, not a confidence limit. Report failures and missing support explicitly.
+
+Report S2 and S3 for comparison without native controls and S6 for the incremental effect of the disagreement fallback. Report hourly MAE, RMSE, bias, errors above 5 °C, station wins and losses on daily extrema, freeze crossings (minimum ≤0 °C and maximum >0 °C), widths, Alaska, temperature tails (≤−20 and ≥30 °C), missing or estimated controls, cold nights with large diurnal range as a diagnostic only, and changed predictions. Large diurnal range means ≥15 °C with Tmin ≤0 °C. This is not a direct inversion measurement. Score day-weighted and equal-site results separately. Use the paired comparison against S2 without controls as a secondary check, not as a substitute for the primary assessment.

@@ -1,8 +1,9 @@
-//! Temperature development panel. Separate the answer projection from prediction.
+//! Temperature development and validation panels. Separate the answer projection from prediction.
 use super::*;
 use chrono::Days;
 const FIRST: usize = rain_grid::START;
 const END: usize = 368184;
+const FULL: usize = rain_grid::VALIDATION_END;
 fn save(path: String, mut data: DataFrame) -> Result<()> {
     ParquetWriter::new(File::create(path)?)
         .set_parallel(false)
@@ -23,10 +24,18 @@ fn jan(year: i32) -> usize {
 }
 // One multiday block per station-year, plus isolated short gaps.
 // Require a complete day for deriving sampled extrema, with two visible anchors.
-fn gaps(id: &str, lo: usize, x: &[Option<f64>]) -> Vec<Range<usize>> {
+fn gaps(id: &str, lo: usize, x: &[Option<f64>], reserved: Option<bool>) -> Vec<Range<usize>> {
     let mut spans = vec![];
     let mut occupied = vec![false; x.len()];
-    for y in 1996..=2021 {
+    for y in 1996..=2025 {
+        let take = match reserved {
+            None => y <= 2021,
+            Some(true) => y <= 2018 || y >= 2022,
+            Some(false) => y >= 2022,
+        };
+        if !take {
+            continue;
+        }
         let first = jan(y).max(lo.next_multiple_of(24));
         let end = jan(y + 1).min(lo + x.len());
         if first >= end {
@@ -59,14 +68,19 @@ fn gaps(id: &str, lo: usize, x: &[Option<f64>]) -> Vec<Range<usize>> {
     spans.sort_by_key(|r| r.start);
     spans
 }
-fn project(line: &str, sites: &BTreeMap<String, Site>) -> Result<()> {
+fn project(line: &str, sites: &BTreeMap<String, Site>, validation: bool) -> Result<()> {
     let f = line.split_whitespace().collect::<Vec<_>>();
-    ensure!(f.len() == 7);
+    ensure!(f.len() == 7 + usize::from(validation));
+    let reserved = validation.then(|| f[7] == "1");
     let sid = f[0].parse::<i32>()?;
     let site = &sites[f[1]];
     let lo = f[2].parse::<usize>()?;
     let stop = f[3].parse::<usize>()?;
-    ensure!(lo >= FIRST.max(site.hours.start) && stop <= END.min(site.hours.end) && lo < stop);
+    ensure!(
+        lo >= FIRST.max(site.hours.start)
+            && stop <= (if validation { FULL } else { END }).min(site.hours.end)
+            && lo < stop
+    );
     let mut data: Vec<Signal> = (0..CHANNELS.len()).map(|_| Signal::default()).collect();
     load(site, &mut data)?;
     for (j, k) in [0, 16, 17].into_iter().enumerate() {
@@ -99,7 +113,11 @@ fn project(line: &str, sites: &BTreeMap<String, Site>) -> Result<()> {
     let mut times = vec![];
     let mut lengths = vec![];
     let mut grades = vec![];
-    for r in gaps(&site.id, lo, &x) {
+    let mut starts = vec![];
+    let mut stops = vec![];
+    for r in gaps(&site.id, lo, &x, reserved) {
+        starts.push((lo + r.start) as i32);
+        stops.push((lo + r.end) as i32);
         let len = r.len() as i32;
         for i in r {
             times.push((lo + i) as i32);
@@ -108,14 +126,24 @@ fn project(line: &str, sites: &BTreeMap<String, Site>) -> Result<()> {
             lengths.push(len);
         }
     }
-    ensure!(!truth.is_empty());
+    if validation {
+        save(
+            format!("targets/{sid}.parquet"),
+            df!("sid"=>vec![sid;starts.len()],"a"=>starts,"b"=>stops)?,
+        )?;
+    } else {
+        ensure!(!truth.is_empty());
+    }
     let hours = (lo as i32..stop as i32).collect::<Vec<_>>();
     save(
         format!("masked/{sid}.parquet"),
         df!("t"=>hours,"temp"=>x,"qc"=>qc)?,
     )?;
     save(
-        format!("key/{sid}.parquet"),
+        format!(
+            "{}/{sid}.parquet",
+            if validation { "sealed" } else { "key" }
+        ),
         df!("sid"=>vec![sid;truth.len()],"t"=>times,
          "truth"=>truth,"grade"=>grades,"width"=>lengths)?,
     )?;
@@ -142,14 +170,22 @@ fn project(line: &str, sites: &BTreeMap<String, Site>) -> Result<()> {
         "low"=>daily(16),"high"=>daily(17),"ql"=>grade(16),"qh"=>grade(17))?,
     )
 }
-pub fn mask() -> Result<()> {
+pub fn mask(validation: bool) -> Result<()> {
     let sites = roster()?;
     let text = fs::read_to_string("windows")?;
-    ensure!(text.lines().count() == 534);
-    for dir in ["masked", "controls", "key"] {
+    ensure!(text.lines().count() == if validation { 652 } else { 534 });
+    if validation {
+        fs::create_dir("targets")?;
+    }
+    for dir in [
+        "masked",
+        "controls",
+        if validation { "sealed" } else { "key" },
+    ] {
         fs::create_dir(dir)?;
     }
-    text.par_lines().try_for_each(|line| project(line, &sites))
+    text.par_lines()
+        .try_for_each(|line| project(line, &sites, validation))
 }
 
 pub fn grid() -> Result<()> {
@@ -228,6 +264,53 @@ pub fn restore() -> Result<()> {
         })
 }
 
+// ERA5 temperature is instantaneous. Keep development UTC 00..08 as
+// a seam check and append chunk 904 from 09 UTC onward exactly once.
+pub fn validation_grid() -> Result<()> {
+    let cells = |file| -> Result<BTreeSet<String>> {
+        Ok(fs::read_to_string(file)?
+            .lines()
+            .map(|s| s.replace(' ', "_"))
+            .collect())
+    };
+    let keys = cells("era/cells")?;
+    let extra = cells("era/extra")?;
+    ensure!(keys.len() == 479 && extra.len() == 75 && extra.is_subset(&keys));
+    fs::create_dir_all("grid")?;
+    keys.par_iter().try_for_each(|key| -> Result<()> {
+        let mut x=if extra.contains(key){
+            let mut v=Vec::with_capacity(FULL-FIRST+9);
+            for y in 1996..=2021{
+                let raw=fs::read(format!("era/temperature_2m_year_{y}/{key}"))?;
+                ensure!(raw.len()==4*(jan(y+1)-jan(y)));
+                v.extend(raw.chunks_exact(4).map(|b|f32::from_le_bytes(b.try_into().unwrap())));
+            }
+            v
+        }else{model::era("history",key,END)?};
+        for part in 904..=974{
+            let bytes=fs::read(format!("era/temperature_2m_chunk_{part}/{key}"))?;
+            ensure!(bytes.len()==504*4);
+            let chunk=bytes.chunks_exact(4).map(|b|f32::from_le_bytes(b.try_into().unwrap())).collect::<Vec<_>>();
+            let start=if part!=904{0}else if extra.contains(key){216}else{
+                ensure!(x.ends_with(&chunk[216..225]),"ERA5 seam {key}");
+                225
+            };
+            x.extend_from_slice(&chunk[start..if part==974{9}else{504}]);
+        }
+        ensure!(x.len()==FULL-FIRST+9&&x.iter().all(|v|(-100.0..65.0).contains(v)));
+        let path=format!("grid/{key}.parquet");
+        let mut hash=Sha256::new();
+        for v in &x {hash.update(v.to_le_bytes());}
+        save(format!("{path}.tmp"),df!("temp"=>x)?)?;
+        fs::rename(format!("{path}.tmp"),&path)?;
+        let meta=json!({"source":"Copernicus ERA5 via Open-Meteo","variable":"temperature_2m","cell":key,
+         "units":"degC","first_utc":"1996-01-01T00:00Z","hours":FULL-FIRST+9,"shift":0,
+         "raw_sha256":format!("{:x}",hash.finalize()),"sha256":digest(Path::new(&path))?});
+        fs::write(format!("grid/{key}.json"),serde_json::to_vec(&meta)?)?;
+        Ok(())
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -235,8 +318,8 @@ mod tests {
     fn thermal_masks_are_interior_and_independent_of_magnitude() {
         let first = jan(2020) + 5;
         let x = vec![Some(-20.); jan(2021) - first];
-        let a = gaps("station", first, &x);
-        assert_eq!(a, gaps("station", first, &vec![Some(10.); x.len()]));
+        let a = gaps("station", first, &x, None);
+        assert_eq!(a, gaps("station", first, &vec![Some(10.); x.len()], None));
         assert_eq!(a.len(), 7);
         assert!(a.iter().all(|r| r.start > 0
             && r.end < x.len()

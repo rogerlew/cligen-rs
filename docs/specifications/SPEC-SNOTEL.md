@@ -355,3 +355,27 @@ with an exclusive stop. QC 3, 2 and 1 mean V, C and E. QC 0 means filled.
 The method identifies the last adjustment that changed the estimate.
 Review flags mark >15 °C disagreement with locally corrected ERA5 before
 the final fallback. They do not establish that an observation is wrong.
+
+## S7 temperature validation
+
+Run [thermal-validation.sh](../../research/ghcn-rs/snotel/thermal-validation.sh)
+with the screened roster, precipitation fixture and temperature development
+caches. Follow the [protocol](../work-packages/20261229-snotel-temperature-validation/protocol.md).
+Rebuild inputs and forecasts in a private temporary directory. Never run
+the reserved scorer in a replay.
+
+`thermal-validation-mask` reuses the development gap sampler on eligible
+reserved station-years only. It separates masked hourly data, native daily
+controls, block geometry and sealed hourly labels. `thermal-validation-grid`
+extends the instantaneous ERA5 history to 479 cells and 263,001 hours.
+Check all nine overlapping UTC hours at reused cells. PRISM supplies
+10,958 labels per continental site. Verify coordinates, physical date
+order and agreement across the 2022-01-01 overlap.
+
+`thermal-validation-predict` excludes all 118 reserved stations before
+donor ranking. It estimates station-local corrections from visible
+pre-2022 data. It emits S2, S3, S4, S6, S7 and `outage` at each interior
+missing hour. The latter is S7 without the native daily adjustment or
+its calibration. It keeps PRISM in continental predictions. All methods
+preserve observations. Only the separately frozen aggregate scorer
+may match predictions to the sealed target labels.

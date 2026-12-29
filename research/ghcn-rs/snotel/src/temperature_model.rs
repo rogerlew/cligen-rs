@@ -26,14 +26,14 @@ fn axis(df: &DataFrame, k: &str, start: usize, n: usize) -> Result<()> {
     );
     Ok(())
 }
-fn era(key: &str) -> Result<Vec<f32>> {
-    let path = format!("grid/{key}.parquet");
-    let m: Value = serde_json::from_slice(&fs::read(format!("grid/{key}.json"))?)?;
+pub(super) fn era(dir: &str, key: &str, stop: usize) -> Result<Vec<f32>> {
+    let path = format!("{dir}/{key}.parquet");
+    let m: Value = serde_json::from_slice(&fs::read(format!("{dir}/{key}.json"))?)?;
     ensure!(
         m["cell"] == key
             && m["units"] == "degC"
             && m["variable"] == "temperature_2m"
-            && m["hours"] == END - FIRST + 9
+            && m["hours"] == stop - FIRST + 9
             && m["shift"] == 0
             && m["first_utc"] == "1996-01-01T00:00Z"
             && m["sha256"] == digest(Path::new(&path))?
@@ -44,18 +44,19 @@ fn era(key: &str) -> Result<Vec<f32>> {
         .f32()?
         .into_no_null_iter()
         .collect::<Vec<_>>();
-    ensure!(x.len() == END - FIRST + 9 && x.iter().all(|v| (-100.0..65.0).contains(v)));
+    ensure!(x.len() == stop - FIRST + 9 && x.iter().all(|v| (-100.0..65.0).contains(v)));
     Ok(x)
 }
-fn prism(roster: &DataFrame) -> Result<Vec<Vec<Pair>>> {
+fn prism(roster: &DataFrame, validation: bool) -> Result<Vec<Vec<Pair>>> {
+    let days = if validation { 10958 } else { 9498 };
     let meta: Value = serde_json::from_slice(&fs::read("prism/thermal.json")?)?;
     ensure!(
         meta["sha256"] == digest(Path::new("prism/thermal.parquet"))?
             && meta["end_utc"] == 12
             && meta["units"] == "degC"
             && meta["product"] == "AN91d"
-            && meta["days"] == 9498
-            && meta["stations"] == 508
+            && meta["days"] == days
+            && meta["stations"] == if validation { 622 } else { 508 }
     );
     let df = ParquetReader::new(File::open("prism/thermal.parquet")?)
         .with_columns(Some(
@@ -78,7 +79,7 @@ fn prism(roster: &DataFrame) -> Result<Vec<Vec<Pair>>> {
         let id = roster.column("id")?.str()?.get(sid);
         let x = roster.column("lon")?.f64()?.get(sid);
         let y = roster.column("lat")?.f64()?.get(sid);
-        for _ in 0..=(END - FIRST) / 24 {
+        for _ in 0..days {
             ensure!(
                 ids.get(i) == id && lon.get(i) == x && lat.get(i) == y,
                 "PRISM site"
@@ -95,6 +96,7 @@ struct Station {
     lon: f64,
     z: f64,
     west: usize,
+    reserved: bool,
     lo: usize,
     x: Vec<f64>,
     qc: Vec<i32>,
@@ -117,7 +119,7 @@ impl Station {
         let west = (-int("utc_offset")?) as usize;
         ensure!(
             lo >= FIRST
-                && end <= END
+                && end <= months.len() * 24
                 && lo < end
                 && (8..=9).contains(&west)
                 && int("sid")? as usize == sid
@@ -160,7 +162,12 @@ impl Station {
         let grid = &grids[key][lo + west - FIRST..end + west - FIRST];
         let mut sums = [(0., 0usize); 288];
         let bin = |i: usize| months[(lo + i) / 24] * 24 + (lo + i) % 24;
-        for (i, &v) in x.iter().enumerate().filter(|(_, v)| v.is_finite()) {
+        for (i, &v) in x
+            .iter()
+            .take(END - lo)
+            .enumerate()
+            .filter(|(_, v)| v.is_finite())
+        {
             let b = &mut sums[bin(i)];
             b.0 += v - grid[i] as f64;
             b.1 += 1;
@@ -182,6 +189,14 @@ impl Station {
             lon: num("lon")?,
             z: num("elevation_m")?,
             west,
+            reserved: if months.len() * 24 > END {
+                r.column("reserved_site")?
+                    .bool()?
+                    .get(sid)
+                    .context("donor status")?
+            } else {
+                false
+            },
             lo,
             x,
             qc,
@@ -192,7 +207,7 @@ impl Station {
     }
     fn peers<'a>(&self, sites: &'a [Station]) -> Vec<(&'a Station, f64)> {
         let mut peers = vec![];
-        for other in sites.iter().filter(|s| s.west == self.west) {
+        for other in sites.iter().filter(|s| !s.reserved && s.west == self.west) {
             let h = ((self.lat - other.lat).to_radians() / 2.).sin().powi(2)
                 + self.lat.to_radians().cos()
                     * other.lat.to_radians().cos()
@@ -301,6 +316,9 @@ fn adjust(s: &Station, seed: &[f64], pairs: &[Pair], native: bool, months: &[usi
             (l <= h).then_some((a - s.lo, months[a / 24], [l, h]))
         });
     for (i, m, pair) in windows.clone() {
+        if months.len() * 24 > END && s.lo + i + 24 > END {
+            continue;
+        }
         let x = &s.x[i..i + 24];
         if x.iter().all(|v| v.is_finite()) {
             let sampled = extremes(x);
@@ -389,10 +407,34 @@ fn predict(
     let [linear, local, peer] = trajectories(s, sites);
     let grid = adjust(s, &peer, prism, false, months);
     let native = adjust(s, &peer, &s.bounds, true, months);
-    let combined = adjust(s, &grid, &s.bounds, true, months);
+
     let r = support(&s.x);
     let safe = guarded(s, &grid, months);
     let screened = screen_bridge(s, sites, &safe);
+    if months.len() * 24 > END {
+        // No surviving station extrema: S6 with an empty native panel
+        // is the bounded S3 trajectory. Apply the same S7 fallback.
+        let bounded = grid.iter().map(|x| x.clamp(-65., 60.)).collect::<Vec<_>>();
+        let outage = screen_bridge(s, sites, &bounded);
+        let ticks = r.clone().filter(|&i| s.x[i].is_nan()).collect::<Vec<_>>();
+        let hours = ticks.iter().map(|&i| (s.lo + i) as i32).collect::<Vec<_>>();
+        let paths = [peer, grid, native, safe, screened, outage];
+        for p in &paths {
+            ensure!(
+                r.clone()
+                    .all(|i| p[i].is_finite() && (!s.x[i].is_finite() || p[i] == s.x[i])),
+                "invalid series {sid}"
+            );
+        }
+        let [s2, s3, s4, s6, s7, off] =
+            paths.map(|p| ticks.iter().map(|&i| p[i]).collect::<Vec<_>>());
+        return save(
+            format!("pred/{sid}.parquet"),
+            df!("sid"=>vec![sid as i32;ticks.len()],"t"=>hours,
+            "s2"=>s2,"s3"=>s3,"s4"=>s4,"s6"=>s6,"s7"=>s7,"outage"=>off)?,
+        );
+    }
+    let combined = adjust(s, &grid, &s.bounds, true, months);
     let paths = [linear, local, peer, grid, native, combined, safe, screened];
     for path in &paths {
         ensure!(
@@ -446,10 +488,11 @@ fn predict(
         "s0"=>s0,"s1"=>s1,"s2"=>s2,"s3"=>s3,"s4"=>s4,"s5"=>s5,"s6"=>s6,"s7"=>s7)?,
     )
 }
-pub fn run(fill: bool) -> Result<()> {
+pub fn run(fill: bool, validation: bool) -> Result<()> {
     let r = frame("stations.parquet")?;
-    ensure!(r.height() == 534);
-    let months = (0..END / 24)
+    ensure!(!(validation && fill) && r.height() == if validation { 652 } else { 534 });
+    let stop = if validation { FULL } else { END };
+    let months = (0..stop / 24)
         .map(|d| {
             (NaiveDate::from_ymd_opt(1980, 1, 1).unwrap() + Days::new(d as u64)).month0() as usize
         })
@@ -460,17 +503,20 @@ pub fn run(fill: bool) -> Result<()> {
         .iter()
         .flatten()
         .collect::<BTreeSet<_>>();
-    ensure!(keys.len() == 404);
+    ensure!(keys.len() == if validation { 479 } else { 404 });
     let grids = keys
         .par_iter()
-        .map(|&k| Ok((k.to_owned(), era(k)?)))
+        .map(|&k| Ok((k.to_owned(), era("grid", k, stop)?)))
         .collect::<Result<BTreeMap<_, _>>>()?;
     let sites = (0..r.height())
         .into_par_iter()
         .map(|sid| Station::load(sid, &r, &grids, &months, fill))
         .collect::<Result<Vec<_>>>()?;
     drop(grids);
-    let pairs = prism(&r)?;
+    if validation {
+        ensure!(sites.iter().filter(|s| s.reserved).count() == 118);
+    }
+    let pairs = prism(&r, validation)?;
     fs::create_dir(if fill { "filled" } else { "pred" })?;
     (0..r.height())
         .into_par_iter()
@@ -488,6 +534,7 @@ mod tests {
             z: 1500.,
             lo: FIRST,
             west: 8,
+            reserved: false,
             x: vec![f64::NAN, 2., f64::NAN, 6., f64::NAN],
             qc: vec![],
             base: vec![1.; 5],
@@ -508,6 +555,7 @@ mod tests {
             z: 1500.,
             lo: FIRST,
             west: 8,
+            reserved: false,
             x: vec![58., f64::NAN, 52.],
             qc: vec![],
             base: vec![18.; 3],
@@ -527,6 +575,7 @@ mod tests {
             z: 1500.,
             lo: FIRST,
             west: 8,
+            reserved: false,
             x: vec![0.; 24 * 50],
             qc: vec![],
             base: vec![],
@@ -550,6 +599,7 @@ mod tests {
             z: 1500.,
             lo: FIRST + 1,
             west: 8,
+            reserved: false,
             x: vec![0.; 24 * 50],
             qc: vec![],
             base: vec![],
