@@ -379,3 +379,17 @@ missing hour. The latter is S7 without the native daily adjustment or
 its calibration. It keeps PRISM in continental predictions. All methods
 preserve observations. Only the separately frozen aggregate scorer
 may match predictions to the sealed target labels.
+
+## S8 estimated daily controls
+
+Run `bash research/ghcn-rs/snotel/s8.sh` with the development caches.
+The separate Rust example `s8 challenge` adds 24-hour masks to the
+development panel. `s8 predict` consumes only masked station hours, daily
+controls, ERA5, the station roster and frozen S0–S7 trajectories. Emit
+`s8/{sid}.parquet` with `sid,t,s8,route` on every interior missing hour.
+Route 0 keeps S7 outside ordered estimated pairs, 1 lacks complete support
+or calibration, 2 fails a consistency check, 3 fails a safety check, 4
+admits a partial day and 5 admits a full day. See the
+[development protocol](../work-packages/20261229-snotel-s8/protocol.md).
+The separate development DuckDB retains S7 flags and methods, adding
+method 5 only for changed values. No production or validation input changes.
