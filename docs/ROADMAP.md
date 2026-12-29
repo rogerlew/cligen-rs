@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-Score precipitation baselines on the [SNOTEL development fixture](work-packages/20261229-snotel-precip/package.md). Separate gauge reconstruction, daily amounts and hourly timing. Expand direct hourly validation beyond Porter Canyon before integration.
+Use the [SNOTEL P2 daily baseline](work-packages/20261229-snotel-baselines/package.md) to test wet-day selection and heavy-day bias. Evaluate hourly timing separately with more direct stations before integration.
 
 Extend the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
 for 1980–2025. Freeze station and time exclusions and test gauge lags

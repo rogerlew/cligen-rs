@@ -1,4 +1,5 @@
 //! NRCS AWDB archive. Preserve edited, original and suspect readings separately.
+mod baseline;
 mod grid;
 mod impute;
 mod screen;
@@ -263,6 +264,9 @@ fn main() -> Result<()> {
     let mode = std::env::args()
         .nth(1)
         .context("missing archive operation")?;
+    if mode == "baselines" {
+        return baseline::run();
+    }
     if mode == "screen" {
         return screen::run();
     }
@@ -291,7 +295,9 @@ fn main() -> Result<()> {
         "pack" => Action::Pack,
         "verify" => Action::Verify,
         "prune" => Action::Prune,
-        _ => bail!("expected pack, verify, prune, one, prune-one, grid, screen, precip or pilot"),
+        _ => bail!(
+            "expected pack, verify, prune, one, prune-one, grid, screen, precip, baselines or pilot"
+        ),
     };
     let jobs = fs::read_to_string("queue")?;
     let results: Vec<_> = jobs

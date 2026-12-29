@@ -232,3 +232,17 @@ suppressed during short gauge gaps carry no labels. Keep the reserved
 key closed during development. The split tests transfer of fitted
 parameters with local context available. It does not simulate stations
 with no history.
+
+## Precipitation development baselines
+
+The [baseline package](../work-packages/20261229-snotel-baselines/package.md)
+uses only the training views and development block geometry. The Rust
+`baselines` command consumes a masked Parquet export of those views and
+writes hourly predictions keyed by block and local hour. Each method
+supplies a cumulative gauge state and interval rain in mm. Score gauge
+states only inside their masks. Derive daily estimates by summing 24
+predicted intervals. Never convert a falling gauge into negative rainfall
+or difference through the October reset. Daily controls and cumulative
+states can disagree, so evaluate them separately. Run scoring in a new
+process after hashing predictions. Only the scorer may read the development
+key.

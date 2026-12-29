@@ -58,6 +58,8 @@ Run `bash research/ghcn-rs/snotel/precip.sh` from the repository root to rebuild
 
 Run `bash research/ghcn-rs/snotel/screen.sh` for the [1980–2025 channel screen](../../docs/work-packages/20261229-snotel-screen/package.md) and standalone gap database.
 
+Run `bash research/ghcn-rs/snotel/baselines.sh` for [P0–P2 development scores](../../docs/work-packages/20261229-snotel-baselines/package.md). The script verifies the prediction hashes before scoring.
+
 For the [national database](../../docs/work-packages/20261229-station-national/package.md), run `bash research/ghcn-rs/station-national/replay.sh` from the repository root with the screened national inputs and forcing caches documented there. The command writes a standalone `climate.duckdb` with 202 stations. Read the [schema and masks](../../docs/specifications/SPEC-STATION-CLIMATE.md) before treating any channel as observed.
 
 For the [50-station pilot](../../docs/work-packages/20261229-station-reconstruction/package.md), run `bash research/ghcn-rs/station-reconstruction/replay.sh` at repository root. Open the resulting `climate.duckdb` read-only. See the [schema and flags](../../docs/specifications/SPEC-STATION-CLIMATE.md).
