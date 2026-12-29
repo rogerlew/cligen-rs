@@ -1,0 +1,12 @@
+fold,dir_only,qs,qd,hours,sites,calm
+joint,false,3,1,235,1,2
+joint,false,3,3,29420,24,1817
+joint,true,0,3,2735,2,
+new_sensor,false,3,3,13375,14,846
+new_sensor,true,0,3,3113,6,
+station,false,1,1,2,1,1
+station,false,3,1,1,1,1
+station,false,3,3,67514,22,4580
+station,true,0,3,3430,1,
+time,false,1,1,83,2,0
+time,false,3,3,91439,66,11326
