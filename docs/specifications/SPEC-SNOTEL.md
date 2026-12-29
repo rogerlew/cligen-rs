@@ -264,3 +264,13 @@ and the P2 guarded gauge budget whenever available. Return `g3–g5`
 for masked gauge states and `p3–p5` for interval rain on every
 development core hour. Score in a separate process paired to frozen
 P2 predictions by block and local hour.
+
+## P6 development comparison
+
+[`p6`](../work-packages/20261229-snotel-p6/package.md) reads the same
+masked station panel and ERA5 cells as P5. With a hidden daily amount,
+use 75% P2 peer mean and 25% grid precipitation before budget scaling.
+Use the grid alone on days without a reporting peer. Skip the wet-day
+taper and all station-pair adjustments. Reuse P5's hourly timing and
+P2's guard and water-year rules. Emit `g6` and `p6` in mm by `block,t`
+and compare with the frozen P2 and P5 files on identical keys.

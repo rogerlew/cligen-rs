@@ -266,10 +266,13 @@ fn main() -> Result<()> {
         .nth(1)
         .context("missing archive operation")?;
     if mode == "baselines" {
-        return baseline::run(false);
+        return baseline::run(baseline::Suite::Baselines);
     }
     if mode == "experiments" {
-        return baseline::run(true);
+        return baseline::run(baseline::Suite::Experiments);
+    }
+    if mode == "p6" {
+        return baseline::run(baseline::Suite::P6);
     }
     if mode == "rain-grid" {
         return rain_grid::run();
@@ -303,7 +306,7 @@ fn main() -> Result<()> {
         "verify" => Action::Verify,
         "prune" => Action::Prune,
         _ => bail!(
-            "expected pack, verify, prune, one, prune-one, grid, screen, precip, baselines, rain-grid, experiments or pilot"
+            "expected pack, verify, prune, one, prune-one, grid, screen, precip, baselines, rain-grid, experiments, p6 or pilot"
         ),
     };
     let jobs = fs::read_to_string("queue")?;

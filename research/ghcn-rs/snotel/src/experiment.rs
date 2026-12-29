@@ -41,7 +41,8 @@ fn fit(panel: &Panel, i: usize, j: usize, w: f64, dz: f64) -> Pair {
     }
 }
 pub(super) struct Experiment {
-    pairs: Vec<Vec<Pair>>,
+    // P6 uses only the unadjusted peer mean from Profile.
+    pairs: Option<Vec<Vec<Pair>>>,
     cells: Vec<String>,
     rain: BTreeMap<String, Vec<f64>>,
 }
@@ -79,6 +80,13 @@ impl Vote {
 fn taper(mm: f64, vote: f64) -> f64 {
     mm * (2. * vote).min(1.)
 }
+fn untapered(p: &Profile, grid: f64) -> f64 {
+    if p.donors == 0 {
+        grid
+    } else {
+        0.75 * p.amount + 0.25 * grid
+    }
+}
 
 fn utc_index(t: usize, offset: i32) -> usize {
     (t as i32 - offset - rain_grid::START as i32) as usize
@@ -92,7 +100,7 @@ fn hourly(p: &Profile, grid: &[f64], mm: f64) -> [f64; DAY] {
 }
 
 impl Experiment {
-    pub(super) fn new(panel: &Panel) -> Result<Self> {
+    pub(super) fn new(panel: &Panel, suite: Suite) -> Result<Self> {
         let features = frame("features.parquet")?;
         ensure!(features.height() == panel.sites.len());
         let mut cells = vec![];
@@ -114,6 +122,9 @@ impl Experiment {
                         )
             );
             cells.push(cell.to_string());
+            if suite == Suite::P6 {
+                continue;
+            }
             let z = features
                 .column("elevation_m")?
                 .f64()?
@@ -128,17 +139,19 @@ impl Experiment {
             .par_iter()
             .map(|k| Ok((k.clone(), rain_grid::load(k)?)))
             .collect::<Result<BTreeMap<_, _>>>()?;
-        let pairs = panel
-            .peers
-            .par_iter()
-            .enumerate()
-            .map(|(i, peers)| {
-                peers
-                    .iter()
-                    .map(|&(j, w)| fit(panel, i, j, w, elevations[i] - elevations[j]))
-                    .collect()
-            })
-            .collect();
+        let pairs = (suite == Suite::Experiments).then(|| {
+            panel
+                .peers
+                .par_iter()
+                .enumerate()
+                .map(|(i, peers)| {
+                    peers
+                        .iter()
+                        .map(|&(j, w)| fit(panel, i, j, w, elevations[i] - elevations[j]))
+                        .collect()
+                })
+                .collect()
+        });
         Ok(Self { pairs, cells, rain })
     }
 
@@ -149,10 +162,11 @@ impl Experiment {
         start: usize,
         profiles: &[Profile],
         total: Option<f64>,
-    ) -> [Vec<f64>; 3] {
+    ) -> Vec<Vec<f64>> {
         let site = &panel.sites[sid];
         let rain = &self.rain[&self.cells[sid]];
-        let mut days: [Vec<f64>; 3] = std::array::from_fn(|_| Vec::with_capacity(profiles.len()));
+        let n = if self.pairs.is_some() { 3 } else { 1 };
+        let mut days: Vec<Vec<f64>> = (0..n).map(|_| Vec::with_capacity(profiles.len())).collect();
         let mut shapes = Vec::with_capacity(profiles.len());
         for (i, p) in profiles.iter().enumerate() {
             let t = start + i * DAY;
@@ -166,9 +180,13 @@ impl Experiment {
                 }
                 continue;
             }
+            let Some(pairs) = &self.pairs else {
+                days[0].push(untapered(p, mm));
+                continue;
+            };
             let k = season(panel.months[t / DAY]);
             let (mut raw, mut adjusted) = (Vote::default(), Vote::default());
-            for pair in &self.pairs[sid] {
+            for pair in &pairs[sid] {
                 if let Some(x) = panel.sites[pair.donor].daily(t) {
                     raw.add(pair.weight, x, 1.);
                     adjusted.add(pair.adjusted, x, pair.ratio[k]);
@@ -178,27 +196,46 @@ impl Experiment {
             days[1].push(adjusted.tapered(p.amount));
             days[2].push(adjusted.grid(mm));
         }
-        std::array::from_fn(|k| {
-            if let Some(budget) = total {
-                normalize(&mut days[k], budget)
-            }
-            let mut out = Vec::with_capacity(profiles.len() * DAY);
-            for (i, &mm) in days[k].iter().enumerate() {
-                let weights = if k == 2 {
-                    shapes[i]
-                } else {
-                    profiles[i].weights
-                };
-                out.extend(weights.map(|x| x * mm));
-            }
-            out
-        })
+        days.into_iter()
+            .enumerate()
+            .map(|(k, mut amounts)| {
+                if let Some(budget) = total {
+                    normalize(&mut amounts, budget)
+                }
+                let mut out = Vec::with_capacity(profiles.len() * DAY);
+                for (i, &mm) in amounts.iter().enumerate() {
+                    // The final candidate in each suite (P5 or P6) uses grid timing.
+                    let weights = if k + 1 == n {
+                        shapes[i]
+                    } else {
+                        profiles[i].weights
+                    };
+                    out.extend(weights.map(|x| x * mm));
+                }
+                out
+            })
+            .collect()
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn untapered_peer_grid_blend() {
+        let mut p = Profile {
+            amount: 8.,
+            weights: [1. / 24.; DAY],
+            donors: 0,
+            timed: 0,
+        };
+        assert_eq!(untapered(&p, 4.), 4.);
+        p.donors = 1;
+        assert_eq!(untapered(&p, 4.), 7.);
+        assert_eq!(untapered(&p, 0.), 6.);
+        p.amount = 0.;
+        assert_eq!(untapered(&p, 4.), 1.);
+    }
     #[test]
     fn utc_and_seasons() {
         assert_eq!(utc_index(140256, -8), 8);

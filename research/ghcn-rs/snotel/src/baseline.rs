@@ -341,7 +341,7 @@ impl Panel {
                     *x = site.normal[self.months[a / DAY + k]]
                 }
             }
-            let mut paths: [Vec<f64>; 3] = std::array::from_fn(|_| Vec::new());
+            let mut paths = Vec::with_capacity(3);
             for (model, days) in [uniform, peer, constrained].into_iter().enumerate() {
                 let mut rain = Vec::with_capacity(b - a);
                 for (p, amount) in profiles.iter().zip(days) {
@@ -351,7 +351,7 @@ impl Panel {
                         p.weights.map(|x| x * amount)
                     });
                 }
-                paths[model] = rain;
+                paths.push(rain);
             }
             paths
         };
@@ -392,7 +392,13 @@ fn calendar() -> (Vec<usize>, Vec<bool>) {
         })
         .unzip()
 }
-pub fn run(experiment: bool) -> Result<()> {
+#[derive(Clone, Copy, PartialEq)]
+pub enum Suite {
+    Baselines,
+    Experiments,
+    P6,
+}
+pub fn run(suite: Suite) -> Result<()> {
     let (months, resets) = calendar();
     let sites = sites(&months)?;
     let peers = (0..sites.len()).map(|i| peers(&sites, i)).collect();
@@ -403,7 +409,9 @@ pub fn run(experiment: bool) -> Result<()> {
         resets,
     };
     let cases = frame("cases.parquet")?;
-    let extra = experiment.then(|| Experiment::new(&panel)).transpose()?;
+    let extra = (suite != Suite::Baselines)
+        .then(|| Experiment::new(&panel, suite))
+        .transpose()?;
     fs::create_dir("pred")?;
     (0..cases.height())
         .into_par_iter()
@@ -418,7 +426,9 @@ pub fn run(experiment: bool) -> Result<()> {
             }
             let [g0, g1, g2] = o.gauge;
             let [p0, p1, p2] = o.rain;
-            let mut df = if experiment {
+            let mut df = if suite == Suite::P6 {
+                df!("block"=>o.block,"t"=>o.t,"g6"=>g0,"p6"=>p0)?
+            } else if suite == Suite::Experiments {
                 df!("block"=>o.block,"t"=>o.t,"g3"=>g0,"g4"=>g1,"g5"=>g2,
                     "p3"=>p0,"p4"=>p1,"p5"=>p2)?
             } else {

@@ -38,7 +38,7 @@ shasum -a256 grid/*.json | shasum -a256 | cmp - "$pkg/artifacts/grid.sha256"
 time "$bin" experiments
 shasum -a256 pred/*.parquet >predictions.sha256
 cmp predictions.sha256 "$pkg/artifacts/predictions.sha256"
-time cat "$src/experiment-score.sql" "$src/precip-metrics.sql" | duckdb -list -readonly "$fixture/development.duckdb"
+time cat "$src/experiment-score.sql" "$src/experiment-reports.sql" "$src/precip-metrics.sql" | duckdb -list -readonly "$fixture/development.duckdb"
 for expected in "$pkg/artifacts/"*.csv; do
  cmp "$expected" "reports/${expected##*/}"
 done
