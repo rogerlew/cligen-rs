@@ -25,6 +25,8 @@ run `bash research/ghcn-rs/intensity/i1/replay.sh`. It needs no weather archive.
 For [I2 measured rainfall pairs](../../docs/work-packages/20261229-hourly-peaks-i2/package.md#replay),
 run `bash research/ghcn-rs/intensity/i2/replay.sh`. The initial run downloads
 NOAA and DWD archives. Later runs reuse the ignored source cache.
+For [I3 rainfall-only reconstruction](../../docs/work-packages/20261229-hourly-peaks-i3/package.md#replay-and-representation),
+run `bash research/ghcn-rs/intensity/i3/replay.sh` with the I2 development fixture.
 
 ## Edit and run
 
