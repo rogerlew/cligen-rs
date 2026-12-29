@@ -1,4 +1,6 @@
 //! Development-only hourly boundary classification and frozen I3 replay.
+#[path = "ghcn-storm-continuity/burst.rs"]
+mod burst;
 #[path = "ghcn-storm-continuity/fit.rs"]
 mod fit;
 #[allow(dead_code)]
@@ -225,12 +227,25 @@ fn replay(root: &Path, events: &[Event]) -> Result<(Vec<Case>, Vec<Forecast>)> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().collect();
-    ensure!(args.len() == 3, "expected input and new output directory");
+    let diagnostic = args.len() == 4 && args[3] == "--burst";
+    ensure!(
+        args.len() == 3 || diagnostic,
+        "expected input and new output directory [--burst]"
+    );
     let root = Path::new(&args[1]);
     let out = Path::new(&args[2]);
     std::fs::create_dir(out)?;
     let t = Instant::now();
     let (sites, events) = load(root)?;
+    if diagnostic {
+        burst::run(root, out, &sites, events)?;
+        eprintln!(
+            "{} threads, burst diagnostic {:?}",
+            rayon::current_num_threads(),
+            t.elapsed()
+        );
+        return Ok(());
+    }
     let (cases, forecasts) = replay(root, &events)?;
     eprintln!(
         "{} pairs, {} members replayed in {:?}",

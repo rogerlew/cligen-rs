@@ -40,6 +40,8 @@ run `bash research/ghcn-rs/intensity/i7/replay.sh` with the I2 native cache and 
 
 For [hourly burst identification](../../docs/work-packages/20261229-storm-continuity/package.md#replay-and-provenance),
 run `bash research/ghcn-rs/intensity/continuity/replay.sh` with the I3 and I4R development outputs and national masked hourly inputs.
+For [burst intensity and clock sensitivity](../../docs/work-packages/20261229-burst-intensity/package.md#replay),
+run `bash research/ghcn-rs/intensity/burst/replay.sh` with the verified continuity cache.
 
 ## Edit and run
 

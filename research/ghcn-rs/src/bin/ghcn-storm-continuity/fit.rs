@@ -1,7 +1,7 @@
 //! Fold-local ridge softmax. Additional terms have no intercept.
 use super::*;
 
-fn distance(a: &Site, b: &Site) -> f64 {
+pub(super) fn distance(a: &Site, b: &Site) -> f64 {
     let hav = |d: f64| (0.5 * d.to_radians()).sin().powi(2);
     12742.
         * (hav(a.lat - b.lat)
