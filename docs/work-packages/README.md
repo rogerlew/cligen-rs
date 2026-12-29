@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-station-reconstruction](20261229-station-reconstruction/package.md) | EXECUTED-COMPLETE — Native DuckDB with 11,512,696 reconstructed hours, observed inputs, monthly climate statistics and masks for 50 stations. |
 | [20261229-station-archive](20261229-station-archive/package.md) | EXECUTED-COMPLETE — Built the observed 50-station DuckDB archive with daily RH extrema, 600 monthly summaries and explicit support masks. |
 | [20261229-station-pilot](20261229-station-pilot/package.md) | ROSTER COMPLETE — Selected 50 development stations across 28 states. Wind direction requires review at 36. File construction remains open. |
 | [20261229-station-records](20261229-station-records/package.md) | EXECUTED-COMPLETE — Documented actual dates and year counts for 202 temperature and rain targets. The target window permits shorter records. |
