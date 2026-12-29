@@ -436,3 +436,7 @@ Use `reviewed_hours` for the additional post-fit wind checks. Join the same stat
 ## N2 and N4 validation
 
 `bash research/ghcn-rs/snotel/n-validation.sh` replays [independent validation](../work-packages/20261229-snotel-wind-validation/protocol.md) without scoring. Use the S8 validation roster and wind-only masks. Keep the 77 development donor sites fixed and exclude self. Fit on visible observations through 2021, retain retrospective endpoints and test N4 again without the target's wind history or channel dates. Compare each model separately to ERA5 on station-averaged speed MAE and vector RMSE. Source flags and maximum wind are diagnostics only.
+
+## Limited-history wind development
+
+`bash research/ghcn-rs/snotel/wind-hybrid.sh` replays the [N5–N7 experiment](../work-packages/20261229-snotel-wind-hybrid/protocol.md) on development stations. Never reuse original target days. Keep the same immediate endpoints for each trial and count usable calibration vectors strictly before the left endpoint. Compare N2, N4 and the three hybrids on identical targets. Freeze the choice before scoring the second group of stations. The experiment does not change the wind archive.
