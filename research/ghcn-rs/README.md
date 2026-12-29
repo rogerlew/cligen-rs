@@ -50,6 +50,8 @@ run `bash research/ghcn-rs/intensity/validation/replay.sh` with the continuity c
 For [station dates and year counts](../../docs/work-packages/20261229-station-records/package.md),
 run `bash research/ghcn-rs/station-records/replay.sh` with the national metadata and I0 timezone dependencies.
 
+For the [50-station parameter pilot roster](../../docs/work-packages/20261229-station-pilot/package.md), run `bash research/ghcn-rs/station-records/pilot.sh` with the national metadata and I0 cache.
+
 ## Edit and run
 
 From the repository root, with the [pinned NOAA cache](../ghcn/README.md#historical-download-and-pilot-tooling)

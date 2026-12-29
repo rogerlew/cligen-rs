@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-station-pilot](20261229-station-pilot/package.md) | ROSTER COMPLETE — Selected 50 development stations across 28 states. Wind direction requires review at 36. File construction remains open. |
 | [20261229-station-records](20261229-station-records/package.md) | EXECUTED-COMPLETE — Documented actual dates and year counts for 202 temperature and rain targets. The target window permits shorter records. |
 | [20261229-rate-validation](20261229-rate-validation/results.md) | EXECUTED-COMPLETE — Independent 2018 peak MAE improved 9.77%. Distribution gain remains uncertain. Hold promotion. |
 | [20261229-burst-rate](20261229-burst-rate/results.md) | EXECUTED-COMPLETE — Direct event rate model R2 reduced severe underestimates from 41 to 22 on 2,761 heavy pairs. Independent validation remains open. |

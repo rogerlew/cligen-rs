@@ -54,9 +54,8 @@ shared spans have both measurements before artificial masking.
 | `six_eligible` | All six GHCNh fields pass their individual screens. Solar radiation requires separate support. |
 
 At 19 stations all six elements qualify individually. Nine cover
-1997–2024 for all six. The development gauges at Youngstown–Warren,
-Omaha, Kansas City, LaGuardia and Fargo are examples for a continental
-pilot. These span checks do not certify complete observations, wind
+1997–2024 for all six. The [50-station pilot](../20261229-station-pilot/package.md)
+includes sites flagged for wind-direction review. These span checks do not certify complete observations, wind
 direction sample sizes, solar coverage or monthly statistics.
 
 ## Remaining work for a pilot

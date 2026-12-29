@@ -29,7 +29,7 @@ Retain T14 with T13 fallback as the selected candidate. The [64-station validati
 Keep partial PRISM switching experimental after the [six-hour taper trial](work-packages/20261228-air-taper/results.md). Any replacement must jointly check changes at the switch, adjoining hours and daily extrema on separate dates.
 Freeze independent evaluation before national confirmation. Reserve
 1996–2025 for future normals and station parameter generation.
-Build the station pilot on [documented records within the window](work-packages/20261229-station-records/package.md). Preserve actual dates, count whole years separately and fill internal gaps only.
+Build the [50-station parameter pilot](work-packages/20261229-station-pilot/package.md) using the [documented records](work-packages/20261229-station-records/package.md). Preserve actual dates, count whole years separately and fill internal gaps only. Audit directional support at the 36 sites flagged for review.
 Keep [I0 hourly peak adjustments](work-packages/20261229-hourly-peaks/results.md) external to generation. Check physical recovery against independent subhourly records before extending to unsupported climates.
 Keep Fullhart for supported stations after the [I7 station test](work-packages/20261229-hourly-peaks-i7/results.md). Test TimePk and summer peak bias on longer records with fresh confirmation. Evaluate [I6 multiple pulses](work-packages/20261229-hourly-peaks-i6/results.md) separately for WEPP-Forest replay against uniform forcing.
 Keep the [R2 rate model frozen](work-packages/20261229-rate-validation/results.md) pending stronger independent evidence on distribution accuracy. Retain I3 for trajectories.
