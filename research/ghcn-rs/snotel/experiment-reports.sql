@@ -4,7 +4,7 @@ COPY (WITH site AS (
  SELECT a.field,a.model,c.model AS reference,count(*) AS stations,
  countif(a.mae<c.mae-1e-8) AS better,countif(a.mae>c.mae+1e-8) AS worse,
  round(median(a.mae-c.mae),6) AS median_delta
- FROM site a JOIN site c USING(field,id) WHERE a.model>c.model GROUP BY ALL ORDER BY 1,2,3)
+ FROM site a JOIN site c USING(field,id) WHERE substr(a.model,2)::INT>substr(c.model,2)::INT GROUP BY ALL ORDER BY 1,2,3)
  TO 'reports/stations.csv' (HEADER);
 COPY (SELECT CASE WHEN donors=0 THEN 'none' WHEN donors<=3 THEN '1-3' ELSE '4-8' END AS peers,
  model,count(*) AS days,round(avg(abs(err)),6) AS mae_mm,round(avg(err),6) AS bias_mm

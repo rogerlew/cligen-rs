@@ -283,3 +283,22 @@ taper using the unadjusted peer weights. Keep grid-only days unchanged
 before normalization. Preserve the P5/P6 hourly distribution and all
 visible controls. Emit `g7` and `p7` in mm on the same `block,t` keys
 as P5 and P6.
+
+## P8–P10 PRISM development comparison
+
+[`prism`](../work-packages/20261229-snotel-prism/package.md) runs on
+the masked P7 calendar. Check the PRISM AN91d daily precipitation
+cache for 508 continental sites, 9,498 labels per site from 1996-01-01
+through 2022-01-01, including seven leap days. Units are mm.
+The grid day ends at 12 UTC on the date shown. At the continental
+sites with offset −8, the first four local hours belong to that date's
+grid day and the next twenty to the following grid day. Use ERA5
+intervals already shifted to their start hour. Require both complete
+grid days for alignment. Exclude partial edge days from calibration.
+Keep the station windows and all observed amounts fixed. Alaska uses P7.
+
+Emit `g8`, `g9`, `g10` and `p8`, `p9`, `p10` in mm by `block,t`.
+P8 uses PRISM amounts with ERA5 timing. P9 and P10 use P7 timing
+with raw and site-corrected PRISM daily weights respectively.
+Keep PRISM-exposed development results separate from independent
+evidence.

@@ -406,6 +406,7 @@ pub enum Suite {
     Experiments,
     P6,
     P7,
+    Prism,
 }
 pub fn run(suite: Suite) -> Result<()> {
     let (months, resets) = calendar();
@@ -435,7 +436,10 @@ pub fn run(suite: Suite) -> Result<()> {
             }
             let [g0, g1, g2] = o.gauge;
             let [p0, p1, p2] = o.rain;
-            let mut df = if suite == Suite::P7 {
+            let mut df = if suite == Suite::Prism {
+                df!("block"=>o.block,"t"=>o.t,"g8"=>g0,"g9"=>g1,"g10"=>g2,
+                    "p8"=>p0,"p9"=>p1,"p10"=>p2)?
+            } else if suite == Suite::P7 {
                 df!("block"=>o.block,"t"=>o.t,"g7"=>g0,"p7"=>p0)?
             } else if suite == Suite::P6 {
                 df!("block"=>o.block,"t"=>o.t,"g6"=>g0,"p6"=>p0)?

@@ -2,6 +2,8 @@
 //! before scoring. Only paired, visible days enter the seasonal ratios.
 use super::*;
 use std::collections::BTreeMap;
+#[path = "prism.rs"]
+mod prism;
 
 struct Pair {
     donor: usize,
@@ -44,6 +46,7 @@ pub(super) struct Experiment {
     // Only P3–P5 need fitted pairs. P6 and P7 reuse Profile directly.
     pairs: Option<Vec<Vec<Pair>>>,
     taper_raw: bool,
+    prism: Option<Vec<prism::Prism>>,
     cells: Vec<String>,
     rain: BTreeMap<String, Vec<f64>>,
 }
@@ -160,11 +163,15 @@ impl Experiment {
                 })
                 .collect()
         });
+        let prism = (suite == Suite::Prism)
+            .then(|| prism::Prism::load(panel, &cells, &rain))
+            .transpose()?;
         Ok(Self {
             pairs,
             cells,
             rain,
-            taper_raw: suite == Suite::P7,
+            prism,
+            taper_raw: matches!(suite, Suite::P7 | Suite::Prism),
         })
     }
 
@@ -208,6 +215,23 @@ impl Experiment {
             days[0].push(raw.tapered(p.amount));
             days[1].push(adjusted.tapered(p.amount));
             days[2].push(adjusted.grid(mm));
+        }
+        if let Some(grid) = &self.prism {
+            if site.offset == -8 {
+                return grid[sid].paths(
+                    rain,
+                    &panel.months,
+                    start,
+                    (&days[0], &shapes),
+                    total,
+                    site.daily(start).is_none(),
+                );
+            }
+            // Outside the PRISM coverage area all candidates reproduce P7.
+            if let Some(budget) = total {
+                normalize(&mut days[0], budget);
+            }
+            return vec![prism::distribute(&days[0], &shapes); 3];
         }
         days.into_iter()
             .enumerate()

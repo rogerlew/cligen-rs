@@ -31,7 +31,7 @@ machinery without an ADR.
 | [SPEC-GHCNH-IMPUTATION](SPEC-GHCNH-IMPUTATION.md) | Hourly reconstruction, [solar development](SPEC-GHCNH-IMPUTATION.md#solar-development-experiment), [validation](SPEC-GHCNH-IMPUTATION.md#solar-validation) and [comparison](SPEC-GHCNH-IMPUTATION.md#daily-solar-comparison), [solar forcing](SPEC-GHCNH-IMPUTATION.md#solar-forcing-experiment), daily projection and [daily](ghcnh-comparison-v1.schema.json), [daily temperature and dew point](ghcnh-thermo-v1.schema.json), [daily wind](ghcnh-wind-v1.schema.json) and [hourly rain](ghcnh-precip-comparison-v1.schema.json) receipts | proposed research interface |
 | [SPEC-GHCNH-NATIONAL](SPEC-GHCNH-NATIONAL.md) | Rust station screening and holdout | research only |
 | [SPEC-GHCNH-STATION-ARCHIVE](SPEC-GHCNH-STATION-ARCHIVE.md) | Observed station parameters, humidity extrema and masks | research only |
-| [SPEC-SNOTEL](SPEC-SNOTEL.md) | NRCS SNTL archive, screening, gaps, precipitation holdouts and P0–P7 | research only |
+| [SPEC-SNOTEL](SPEC-SNOTEL.md) | NRCS SNTL archive, screening, gaps, precipitation holdouts and P0–P10 | research only |
 | [SPEC-STATION-CLIMATE](SPEC-STATION-CLIMATE.md) | Native DuckDB with hourly, daily and monthly station climate | research v2 |
 | [SPEC-GHCNH-PRISM](SPEC-GHCNH-PRISM.md) | Spokane hourly pilot with daily PRISM predictors | research only |
 | [SPEC-EXECUTABLE-METADATA](SPEC-EXECUTABLE-METADATA.md) | Capability query and executable sidecars | active (probe v3, sidecars v1–2) |
