@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-snotel-wind-validation](20261229-snotel-wind-validation/package.md) | EXECUTED-COMPLETE — N2 and N4 beat ERA5 on speed and vector error in four independent tests. Strong winds remain underestimated. |
 | [20261229-snotel-wind](20261229-snotel-wind/package.md) | EXECUTED-COMPLETE — N2 for interior wind gaps and N4 for modeled wind. Replayed the 534-site archive with separate wind quality flags. |
 | [20261229-snotel-humidity-validation](20261229-snotel-humidity-validation/package.md) | EXECUTED-COMPLETE — R5 and R6 passed all four RH tests with measured and reconstructed air. Sensorless transfer remains simulated. |
 | [20261229-snotel-humidity](20261229-snotel-humidity/package.md) | EXECUTED-COMPLETE — Joint RH and dew point development on 47 observed sites with separately labeled estimates for 487 sites without RH. |
