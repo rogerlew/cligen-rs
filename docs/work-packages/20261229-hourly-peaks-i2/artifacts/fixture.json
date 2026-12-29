@@ -1,0 +1,29 @@
+{
+  "schema": "cligen-rs.i2.v1",
+  "sources": ["NOAA NCEI USCRN subhourly01", "Deutscher Wetterdienst CDC 1-minute precipitation and hourly air temperature, CC BY 4.0"],
+  "origin_utc": "2019-01-01T00:00:00Z",
+  "stop_exclusive_utc": "2026-01-01T00:00:00Z",
+  "key": ["split", "station", "start_hour"],
+  "path": "{role}/{split}/{station}.parquet",
+  "depth_unit_mm": 0.01,
+  "start_hour": "UTC offset in hours from origin to start of leading dry margin",
+  "dry_margin_hours_each_side": 6,
+  "hourly": {"depth": "fixed clock hours"},
+  "reference": {
+    "native": "one-minute DWD or five-minute USCRN",
+    "five": "five-minute totals",
+    "p30": "rolling 30-minute depth on native grid",
+    "p60": "rolling 60-minute depth on native grid",
+    "p30_five": "rolling 30-minute depth on five-minute grid",
+    "p60_five": "rolling 60-minute depth on five-minute grid",
+    "first30_min": "first maximizing start in minutes from start_hour",
+    "last30_min": "last maximizing start in minutes from start_hour"
+  },
+  "events": {"dev": 31818, "temporal": 24490, "spatial": 9785, "external": 22176},
+  "manifest_sha256": {
+    "sources.sha256": "e7fa6c660c1a181dad46f2266571dbcdada03ff9cad264c1aff0ff0436e76c1a",
+    "native.sha256": "6cd4c24e81c65b1e42791f7be806db9c4efe417c3bb3d803950cc323ba01d576",
+    "paired.sha256": "223a09222c74bfb961c8fea93ec49760d7a98c69822a5cb2e19446418751f808",
+    "events.csv": "e1cce4d89b2d81fcaa398c092436ed8c97cc32e2decf659edbf88c52f6bd70ab"
+  }
+}

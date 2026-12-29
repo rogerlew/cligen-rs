@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-hourly-peaks-i2](20261229-hourly-peaks-i2/results.md) | EXECUTED-COMPLETE — 88,269 paired rainfall events at 142 USCRN and 24 DWD gauges. Verified hourly volume and reserved temporal, spatial and external tests. |
 | [20261229-hourly-peaks-i1](20261229-hourly-peaks-i1/results.md) | EXECUTED-COMPLETE — 6,600 synthetic shifts and four controls. Exact hourly records bound peak rates but leave timing and concentration ambiguous. |
 | [20261229-event-reconstruction](20261229-event-reconstruction/package.md) | EXECUTED-COMPLETE — Proposed one hourly rainfall reconstruction component for WEPP-Forest event replay and CLIGEN station statistics. [Validation plan](20261229-event-reconstruction/artifacts/experiments.md). |
 | [20261229-hourly-peaks](20261229-hourly-peaks/results.md) | EXECUTED-COMPLETE — Assigned Fullhart factors to 5,326 US station IDs. Held-out class and tile results depend on weighting. Retain I0 outside generation. |

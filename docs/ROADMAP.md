@@ -30,7 +30,7 @@ Keep partial PRISM switching experimental after the [six-hour taper trial](work-
 Freeze independent evaluation before national confirmation. Reserve
 1996–2025 for future normals and station parameter generation.
 Keep [I0 hourly peak adjustments](work-packages/20261229-hourly-peaks/results.md) external to generation. Check physical recovery against independent subhourly records before extending to unsupported climates.
-Build [I2 paired gauge records](work-packages/20261229-event-reconstruction/artifacts/experiments.md#i2-assemble-independent-measurements) using the [I1 clock and support checks](work-packages/20261229-hourly-peaks-i1/results.md). Test atmospheric predictors against a rainfall-only baseline before assessing WEPP-Forest replay and station statistics separately.
+Use the [I2 development pairs](work-packages/20261229-hourly-peaks-i2/results.md) for I3. Test rainfall-only reconstruction against uniform hourly forcing before adding atmospheric predictors. Evaluate WEPP-Forest replay and station statistics separately.
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).
 
 ## 2027 US station database and stochastic forcing

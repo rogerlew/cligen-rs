@@ -22,6 +22,9 @@ For the [I0 hourly peak experiment](../../docs/work-packages/20261229-hourly-pea
 run `bash research/ghcn-rs/intensity/replay.sh` with the national masked archive.
 For [I1 synthetic peak bounds](../../docs/work-packages/20261229-hourly-peaks-i1/package.md#replay),
 run `bash research/ghcn-rs/intensity/i1/replay.sh`. It needs no weather archive.
+For [I2 measured rainfall pairs](../../docs/work-packages/20261229-hourly-peaks-i2/package.md#replay),
+run `bash research/ghcn-rs/intensity/i2/replay.sh`. The initial run downloads
+NOAA and DWD archives. Later runs reuse the ignored source cache.
 
 ## Edit and run
 
