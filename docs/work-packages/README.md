@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-hourly-peaks-i7](20261229-hourly-peaks-i7/results.md) | EXECUTED-COMPLETE — Short-record station reconstruction reduced peak MAE but failed the primary bias rule. Retained Fullhart and advanced TimePk to longer-record testing. |
 | [20261229-hourly-peaks-i6](20261229-hourly-peaks-i6/results.md) | EXECUTED-COMPLETE — Independent event transfer passed all five comparisons. I3 reduced peak CRPS by 80.28% in held states. Timing and German interval coverage remain limitations. |
 | [20261229-hourly-peaks-i5](20261229-hourly-peaks-i5/results.md) | EXECUTED-COMPLETE — Joint ERA5 weighting worsened peak CRPS by 1.73% on development storms. No atmospheric or terrain model cleared the threshold. Retained I3. |
 | [20261229-hourly-peaks-i4r](20261229-hourly-peaks-i4r/results.md) | EXECUTED-COMPLETE — Retrospective local weather improved peak CRPS by 1.81% on development storms without improving peak timing. Retained I3. |

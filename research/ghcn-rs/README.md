@@ -35,6 +35,8 @@ For [I5 atmospheric and terrain predictors](../../docs/work-packages/20261229-ho
 run `JOBS=16 bash research/ghcn-rs/intensity/i5/replay.sh` with the I2 fixture, 2024 USGS mosaic, GDAL and c-blosc. The first run streams global WeatherBench 2 chunks and caches station slices.
 For [I6 independent transfer](../../docs/work-packages/20261229-hourly-peaks-i6/package.md#replay-and-provenance),
 run `bash research/ghcn-rs/intensity/i6/replay.sh` at the frozen implementation with the I2 fixture. This reproduces the completed evaluation and reads the test references in a separate scoring process.
+For [I7 station parameter recovery](../../docs/work-packages/20261229-hourly-peaks-i7/package.md#replay-and-attribution),
+run `bash research/ghcn-rs/intensity/i7/replay.sh` with the I2 native cache and I6 forecasts. The script verifies the I0 map and produces research Parquet and a JSON sidecar.
 
 ## Edit and run
 
