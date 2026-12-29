@@ -16,16 +16,19 @@ const LAGS: [usize; 3] = [1, 2, 4];
 struct Weather {
     local: Option<[f64; 9]>,
     pressure: Option<[f64; 2]>,
+    response: Option<[f64; 9]>,
+    response_p: Option<[f64; 3]>,
     source: i32,
     km: f64,
 }
+fn state((t, rh): (f64, f64)) -> [f64; 3] {
+    let sat = 0.6112 * (17.67 * t / (243.5 + t)).exp();
+    let vapor = sat * rh / 100.;
+    let z = (vapor / 0.6112).ln();
+    [t, 243.5 * z / (17.67 - z), sat - vapor]
+}
 fn local(h: [(f64, f64); 3]) -> [f64; 9] {
-    let air = h.map(|(t, rh)| {
-        let sat = 0.6112 * (17.67 * t / (243.5 + t)).exp();
-        let vapor = sat * rh / 100.;
-        let z = (vapor / 0.6112).ln();
-        [t, 243.5 * z / (17.67 - z), sat - vapor]
-    });
+    let air = h.map(state);
     std::array::from_fn(|i| {
         if i < 3 {
             air[0][i]
@@ -34,11 +37,21 @@ fn local(h: [(f64, f64); 3]) -> [f64; 9] {
         }
     })
 }
-pub(super) fn stage(src: &Path, out: &Path, sites: &[Site], all: &[Storm]) -> Result<()> {
-    input::stage(src, out, sites, all)
+pub(super) fn stage(
+    src: &Path,
+    out: &Path,
+    sites: &[Site],
+    all: &[Storm],
+    retro: bool,
+) -> Result<()> {
+    input::stage(src, out, sites, all, retro)
 }
 
-fn weather(path: &Path, all: &[Storm]) -> Result<Vec<Weather>> {
+const CHANGES: [&str; 12] = [
+    "peak_t", "peak_td", "peak_vpd", "next_t", "next_td", "next_vpd", "net_t", "net_td", "net_vpd",
+    "peak_p", "next_p", "net_p",
+];
+fn weather(path: &Path, all: &[Storm], retro: bool) -> Result<Vec<Weather>> {
     let df = ParquetReader::new(File::open(path)?).finish()?;
     ensure!(df.height() == all.len());
     let fields = [
@@ -46,6 +59,7 @@ fn weather(path: &Path, all: &[Storm]) -> Result<Vec<Weather>> {
     ];
     let cols = fields
         .iter()
+        .chain(CHANGES.iter().take(if retro { 12 } else { 0 }))
         .map(|s| Ok(df.column(s)?.f64()?))
         .collect::<Result<Vec<_>>>()?;
     all.iter()
@@ -58,7 +72,17 @@ fn weather(path: &Path, all: &[Storm]) -> Result<Vec<Weather>> {
                 v[..9].iter().all(|x| x.is_some() == v[0].is_some())
                     && v[9].is_some() == v[10].is_some()
             );
+            if retro {
+                ensure!(
+                    v[11..20].iter().all(|x| x.is_some() == v[0].is_some())
+                        && v[20..].iter().all(|x| x.is_some() == v[9].is_some())
+                );
+            }
             Ok(Weather {
+                response: (retro && v[0].is_some())
+                    .then(|| std::array::from_fn(|j| v[11 + j].unwrap())),
+                response_p: (retro && v[9].is_some())
+                    .then(|| std::array::from_fn(|j| v[20 + j].unwrap())),
                 local: v[0].map(|_| std::array::from_fn(|j| v[j].unwrap())),
                 pressure: v[9].map(|_| [v[9].unwrap(), v[10].unwrap()]),
                 ..Weather::default()
@@ -78,6 +102,14 @@ fn weight(q: Weather, d: Weather, pressure: bool) -> Option<f64> {
     let (a, b) = (q.local?, d.local?);
     let mut dist =
         difference(&a, &b, [8., 8., 1.]) + difference(&a[3..], &b[3..], [2., 2., 0.4, 4., 4., 0.8]);
+    if let Some(x) = q.response {
+        let y = d.response?;
+        dist += difference(&x, &y, [2., 2., 0.4, 2., 2., 0.4])
+            + difference(&x[6..], &y[6..], [4., 4., 0.8]);
+        if pressure {
+            dist += difference(&q.response_p?, &d.response_p?, [1., 1., 2.]);
+        }
+    }
     if pressure {
         dist += difference(&q.pressure?, &d.pressure?, [1., 2.]);
     }
@@ -150,8 +182,14 @@ fn sample(
         Series::new("".into(), first),
     )
 }
-pub(super) fn predict(out: &Path, all: &[Storm], obs: &[Vec<i32>], ids: &[Vec<i32>]) -> Result<()> {
-    let wx = weather(&out.join("weather.parquet"), all)?;
+pub(super) fn predict(
+    out: &Path,
+    all: &[Storm],
+    obs: &[Vec<i32>],
+    ids: &[Vec<i32>],
+    retro: bool,
+) -> Result<()> {
+    let wx = weather(&out.join("weather.parquet"), all, retro)?;
     let choices: Vec<_> = ids
         .iter()
         .enumerate()
@@ -193,6 +231,20 @@ mod tests {
         assert!((x[1] - 9.27).abs() < 0.02 && (x[2] - 1.17).abs() < 0.01);
         assert_eq!(&x[3..], &[0.; 6]);
         assert_eq!(difference(&[0., 0.], &[16., 1.], [1., 2.]), 4.625);
+    }
+    #[test]
+    fn response_distance_is_incremental() {
+        let q = Weather {
+            response: Some([0.; 9]),
+            response_p: Some([0.; 3]),
+            ..full()
+        };
+        let mut d = q;
+        assert_eq!(weight(q, d, true), weight(full(), full(), true));
+        d.response = Some([2., 2., 0.4, 2., 2., 0.4, 4., 4., 0.8]);
+        d.response_p = Some([1., 1., 2.]);
+        assert_eq!(weight(q, d, false), Some((-1f64).exp()));
+        assert_eq!(weight(q, d, true), Some((-1.5f64).exp()));
     }
     #[test]
     fn masks_and_common_draws() {

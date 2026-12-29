@@ -184,12 +184,22 @@ pub(super) fn run(
         frame.with_column(Column::new(name.into(), v))?;
     }
     write(&out.join("scores.parquet"), frame)?;
-    let mut f = BufWriter::new(File::create_new(out.join("bootstrap.csv"))?);
+    let errors: Vec<_> = rows.iter().map(|r| r.1.map(|m| m[0])).collect();
+    intervals(&out.join("bootstrap.csv"), sites.len(), all, &errors, names)
+}
+fn intervals(
+    path: &Path,
+    sites: usize,
+    all: &[Storm],
+    errors: &[[f64; 3]],
+    names: [&str; 3],
+) -> Result<()> {
+    let mut f = BufWriter::new(File::create_new(path)?);
     writeln!(f, "days,weight,model,control,replicates,low_pct,high_pct")?;
     for days in [7, 14] {
         let reps: Vec<_> = (0..B)
             .into_par_iter()
-            .map(|i| bootstrap(sites.len(), all, &rows, days, i))
+            .map(|i| bootstrap(sites, all, errors, days, i))
             .collect();
         for (w, name) in ["site", "pooled"].iter().enumerate() {
             for (m, c) in [(1, 0), (2, 0), (2, 1)] {
@@ -218,15 +228,21 @@ fn counts(n: usize, stream: u64) -> Vec<u32> {
     }
     result
 }
-fn bootstrap(sites: usize, all: &[Storm], rows: &[Row], days: usize, rep: usize) -> [[f64; 3]; 2] {
+fn bootstrap(
+    sites: usize,
+    all: &[Storm],
+    rows: &[[f64; 3]],
+    days: usize,
+    rep: usize,
+) -> [[f64; 3]; 2] {
     let s = counts(sites, 2 * rep as u64 + 1);
     let t = counts(35016usize.div_ceil(24 * days), 2 * rep as u64 + 2);
     let mut means = vec![[0.; 4]; sites];
-    for (q, (_, metrics)) in all.iter().zip(rows) {
+    for (q, metrics) in all.iter().zip(rows) {
         let w = f64::from(t[(q.span.start as usize + 6) / (24 * days)]);
         let sum = &mut means[q.site];
         for k in 0..3 {
-            sum[k] += w * metrics[k][0];
+            sum[k] += w * metrics[k];
         }
         sum[3] += w;
     }
@@ -244,4 +260,38 @@ pub(super) fn combine(s: &[u32], means: &[[f64; 4]]) -> [[f64; 3]; 2] {
     }
     // Within a replicate the denominator for each weighting cancels in a ratio.
     sums
+}
+/// Reuse paired block draws for the incremental effect of the new fields.
+/// Columns are aligned by event and model before any resampling.
+pub(super) fn contrasts(out: &Path, sites: usize, all: &[Storm]) -> Result<()> {
+    let frames = [
+        "pre_scores.parquet",
+        "flat/scores.parquet",
+        "scores.parquet",
+    ]
+    .map(|name| read(&out.join(name)))
+    .into_iter()
+    .collect::<Result<Vec<_>>>()?;
+    for (arm, name) in [(1, "local"), (2, "pressure")] {
+        let mut errors = vec![[0.; 3]; all.len()];
+        for (j, df) in frames.iter().enumerate() {
+            ensure!(df.height() == 3 * all.len());
+            let keys = df.column("key")?.u64()?;
+            let model = df.column("model")?.str()?;
+            let crps = df.column("crps")?.f64()?;
+            for (i, q) in all.iter().enumerate() {
+                let r = i * 3 + arm;
+                ensure!(keys.get(r) == Some(q.key) && model.get(r) == Some(name));
+                errors[i][j] = crps.get(r).context("missing CRPS")?;
+            }
+        }
+        intervals(
+            &out.join(format!("{name}-increment.csv")),
+            sites,
+            all,
+            &errors,
+            ["prestorm", "matched_prestorm", "retro"],
+        )?;
+    }
+    Ok(())
 }

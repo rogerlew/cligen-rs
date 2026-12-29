@@ -30,7 +30,7 @@ Keep partial PRISM switching experimental after the [six-hour taper trial](work-
 Freeze independent evaluation before national confirmation. Reserve
 1996–2025 for future normals and station parameter generation.
 Keep [I0 hourly peak adjustments](work-packages/20261229-hourly-peaks/results.md) external to generation. Check physical recovery against independent subhourly records before extending to unsupported climates.
-Keep [I3 multiple pulses](work-packages/20261229-hourly-peaks-i3/results.md) after the [I4 prestorm comparison](work-packages/20261229-hourly-peaks-i4/results.md). Test retrospective surface changes separately before ERA5 and before opening independent panels. Evaluate WEPP-Forest replay and station statistics separately.
+Retain [I3 multiple pulses](work-packages/20261229-hourly-peaks-i3/results.md) after the [retrospective surface test](work-packages/20261229-hourly-peaks-i4r/results.md). Audit ERA5 timing, coverage and station assimilation for I5 before evaluating atmospheric predictors. Keep independent panels reserved. Evaluate WEPP-Forest replay and station statistics separately.
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).
 
 ## 2027 US station database and stochastic forcing

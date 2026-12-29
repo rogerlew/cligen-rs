@@ -181,7 +181,46 @@ fn closest(site: &Site, catalog: &[Site]) -> Nearby {
     v.truncate(5);
     v
 }
-pub(super) fn stage(src: &Path, out: &Path, sites: &[Site], all: &[Storm]) -> Result<()> {
+/// P-1, P, P+1, first dry hour after the event, last dry hour before onset.
+fn anchors(q: &Storm) -> [usize; 5] {
+    let p = q.span.start as usize + q.h.iter().position(|&v| v == q.max()).unwrap();
+    [
+        p - 1,
+        p,
+        p + 1,
+        q.span.end as usize - 6,
+        q.span.start as usize + 5,
+    ]
+}
+fn response(a: [Option<(f64, f64)>; 5]) -> Option<[f64; 9]> {
+    let [Some(before), Some(peak), Some(next), Some(end), Some(start)] = a else {
+        return None;
+    };
+    let [u, v, w, y, z] = [before, peak, next, end, start].map(state);
+    Some(std::array::from_fn(|i| match i / 3 {
+        0 => v[i] - u[i],
+        1 => w[i % 3] - v[i % 3],
+        _ => y[i % 3] - z[i % 3],
+    }))
+}
+fn pressure_response(base: [Report; 3], r: [Report; 5]) -> Option<[f64; 3]> {
+    let times = base.iter().chain(&r).map(|x| x.seconds);
+    if times.clone().max()? - times.min()? > 600 {
+        return None;
+    }
+    Some([
+        r[1].value? - r[0].value?,
+        r[2].value? - r[1].value?,
+        r[3].value? - r[4].value?,
+    ])
+}
+pub(super) fn stage(
+    src: &Path,
+    out: &Path,
+    sites: &[Site],
+    all: &[Storm],
+    retro: bool,
+) -> Result<()> {
     let noaa = env("USCRN")?;
     let root = env("GHCNH")?;
     let catalog = catalog(&root, src)?;
@@ -206,10 +245,26 @@ pub(super) fn stage(src: &Path, out: &Path, sites: &[Site], all: &[Storm]) -> Re
                     let mut w = Weather::default();
                     if let [Some(x), Some(y), Some(z)] = h.map(|j| a[j].mean()) {
                         w.local = Some(local([x, y, z]));
+                        if retro {
+                            w.response = response(anchors(q).map(|j| a[j].mean()));
+                            if w.response.is_none() {
+                                w.local = None;
+                            }
+                        }
                     }
                     for (km, s) in &links[i] {
                         if let Some(p) = deltas(h.map(|j| obs[s][j])) {
                             w.pressure = Some(p);
+                            if retro {
+                                w.response_p = pressure_response(
+                                    h.map(|j| obs[s][j]),
+                                    anchors(q).map(|j| obs[s][j]),
+                                );
+                                if w.response_p.is_none() {
+                                    w.pressure = None;
+                                    break;
+                                }
+                            }
                             w.source = s[6..].parse().unwrap();
                             w.km = *km;
                             break;
@@ -282,6 +337,25 @@ pub(super) fn stage(src: &Path, out: &Path, sites: &[Site], all: &[Storm]) -> Re
             .collect();
         frame.with_column(Column::new((*name).into(), col))?;
     }
+    if retro {
+        for (j, name) in CHANGES.iter().enumerate() {
+            let v: Vec<_> = list
+                .iter()
+                .map(|w| {
+                    if j < 9 {
+                        w.response.map(|a| a[j])
+                    } else {
+                        w.response_p.map(|a| a[j - 9])
+                    }
+                })
+                .collect();
+            frame.with_column(Column::new((*name).into(), v))?;
+        }
+        for (j, name) in [(1, "peak_hour"), (3, "dry_hour")] {
+            let v: Vec<_> = all.iter().map(|q| anchors(q)[j] as i32).collect();
+            frame.with_column(Column::new(name.into(), v))?;
+        }
+    }
     write(&out.join("weather.parquet"), frame)
 }
 
@@ -326,5 +400,52 @@ mod tests {
         a.push(601, 989.);
         assert!(a.value.is_none());
         assert!(deltas([a, a, a]).is_none());
+    }
+}
+
+#[cfg(test)]
+mod retrospective {
+    use super::*;
+
+    fn event(h: &[i32], start: i32) -> Storm {
+        let mut padded = vec![0; 6];
+        padded.extend(h);
+        padded.extend([0; 6]);
+        Storm::new(0, 101, start, padded)
+    }
+
+    #[test]
+    fn anchors_use_earliest_clock_maximum_and_trailing_margin() {
+        assert_eq!(anchors(&event(&[10], 0)), [5, 6, 7, 7, 5]);
+        // First tied peak at 23:00 on leap day. Interior zero is not D.
+        let midnight = (365 + 60) * 24;
+        let e = event(&[5, 10, 0, 10], midnight - 8);
+        assert_eq!(anchors(&e).map(|h| h as i32 - midnight), [-2, -1, 0, 2, -3]);
+        let e = event(&[1, 20], HOURS as i32 - 14);
+        assert_eq!(anchors(&e)[3], HOURS - 6);
+    }
+
+    #[test]
+    fn signed_changes_and_partial_weather() {
+        let mut a = [20., 14., 15., 13., 21.].map(|t| Some((t, 100.)));
+        let x = response(a).unwrap();
+        for (v, w) in x.into_iter().zip([-6., -6., 0., 1., 1., 0., -8., -8., 0.]) {
+            assert!((v - w).abs() < 1e-10);
+        }
+        a[2] = None;
+        assert!(response(a).is_none());
+        let mut p = [985., 986., 984., 985., 987.].map(|x| Report {
+            seconds: 3001,
+            value: Some(x),
+        });
+        let base = [Report {
+            seconds: 2401,
+            value: Some(987.),
+        }; 3];
+        assert_eq!(pressure_response(base, p), Some([1., -2., -2.]));
+        p[1].seconds += 1;
+        assert!(pressure_response(base, p).is_none());
+        p[1] = Report::default();
+        assert!(pressure_response(base, p).is_none());
     }
 }

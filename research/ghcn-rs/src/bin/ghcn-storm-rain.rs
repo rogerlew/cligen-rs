@@ -1,4 +1,4 @@
-//! I3 and I4 development benchmark. The index step has no subhourly inputs.
+//! I3, I4 and I4R development benchmark. The index step has no subhourly inputs.
 #[path = "ghcn-storm-rain/model.rs"]
 mod model;
 #[path = "ghcn-storm-rain/score.rs"]
@@ -218,12 +218,14 @@ fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
     ensure!(
         args.len() == 4,
-        "index|predict|score|surface|condition|compare DEV_STAGE RUN"
+        "index|predict|score|surface|response|condition|retrospect|compare|contrasts DEV_STAGE RUN"
     );
     let (src, out) = (Path::new(&args[2]), Path::new(&args[3]));
     let (sites, all) = load(src)?;
-    if args[1] == "surface" {
-        surface::stage(src, out, &sites, &all)?;
+    if matches!(args[1].as_str(), "surface" | "response") {
+        surface::stage(src, out, &sites, &all, args[1] == "response")?;
+    } else if args[1] == "contrasts" {
+        score::contrasts(out, sites.len(), &all)?;
     } else if args[1] == "index" {
         index(out, &sites, &all)?;
     } else {
@@ -232,7 +234,9 @@ fn main() -> Result<()> {
         match args[1].as_str() {
             "predict" => forecast(out, &all, &obs, &ids)?,
             "score" => score::run(out, &sites, &all, &obs, None)?,
-            "condition" => surface::predict(out, &all, &obs, &ids)?,
+            "condition" | "retrospect" => {
+                surface::predict(out, &all, &obs, &ids, args[1] == "retrospect")?
+            }
             "compare" => score::run(
                 out,
                 &sites,

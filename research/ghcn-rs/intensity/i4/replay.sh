@@ -7,7 +7,18 @@ if [[ $CARGO_TARGET_DIR != /* ]]; then export CARGO_TARGET_DIR="$PWD/$CARGO_TARG
 packages=$PWD/docs/work-packages
 i2=$packages/20261229-hourly-peaks-i2
 i3=$packages/20261229-hourly-peaks-i3
-pkg=$packages/20261229-hourly-peaks-i4
+i4=$packages/20261229-hourly-peaks-i4
+pkg=$i4
+prepare=surface
+sample=condition
+model=I4-v1
+if [[ ${1:-} = --retrospective ]];then
+  shift
+  pkg=${i4}r
+  prepare=response
+  sample=retrospect
+  model=I4R-v1
+fi
 art=$pkg/artifacts
 src=$PWD/research/ghcn-rs
 scripts=$src/intensity/i4
@@ -24,6 +35,12 @@ base=${2:-"$i3/raw/run"}
 if [[ $# -lt 2 && ! -d $base ]];then bash "$src/intensity/i3/replay.sh" "$base";fi
 base=$(cd "$base" && pwd)
 stage=$base/stage
+if [[ $prepare = response ]];then
+  pre=${3:-"$i4/raw/run"}
+  if [[ $# -lt 3 && ! -d $pre ]];then bash "$scripts/replay.sh" "$pre" "$base";fi
+  pre=$(cd "$pre/parallel" && pwd)
+  (cd "$pre" && shasum -a 256 -c "$i4/artifacts/"*.sha256)
+fi
 (
   cd "$stage"
   cmp us.csv "$i2/artifacts/us.csv"
@@ -44,23 +61,35 @@ for mode in parallel serial;do
     ln -s "$base/parallel/draws.parquet" rain.parquet
     ln -s "$base/parallel/scores.parquet" baseline.parquet
     ln -s "$base/parallel/neighbors.parquet" .
-    "$bin" surface "$stage" .
+    "$bin" "$prepare" "$stage" .
     cmp inventory.csv "$art/inventory.csv"
-    cmp pressure.csv "$art/pressure.csv"
+    cmp pressure.csv "$i4/artifacts/pressure.csv"
     shasum -a 256 -c "$art/weather.sha256"
-    "$bin" condition "$stage" .
+    if [[ $prepare = response ]];then
+      ln -s "$pre/weather.parquet" pre.parquet
+      ln -s "$pre/scores.parquet" pre_scores.parquet
+      ln -s "$stage/hourly" .
+      duckdb -bail -csv < "${scripts}r/check.sql"
+    fi
+    "$bin" "$sample" "$stage" .
     shasum -a 256 -c "$art/draws.sha256"
     "$bin" compare "$stage" .
     shasum -a 256 -c "$art/scores.sha256"
     for name in weather draws scores;do
       digest=$(cut -d' ' -f1 "$art/$name.sha256")
-      printf '{"dataset":"%s","sha256":"%s","split":"dev","fixture":"I2","baseline":"I3-v1","model":"I4-v1","seed":20261229,"members":256,"events":31818,"source":"NOAA USCRN and GHCNh","epoch":"2019-01-01T00:00:00Z","hours":35016}\n' "$name" "$digest" >"$name.json"
+      printf '{"dataset":"%s","sha256":"%s","split":"dev","fixture":"I2","baseline":"I3-v1","model":"%s","seed":20261229,"members":256,"events":31818,"source":"NOAA USCRN and GHCNh","epoch":"2019-01-01T00:00:00Z","hours":35016}\n' "$name" "$digest" "$model" >"$name.json"
     done
     cmp bootstrap.csv "$art/bootstrap.csv"
   )
 done
 diff -qr "$run/parallel" "$run/serial"
 (cd "$run/parallel" && duckdb -bail -csv <"$scripts/report.sql")
-bash "$scripts/controls.sh" "$bin" "$stage" "$run/parallel"
+if [[ $prepare = response ]];then
+  bash "${scripts}r/controls.sh" "$bin" "$stage" "$run/parallel"
+  "$bin" contrasts "$stage" "$run/parallel"
+  (cd "$run/parallel" && duckdb -bail -csv < "${scripts}r/contrast.sql")
+else
+  bash "$scripts/controls.sh" "$bin" "$stage" "$run/parallel"
+fi
 for f in "$art/"*.csv;do cmp "$f" "$run/parallel/$(basename "$f")";done
 echo "Verified $run/parallel"

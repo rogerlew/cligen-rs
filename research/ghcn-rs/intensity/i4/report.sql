@@ -1,6 +1,8 @@
 -- Compare the three models on the same keys. Keep I3 as an external check.
 .bail on
 SET threads=1;
+-- The replay checks this station inventory against the package pins first.
+CREATE MACRO supported() AS (SELECT sum("both") FROM 'inventory.csv');
 CREATE VIEW forecasts AS SELECT * FROM 'draws.parquet';
 CREATE TABLE scores AS SELECT * FROM 'scores.parquet';
 WITH control AS (
@@ -14,13 +16,13 @@ SELECT IF(count(*)=31818 AND count(DISTINCT key)=31818 AND
     countif((level=2 AND dp1 IS NOT NULL AND t IS NOT NULL)
         OR (level=1 AND dp1 IS NULL AND t IS NOT NULL)
         OR (level=0 AND t IS NULL))=31818
-    AND countif(t IS NOT NULL)=31292 AND countif(level=2)=27727
-    AND countif(dp1 IS NOT NULL)=28167
+    AND countif(t IS NOT NULL)=(SELECT sum(local) FROM 'inventory.csv') AND countif(level=2)=supported()
+    AND countif(dp1 IS NOT NULL)=(SELECT sum(pressure) FROM 'inventory.csv')
     AND countif(km>100 OR td>t+1e-8 OR vpd< -1e-8)=0,'pass',error('feature support')) AS support
 FROM forecasts JOIN 'weather.parquet' USING(key);
 
 -- A fallback must match all 256 summaries plus the first whole trajectory.
-SELECT IF(count(*)=4091 AND countif(
+SELECT IF(count(*)=31818-supported() AND countif(
   list_transform(range(256), lambda j:f.summaries[8*j+1:8*j+4])=
   list_transform(range(256), lambda j:f.summaries[8*j+5:8*j+8])
   AND f.first[:len(f.first)//2]=f.first[len(f.first)//2+1:]
@@ -28,7 +30,7 @@ SELECT IF(count(*)=4091 AND countif(
     list_transform(range(256), lambda j:f.summaries[8*j+5:8*j+8])=
     list_transform(range(256), lambda j:r.summaries[8*j+5:8*j+8])
     AND f.first[len(f.first)//2+1:]=r.first[len(r.first)//2+1:]))
-  )=4091,'pass',error('fallback')) AS fallback
+  )=31818-supported(),'pass',error('fallback')) AS fallback
 FROM forecasts f JOIN 'rain.parquet' r USING(key) WHERE level<2;
 
 COPY (SELECT level,count(*) AS events,round(avg(local_ess),4) AS local_ess,

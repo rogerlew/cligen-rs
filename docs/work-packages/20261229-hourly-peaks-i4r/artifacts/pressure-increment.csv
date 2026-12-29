@@ -1,0 +1,13 @@
+days,weight,model,control,replicates,low_pct,high_pct
+7,site,matched_prestorm,prestorm,2000,-0.324467,0.177760
+7,site,retro,prestorm,2000,-0.819038,0.705419
+7,site,retro,matched_prestorm,2000,-0.712252,0.773954
+7,pooled,matched_prestorm,prestorm,2000,-0.351467,0.131985
+7,pooled,retro,prestorm,2000,-0.889069,0.609476
+7,pooled,retro,matched_prestorm,2000,-0.739488,0.707503
+14,site,matched_prestorm,prestorm,2000,-0.325799,0.185501
+14,site,retro,prestorm,2000,-0.784831,0.717888
+14,site,retro,matched_prestorm,2000,-0.670451,0.780293
+14,pooled,matched_prestorm,prestorm,2000,-0.358574,0.137680
+14,pooled,retro,prestorm,2000,-0.849646,0.594354
+14,pooled,retro,matched_prestorm,2000,-0.709288,0.701468

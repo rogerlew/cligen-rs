@@ -29,6 +29,8 @@ For [I3 rainfall-only reconstruction](../../docs/work-packages/20261229-hourly-p
 run `bash research/ghcn-rs/intensity/i3/replay.sh` with the I2 development fixture.
 For [I4 prestorm surface conditions](../../docs/work-packages/20261229-hourly-peaks-i4/package.md#replay),
 run `bash research/ghcn-rs/intensity/i4/replay.sh` with the USCRN cache and national GHCNh archive.
+For [I4R retrospective weather](../../docs/work-packages/20261229-hourly-peaks-i4r/package.md#replay-and-provenance),
+run `bash research/ghcn-rs/intensity/i4r/replay.sh` with the same archives and the verified I4 run.
 
 ## Edit and run
 
