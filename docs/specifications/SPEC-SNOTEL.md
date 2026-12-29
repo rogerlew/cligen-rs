@@ -171,3 +171,64 @@ reported wet/dry day and whether it belongs to a gap from 01 through
 the end stamp, before clipping to station lifetimes. `alternates`
 uses native slots. `sources` and `acquisition` preserve queue history.
 All grade flags here describe record availability only.
+
+## Precipitation holdout v1
+
+The [fixture](../work-packages/20261229-snotel-precip/package.md) uses
+local hours since 1980-01-01, with end-exclusive bounds. A gauge state
+and temperature are point observations. Direct PRCP is assigned to the
+preceding hour. A daily control belongs to its labeled day. Use only
+full local days for target selection. Preserve all natural gaps, do
+not mask the first or last accepted sample of a channel, and do not
+synthesize observations outside support. Convert inches to mm and °F
+to °C. V, C and E are accepted under the screen and distinguished in
+the answer keys. Use V as the primary observed benchmark and report
+agency-corrected and estimated labels separately.
+
+One masked input panel spans the union of the selected station windows.
+Classify a block into a cohort only if its guarded footprint fits.
+When both cohorts apply, their scores are paired. Do not count a
+block twice in a pooled statistic. Use a fixed station holdout and
+a 2022–2025 exclusion for later years. Omit 2019–2021 targets at
+reserved stations because these years have already been explored.
+
+Choose disjoint local dates deterministically. Include wet and dry
+01:00–midnight gauge gaps, shorter outages, the water-year change and
+3-, 7- and 30-day outages. The first three retain daily controls.
+The last suppress all panel channels and add a guard day at each end.
+Never select a hidden daily amount by magnitude. Keep other gauge
+ordinals, unmasked raw panels and same-station derivatives out of
+model inputs. Retrospective boundary readings and available daily
+controls are legitimate constraints, never independent truth.
+
+### Masked database and key separation
+
+`fixture.duckdb` is self-contained. Join `hourly` and `daily` on
+`(id,t)`, where daily indices denote local midnight. `stations` carries
+geography, `utc_offset`, the panel bounds `lo,hi`, hourly-era bounds
+`era_lo,era_hi` (zero if absent), `strict_site` and `reserved_site`.
+`hourly` has `temp_c`, cumulative `gauge_mm` and interval `direct_mm`.
+`daily` has `daily_mm`. All precipitation fields have corresponding
+`*_qc` columns. Null both value and grade wherever a reading is hidden.
+Use `training_hourly` and `training_daily` for fitting. They exclude all
+reserved sites and all observations from 2022 forward. The broader
+masked tables supply retrospective inference context only.
+
+`blocks` identifies each holdout by `block`, station, `fold`, `kind`
+and cohort flags. The `core_*` interval defines the scoring dates,
+`mask_*` includes guards and `gauge_*` is the exact hidden state
+interval. All three use half-open local hour indices. `targets` adds
+local timestamps, UTC hour indices (local minus offset), days and
+gauge gap length. `development_blocks` restricts this view to development.
+For prediction, generate the requested channel over the full applicable
+interval without consulting answer availability.
+
+Use a separate scoring process after fixing predictions. Each key has
+`answers(block,t,field,mm,qc)` with unique `(block,t,field)`, `observed`
+for V only, and `complete_direct_days` for 24 distinct V intervals.
+`field` is `gauge`, `daily` or `direct`. Only score accepted core
+readings. Natural gaps, guards, temperature and direct observations
+suppressed during short gauge gaps carry no labels. Keep the reserved
+key closed during development. The split tests transfer of fitted
+parameters with local context available. It does not simulate stations
+with no history.

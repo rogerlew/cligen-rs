@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261229-snotel-precip](20261229-snotel-precip/package.md) | EXECUTED-COMPLETE — 652 stations, 173,167 precipitation holdouts and separate development and reserved keys. |
 | [20261229-snotel-screen](20261229-snotel-screen/package.md) | EXECUTED-COMPLETE — 934 stations, channel eligibility and gap characterization, 643 hourly-era candidates. |
 | [20261229-snotel](20261229-snotel/package.md) | EXECUTED-HOLD-SOURCE — Weather snapshot retained with seven unresolved NRCS requests. Retry individually if upstream availability changes. |
 | [20261229-station-national](20261229-station-national/package.md) | EXECUTED-COMPLETE — Native DuckDB v2 with 39,857,321 hours, 202 stations, humidity extrema and element support. |

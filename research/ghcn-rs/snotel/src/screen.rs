@@ -4,6 +4,9 @@ use chrono::Datelike;
 use std::collections::BTreeMap;
 use std::ops::Range;
 
+#[path = "precip.rs"]
+pub(crate) mod precip;
+
 const DAYS: usize = 16802;
 const EPOCH: i32 = 87648;
 const H: usize = DAYS * 24;
@@ -46,6 +49,8 @@ struct Site {
 #[derive(Default)]
 struct Signal {
     v: Vec<f64>,
+    // Strongest accepted source flag for agreeing duplicates.
+    grades: Vec<u8>,
     evidence: Vec<u8>,
     rows: usize,
     flagged: usize,
@@ -74,6 +79,14 @@ impl Signal {
             self.nulls += 1;
             return;
         };
+        if !self.grades.is_empty() {
+            let rank = match qc {
+                Some("V") => 3,
+                Some("C") => 2,
+                _ => 1,
+            };
+            self.grades[t] = self.grades[t].max(rank);
+        }
         let a = &mut self.v[t];
         if a.is_nan() {
             *a = x
@@ -86,6 +99,17 @@ impl Signal {
     }
     fn get(&self, t: usize) -> f64 {
         self.v.get(t).copied().unwrap_or(f64::NAN)
+    }
+    fn apply_range(&mut self, k: usize) -> usize {
+        let (_, _, lo, hi) = CHANNELS[k];
+        let mut outside = 0;
+        for x in &mut self.v {
+            if !(*x >= lo && *x <= hi) {
+                outside += usize::from(x.is_finite());
+                *x = f64::NAN;
+            }
+        }
+        outside
     }
     fn status(&self, t: usize) -> &'static str {
         if self.get(t).is_finite() {
@@ -170,6 +194,9 @@ fn load(site: &Site, data: &mut [Signal]) -> Result<()> {
             let field = &mut data[k];
             if field.v.is_empty() {
                 field.v = vec![f64::NAN; limit];
+                if matches!(k, 1 | 2 | 15) {
+                    field.grades = vec![0; limit];
+                }
                 if matches!(k, 0 | 1 | 15) {
                     field.evidence = vec![0; limit]
                 }
@@ -396,14 +423,8 @@ fn screen<'a>(
     load(site, &mut data)?;
     let id = &site.id;
     for (k, s) in data.iter_mut().enumerate() {
-        let (code, _, lo, hi) = CHANNELS[k];
-        let mut outside = 0;
-        for x in &mut s.v {
-            if !(*x >= lo && *x <= hi) {
-                outside += usize::from(x.is_finite());
-                *x = f64::NAN;
-            }
-        }
+        let code = CHANNELS[k].0;
+        let outside = s.apply_range(k);
         writeln!(
             qc,
             "{id},{},{code},{},{},{},{},{},{outside}",
@@ -535,7 +556,7 @@ fn screen<'a>(
     Ok(())
 }
 
-pub fn run() -> Result<()> {
+fn roster() -> Result<BTreeMap<String, Site>> {
     let mut roster = BTreeMap::new();
     for row in fs::read_to_string("sites")?.lines() {
         let f: Vec<_> = row.split_whitespace().collect();
@@ -566,7 +587,10 @@ pub fn run() -> Result<()> {
             .sources
             .push((f[1] == "DAILY", f[2].to_owned(), f[3].to_owned()));
     }
-    let sites = roster.into_values().collect::<Vec<_>>();
+    Ok(roster)
+}
+pub fn run() -> Result<()> {
+    let sites = roster()?.into_values().collect::<Vec<_>>();
     let (months, reset) = calendar();
     fs::create_dir("events")?;
     fs::create_dir("counts")?;

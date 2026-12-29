@@ -266,6 +266,9 @@ fn main() -> Result<()> {
     if mode == "screen" {
         return screen::run();
     }
+    if mode == "precip" {
+        return screen::precip::run();
+    }
     if mode == "pilot" {
         return impute::run();
     }
@@ -288,7 +291,7 @@ fn main() -> Result<()> {
         "pack" => Action::Pack,
         "verify" => Action::Verify,
         "prune" => Action::Prune,
-        _ => bail!("expected pack, verify, prune, one, prune-one, grid, screen or pilot"),
+        _ => bail!("expected pack, verify, prune, one, prune-one, grid, screen, precip or pilot"),
     };
     let jobs = fs::read_to_string("queue")?;
     let results: Vec<_> = jobs

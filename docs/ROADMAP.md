@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-Build independent station and year holdouts from the [SNOTEL screen](work-packages/20261229-snotel-screen/package.md). Separate dry-day and wet-day controls and evaluate storm timing with independent observations before integration.
+Score precipitation baselines on the [SNOTEL development fixture](work-packages/20261229-snotel-precip/package.md). Separate gauge reconstruction, daily amounts and hourly timing. Expand direct hourly validation beyond Porter Canyon before integration.
 
 Extend the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
 for 1980–2025. Freeze station and time exclusions and test gauge lags

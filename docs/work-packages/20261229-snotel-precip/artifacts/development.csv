@@ -1,0 +1,16 @@
+kind,field,qc,stations,blocks,labels,positive
+direct,direct,V,1,203,4872,372
+direct,gauge,V,1,203,4591,
+midnight,direct,V,1,56,1343,65
+midnight,gauge,E,253,920,13860,
+midnight,gauge,V,534,66396,1521988,
+october,direct,V,1,7,336,4
+october,gauge,E,196,374,5055,
+october,gauge,V,534,8154,327230,
+outage,daily,E,534,6578,50232,9331
+outage,daily,V,534,7019,62043,25146
+outage,direct,V,1,7,2088,76
+outage,gauge,E,534,6304,58491,
+outage,gauge,V,534,8384,2565532,
+short,gauge,E,145,367,1564,
+short,gauge,V,534,33230,172047,
