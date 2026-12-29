@@ -1,0 +1,4 @@
+kind,sites,hours,speeds,measured_speed,measured_bearing,inferred_bearing,calm,incomplete_vectors,mean_speed,max_speed,max_estimate
+direction_only,6,746663,746663,0,726412,20207,4682,0,1.81826,10.40048,10.40048
+modeled,451,61629006,61629006,0,0,61390088,238918,0,2.05874,19.67797,19.67797
+paired,77,7641653,7327639,6803369,7073648,551785,713742,314260,1.28195,64.68669,64.58608
