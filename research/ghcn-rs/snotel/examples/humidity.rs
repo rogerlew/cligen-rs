@@ -149,15 +149,9 @@ fn main() -> Result<()> {
     }
     let r = read("stations.parquet")?;
     ensure!(r.height() == 534);
+    let starts = r.column("rh_first")?.i32()?;
     let active = (0..r.height())
-        .filter(|&i| {
-            r.column("rh_first")
-                .unwrap()
-                .i32()
-                .unwrap()
-                .get(i)
-                .is_some()
-        })
+        .filter(|&i| starts.get(i).is_some())
         .collect::<Vec<_>>();
     ensure!(active.len() == 47);
     match mode.as_str() {
@@ -167,6 +161,7 @@ fn main() -> Result<()> {
             }
             active.par_iter().try_for_each(|&i| mask(&r, i))
         }
+        "fill" => run(&r, &active, true),
         "predict" => run(&r, &active, false),
         _ => anyhow::bail!("unknown humidity stage"),
     }
@@ -498,5 +493,120 @@ fn run(r: &DataFrame, active: &[usize], fill: bool) -> Result<()> {
         fs::create_dir("pred")?;
         return sites.par_iter().try_for_each(|s| s.predict(&sites));
     }
-    anyhow::bail!("select fill policy after development scoring")
+    fs::create_dir("filled")?;
+    (0..r.height()).into_par_iter().try_for_each(|sid| {
+        if let Some(site) = sites.iter().find(|s| s.sid == sid) {
+            site.fill(r, &sites, true)
+        } else {
+            Weather::load(r, sid, &prism[sid], true)?.fill(r, &sites, false)
+        }
+    })
+}
+
+impl Weather {
+    fn fill(&self, r: &DataFrame, sites: &[Self], observed_site: bool) -> Result<()> {
+        let peers = self.neighbors(sites);
+        let span = if observed_site {
+            integer(r, "rh_first", self.sid)? as usize - self.lo
+                ..integer(r, "rh_stop", self.sid)? as usize - self.lo
+        } else {
+            0..self.air.len()
+        };
+        ensure!(span.start < span.end && span.end <= self.air.len());
+        if let Some(a) = r.column("td_first")?.i32()?.get(self.sid) {
+            ensure!(
+                a as usize == self.lo + span.start
+                    && integer(r, "td_stop", self.sid)? as usize == self.lo + span.end
+            );
+        }
+        let dew_supported = r.column("td_first")?.i32()?.get(self.sid).is_some();
+        let mut rh = Vec::with_capacity(span.len());
+        let mut dew = Vec::with_capacity(span.len());
+        let mut flags = Vec::with_capacity(span.len());
+        let mut route = Vec::with_capacity(span.len());
+        let mut vapor = Vec::with_capacity(span.len());
+        let mut vpd = Vec::with_capacity(span.len());
+        for i in span.clone() {
+            let (t, x, d) = (self.air[i], self.rh[i], self.dew[i]);
+            let anchor = physics::anchor(t, x, d);
+            let estimate = if anchor.is_finite() || d.is_finite() {
+                anchor
+            } else if observed_site {
+                from_rh(t, self.candidates(i, &peers)[5])
+            } else {
+                from_rh(t, bounded(self.blend[i] + peer(self.lo + i, &peers)))
+            };
+            // Air is fixed by S8, including its internally filled hours.
+            let state = physics::resolve([t, x, d], t, estimate, dew_supported);
+            ensure!(
+                state.t == t
+                    && (0.0..=100.).contains(&state.rh)
+                    && state.td.is_finite()
+                    && (d == state.td || (d.is_nan() && state.td <= t))
+                    && (x.is_nan() || x == state.rh)
+                    && state.e > 0.
+                    && state.vpd >= 0.
+            );
+            rh.push(state.rh);
+            dew.push(state.td);
+            vapor.push(state.e);
+            vpd.push(state.vpd);
+            flags.push(state.flags as i32 + i32::from(self.method[i] != 0));
+            route.push(if x.is_finite() {
+                self.source[i]
+            } else if d.is_finite() {
+                3
+            } else if observed_site {
+                5
+            } else {
+                6
+            });
+        }
+        let ticks = span
+            .clone()
+            .map(|i| (self.lo + i) as i32)
+            .collect::<Vec<_>>();
+        save(
+            format!("filled/{}.parquet", self.sid),
+            df!("sid"=>vec![self.sid as i32;ticks.len()],"t"=>ticks,"temp"=>self.air[span.clone()].to_vec(),
+     "air_method"=>self.method[span.clone()].to_vec(),"review"=>self.review[span.clone()].to_vec(),
+     "rh"=>rh,"dew"=>dew,"vapor"=>vapor,"vpd"=>vpd,"route"=>route,
+     "qr"=>self.qr[span.clone()].to_vec(),"qd"=>self.qd[span].to_vec(),"flags"=>flags)?,
+        )
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn noon_and_offset_rollover() {
+        assert_eq!(moisture_index(FIRST + 11), (0, FIRST - 12));
+        assert_eq!(moisture_index(FIRST + 12), (1, FIRST + 12));
+        assert_eq!(moisture_index(END + 8).0, 9497);
+    }
+    #[test]
+    fn bridge_skips_zeros_and_decays() {
+        let mut x = [NAN; 20];
+        x[0] = 90.;
+        x[2] = 0.;
+        assert_eq!(bridge(&x, 1, |_| 60.), 90.);
+        assert_eq!(bridge(&x, 13, |_| 60.), 60.);
+        x[2] = 40.;
+        assert_eq!(bridge(&x, 1, |_| 60.), 65.);
+    }
+    #[test]
+    fn holdouts_are_anchored_and_respect_natural_gaps() {
+        let mut x = vec![true; jan(2021) - jan(2020)];
+        x[1400..2500].fill(false);
+        let gaps = blocks("a", jan(2020), x.clone());
+        assert_eq!(gaps.len(), 7);
+        assert!(gaps.windows(2).all(|p| p[0].end < p[1].start));
+        for g in gaps {
+            assert!(
+                x[g.start - jan(2020) - 1..=g.end - jan(2020)]
+                    .iter()
+                    .all(|b| *b)
+            );
+        }
+    }
 }
