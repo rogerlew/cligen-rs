@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-station-explorer-reader](20261230-station-explorer-reader/package.md) | EXECUTED-COMPLETE — Added Guide, Methods and About and verified the terminology and examples with a fresh reader. |
 | [20261230-station-explorer-consistency](20261230-station-explorer-consistency/package.md) | EXECUTED-COMPLETE — Restored the US 2027 station summary and six-link directory. Verified 44,408 climate statistics. |
 | [20261230-station-explorer-e1](20261230-station-explorer-e1/package.md) | EXECUTED-COMPLETE — E1 offline climate charts, wind sectors and monthly evidence for 854 GHCN and SNOTEL stations. |
 | [20261230-station-explorer-q2](20261230-station-explorer-q2/package.md) | EXECUTED-COMPLETE — Q2 links 215,208 monthly cells to applicable reconstruction evidence from 24 independent cohort results. |

@@ -13,6 +13,7 @@ A user can find GHCN and SNOTEL records on one map, inspect the observations beh
 - [x] 2026-12-30 02:29 UTC — [E1](../work-packages/20261230-station-explorer-e1/package.md) connects all 854 station profiles to climate plots, monthly evidence and Q2.
 - [x] 2026-12-30 02:28 UTC — [Q2](../work-packages/20261230-station-explorer-q2/package.md) links applicable routes to 24 independent cohort results.
 - [x] 2026-12-30 02:43 UTC — Restored the [US 2027 station and directory conventions](../work-packages/20261230-station-explorer-consistency/package.md) and verified the complete-year summaries.
+- [x] 2026-12-30 03:00 UTC — Added [Guide, Methods and About](../work-packages/20261230-station-explorer-reader/package.md) with a fresh-reader review and checked links and examples on desktop and mobile.
 - [ ] Q3 — Record the grading decision after independent review.
 - [ ] E2 — Inspect station records down to individual hours.
 - [ ] E3 — Compare stations using explicitly aligned data.
@@ -30,7 +31,7 @@ Reuse US 2027 renderers, styles and interaction patterns for every station explo
 
 ## Outcomes & Retrospective
 
-The design milestone records existing coverage and defines proposed behavior. Q0 verified a byte-identical replay of the combined bundle. E0 works locally on desktop and mobile. Q1 supplies counts, source distinctions and denominators. E1 displays those records and Q2 limitations. Independent review matched 1,260 assembled values and their observed baselines to Q1 across five stations. Q2 found applicable component evidence for 108,031 cells, including 70,232 with partial coverage. No grading policy or public deployment is in place. At E4 compare the delivered views with the three tasks in the purpose, record any missing evidence and link each package's final disposition.
+The design milestone records existing coverage and defines proposed behavior. Q0 verified a byte-identical replay of the combined bundle. E0 works locally on desktop and mobile. Q1 supplies counts, source distinctions and denominators. E1 displays those records and Q2 limitations. Independent review matched 1,260 assembled values and their observed baselines to Q1 across five stations. Q2 found applicable component evidence for 108,031 cells, including 70,232 with partial coverage. Guide, Methods and About explain how the two networks supply each statistic and why the observed and assembled samples may differ. No grading policy or public deployment is in place. At E4 compare the delivered views with the three tasks in the purpose, record any missing evidence and link each package's final disposition.
 
 ## Context and Orientation
 
@@ -77,4 +78,4 @@ Keep small receipts, fixture identifiers, review findings and release manifests 
 
 [Station explorer contract](../specifications/SPEC-STATION-EXPLORER.md) · [GHCN climate schema](../specifications/SPEC-STATION-CLIMATE.md) · [SNOTEL climate schema](../specifications/SPEC-SNOTEL.md#porter-canyon-reconciliation). The build uses Rust and DuckDB. The site runs from static HTTP assets.
 
-Revision 2026-12-30 — Established the design and parallel work sequence. Added the verified Q0 read model, then completed Q1 and E0 in parallel. Completed E1 and Q2 in parallel and verified both builds against the frozen archives. Restored US 2027 navigation and the seasonal station summary after user review. E2 and Q3 are ready to start.
+Revision 2026-12-30 — Established the design and parallel work sequence. Added the verified Q0 read model, then completed Q1 and E0 in parallel. Completed E1 and Q2 in parallel and verified both builds against the frozen archives. Restored US 2027 navigation and the seasonal station summary after user review. Added the US 2027 reading pages after reviewing the terminology with a fresh reader. E2 and Q3 are ready to start.

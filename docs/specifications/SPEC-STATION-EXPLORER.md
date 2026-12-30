@@ -145,6 +145,8 @@ The Q2 bundle supplies `links.parquet` with network, station, month, parameter, 
 
 ## Reader pages
 
+See the [implementation and reader review](../work-packages/20261230-station-explorer-reader/package.md) for the tested examples and terminology.
+
 Provide relative links from every view to Guide (`guide.htm`), Methods (`methods.html`) and About (`about.html`). Use the US 2027 notebook template and stylesheet with the combined explorer navigation. The pages must open directly from disk and support keyboard navigation, named sections and browser history.
 
 Explain Assembled and Observed beside the station matrix and in a worked example. Label the selected value and distinguish hourly coverage from sample counts, daily constraints and validation. The guide defines fields and unfamiliar terms. Methods starts with the common reconstruction process and then documents each archive’s inputs, choices, fallbacks, limitations and derived statistics. Link the displayed method codes to their explanations. About uses the US 2027 sequence of purpose, motivation, construction and transparency. Keep the reading pages independent of station data downloads.
