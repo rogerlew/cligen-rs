@@ -32,6 +32,7 @@ Keep partial PRISM switching experimental after the [six-hour taper trial](work-
 Freeze independent evaluation before national confirmation. Reserve
 1996–2025 for future normals and station parameter generation.
 Use the [national climate database](work-packages/20261229-station-national/package.md) for station reads. Evaluate sensitivity to screening, solar anomalies, storm draws and short records before operational use. Keep unmasked station data out of imputation benchmarks.
+Validate the [daily precipitation constraint](work-packages/20261230-ghcn-rain-grading/results.md) outside the highest-coverage windows. Test hourly storm timing and the fallback when both the daily and hourly reports disappear before expanding the station database.
 Keep [I0 hourly peak adjustments](work-packages/20261229-hourly-peaks/results.md) external to generation. Check physical recovery against independent subhourly records before extending to unsupported climates.
 Keep Fullhart for supported stations after the [I7 station test](work-packages/20261229-hourly-peaks-i7/results.md). Test TimePk and summer peak bias on longer records with fresh confirmation. Evaluate [I6 multiple pulses](work-packages/20261229-hourly-peaks-i6/results.md) separately for WEPP-Forest replay against uniform forcing.
 Keep the [R2 rate model frozen](work-packages/20261229-rate-validation/results.md) pending stronger independent evidence on distribution accuracy. Retain I3 for trajectories.
