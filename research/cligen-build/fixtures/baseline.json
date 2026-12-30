@@ -1,0 +1,8 @@
+{
+  "schema": "cligen-build-fixture-v1",
+  "snapshot_id": "a356832baab8b2badd12478fe9fcb4fae9eb4942fab221856d60c07fe11e7eaf",
+  "networks": {
+    "ghcn": "bdf551e93fadb65f3bdd2352c8c523e154c684ea7accfea29ec2490b4e3ab0be",
+    "snotel": "bcd80388b84a873d4e06e156ed0b556489763e1aaf784a7b7440c1dc12ef475a"
+  }
+}

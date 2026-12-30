@@ -1,6 +1,6 @@
 # Reproducible climate database builds
 
-**Proposed • cligen-build v1** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
+**B1 fixtures implemented • production v1 proposed** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
 
 A clean checkout, a locked toolchain and a documented input snapshot must
 suffice to rebuild either station database offline. The second build must
@@ -10,7 +10,7 @@ that depends on it and leave unrelated results reusable.
 
 ## Authority and scope
 
-The proposed Rust CLI owns input verification, execution order, resource
+The Rust CLI owns input verification, execution order, resource
 limits, receipts, recovery and publication. Scientific behavior belongs to
 the existing Rust and SQL implementations and their contracts. The first
 release must reproduce these two unmasked retrospective research archives.
@@ -67,8 +67,8 @@ only, after candidate construction. No stage may discover inputs in
 
 ## Operator interface
 
-The examples below specify the proposed binary. Run from the repository
-root. `--snapshot` selects the manifest and its parent directory is the
+The commands below describe the interface. Only the B1 fixture adapter
+is implemented. See the [operator guide](../../research/cligen-build/README.md) for runnable paths. `--snapshot` selects the manifest and its parent directory is the
 read-only input root. `--store` names a separate build root. Both options
 are required. Select exactly one of `--all` or `--network ghcn|snotel`.
 The default is offline. Missing files produce a list of logical IDs and
@@ -265,3 +265,25 @@ a no-op rerun, targeted invalidation, interrupted recovery, a changed
 worker count and cleanup followed by selective reconstruction. The
 [execution plan](../exec-plans/20261230-cligen-build.md) assigns the
 fixtures, evidence and gates to B0–B6.
+
+## B1 fixture adapter
+
+The first executable contract is `cligen-build-fixture-v1`. It accepts
+only [synthetic snapshots](../../research/cligen-build/fixtures/inputs/snapshot.json).
+Each input declares `id` (network/station/variable), a relative path,
+length and SHA-256. Its file is an array of 26 nullable integers, one
+per UTC interval start from 2024-02-28 23:00 through 2024-03-01 00:00.
+The synthetic unit is a count. Offsets are zero. A target takes its
+own observed value or the first available raw fallback in declared
+order for that hour. No other inference is allowed. Reject uncovered
+hours. Emit `series, utc_hour, value, origin` in lexical series and
+integer UTC hour order. The fixture uses Unix hours. No calendar month
+or year is eligible for climatology.
+
+Each normalized input and each completed target is a Parquet object.
+Assembly writes a standalone DuckDB with one `hourly` table per network.
+Fixture verification uses a separate JSON baseline of sorted row digests
+and the full source snapshot ID. Release IDs use the network projection
+of that snapshot so changes to unrelated inputs preserve the other
+publication. A run records the global ID. B1 accepts no cleanup
+application. B2–B5 introduce actual intake and scientific verification.
