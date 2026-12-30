@@ -39,7 +39,11 @@ async function initialize() {
     ).join("") !== document.body.dataset.sha
   )
     throw Error("Catalog checksum mismatch.");
-  const { release, atlas, stations } = JSON.parse(payload);
+  const { release, atlas, stations, profiles } = JSON.parse(payload);
+  const route = new URLSearchParams(location.search);
+  if (["field", "month", "tab"].some((k) => route.has(k))) {
+    return showProfile({ release, stations, profiles }, route);
+  }
   const sorted = stations.sort(
     (a, b) =>
       a.name.localeCompare(b.name) || a.station.localeCompare(b.station),
@@ -189,7 +193,19 @@ async function initialize() {
         window.prompt("Copy station link", location.href);
       }
     };
-    box.append(head, metadata, facts, link);
+    const profile = document.createElement("button");
+    profile.id = "openProfile";
+    profile.textContent = "View climate →";
+    profile.onclick = () => {
+      save();
+      const u = new URL(location.href);
+      u.searchParams.set("tab", "climate");
+      location.assign(u);
+    };
+    const actions = document.createElement("div");
+    actions.className = "selection-actions";
+    actions.append(profile, link);
+    box.append(head, metadata, facts, actions);
   }
   function choose(s) {
     save();

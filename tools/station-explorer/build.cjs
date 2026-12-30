@@ -1,4 +1,4 @@
-// Offline E0 builder. The published directory also opens directly from disk.
+// Offline E1 builder. The published directory also opens directly from disk.
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
@@ -6,7 +6,7 @@ const { execFileSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "../..");
 const pk = path.join(root, "docs/work-packages");
-const raw = path.join(pk, "20261230-station-explorer-e0/raw");
+const raw = path.join(pk, "20261230-station-explorer-e1/raw");
 const bundle = path.join(pk, "20261230-station-explorer-q0/raw/bundle");
 const pages = path.join(root, "tools/pages/static");
 const read = (p) => fs.readFileSync(p, "utf8");
@@ -87,12 +87,6 @@ for (const [network, n] of [
 ])
   assert.equal(stations.filter((s) => s.network === network).length, n);
 const atlas = JSON.parse(read(path.join(pages, "states.json")));
-const payload = JSON.stringify({
-  release: manifest.release,
-  stations,
-  atlas,
-}).replaceAll("<", "\\u003c");
-const digest = hash(payload);
 fs.mkdirSync(raw, { recursive: true });
 const stage = fs.mkdtempSync(path.join(raw, "stage-"));
 const terrain = path.join(raw, "terrain");
@@ -101,6 +95,20 @@ const vrt = path.join(pk, "20261226-ghcn/raw/ned1/2024/ned1-2024.vrt");
 const run = (cmd, args) =>
   execFileSync(cmd, ["-q", ...args], { cwd: terrain, stdio: "inherit" });
 try {
+  const payload = JSON.stringify({
+    release: manifest.release,
+    stations,
+    atlas,
+    profiles: require("./profiles.cjs")({
+      pk,
+      stage,
+      stations,
+      bundle,
+      manifest,
+      duckdb,
+    }),
+  }).replaceAll("<", "\\u003c");
+  const digest = hash(payload);
   // Albers sphere and bounding box match map.js. Visual context only.
   if (fs.existsSync(vrt)) {
     run("gdal_translate", [
@@ -162,7 +170,13 @@ try {
     .replace("@DIGEST@", digest)
     .replace("@RELIEF@", String(marker));
   fs.writeFileSync(path.join(stage, "index.html"), html);
-  for (const file of ["style.css", "map.js", "app.js"])
+  for (const file of [
+    "style.css",
+    "map.js",
+    "app.js",
+    "profile.js",
+    "profile.css",
+  ])
     fs.copyFileSync(path.join(__dirname, file), path.join(stage, file));
   fs.copyFileSync(
     path.join(pages, "US-Atlas-LICENSE.txt"),
@@ -171,22 +185,32 @@ try {
   for (const file of fs.readdirSync(stage))
     if (file.endsWith(".aux.xml")) fs.unlinkSync(path.join(stage, file));
   const out = path.join(raw, "site");
-  fs.mkdirSync(out, { recursive: true });
-  const names = fs.readdirSync(stage).sort();
-  for (const file of [...names.filter((f) => f !== "index.html"), "index.html"])
-    fs.renameSync(path.join(stage, file), path.join(out, file));
+  const names = fs
+    .readdirSync(stage)
+    .filter((f) => f !== "profiles")
+    .sort();
   const release = {
     release: manifest.release,
     payload_sha256: digest,
+    station_profiles: stations.length,
     relief: marker,
     assets: Object.fromEntries(
-      names.map((f) => [f, hash(fs.readFileSync(path.join(out, f)))]),
+      names.map((f) => [f, hash(fs.readFileSync(path.join(stage, f)))]),
     ),
   };
   fs.writeFileSync(
-    path.join(out, "site.json"),
+    path.join(stage, "site.json"),
     JSON.stringify(release, null, 2) + "\n",
   );
+  const prior = stage + "-prior";
+  if (fs.existsSync(out)) fs.renameSync(out, prior);
+  try {
+    fs.renameSync(stage, out);
+  } catch (error) {
+    if (fs.existsSync(prior)) fs.renameSync(prior, out);
+    throw error;
+  }
+  fs.rmSync(prior, { recursive: true, force: true });
   console.log("Built", out, "for", stations.length, "stations");
 } finally {
   fs.rmSync(stage, { recursive: true, force: true });

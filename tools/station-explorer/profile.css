@@ -1,0 +1,473 @@
+.selection-actions,
+.station-title,
+.crumb,
+.tabstrip,
+.climate h2,
+.plotkey,
+.matrix-top,
+.key,
+.reading,
+.pick,
+.rose,
+#profile dl div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.selection-actions {
+  margin-top: 9px;
+  flex-wrap: wrap;
+}
+#selection .selection-actions button {
+  margin: 0;
+  min-height: 34px;
+  padding: 5px 9px;
+  font-size: 0.84rem;
+}
+#openProfile {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+}
+#openProfile:hover {
+  background: var(--ink);
+}
+#profile {
+  font-variant-numeric: tabular-nums;
+}
+#profile p,
+.crumb,
+.period {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.48;
+}
+.crumb,
+.station-title,
+.climate h2,
+.matrix-top,
+.reading,
+#profile dl div {
+  justify-content: space-between;
+}
+.crumb {
+  margin: 20px 0;
+  font-size: 0.83rem;
+}
+.crumb a,
+.tabstrip a,
+.climate h2 a {
+  font-weight: 680;
+  text-decoration: none;
+}
+.crumb a:hover,
+.climate a:hover,
+.tabstrip a:hover {
+  text-decoration: underline;
+}
+.byline {
+  color: var(--muted);
+  font-size: 0.79rem;
+  font-weight: 680;
+  letter-spacing: 0.061em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#profile h1 {
+  margin: 6px 0;
+}
+.period {
+  text-align: right;
+}
+.period strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+.tabstrip {
+  margin: 14px 0 18px;
+  border-bottom: 1px solid var(--line);
+  gap: 26px;
+}
+.tabstrip a {
+  font-size: 0.96rem;
+  color: var(--muted);
+  padding: 11px 0;
+  border-bottom: 3px solid transparent;
+}
+.tabstrip [aria-current] {
+  color: var(--ink);
+  border-bottom-color: var(--teal);
+}
+.tiles {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0;
+}
+.climate,
+.provenance,
+#inspect,
+#matrix {
+  padding: 20px;
+  min-width: 0;
+}
+.climate h2 a {
+  color: var(--ink);
+}
+.climate h2 span {
+  color: var(--teal);
+  font-size: 0.94rem;
+}
+.climate h2 {
+  margin-bottom: 12px;
+}
+.plot {
+  position: relative;
+}
+.plot svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.plot text,
+.rose text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.hotspots {
+  position: absolute;
+  left: 7%;
+  right: 0;
+  display: flex;
+  inset-block: 0;
+}
+.hotspots a {
+  width: 8.333%;
+}
+.hotspots a:hover {
+  background: #0d726214;
+}
+.plotkey {
+  font-size: 0.76rem;
+  color: var(--muted);
+  padding: 7px 0;
+}
+.plotkey span:before,
+.swatch {
+  content: "";
+  background: #54a99c;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.plotkey span + span:before {
+  background: #a24912;
+  border-radius: 50%;
+}
+.chartnote {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  font-size: 0.8rem;
+  min-height: 46px;
+}
+.statlink {
+  display: inline-block;
+  font-size: 0.86rem;
+  margin: 8px 12px 0 0;
+}
+#profile select,
+#copyCell {
+  display: inline-block;
+  margin: 0;
+  width: auto;
+  min-height: 35px;
+  font-size: 0.85rem;
+  padding: 6px 8px;
+}
+.rose svg {
+  width: 52%;
+  text-anchor: middle;
+}
+#profile details {
+  margin: 12px 0;
+}
+#profile summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+.sectors {
+  width: 100%;
+  text-align: right;
+  font-size: 0.8rem;
+  margin-top: 12px;
+}
+.sectors :first-child {
+  text-align: left;
+}
+.matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(365px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+#matrix {
+  position: sticky;
+  top: 10px;
+  padding: 15px;
+}
+#matrix p,
+#inspect p {
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+.key {
+  font-size: 0.81rem;
+  color: var(--muted);
+  margin-top: 10px;
+  gap: 7px;
+}
+.key b {
+  display: block;
+  height: 10px;
+  max-width: 90px;
+  flex: 1;
+  background: linear-gradient(to right, hsl(170 46% 97%), hsl(170 46% 23%));
+}
+.tablebox {
+  max-width: 100%;
+  overflow: auto;
+  margin: 10px 0;
+}
+.tablebox table {
+  width: 100%;
+  font-size: 0.78rem;
+  border-spacing: 2px;
+}
+.tablebox th {
+  font-weight: 650;
+  text-align: left;
+  white-space: nowrap;
+  background: white;
+}
+.tablebox th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-right: 6px;
+}
+.tablebox thead th {
+  text-align: center;
+  color: var(--muted);
+}
+.tablebox thead th:first-child {
+  text-align: left;
+}
+.tablebox th small {
+  font-size: 0.73rem;
+}
+.tablebox td {
+  padding: 0;
+}
+.tablebox button {
+  display: block;
+  min-height: 27px;
+  min-width: 41px;
+  width: 100%;
+  padding: 2px;
+  font-weight: 500;
+  font-size: 0.77rem;
+  border: none;
+  background: var(--fill);
+  color: var(--fg);
+  border-radius: 3px;
+  scroll-margin-inline-start: 180px;
+}
+.tablebox button:hover {
+  box-shadow: inset 0 0 0 2px #174145;
+}
+.tablebox button[aria-pressed="true"] {
+  background: #ffcf79;
+  color: var(--ink);
+  font-weight: 750;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+#inspect {
+  scroll-margin-top: 12px;
+}
+#inspect h3,
+.provenance h3 {
+  font-size: 0.98rem;
+  color: var(--ink);
+  margin: 18px 0 8px;
+}
+.pick select:first-child {
+  flex: 1;
+}
+.reading {
+  margin-top: 14px;
+}
+.reading strong {
+  font-size: 1.68rem;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+#inspect .plot {
+  margin-top: 10px;
+}
+.control,
+.warn {
+  padding: 12px;
+  background: #edf6f3;
+  border-radius: 7px;
+  margin: 12px 0;
+  font-size: 0.89rem;
+}
+.warn {
+  background: #fff5de;
+}
+.share {
+  display: flex;
+  overflow: hidden;
+  border-radius: 3px;
+  height: 9px;
+}
+.share span:first-child,
+.s0 {
+  background: #177b6b;
+}
+.share span:nth-child(2),
+.s1 {
+  background: #e5ae55;
+}
+.share span:last-child,
+.s2 {
+  background: #707d9b;
+}
+#profile dl {
+  font-size: 0.83rem;
+  margin: 12px 0;
+}
+#profile dl div {
+  padding: 5px 0;
+  border-bottom: 1px solid #edf1f1;
+}
+#profile dt {
+  color: var(--muted);
+}
+#profile dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+#profile code {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+#validation {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+.backgrid {
+  font-size: 0.85rem;
+}
+.provenance {
+  max-width: 780px;
+}
+.provenance p {
+  margin: 12px 0;
+}
+@media (max-width: 1200px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1080px) {
+  .matrix-layout {
+    grid-template-columns: 100%;
+  }
+  #matrix {
+    position: static;
+  }
+  #inspect .plot {
+    max-width: 490px;
+  }
+  .tablebox button {
+    min-height: 35px;
+  }
+  .tablebox {
+    max-height: 480px;
+  }
+  .tablebox thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .tablebox thead th:first-child {
+    z-index: 3;
+  }
+}
+@media (max-width: 720px) {
+  .station-title {
+    display: block;
+  }
+  .period {
+    text-align: left;
+    margin-top: 10px;
+    font-size: 0.79rem;
+  }
+  .period strong {
+    font-size: 1rem;
+  }
+  .tiles {
+    grid-template-columns: 100%;
+  }
+  .tabstrip {
+    gap: 15px;
+  }
+  .tabstrip a {
+    font-size: 0.84rem;
+  }
+  .crumb {
+    font-size: 0.75rem;
+    margin: 13px 0;
+  }
+  .climate,
+  .provenance,
+  #inspect,
+  #matrix {
+    padding: 13px;
+  }
+  .tablebox th:first-child {
+    white-space: normal;
+    min-width: 110px;
+  }
+  .tablebox button {
+    font-size: 0.77rem;
+    min-width: 48px;
+  }
+  .selection-actions {
+    gap: 5px;
+  }
+  #profile h2 {
+    font-size: 1rem;
+  }
+  .pick {
+    gap: 5px;
+  }
+  .pick select {
+    max-width: 62%;
+  }
+  .key {
+    font-size: 0.71rem;
+  }
+  .plotkey {
+    font-size: 0.73rem;
+  }
+}
