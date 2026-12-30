@@ -26,11 +26,17 @@ Use `(network, station)` throughout. Preserve the exact NOAA ID or AWDB triplet,
 
 ### Stations
 
-Start with both networks enabled, a subdued relief map, state outlines, an explicit shape and color legend, and a linked searchable list. Search name, ID, coordinates or state. Filter network, elevation, record length and variable coverage. Selecting a point locates the list entry and vice versa. A near-overlap picker must expose every station. List users must be able to navigate without the map. Restore filters, map extent and list position on return.
+Use the [US 2027 interface](../../tools/pages/static/app.js) and [stylesheet](../../tools/pages/static/atlas.css) as the default for each explorer page. Reuse shared controls and their behavior. The directory shows six station links per page. Filters reset to page one. Enter opens the only matching station. A row or unambiguous marker opens the station directly. The overlap picker offers the same direct links. All stations returns to the station on the map. Preserve the filtered list page and browser history.
+
+Start with both networks enabled, a subdued relief map, state outlines, an explicit shape and color legend, and a linked searchable list. Search name, ID, coordinates or state. Filter network, elevation, record length and variable coverage. A near-overlap picker must expose every station. List users must be able to navigate without the map. Restore filters, map extent and list position on return.
 
 The default map encodes network alone. Optional layers show annual precipitation, mean temperature, elevation, whole years, variable support, monthly intensity or climate class. Keep the network marker shape and outline, show units, period and missing-data symbols, and explain each aggregation. Use full calendar years for annual summaries and show their count. Give controls and station names priority on small screens. Provide a usable map without third-party tile access and credit any licensed geography.
 
 ### Station
+
+Follow the US 2027 station summary. Pair one seasonal line chart with the twelve-row numeric table. Switch between precipitation and temperature with the annual indicator tabs. Show monthly evidence and the selected parameter line chart together below that summary. Retain direct cell URLs. Use this pattern for additional fields instead of a grid of charts.
+
+Use complete local calendar years for the seasonal summary. Report the mean of monthly and annual precipitation totals and wet-day counts (>0 mm) and the pooled means of daily maximum and minimum temperature, including leap days. Give the actual years. The evidence matrix retains the published full-record statistics, including eligible days in partial years.
 
 The header shows network, ID, name, location, elevation, local dates, whole years and archive version. A persistent period label distinguishes climatology from a selected historical year.
 
