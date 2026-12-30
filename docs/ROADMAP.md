@@ -24,7 +24,6 @@ archives and caches until independent recovery is proven. Follow the
 
 | Package | Deliverable | Exit evidence |
 |---|---|---|
-| B4 | SNOTEL v3 reconstruction | All 652 stations match without v1 or v2, including Porter Canyon |
 | B5 | Isolated clean rebuild of both networks | Independent table equivalence, reader checks and no-op replay |
 | B6 | Incremental benchmarks and safe cleanup | Bounded resource use, verified reclamation and successful recovery |
 
@@ -32,8 +31,10 @@ archives and caches until independent recovery is proven. Follow the
 [B1](work-packages/20261230-cligen-build-b1/package.md) verified the Rust engine on synthetic stations.
 [B2](work-packages/20261230-cligen-build-b2/package.md) verified the portable snapshot offline.
 [B3](work-packages/20261230-cligen-build-b3/package.md) reproduced all GHCN scientific tables and verified the changed source hashes.
-Complete B4 before B5. Keep both historical releases and enable deletion
-of disposable build outputs only after B5 passes.
+[B4](work-packages/20261230-cligen-build-b4/package.md) reproduced all 652 SNOTEL station signatures and verified the six summaries by serial recalculation.
+Resolve the strict GHCN provenance and SNOTEL rounding differences in B5
+before publication. Keep both historical releases. Enable cleanup only
+after recovery is proven.
 
 ## Observed U.S. hourly forcing
 

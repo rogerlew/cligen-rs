@@ -1,7 +1,7 @@
 mod engine;
 mod fixture;
-mod ghcn;
 mod graph;
+mod national;
 mod store;
 mod telemetry;
 
@@ -26,7 +26,7 @@ enum Action {
 #[derive(Parser)]
 #[command(
     version,
-    about = "Offline climate build engine (fixture and GHCN adapters)"
+    about = "Offline climate build engine (fixture, GHCN and SNOTEL adapters)"
 )]
 struct Args {
     #[arg(value_enum)]
@@ -35,6 +35,8 @@ struct Args {
     snapshot: PathBuf,
     #[arg(long)]
     ghcn_kit: Option<PathBuf>,
+    #[arg(long, conflicts_with = "ghcn_kit")]
+    snotel_kit: Option<PathBuf>,
     #[arg(long)]
     store: PathBuf,
     #[arg(long, conflicts_with = "network", required_unless_present = "network")]
@@ -146,8 +148,8 @@ fn main() -> ExitCode {
             result["command"] = json!(args.command);
             result["networks"] = json!(args.networks());
             let outcome = args.validate().and_then(|_| {
-                if args.ghcn_kit.is_some() {
-                    ghcn::run(&args, &mut result, &mut code)
+                if args.ghcn_kit.is_some() || args.snotel_kit.is_some() {
+                    national::run(&args, &mut result, &mut code)
                 } else {
                     engine::run(&args, &mut result, &mut code)
                 }

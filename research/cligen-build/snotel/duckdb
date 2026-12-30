@@ -1,0 +1,4 @@
+#!/bin/bash
+# Keep scratch bounded even when a query uses the default temp directory.
+set -eu
+exec "$B4_DUCKDB" -bail -cmd "SET max_temp_directory_size='4GiB';" "$@"

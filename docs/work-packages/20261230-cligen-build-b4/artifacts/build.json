@@ -1,0 +1,133 @@
+{
+  "candidate": {
+    "path": "objects/a3c436296c454f0f87b7356e02f258c1adf940b5c6ddff9469dbb2ac3cb9855c/data/candidate.duckdb",
+    "schema": "snotel-climate-v3",
+    "sha256": "e9eeaf9628dc54613cfe29e55f4ad2d8e724fcdb38183f7911adb7a64c44f487",
+    "status": "requires B0 comparison"
+  },
+  "command": "build",
+  "elapsed_ms": 410939,
+  "errors": [],
+  "kit": {
+    "bytes": 248025118,
+    "files": 50,
+    "sha256": "db8713effa2e402380fff06c0b386ea433d61aae3c31986820130f218237c4ab"
+  },
+  "networks": [
+    "snotel"
+  ],
+  "releases": {},
+  "resources": {
+    "admissible": true,
+    "available_bytes": 82996248576,
+    "polars_workers": 1,
+    "rayon_workers": 10,
+    "required_bytes": 66571993088,
+    "reserve_bytes": 10737418240,
+    "screen_workers": "10"
+  },
+  "schema_version": 1,
+  "snapshot_id": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+  "stages": [
+    {
+      "elapsed_ms": 33483,
+      "key": "a7968249b659e942fb63a64faf35db674c8e0c878d77424d82eda9074f569f9f",
+      "output": {
+        "bytes": 351533480,
+        "files": 8,
+        "sha256": "c499422e00b52ac7e773f8237b4a41c5441eb865fe7bfb35b2c0ad50d6b2e691"
+      },
+      "stage": "screen",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 14581,
+      "key": "a4739b95fec34da3a49a4c1c9bcc4fe38f9598179c36d46f839dbe82b802ed12",
+      "output": {
+        "bytes": 989648300,
+        "files": 2608,
+        "sha256": "5d7c51febc6eedac7806793318b94855d67161faff84fde49d92aa48a2c0213b"
+      },
+      "stage": "project",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 13831,
+      "key": "150a40aecef6a2fc3a83a62abf59d2741d0a3610cc195eb3a5fb9fe78bcc30a5",
+      "output": {
+        "bytes": 768932558,
+        "files": 1956,
+        "sha256": "5c7a76d435cfa42483b555214a35ab2f6c60fa35960227a6adf62bbf97fa594c"
+      },
+      "stage": "temperature",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 24758,
+      "key": "e0645a5fa34572ef1762b969f96d1d09419e293eb8b1bf6187d41d88b3d48e44",
+      "output": {
+        "bytes": 1272418072,
+        "files": 946,
+        "sha256": "aec3b802b6348eb821a581f3c41a36a68939d0fcd8e6beb62c3921202418e9cf"
+      },
+      "stage": "panel",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 6386,
+      "key": "46d459ce15363270b5d696c6cf40329d9a5d27915845d2832de164904a2e89da",
+      "output": {
+        "bytes": 420671815,
+        "files": 652,
+        "sha256": "4f7dd9cde687a7210454f1e63bc2a7f5f130c88eab74995d4e3f2f7173371d52"
+      },
+      "stage": "precipitation",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 2402,
+      "key": "c206e3e224b70b85a16efeeddbce31e097dc5477481e35e5c2a1e0d2b06d0d50",
+      "output": {
+        "bytes": 633412040,
+        "files": 652,
+        "sha256": "d6b197061d1ae60977a86b652138ff1d7a394d94ee4cc825ba3caeee4ef8ed8b"
+      },
+      "stage": "solar",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 4988,
+      "key": "95298732487044a6c3d8ec889642731ef9c4a1166027ef93b2f0960901b74561",
+      "output": {
+        "bytes": 1753584351,
+        "files": 652,
+        "sha256": "0e0511f6f75b66519810553b1396cc989d811a853ec94586f8f54c77dac77af5"
+      },
+      "stage": "wind",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 11180,
+      "key": "1f9c4cd2271e5e6f78a4926559bb9f8cb6eb8c6de75de5d4a1a271108c3acb9a",
+      "output": {
+        "bytes": 3718691215,
+        "files": 652,
+        "sha256": "6231575c7a0bf8fc817891696d88206b1fc0f948771c8caad4996dd4f7a9b410"
+      },
+      "stage": "humidity",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 203818,
+      "key": "a3c436296c454f0f87b7356e02f258c1adf940b5c6ddff9469dbb2ac3cb9855c",
+      "output": {
+        "bytes": 8011417662,
+        "files": 9,
+        "sha256": "dc9f787cd498e7b006b4907893741060db6b857483f023f946bdad8ac261b018"
+      },
+      "stage": "archive",
+      "state": "built"
+    }
+  ],
+  "status": "ok"
+}

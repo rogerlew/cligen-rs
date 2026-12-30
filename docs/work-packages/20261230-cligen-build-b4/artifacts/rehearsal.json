@@ -1,0 +1,80 @@
+{
+  "parallel": [
+    {
+      "attempt": 1,
+      "compared_with_historical": [
+        {
+          "relation": "daily",
+          "changed_double_values": 425,
+          "largest_absolute_difference": 7.105427357601002e-15
+        },
+        {
+          "relation": "monthly",
+          "changed_double_values": 444,
+          "largest_absolute_difference": 3.552713678800501e-15
+        },
+        {
+          "relation": "monthly_change",
+          "changed_double_values": 112,
+          "largest_absolute_difference": 2.3092638912203256e-14
+        },
+        {
+          "relation": "observed_monthly",
+          "changed_double_values": 270,
+          "largest_absolute_difference": 2.3092638912203256e-14
+        },
+        {
+          "relation": "wind_sectors",
+          "changed_double_values": 40953,
+          "largest_absolute_difference": 3.6415315207705135e-14
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "compared_with_historical": [
+        {
+          "relation": "daily",
+          "changed_double_values": 404,
+          "largest_absolute_difference": 1.0658141036401503e-14
+        },
+        {
+          "relation": "monthly",
+          "changed_double_values": 623,
+          "largest_absolute_difference": 1.1368683772161603e-13
+        },
+        {
+          "relation": "monthly_change",
+          "changed_double_values": 351,
+          "largest_absolute_difference": 3.197442310920451e-14
+        },
+        {
+          "relation": "observed_monthly",
+          "changed_double_values": 679,
+          "largest_absolute_difference": 3.197442310920451e-14
+        },
+        {
+          "relation": "wind_sectors",
+          "changed_double_values": 44770,
+          "largest_absolute_difference": 3.108624468950438e-14
+        }
+      ]
+    }
+  ],
+  "serial": {
+    "source": "frozen v3 hourly and controls",
+    "matching_rows_two_way_except_all": {
+      "daily": 4662470,
+      "daily_controls": 4662470,
+      "monthly": 7824,
+      "monthly_change": 7824,
+      "observed_monthly": 7824,
+      "wind_sectors": 133008
+    }
+  },
+  "ghcn_regression": {
+    "status": "ok",
+    "matched_stages": 15,
+    "candidate_sha256": "1fe9e492a8f7c692d6ca6e6d4de9905806d64d1e4d1d9977a1200190572dad00"
+  }
+}

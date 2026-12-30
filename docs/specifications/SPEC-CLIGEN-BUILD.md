@@ -1,6 +1,6 @@
 # Reproducible climate database builds
 
-**B1–B3 implemented through the private GHCN candidate • B4–B6 proposed** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
+**B1–B4 implemented through private candidates • B5–B6 pending** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
 
 A clean checkout, a locked toolchain and a documented input snapshot must
 suffice to rebuild either station database offline. The second build must
@@ -68,7 +68,7 @@ only, after candidate construction. No stage may discover inputs in
 ## Operator interface
 
 The commands below describe the interface. The B1 fixture adapter, B2 intake tool
-and B3 GHCN candidate adapter are implemented. See the [operator guide](../../research/cligen-build/README.md) for runnable paths. `--snapshot` selects the manifest and its parent directory is the
+and both national candidate adapters are implemented. See the [operator guide](../../research/cligen-build/README.md) for runnable paths. `--snapshot` selects the manifest and its parent directory is the
 read-only input root. `--store` names a separate build root. Both options
 are required. Select exactly one of `--all` or `--network ghcn|snotel`.
 The default is offline. Missing files produce a list of logical IDs and
@@ -350,3 +350,56 @@ remaining relations as follows.
   digest and retain the strict result independently. No tolerance
   applies to the B0 signatures. An unexplained difference fails this
   migration. Passing it grants no authority to replace or delete a release.
+
+## B4 SNOTEL v3 candidate adapter
+
+Use `cligen-build plan|build|verify --network snotel --snotel-kit DIR`
+with an accepted B2 manifest and a dedicated store. Follow the
+[operator guide](../../research/cligen-build/README.md#b4-snotel-v3-candidate).
+The resource profile admits a cold store at 62 GiB available including
+the 10 GiB reserve. Receipts cover the nine national stages, the kit,
+the driver, the snapshot and each direct parent's key and payload hash.
+Except for system resources, the sandbox allows reads of the kit,
+snapshot, declared parent data and the private attempt. It denies network
+access and writes outside the attempt. A repeat verifies cached content
+before reporting reuse. Only the private candidate path is returned.
+
+Derive the roster and support from the primary and supplementary AWDB
+queues, response receipts, measurements and original screening rules.
+Require the independently pinned panel hashes, the 11-element count
+checks and the one-hour support correction at `1005:CO:SNTL`. Preserve
+the fixed-offset clocks, interval-start solar assignment, October reset,
+mask meanings, precipitation pulse exclusion, model policies, I7 donors
+and Porter Canyon reconciliation. Verify the newly built predecessors
+inside assembly. Never read a previous SNOTEL database or validation
+fixture to produce the candidate.
+
+### SNOTEL reduction audit
+
+The original SNOTEL extraction of the national summaries skipped the
+single-thread setting before `daily`. B4 retains that setting for the
+summary queries. Keep the B0 result intact and report every differing
+relation. A separate diagnostic checks for order-dependent floating-point
+differences without authorizing a tolerance or changing any release.
+
+1. Require the B0 table inventory, schemas, keys, row and null counts,
+   hourly partition signatures and masks, and the exact Porter Canyon
+   ledger. All relations outside `daily`, `daily_controls`, `monthly`,
+   `monthly_change`, `observed_monthly` and `wind_sectors` must match
+   the original signatures exactly.
+2. Recompute these six relations independently from the frozen final
+   hourly values, station metadata, factors and controls with one
+   reduction thread. Recompute Porter peak means on station-only
+   support as in the original upgrade. Pin the reference file, recipe and recalculated
+   database digests. Compare all typed rows by key. Require exact
+   equality, including the derived views.
+3. Against the historical summaries, check every key, non-floating
+   value and null position exactly. Reject nonfinite values. Report
+   changed floating-point counts, maxima and example keys by column.
+   The diagnostic cannot promote a candidate that differs from B0.
+
+The shared national runner can read the recorded B3 cache across this
+refactor. The old driver identity is eligible only for the original
+snapshot, kit and stage when the recomputed key with its verified
+parents equals the accepted B3 key. Require the original payload
+digest and receipt as well. A new graph uses the current driver.

@@ -98,7 +98,7 @@ calendar probes and inventory. Without `--expect` it checks internal
 consistency alone. Restore a damaged file at its reported relative path
 with the expected SHA-256 and verify again. Keep unrelated files, even
 logs, outside the snapshot. The B1 fixture runner still takes its own
-synthetic inputs. B3 consumes the GHCN inputs. SNOTEL follows in B4.
+synthetic inputs. B3 consumes the GHCN inputs and B4 consumes SNOTEL.
 
 ### One-time migration from the B0 machine
 
@@ -221,3 +221,78 @@ vectors, and the source names, stations and metadata. A successful
 lineage audit still leaves the historical digest differences on record.
 See the [work package](../../docs/work-packages/20261230-cligen-build-b3/package.md)
 for the exact results and release status.
+
+## B4 SNOTEL v3 candidate
+
+Use Bash from the checkout root on macOS. Use the same toolchain as B3
+and the locked dependencies for `research/ghcn-rs/snotel`. Check that
+the pinned DuckDB CLI is on PATH. Prepare a fresh tool directory once.
+Allow at least 62 GiB free on the build volume after tool preparation,
+including the 10 GiB reserve. Keep the store separate from the kit and
+snapshot. The build accepts only the approved B2 snapshot.
+
+```bash
+set -euo pipefail
+src=research/cligen-build
+pk=docs/work-packages
+b4=$pk/20261230-cligen-build-b4
+snapshot=$PWD/$pk/20261230-cligen-build-b2/raw/portable/snapshot.json
+kit=$PWD/target/b4-snotel
+store=$PWD/$b4/raw/candidate
+exe=$PWD/$src/target/release/cligen-build
+mkdir -p target "$b4/raw"
+CARGO_TARGET_DIR="$PWD/$src/target" cargo build --offline --release --locked --manifest-path "$src/Cargo.toml"
+bash "$src/snotel/compile.sh" "$kit"
+args=(--network snotel --snotel-kit "$kit" --snapshot "$snapshot" --store "$store" --json)
+"$exe" plan "${args[@]}" > "$b4/raw/plan.json"
+"$exe" build "${args[@]}" > "$b4/raw/candidate.json"
+"$exe" build "${args[@]}" > "$b4/raw/repeat-build.json"
+"$exe" verify "${args[@]}" > "$b4/raw/repeat-verify.json"
+db="$store/$(jq -er .candidate.path "$b4/raw/candidate.json")"
+```
+
+Tool preparation patches a private copy of the existing Rust kernels,
+runs their tests and freezes the executables, SQL, adapter and check
+digests. The cold build screens the AWDB queues and readings, projects
+the original observations, reconstructs temperature, derives sensor
+support, fills precipitation, solar, wind and humidity and assembles
+the database. Each stage has its own sandbox. All stages use ten Rayon
+workers and one Polars thread per worker for Rust kernels. The DuckDB
+recipes set their own thread counts with at most 4 GiB of spill per
+process. The final summaries use serial floating-point reductions.
+
+After an interruption, reuse the kit and repeat `build`. Check
+`runs/<stage>-<attempt>/stage.log` on failure. Retrying assembly starts
+with the verified station series. The temporary v1 and v2 files are
+created and checked inside this attempt. The resulting standalone v3
+file stays private. No release mapping changes.
+
+### SNOTEL independent checks
+
+The separate verifier requires Node 26 and read-only access to the
+historical SNOTEL v3. Use a fresh directory and a new replay filename.
+Strict B0 differences produce exit 6 and a report. The supplementary
+check recalculates summaries directly from the historical hourly rows.
+It requires exact agreement with that calculation and reports every
+affected field against the historical aggregates. A successful replay
+leaves the original B0 verdict in effect.
+
+```bash
+ref=$pk/20261230-snotel-porter/raw/snotel-climate-v3.duckdb
+report=$b4/raw/audit
+serial=$b4/raw/serial.duckdb
+export PATH="$kit/tools:$PATH"
+status=0
+bash "$src/snotel/verify.sh" "$b4/raw/candidate.json" "$store" "$report" "$ref" || status=$?
+case $status in
+  0|6) ;;
+  *) exit "$status" ;;
+esac
+bash "$src/snotel/reference.sh" "$ref" "$serial"
+node "$src/snotel/reductions.mjs" "$report" "$db" "$ref" "$serial"
+jq -e '.strict_b0 and .controls_match' "$report/comparison.json"
+```
+
+The last command deliberately returns nonzero on a strict difference.
+See the [B4 evidence](../../docs/work-packages/20261230-cligen-build-b4/package.md)
+for the comparison and publication status.

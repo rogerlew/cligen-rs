@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-cligen-build-b4](20261230-cligen-build-b4/package.md) | EXECUTED-COMPLETE — Offline SNOTEL v3 candidate matched all 652 hourly signatures and Porter actions. Six summaries matched the serial replay. Strict historical differences remain. |
 | [20261230-cligen-build-b3](20261230-cligen-build-b3/package.md) | EXECUTED-COMPLETE — Offline GHCN v4 candidate matched all 1,077 station signatures and reused all 15 stages. Reconstructed lineage verified separately. |
 | [20261230-cligen-build-b2](20261230-cligen-build-b2/package.md) | EXECUTED-COMPLETE — 215,316 portable payloads verified offline across both networks. Daily controls matched and relocation preserved observed masks. |
 | [20261230-cligen-build-b1](20261230-cligen-build-b1/package.md) | EXECUTED-COMPLETE — Rust planner, stage receipts and atomic publication verified on two synthetic networks. Zero partitions executed on repeat. |

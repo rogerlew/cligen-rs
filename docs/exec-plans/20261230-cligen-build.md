@@ -15,7 +15,7 @@ after proof of recovery.
 - [x] 2026-12-30 18:53 UTC. [B1](../work-packages/20261230-cligen-build-b1/package.md) verified the Rust planner, receipts, recovery and publication on fixtures.
 - [x] 2026-12-30 19:34 UTC. [B2](../work-packages/20261230-cligen-build-b2/package.md) verified portable intake, daily parity and relocation.
 - [x] 2026-12-30 21:00 UTC. [B3](../work-packages/20261230-cligen-build-b3/package.md) matched all 25 GHCN scientific relations and verified reconstructed provenance. The historical identity differs.
-- [ ] B4. Rebuild SNOTEL v3 with the new runner.
+- [x] 2026-12-30 21:36 UTC. [B4](../work-packages/20261230-cligen-build-b4/package.md) rebuilt SNOTEL v3. All 652 hourly signatures matched. Six summaries reproduced exactly under serial recalculation and differ from the historical parallel reductions.
 - [ ] B5. Prove clean, independent rebuilds and combined publication.
 - [ ] B6. Benchmark incremental work and prove safe reclamation.
 
@@ -43,7 +43,18 @@ partitions and the weather DuckDB can encode identical rows differently.
 The full accumulation join exceeded the spill allowance. Partitioning by
 station kept the check bounded without discarding any accumulation.
 
+The historical SNOTEL publisher omitted the single-thread instruction
+immediately above the daily summary. Two parallel rehearsals diverged
+in the last digits. Preserving the serial setting makes the summary
+calculations reproducible. Porter peak averages use the original
+station-only join after reconciliation.
+
 ## Decision Log
+
+- 2026-12-30. Preserve the B0 strict comparison. For SNOTEL additionally
+  [recompute summaries](../specifications/SPEC-CLIGEN-BUILD.md#snotel-reduction-audit)
+  from historical final hours and compare every value exactly. This is
+  independent evidence for B5. It does not change the B0 release gate.
 
 - 2026-12-30. Keep the strict B0 result separate from the B3
   [lineage audit](../specifications/SPEC-CLIGEN-BUILD.md#b3-lineage-comparison).
@@ -79,8 +90,12 @@ private and retain the historical databases for B5. After the approved
 build-cache cleanup and B3, 39.5 GiB remained available.
 
 The [GHCN operator guide](../../research/cligen-build/README.md#b3-ghcn-v4-candidate)
-covers the offline build and the separate comparison. B4 still needs
-62 GiB free under B0. Budget 96 GiB free
+covers the offline build and the separate comparison.
+The [SNOTEL guide](../../research/cligen-build/README.md#b4-snotel-v3-candidate)
+covers the nine stages, strict audit and recalculation. The B4 cold
+build took 410.939 seconds. A repeat verified and reused all nine stages
+in 139.910 seconds. A separate verify took 127.098 seconds.
+For a fresh B5 volume budget 96 GiB free
 for sequential builds with transient publication copies, 108 GiB for
 concurrent builds or 218 GiB including a local input copy. The design
 volume had 17.92 GiB free during B0. At B5 record the old and
@@ -219,8 +234,8 @@ for db in "$gh" "$sn"; do
 done
 ```
 
-Run the following interface against the B1 synthetic fixtures. After
-B3 and B4, use the full snapshot in the isolated environment. `INPUTS`
+Run the following interface against the B1 synthetic fixtures. For real
+networks use the separate B3 and B4 guides linked above. `INPUTS`
 and `STORE` are operator-supplied absolute paths to separate directories.
 `REFERENCE` points to the separately mounted verifier baseline directory.
 For B1 the fixture directory supplies the baseline. Put DuckDB 2.0.1 on
@@ -241,10 +256,10 @@ args=(--snapshot "$INPUTS/snapshot.json" --store "$STORE")
 "$exe" clean --all "${args[@]}" --intermediates
 ```
 
-For isolated builds replace `--all` with `--network ghcn` or
-`--network snotel` and use separate empty stores. Expect published file
-paths, matching signatures, zero executed partitions on repeat, then a
-preview without deletion.
+Production adapters require the matching kit. Use separate empty
+stores. Expect candidate paths and zero executed stages on repeat.
+Independent comparison is separate from cache verification. Combined
+publication and cleanup belong to B5 and B6.
 
 ## Validation and Acceptance
 
@@ -296,3 +311,6 @@ the operator commands and outstanding production build budgets.
 
 Revision 2026-12-30 B3. Recorded the GHCN rebuild, verified reuse and
 the distinction between scientific parity and historical provenance.
+
+Revision 2026-12-30 B4. Recorded the deterministic SNOTEL calculation,
+independent verification, observed historical differences and timings.

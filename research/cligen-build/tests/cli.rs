@@ -377,3 +377,22 @@ fn parallel_and_serial_builds_have_the_same_keys_and_logical_rows() {
         case.run("verify --full --baseline baseline.json", 0);
     }
 }
+
+#[test]
+fn national_kit_must_match_network_before_any_execution() {
+    let c = Case::new();
+    let kit = c.file("tools");
+    fs::create_dir_all(kit.join("tools")).unwrap();
+    fs::create_dir_all(kit.join("adapter")).unwrap();
+    fs::write(kit.join("tools/ghcn-hourly"), b"wrong network").unwrap();
+    fs::write(kit.join("adapter/dispatch.sh"), b"exit 1").unwrap();
+    c.run("build --network ghcn --snotel-kit tools", 2);
+    c.run("build --network snotel --ghcn-kit tools", 2);
+    c.run("build --network snotel --snotel-kit tools", 3);
+    let both = c
+        .command("plan --network snotel --snotel-kit tools --ghcn-kit tools")
+        .output()
+        .unwrap();
+    assert_eq!(both.status.code(), Some(2));
+    assert!(!c.file("store").exists());
+}

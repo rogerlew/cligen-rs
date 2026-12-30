@@ -1,4 +1,4 @@
-//! Whole-network GHCN stages. Only declared outputs survive the private attempt.
+//! Whole-network GHCN and SNOTEL stages. Only declared outputs survive the private attempt.
 //! All reads of historical databases belong to separate reference verification.
 use crate::{Action, Args, available, graph::sha, store};
 use anyhow::{Context, Result, ensure};
@@ -24,7 +24,7 @@ struct Stage {
 macro_rules! stage {
  ($id:literal,[$($p:literal),*],[$($o:literal),*])=>{Stage{name:$id,requires:&[$($p),*],outputs:&[$($o),*]}}
 }
-const STAGES: &[Stage] = &[
+const GHCN: &[Stage] = &[
     stage!("screen", [], ["screening"]),
     stage!(
         "intake",
@@ -153,6 +153,111 @@ const STAGES: &[Stage] = &[
     ),
 ];
 
+// A parent exposes only its declared payloads to the next recipe. The
+// historical precipitation fixture and climate archives are never mounted.
+const SNOTEL: &[Stage] = &[
+    stage!(
+        "screen",
+        [],
+        [
+            "preflight.duckdb",
+            "screening.duckdb",
+            "sites",
+            "inputs",
+            "windows",
+            "stations.parquet",
+            "expected.parquet",
+            "counts.csv"
+        ]
+    ),
+    stage!(
+        "project",
+        ["screen"],
+        ["observed", "precip", "controls", "aux"]
+    ),
+    stage!(
+        "temperature",
+        ["screen", "project"],
+        ["filled", "pred", "s8"]
+    ),
+    stage!(
+        "panel",
+        ["screen", "project", "temperature"],
+        [
+            "panel.parquet",
+            "factors.parquet",
+            "clip.csv",
+            "pulse.parquet",
+            "rain/hours.parquet",
+            "rain/days.parquet",
+            "solar/source",
+            "wind/source",
+            "humidity/source",
+            "humidity/temperature"
+        ]
+    ),
+    stage!(
+        "precipitation",
+        ["screen", "project", "panel"],
+        ["rain/filled"]
+    ),
+    stage!("solar", ["panel"], ["solar/filled"]),
+    stage!("wind", ["panel"], ["wind/filled"]),
+    stage!("humidity", ["panel"], ["humidity/filled"]),
+    stage!(
+        "archive",
+        [
+            "screen",
+            "project",
+            "temperature",
+            "panel",
+            "precipitation",
+            "solar",
+            "wind",
+            "humidity"
+        ],
+        [
+            "candidate.duckdb",
+            "predictors.csv",
+            "i7/parallel/factors.csv",
+            "i7/parallel/months.csv",
+            "clock.csv",
+            "actions.csv",
+            "years.csv",
+            "checks.txt",
+            "scope.txt"
+        ]
+    ),
+];
+
+struct Network {
+    name: &'static str,
+    adapter: &'static str,
+    stages: &'static [Stage],
+    file: &'static str,
+    schema: &'static str,
+    budget: u64,
+    workers: u8,
+}
+const WEATHER: Network = Network {
+    name: "ghcn",
+    adapter: "ghcn-b3-v1",
+    stages: GHCN,
+    file: "rain/output/build.duckdb",
+    schema: "station-climate-v4",
+    budget: 46 * GIB,
+    workers: 8,
+};
+const SNOW: Network = Network {
+    name: "snotel",
+    adapter: "snotel-b4-v1",
+    stages: SNOTEL,
+    file: "candidate.duckdb",
+    schema: "snotel-climate-v3",
+    budget: 52 * GIB,
+    workers: 10,
+};
+
 fn inventory(root: &Path) -> Result<Value> {
     let mut pending = vec![root.to_owned()];
     let mut files = Vec::new();
@@ -195,6 +300,7 @@ fn inventory(root: &Path) -> Result<Value> {
 }
 
 struct Job<'a> {
+    network: &'a Network,
     kit: &'a Path,
     root: &'a Path,
     input: &'a Path,
@@ -202,7 +308,7 @@ struct Job<'a> {
 }
 
 impl Job<'_> {
-    fn mount(&self, s: &Stage, dir: &Path) -> Result<()> {
+    fn mount_ghcn(&self, dir: &Path) -> Result<()> {
         for part in ["hourly", "weather", "rain", "artifacts", "temp"] {
             fs::create_dir(dir.join(part))?;
         }
@@ -240,8 +346,18 @@ impl Job<'_> {
             dir.join("rain/factors.parquet"),
         )?;
         symlink(self.kit.join("rain/code"), dir.join("rain/code"))?;
+        Ok(())
+    }
+    fn mount(&self, s: &Stage, dir: &Path) -> Result<()> {
+        if self.network.name == "ghcn" {
+            self.mount_ghcn(dir)?;
+        } else {
+            fs::create_dir(dir.join("temp"))?;
+        }
         for parent in s.requires {
-            let node = STAGES
+            let node = self
+                .network
+                .stages
                 .iter()
                 .find(|x| x.name == *parent)
                 .context("unknown stage")?;
@@ -251,7 +367,7 @@ impl Job<'_> {
                 symlink(self.objects[parent].join("data").join(output), target)?;
             }
         }
-        if s.requires.contains(&"screen") {
+        if self.network.name == "ghcn" && s.requires.contains(&"screen") {
             let mut screens =
                 fs::read_dir(dir.join("screening"))?.collect::<std::io::Result<Vec<_>>>()?;
             screens.retain(|x| x.file_name().to_string_lossy().starts_with("screen-"));
@@ -271,7 +387,12 @@ impl Job<'_> {
         fs::create_dir(&run)?;
         self.mount(s, &run)?;
         let log = fs::File::create_new(run.join("stage.log"))?;
-        let sandbox = profile(self.kit, self.input, self.root, &run)?;
+        let parents = s
+            .requires
+            .iter()
+            .map(|id| self.objects[id].join("data"))
+            .collect::<Vec<_>>();
+        let sandbox = profile(self.kit, self.input, &parents, &run)?;
         let status = Command::new("/usr/bin/sandbox-exec")
             .current_dir(&run)
             .args(["-p", &sandbox, "/bin/bash"])
@@ -300,7 +421,7 @@ impl Job<'_> {
             fs::create_dir_all(to.parent().unwrap())?;
             fs::rename(from, to)?;
         }
-        if s.name == "i7" {
+        if self.network.name == "ghcn" && s.name == "i7" {
             fs::remove_file(data.join("rain/i7/stage"))?;
         }
         let receipt = json!({"key":key,"material":material,"payload":inventory(&data)?});
@@ -312,7 +433,7 @@ impl Job<'_> {
     }
 }
 
-fn profile(kit: &Path, input: &Path, root: &Path, run: &Path) -> Result<String> {
+fn profile(kit: &Path, input: &Path, parents: &[PathBuf], run: &Path) -> Result<String> {
     let path = |p: &Path| -> Result<String> {
         let t = p.to_str().context("path encoding")?;
         ensure!(!t.contains(['"', '\\', '\n', '\r']), "invalid sandbox path");
@@ -330,7 +451,11 @@ fn profile(kit: &Path, input: &Path, root: &Path, run: &Path) -> Result<String> 
 (allow file-write* (literal "/dev/null") {})"#,
         path(kit)?,
         path(input)?,
-        path(&root.join("objects"))?,
+        parents
+            .iter()
+            .map(|p| path(p))
+            .collect::<Result<Vec<_>>>()?
+            .join(" "),
         path(run)?,
         path(run)?
     ))
@@ -374,20 +499,38 @@ fn snapshot(args: &Args, kit: &Path) -> Result<String> {
     Ok(id.to_owned())
 }
 
+// Only reuse the explicitly recorded B3 candidate. A partial old store
+// must plan fresh keys for every descendant whose parent key changed.
+fn approved_b3(material: &Value, accepted: &Value, objects: &Path) -> Result<Option<Value>> {
+    let key = accepted["key"].as_str().context("missing B3 key")?;
+    let mut prior = material.clone();
+    prior["driver"] = json!("40e095c529f3ab6db3248de10b9ce38743fae20d0981ebee1d9ce7fcb335f612");
+    if sha(serde_json::to_vec(&prior)?) == key && objects.join(key).try_exists()? {
+        Ok(Some(prior))
+    } else {
+        Ok(None)
+    }
+}
+
 pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
+    let (network, kit) = match (&args.ghcn_kit, &args.snotel_kit) {
+        (Some(kit), None) => (&WEATHER, kit),
+        (None, Some(kit)) => (&SNOW, kit),
+        _ => anyhow::bail!("select one national kit"),
+    };
     ensure!(
-        args.network.as_deref() == Some("ghcn") && args.command != Action::Clean,
-        "B3 requires --network ghcn and plan, build or verify"
+        args.network.as_deref() == Some(network.name) && args.command != Action::Clean,
+        "national kit requires its matching --network and plan, build or verify"
     );
     ensure!(
         !args.full,
-        "use ghcn/verify.sh on the completed candidate for independent B0 comparison"
+        "use the network comparison script on the completed candidate for independent B0 comparison"
     );
     ensure!(
         args.threads.is_none() && args.memory_bytes == GIB && args.scratch_bytes == GIB / 4,
-        "B3 uses the fixed national resource profile"
+        "national kits use a fixed resource profile"
     );
-    let kit = args.ghcn_kit.as_ref().unwrap().canonicalize()?;
+    let kit = kit.canonicalize()?;
     let root = &args.store;
     ensure!(
         !root.starts_with(&kit) && !kit.starts_with(root),
@@ -396,10 +539,21 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
     let build = args.command == Action::Build;
     *code = 3;
     let tools = inventory(&kit)?;
+    let program = if network.name == "ghcn" {
+        "tools/ghcn-hourly"
+    } else {
+        "tools/snotel-climate"
+    };
+    ensure!(
+        kit.join(program).is_file() && kit.join("adapter/dispatch.sh").is_file(),
+        "wrong or incomplete {} kit",
+        network.name
+    );
     let id = snapshot(args, &kit)?;
     out["snapshot_id"] = json!(id);
     out["kit"] = tools.clone();
     let mut job = Job {
+        network,
         kit: &kit,
         root,
         input: args.snapshot.parent().unwrap(),
@@ -423,14 +577,34 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
     let mut admitted = false;
     let mut missing = false;
     let mut keys: BTreeMap<&str, Value> = BTreeMap::new();
-    for stage in STAGES {
+    let driver = sha(include_bytes!("national.rs"));
+    // Reuse the recorded B3 objects across this scheduler refactor only
+    // when both their complete key and payload match the accepted run.
+    let b3: Value = serde_json::from_str(include_str!(
+        "../../../docs/work-packages/20261230-cligen-build-b3/artifacts/build.json"
+    ))?;
+    for (index, stage) in network.stages.iter().enumerate() {
         let parents = stage
             .requires
             .iter()
             .map(|k| (*k, &keys[k]))
             .collect::<BTreeMap<_, _>>();
-        let material = json!({"adapter":"ghcn-b3-v1","stage":stage.name,"snapshot":id,
-            "driver":sha(include_bytes!("ghcn.rs")),"kit":tools["sha256"],"parents":parents});
+        let mut material = json!({"adapter":network.adapter,"stage":stage.name,"snapshot":id,
+            "driver":driver,"kit":tools["sha256"],"parents":parents});
+        let accepted = &b3["stages"][index];
+        let prior = if network.name == "ghcn"
+            && tools == b3["kit"]
+            && id == b3["snapshot_id"]
+            && accepted["stage"] == stage.name
+        {
+            approved_b3(&material, accepted, &objects)?
+        } else {
+            None
+        };
+        let old = prior.is_some();
+        if let Some(prior) = prior {
+            material = prior;
+        }
         let key = sha(serde_json::to_vec(&material)?);
         let dest = objects.join(&key);
         let start = Instant::now();
@@ -439,6 +613,12 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
         let hit = resolved && (dest.try_exists()? || dest.is_symlink());
         let receipt = if hit {
             let r = check(&dest, &material, &key)?;
+            if old {
+                ensure!(
+                    r["payload"] == accepted["output"],
+                    "historical B3 payload changed"
+                );
+            }
             cached += r["payload"]["bytes"].as_u64().unwrap();
             r
         } else {
@@ -448,13 +628,21 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
                 *code = 4;
                 if !admitted {
                     ensure!(
-                        free >= reserve.saturating_add(46 * GIB - cached.min(27 * GIB)),
-                        "insufficient space for GHCN"
+                        free >= reserve.saturating_add(network.budget - cached.min(27 * GIB)),
+                        "insufficient space for {}",
+                        network.name
                     );
                     admitted = true;
                 }
                 ensure!(
-                    available(root)? > reserve.saturating_add(6 * GIB),
+                    available(root)?
+                        > reserve.saturating_add(
+                            if network.name == "snotel" && stage.name == "archive" {
+                                25 * GIB
+                            } else {
+                                6 * GIB
+                            }
+                        ),
                     "reserve reached before {}",
                     stage.name
                 );
@@ -486,14 +674,14 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
     let needed = if !missing {
         0
     } else {
-        reserve.saturating_add(46 * GIB - cached.min(27 * GIB))
+        reserve.saturating_add(network.budget - cached.min(27 * GIB))
     };
     out["resources"] = json!({"available_bytes":free,"required_bytes":needed,"admissible":free>=needed,
-          "reserve_bytes":reserve,"rayon_workers":8,"screen_workers":"available CPUs","polars_workers":1});
+          "reserve_bytes":reserve,"rayon_workers":network.workers,"screen_workers":if network.name=="ghcn" {"available CPUs"}else{"10"},"polars_workers":1});
     if !missing || build {
-        let path = job.objects["archive"].join("data/rain/output/build.duckdb");
+        let path = job.objects["archive"].join("data").join(network.file);
         out["candidate"] = json!({"path":path.strip_prefix(root)?,"sha256":store::hash_file(&path)?,
-            "schema":"station-climate-v4","status":"requires B0 comparison"});
+            "schema":network.schema,"status":"requires B0 comparison"});
     }
     Ok(())
 }
@@ -503,20 +691,38 @@ mod tests {
     use super::*;
     #[test]
     fn graph_and_outputs_are_unambiguous() {
-        let mut names = std::collections::BTreeSet::new();
-        let mut outputs = std::collections::BTreeSet::new();
-        for s in STAGES {
-            assert!(s.requires.iter().all(|p| names.contains(p)));
-            assert!(names.insert(s.name));
-            for x in s.outputs {
-                assert!(outputs.insert(*x));
-                assert!(
-                    Path::new(x)
-                        .components()
-                        .all(|c| matches!(c, std::path::Component::Normal(_)))
-                );
+        for stages in [GHCN, SNOTEL] {
+            let mut names = std::collections::BTreeSet::new();
+            let mut outputs = std::collections::BTreeSet::new();
+            for s in stages {
+                assert!(s.requires.iter().all(|p| names.contains(p)));
+                assert!(names.insert(s.name));
+                for x in s.outputs {
+                    assert!(outputs.insert(*x));
+                    assert!(
+                        Path::new(x)
+                            .components()
+                            .all(|c| matches!(c, std::path::Component::Normal(_)))
+                    );
+                }
             }
         }
+    }
+    #[test]
+    fn b3_replay_requires_original_parents() -> Result<()> {
+        let dir = std::env::temp_dir().join(format!("b3-parents-{}", std::process::id()));
+        fs::create_dir(&dir)?;
+        let mut original = json!({"driver":"40e095c529f3ab6db3248de10b9ce38743fae20d0981ebee1d9ce7fcb335f612","parents":{"a":{"key":"old","payload":"digest"}}});
+        let key = sha(serde_json::to_vec(&original)?);
+        let accepted = json!({"key":key});
+        original["driver"] = json!("new");
+        assert!(approved_b3(&original, &accepted, &dir)?.is_none());
+        fs::create_dir(dir.join(&key))?;
+        assert!(approved_b3(&original, &accepted, &dir)?.is_some());
+        original["parents"]["a"]["key"] = json!("fresh");
+        assert!(approved_b3(&original, &accepted, &dir)?.is_none());
+        fs::remove_dir_all(dir)?;
+        Ok(())
     }
     #[test]
     fn cache_rejects_damage_and_links() -> Result<()> {
@@ -549,9 +755,17 @@ mod tests {
         fs::write(root.join("old"), "must not read")?;
         fs::write(root.join("snap/input"), "readable")?;
         let run = root.join("run");
-        let sb = profile(&root.join("kit"), &root.join("snap"), &root, &run)?;
+        fs::create_dir(root.join("objects/declared"))?;
+        fs::write(root.join("objects/declared/file"), "readable")?;
+        fs::write(root.join("objects/other"), "forbidden")?;
+        let sb = profile(
+            &root.join("kit"),
+            &root.join("snap"),
+            &[root.join("objects/declared")],
+            &run,
+        )?;
         let status=Command::new("sandbox-exec").current_dir(&run).args(["-p",&sb,"/bin/bash","-ec",
-    "cat ../snap/input >copy; cmp ../snap/input copy; ! cat ../old >leak 2>/dev/null; ! touch ../snap/input 2>/dev/null; shasum -a256 copy >/dev/null"]).status()?;
+    "cat ../snap/input >copy; cmp ../snap/input copy; cmp ../objects/declared/file copy; ! cat ../objects/other >leak 2>/dev/null; ! cat ../old >leak 2>/dev/null; ! touch ../snap/input 2>/dev/null; shasum -a256 copy >/dev/null"]).status()?;
         assert!(status.success());
         fs::remove_dir_all(root)?;
         Ok(())
@@ -571,6 +785,7 @@ fn portable_intake() -> Result<()> {
     fs::create_dir(root.join("objects"))?;
     fs::create_dir(root.join("runs"))?;
     let job = Job {
+        network: &WEATHER,
         kit: &kit,
         root: &root,
         input: &input,
@@ -578,7 +793,7 @@ fn portable_intake() -> Result<()> {
     };
     let dest = root.join("objects/intake");
     let material = json!({"stage":"intake"});
-    let result = job.execute(&STAGES[1], &dest, "intake", &material)?;
+    let result = job.execute(&GHCN[1], &dest, "intake", &material)?;
     assert_eq!(result, check(&dest, &material, "intake")?);
     eprintln!(
         "factor hash {}",
