@@ -1,0 +1,8 @@
+station,source,cutoff,complete_triples,wet,matched,gain_mm,pass
+USW00003969,W,8,1692,599,287,-2277.8,false
+USW00013802,7,8,696,269,211,1058.1,false
+USW00013802,7,16,3190,1602,1116,4489.5,false
+USW00013802,K,16,7,2,2,0.1,false
+USW00013802,Z,8,39,22,17,106.6,false
+USW00013991,7,7,3179,1536,823,7521.1,false
+USW00025322,7,7,53,33,14,71.7,false
