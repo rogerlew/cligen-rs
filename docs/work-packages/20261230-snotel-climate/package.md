@@ -1,5 +1,7 @@
 # SNOTEL climate database
 
+See [SNOTEL climate v2](../20261230-snotel-i7/package.md) for the same series with I7 factors at the 139 stations outside the Fullhart table.
+
 Build a single research DuckDB on feat/ghcn from 8d541808. Use the 652 screened sites in the [panel](../20261229-snotel-precip/package.md), including the nine strict-only sites. Keep 1980–2025 observed support and restrict summaries to 1996–2025. The earliest eligible hour falls in 1996. Never lengthen station records. Keep this unmasked archive outside validation.
 
 ## Preflight
