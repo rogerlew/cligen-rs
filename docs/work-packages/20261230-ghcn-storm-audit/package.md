@@ -1,0 +1,3 @@
+# Review hourly precipitation estimates above 100 mm
+
+Investigate all 13 estimated hourly depths above 100 mm in the [expanded archive](../20261230-ghcn-climate/package.md). Freeze the archive and the roster. Compare original NOAA reports, archived METAR text and event histories. Distinguish local-day depth, evidence for timing, evidence for rate and instrument availability. Use UTC, the archive's fixed offsets and the complete 24-hour station dates only. Check the 12 station-days, 288 hourly slots and 13 flagged keys against the frozen inventory. This is a diagnostic, with no edits to estimates, grades, screens or station parameters.
