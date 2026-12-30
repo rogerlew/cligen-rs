@@ -28,4 +28,4 @@ COPY (WITH by_site AS (SELECT station,sha256(string_agg(
  strftime(dt,'%Y%m%d')||'|'||tenths||'|'||mflag||'|'||source||'|'||status||'|'||coalesce(hhmm,''),
  chr(10) ORDER BY dt)) AS digest FROM matched GROUP BY station)
  SELECT count(*) AS stations,sha256(string_agg(station||digest,chr(10) ORDER BY station)) AS report_sha256 FROM by_site)
- TO '../artifacts/identity.csv' (HEADER);
+ TO 'identity.csv' (HEADER);

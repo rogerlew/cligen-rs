@@ -1,0 +1,22 @@
+{
+  "run": "368cea9f-e89d-48b8-a247-776ce4a0c013",
+  "base": "6906e339b21bbb1cace9182b52ba0d32609a261b",
+  "revision": "a82362114d495c7d41c1ff1f18c5853e905b9970",
+  "access": "system",
+  "method": "MICE",
+  "seed": 20261230,
+  "workers": 8,
+  "timeout_s": 300,
+  "native": "ba51c10e5ebd29fe3a879bc200a91c17dcbb6dd480b905da6f1865a5b037ffd4",
+  "truth": "4beb1ad13de6d8aacc8292e56d905e50645bca29a292a29bdb2ac253c348785b",
+  "runtime": "c34879aeb188cb11bc8e759652ce9a4b93d67b29efcd4f42cb019c47a688c2d7",
+  "wheel": "4a1f39c30721599e7b92ec395f00227112ecb821f79bc961bf1f422fbf79dafa",
+  "invocation": "afc7c45ac7f87019b09bda01c94a95608889a7e5462be6a53e5744c52d70a2d9",
+  "scorer": "fdb40100afda4eb25bacf1acfe6e9536e0b76addc128b9a1d5404a3bdbc3e757",
+  "gate": "3fd8511785c2b30d7bf04d05d1131de0a124b70a861fa0f05b25677a05179989",
+  "schema": "3b891962eb878047011fe1ccd25e9e8e574935bcbd2439fb7c86b84ecfd760eb",
+  "masked": "39715bae1b16da017b02d2f780c6ecf0394600ed0d8067a615b104040bb8fb27",
+  "inputs": "1b88e653b1ac8a0534d59485dbfbd66cf68f6560892de83a45f1cc68d1adcf1c",
+  "keys": "8e74cf66cbeec401406e4ad491b6fcdeae566c04ce8f3701766c4ef392747ddf",
+  "request_sha256": "311be1c23de246ba7ae1d4a969fe82bfae1473ed7cbd6f72f7b366c7ad8b6517"
+}

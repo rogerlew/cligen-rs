@@ -8,6 +8,7 @@ bash "$src/fetch.sh"
 bash "$src/cache.sh"
 cd docs/work-packages/20261230-ghcn-rain-obstime/raw
 duckdb -list -bail :memory: < "$src/check.sql"
+cmp identity.csv ../artifacts/identity.csv
 mkdir -p timed soft scores code/src
 cp prior/code/examples/{reader,constraint}.rs code/examples/
 cp "$src"/{obstime,score_clock}.rs code/examples/
@@ -26,3 +27,4 @@ duckdb -list -bail :memory: < "$src/report.sql"
 cp "$src/paired_clock.rs" code/examples/
 cargo test --release --locked --manifest-path code/Cargo.toml --example paired_clock
 cargo run --release --locked --manifest-path code/Cargo.toml --example paired_clock > ../artifacts/paired.csv
+duckdb -list -bail :memory: < "$src/panel_reference.sql"

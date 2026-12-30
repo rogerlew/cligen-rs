@@ -69,3 +69,11 @@ COPY (WITH per_site AS (SELECT station,gap,sum(err) AS excess,sum(actual) AS rai
  countif(excess< -1e-9) AS negative,countif(diff< -1e-9) AS improved,
  round(max(excess),2) AS maximum_excess,round(median(excess),2) AS median_excess
  FROM per_site GROUP BY ALL ORDER BY 1) TO '../artifacts/stations.csv' (HEADER);
+-- Small positive amounts survive blending. Count measurable amounts separately.
+COPY (SELECT model,threshold_mm,countif(actual=0) AS dry,countif(actual>0) AS wet,
+ countif(actual=0 AND if(threshold_mm=1e-12,depth>1e-12,depth>=threshold_mm)) AS false_wet,
+ countif(actual>0 AND if(threshold_mm=1e-12,depth>1e-12,depth>=threshold_mm)) AS wet_detected,
+ round(sum(depth) FILTER(actual=0 AND if(threshold_mm=1e-12,depth>1e-12,depth>=threshold_mm)),3) AS false_mm
+ FROM complete CROSS JOIN (VALUES (1e-12),(0.1),(0.25),(1.0)) t(threshold_mm)
+ WHERE kind='partial' AND applied>0 GROUP BY ALL ORDER BY threshold_mm,model)
+ TO '../artifacts/occurrence.csv' (HEADER);

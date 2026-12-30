@@ -1,6 +1,6 @@
 # Do reported observation times make daily precipitation controls more reliable?
 
-Protocol frozen before scoring · feat/ghcn from 22b48c64 · 2026-12-30
+EXECUTED-COMPLETE · feat/ghcn from 22b48c64 · 2026-12-30
 
 Use the [combined development fixture](../20261230-ghcn-rain-combined/package.md) unchanged. This is a follow-up on known data. Keep WEPPCLIFF-Python MICE as the operational baseline on the exact 48-station panel via its released aggregate receipt. Recheck the case counts, observed totals and native scores. Do not rerun the comparator or access its private predictions. Use D5 (same-date controls) and S5 (estimated offsets) to isolate clock effects on the larger native fixture.
 
@@ -25,3 +25,19 @@ None of the original 48 sites received new controls. Preserve that check and add
 ### Exploratory response to short-gap errors
 
 O5 increased absolute depth error for one-hour outages. It improved it for longer outages. Test a single O7 sensitivity on this same development fixture, without changing the frozen external request or selecting a threshold. On each accepted extra 24-hour window, mix O5 with the original D5 using weight m/24 on O5, where m counts **all** missing hours in the reporting window as seen by the fitter. Thus one missing hour receives 1/24 of the correction, and a wholly missing window receives the full correction. The rationale is to reduce the impact of uncertain daily totals when very little of the window needs reconstruction. This sacrifices exact conservation of the additional daily totals. The original aligned controls are unchanged. Evaluate depth, signed excess, daily peak and hourly errors, including the same one-hour subset. Treat this as exploration requiring separate confirmation, with no tuning on the result.
+
+## Replay and evidence
+
+From the repository root, restore the [combined native fixture](../20261230-ghcn-rain-combined/package.md), including its masked inputs, predictions, scores, code and original daily archive. Run `bash research/ghcn-rs/rain-obstime/replay.sh`. The first run fetches the 1,061 public NOAA station files. Retain 1996–2025 PRCP rows in local Parquet with source and SHA-256 sidecars. Remove temporary gzip transports after read-back and digest verification. Later replays use the cache. The replay checks [the daily input identity](artifacts/identity.csv) before fitting because NOAA can revise station histories. The [original panel](../20261230-ghcn-rain-combined/results.md) is a negative control. All methods reproduce the same native score there.
+
+The Rust examples use the same locked dependencies and residual allocation as the previous study. DuckDB verifies the date axis and masked support before fitting and aggregates the scored blocks afterward. The separate scorer checks every visible value, unchanged fallbacks, contiguous keys and matching answers. The bootstrap gives each station equal weight. The pooled metrics weight each eligible observation or complete block equally. [Diagnostics](native.md) include an exploratory count of wet estimates on originally dry blocks. The positive threshold excludes numerical residue at or below 10⁻¹² mm. The higher thresholds apply to estimates only and use inclusive lower bounds.
+
+Run `zsh research/ghcn-rs/rain-obstime/time.zsh` for three trials on the new panel. The clock starts with loading cached masked inputs and fitting the native base models, then includes the adjustment pass and Parquet writes. It excludes network transport, compilation, the precomputed D5 alignment and metadata join, accuracy scoring and byte checks. All trials verify native output against the original full run. The eight-worker trials include the exploratory sensitivity and are timed separately from the blind registration.
+
+The external input uses the combined panel's public export format, fixed local hour ends and ERA5 non-rain daily weather. `weather.sh` prepares its weather cache and `export.sh` stages the masked bundle and separate private scoring inputs under a fresh root. Neither launches a benchmark. For any new attempt follow [isolated dispatch](../20261228-ghcnh-imputation/benchmark-dispatch.md). O5 was frozen at `6906e339`. The separate O7 sensitivity was specified in `8ecb6924` after inspecting O5. Its addition left all 1,496 frozen prediction files byte-identical.
+
+Independent reviewer `obstime_review` checked `22b48c64..ea24018`. They independently reproduced the metadata join, visible-only calibration, all 3,795,672 candidate window-hour statuses, fallback paths, O5 conservation, O7 weights, panel selection, block identities and paired scores. No blocking or nonblocking numerical findings. The [discussion](native.md) retains their cautions about one-hour errors and false wet estimates.
+
+The final cached replay took 19.28 seconds. The checksum comparison reproduced all 2,992 prediction files and 12 CSV files, including unchanged timing metadata. Workspace formatting, Clippy and tests passed (256 passed and 10 ignored). The research Rust sources passed formatting, release tests and release Clippy for the seven executable examples. Run Clippy by example name, since the temporary build directory also includes shared Rust fragments. No production functions, grading logic or database records changed.
+
+See [results](results.md) for the comparison and disposition.
