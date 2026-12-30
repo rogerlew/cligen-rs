@@ -1,0 +1,7 @@
+class,regime,dates,stations,agreement,rain_count,mae,worst_mm
+end_stamp,dry,277748,247,277388,2240,0.008,38.0
+end_stamp,storm,6223,215,5448,6206,2.176,105.9
+end_stamp,wet,102109,251,95644,97352,0.363,67.7
+validator,dry,14999,425,13815,14999,0.84,150.2
+validator,storm,717,243,528,717,5.22,235.1
+validator,wet,7543,434,6238,7543,1.545,275.4

@@ -1,0 +1,5 @@
+# Rebuild GHCN precipitation from the national hourly reports
+
+On feat/ghcn from fdafbc5c. Keep the [previous archive](../20261230-ghcn-climate/package.md) read-only. Revisit precipitation only, using original reports and unmasked data. No holdout keys. Use the [storm audit](../20261230-ghcn-storm-audit/package.md) as a regression fixture. Check additional storms, dry dates, alignment and contradictory totals. Refit and rebuild the station profiles and I7 inputs. Do not change station eligibility, public grades or the generator.
+
+Preflight the pinned weather and precipitation inputs on the original 1,077 station windows, 213,529,709 UTC starts, 186,446,404 original precipitation values, 8,898,006 local Gregorian dates including 6,178 leap dates and 8,895,961 complete dates. Preserve fixed offsets and all endpoints within 1996–2025. Compute daily summaries on complete days only, monthly peaks on complete months, calendar-year support from all days. Check before/after observations and explicit masks, including all screened reports, before accepting publication. Keep the corrected file separate.

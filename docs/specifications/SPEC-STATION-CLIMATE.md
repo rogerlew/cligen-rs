@@ -104,3 +104,22 @@ The [expanded build](../work-packages/20261230-ghcn-climate/package.md) uses the
 ### Peak estimates and support
 
 Use `stations.mx30_factor` and `mx30_method`. `fullhart_factor` remains null where a published coefficient was unavailable. In those cases `i7_factors` stores the station estimate, draw quantiles and support, and `i7_monthly` stores the warm-event calibration diagnostics. `monthly.mx1_mm_h` is the mean of maximum hourly depths across complete instances of that calendar month. `mx30_mm_h` is this rate times the selected station factor. Both assembled and observed monthly calculations apply the same factor. The observed baseline uses the original QC fields, including reports subsequently flagged. The assembled record replaces flagged reports. Missing observations, undefined moments and unavailable transitions remain null in the relevant fields.
+
+## National precipitation rebuild (station-climate-v4)
+
+The [rebuild](../work-packages/20261230-ghcn-rain-rebuild/package.md) keeps the v3 calendar, input weather, eligibility and original observation baselines. `hourly.obs_precip_mm` is still the v3 gauge series. For updated gauge observations select `precip_mm` where `rain_gap=0`. Use `rain_ingest` to identify the reason the two fields differ.
+
+| Code | Interpretation |
+|---:|---|
+| 0 | No change to the original input |
+| 1 | Recovered nominal interval ending at the following :00 stamp |
+| 2 | Recovered a raw aviation rain group checked against a positive validator amount |
+| 3 | Recovered a full aviation amount in place of a smaller report, supported by an accumulation |
+| 4 | Explicit gauge unavailability |
+| 5 | Corroborated instrument outage |
+| 6 | Truncated aviation report |
+| 7 | Original retrospective rejection from `rain_review` |
+
+Codes 1–3 represent recovered measurements. Codes 4–7 represent original reports replaced by estimates, with bit 8 in both `review_mask` and `fill_mask`. The original values remain available for source comparisons. `rain_support.observed_hours` counts accepted measurements after recovery. The original `element_support`, station eligibility and joint coverage, and `observed_monthly` describe the original screen.
+
+`rain_blocks` stores applied three- and six-hour constraints with UTC interval start, duration in hours, reported depth and applied depth. The latter may include a small rounding adjustment to preserve accepted values. A six-hour interval can contain an already reconciled three-hour interval. Never sum overlapping depths. `rain_windows.route=5` means accepted amounts and subdaily constraints fully determined the day's depth. Other routes describe the residual allocation after these constraints. `rain_timing_review` collects estimated peaks above 100 mm and allocations with `weak_timing`. This flag requires at least 50 mm assigned to gaps, more than ten times the amount predicted for those gaps before reconciliation, and some rain timing left to model after the block constraints. `block_count` counts the applied windows, including nested windows. This is a diagnostic and does not assign station grades.
