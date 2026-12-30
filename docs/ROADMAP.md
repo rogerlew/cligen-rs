@@ -36,7 +36,7 @@ Use the [rebuilt precipitation archive](work-packages/20261230-ghcn-rain-rebuild
 Keep [I0 hourly peak adjustments](work-packages/20261229-hourly-peaks/results.md) external to generation. Check physical recovery against independent subhourly records before extending to unsupported climates.
 Keep Fullhart for supported stations after the [I7 station test](work-packages/20261229-hourly-peaks-i7/results.md). Test TimePk and summer peak bias on longer records with fresh confirmation. Evaluate [I6 multiple pulses](work-packages/20261229-hourly-peaks-i6/results.md) separately for WEPP-Forest replay against uniform forcing.
 Keep the [R2 rate model frozen](work-packages/20261229-rate-validation/results.md) pending stronger independent evidence on distribution accuracy. Retain I3 for trajectories.
-Test transfer of the [A5 validated depth relationship](work-packages/20261230-station-alpha-a5/report.html) to hourly-only station histories. Compare realized synthetic storm intensity and energy, retaining Taper and the MX.5P upper-tail comparison before activating the [direct station input](specifications/SPEC-STATION-ALPHA.md).
+Hold before [A7 validation and the follow-on HTML report](work-packages/20261230-station-alpha-a6/validation.md). Retain the regional control and assess cumulative gauges separately. Check realized synthetic storm intensity and energy before activating the [direct station input](specifications/SPEC-STATION-ALPHA.md).
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).
 
 ## Combined GHCN and SNOTEL explorer

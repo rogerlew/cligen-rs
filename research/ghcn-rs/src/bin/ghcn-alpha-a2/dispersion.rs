@@ -1,6 +1,8 @@
 //! A4 cross-fitted dispersion. Depth in hundredths of mm, fractions dimensionless.
 use super::*;
 use curve::LOW;
+#[path = "transfer.rs"]
+pub(super) mod transfer;
 const DEPTH: [i32; 5] = [2500, 4500, 6500, 10000, 15000];
 const P: [f64; 9] = [0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99];
 type Grid = [f64; 101];

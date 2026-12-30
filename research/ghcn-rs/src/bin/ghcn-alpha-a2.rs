@@ -49,6 +49,9 @@ fn key(df: &DataFrame, i: usize, index: &BTreeMap<String, usize>) -> Key {
 }
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
+    if args.len() == 2 && args[1] == "--transfer" {
+        return dispersion::transfer::run_transfer();
+    }
     ensure!(
         args.len() == 2
             || (args.len() == 3

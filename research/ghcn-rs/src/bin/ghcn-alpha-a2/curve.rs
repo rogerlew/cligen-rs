@@ -91,7 +91,7 @@ impl Curve {
 }
 // Values are pre-sorted by fraction. Separate the endpoint before computing
 // the conditional quantile function of the remaining observations.
-fn empirical(rows: &[(f64, usize, f64)], multipliers: [f64; 3]) -> Curve {
+pub(super) fn empirical(rows: &[(f64, usize, f64)], multipliers: [f64; 3]) -> Curve {
     let mut weights = Vec::with_capacity(rows.len());
     let (mut sum, mut full) = (0., 0.);
     for &(a, j, w) in rows {

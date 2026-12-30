@@ -25,12 +25,17 @@ struct Annual {
     size: usize,
     y: i32,
 }
-fn archive(out: &Path) -> BTreeMap<String, Vec<Annual>> {
+fn archive(out: &Path, early: bool) -> BTreeMap<String, Vec<Annual>> {
     let root = out.join("noaa");
     let mut files = BTreeMap::<String, Vec<Annual>>::new();
     for line in fs::read_to_string(root.join("selected")).unwrap().lines() {
         let a: Vec<_> = line.split_whitespace().collect();
-        let path = root.join(format!("{}.gz", a[1]));
+        let source = if early {
+            root.join("files")
+        } else {
+            root.clone()
+        };
+        let path = source.join(format!("{}.gz", a[1]));
         let mut id = [0; 5];
         GzDecoder::new(File::open(&path).unwrap())
             .read_exact(&mut id)
@@ -44,7 +49,7 @@ fn archive(out: &Path) -> BTreeMap<String, Vec<Annual>> {
     }
     files
 }
-fn load(line: &str, files: &BTreeMap<String, Vec<Annual>>, input: &Path) -> Site {
+fn load(line: &str, files: &BTreeMap<String, Vec<Annual>>, input: &Path, early: bool) -> Site {
     let v: Vec<_> = line.split_whitespace().collect();
     let id = v[0];
     let offset: i64 = v[1].parse().unwrap();
@@ -95,22 +100,35 @@ fn load(line: &str, files: &BTreeMap<String, Vec<Annual>>, input: &Path) -> Site
             *t = -9999;
         }
     }
-    let (p, t) = native(input, id, 61368);
-    rain.extend_from_slice(p.values());
-    air.extend_from_slice(t.values());
-    let n = days_until(date(2026, 1, 1)) - 1;
-    assert_eq!(n, 7304);
+    let n = if early {
+        days_until(date(2018, 12, 29))
+    } else {
+        let (p, t) = native(input, id, 61368);
+        rain.extend_from_slice(p.values());
+        air.extend_from_slice(t.values());
+        days_until(date(2026, 1, 1)) - 1
+    };
+    assert_eq!(n, if early { 4745 } else { 7304 });
+    let mut bins = Vec::new();
     let days = (0..n)
         .map(|i| {
             let h = i * 24 + (-offset) as usize;
             let dt = begin() + Days::new(i as u64);
             let mut d = measure(&rain[12 * h..12 * h + 288], &air[h..h + 24]);
+            if early && d.warm() {
+                for &v in &rain[12 * h..12 * h + 288] {
+                    bins.extend_from_slice(&u16::try_from(v).unwrap().to_le_bytes());
+                }
+            }
             d.year = dt.year();
             d.month = dt.month0() as usize;
             d.dom = dt.day();
             d
         })
         .collect();
+    if early {
+        fs::write(input.join("bins").join(id), bins).unwrap();
+    }
     Site {
         id: id.into(),
         days,
@@ -211,8 +229,9 @@ fn stored(out: &Path) -> Vec<Site> {
     sites
 }
 pub(super) fn execute(mode: &str, input: &Path, out: &Path) {
-    if mode == "forward-fixture" {
-        let files = archive(out);
+    let early = mode == "forward-early";
+    if early || mode == "forward-fixture" {
+        let files = archive(out, early);
         let lines = fs::read_to_string(out.join("sites")).unwrap();
         let mut manifest = String::from("station,year,file,bytes,selected_site\n");
         for (id, group) in &files {
@@ -231,9 +250,9 @@ pub(super) fn execute(mode: &str, input: &Path, out: &Path) {
             .lines()
             .collect::<Vec<_>>()
             .par_iter()
-            .map(|line| load(line, &files, input))
+            .map(|line| load(line, &files, input, early))
             .collect();
-        assert_eq!(sites.len(), 143);
+        assert_eq!(sites.len(), if early { 118 } else { 143 });
         fixture(&sites, out);
     } else {
         assert_eq!(mode, "forward-mx");
