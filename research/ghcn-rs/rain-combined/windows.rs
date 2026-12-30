@@ -25,19 +25,32 @@ fn main() -> Result<()> {
                     bucket.1 += n;
                 }
             }
- let mut lines=Vec::new();
- for (i,w) in counts.windows(5).enumerate(){
-   let year=1996+i as i32;
-   if jan(year)<from || jan(year+5)>to{continue}
-   let a=jan(year)*24+zone;
-   let b=jan(year+5)*24+zone;
-   let nd=w.iter().map(|x|x.0).sum::<usize>();
-   let nh=w.iter().map(|x|x.1).sum::<usize>();
-   lines.push(format!("{id},{},{},{a},{b},{nd},{nh},{},{},{year}",&id[..3],&r[2],&r[5],&r[6]));
- }
- Ok(lines.join("\n"))
- }).collect::<Result<_>>()?;
- println!("station,cohort,offset_hours,lo,hi,complete_days,accepted,y,x,first_year");
- for line in lines{if !line.is_empty(){println!("{line}");}}
- Ok(())
+            let mut lines = Vec::new();
+            for (i, w) in counts.windows(5).enumerate() {
+                let year = 1996 + i as i32;
+                if jan(year) < from || jan(year + 5) > to {
+                    continue;
+                }
+                let a = jan(year) * 24 + zone;
+                let b = jan(year + 5) * 24 + zone;
+                let nd = w.iter().map(|x| x.0).sum::<usize>();
+                let nh = w.iter().map(|x| x.1).sum::<usize>();
+                lines.push(format!(
+                    "{id},{},{},{a},{b},{nd},{nh},{},{},{year}",
+                    &id[..3],
+                    &r[2],
+                    &r[5],
+                    &r[6]
+                ));
+            }
+            Ok(lines.join("\n"))
+        })
+        .collect::<Result<_>>()?;
+    println!("station,cohort,offset_hours,lo,hi,complete_days,accepted,y,x,first_year");
+    for line in lines {
+        if !line.is_empty() {
+            println!("{line}");
+        }
+    }
+    Ok(())
 }
