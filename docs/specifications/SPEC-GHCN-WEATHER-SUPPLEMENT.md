@@ -9,6 +9,8 @@ Use `identity.schema_id = 'ghcn-weather-supplement-v1'`. It contains temperature
 - `daily` uses (`station`, `local_date`). Only dates with `hours_in_span = 24` have extrema of air temperature and RH, daily mean dew point and wind speed, and total solar energy in MJ/m². Each daily mask combines the flags from its component hours with bitwise OR. The first and last partial dates are retained.
 - `element_support` holds original GHCNh measurement counts and clipped sensor bounds, including precipitation as a record constraint. `links` describes the temperature and dew-point donors. `sources` and `identity` record the input digests. The file is self-contained.
 
+- The four-station revision adds `sensor_review` to record manual exclusions for the four stations and Temple. Match by station and UTC hour start in the half-open interval from `begin_utc` through the hour before `end_exclusive_utc`. The `bits` column uses the temperature, RH and dew point assignments below. The same exclusions apply to raw donor observations. The hourly review mask also captures automatic checks.
+
 ## Interpreting the masks
 
 Test each weather bit independently. For example, `(fill_mask & 2) <> 0` selects RH estimates inside the RH record. `(outside_mask & 2) <> 0` selects RH estimates outside that sensor's record but inside the station window. For an hourly value these categories are disjoint. A date may contain both. `review_mask` is a subset of their union and can include several variables for one hour. A review means that a report was replaced in the assembled series. The original report remains in its `obs_*` column.
