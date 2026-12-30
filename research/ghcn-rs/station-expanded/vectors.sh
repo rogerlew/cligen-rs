@@ -14,6 +14,7 @@ SELECT if(sum(measured) FILTER(element='temperature')=211743741 AND sum(measured
  AND sum(measured) FILTER(element='wind_direction')=148480074,'pass',error('mask')) FROM 'spans.parquet';
 SQL
 } |duckdb -bail -list :memory:
+cp inventory.csv ../artifacts/inventory.csv
 mkdir -p audit vectors
 tail -n +2 sites.csv|cut -d, -f1|split -l 42 - audit/list-
 for list in audit/list-??;do

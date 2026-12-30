@@ -25,13 +25,13 @@ WITH radiation AS (
  +if(dew_point_temperature IS NOT NULL,thermo_flags&4,0)
  +if(obs_solar_j_m2 IS NOT NULL AND solar_method<>'observed',32,0))::UTINYINT AS review_mask,
  ((thermo_flags&7)+if(matched,0,16)+if(solar_method='observed',0,32))::UTINYINT AS estimated,
- (if(hr BETWEEN rh_start AND rh_end,0,2)+if(hr BETWEEN dew_start AND dew_end,0,4)
+ (if(utc_start BETWEEN rh_start AND rh_end,0,2)+if(utc_start BETWEEN dew_start AND dew_end,0,4)
  +if(hr BETWEEN first_vector_hr AND last_vector_hr,0,16)+if(solar_method IN ('F4','F0'),32,0))::UTINYINT AS outside_mask
  FROM streams JOIN stations USING(station)
- JOIN (SELECT station,min(hr) FILTER(relative_humidity IS NOT NULL) AS rh_start,
- max(hr) FILTER(relative_humidity IS NOT NULL) AS rh_end,min(hr) FILTER(dew_point_temperature IS NOT NULL) AS dew_start,
- max(hr) FILTER(dew_point_temperature IS NOT NULL) AS dew_end
- FROM read_parquet(list_transform(getvariable('files'), lambda s: 'obs/'||s||'.parquet')) GROUP BY station) USING(station))
+ JOIN (SELECT station,max(first_utc) FILTER(element='relative_humidity') AS rh_start,
+ max(last_utc) FILTER(element='relative_humidity') AS rh_end,max(first_utc) FILTER(element='dew_point_temperature') AS dew_start,
+ max(last_utc) FILTER(element='dew_point_temperature') AS dew_end
+ FROM element_support GROUP BY station) USING(station))
 SELECT * EXCLUDE(estimated),estimated & ~outside_mask AS fill_mask FROM assembled ORDER BY station,utc_start;
 SELECT IF(count(*)=(SELECT sum(span_hours) FROM stations WHERE station IN getvariable('files'))
  AND countif(temp_c IS NULL OR dew_c IS NULL OR rh_pct IS NULL OR solar_j_m2 IS NULL OR wind_ms IS NULL
@@ -50,6 +50,8 @@ SELECT IF(count(*)=len(getvariable('files')) AND bool_and(n=span_hours AND a=lo 
  date_diff('hour',timestamp '1980-01-01',max(utc_start))+1 z FROM batch GROUP BY station) b JOIN stations USING(station);
 CREATE TABLE IF NOT EXISTS hourly AS FROM batch LIMIT 0;
 INSERT INTO hourly FROM batch;
+-- Sum ordered hourly rows on one thread so daily aggregates replay exactly.
+SET threads=1;
 CREATE OR REPLACE TEMP TABLE days AS SELECT station,local_date,count(*)::UTINYINT AS hours_in_span,
  if(count(*)=24,min(temp_c),NULL) AS tmin_c,if(count(*)=24,max(temp_c),NULL) AS tmax_c,
  if(count(*)=24,avg(dew_c),NULL) AS dew_c,if(count(*)=24,min(rh_pct),NULL) AS rhmin_pct,

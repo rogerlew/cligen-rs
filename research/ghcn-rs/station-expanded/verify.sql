@@ -24,6 +24,9 @@ SELECT IF(count(*)=1077 AND sum(hours)=213529709 AND sum(invalid+breaks)=0
  AND last_utc+offset_hours*INTERVAL '1 hour'=last_local AND pairs=vector_hours AND solar_readings=solar_hours
  AND pairs+vector_fills+vector_supplement=hours AND solar_readings+solar_fills+solar_supplement=hours),
  'ok',error('stored hours')) FROM audit JOIN stations USING(station);
+SELECT IF(count(*)=1077 AND bool_and(rh_supplement=hours-r.span_hours AND dew_supplement=hours-d.span_hours),
+ 'ok',error('humidity support')) FROM audit JOIN element_support r USING(station) JOIN element_support d USING(station)
+ WHERE r.element='relative_humidity' AND d.element='dew_point_temperature';
 CREATE TEMP TABLE calendar AS SELECT station,count(*) AS dates,countif(hours_in_span=24) AS complete_dates,
  countif(month(local_date)=2 AND day(local_date)=29) AS leap_dates,min(local_date) AS a,max(local_date) AS b,
  sum(hours_in_span) AS slots,countif(hours_in_span NOT BETWEEN 1 AND 24 OR
@@ -31,7 +34,7 @@ CREATE TEMP TABLE calendar AS SELECT station,count(*) AS dates,countif(hours_in_
  OR solar_mj_m2 IS NULL OR wind_ms IS NULL OR tmin_c>tmax_c OR rhmin_pct>rhmax_pct))
  OR (hours_in_span<24 AND coalesce(tmin_c,tmax_c,rhmin_pct,rhmax_pct,dew_c,solar_mj_m2,wind_ms) IS NOT NULL)) AS bad
  FROM daily GROUP BY station;
-SELECT IF(count(*)=1077 AND sum(slots)=213529709 AND sum(bad)=0 AND bool_and(slots=span_hours
+SELECT IF(count(*)=1077 AND sum(slots)=213529709 AND sum(dates)=8898006 AND sum(complete_dates)=8895961 AND sum(leap_dates)=6178 AND sum(bad)=0 AND bool_and(slots=span_hours
  AND a=first_local::DATE AND b=last_local::DATE AND dates=b-a+1),'ok',error('stored dates')) FROM calendar JOIN stations USING(station);
 COPY (SELECT station,cohort,state,first_local,last_local,air_model,wind_model,solar_model,
  dates,complete_dates,leap_dates,audit.* EXCLUDE(station,invalid,breaks)

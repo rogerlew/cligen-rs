@@ -1,6 +1,12 @@
 -- Standalone weather supplement for research. No masked targets or model fitting.
 ATTACH 'roster.duckdb' AS base (READ_ONLY);
-CREATE TABLE element_support AS FROM 'spans.parquet' ORDER BY station,element;
+CREATE TABLE element_support AS SELECT * REPLACE (
+ if(span_hours=0,NULL,first_utc) AS first_utc, if(span_hours=0,NULL,last_utc) AS last_utc)
+ FROM 'spans.parquet' ORDER BY station,element;
+SELECT IF(count(*)=6462 AND count(DISTINCT (station,element))=6462 AND bool_and(
+ CASE WHEN span_hours=0 THEN first_utc IS NULL AND last_utc IS NULL
+ ELSE first_utc IS NOT NULL AND last_utc IS NOT NULL AND date_diff('hour',first_utc,last_utc)+1=span_hours END
+ AND measured+gaps=span_hours),'ok',error('sensor support')) FROM element_support;
 CREATE TABLE stations AS
  WITH vectors AS (SELECT station,count(*) AS n,min(hr) AS a,max(hr) AS b FROM 'vectors/*/*.parquet' GROUP BY station),
  sun AS (SELECT left(parse_filename(filename),11) AS station,countif(method='observed') AS n,
