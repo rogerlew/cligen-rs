@@ -1,5 +1,7 @@
 # E1 · Station profiles and monthly evidence
 
+The [US 2027 consistency update](../20261230-station-explorer-consistency/package.md) supersedes the original interaction and screenshot descriptions below.
+
 EXECUTED-COMPLETE · feat/ghcn from b7c9ece5 · 2026-12-30
 
 Implement [E1](../../specifications/SPEC-STATION-EXPLORER.md#work-packages) in parallel with Q2 under the [shared plan](../../exec-plans/20261230-station-explorer.md). Preserve E0's linked map and directory and the original US 2027 site. Build a local, versioned profile for each station. Include climate charts, a keyboard-selectable monthly matrix, observed baseline support and its limitations, method provenance, sector frequencies and method-specific Q2 cohort evidence. Defer day and hour drill-down, station comparison and formal quality grades.

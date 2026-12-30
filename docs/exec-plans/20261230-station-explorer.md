@@ -12,6 +12,7 @@ A user can find GHCN and SNOTEL records on one map, inspect the observations beh
 - [x] 2026-12-30 02:11 UTC — [E0](../work-packages/20261230-station-explorer-e0/package.md) links the searchable 854-station directory to the offline map.
 - [x] 2026-12-30 02:29 UTC — [E1](../work-packages/20261230-station-explorer-e1/package.md) connects all 854 station profiles to climate plots, monthly evidence and Q2.
 - [x] 2026-12-30 02:28 UTC — [Q2](../work-packages/20261230-station-explorer-q2/package.md) links applicable routes to 24 independent cohort results.
+- [x] 2026-12-30 02:43 UTC — Restored the [US 2027 station and directory conventions](../work-packages/20261230-station-explorer-consistency/package.md) and verified the complete-year summaries.
 - [ ] Q3 — Record the grading decision after independent review.
 - [ ] E2 — Inspect station records down to individual hours.
 - [ ] E3 — Compare stations using explicitly aligned data.
@@ -25,7 +26,7 @@ Current-day precipitation masks missed preceding-day fills in 159 GHCN transitio
 
 ## Decision Log
 
-Use the US 2027 navigation and cell interaction patterns in a separate static build. Keep network identity visible through shape and color. Preserve the original DuckDB files. Expose support counts first. Decide grading separately with independently reviewed evidence. Use the station's available local record within 1996–2025.
+Reuse US 2027 renderers, styles and interaction patterns for every station explorer view. Keep its six-link directory and one-click navigation. Follow the seasonal summary with the monthly matrix and selected line chart. Keep network identity visible through shape and color. Preserve the original DuckDB files. Expose support counts first. Decide grading separately with independently reviewed evidence. Use the station's available local record within 1996–2025.
 
 ## Outcomes & Retrospective
 
@@ -76,4 +77,4 @@ Keep small receipts, fixture identifiers, review findings and release manifests 
 
 [Station explorer contract](../specifications/SPEC-STATION-EXPLORER.md) · [GHCN climate schema](../specifications/SPEC-STATION-CLIMATE.md) · [SNOTEL climate schema](../specifications/SPEC-SNOTEL.md#porter-canyon-reconciliation). The build uses Rust and DuckDB. The site runs from static HTTP assets.
 
-Revision 2026-12-30 — Established the design and parallel work sequence. Added the verified Q0 read model, then completed Q1 and E0 in parallel. Completed E1 and Q2 in parallel and verified both builds against the frozen archives. E2 and Q3 are ready to start.
+Revision 2026-12-30 — Established the design and parallel work sequence. Added the verified Q0 read model, then completed Q1 and E0 in parallel. Completed E1 and Q2 in parallel and verified both builds against the frozen archives. Restored US 2027 navigation and the seasonal station summary after user review. E2 and Q3 are ready to start.

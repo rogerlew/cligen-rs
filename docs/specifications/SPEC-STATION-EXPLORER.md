@@ -26,7 +26,7 @@ Use `(network, station)` throughout. Preserve the exact NOAA ID or AWDB triplet,
 
 ### Stations
 
-Use the [US 2027 interface](../../tools/pages/static/app.js) and [stylesheet](../../tools/pages/static/atlas.css) as the default for each explorer page. Reuse shared controls and their behavior. The directory shows six station links per page. Filters reset to page one. Enter opens the only matching station. A row or unambiguous marker opens the station directly. The overlap picker offers the same direct links. All stations returns to the station on the map. Preserve the filtered list page and browser history.
+The [US 2027 station and directory conventions](../work-packages/20261230-station-explorer-consistency/package.md) apply throughout this site. Use the [US 2027 interface](../../tools/pages/static/app.js) and [stylesheet](../../tools/pages/static/atlas.css) as the default for each explorer page. Reuse shared controls and their behavior. The directory shows six station links per page. Filters reset to page one. Enter opens the only matching station. A row or unambiguous marker opens the station directly. The overlap picker offers the same direct links. All stations returns to the station on the map. Preserve the filtered list page and browser history.
 
 Start with both networks enabled, a subdued relief map, state outlines, an explicit shape and color legend, and a linked searchable list. Search name, ID, coordinates or state. Filter network, elevation, record length and variable coverage. A near-overlap picker must expose every station. List users must be able to navigate without the map. Restore filters, map extent and list position on return.
 
@@ -40,10 +40,10 @@ Use complete local calendar years for the seasonal summary. Report the mean of m
 
 The header shows network, ID, name, location, elevation, local dates, whole years and archive version. A persistent period label distinguishes climatology from a selected historical year.
 
-| Tab | User action and evidence |
+| Section | User action and evidence |
 |---|---|
 | Climate | Inspect monthly precipitation, wet-day frequency, amounts and transitions, maximum and minimum temperature and RH, dew point, solar energy, wind speed and sectors, and peak rates. Show variability, units and sample sizes alongside the values. |
-| Quality | Select a parameter and month in a twelve-column matrix. Open the value, denominator, support, warnings, method and applicable validation evidence. Copy a stable cell link. |
+| Monthly evidence | Select a parameter and month in a twelve-column matrix. Open the value, denominator, support, warnings, method and applicable validation evidence. Copy a stable cell link. |
 | Record | Follow variable rows from years through months and days to an hourly plot. Distinguish direct input, agency estimates, internal fills, supplemental estimates and time beyond the station record. Overlay review marks separately. |
 | Nearby | Compare distance, elevation difference, common observation period and climate across networks. Add a station to the comparison without losing the current selection. |
 | Provenance | Inspect archive versions, source grades where present, model routes, peak correction and station decisions. Link Porter Canyon to its two daily series and reconciliation actions. |
@@ -90,7 +90,7 @@ Build static assets offline with Rust and DuckDB. Serve through ordinary static 
 |---|---|
 | `manifest.json` | Release and format IDs, source schema IDs and fingerprints, build revision, policy versions, inventory, relative asset paths, sizes and checksums. |
 | `catalog.json` | Network-qualified keys, coordinates, elevation in m, state, searchable labels, actual span, whole years, climate class and map summaries. |
-| `profiles/<sha256>.js` | E1 loads one JSON payload in a script wrapper so local files work offline. It contains monthly values, observed baselines, evidence, wind sectors and applicable validation results. The catalog pins the payload checksum. |
+| `profiles/<sha256>.js` | E1 loads one JSON payload in a script wrapper so local files work offline. It contains the complete-year summary, monthly values, observed baselines, evidence, wind sectors and applicable validation results. The catalog pins the payload checksum. |
 | Station detail partitions | Daily inputs for common-period comparisons and on-demand hourly data partitioned by station and year. Offer compressed Parquet downloads with units, masks and a provenance manifest. |
 
 Use a versioned link such as `?release=v1&network=SNOTEL&station=2170%3ANV%3ASNTL&field=mx30_mm_h&month=7`. Encode the station as one URL component. Keep source IDs unchanged in data. A missing release, unknown key, checksum mismatch or incompatible schema must produce an explicit error. Never silently load another station or version. Keep generated assets and source databases out of Git. Track code, specifications and small verification receipts.

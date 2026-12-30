@@ -1,5 +1,7 @@
 # E0 · Linked map and directory
 
+The [US 2027 consistency update](../20261230-station-explorer-consistency/package.md) supersedes the original interaction and screenshot descriptions below.
+
 EXECUTED-COMPLETE · feat/ghcn · badea95f · 2026-12-30
 
 Implement [E0](../../specifications/SPEC-STATION-EXPLORER.md#work-packages) under the [shared plan](../../exec-plans/20261230-station-explorer.md). Preserve the US 2027 explorer unchanged. Build a separate static site from the verified [Q0 bundle](../20261230-station-explorer-q0/package.md), with 652 purple SNOTEL triangles and 202 green GHCN circles. Preserve the network and exact station ID. Provide coordinate and text search, state, whole-year, elevation, network and variable filters, an overlap picker, keyboard list, versioned selection links, restored state and credited local geography. Profiles and monthly support belong to later packages.
