@@ -3,7 +3,7 @@ SET memory_limit='5GB';
 CREATE TEMP TABLE ex AS SELECT station,hr,mm,date '1980-01-01'+((hr+offset_hours)//24)::INT dt,
  'weather/grid/'||y||'_'||x||'.parquet' AS file FROM 'extreme.parquet' JOIN 'sites.csv' USING(station);
 SET VARIABLE files=(SELECT list(DISTINCT file) FROM ex);
-CREATE TEMP TABLE grid AS SELECT station,ex.hr,min(mm) mm,max(g.precipitation) AS era_peak,sum(g.precipitation) AS era_sum
+CREATE TEMP TABLE grid AS SELECT station,ex.hr,min(mm) mm,max(g.precipitation) AS era_peak,round(sum(g.precipitation),5) AS era_sum
  FROM ex JOIN read_parquet(getvariable('files'),filename=true) g ON ex.file=g.filename AND g.hr BETWEEN ex.hr-6 AND ex.hr+6
  GROUP BY 1,2;
 CREATE TEMP TABLE nearby AS SELECT e.station,hr,count(v) n,max(v) highest FROM

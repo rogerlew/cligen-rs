@@ -200,7 +200,7 @@ fn main() -> Result<()> {
             .or_default()
             .push((r[1].parse()?, r[2].parse()?));
     }
-    ensure!(excluded.values().map(Vec::len).sum::<usize>() == 710);
+    ensure!(excluded.values().map(Vec::len).sum::<usize>() == 1531);
     let mut pool = Pool::load()?;
     ensure!(pool.panels.len() == 202);
     for (id, (a, x)) in &mut pool.panels {

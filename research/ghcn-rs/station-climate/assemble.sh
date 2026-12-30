@@ -10,7 +10,7 @@ if [[ ! -e $db ]];then
  { echo station,hr,clock_level,tenths,missing,route,weight,before_mm,after_mm;cat receipts/*.csv; } > windows.csv
  {
  echo filename,digest
- { shasum -a256 sites.csv edges.csv factors.parquet daily.parquet alignment.parquet control.parquet reported.parquet donors.parquet excluded.csv fits.csv windows.csv cache/*.{json,parquet} rain/*.parquet i7/{donors.sha256,factors.csv,months.csv,mask.csv} code/src/{*.rs,bin/*.rs} code/Cargo.{toml,lock}
+ { shasum -a256 sites.csv edges.csv weather.duckdb factors.parquet daily.parquet alignment.parquet control.parquet reported.parquet donors.parquet excluded.csv ../artifacts/clusters.csv ../artifacts/extremes.csv fits.csv windows.csv cache/*.{json,parquet} rain/*.parquet i7/{donors.sha256,factors.csv,months.csv,mask.csv} code/src/{*.rs,bin/*.rs} code/Cargo.{toml,lock}
  (cd "$src/..";shasum -a256 station-climate/*.{sh,sql,rs} station-national/publish.sql snotel/climate/i7/support.sql)
  } |awk '{print $2","$1}'
  } > inputs.csv

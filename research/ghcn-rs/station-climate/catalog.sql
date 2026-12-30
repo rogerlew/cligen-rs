@@ -12,7 +12,7 @@ CREATE TABLE rain_windows AS
  SELECT station, timestamp '1980-01-01'+hr*interval 1 hour AS utc_start,clock_level::UTINYINT AS clock_level,
  tenths/10. AS reported_mm,missing::UTINYINT AS missing_hours,route::TINYINT AS route,weight,before_mm,after_mm
  FROM 'windows.csv' ORDER BY station,hr;
-SELECT IF(count(*)=1308504 AND countif(route>0)=1192871 AND countif(route<0)=115633 AND countif(clock_level>0)=0
+SELECT IF(count(*)=1308510 AND countif(route>0)=1192880 AND countif(route<0)=115630 AND countif(clock_level>0)=0
  AND bool_and(abs(after_mm-(before_mm*(1-weight)+weight*reported_mm))<1e-7),'ok',error('controls')) FROM rain_windows;
 CREATE TABLE i7_factors AS FROM 'i7/factors.csv' ORDER BY station;
 CREATE TABLE i7_monthly AS FROM 'i7/months.csv' ORDER BY station,month;
@@ -35,3 +35,4 @@ CREATE TABLE identity AS SELECT 'station-climate-v3' AS schema_id,'US expanded j
  DATE '1996-01-01' AS window_start, DATE '2025-12-31' AS window_end, 'fixed offset, interval start' AS hour_basis,
  version() AS duckdb_version,sha256(string_agg(source||':'||sha256,chr(10) ORDER BY source)) AS inputs_sha256 FROM sources;
 CHECKPOINT;
+CREATE TABLE rain_episodes AS FROM '../artifacts/clusters.csv' ORDER BY station,dt;

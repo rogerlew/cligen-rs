@@ -12,6 +12,28 @@ CREATE TEMP TABLE tail AS SELECT e.*,h.temp_c,CASE
  ELSE 'retained' END AS reason
  FROM 'spike.csv' e JOIN w.hourly h ON h.station=e.station AND h.utc_start=timestamp '1980-01-01'+hr*interval 1 hour;
 SELECT IF(count(*)=964 AND count(DISTINCT(station,hr))=964,'pass',error('extreme inventory')) FROM tail;
+-- Inspect residual clusters after the single-report exclusions. Use surrounding
+-- 36-hour sums from both forcing sources, not a disagreement with one gauge.
+CREATE TEMP TABLE clusters AS
+ WITH residual AS (
+ SELECT e.*,round(raw_mm-coalesce(rejected,0),1) AS remaining_mm
+ FROM 'episodes.parquet' e LEFT JOIN (SELECT station,dt,sum(mm) rejected FROM tail
+ WHERE reason<>'retained' GROUP BY 1,2) USING(station,dt))
+ SELECT * FROM residual
+ WHERE (remaining_mm>=100 AND era<remaining_mm*.2 AND coalesce(nearby,0)<remaining_mm*.25
+ AND ((tm<=10 AND coalesce(dmax,0)<remaining_mm*.5) OR (tm<=0 AND era<1 AND d IS NULL)
+ OR (station='USW00013889' AND dt BETWEEN date '2005-06-19' AND date '2005-06-21' AND d=0)
+ OR (station='USW00012882' AND dt=date '2014-07-23' AND dmax<=32)))
+ OR (station='USW00024237' AND dt=date '2010-04-08');
+COPY (FROM clusters ORDER BY station,dt) TO '../artifacts/clusters.csv' (HEADER);
+CREATE TEMP TABLE extra AS SELECT station,hr,precipitation AS mm,dt FROM 'weather/obs/*.parquet' o
+ JOIN clusters c USING(station) WHERE hr>=a AND hr<a+24 AND precipitation>0
+ UNION ALL SELECT station,hr,precipitation,date '2018-11-26' FROM 'weather/obs/USW00024106.parquet' JOIN sites USING(station)
+ WHERE date '1980-01-01'+((hr+offset_hours)//24)::int=date '2018-11-26' AND precipitation=20.3;
+UPDATE tail SET reason='episode' FROM extra x WHERE tail.station=x.station AND tail.hr=x.hr AND reason='retained';
+INSERT INTO tail BY NAME SELECT x.*,h.temp_c,'episode' AS reason FROM extra x
+ JOIN w.hourly h ON h.station=x.station AND h.utc_start=timestamp '1980-01-01'+x.hr*interval 1 hour
+ ANTI JOIN tail t ON t.station=x.station AND t.hr=x.hr;
 COPY (FROM tail ORDER BY station,hr) TO '../artifacts/extremes.csv' (HEADER);
 COPY (SELECT station,hr,mm FROM tail WHERE reason<>'retained' ORDER BY station,hr) TO 'excluded.csv' (HEADER);
 SELECT reason,count(*),count(DISTINCT station),max(mm) FROM tail GROUP BY 1;
