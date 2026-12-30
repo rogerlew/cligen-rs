@@ -398,3 +398,97 @@ fn national_kit_must_match_network_before_any_execution() {
     c.run("build --ghcn-kit tools --snotel-kit snow", 3);
     assert!(!c.file("store").exists());
 }
+
+#[test]
+fn cleanup_binds_store_input_and_identity_before_deletion() {
+    let c = Case::new();
+    c.run("build", 0);
+    let preview = c.run("clean --intermediates", 0);
+    let plan = &preview["cleanup"];
+    let apply = format!(
+        "clean --intermediates --apply {}",
+        plan["plan_id"].as_str().unwrap()
+    );
+    let files = plan["files"].as_array().unwrap();
+    assert_eq!(files.len(), 10);
+    let paths = files
+        .iter()
+        .map(|e| c.file("store").join(e["path"].as_str().unwrap()))
+        .collect::<Vec<_>>();
+    let first = &paths[0];
+    let last = paths.last().unwrap();
+    let flag = last.with_file_name("retired.json");
+    fs::write(&flag, "{}").unwrap();
+    c.run(&apply, 6);
+    assert!(paths.iter().all(|p| p.is_file()));
+    fs::remove_file(&flag).unwrap();
+    let lock = fs::File::open(c.file("store/writer.lock")).unwrap();
+    lock.try_lock_exclusive().unwrap();
+    c.run(&apply, 4);
+    c.run("clean --intermediates", 4);
+    drop(lock);
+    let foreign = Case::new();
+    foreign.run("build", 0);
+    foreign.run(&apply, 6);
+    let spare = c.file("spare");
+    fs::hard_link(last, &spare).unwrap();
+    c.run(&apply, 6);
+    fs::remove_file(&spare).unwrap();
+    fs::rename(last, &spare).unwrap();
+    std::os::unix::fs::symlink(&spare, last).unwrap();
+    c.run(&apply, 6);
+    fs::remove_file(last).unwrap();
+    fs::copy(&spare, last).unwrap();
+    c.run(&apply, 6);
+    assert!(first.is_file());
+    let p = c.run("clean --intermediates", 0);
+    let id = p["cleanup"]["plan_id"].as_str().unwrap();
+    let cmd = format!("clean --intermediates --apply {id}");
+    let unknown = first.with_file_name("notes");
+    fs::write(&unknown, "keep").unwrap();
+    let r = c.run(&cmd, 0);
+    assert_eq!(r["cleanup"]["removed_bytes"], plan["bytes"]);
+    assert_eq!(r["cleanup"]["removed_files"], 10);
+    assert!(
+        paths
+            .iter()
+            .all(|p| !p.exists() && p.with_file_name("receipt.json").is_file())
+    );
+    assert!(unknown.is_file());
+    c.run(&cmd, 6);
+    c.rebuild(&[]);
+    c.run("verify --full --baseline baseline.json", 0);
+    assert_eq!(c.run("clean --intermediates", 0)["cleanup"]["bytes"], 0);
+    c.mutate("ghcn/A/rh", 1, json!(55));
+    let r = c.run("build", 0);
+    // The complete GHCN assembly now needs all five pruned inputs and
+    // three fills. The intact SNOTEL terminal still needs no execution.
+    assert_eq!(r["counts"]["rebuilt"], 9);
+    assert_eq!(r["releases"]["snotel"]["action"], "reuse");
+}
+
+#[test]
+fn shared_grid_survives_one_network_cleanup() {
+    let c = Case::new();
+    c.run("build", 0);
+    let map = c.current();
+    let pointer = c.file("store/current.json");
+    let key = map["snotel"]["lineage"]["normalize/shared/grid/rain"]
+        .as_str()
+        .unwrap();
+    let shared = c.file(&format!("store/objects/{key}/part.parquet"));
+    let mut bad = map.clone();
+    bad["snotel"]["lineage"]
+        .as_object_mut()
+        .unwrap()
+        .remove("normalize/shared/grid/rain");
+    save(&pointer, &bad);
+    let cmd = "clean --network ghcn --intermediates";
+    c.run(cmd, 6);
+    save(&pointer, &map);
+    let plan = c.run(cmd, 0);
+    let id = plan["cleanup"]["plan_id"].as_str().unwrap();
+    c.run(&format!("{cmd} --apply {id}"), 0);
+    assert!(shared.is_file());
+    c.run("verify --full --baseline baseline.json", 0);
+}

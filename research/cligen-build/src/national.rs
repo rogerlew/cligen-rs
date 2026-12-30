@@ -519,7 +519,9 @@ fn snapshot(args: &Args, kit: &Path) -> Result<String> {
 fn approved_prior(material: &Value, accepted: &Value, objects: &Path) -> Result<Option<Value>> {
     let key = accepted["key"].as_str().context("missing B3 key")?;
     let mut prior = material.clone();
-    prior["driver"] = if material["adapter"] == SNOW.adapter {
+    prior["driver"] = if accepted["driver"].is_string() {
+        accepted["driver"].clone()
+    } else if material["adapter"] == SNOW.adapter {
         json!("7f54b117d2304e3f1d5e0fff18d90da9e89bb43bb7bfc4aaf2dd73188e799684")
     } else {
         json!("40e095c529f3ab6db3248de10b9ce38743fae20d0981ebee1d9ce7fcb335f612")
@@ -560,8 +562,8 @@ pub(super) fn execute(
     };
     let kit = kit.context("missing kit")?;
     ensure!(
-        args.command != Action::Clean,
-        "national cleanup unavailable"
+        args.command != Action::Clean || (args.ghcn_kit.is_some() && args.snotel_kit.is_some()),
+        "national cleanup requires both kits"
     );
     ensure!(
         !args.full,
@@ -588,7 +590,7 @@ pub(super) fn execute(
         !root.starts_with(&kit) && !kit.starts_with(root),
         "keep the kit outside the store"
     );
-    let build = args.command == Action::Build;
+    let build = args.command == Action::Build && args.restore.is_none();
     *code = 3;
     let tools = inventory(&kit)?;
     let program = if network.name == "ghcn" {
@@ -633,11 +635,20 @@ pub(super) fn execute(
     let driver = sha(include_bytes!("national.rs"));
     // Reuse recorded B3/B4 objects across scheduler refactors only
     // when both their complete key and payload match the accepted run.
-    let published: Value = serde_json::from_str(if name == "ghcn" {
+    let mut published: Value = serde_json::from_str(if name == "ghcn" {
         include_str!("../../../docs/work-packages/20261230-cligen-build-b3/artifacts/build.json")
     } else {
         include_str!("../../../docs/work-packages/20261230-cligen-build-b4/artifacts/build.json")
     })?;
+    // A B5 store is eligible only for its recorded keys, parents, kit
+    // and payload hashes. Fresh or changed stages use this driver.
+    let b5: Value = serde_json::from_str(include_str!("../paired/b5.json"))?;
+    if tools == b5["networks"][name]["kit"] {
+        published = b5["networks"][name].clone();
+        for entry in published["stages"].as_array_mut().unwrap() {
+            entry["driver"] = b5["driver"].clone();
+        }
+    }
     let budget = if paired {
         crate::pair::budget(name)
     } else {
@@ -673,15 +684,34 @@ pub(super) fn execute(
         *code = 6;
         let resolved = parents.values().all(|v| v["payload"].is_string());
         let hit = resolved && (dest.try_exists()? || dest.is_symlink());
+        let retired = hit
+            && paired
+            && stage.name != "archive"
+            && (crate::cleanup::retired(&dest, "data")?
+                || (args.restore.as_deref() == Some(stage.name)
+                    && !dest.join("data").try_exists()?));
         let receipt = if hit {
-            let r = check(&dest, &material, &key)?;
+            let r = if retired {
+                let r: Value = store::read_json(&dest.join("receipt.json"))?;
+                ensure!(
+                    r["material"] == material
+                        && r["key"] == key
+                        && r["payload"]["sha256"].is_string(),
+                    "retired receipt mismatch"
+                );
+                r
+            } else {
+                check(&dest, &material, &key)?
+            };
             if old {
                 ensure!(
                     r["payload"] == accepted["output"],
                     "historical payload changed"
                 );
             }
-            cached += r["payload"]["bytes"].as_u64().unwrap();
+            if !retired {
+                cached += r["payload"]["bytes"].as_u64().context("payload length")?;
+            }
             r
         } else {
             missing = true;
@@ -713,7 +743,9 @@ pub(super) fn execute(
                 Value::Null
             }
         };
-        let state = if hit {
+        let state = if retired {
+            "retired"
+        } else if hit {
             "reuse"
         } else if build {
             "built"
@@ -867,5 +899,79 @@ fn portable_intake() -> Result<()> {
         store::hash_file(&dest.join("data/weather/factors.parquet"))?
     );
     fs::remove_dir_all(root)?;
+    Ok(())
+}
+
+// Recompute only missing predecessors of a requested intermediate. Cached
+// descendants, terminal objects, receipts and the publication stay immutable.
+pub(super) fn restore(args: &Args, name: &str, target: &str, out: &mut Value) -> Result<()> {
+    let (network, kit) = if name == "ghcn" {
+        (&WEATHER, args.ghcn_kit.as_ref())
+    } else {
+        (&SNOW, args.snotel_kit.as_ref())
+    };
+    ensure!(
+        target != "archive" && network.stages.iter().any(|s| s.name == target),
+        "select an intermediate stage"
+    );
+    let root = &args.store;
+    let kit = kit.context("missing kit")?.canonicalize()?;
+    let mut job = Job {
+        network,
+        workers: args.rayon_workers.unwrap_or(network.workers),
+        kit: &kit,
+        root,
+        input: args.snapshot.parent().unwrap(),
+        objects: BTreeMap::new(),
+    };
+    let rows = out["stages"].as_array().unwrap();
+    let mut needed = std::collections::BTreeSet::from([target]);
+    for (s, r) in network.stages.iter().zip(rows).rev() {
+        if needed.contains(s.name) && r["state"] == "retired" {
+            needed.extend(s.requires.iter().copied());
+        }
+    }
+    let mut restored = vec![];
+    for (s, r) in network.stages.iter().zip(rows) {
+        let key = r["key"].as_str().context("stage key")?;
+        let dest = root.join("objects").join(key);
+        if needed.contains(s.name) && r["state"] == "retired" {
+            let receipt: Value = store::read_json(&dest.join("receipt.json"))?;
+            let bytes = receipt["payload"]["bytes"]
+                .as_u64()
+                .context("missing size")?;
+            ensure!(
+                available(root)?
+                    >= args
+                        .reserve_bytes
+                        .max(10 * GIB)
+                        .saturating_add(bytes)
+                        .saturating_add(5 * GIB),
+                "insufficient restoration space"
+            );
+            let run = store::Run::new(root)?;
+            let scratch = run.dir().join("recovered");
+            let fresh = job.execute(s, &scratch, key, &receipt["material"])?;
+            ensure!(
+                fresh == receipt,
+                "{} produced different physical bytes. Retaining both receipts without attaching a different object",
+                s.name
+            );
+            ensure!(
+                !dest.join("data").try_exists()? && !dest.join("data").is_symlink(),
+                "restore destination occupied"
+            );
+            fs::rename(scratch.join("data"), dest.join("data"))?;
+            store::sync_dir(&dest)?;
+            check(&dest, &receipt["material"], key)?;
+            if dest.join("retired.json").try_exists()? {
+                fs::remove_file(dest.join("retired.json"))?;
+                store::sync_dir(&dest)?;
+            }
+            restored.push(json!({"stage":s.name,"key":key,"output":fresh["payload"]}));
+        }
+        job.objects.insert(s.name, dest);
+    }
+    out["restored"] = json!(restored);
     Ok(())
 }

@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-cligen-build-b6](20261230-cligen-build-b6/package.md) | EXECUTED-COMPLETE — Fixture changes and interrupted builds matched fresh runs. A disposable national store retired 22 intermediates, reused both releases and restored GHCN intake exactly. |
 | [20261230-cligen-build-b5](20261230-cligen-build-b5/package.md) | EXECUTED-COMPLETE — Both independent builds and the private pair matched all 1,729 hourly signatures. Repeat reused all 24 stages. Strict B0 distribution gate remains closed. |
 | [20261230-cligen-build-b4](20261230-cligen-build-b4/package.md) | EXECUTED-COMPLETE — Offline SNOTEL v3 candidate matched all 652 hourly signatures and Porter actions. Six summaries matched the serial replay. Strict historical differences remain. |
 | [20261230-cligen-build-b3](20261230-cligen-build-b3/package.md) | EXECUTED-COMPLETE — Offline GHCN v4 candidate matched all 1,077 station signatures and reused all 15 stages. Reconstructed lineage verified separately. |

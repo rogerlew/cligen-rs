@@ -1,6 +1,6 @@
 # Reproducible climate database builds
 
-**B1–B5 implemented through private paired publication • B6 pending** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
+**B1–B6 implemented for frozen national inputs and controlled mutation fixtures** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
 
 A clean checkout, a locked toolchain and a documented input snapshot must
 suffice to rebuild either station database offline. The second build must
@@ -222,8 +222,8 @@ throughput and peak memory and temporary bytes separately from acquisition.
 A cleanup plan lists only explicitly owned, regenerable intermediates.
 Verify retained inputs and release receipts, account for all networks
 sharing a cache, and reject symlinks, escaped paths, identity changes and
-active references. Leave unknown files alone. B6 enables application only
-after B5 proves clean recovery. The command has no authority over existing
+active references. Leave unknown files alone. Apply only
+after B5 has verified clean recovery. The command has no authority over existing
 research directories. Retirement of prior archives requires a separate
 decision.
 
@@ -285,8 +285,8 @@ Assembly writes a standalone DuckDB with one `hourly` table per network.
 Fixture verification uses a separate JSON baseline of sorted row digests
 and the full source snapshot ID. Release IDs use the network projection
 of that snapshot so changes to unrelated inputs preserve the other
-publication. A run records the global ID. B1 accepts no cleanup
-application. B2–B5 introduce actual intake and scientific verification.
+publication. A run records the global ID. Use the B6 command for cleanup
+application. B2–B5 implement actual intake and scientific verification.
 
 ## B2 portable intake
 
@@ -428,3 +428,46 @@ SNOTEL, 27 GiB for GHCN, 5 GiB for WAL and spill, and an additional
 10 GiB for SNOTEL's archive transition while it runs. Serial peak
 including the 10 GiB reserve is 64 GiB for an empty store. This
 replaces the B0 estimate only for this measured, serial layout.
+
+## B6 intermediate retirement and restoration
+
+`clean --intermediates` remains a preview. Pass `--apply PLAN_ID`
+only to this command to recompute the preview under the store writer
+lock. Bind it to the canonical store, snapshot, selection, current
+release mapping, validated receipts and owned payload identities.
+Refuse a changed preview, unsafe links, active writer or unverifiable
+retained data. Retain receipts, terminal objects, releases and work
+directories. Omit dependencies shared with an unselected network.
+Report logical bytes separately from filesystem space actually freed.
+
+For a paired national store supply both kits and the original worker
+settings. A pruned stage retains its key and output digest so a valid
+release can be reused without rebuilding its intermediates.
+`build --network NAME --restore STAGE` requests reconstruction of a
+specific intermediate from verified inputs and required parents.
+Restoration cannot replace a published file or change its receipt.
+The national source snapshot stays frozen. Use changed fixtures for
+partition-level dependency tests. Their timing measures the scheduler
+and fixture kernels only.
+
+The B5 adapter keys are eligible for maintenance only when the
+[recorded kit, snapshot, stage and output](../../research/cligen-build/paired/b5.json)
+match and the complete key can be recomputed with the B5 driver.
+The release mapping must agree with the requested graph. Cleanup
+detaches payloads individually by rename after writing retirement
+markers bound to retained receipts. A cut during removal can leave
+private diagnostic files. A new plan covers remaining attached
+payloads. Current, prior and unselected releases remain untouched.
+
+The restore command requires the original stage directory and receipt.
+An intentionally retired payload or missing selected data directory
+can be rebuilt. Reconstruction proceeds in dependency order and
+requires byte-identical output. Reject a physically different replay.
+For a different lineage build a new store and rerun external audits.
+Report retirement separately from cache reuse and successful
+reconstruction. Keep the strict historical distribution gate unchanged.
+
+The one-command process can reuse a verified SHA-256 for read-only,
+multiply linked DuckDB files with the same device, inode, size and
+nanosecond modification and change times. Keep the descriptor open
+until process exit. The next invocation verifies contents anew.

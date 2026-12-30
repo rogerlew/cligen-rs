@@ -27,27 +27,37 @@ fn bytes(path: &Path) -> u64 {
 
 pub struct Monitor {
     stop: mpsc::Sender<()>,
-    thread: thread::JoinHandle<u64>,
+    thread: thread::JoinHandle<(u64, u64)>,
 }
 impl Monitor {
     pub fn start(paths: Vec<PathBuf>) -> Self {
         let (stop, rx) = mpsc::channel();
         let thread = thread::spawn(move || {
-            let used = || paths.iter().map(|p| bytes(p)).sum::<u64>();
-            let mut peak = used();
+            let mut peak = 0;
+            let mut temp = 0;
+            let mut sample = || {
+                let working = bytes(&paths[0]);
+                temp = temp.max(working);
+                peak = peak.max(working + paths[1..].iter().map(|p| bytes(p)).sum::<u64>());
+            };
+            sample();
             while matches!(
-                rx.recv_timeout(Duration::from_millis(20)),
+                rx.recv_timeout(Duration::from_millis(5)),
                 Err(mpsc::RecvTimeoutError::Timeout)
             ) {
-                peak = peak.max(used());
+                sample();
             }
-            peak.max(used())
+            sample();
+            (peak, temp)
         });
         Self { stop, thread }
     }
     pub fn record(self, report: &mut Value) {
         let _ = self.stop.send(());
-        report["resources"]["sampled_peak_working_bytes"] = json!(self.thread.join().ok());
+        if let Ok((peak, temp)) = self.thread.join() {
+            report["resources"]["sampled_peak_working_bytes"] = json!(peak);
+            report["resources"]["sampled_peak_temp_bytes"] = json!(temp);
+        }
         report["resources"]["parent_peak_rss_bytes"] = json!(rss(libc::RUSAGE_SELF));
         report["resources"]["largest_child_peak_rss_bytes"] = json!(rss(libc::RUSAGE_CHILDREN));
     }

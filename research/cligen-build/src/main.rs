@@ -1,3 +1,4 @@
+mod cleanup;
 mod engine;
 mod fixture;
 mod graph;
@@ -52,6 +53,15 @@ struct Args {
     baseline: Option<PathBuf>,
     #[arg(long)]
     intermediates: bool,
+    #[arg(long, requires = "intermediates")]
+    apply: Option<String>,
+    #[arg(
+        long,
+        requires = "network",
+        requires = "ghcn_kit",
+        requires = "snotel_kit"
+    )]
+    restore: Option<String>,
     #[arg(long)]
     threads: Option<usize>,
     #[arg(long, requires = "ghcn_kit", requires = "snotel_kit")]
@@ -81,6 +91,14 @@ impl Args {
             "only clean --intermediates is supported"
         );
         ensure!(self.threads != Some(0), "--threads must be positive");
+        ensure!(
+            self.apply.as_deref().is_none_or(graph::valid_hash),
+            "invalid cleanup plan ID"
+        );
+        ensure!(
+            self.restore.is_none() || self.command == Action::Build,
+            "restore requires build"
+        );
         ensure!(!self.snapshot.is_symlink(), "linked manifest");
         self.snapshot = self.snapshot.canonicalize().context("locate snapshot")?;
         let input = self.snapshot.parent().context("snapshot needs a parent")?;
@@ -189,6 +207,8 @@ fn main() -> ExitCode {
         }
     }
     result["elapsed_ms"] = json!(started.elapsed().as_millis());
+    result["resources"]["hashed_bytes"] =
+        json!(store::HASH_BYTES.load(std::sync::atomic::Ordering::Relaxed));
     if machine {
         println!("{result}");
     } else {

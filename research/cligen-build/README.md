@@ -48,7 +48,7 @@ relative to the store. For a single network replace `--all` with
   the separately frozen snapshot and network signatures.
 - `clean --intermediates` lists the eligible Parquet files and total bytes.
   A network-specific preview protects objects used by the other current
-  release. There is no deletion command in B1.
+  release. See the B6 application command below.
 
 The scheduler defaults to available CPUs, 1 GiB shared memory, 256 MiB
 scratch and a 10 GiB free-space reserve. Use `--threads`, `--memory-bytes`,
@@ -372,3 +372,77 @@ the comparison result. To reproduce the B5 report, keep each run's
 from the repository root. This regression check requires independent
 cold runs, distinct Rayon counts, the frozen table-level differences
 and exact B4 serial results.
+
+## B6 cleanup and recovery
+
+A preview reads inputs, releases and stage inventories. On a paired
+national store, use the **same** snapshot, two kits and worker setting
+as the published build. Keep plans outside the store. The following
+example uses a disposable store and the B5 worker setting.
+
+```bash
+common=(--snapshot "$snapshot" --store "$disposable_store"
+        --ghcn-kit "$ghcn_kit" --snotel-kit "$snotel_kit"
+        --rayon-workers 6 --json)
+"$cli" clean --intermediates --all "${common[@]}" >preview.json
+jq '.cleanup | {plan_id,bytes,stages:(.files|length)}' preview.json
+```
+
+Review the file list before applying a plan. Each entry identifies
+the payload, reason, logical byte count, digest, receipt and member
+paths with filesystem identities. The member paths are relative to
+the object directory. Apply accepts **only** the ID. It recalculates
+the list and checks retained inputs and releases under the writer lock.
+Replacements with identical bytes, changed selections or a different
+store require a new preview. A busy store refuses a preview or apply.
+
+```bash
+id=$(jq -er 'select(.status=="ok")|.cleanup.plan_id' preview.json)
+"$cli" clean --intermediates --all --apply "$id" "${common[@]}" >applied.json
+"$cli" build --all "${common[@]}" >repeat.json
+"$cli" build --network ghcn --restore intake "${common[@]}" >restore.json
+"$cli" verify --all "${common[@]}" >checked.json
+```
+
+To select one network, use the same `--network` on preview and
+application in place of `--all`. The fixture accepts these cleanup
+commands without kits or a Rayon override. Only the current
+intermediate payloads are eligible. Active sibling dependencies,
+assemblies, published files, receipts and inputs stay in place.
+Unknown files outside the payload are ignored. Unknown contents
+inside it fail verification. Do not edit a live store outside the CLI.
+
+A sweep detaches each payload by rename after writing a retirement
+marker. If interrupted, obtain a new preview. Detached residuals stay
+in the private run directory for diagnosis. The CLI never sweeps
+historic runs or unrelated work packages. Logical bytes removed can
+exceed the volume's change in free space on APFS or a snapshot volume.
+
+A verified paired rerun reports `retired` for pruned intermediates
+and `reuse` for intact stages. To recreate a particular intermediate
+with a retained receipt, use `--restore STAGE` as above. Only missing
+parents and the requested intermediate run. The `restored` array
+records successful reconstructions. Restores require identical payload
+bytes. If an upstream writer produces different physical bytes, the
+attempt stays separate and the old release remains usable. Build
+into a fresh store and perform the external checks for a new lineage.
+The fixed national adapter does not ingest edits to B2. The
+station-level mutation benchmarks exercise the fixture graph.
+
+### Repeat the B6 benchmark
+
+From the checkout root supply the private B5 store and a new scratch
+path. Use the pinned DuckDB CLI. This opt-in test kills its own child
+process group after the first changed partition commits.
+
+```bash
+B6_RELEASES="$b5_store" B6_SCRATCH="$new_scratch" \
+cargo test --release --manifest-path research/cligen-build/Cargo.toml \
+  --locked --offline --test incremental -- --ignored
+jq . "$new_scratch/measurements.json"
+```
+
+This test extracts four short source series groups from the published
+files, checks the frozen clock, masks and identity, and runs each
+changed fixture incrementally and in a fresh store. It compares
+every affected row and both final logical signatures.

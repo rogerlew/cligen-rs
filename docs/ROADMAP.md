@@ -22,19 +22,18 @@ archives and caches until independent recovery is proven. Follow the
 [build specification](specifications/SPEC-CLIGEN-BUILD.md) and
 [execution plan](exec-plans/20261230-cligen-build.md).
 
-| Package | Deliverable | Exit evidence |
-|---|---|---|
-| B6 | Incremental benchmarks and safe cleanup | Bounded resource use, verified reclamation and successful recovery |
-
 [B0](work-packages/20261230-cligen-build-b0/package.md) froze the reference signatures and disk budget.
 [B1](work-packages/20261230-cligen-build-b1/package.md) verified the Rust engine on synthetic stations.
 [B2](work-packages/20261230-cligen-build-b2/package.md) verified the portable snapshot offline.
 [B3](work-packages/20261230-cligen-build-b3/package.md) reproduced all GHCN scientific tables and verified the changed source hashes.
 [B4](work-packages/20261230-cligen-build-b4/package.md) reproduced all 652 SNOTEL station signatures and verified the six summaries by serial recalculation.
 [B5](work-packages/20261230-cligen-build-b5/package.md) rebuilt the pair from relocated inputs and reused all 24 stages. All 1,729 hourly station signatures matched.
+[B6](work-packages/20261230-cligen-build-b6/package.md) verified targeted fixture changes and recovery after cleanup of a disposable national store.
+
 Keep the new pair private. The verified GHCN source digests and SNOTEL
 serial reductions differ from strict B0. Preserve the historical releases.
-Measure incremental recovery and cleanup on a disposable store in B6.
+For future national input revisions, map station, donor and grid dependencies
+to individual partitions before relying on station-level incremental builds.
 
 ## Observed U.S. hourly forcing
 

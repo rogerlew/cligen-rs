@@ -97,16 +97,58 @@ pub fn write_new(path: &Path, value: &impl Serialize) -> Result<()> {
     file.sync_all()?;
     Ok(())
 }
+// The CLI handles one command per process. The inventory, candidate
+// and release may be three names/lookups of the same immutable file.
+// Keep the descriptor open to prevent inode recycling until command exit.
+#[derive(Ord, PartialOrd, Eq, PartialEq)]
+struct FileId(u64, u64, u64, i64, i64, i64, i64);
+impl FileId {
+    fn read(file: &File) -> Result<Self> {
+        use std::os::unix::fs::MetadataExt;
+        let m = file.metadata()?;
+        Ok(Self(
+            m.dev(),
+            m.ino(),
+            m.len(),
+            m.mtime(),
+            m.mtime_nsec(),
+            m.ctime(),
+            m.ctime_nsec(),
+        ))
+    }
+}
+static IMMUTABLE: std::sync::Mutex<BTreeMap<FileId, (File, String)>> =
+    std::sync::Mutex::new(BTreeMap::new());
 pub fn hash_file(path: &Path) -> Result<String> {
     use sha2::{Digest, Sha256};
+    use std::os::unix::fs::MetadataExt;
     ensure!(
         path.is_file() && !path.is_symlink(),
         "missing or linked output"
     );
+    let mut file = File::open(path)?;
+    let meta = file.metadata()?;
+    let shared = meta.nlink() >= 2
+        && meta.permissions().readonly()
+        && path.extension().is_some_and(|s| s == "duckdb");
+    let id = FileId::read(&file)?;
+    if shared && let Some((_, hash)) = IMMUTABLE.lock().unwrap().get(&id) {
+        return Ok(hash.clone());
+    }
     let mut hash = Sha256::new();
-    io::copy(&mut File::open(path)?, &mut hash)?;
-    Ok(format!("{:x}", hash.finalize()))
+    let bytes = io::copy(&mut file, &mut hash)?;
+    HASH_BYTES.fetch_add(bytes, std::sync::atomic::Ordering::Relaxed);
+    let hash = format!("{:x}", hash.finalize());
+    ensure!(
+        id == FileId::read(&file)?,
+        "file changed during verification"
+    );
+    if shared {
+        IMMUTABLE.lock().unwrap().insert(id, (file, hash.clone()));
+    }
+    Ok(hash)
 }
+pub static HASH_BYTES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Receipt {
@@ -277,4 +319,28 @@ fn fault(when: &str, id: &str) -> Result<()> {
         bail!("injected failure {when}:{id}");
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod immutable_tests {
+    use super::*;
+    #[test]
+    fn replacement_at_a_release_path_is_rehashed() -> Result<()> {
+        let dir = std::env::temp_dir().join(format!("immutable-hashes-{}", std::process::id()));
+        fs::create_dir(&dir)?;
+        let release = dir.join("climate.duckdb");
+        for contents in ["first", "other"] {
+            let candidate = dir.join(format!("{contents}.duckdb"));
+            fs::write(&candidate, contents)?;
+            let mut mode = candidate.metadata()?.permissions();
+            mode.set_readonly(true);
+            fs::set_permissions(&candidate, mode)?;
+            fs::hard_link(&candidate, &release)?;
+            assert_eq!(hash_file(&candidate)?, sha(contents));
+            assert_eq!(hash_file(&release)?, sha(contents));
+            fs::remove_file(&release)?;
+        }
+        fs::remove_dir_all(dir)?;
+        Ok(())
+    }
 }

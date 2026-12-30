@@ -66,7 +66,9 @@ fn plan(args: &Args, g: &Graph, old: &Mapping, report: &mut Value) -> Result<Pla
         match store::check(&args.store, &dir, n) {
             Ok(r) => sizes[i] = r.bytes,
             Err(e) => {
-                let reason = if args.store.join(&dir).try_exists()? {
+                let reason = if crate::cleanup::retired(&args.store.join(&dir), n.stage.file())? {
+                    "retired intermediate".into()
+                } else if args.store.join(&dir).try_exists()? {
                     // Damaged receipt or bytes. Repair present but invalid objects even if a later stage survived.
                     stack.push(i);
                     format!("repair: {e:#}")
@@ -232,6 +234,17 @@ fn execute(
                     step["action"] = json!("rebuilt");
                     let r = store::check(&args.store, &store::object(&g.nodes[i]), &g.nodes[i])?;
                     step["written_bytes"] = json!(r.bytes);
+                    let n = &g.nodes[i];
+                    let mut bytes = n.material["inputs"][0]["bytes"].as_u64().unwrap_or(0);
+                    for &j in &n.parents {
+                        let parent = &g.nodes[j];
+                        bytes += args
+                            .store
+                            .join(store::data(&store::object(parent), parent))
+                            .metadata()?
+                            .len();
+                    }
+                    step["input_bytes"] = json!(bytes);
                 }
             }
             if failed {
@@ -257,9 +270,16 @@ fn publish(
         *code = 4;
         if report["releases"][&n.part]["action"] == "publish" {
             admission(args, n.stage.budget() + SCRATCH_PER_WORKER)?;
+            *code = 5;
+            run.stage_release(g, n, published)?;
+            report["releases"][&n.part]["copied_bytes"] = json!(
+                args.store
+                    .join(store::data(&store::release(published), n))
+                    .metadata()?
+                    .len()
+            );
         }
         *code = 5;
-        run.stage_release(g, n, published)?;
         let receipt = store::check(&args.store, &store::release(published), n)?;
         report["releases"][&n.part]["logical_sha256"] = json!(receipt.stats.logical_sha256);
         next.insert(n.part.clone(), published.clone());
@@ -318,8 +338,7 @@ fn verify(args: &Args, g: &Graph, old: &Mapping, report: &mut Value) -> Result<(
 }
 
 fn preview(args: &Args, g: &Graph, old: &Mapping, report: &mut Value) -> Result<()> {
-    let mut files = vec![];
-    let mut bytes = 0;
+    let mut plan = crate::cleanup::Plan::default();
     let selected = args.networks();
     let mut retain = BTreeSet::new();
     for (net, p) in old {
@@ -341,21 +360,15 @@ fn preview(args: &Args, g: &Graph, old: &Mapping, report: &mut Value) -> Result<
             continue;
         }
         let dir = store::object(n);
-        if !args.store.join(&dir).try_exists()? {
+        let folder = args.store.join(&dir);
+        ensure!(!folder.is_symlink(), "linked object");
+        if !folder.try_exists()? || crate::cleanup::retired(&folder, n.stage.file())? {
             continue;
         }
         let r = store::check(&args.store, &dir, n)?;
-        bytes += r.bytes;
-        files.push(json!({
-            "path":store::data(&dir,n), "bytes":r.bytes, "sha256":r.sha256,
-            "reason":"regenerable intermediate of verified release"
-        }));
+        plan.add(&args.store, &n.key, n.stage.file(), r.bytes, &r.sha256)?;
     }
-    report["cleanup"] = json!({
-        "preview_only": true, "plan_id": digest(&json!([report["snapshot_id"],old,files])),
-        "bytes":bytes, "files":files
-    });
-    Ok(())
+    plan.finish(args, old, report)
 }
 
 fn git(args: &[&str]) -> Option<String> {
@@ -384,8 +397,10 @@ pub fn run(args: &Args, report: &mut Value, code: &mut u8) -> Result<()> {
     report["snapshot_id"] = json!(snapshot.id());
     let g = snapshot.graph(&args.networks())?;
     *code = 4;
-    let _guard = if args.command == Action::Build {
+    let _guard = if args.command == Action::Build || args.apply.is_some() {
         Some(store::lock(&args.store)?)
+    } else if args.command == Action::Clean {
+        Some(crate::cleanup::preview_lock(&args.store)?)
     } else {
         None
     };
@@ -429,6 +444,13 @@ pub fn run(args: &Args, report: &mut Value, code: &mut u8) -> Result<()> {
         }
         Action::Clean => {
             *code = 6;
+            let live = snapshot.graph(&old.keys().cloned().collect::<Vec<_>>())?;
+            for (i, n) in live.releases() {
+                let p = store::publication(&live, i);
+                ensure!(old.get(&n.part) == Some(&p), "unverified live lineage");
+                store::check(&args.store, &store::release(&p), n)?;
+            }
+            verify(args, &g, &old, report)?;
             preview(args, &g, &old, report)
         }
         Action::Plan | Action::Build => {

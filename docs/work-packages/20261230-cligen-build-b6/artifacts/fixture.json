@@ -1,0 +1,815 @@
+[
+  {
+    "after_prune": {
+      "elapsed_ms": 68,
+      "executed": [],
+      "hash_read_bytes": 5401572,
+      "input_bytes": 0,
+      "largest_child_peak_rss": 0,
+      "output_bytes": 0,
+      "parent_peak_rss": 3407872,
+      "sampled_peak_temp_bytes": 0,
+      "workers": 0
+    },
+    "cold": {
+      "elapsed_ms": 594,
+      "executed": [
+        "normalize/ghcn/A/rain",
+        "normalize/ghcn/A/rh",
+        "normalize/ghcn/B/rain",
+        "normalize/shared/grid/rain",
+        "normalize/shared/grid/rh",
+        "normalize/snotel/C/rain",
+        "fill/ghcn/A/rain",
+        "fill/ghcn/A/rh",
+        "fill/ghcn/B/rain",
+        "fill/snotel/C/rain",
+        "assemble/ghcn",
+        "assemble/snotel"
+      ],
+      "hash_read_bytes": 10819049,
+      "input_bytes": 1087466,
+      "largest_child_peak_rss": 35373056,
+      "output_bytes": 2156723,
+      "parent_peak_rss": 4341760,
+      "sampled_peak_temp_bytes": 1075604,
+      "workers": 6
+    },
+    "donor": {
+      "changed_rows": [
+        "ghcn/A/rain",
+        "ghcn/B/rain"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 571,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819049,
+        "input_bytes": 1087466,
+        "largest_child_peak_rss": 35422208,
+        "output_bytes": 2156723,
+        "parent_peak_rss": 4243456,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 394,
+        "executed": [
+          "normalize/ghcn/B/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/B/rain",
+          "assemble/ghcn"
+        ],
+        "hash_read_bytes": 8102265,
+        "input_bytes": 545065,
+        "largest_child_peak_rss": 35258368,
+        "output_bytes": 1076307,
+        "parent_peak_rss": 4030464,
+        "sampled_peak_temp_bytes": 540225,
+        "workers": 2
+      }
+    },
+    "fixture_sha256": "c0da55b263cbbb7d2102855f3b7b8c725cc3015c18ad4fdaa2ceb03a0c3b6a3c",
+    "grid": {
+      "changed_rows": [
+        "ghcn/A/rain",
+        "ghcn/B/rain",
+        "snotel/C/rain"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 579,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819064,
+        "input_bytes": 1087479,
+        "largest_child_peak_rss": 35438592,
+        "output_bytes": 2156728,
+        "parent_peak_rss": 4325376,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 483,
+        "executed": [
+          "normalize/shared/grid/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10793850,
+        "input_bytes": 1084830,
+        "largest_child_peak_rss": 35422208,
+        "output_bytes": 2150556,
+        "parent_peak_rss": 4063232,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 3
+      }
+    },
+    "interruption": {
+      "changed_rows": [
+        "ghcn/A/rain",
+        "ghcn/B/rain",
+        "snotel/C/rain"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 556,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819064,
+        "input_bytes": 1087479,
+        "largest_child_peak_rss": 35323904,
+        "output_bytes": 2156728,
+        "parent_peak_rss": 4308992,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 426,
+        "executed": [
+          "fill/ghcn/A/rain",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10789592,
+        "input_bytes": 1084720,
+        "largest_child_peak_rss": 35274752,
+        "output_bytes": 2149489,
+        "parent_peak_rss": 4014080,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 3
+      }
+    },
+    "killed": {
+      "committed_temp_lower_bound": 1067,
+      "elapsed_ms": 89,
+      "executed": [
+        "normalize/shared/grid/rain"
+      ],
+      "input_bytes": 110,
+      "output_bytes": 1067,
+      "parent_peak_rss": 32489472,
+      "pointer_unchanged": true,
+      "sampled_peak_temp_bytes": 2193,
+      "signal": "SIGKILL"
+    },
+    "local": {
+      "changed_rows": [
+        "ghcn/A/rh"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 591,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819049,
+        "input_bytes": 1087466,
+        "largest_child_peak_rss": 35454976,
+        "output_bytes": 2156723,
+        "parent_peak_rss": 4358144,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 397,
+        "executed": [
+          "normalize/ghcn/A/rh",
+          "fill/ghcn/A/rh",
+          "assemble/ghcn"
+        ],
+        "hash_read_bytes": 8097365,
+        "input_bytes": 541876,
+        "largest_child_peak_rss": 35438592,
+        "output_bytes": 1075180,
+        "parent_peak_rss": 3899392,
+        "sampled_peak_temp_bytes": 537932,
+        "workers": 1
+      }
+    },
+    "loss": {
+      "elapsed_ms": 145,
+      "executed": [
+        "fill/ghcn/A/rain"
+      ],
+      "hash_read_bytes": 5408209,
+      "input_bytes": 3133,
+      "largest_child_peak_rss": 33767424,
+      "output_bytes": 1065,
+      "parent_peak_rss": 3784704,
+      "sampled_peak_temp_bytes": 2378,
+      "workers": 1
+    },
+    "noop": {
+      "elapsed_ms": 61,
+      "executed": [],
+      "hash_read_bytes": 5400827,
+      "input_bytes": 0,
+      "largest_child_peak_rss": 0,
+      "output_bytes": 0,
+      "parent_peak_rss": 3440640,
+      "sampled_peak_temp_bytes": 0,
+      "workers": 0
+    },
+    "retired_bytes": 10419,
+    "source": {
+      "ghcn": "641550c2b4c175ee7bfff7e82ee5100c76e31749659b5a8f1fc37187021c8d68",
+      "snotel": "89e91c7371b1449fcd727666e946912bbd8de2fe3dcb146abcca06bb6cfb16b9"
+    }
+  },
+  {
+    "after_prune": {
+      "elapsed_ms": 72,
+      "executed": [],
+      "hash_read_bytes": 5401572,
+      "input_bytes": 0,
+      "largest_child_peak_rss": 0,
+      "output_bytes": 0,
+      "parent_peak_rss": 3407872,
+      "sampled_peak_temp_bytes": 0,
+      "workers": 0
+    },
+    "cold": {
+      "elapsed_ms": 566,
+      "executed": [
+        "normalize/ghcn/A/rain",
+        "normalize/ghcn/A/rh",
+        "normalize/ghcn/B/rain",
+        "normalize/shared/grid/rain",
+        "normalize/shared/grid/rh",
+        "normalize/snotel/C/rain",
+        "fill/ghcn/A/rain",
+        "fill/ghcn/A/rh",
+        "fill/ghcn/B/rain",
+        "fill/snotel/C/rain",
+        "assemble/ghcn",
+        "assemble/snotel"
+      ],
+      "hash_read_bytes": 10819049,
+      "input_bytes": 1087466,
+      "largest_child_peak_rss": 35373056,
+      "output_bytes": 2156723,
+      "parent_peak_rss": 4407296,
+      "sampled_peak_temp_bytes": 1075604,
+      "workers": 6
+    },
+    "donor": {
+      "changed_rows": [
+        "ghcn/A/rain",
+        "ghcn/B/rain"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 555,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819049,
+        "input_bytes": 1087466,
+        "largest_child_peak_rss": 35422208,
+        "output_bytes": 2156723,
+        "parent_peak_rss": 4325376,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 400,
+        "executed": [
+          "normalize/ghcn/B/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/B/rain",
+          "assemble/ghcn"
+        ],
+        "hash_read_bytes": 8102265,
+        "input_bytes": 545065,
+        "largest_child_peak_rss": 35422208,
+        "output_bytes": 1076307,
+        "parent_peak_rss": 3866624,
+        "sampled_peak_temp_bytes": 537932,
+        "workers": 2
+      }
+    },
+    "fixture_sha256": "c0da55b263cbbb7d2102855f3b7b8c725cc3015c18ad4fdaa2ceb03a0c3b6a3c",
+    "grid": {
+      "changed_rows": [
+        "ghcn/A/rain",
+        "ghcn/B/rain",
+        "snotel/C/rain"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 573,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819064,
+        "input_bytes": 1087479,
+        "largest_child_peak_rss": 35258368,
+        "output_bytes": 2156728,
+        "parent_peak_rss": 4325376,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 486,
+        "executed": [
+          "normalize/shared/grid/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10793850,
+        "input_bytes": 1084830,
+        "largest_child_peak_rss": 35373056,
+        "output_bytes": 2150556,
+        "parent_peak_rss": 3981312,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 3
+      }
+    },
+    "interruption": {
+      "changed_rows": [
+        "ghcn/A/rain",
+        "ghcn/B/rain",
+        "snotel/C/rain"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 562,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819064,
+        "input_bytes": 1087479,
+        "largest_child_peak_rss": 35454976,
+        "output_bytes": 2156728,
+        "parent_peak_rss": 4227072,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 431,
+        "executed": [
+          "fill/ghcn/A/rain",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10789592,
+        "input_bytes": 1084720,
+        "largest_child_peak_rss": 35405824,
+        "output_bytes": 2149489,
+        "parent_peak_rss": 4046848,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 3
+      }
+    },
+    "killed": {
+      "committed_temp_lower_bound": 1067,
+      "elapsed_ms": 86,
+      "executed": [
+        "normalize/shared/grid/rain"
+      ],
+      "input_bytes": 110,
+      "output_bytes": 1067,
+      "parent_peak_rss": 32407552,
+      "pointer_unchanged": true,
+      "sampled_peak_temp_bytes": 2193,
+      "signal": "SIGKILL"
+    },
+    "local": {
+      "changed_rows": [
+        "ghcn/A/rh"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 561,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819049,
+        "input_bytes": 1087466,
+        "largest_child_peak_rss": 35405824,
+        "output_bytes": 2156723,
+        "parent_peak_rss": 4325376,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 387,
+        "executed": [
+          "normalize/ghcn/A/rh",
+          "fill/ghcn/A/rh",
+          "assemble/ghcn"
+        ],
+        "hash_read_bytes": 8097365,
+        "input_bytes": 541876,
+        "largest_child_peak_rss": 35504128,
+        "output_bytes": 1075180,
+        "parent_peak_rss": 3817472,
+        "sampled_peak_temp_bytes": 537932,
+        "workers": 1
+      }
+    },
+    "loss": {
+      "elapsed_ms": 153,
+      "executed": [
+        "fill/ghcn/A/rain"
+      ],
+      "hash_read_bytes": 5408209,
+      "input_bytes": 3133,
+      "largest_child_peak_rss": 33751040,
+      "output_bytes": 1065,
+      "parent_peak_rss": 3719168,
+      "sampled_peak_temp_bytes": 2442,
+      "workers": 1
+    },
+    "noop": {
+      "elapsed_ms": 66,
+      "executed": [],
+      "hash_read_bytes": 5400827,
+      "input_bytes": 0,
+      "largest_child_peak_rss": 0,
+      "output_bytes": 0,
+      "parent_peak_rss": 3424256,
+      "sampled_peak_temp_bytes": 0,
+      "workers": 0
+    },
+    "retired_bytes": 10419,
+    "source": {
+      "ghcn": "641550c2b4c175ee7bfff7e82ee5100c76e31749659b5a8f1fc37187021c8d68",
+      "snotel": "89e91c7371b1449fcd727666e946912bbd8de2fe3dcb146abcca06bb6cfb16b9"
+    }
+  },
+  {
+    "after_prune": {
+      "elapsed_ms": 76,
+      "executed": [],
+      "hash_read_bytes": 5401572,
+      "input_bytes": 0,
+      "largest_child_peak_rss": 0,
+      "output_bytes": 0,
+      "parent_peak_rss": 3424256,
+      "sampled_peak_temp_bytes": 0,
+      "workers": 0
+    },
+    "cold": {
+      "elapsed_ms": 562,
+      "executed": [
+        "normalize/ghcn/A/rain",
+        "normalize/ghcn/A/rh",
+        "normalize/ghcn/B/rain",
+        "normalize/shared/grid/rain",
+        "normalize/shared/grid/rh",
+        "normalize/snotel/C/rain",
+        "fill/ghcn/A/rain",
+        "fill/ghcn/A/rh",
+        "fill/ghcn/B/rain",
+        "fill/snotel/C/rain",
+        "assemble/ghcn",
+        "assemble/snotel"
+      ],
+      "hash_read_bytes": 10819049,
+      "input_bytes": 1087466,
+      "largest_child_peak_rss": 35323904,
+      "output_bytes": 2156723,
+      "parent_peak_rss": 4358144,
+      "sampled_peak_temp_bytes": 1075604,
+      "workers": 6
+    },
+    "donor": {
+      "changed_rows": [
+        "ghcn/A/rain",
+        "ghcn/B/rain"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 567,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819049,
+        "input_bytes": 1087466,
+        "largest_child_peak_rss": 35323904,
+        "output_bytes": 2156723,
+        "parent_peak_rss": 4227072,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 396,
+        "executed": [
+          "normalize/ghcn/B/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/B/rain",
+          "assemble/ghcn"
+        ],
+        "hash_read_bytes": 8102265,
+        "input_bytes": 545065,
+        "largest_child_peak_rss": 35373056,
+        "output_bytes": 1076307,
+        "parent_peak_rss": 3899392,
+        "sampled_peak_temp_bytes": 537932,
+        "workers": 2
+      }
+    },
+    "fixture_sha256": "c0da55b263cbbb7d2102855f3b7b8c725cc3015c18ad4fdaa2ceb03a0c3b6a3c",
+    "grid": {
+      "changed_rows": [
+        "ghcn/A/rain",
+        "ghcn/B/rain",
+        "snotel/C/rain"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 570,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819064,
+        "input_bytes": 1087479,
+        "largest_child_peak_rss": 35405824,
+        "output_bytes": 2156728,
+        "parent_peak_rss": 4292608,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 500,
+        "executed": [
+          "normalize/shared/grid/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10793850,
+        "input_bytes": 1084830,
+        "largest_child_peak_rss": 35274752,
+        "output_bytes": 2150556,
+        "parent_peak_rss": 3981312,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 3
+      }
+    },
+    "interruption": {
+      "changed_rows": [
+        "ghcn/A/rain",
+        "ghcn/B/rain",
+        "snotel/C/rain"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 562,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819064,
+        "input_bytes": 1087479,
+        "largest_child_peak_rss": 35258368,
+        "output_bytes": 2156728,
+        "parent_peak_rss": 4259840,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 424,
+        "executed": [
+          "fill/ghcn/A/rain",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10789592,
+        "input_bytes": 1084720,
+        "largest_child_peak_rss": 35241984,
+        "output_bytes": 2149489,
+        "parent_peak_rss": 3915776,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 3
+      }
+    },
+    "killed": {
+      "committed_temp_lower_bound": 1067,
+      "elapsed_ms": 89,
+      "executed": [
+        "normalize/shared/grid/rain"
+      ],
+      "input_bytes": 110,
+      "output_bytes": 1067,
+      "parent_peak_rss": 32505856,
+      "pointer_unchanged": true,
+      "sampled_peak_temp_bytes": 2193,
+      "signal": "SIGKILL"
+    },
+    "local": {
+      "changed_rows": [
+        "ghcn/A/rh"
+      ],
+      "equivalent": true,
+      "fresh": {
+        "elapsed_ms": 577,
+        "executed": [
+          "normalize/ghcn/A/rain",
+          "normalize/ghcn/A/rh",
+          "normalize/ghcn/B/rain",
+          "normalize/shared/grid/rain",
+          "normalize/shared/grid/rh",
+          "normalize/snotel/C/rain",
+          "fill/ghcn/A/rain",
+          "fill/ghcn/A/rh",
+          "fill/ghcn/B/rain",
+          "fill/snotel/C/rain",
+          "assemble/ghcn",
+          "assemble/snotel"
+        ],
+        "hash_read_bytes": 10819049,
+        "input_bytes": 1087466,
+        "largest_child_peak_rss": 35373056,
+        "output_bytes": 2156723,
+        "parent_peak_rss": 4341760,
+        "sampled_peak_temp_bytes": 1075604,
+        "workers": 6
+      },
+      "incremental": {
+        "elapsed_ms": 398,
+        "executed": [
+          "normalize/ghcn/A/rh",
+          "fill/ghcn/A/rh",
+          "assemble/ghcn"
+        ],
+        "hash_read_bytes": 8097365,
+        "input_bytes": 541876,
+        "largest_child_peak_rss": 35373056,
+        "output_bytes": 1075180,
+        "parent_peak_rss": 3883008,
+        "sampled_peak_temp_bytes": 537932,
+        "workers": 1
+      }
+    },
+    "loss": {
+      "elapsed_ms": 146,
+      "executed": [
+        "fill/ghcn/A/rain"
+      ],
+      "hash_read_bytes": 5408209,
+      "input_bytes": 3133,
+      "largest_child_peak_rss": 33734656,
+      "output_bytes": 1065,
+      "parent_peak_rss": 3719168,
+      "sampled_peak_temp_bytes": 2378,
+      "workers": 1
+    },
+    "noop": {
+      "elapsed_ms": 61,
+      "executed": [],
+      "hash_read_bytes": 5400827,
+      "input_bytes": 0,
+      "largest_child_peak_rss": 0,
+      "output_bytes": 0,
+      "parent_peak_rss": 3424256,
+      "sampled_peak_temp_bytes": 0,
+      "workers": 0
+    },
+    "retired_bytes": 10419,
+    "source": {
+      "ghcn": "641550c2b4c175ee7bfff7e82ee5100c76e31749659b5a8f1fc37187021c8d68",
+      "snotel": "89e91c7371b1449fcd727666e946912bbd8de2fe3dcb146abcca06bb6cfb16b9"
+    }
+  }
+]

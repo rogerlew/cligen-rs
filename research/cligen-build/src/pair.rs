@@ -155,10 +155,7 @@ pub(super) fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
         Some(name) => vec![name],
         None => vec!["snotel", "ghcn"],
     };
-    ensure!(
-        !args.full && args.command != Action::Clean,
-        "use plan, build or verify, with external audits run separately"
-    );
+    ensure!(!args.full, "use external audits separately");
     let max_workers = if requested.contains(&"ghcn") { 8 } else { 10 };
     ensure!(
         args.rayon_workers
@@ -187,9 +184,13 @@ pub(super) fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
         );
     }
     *code = 4;
-    let _lock = (args.command == Action::Build)
-        .then(|| store::lock(root))
-        .transpose()?;
+    let _lock = if args.command == Action::Build || args.apply.is_some() {
+        Some(store::lock(root)?)
+    } else if args.command == Action::Clean {
+        Some(crate::cleanup::preview_lock(root)?)
+    } else {
+        None
+    };
     let old = store::current(root)?;
     let free = available(root)?;
     let reserve = args.reserve_bytes.max(10 * GIB);
@@ -258,7 +259,43 @@ pub(super) fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
         }
     } else {
         *code = 6;
+        if args.command == Action::Clean || args.restore.is_some() {
+            for name in &requested {
+                let report = &out["results"][name];
+                ensure!(
+                    old.get(*name) == Some(&publication(name, report)?.0),
+                    "maintenance requires the current {name} release"
+                );
+            }
+        }
         commit(args, out, &old, &requested)?;
+        if args.command == Action::Clean {
+            let mut plan = crate::cleanup::Plan::default();
+            let mut excluded = std::collections::BTreeSet::new();
+            for (name, p) in &old {
+                if !requested.contains(&name.as_str()) {
+                    check(root, name, p)?;
+                    excluded.extend(p.lineage.values().cloned());
+                }
+            }
+            for row in out["stages"].as_array().unwrap() {
+                let key = row["key"].as_str().unwrap();
+                if row["stage"] != "archive" && row["state"] == "reuse" && !excluded.contains(key) {
+                    plan.add(
+                        root,
+                        key,
+                        "data",
+                        row["output"]["bytes"].as_u64().unwrap(),
+                        row["output"]["sha256"].as_str().unwrap(),
+                    )?;
+                }
+            }
+            plan.finish(args, &old, out)?;
+        }
+        if let Some(stage) = &args.restore {
+            *code = 5;
+            national::restore(args, requested[0], stage, out)?;
+        }
     }
     Ok(())
 }

@@ -5,8 +5,9 @@
 An operator with a checkout and the declared data can build either network
 offline, interrupt it, resume and verify the result against today's
 published science. A second run explains why it can skip work. Changing
-one measurement rebuilds only affected partitions. Disk reclamation comes
-after proof of recovery.
+one measurement rebuilds only affected partitions in the fixture graph.
+National builds use the frozen snapshot and whole-network stages.
+Disk reclamation comes after proof of recovery.
 
 ## Progress
 
@@ -17,7 +18,7 @@ after proof of recovery.
 - [x] 2026-12-30 21:00 UTC. [B3](../work-packages/20261230-cligen-build-b3/package.md) matched all 25 GHCN scientific relations and verified reconstructed provenance. The historical identity differs.
 - [x] 2026-12-30 21:36 UTC. [B4](../work-packages/20261230-cligen-build-b4/package.md) rebuilt SNOTEL v3. All 652 hourly signatures matched. Six summaries reproduced exactly under serial recalculation and differ from the historical parallel reductions.
 - [x] 2026-12-30 23:19 UTC. [B5](../work-packages/20261230-cligen-build-b5/package.md) rebuilt both networks independently and as an atomic private pair. All station signatures matched. Both external audits explained the strict differences. Repeat and verify reused all 24 stages.
-- [ ] B6. Benchmark incremental work and prove safe reclamation.
+- [x] 2026-12-30 23:39 UTC. [B6](../work-packages/20261230-cligen-build-b6/package.md) matched fresh builds after fixture edits and interruption. The national rehearsal retired 22 intermediates and recovered GHCN intake byte for byte.
 
 ## Surprises & Discoveries
 
@@ -100,9 +101,12 @@ and the existing read-only inputs. B0 estimated 96 GiB with transient
 publication copies and 108 GiB with concurrent construction. Those
 layouts were not tested. Use the [B5 operator guide](../../research/cligen-build/README.md#b5-local-release-pair)
 for the real national store.
-At B6 compare measured cold, warm, incremental and recovery costs against
-the original goal. Record the retained bytes and the space actually freed
-in the disposable test store.
+The B6 rehearsal reduced the disposable store from 41,058,968 to
+13,264,960 KiB. APFS shared most blocks with B5. Free space increased
+by 681,082,880 bytes. The paired repeat took 89.797 s with zero rebuilds.
+The fixture rebuilt three, four and six of twelve partitions for local,
+donor and shared changes. Future national snapshots still need finer
+dependency tracking to achieve that granularity.
 
 ## Context and Orientation
 
@@ -259,8 +263,9 @@ args=(--snapshot "$INPUTS/snapshot.json" --store "$STORE")
 With a single kit, national adapters build private candidates. With
 both kits they build a private release mapping, even when selecting
 one network. The B5 external checks run separately from cache verification.
-The fixture full comparison and cleanup commands do not operate on
-national stores. B6 covers incremental recovery and reclamation.
+The fixture full comparison is separate from national audits. For a
+paired national store use both kits and follow the
+[cleanup and recovery guide](../../research/cligen-build/README.md#b6-cleanup-and-recovery).
 
 ## Validation and Acceptance
 
@@ -318,3 +323,7 @@ independent verification, observed historical differences and timings.
 
 Revision 2026-12-30 B5. Recorded the serial admission budget,
 the private paired release interface and independent equivalence checks.
+
+Revision 2026-12-30 B6. Recorded measured change propagation, physical
+recovery requirements and the difference between logical payload size
+and space recovered on a shared volume.
