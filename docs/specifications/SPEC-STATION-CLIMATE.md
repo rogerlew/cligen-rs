@@ -86,3 +86,21 @@ the observed baseline from the reconstruction. `links` stores the
 development donor graph for rain, air and dew point. `identity` and
 `sources` bind the calculation and its inputs. Runtime readers need only
 the DuckDB file.
+
+## Expanded GHCN archive (station-climate-v3)
+
+The [expanded build](../work-packages/20261230-ghcn-climate/package.md) uses the v2 units, table keys and calendar rules, the [corrected sensor records](SPEC-GHCN-WEATHER-SUPPLEMENT.md) and the changes below. It is a retrospective research archive. Use a reader that recognizes `identity.schema_id = 'station-climate-v3'`. The [producer](../../research/ghcn-rs/station-climate/replay.sh) validates source masks, hourly alignment, control totals and monthly support before publication. Keep this unmasked product out of validation and model training.
+
+### Station and rainfall fields
+
+`stations.cohort` describes the original precipitation eligibility path. Both cohorts have hourly output. `lo` and `hi` are the inclusive start and exclusive end in hours since 1980-01-01 UTC. `first_local` and `last_local` are inclusive. `whole_years_in_span` counts complete local calendar years. The joint observation counts use simultaneous original accepted temperature and rain, before additional review.
+
+- `hourly.rain_gap` is zero for retained gauge hours. A positive value is the full contiguous gap length in hours after review. Values 1 through 12 use C5. Longer gaps use F4 on complete dates and the underlying gauge and grid blend on partial edge dates. A daily constraint can adjust either estimate. `wet_probability` is null because this deterministic path does not estimate a wet likelihood.
+- `hourly.rain_control` is zero for retained or unconstrained values, 1 for an estimate constrained by an aligned daily total and 2 for the proportional observation-time correction. Bit 8 in `fill_mask` marks every estimated precipitation value. Bit 8 in `review_mask` marks a replaced report. `obs_precip_mm` holds the original value.
+- `rain_alignment` stores agreement by station and daily source. `rain_fits` counts total gaps in hours, short outages in hours and short hours with insufficient fit support. `rain_review` lists screened and retained tail reports plus additional episode exclusions. Its `hr` is the UTC index. `rain_episodes` holds supporting station-day comparisons. `sensor_review` records the earlier thermal intervals.
+- `rain_windows` holds 24-hour windows with missing reports and a qualifying control, keyed by station and UTC start. `clock_level` is zero for ordinary local dates. Values 1 and 2 indicate a qualified reporting hour with at least 80% and 95% wet agreement respectively. `route` values 1–4 allocate missing mass by the predicted hourly series, grid, regional gauges or uniform timing. A negative value means an observation conflict (−1) or an overlapping shifted window (−2). The weight is zero for skipped controls, one for aligned dates or the missing fraction for shifted dates. `after_mm` equals `before_mm` plus the weighted difference from `reported_mm` within numerical tolerance.
+- Join `rain_support` to `support` on station, year `y` and month `m` for observed, estimated, controlled and reviewed hours. `estimated_rain_extremes` identifies modeled values above 100 mm in one hour for inspection. No probability or quality grade follows from reconstruction alone.
+
+### Peak estimates and support
+
+Use `stations.mx30_factor` and `mx30_method`. `fullhart_factor` remains null where a published coefficient was unavailable. In those cases `i7_factors` stores the station estimate, draw quantiles and support, and `i7_monthly` stores the warm-event calibration diagnostics. `monthly.mx1_mm_h` is the mean of maximum hourly depths across complete instances of that calendar month. `mx30_mm_h` is this rate times the selected station factor. Both assembled and observed monthly calculations apply the same factor. The observed baseline uses the original QC fields, including reports subsequently flagged. The assembled record replaces flagged reports. Missing observations, undefined moments and unavailable transitions remain null in the relevant fields.

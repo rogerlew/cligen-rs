@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-ghcn-climate](20261230-ghcn-climate/package.md) | EXECUTED-COMPLETE — Assembled unmasked rainfall and the full DuckDB climate archive for 1,077 GHCN stations with 12,924 monthly profiles. |
 | [20261230-ghcn-multivariate](20261230-ghcn-multivariate/package.md) | EXECUTED-COMPLETE — Reconstructed temperature, RH, dew point, wind and solar for 1,077 GHCN stations over 213,529,709 hours. |
 | [20261230-ghcn-rain-o7](20261230-ghcn-rain-o7/package.md) | EXECUTED-COMPLETE — Confirmed O7 on new IDs and reconstructed all 1,077 national precipitation test windows. |
 | [20261230-ghcn-rain-obstime](20261230-ghcn-rain-obstime/package.md) | EXECUTED-COMPLETE — Tested NOAA observation times and proportional daily adjustments on 268 additional stations. |
