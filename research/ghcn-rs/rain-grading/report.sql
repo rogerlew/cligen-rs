@@ -26,6 +26,13 @@ COPY (SELECT cohort,gap,count(*) AS months,count(DISTINCT station) AS stations,
  round(avg(abs(era_peak-peak)),3) AS era_mmh,round(avg(abs(storm_peak-peak)),3) AS storm_mmh,round(avg(abs(hybrid_peak-peak)),3) AS hybrid_mmh
  FROM months JOIN sites USING(station) GROUP BY ALL ORDER BY 1,2)
  TO '../artifacts/months.csv' (HEADER);
+-- Post-fit diagnostics. Do not assign a station grade from these subsets.
+COPY (SELECT cohort,CASE WHEN controlled=0 THEN 'none' WHEN controlled=day(last_day(dt_month))
+      THEN 'all' ELSE 'some' END AS days_controlled,count(*) AS months,
+      round(avg(abs(era_depth-depth)),3) AS era_mm,round(avg(abs(storm_depth-depth)),3) AS storm_mm,
+      round(avg(abs(hybrid_depth-depth)),3) AS hybrid_mm,round(avg(abs(hybrid_peak-peak)),3) AS hybrid_mmh
+      FROM months JOIN sites USING(station) WHERE gap=30 GROUP BY ALL ORDER BY 1,2)
+      TO '../artifacts/controls.csv' (HEADER);
 CREATE TABLE stats AS SELECT station,count(*) AS n,count(DISTINCT quarter(dt_month)) AS quarters,
  count(DISTINCT year(dt_month)) AS years,sum(controlled) AS controlled_days,
  avg(abs(era_depth-depth) ORDER BY dt_month) AS era_depth,

@@ -1,0 +1,7 @@
+cohort,days_controlled,months,era_mm,storm_mm,hybrid_mm,hybrid_mmh
+daily,all,5237,24.087,26.896,4.652,4.584
+daily,none,201,22.636,30.085,30.085,8.562
+daily,some,155,26.252,25.166,11.478,4.287
+hourly,all,4385,24.21,27.468,2.354,4.452
+hourly,none,138,21.563,23.913,23.913,7.35
+hourly,some,31,33.506,34.697,12.939,6.451

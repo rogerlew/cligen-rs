@@ -28,29 +28,30 @@ COPY (WITH v AS (SELECT station,a+generate_subscripts(vals,1)-1 AS hr,unnest(val
  masked AS (SELECT station,hr,IF(coalesce(gap,0)>0,NULL,amount) AS amount FROM v LEFT JOIN reports USING(station,hr))
  SELECT station,min(hr) AS start_hr,list(amount ORDER BY hr) AS vals FROM masked GROUP BY 1 ORDER BY 1)
  TO 'donors.parquet' (FORMAT parquet);
+SELECT IF(countif(observed*10<>round(observed*10))=0,'ok',error('hourly precision')) FROM reports;
 CREATE TABLE visible AS
  SELECT station,date '1980-01-01'+((hr+offset_hours)//24)::INTEGER AS dt,
- IF(count(observed)=24,sum(observed ORDER BY hr),NULL) AS total
+ IF(count(observed)=24,sum(round(observed*10)::BIGINT),NULL) AS total
  FROM reports JOIN sites USING(station) GROUP BY 1,2;
 CREATE TABLE m AS SELECT station,month_start,line,first_day,stop_day FROM d.monthly JOIN sites USING(station)
  WHERE element='PRCP' AND month_start<stop_day AND last_day(month_start)>=first_day;
 CREATE TABLE daily AS WITH c AS (
  SELECT station,month_start+i::INT AS dt,substring(line,22+8*i,8) AS cell FROM m CROSS JOIN range(31) t(i)
  WHERE dt>=first_day AND dt<stop_day AND dt<=last_day(month_start))
- SELECT station,dt,cell[8] AS source,cell[:5]::INT/10. AS mm FROM c WHERE cell[:5]::INT>=0
+ SELECT station,dt,cell[8] AS source,cell[:5]::INT AS tenths FROM c WHERE cell[:5]::INT>=0
  AND cell[6] IN (' ','T') AND cell[7]=' ' AND cell[8] NOT IN (' ','S','2','M');
 CREATE TABLE alignment AS WITH triples AS (
  SELECT station,dt,total,lag(total) OVER w AS prev,lead(total) OVER w AS nxt FROM visible
  WINDOW w AS (PARTITION BY station ORDER BY dt)),
  scores AS (
- SELECT station,source,count(*) AS n,countif(abs(total-mm)<=greatest(1.,mm*.1)) AS matches,
- sum(abs(total-mm) ORDER BY dt) AS err,sum(abs(prev-mm) ORDER BY dt) AS earlier,sum(abs(nxt-mm) ORDER BY dt) AS later
+ SELECT station,source,count(*) AS n,countif(abs(total-tenths)*10<=greatest(100,tenths)) AS matches,
+ sum(abs(total-tenths) ORDER BY dt)/10. AS err,sum(abs(prev-tenths) ORDER BY dt)/10. AS earlier,sum(abs(nxt-tenths) ORDER BY dt)/10. AS later
  FROM triples JOIN daily USING(station,dt)
- WHERE total IS NOT NULL AND prev IS NOT NULL AND nxt IS NOT NULL AND (total>0 OR mm>0)
+ WHERE total IS NOT NULL AND prev IS NOT NULL AND nxt IS NOT NULL AND (total>0 OR tenths>0)
  GROUP BY 1,2)
  SELECT *,n>=30 AND matches*5>=n*4 AND err<least(earlier,later) AS pass FROM scores;
 COPY (FROM alignment ORDER BY station,source) TO 'alignment.parquet' (FORMAT parquet);
-COPY (SELECT station,list(IF(pass,mm,NULL) ORDER BY dt) AS totals
+COPY (SELECT station,list(IF(pass,tenths/10.,NULL) ORDER BY dt) AS totals
  FROM visible LEFT JOIN daily USING(station,dt) LEFT JOIN alignment USING(station,source)
  GROUP BY 1 ORDER BY 1) TO 'control.parquet' (FORMAT parquet);
 SELECT count(*),countif(pass),count(DISTINCT station) FILTER(pass) FROM alignment;
