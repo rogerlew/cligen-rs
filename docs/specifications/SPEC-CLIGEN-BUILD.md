@@ -1,6 +1,6 @@
 # Reproducible climate database builds
 
-**B1–B4 implemented through private candidates • B5–B6 pending** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
+**B1–B5 implemented through private paired publication • B6 pending** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
 
 A clean checkout, a locked toolchain and a documented input snapshot must
 suffice to rebuild either station database offline. The second build must

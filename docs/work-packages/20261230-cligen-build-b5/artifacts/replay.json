@@ -1,0 +1,225 @@
+{
+  "snapshot_id": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+  "distribution_approved": false,
+  "receipt": {
+    "plan": {
+      "elapsed_ms": 59560,
+      "state": "pending",
+      "count": 24,
+      "required_bytes": 68719476736,
+      "available_bytes": 75424579584
+    },
+    "build": {
+      "elapsed_ms": 1376160,
+      "state": "built",
+      "count": 24,
+      "required_bytes": 68719476736,
+      "available_bytes": 75481268224,
+      "pointer_changed": true
+    },
+    "repeat": {
+      "elapsed_ms": 280803,
+      "state": "reuse",
+      "count": 24,
+      "required_bytes": 0,
+      "available_bytes": 32472891392,
+      "pointer_changed": false
+    },
+    "verify": {
+      "elapsed_ms": 232443,
+      "state": "reuse",
+      "count": 24,
+      "required_bytes": 0,
+      "available_bytes": 33590222848,
+      "pointer_changed": false
+    }
+  },
+  "files": {
+    "ghcn": {
+      "path": "releases/641550c2b4c175ee7bfff7e82ee5100c76e31749659b5a8f1fc37187021c8d68/climate.duckdb",
+      "bytes": 5573980160,
+      "schema": "station-climate-v4",
+      "sha256": "79889704194f3760c7a6dac5b0a1b9e6b8ef9cb7e0b710dc7c7940e1eb209e76",
+      "shared_inode": true,
+      "read_only": true,
+      "solo_kit": {
+        "bytes": 242399483,
+        "files": 130,
+        "sha256": "7afb3e6912ec626adcc32b2556ce07de77445304a8a1ef7424c041ea493fc2aa"
+      },
+      "pair_kit": {
+        "bytes": 242399580,
+        "files": 130,
+        "sha256": "95ea5bf2bb9ed2b329a28914442ea13b5f0c2c7806dc6982efaa21eb85d6216e"
+      }
+    },
+    "snotel": {
+      "path": "releases/89e91c7371b1449fcd727666e946912bbd8de2fe3dcb146abcca06bb6cfb16b9/climate.duckdb",
+      "bytes": 8008511488,
+      "schema": "snotel-climate-v3",
+      "sha256": "af786b0ce3e651ea6c77c184c361b3d79cd2c5b0157a67eb85a5a53a96d8efde",
+      "shared_inode": true,
+      "read_only": true,
+      "solo_kit": {
+        "bytes": 248025118,
+        "files": 50,
+        "sha256": "db8713effa2e402380fff06c0b386ea433d61aae3c31986820130f218237c4ab"
+      },
+      "pair_kit": {
+        "bytes": 248025215,
+        "files": 50,
+        "sha256": "53224ddd1e4a5345632cf4be8c48e43b2123832da8ffda6d24a35f4d726af812"
+      }
+    }
+  },
+  "workers": {
+    "stage=archive rayon=6 polars=1": 2,
+    "stage=controls rayon=6 polars=1": 1,
+    "stage=extract rayon=6 polars=1": 1,
+    "stage=humidity rayon=6 polars=1": 1,
+    "stage=i7 rayon=6 polars=1": 1,
+    "stage=ingest rayon=6 polars=1": 1,
+    "stage=intake rayon=6 polars=1": 1,
+    "stage=model rayon=6 polars=1": 1,
+    "stage=panel rayon=6 polars=1": 1,
+    "stage=population rayon=6 polars=1": 1,
+    "stage=precipitation rayon=6 polars=1": 1,
+    "stage=project rayon=6 polars=1": 1,
+    "stage=publish rayon=6 polars=1": 1,
+    "stage=screen rayon=6 polars=1": 2,
+    "stage=solar rayon=6 polars=1": 2,
+    "stage=stage rayon=6 polars=1": 1,
+    "stage=temperature rayon=6 polars=1": 1,
+    "stage=thermal rayon=6 polars=1": 1,
+    "stage=vectors rayon=6 polars=1": 1,
+    "stage=wind rayon=6 polars=1": 2
+  },
+  "stage_timings": [
+    {
+      "network": "snotel",
+      "stage": "screen",
+      "elapsed_ms": 24597
+    },
+    {
+      "network": "snotel",
+      "stage": "project",
+      "elapsed_ms": 10571
+    },
+    {
+      "network": "snotel",
+      "stage": "temperature",
+      "elapsed_ms": 9015
+    },
+    {
+      "network": "snotel",
+      "stage": "panel",
+      "elapsed_ms": 18326
+    },
+    {
+      "network": "snotel",
+      "stage": "precipitation",
+      "elapsed_ms": 5922
+    },
+    {
+      "network": "snotel",
+      "stage": "solar",
+      "elapsed_ms": 2694
+    },
+    {
+      "network": "snotel",
+      "stage": "wind",
+      "elapsed_ms": 5458
+    },
+    {
+      "network": "snotel",
+      "stage": "humidity",
+      "elapsed_ms": 10265
+    },
+    {
+      "network": "snotel",
+      "stage": "archive",
+      "elapsed_ms": 173782
+    },
+    {
+      "network": "ghcn",
+      "stage": "screen",
+      "elapsed_ms": 126473
+    },
+    {
+      "network": "ghcn",
+      "stage": "intake",
+      "elapsed_ms": 5621
+    },
+    {
+      "network": "ghcn",
+      "stage": "population",
+      "elapsed_ms": 9300
+    },
+    {
+      "network": "ghcn",
+      "stage": "stage",
+      "elapsed_ms": 54297
+    },
+    {
+      "network": "ghcn",
+      "stage": "vectors",
+      "elapsed_ms": 55655
+    },
+    {
+      "network": "ghcn",
+      "stage": "solar",
+      "elapsed_ms": 6262
+    },
+    {
+      "network": "ghcn",
+      "stage": "wind",
+      "elapsed_ms": 49399
+    },
+    {
+      "network": "ghcn",
+      "stage": "thermal",
+      "elapsed_ms": 300905
+    },
+    {
+      "network": "ghcn",
+      "stage": "controls",
+      "elapsed_ms": 9389
+    },
+    {
+      "network": "ghcn",
+      "stage": "extract",
+      "elapsed_ms": 31370
+    },
+    {
+      "network": "ghcn",
+      "stage": "ingest",
+      "elapsed_ms": 11391
+    },
+    {
+      "network": "ghcn",
+      "stage": "model",
+      "elapsed_ms": 37279
+    },
+    {
+      "network": "ghcn",
+      "stage": "publish",
+      "elapsed_ms": 168252
+    },
+    {
+      "network": "ghcn",
+      "stage": "i7",
+      "elapsed_ms": 6163
+    },
+    {
+      "network": "ghcn",
+      "stage": "archive",
+      "elapsed_ms": 132759
+    }
+  ],
+  "pointer_sha256": "644c2b3c8d3154aa515d6fc947389d7bef728d5a484bf61eeddf190e93ecbca6",
+  "stat_proof_sha256": "e9694bb786345e4f2a7f1fab938fc215ca74f54a99b0e92984c25ea8da2cb364",
+  "same_release_and_receipt_metadata": true,
+  "previous_mapping": {},
+  "solo_free_bytes_before_retirement": 32514568192,
+  "solo_free_bytes_after_retirement": 75424591872
+}

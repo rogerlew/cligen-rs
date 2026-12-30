@@ -16,7 +16,7 @@ after proof of recovery.
 - [x] 2026-12-30 19:34 UTC. [B2](../work-packages/20261230-cligen-build-b2/package.md) verified portable intake, daily parity and relocation.
 - [x] 2026-12-30 21:00 UTC. [B3](../work-packages/20261230-cligen-build-b3/package.md) matched all 25 GHCN scientific relations and verified reconstructed provenance. The historical identity differs.
 - [x] 2026-12-30 21:36 UTC. [B4](../work-packages/20261230-cligen-build-b4/package.md) rebuilt SNOTEL v3. All 652 hourly signatures matched. Six summaries reproduced exactly under serial recalculation and differ from the historical parallel reductions.
-- [ ] B5. Prove clean, independent rebuilds and combined publication.
+- [x] 2026-12-30 23:19 UTC. [B5](../work-packages/20261230-cligen-build-b5/package.md) rebuilt both networks independently and as an atomic private pair. All station signatures matched. Both external audits explained the strict differences. Repeat and verify reused all 24 stages.
 - [ ] B6. Benchmark incremental work and prove safe reclamation.
 
 ## Surprises & Discoveries
@@ -95,11 +95,11 @@ The [SNOTEL guide](../../research/cligen-build/README.md#b4-snotel-v3-candidate)
 covers the nine stages, strict audit and recalculation. The B4 cold
 build took 410.939 seconds. A repeat verified and reused all nine stages
 in 139.910 seconds. A separate verify took 127.098 seconds.
-For a fresh B5 volume budget 96 GiB free
-for sequential builds with transient publication copies, 108 GiB for
-concurrent builds or 218 GiB including a local input copy. The design
-volume had 17.92 GiB free during B0. At B5 record the old and
-new logical signatures, unresolved differences and proof of isolation.
+B5 used a 64 GiB serial budget with immutable hard-linked releases
+and the existing read-only inputs. B0 estimated 96 GiB with transient
+publication copies and 108 GiB with concurrent construction. Those
+layouts were not tested. Use the [B5 operator guide](../../research/cligen-build/README.md#b5-local-release-pair)
+for the real national store.
 At B6 compare measured cold, warm, incremental and recovery costs against
 the original goal. Record the retained bytes and the space actually freed
 in the disposable test store.
@@ -235,7 +235,7 @@ done
 ```
 
 Run the following interface against the B1 synthetic fixtures. For real
-networks use the separate B3 and B4 guides linked above. `INPUTS`
+networks use the B3, B4 and B5 guides linked above. `INPUTS`
 and `STORE` are operator-supplied absolute paths to separate directories.
 `REFERENCE` points to the separately mounted verifier baseline directory.
 For B1 the fixture directory supplies the baseline. Put DuckDB 2.0.1 on
@@ -256,10 +256,11 @@ args=(--snapshot "$INPUTS/snapshot.json" --store "$STORE")
 "$exe" clean --all "${args[@]}" --intermediates
 ```
 
-Production adapters require the matching kit. Use separate empty
-stores. Expect candidate paths and zero executed stages on repeat.
-Independent comparison is separate from cache verification. Combined
-publication and cleanup belong to B5 and B6.
+With a single kit, national adapters build private candidates. With
+both kits they build a private release mapping, even when selecting
+one network. The B5 external checks run separately from cache verification.
+The fixture full comparison and cleanup commands do not operate on
+national stores. B6 covers incremental recovery and reclamation.
 
 ## Validation and Acceptance
 
@@ -314,3 +315,6 @@ the distinction between scientific parity and historical provenance.
 
 Revision 2026-12-30 B4. Recorded the deterministic SNOTEL calculation,
 independent verification, observed historical differences and timings.
+
+Revision 2026-12-30 B5. Recorded the serial admission budget,
+the private paired release interface and independent equivalence checks.

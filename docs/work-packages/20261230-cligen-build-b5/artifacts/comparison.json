@@ -1,0 +1,639 @@
+{
+  "snapshot": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+  "baseline_sha256": "2a79e11424f59f8dbf39baf047d4bd6990bf52d6a61fb4ce3af693d6289341cd",
+  "distribution_approved": false,
+  "ghcn": {
+    "strict_matches": 25,
+    "reference_sha256": "c5b1065ccb91c1e8ff228066a35cc1f505cc5f8ab64c450bc936f37785456483",
+    "solo": {
+      "source_changes": {
+        "climate/station-rain-rebuild/bind.sh": 1,
+        "climate/weather.duckdb": 1,
+        "station-expanded/bind.sh": 1,
+        "wind vectors": 722
+      },
+      "provenance_sha256": "3cb640d950497810304c1fb708f60be5e63fc50c2a48a07e786e9738dc084cf7",
+      "verified_wind_pairs": 161220270,
+      "storm_diagnostics": {
+        "storm-hours.csv": "cfbbdb0687c87be645813a5e21e6f62606c4418896027c8a22b5775a05aedddf",
+        "actions.csv": "233b7163fbd42c2dac74c60fd4a7359c469c547c7d7adcb04367e54b38d5bc21",
+        "check-days.csv": "f7b600ae6b5425f2d6dd0b16616fae3641d4a67fb05e62bd85733573efcb8fa2"
+      },
+      "stations": "c2a5223ef61f3388cb224b25609041b2714c366d2cb66ce33c19cceece426ef6",
+      "artifact_sha256": "2cd939be4c2f794c13d6d0dd202f09f480c6b525a3e14fe1385536bc0b230930",
+      "comparison_sha256": "759e12d524c5e7c5ea02bdb38510e5679c3fd9395befd0d822931e64754f5a9e",
+      "rayon_workers": 8,
+      "stages": 15,
+      "elapsed_ms": 1628556
+    },
+    "pair": {
+      "source_changes": {
+        "climate/station-rain-rebuild/bind.sh": 1,
+        "climate/weather.duckdb": 1,
+        "station-expanded/bind.sh": 1,
+        "wind vectors": 727
+      },
+      "provenance_sha256": "b44c3ae0e098b2977d4f54d7ee34c1377f4623fa0405b9d3257617088b60b6c0",
+      "verified_wind_pairs": 161220270,
+      "storm_diagnostics": {
+        "storm-hours.csv": "cfbbdb0687c87be645813a5e21e6f62606c4418896027c8a22b5775a05aedddf",
+        "actions.csv": "233b7163fbd42c2dac74c60fd4a7359c469c547c7d7adcb04367e54b38d5bc21",
+        "check-days.csv": "f7b600ae6b5425f2d6dd0b16616fae3641d4a67fb05e62bd85733573efcb8fa2"
+      },
+      "stations": "c2a5223ef61f3388cb224b25609041b2714c366d2cb66ce33c19cceece426ef6",
+      "artifact_sha256": "79889704194f3760c7a6dac5b0a1b9e6b8ef9cb7e0b710dc7c7940e1eb209e76",
+      "comparison_sha256": "ec153c06f7abf8cdf3f045771b1cfb40738f7fb7652fcff0403c83831bcfffbd",
+      "rayon_workers": 6,
+      "stages": 15,
+      "elapsed_ms": 1014804
+    },
+    "tables": [
+      {
+        "table": "annual",
+        "rows": 24961,
+        "strict_b0": true,
+        "baseline": "4f7b0bc275a787aa7c2f65620853f040c6a0ce56777887d61d031ff70065cac2",
+        "solo": "4f7b0bc275a787aa7c2f65620853f040c6a0ce56777887d61d031ff70065cac2",
+        "pair": "4f7b0bc275a787aa7c2f65620853f040c6a0ce56777887d61d031ff70065cac2",
+        "evidence": "exact"
+      },
+      {
+        "table": "daily",
+        "rows": 8898006,
+        "strict_b0": true,
+        "baseline": "1e4f4de275bab605db03b87c36b8bf77c343e7cacb5509385b543b3ad2c9413a",
+        "solo": "1e4f4de275bab605db03b87c36b8bf77c343e7cacb5509385b543b3ad2c9413a",
+        "pair": "1e4f4de275bab605db03b87c36b8bf77c343e7cacb5509385b543b3ad2c9413a",
+        "evidence": "exact"
+      },
+      {
+        "table": "element_support",
+        "rows": 6462,
+        "strict_b0": true,
+        "baseline": "402b155556eb82ead34751dca9aa707ea4eef07a6505485e86cb0444da626c6b",
+        "solo": "402b155556eb82ead34751dca9aa707ea4eef07a6505485e86cb0444da626c6b",
+        "pair": "402b155556eb82ead34751dca9aa707ea4eef07a6505485e86cb0444da626c6b",
+        "evidence": "exact"
+      },
+      {
+        "table": "estimated_rain_extremes",
+        "rows": 8,
+        "strict_b0": true,
+        "baseline": "3287ce4a685c18176416216ba74e09fa94e5ddbb0f34de3e9e39a0d795179e89",
+        "solo": "3287ce4a685c18176416216ba74e09fa94e5ddbb0f34de3e9e39a0d795179e89",
+        "pair": "3287ce4a685c18176416216ba74e09fa94e5ddbb0f34de3e9e39a0d795179e89",
+        "evidence": "exact"
+      },
+      {
+        "table": "flags",
+        "rows": 6,
+        "strict_b0": true,
+        "baseline": "d9a7e7b71cffb5fb21e43e620741e3e4aac76f7a93f54d544745384c59e553dd",
+        "solo": "d9a7e7b71cffb5fb21e43e620741e3e4aac76f7a93f54d544745384c59e553dd",
+        "pair": "d9a7e7b71cffb5fb21e43e620741e3e4aac76f7a93f54d544745384c59e553dd",
+        "evidence": "exact"
+      },
+      {
+        "table": "hourly",
+        "rows": 213529709,
+        "strict_b0": true,
+        "baseline": "53fc97d8f2de69c52df1ae10e953ac1e88644e4b8911dbd69daa9f14476abb30",
+        "solo": "53fc97d8f2de69c52df1ae10e953ac1e88644e4b8911dbd69daa9f14476abb30",
+        "pair": "53fc97d8f2de69c52df1ae10e953ac1e88644e4b8911dbd69daa9f14476abb30",
+        "evidence": "exact"
+      },
+      {
+        "table": "i7_factors",
+        "rows": 19,
+        "strict_b0": true,
+        "baseline": "03272bc08f04e475beed5ecd1c82efcd70dcbea822ef5189186a6e4667c3f027",
+        "solo": "03272bc08f04e475beed5ecd1c82efcd70dcbea822ef5189186a6e4667c3f027",
+        "pair": "03272bc08f04e475beed5ecd1c82efcd70dcbea822ef5189186a6e4667c3f027",
+        "evidence": "exact"
+      },
+      {
+        "table": "i7_monthly",
+        "rows": 166,
+        "strict_b0": true,
+        "baseline": "02bf0986c3522a07c68711b2cd28529e760f29f6dce014863107cdcf204a83d6",
+        "solo": "02bf0986c3522a07c68711b2cd28529e760f29f6dce014863107cdcf204a83d6",
+        "pair": "02bf0986c3522a07c68711b2cd28529e760f29f6dce014863107cdcf204a83d6",
+        "evidence": "exact"
+      },
+      {
+        "table": "identity",
+        "rows": 1,
+        "strict_b0": false,
+        "baseline": "4ea95eed38ae4f734b995b457331e5214f0ebd4a630b909c09fd6a87fdd47ff3",
+        "solo": "aff6506845e3e432277f727a543995c85f2a69a36aa21cc20aa148f55d87e554",
+        "pair": "95534b70eb6ad95ca61bc86257f24a7223ad48d2873d2dfa48d4c890bb182101",
+        "evidence": "typed lineage"
+      },
+      {
+        "table": "links",
+        "rows": 21891,
+        "strict_b0": true,
+        "baseline": "e817dd2f75d32e7e5f5c1122dcf3107c4b6f9b314fc79d9431a2924ac7bb4800",
+        "solo": "e817dd2f75d32e7e5f5c1122dcf3107c4b6f9b314fc79d9431a2924ac7bb4800",
+        "pair": "e817dd2f75d32e7e5f5c1122dcf3107c4b6f9b314fc79d9431a2924ac7bb4800",
+        "evidence": "exact"
+      },
+      {
+        "table": "monthly",
+        "rows": 12924,
+        "strict_b0": true,
+        "baseline": "949ee6ce9ff417ddba33a2fc37102ceaa0fe5a349b0168910fd6464b3f876bb6",
+        "solo": "949ee6ce9ff417ddba33a2fc37102ceaa0fe5a349b0168910fd6464b3f876bb6",
+        "pair": "949ee6ce9ff417ddba33a2fc37102ceaa0fe5a349b0168910fd6464b3f876bb6",
+        "evidence": "exact"
+      },
+      {
+        "table": "monthly_change",
+        "rows": 12924,
+        "strict_b0": true,
+        "baseline": "80fe6bbff72550650643dd7e39499d032971ec84255232ec3d1eb07023d630b9",
+        "solo": "80fe6bbff72550650643dd7e39499d032971ec84255232ec3d1eb07023d630b9",
+        "pair": "80fe6bbff72550650643dd7e39499d032971ec84255232ec3d1eb07023d630b9",
+        "evidence": "exact"
+      },
+      {
+        "table": "observed_monthly",
+        "rows": 12924,
+        "strict_b0": true,
+        "baseline": "1514b55f46e6b47aed8f81b60e6103f2a2a4d3379072b3534aff2b657fd7e303",
+        "solo": "1514b55f46e6b47aed8f81b60e6103f2a2a4d3379072b3534aff2b657fd7e303",
+        "pair": "1514b55f46e6b47aed8f81b60e6103f2a2a4d3379072b3534aff2b657fd7e303",
+        "evidence": "exact"
+      },
+      {
+        "table": "rain_alignment",
+        "rows": 2654,
+        "strict_b0": true,
+        "baseline": "cdadb2de045d43666d2de3d839c27237d061798dae6634fc6c574d127dc8d440",
+        "solo": "cdadb2de045d43666d2de3d839c27237d061798dae6634fc6c574d127dc8d440",
+        "pair": "cdadb2de045d43666d2de3d839c27237d061798dae6634fc6c574d127dc8d440",
+        "evidence": "exact"
+      },
+      {
+        "table": "rain_blocks",
+        "rows": 427773,
+        "strict_b0": true,
+        "baseline": "7d4e1659d95fce7cd403fa79ef7d2ca3322ef1ac1ed2284e2d01030128d81be2",
+        "solo": "7d4e1659d95fce7cd403fa79ef7d2ca3322ef1ac1ed2284e2d01030128d81be2",
+        "pair": "7d4e1659d95fce7cd403fa79ef7d2ca3322ef1ac1ed2284e2d01030128d81be2",
+        "evidence": "exact"
+      },
+      {
+        "table": "rain_episodes",
+        "rows": 52,
+        "strict_b0": true,
+        "baseline": "0cea30d0025301e2a555e8f119a865a409d86df8ec32dbf11331f3d059603110",
+        "solo": "0cea30d0025301e2a555e8f119a865a409d86df8ec32dbf11331f3d059603110",
+        "pair": "0cea30d0025301e2a555e8f119a865a409d86df8ec32dbf11331f3d059603110",
+        "evidence": "exact"
+      },
+      {
+        "table": "rain_fits",
+        "rows": 1077,
+        "strict_b0": true,
+        "baseline": "9901cbff0926d0eaa9469b2b788c517f21cad2b830a2588c3b08794b83e93b44",
+        "solo": "9901cbff0926d0eaa9469b2b788c517f21cad2b830a2588c3b08794b83e93b44",
+        "pair": "9901cbff0926d0eaa9469b2b788c517f21cad2b830a2588c3b08794b83e93b44",
+        "evidence": "exact"
+      },
+      {
+        "table": "rain_review",
+        "rows": 1783,
+        "strict_b0": true,
+        "baseline": "7a08f0c799e26b79911bfbe573e262289705ae8ce8813ce5ac1561c2da862594",
+        "solo": "7a08f0c799e26b79911bfbe573e262289705ae8ce8813ce5ac1561c2da862594",
+        "pair": "7a08f0c799e26b79911bfbe573e262289705ae8ce8813ce5ac1561c2da862594",
+        "evidence": "exact"
+      },
+      {
+        "table": "rain_support",
+        "rows": 292908,
+        "strict_b0": true,
+        "baseline": "5694e4ed3026847a4d377f40230a428259965041b80dd37a9130991ce423b959",
+        "solo": "5694e4ed3026847a4d377f40230a428259965041b80dd37a9130991ce423b959",
+        "pair": "5694e4ed3026847a4d377f40230a428259965041b80dd37a9130991ce423b959",
+        "evidence": "exact"
+      },
+      {
+        "table": "rain_timing_review",
+        "rows": 281,
+        "strict_b0": true,
+        "baseline": "5587958385a31c64756b8172372c3bfa0b28223498c781a4cba9075985f29f49",
+        "solo": "5587958385a31c64756b8172372c3bfa0b28223498c781a4cba9075985f29f49",
+        "pair": "5587958385a31c64756b8172372c3bfa0b28223498c781a4cba9075985f29f49",
+        "evidence": "exact"
+      },
+      {
+        "table": "rain_windows",
+        "rows": 983804,
+        "strict_b0": true,
+        "baseline": "d3836f316c7920b0f56d5295f41d0b626d9e3fd892d94064dde013a4304f0ec4",
+        "solo": "d3836f316c7920b0f56d5295f41d0b626d9e3fd892d94064dde013a4304f0ec4",
+        "pair": "d3836f316c7920b0f56d5295f41d0b626d9e3fd892d94064dde013a4304f0ec4",
+        "evidence": "exact"
+      },
+      {
+        "table": "reviewed",
+        "rows": 388417,
+        "strict_b0": true,
+        "baseline": "34deca4f2a0a38b16f32c9046a3ea03c4fa448093972942bc384ca8cf543171c",
+        "solo": "34deca4f2a0a38b16f32c9046a3ea03c4fa448093972942bc384ca8cf543171c",
+        "pair": "34deca4f2a0a38b16f32c9046a3ea03c4fa448093972942bc384ca8cf543171c",
+        "evidence": "exact"
+      },
+      {
+        "table": "sensor_review",
+        "rows": 11,
+        "strict_b0": true,
+        "baseline": "6ed04fa920d0e61ec8ee805fe3718459752ecb8bb14b1e23750b8a1e4d7a5f56",
+        "solo": "6ed04fa920d0e61ec8ee805fe3718459752ecb8bb14b1e23750b8a1e4d7a5f56",
+        "pair": "6ed04fa920d0e61ec8ee805fe3718459752ecb8bb14b1e23750b8a1e4d7a5f56",
+        "evidence": "exact"
+      },
+      {
+        "table": "sources",
+        "rows": 39965,
+        "strict_b0": false,
+        "baseline": "52b9acc3d7d964a84afdf8f3ecc434823a66372886d1467e42fb297604632e0f",
+        "solo": "3d76c4e645d9434ab38440551c9e6957a8d249a6d66db6f251e782f90c1be0f0",
+        "pair": "765ae825a5e678f21b73f98580d59a70d24743b90cd6fe2df81c79d278f3275b",
+        "evidence": "typed lineage"
+      },
+      {
+        "table": "stations",
+        "rows": 1077,
+        "strict_b0": true,
+        "baseline": "098e3c6c5336353edd063af455340f228747ced4611371c9f6da8327ab0c3e7a",
+        "solo": "098e3c6c5336353edd063af455340f228747ced4611371c9f6da8327ab0c3e7a",
+        "pair": "098e3c6c5336353edd063af455340f228747ced4611371c9f6da8327ab0c3e7a",
+        "evidence": "exact"
+      },
+      {
+        "table": "support",
+        "rows": 292908,
+        "strict_b0": true,
+        "baseline": "7a231b97edf4a524baaba0beba05432ae6c4f341504c8fbc4f3a21464690fe14",
+        "solo": "7a231b97edf4a524baaba0beba05432ae6c4f341504c8fbc4f3a21464690fe14",
+        "pair": "7a231b97edf4a524baaba0beba05432ae6c4f341504c8fbc4f3a21464690fe14",
+        "evidence": "exact"
+      },
+      {
+        "table": "wind_sectors",
+        "rows": 219708,
+        "strict_b0": true,
+        "baseline": "f6afad3f77be8a6630bae475ac6d9ab06f195cb41f84bbf93b35ea121e73562a",
+        "solo": "f6afad3f77be8a6630bae475ac6d9ab06f195cb41f84bbf93b35ea121e73562a",
+        "pair": "f6afad3f77be8a6630bae475ac6d9ab06f195cb41f84bbf93b35ea121e73562a",
+        "evidence": "exact"
+      }
+    ]
+  },
+  "snotel": {
+    "strict_matches": 21,
+    "reference_sha256": "db20db30a027467925917f07551ec6cc2eca732ed52a17e559d33550e768ee4c",
+    "solo": {
+      "controls": [
+        {
+          "porter_days": 4018,
+          "controls": 4016,
+          "prior_conflicts": 997,
+          "unresolved": 0,
+          "exact_porter": true,
+          "dsb": 139,
+          "fullhart": 513,
+          "clipped": 1,
+          "first_local": "2000-10-01 01:00:00"
+        }
+      ],
+      "serial_mismatches": [
+        [
+          "daily",
+          0
+        ],
+        [
+          "daily_controls",
+          0
+        ],
+        [
+          "monthly",
+          0
+        ],
+        [
+          "monthly_change",
+          0
+        ],
+        [
+          "observed_monthly",
+          0
+        ],
+        [
+          "wind_sectors",
+          0
+        ]
+      ],
+      "stations": "b5cfc50ebb9c92c281d721a9acb84fe719e90e57f3678292e2ddc04a5e089da0",
+      "artifact_sha256": "45ddaebcbb02d29ca63313ea41696dda9c0cd5775502cffd5075ebb6181aceab",
+      "comparison_sha256": "2f4f128b71f660680fa4fe518886aa0dc4c7245a684b0ea0406ff07b2282262b",
+      "rayon_workers": 10,
+      "stages": 9,
+      "elapsed_ms": 815074
+    },
+    "pair": {
+      "controls": [
+        {
+          "porter_days": 4018,
+          "controls": 4016,
+          "prior_conflicts": 997,
+          "unresolved": 0,
+          "exact_porter": true,
+          "dsb": 139,
+          "fullhart": 513,
+          "clipped": 1,
+          "first_local": "2000-10-01 01:00:00"
+        }
+      ],
+      "serial_mismatches": [
+        [
+          "daily",
+          0
+        ],
+        [
+          "daily_controls",
+          0
+        ],
+        [
+          "monthly",
+          0
+        ],
+        [
+          "monthly_change",
+          0
+        ],
+        [
+          "observed_monthly",
+          0
+        ],
+        [
+          "wind_sectors",
+          0
+        ]
+      ],
+      "stations": "b5cfc50ebb9c92c281d721a9acb84fe719e90e57f3678292e2ddc04a5e089da0",
+      "artifact_sha256": "af786b0ce3e651ea6c77c184c361b3d79cd2c5b0157a67eb85a5a53a96d8efde",
+      "comparison_sha256": "1bd335208391436e973c33df577ff3f71dd7f006847f0ca2e40f7e1363a9e68e",
+      "rayon_workers": 6,
+      "stages": 9,
+      "elapsed_ms": 334920
+    },
+    "tables": [
+      {
+        "table": "alternate_rh",
+        "rows": 574667,
+        "strict_b0": true,
+        "baseline": "db10853ed50949fc0ed3688eceea4abc5117c39a36f9f7a639a750007d318816",
+        "solo": "db10853ed50949fc0ed3688eceea4abc5117c39a36f9f7a639a750007d318816",
+        "pair": "db10853ed50949fc0ed3688eceea4abc5117c39a36f9f7a639a750007d318816",
+        "evidence": "exact"
+      },
+      {
+        "table": "annual",
+        "rows": 12876,
+        "strict_b0": true,
+        "baseline": "04b6d805dfbf9dce7b27c2c492c23840f17a324ca8149dbd5321de7c757c1f8d",
+        "solo": "04b6d805dfbf9dce7b27c2c492c23840f17a324ca8149dbd5321de7c757c1f8d",
+        "pair": "04b6d805dfbf9dce7b27c2c492c23840f17a324ca8149dbd5321de7c757c1f8d",
+        "evidence": "exact"
+      },
+      {
+        "table": "calendar",
+        "rows": 652,
+        "strict_b0": true,
+        "baseline": "98633f18197380d43d49e87e9f9a7098ebaacd72895ac152e69c043c1f4a8f35",
+        "solo": "98633f18197380d43d49e87e9f9a7098ebaacd72895ac152e69c043c1f4a8f35",
+        "pair": "98633f18197380d43d49e87e9f9a7098ebaacd72895ac152e69c043c1f4a8f35",
+        "evidence": "exact"
+      },
+      {
+        "table": "controls",
+        "rows": 4662394,
+        "strict_b0": true,
+        "baseline": "23ef3dde3569126d7375d3f00c230958a20199ace7e918ccdb2bc64d1d5c4016",
+        "solo": "23ef3dde3569126d7375d3f00c230958a20199ace7e918ccdb2bc64d1d5c4016",
+        "pair": "23ef3dde3569126d7375d3f00c230958a20199ace7e918ccdb2bc64d1d5c4016",
+        "evidence": "exact"
+      },
+      {
+        "table": "daily",
+        "rows": 4662470,
+        "strict_b0": false,
+        "baseline": "4992890ce704b54a29ffec4779ee1b1cd1078f957449cb9742fc442b8e3f4f73",
+        "solo": "07648f83277319d31834efe9aedc9309e739803c52a3cbacaedbcd7a79e6689b",
+        "pair": "07648f83277319d31834efe9aedc9309e739803c52a3cbacaedbcd7a79e6689b",
+        "evidence": "serial replay"
+      },
+      {
+        "table": "daily_controls",
+        "rows": 4662470,
+        "strict_b0": false,
+        "baseline": "5db9a12acbdae5f1e8147cb2b3b940dcdc9e254af128314a16f9b962935aa6a2",
+        "solo": "b311fea5c67c4457067c89c05588a4d4128bc7f79626bc22ffb12b3d23ceaa8c",
+        "pair": "b311fea5c67c4457067c89c05588a4d4128bc7f79626bc22ffb12b3d23ceaa8c",
+        "evidence": "serial replay"
+      },
+      {
+        "table": "diagnostics",
+        "rows": 20,
+        "strict_b0": true,
+        "baseline": "0232e0eb48a6f6c7011c7efbad90d27bb91d2c2b4f361be9b801e540e7877067",
+        "solo": "0232e0eb48a6f6c7011c7efbad90d27bb91d2c2b4f361be9b801e540e7877067",
+        "pair": "0232e0eb48a6f6c7011c7efbad90d27bb91d2c2b4f361be9b801e540e7877067",
+        "evidence": "exact"
+      },
+      {
+        "table": "element_support",
+        "rows": 7172,
+        "strict_b0": true,
+        "baseline": "b2052b8c75dd9a93067b9db288d274a733863e6d4e501d18ac52233e0a6678c7",
+        "solo": "b2052b8c75dd9a93067b9db288d274a733863e6d4e501d18ac52233e0a6678c7",
+        "pair": "b2052b8c75dd9a93067b9db288d274a733863e6d4e501d18ac52233e0a6678c7",
+        "evidence": "exact"
+      },
+      {
+        "table": "flags",
+        "rows": 6,
+        "strict_b0": true,
+        "baseline": "d9a7e7b71cffb5fb21e43e620741e3e4aac76f7a93f54d544745384c59e553dd",
+        "solo": "d9a7e7b71cffb5fb21e43e620741e3e4aac76f7a93f54d544745384c59e553dd",
+        "pair": "d9a7e7b71cffb5fb21e43e620741e3e4aac76f7a93f54d544745384c59e553dd",
+        "evidence": "exact"
+      },
+      {
+        "table": "grades",
+        "rows": 4,
+        "strict_b0": true,
+        "baseline": "0889f990d114ebec31f2a1255fef194b398e2e18826f5ba8c7f9da72fa85b935",
+        "solo": "0889f990d114ebec31f2a1255fef194b398e2e18826f5ba8c7f9da72fa85b935",
+        "pair": "0889f990d114ebec31f2a1255fef194b398e2e18826f5ba8c7f9da72fa85b935",
+        "evidence": "exact"
+      },
+      {
+        "table": "hourly",
+        "rows": 111898266,
+        "strict_b0": true,
+        "baseline": "8fd0bf2345481081776ed72d2ef0db42b11b00aa27b6c41b97abfd5f6d5b623c",
+        "solo": "8fd0bf2345481081776ed72d2ef0db42b11b00aa27b6c41b97abfd5f6d5b623c",
+        "pair": "8fd0bf2345481081776ed72d2ef0db42b11b00aa27b6c41b97abfd5f6d5b623c",
+        "evidence": "exact"
+      },
+      {
+        "table": "humidity_zero_runs",
+        "rows": 155243,
+        "strict_b0": true,
+        "baseline": "9a96a064e57e34d2dd9ddcbedb1e991e340df8ec238d1b19b00185bc689d286b",
+        "solo": "9a96a064e57e34d2dd9ddcbedb1e991e340df8ec238d1b19b00185bc689d286b",
+        "pair": "9a96a064e57e34d2dd9ddcbedb1e991e340df8ec238d1b19b00185bc689d286b",
+        "evidence": "exact"
+      },
+      {
+        "table": "i7_factors",
+        "rows": 139,
+        "strict_b0": true,
+        "baseline": "3b298ee8c40b2ccb600b393679c7d011ee8427f972b47befaea8877fead423ab",
+        "solo": "3b298ee8c40b2ccb600b393679c7d011ee8427f972b47befaea8877fead423ab",
+        "pair": "3b298ee8c40b2ccb600b393679c7d011ee8427f972b47befaea8877fead423ab",
+        "evidence": "exact"
+      },
+      {
+        "table": "i7_monthly",
+        "rows": 785,
+        "strict_b0": true,
+        "baseline": "e3fa521d927a7a827d4e68703777b332c59da90d8833872f87f2505415ca4e0b",
+        "solo": "e3fa521d927a7a827d4e68703777b332c59da90d8833872f87f2505415ca4e0b",
+        "pair": "e3fa521d927a7a827d4e68703777b332c59da90d8833872f87f2505415ca4e0b",
+        "evidence": "exact"
+      },
+      {
+        "table": "identity",
+        "rows": 1,
+        "strict_b0": true,
+        "baseline": "dc02e20b4ed6e2ac2e061e7edea0a6e3c73cf07ac562aac0c5fc0443871ad20b",
+        "solo": "dc02e20b4ed6e2ac2e061e7edea0a6e3c73cf07ac562aac0c5fc0443871ad20b",
+        "pair": "dc02e20b4ed6e2ac2e061e7edea0a6e3c73cf07ac562aac0c5fc0443871ad20b",
+        "evidence": "exact"
+      },
+      {
+        "table": "methods",
+        "rows": 26,
+        "strict_b0": true,
+        "baseline": "8f7d68aaf49b4cd20fdd8c0b63335a308b90519102cd83ffd3ff39418c364775",
+        "solo": "8f7d68aaf49b4cd20fdd8c0b63335a308b90519102cd83ffd3ff39418c364775",
+        "pair": "8f7d68aaf49b4cd20fdd8c0b63335a308b90519102cd83ffd3ff39418c364775",
+        "evidence": "exact"
+      },
+      {
+        "table": "monthly",
+        "rows": 7824,
+        "strict_b0": false,
+        "baseline": "a2b8efc38aedbf5df98e630ec4cfd9747be4c3f7933da91d63408dd3a809058e",
+        "solo": "a118ced85ea0c3b573f0acb32bacde8502149a06b5a7a61af5fbfc8f7bd2eb85",
+        "pair": "a118ced85ea0c3b573f0acb32bacde8502149a06b5a7a61af5fbfc8f7bd2eb85",
+        "evidence": "serial replay"
+      },
+      {
+        "table": "monthly_change",
+        "rows": 7824,
+        "strict_b0": false,
+        "baseline": "c36607ad615b10deea9d398fc929f940c0555b4a04df6b6fd0b14bf3c08212a1",
+        "solo": "86ea06254421483bd7084c801a04b1cf1ce7d17ab36e9cd3cdde077da1ff42dc",
+        "pair": "86ea06254421483bd7084c801a04b1cf1ce7d17ab36e9cd3cdde077da1ff42dc",
+        "evidence": "serial replay"
+      },
+      {
+        "table": "observed_monthly",
+        "rows": 7824,
+        "strict_b0": false,
+        "baseline": "ef101a059c212859cf6c83ccbea6a2681476e33ea0764db648b4fb4fa16878b0",
+        "solo": "e619bad03715ecc6f69a2db39b2482d3e7524ab760fed281482bd9650b2295fc",
+        "pair": "e619bad03715ecc6f69a2db39b2482d3e7524ab760fed281482bd9650b2295fc",
+        "evidence": "serial replay"
+      },
+      {
+        "table": "porter_daily",
+        "rows": 4018,
+        "strict_b0": true,
+        "baseline": "6707860fb55d81c9b9d04573fef9a93a3a61a8b77652d4765b89dff627f48b8e",
+        "solo": "6707860fb55d81c9b9d04573fef9a93a3a61a8b77652d4765b89dff627f48b8e",
+        "pair": "6707860fb55d81c9b9d04573fef9a93a3a61a8b77652d4765b89dff627f48b8e",
+        "evidence": "exact"
+      },
+      {
+        "table": "predictors",
+        "rows": 2402,
+        "strict_b0": true,
+        "baseline": "cb0898a0eac7e942c840426bb806ea0ba015218483604b580ba277bdbeb47c4a",
+        "solo": "cb0898a0eac7e942c840426bb806ea0ba015218483604b580ba277bdbeb47c4a",
+        "pair": "cb0898a0eac7e942c840426bb806ea0ba015218483604b580ba277bdbeb47c4a",
+        "evidence": "exact"
+      },
+      {
+        "table": "reviewed",
+        "rows": 787112,
+        "strict_b0": true,
+        "baseline": "3c6bd4f4000c9eeaba54262baf70c287807aea5e235534859f57af84d96df21c",
+        "solo": "3c6bd4f4000c9eeaba54262baf70c287807aea5e235534859f57af84d96df21c",
+        "pair": "3c6bd4f4000c9eeaba54262baf70c287807aea5e235534859f57af84d96df21c",
+        "evidence": "exact"
+      },
+      {
+        "table": "sources",
+        "rows": 8581,
+        "strict_b0": true,
+        "baseline": "2376e1ace5cc3da770a3208a1d8c514795a785f4959da2be26823077884af258",
+        "solo": "2376e1ace5cc3da770a3208a1d8c514795a785f4959da2be26823077884af258",
+        "pair": "2376e1ace5cc3da770a3208a1d8c514795a785f4959da2be26823077884af258",
+        "evidence": "exact"
+      },
+      {
+        "table": "stations",
+        "rows": 652,
+        "strict_b0": true,
+        "baseline": "f06cdc2c0ed4db7859edfa714d8c30284d9e1a8b52548f524f8b8faea9313b23",
+        "solo": "f06cdc2c0ed4db7859edfa714d8c30284d9e1a8b52548f524f8b8faea9313b23",
+        "pair": "f06cdc2c0ed4db7859edfa714d8c30284d9e1a8b52548f524f8b8faea9313b23",
+        "evidence": "exact"
+      },
+      {
+        "table": "support",
+        "rows": 153219,
+        "strict_b0": true,
+        "baseline": "69f6c8d48954521cbd7ac98df396e55f1f820e8b57f460186abfffa13935140b",
+        "solo": "69f6c8d48954521cbd7ac98df396e55f1f820e8b57f460186abfffa13935140b",
+        "pair": "69f6c8d48954521cbd7ac98df396e55f1f820e8b57f460186abfffa13935140b",
+        "evidence": "exact"
+      },
+      {
+        "table": "wind_review",
+        "rows": 445689,
+        "strict_b0": true,
+        "baseline": "5d818d003ebf6f25f07b14011135ca741a85530aea1fbd7ff2625c529de86803",
+        "solo": "5d818d003ebf6f25f07b14011135ca741a85530aea1fbd7ff2625c529de86803",
+        "pair": "5d818d003ebf6f25f07b14011135ca741a85530aea1fbd7ff2625c529de86803",
+        "evidence": "exact"
+      },
+      {
+        "table": "wind_sectors",
+        "rows": 133008,
+        "strict_b0": false,
+        "baseline": "43c0442b4778f085fa12d39ea544229628ab165ea5fbfca24f2805032f9c1925",
+        "solo": "04ad5c17eea2f53a368000e5c24d2be88eea77800a51bb7d2b2c843a0c975465",
+        "pair": "04ad5c17eea2f53a368000e5c24d2be88eea77800a51bb7d2b2c843a0c975465",
+        "evidence": "serial replay"
+      }
+    ]
+  }
+}

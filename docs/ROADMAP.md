@@ -24,7 +24,6 @@ archives and caches until independent recovery is proven. Follow the
 
 | Package | Deliverable | Exit evidence |
 |---|---|---|
-| B5 | Isolated clean rebuild of both networks | Independent table equivalence, reader checks and no-op replay |
 | B6 | Incremental benchmarks and safe cleanup | Bounded resource use, verified reclamation and successful recovery |
 
 [B0](work-packages/20261230-cligen-build-b0/package.md) froze the reference signatures and disk budget.
@@ -32,9 +31,10 @@ archives and caches until independent recovery is proven. Follow the
 [B2](work-packages/20261230-cligen-build-b2/package.md) verified the portable snapshot offline.
 [B3](work-packages/20261230-cligen-build-b3/package.md) reproduced all GHCN scientific tables and verified the changed source hashes.
 [B4](work-packages/20261230-cligen-build-b4/package.md) reproduced all 652 SNOTEL station signatures and verified the six summaries by serial recalculation.
-Resolve the strict GHCN provenance and SNOTEL rounding differences in B5
-before publication. Keep both historical releases. Enable cleanup only
-after recovery is proven.
+[B5](work-packages/20261230-cligen-build-b5/package.md) rebuilt the pair from relocated inputs and reused all 24 stages. All 1,729 hourly station signatures matched.
+Keep the new pair private. The verified GHCN source digests and SNOTEL
+serial reductions differ from strict B0. Preserve the historical releases.
+Measure incremental recovery and cleanup on a disposable store in B6.
 
 ## Observed U.S. hourly forcing
 
