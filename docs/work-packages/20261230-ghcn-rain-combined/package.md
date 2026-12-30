@@ -1,0 +1,15 @@
+# Daily precipitation and C5 on less complete records
+
+IN PROGRESS · feat/ghcn from b17b657a · 2026-12-30
+
+## Protocol before fitting
+
+Test whether the [screened daily total](../20261230-ghcn-rain-grading/package.md) improves on [C5](../20261230-ghcn-rain-local/package.md) in records with appreciable missingness. Can C5 help when a daily total is available, or only on dates without one?
+
+Use the [station confirmation](../20261230-ghcn-rain-confirm/package.md) candidate pool, already separated from the grading roster, previous donors and reserved sites. Select USC and USW station windows of five complete calendar years in 1996–2025, inside accepted hourly rain bounds. Require 20% to under 90% accepted rain hours before masking. Exclude overlap with the previous confirmation and all its successor experiments. Choose one qualifying window per site and one site per ERA5 cell by tagged SHA-256 order, without consulting daily coverage or rain magnitudes. Retain low calibration support. This gives 1,337 USC and 159 USW sites with 65,568,840 hours. Use fixed local standard days, interval starts and the existing hourly QC, spike and assumed-zero rules. Do not open historical held-out answers.
+
+On one date per six-day period start a calendar-selected block. Cycle through 1, 6 and 12 hours within a day, 6 and 12 hours crossing midnight, and a full day. Withhold only known answers and leave naturally missing reports unavailable. Keep the masks and answers away from the fitter. Fit on visible history in each window. Predict every actual missing run including natural gaps, irrespective of the mask. Evaluate the complete artificial blocks, complete original dates touched by them and individual known hidden hours. Report sparse station and daily control support separately from performance. Retain incomplete blocks for the individual-hour diagnostic only.
+
+Compare raw ERA5 F0, unadjusted C5 with F4 for longer outages (U5), and adjusted versions D0 and D5. Also compare D4 using F4 at every gap with the same controls. Apply C5 to runs of 1–12 hours, fitting the same scale for each exact duration with the existing fallback to C3. Use F4, the calibrated gauge and ERA5 blend, for runs over 12 hours. Preserve every visible report. Check alignment by station and daily source on visible days with both neighbors complete using the previous criteria. Reject a total below retained precipitation. Allocate residual depth across **all** missing hours of a local date, using model weights then ERA5, gauges or uniform weights if needed. Without a usable control preserve the original estimates.
+
+Primary endpoint is paired gap depth MAE for D5 versus U5 on complete partial blocks, including dates without controls. Report the mean paired station change with 2,000 bootstrap replicates within networks. Separate the effects by availability, midnight status, coverage and network. Check daily peak and depth, hidden-hour error, false wet gaps, heavy rates over 10 mm/h and bias. Diagnose the full-day arm separately. No production or grade changes.
