@@ -6,6 +6,8 @@ use rayon::prelude::*;
 use std::{collections::BTreeMap, fs::File};
 #[path = "ghcn-alpha-a2/curve.rs"]
 mod curve;
+#[path = "ghcn-alpha-a2/depth.rs"]
+mod depth;
 use curve::{Fit, Gauge, KNOTS, Sample};
 
 type Fold = (i32, i32);
@@ -44,7 +46,10 @@ fn key(df: &DataFrame, i: usize, index: &BTreeMap<String, usize>) -> Key {
     )
 }
 fn main() -> Result<()> {
-    let path = std::env::args().nth(1).unwrap();
+    let args: Vec<_> = std::env::args().collect();
+    ensure!(args.len() == 2 || (args.len() == 3 && args[2] == "--depth-models"));
+    let a3 = args.len() == 3;
+    let path = &args[1];
     let d = read("days.parquet")?;
     let requests = read("requests.parquet")?;
     let mut meta = BTreeMap::new();
@@ -100,10 +105,10 @@ fn main() -> Result<()> {
         .collect();
     let groups: Vec<_> = tasks
         .par_iter()
-        .map(|task| run(task, &events, &near))
+        .map(|task| run(task, &events, &near, a3))
         .collect();
     let rows: Vec<_> = groups.into_iter().flatten().collect();
-    ensure!(rows.len() == requests.height() * 4);
+    ensure!(rows.len() == requests.height() * if a3 { 7 } else { 4 });
     let real = |f: fn(&Fit) -> f64| rows.iter().map(|r| f(&r.fit)).collect::<Vec<_>>();
     let int = |f: fn(&Prediction) -> i32| rows.iter().map(f).collect::<Vec<_>>();
     let mut df = df!("station"=>rows.iter().map(|r|names[r.key.0]).collect::<Vec<_>>(),
@@ -112,12 +117,16 @@ fn main() -> Result<()> {
         "input_depth"=>int(|r|r.depth),"p10"=>real(|f|f.q10),"p50"=>real(|f|f.q50),
         "p90"=>real(|f|f.q90),"p99"=>real(|f|f.q99),"expected"=>real(|f|f.mean),
         "at_one"=>real(|f|f.one))?;
-    ParquetWriter::new(File::create("curves.parquet")?)
-        .set_parallel(false)
-        .finish(&mut df)?;
+    ParquetWriter::new(File::create(if a3 {
+        "functions.parquet"
+    } else {
+        "curves.parquet"
+    })?)
+    .set_parallel(false)
+    .finish(&mut df)?;
     Ok(())
 }
-fn run(task: &Task, events: &[Record], near: &[Vec<usize>]) -> Vec<Prediction> {
+fn run(task: &Task, events: &[Record], near: &[Vec<usize>], a3: bool) -> Vec<Prediction> {
     let (test, omit) = task.fold;
     let mut samples: [Vec<Sample>; 12] = Default::default();
     for e in events.iter().filter(|e| e.year != test && e.year != omit) {
@@ -137,6 +146,23 @@ fn run(task: &Task, events: &[Record], near: &[Vec<usize>]) -> Vec<Prediction> {
         .map(|part| {
             let i = part[0].site_idx;
             let mon = &samples[part[0].key.2 as usize - 1];
+            if a3 {
+                let region = KNOTS.map(|k| curve::knot(mon, k, &near[i])[1]);
+                let models = depth::Models::train(&region);
+                let mut out = Vec::with_capacity(7 * part.len());
+                for r in *part {
+                    for (label, fit) in models.predict(&region, r.depth) {
+                        out.push(Prediction {
+                            key: r.key,
+                            depth: r.depth,
+                            omit,
+                            label,
+                            fit,
+                        });
+                    }
+                }
+                return out;
+            }
             let mut knots = [None; KNOTS.len()];
             let mut out = Vec::new();
             for r in *part {

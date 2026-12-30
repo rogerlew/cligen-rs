@@ -2,7 +2,7 @@
 pub const KNOTS: [i32; 19] = [
     10, 20, 30, 40, 50, 70, 100, 150, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 4500, 6500, 10000,
 ];
-const LOW: f64 = 1. / 48.;
+pub(super) const LOW: f64 = 1. / 48.;
 pub fn bracket(d: i32) -> (usize, usize, f64) {
     assert!(d > 0);
     let k = KNOTS.partition_point(|&x| x < d);
@@ -61,7 +61,7 @@ impl Sample {
 }
 #[derive(Clone, Copy)]
 pub struct Curve {
-    one: f64,
+    pub(super) one: f64,
     body: [f64; 101],
 }
 pub struct Fit {
@@ -81,7 +81,7 @@ fn quantile(q: &[f64; 101], p: f64) -> f64 {
     mix(q[j], q[j + 1], x - j as f64)
 }
 impl Curve {
-    fn median(&self) -> f64 {
+    pub(super) fn median(&self) -> f64 {
         if self.one >= 0.5 {
             1.
         } else {
@@ -176,8 +176,10 @@ fn median(a: &Curve, b: &Curve, t: f64) -> f64 {
     mix(a.median(), b.median(), t)
 }
 pub fn interpolate(a: &Curve, b: &Curve, left: &Curve, right: &Curve, t: f64) -> Fit {
+    recenter(a, b, left, right, t, median(a, b, t))
+}
+pub(super) fn recenter(a: &Curve, b: &Curve, left: &Curve, right: &Curve, t: f64, q50: f64) -> Fit {
     let one = mix(a.one, b.one, t);
-    let q50 = median(a, b, t);
     if one == 1. {
         return Fit {
             q10: 1.,

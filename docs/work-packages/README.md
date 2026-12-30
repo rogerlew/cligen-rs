@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-station-alpha-a3](20261230-station-alpha-a3/package.md) | EXECUTED-COMPLETE — Compared four functional relationships for daily half-hour rainfall fractions and tested heavy-rain extrapolation. |
 | [20261230-station-alpha-a2](20261230-station-alpha-a2/package.md) | EXECUTED-COMPLETE — Tested continuous depth curves, geographic pooling, dispersion and the probability of all rain falling in 30 minutes. |
 | [20261230-station-alpha-a1](20261230-station-alpha-a1/package.md) | EXECUTED-COMPLETE — Compared local depth-conditioned half-hour fractions with MX.5P on 32,143 daily targets across 118 USCRN sites. |
 | [20261230-station-alpha](20261230-station-alpha/package.md) | EXECUTED-COMPLETE — Proposed a direct half-hour fraction input and measured depth dependence in 31,818 USCRN storms. |
