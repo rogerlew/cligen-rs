@@ -15,3 +15,7 @@ Refit C3 and C5 on the same visible history as the new methods. Retain raw ERA5 
 - For each, multiply C3 by (reported depth + 100 mm × C5 factor) / (predicted depth + 100 mm), clipped to 0.5–2. Keep the C5 factor if fewer than 90 windows or 20 wet windows contribute after weighting, or if the original C5 fit lacks support. The factor stays fixed throughout a gap. No timing shifts or wet/dry changes.
 
 Primary comparison is the change from C5 to C7 in absolute pooled percent depth bias for **USW midnight crossings**. Use paired 2,000-draw station bootstrap intervals, preserving network counts. Report signed bias and intervals separately for within-day and crossing gaps in both networks. Check station water imbalance, hourly and gap depth errors, daily peaks, wet occurrence and hidden heavy peaks over 10 mm/h. Report results even if the preceding deficit does not repeat. Require evidence of a smaller shortfall without a material tradeoff elsewhere before changing the recommendation. No production changes.
+
+## Preflight
+
+Advance the previous calendar phase by one to select its unused pairs. Verified old masks at each site and no target date overlap. From 14,917,320 slots, 9,225,645 reports stay visible and 637,645 become answers. Of 91,421 intended gaps, 85,418 have complete answers, including 64,797 at USC sites and 20,621 at USW sites.
