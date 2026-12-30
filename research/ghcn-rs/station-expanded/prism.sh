@@ -26,3 +26,4 @@ COPY (SELECT * FROM 'batches/*.stage/prism/grid.parquet' ORDER BY station) TO 'p
 COPY (SELECT * FROM 'batches/*.stage/tail.parquet' ORDER BY station) TO 'tail.parquet' (FORMAT parquet,compression zstd);
 SELECT if(count(*)=1012 AND count(DISTINCT station)=1012 AND sum(len(p.lo))=1012*10958,'pass',error('PRISM')) FROM 'prism/grid.parquet' p JOIN 'tail.parquet' t USING(station);
 SQL
+bash "$src/../station-expanded/prism-meta.sh"

@@ -9,6 +9,9 @@ CREATE TEMP TABLE audit AS SELECT station,count(*) AS hours,min(utc_start) AS fi
  countif(fill_mask&16<>0) AS vector_fills,countif(fill_mask&32<>0) AS solar_fills,
  countif(outside_mask&2<>0) AS rh_supplement,countif(outside_mask&4<>0) AS dew_supplement,
  countif(outside_mask&16<>0) AS vector_supplement,countif(outside_mask&32<>0) AS solar_supplement,
+ countif(review_mask&1<>0) AS temp_review,countif(review_mask&2<>0) AS rh_review,
+ countif(review_mask&4<>0) AS dew_review,countif(review_mask&32<>0) AS solar_review,
+ countif(thermo_flags&8<>0) AS humidity_unanchored,countif(thermo_flags&64<>0) AS zero_rh,
  countif(review_mask<>0) AS reviewed,countif(wind_observed) AS pairs,countif(solar_method='observed') AS solar_readings,
  countif(wind_ms=0) AS calm,countif(era_direction) AS direction_fallback,
  countif(thermo_flags&32<>0) AS humidity_disagreement,
@@ -24,9 +27,11 @@ SELECT IF(count(*)=1077 AND sum(hours)=213529709 AND sum(invalid+breaks)=0
  AND last_utc+offset_hours*INTERVAL '1 hour'=last_local AND pairs=vector_hours AND solar_readings=solar_hours
  AND pairs+vector_fills+vector_supplement=hours AND solar_readings+solar_fills+solar_supplement=hours),
  'ok',error('stored hours')) FROM audit JOIN stations USING(station);
-SELECT IF(count(*)=1077 AND bool_and(rh_supplement=hours-r.span_hours AND dew_supplement=hours-d.span_hours),
+SELECT IF(count(*)=1077 AND bool_and(temp_fills-temp_review=t.gaps AND rh_fills-rh_review=r.gaps
+ AND dew_fills-dew_review=d.gaps AND rh_supplement=hours-r.span_hours AND dew_supplement=hours-d.span_hours),
  'ok',error('humidity support')) FROM audit JOIN element_support r USING(station) JOIN element_support d USING(station)
- WHERE r.element='relative_humidity' AND d.element='dew_point_temperature';
+ JOIN element_support t USING(station)
+ WHERE t.element='temperature' AND r.element='relative_humidity' AND d.element='dew_point_temperature';
 CREATE TEMP TABLE calendar AS SELECT station,count(*) AS dates,countif(hours_in_span=24) AS complete_dates,
  countif(month(local_date)=2 AND day(local_date)=29) AS leap_dates,min(local_date) AS a,max(local_date) AS b,
  sum(hours_in_span) AS slots,countif(hours_in_span NOT BETWEEN 1 AND 24 OR
@@ -51,3 +56,6 @@ COPY (SELECT coalesce(cohort,'total') AS cohort,count(*) AS stations,sum(hours) 
  TO '../artifacts/summary.csv' (HEADER);
 COPY (SELECT solar_method,count(*) AS hours,count(DISTINCT station) AS stations FROM hourly GROUP BY ALL ORDER BY 1)
  TO '../artifacts/radiation.csv' (HEADER);
+COPY (SELECT sum(temp_review) AS temp_review,sum(rh_review) AS rh_review,sum(dew_review) AS dew_review,
+ sum(solar_review) AS solar_review,sum(humidity_unanchored) AS humidity_unanchored,sum(zero_rh) AS zero_rh,
+ sum(humidity_disagreement) AS humidity_disagreement FROM audit) TO '../artifacts/review.csv' (HEADER);

@@ -14,7 +14,7 @@ if [[ ! -e "$db" ]];then
  {
   echo filename,digest
   {
-   shasum -a256 sites.csv expected.csv station-records.csv edges.csv dev_ids noaa.txt dem/topography solar/donors.parquet prism/grid.parquet tail.parquet grid/*.parquet vectors/*/*.parquet
+   shasum -a256 sites.csv expected.csv spans.parquet station-records.csv edges.csv dev_ids noaa.txt dem/topography solar/donors.parquet prism/grid.{parquet,json} tail.{parquet,json} grid/*.parquet vectors/*/*.parquet
    awk -F, 'NR>1&&$7!="precipitation"{print "screen/"$2"/panels.parquet"}' edges.csv|sort -u|xargs shasum -a256
    (cd "$src/..";shasum -a256 station-expanded/*.{sql,rs,sh,mjs} station-national/*.{sql,rs,sh,patch,sha256} station-reconstruction/{*.sh,kernels.sha256} temperature-terrain.sh Cargo.lock Cargo.toml)
   }|awk '{print $2","$1}'
