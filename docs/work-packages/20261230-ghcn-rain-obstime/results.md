@@ -10,17 +10,22 @@ We therefore selected a [second panel](artifacts/panel.csv) by station hash amon
 
 The [first attempt](artifacts/receipts/368cea9f-e89d-48b8-a247-776ce4a0c013.json) returned `scoring_failed`. Its [53.948 s batch and 0.151 s scoring attempt](artifacts/receipts/368cea9f-e89d-48b8-a247-776ce4a0c013.timing.json) produced no usable score.
 
-## Native results on the second panel
+A fresh isolated runner completed the [validated retry](artifacts/receipts/c26ec7e9-1a40-4e4e-aa0c-9abd9ed67c22.json) on all 48 sites and 81,560 hours. The masked inputs, hidden answers, native estimates and scorer were identical across attempts.
+
+## Matched results on the second panel
+
+**WEPPCLIFF-Python MICE had the lowest hourly MAE and estimated 159.57 of the measured 13,008.9 mm.** O5 recovered the most rain but had the highest hourly RMSE. O7 gave up some volume recovery in exchange for the lowest RMSE. A zero estimate is competitive on MAE because 91.8% of these hours are dry. The released aggregate cannot explain the low MICE total or show how it varies across stations.
 
 | Series | Hourly MAE (mm/h) | RMSE (mm/h) | Estimated mm | Volume recovered |
 |---|---:|---:|---:|---:|
+| WEPPCLIFF-Python 2.1.1 MICE | 0.15928 | 1.14396 | 160 | 1.23% |
 | D5, existing controls | 0.17885 | 1.10096 | 10,341 | 79.50% |
 | O5, frozen reported-clock candidate | 0.18029 | 1.24447 | 12,002 | 92.26% |
 | O7, exploratory weighted adjustment | 0.17341 | 1.06890 | 10,788 | 82.93% |
 | Zero rain | 0.15950 | 1.14445 | 0 | 0% |
 
-[Native hourly scores](artifacts/hourly.csv) · [Batch timing](artifacts/native-timing.csv) · [Methods](package.md)
+[Matched comparison](artifacts/comparison.csv) · [Native hourly scores](artifacts/hourly.csv) · [Batch timing](artifacts/native-timing.csv) · [Methods](package.md)
 
-The eight-worker native batch took a median 1.182 s across three runs from cached inputs, including both fitting and the adjustment pass. All outputs matched the original files. Timings exclude acquisition, staging and scoring. O5 was the registered native candidate. O7 was developed after examining native short-gap errors. Reusing this panel to describe O7 does not give independent confirmation.
+The [eight-worker MICE batch](artifacts/receipts/c26ec7e9-1a40-4e4e-aa0c-9abd9ed67c22.timing.json) took 54.520 s plus 2.717 s for independent scoring. The eight-worker native batch took a median 1.182 s across three runs from cached inputs, including both fitting and the adjustment pass. All outputs matched the original files. Batch times exclude acquisition, staging and scoring. The two systems have different input and output costs. O5 was the registered native candidate. O7 was developed after examining native short-gap errors. Reusing this panel to describe O7 does not give independent confirmation.
 
 The [gap analysis](native.md) separates the effect on measured rainfall from the effect on hourly timing. Keep existing aligned controls and C5/F4 for now. Validate O7 on independent station records with particular attention to one-hour gaps, wet-day frequency, incomplete outages and peak rates. No production grade or database changed.

@@ -41,3 +41,9 @@ Independent reviewer `obstime_review` checked `22b48c64..ea24018`. They independ
 The final cached replay took 19.28 seconds. The checksum comparison reproduced all 2,992 prediction files and 12 CSV files, including unchanged timing metadata. Workspace formatting, Clippy and tests passed (256 passed and 10 ignored). The research Rust sources passed formatting, release tests and release Clippy for the seven executable examples. Run Clippy by example name, since the temporary build directory also includes shared Rust fragments. No production functions, grading logic or database records changed.
 
 See [results](results.md) for the comparison and disposition.
+
+The independent gate `clock_gate` authenticated the MICE receipt. Both the [first attempt](artifacts/receipts/368cea9f-e89d-48b8-a247-776ce4a0c013.identity) and [successful retry](artifacts/receipts/c26ec7e9-1a40-4e4e-aa0c-9abd9ed67c22.identity) used fresh isolated runners, the same masked input and key digests, the same frozen O5 estimates, and unchanged scoring and release checks. The retry followed a public calendar-option check on synthetic data. The gate verified cleanup of disposable inputs, runtimes, outputs and logs. The original failure remains separate. No external predictions reached development.
+
+Run DuckDB with [compare.sql](../../../research/ghcn-rs/rain-obstime/compare.sql) from the ignored package `raw/` directory to rebuild the matched comparison from released aggregates. Estimated total in mm equals the measured total plus mean signed error times the number of hidden measurements. The table uses the native batch median once for the registered O5 comparison.
+
+Independent follow-up by `obstime_review` on the released comparison for run `c26ec7e9-1a40-4e4e-aa0c-9abd9ed67c22` verified the matched support, rainfall total, batch times, exclusion of the failed attempt and dry-gap occurrence counts. Clean result with no findings.
