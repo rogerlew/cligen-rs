@@ -1,0 +1,13 @@
+# Station-disjoint confirmation of precipitation fallback
+
+IN PROGRESS · 2026-12-30 · feat/ghcn from 598e7645
+
+## Frozen design
+
+Evaluate the [locked calibration procedure](../20261230-ghcn-rain-fallback/package.md) at new GHCN IDs. F6 (locally calibrated ERA5) is the primary simple candidate and F4 adds gauges. Preserve F0 raw ERA5 and F1 storm references. No target daily totals, PRISM, new cutoffs, retuning, changes to grades or production switching. Grade empirical performance of the completed series against its hidden answers. This is a new test of retrospective refitting, not a test of ungauged locations.
+
+Restrict to continental US, Alaska and Hawaii with usable fixed winter offsets. Exclude all previous 1,077 comparison targets, previous gauge donors, the original eligible precipitation roster, prior regional sites and IDs assigned to the reserved national test partition. Read only partition identifiers there. Require at least 10 km from the prior comparison sites and donors and exclude their nearest quarter-degree ERA5 cells. Keep one station per new cell using a deterministic hash and use only development donors outside the target roster. Report separately for USC gauges and other stations. To bound the geographic download, take up to 512 USC gauges by hash and all other qualifying sites. No prior grade or reported rain amount enters selection. Report target support and losses before fitting.
+
+Use five consecutive years with the most complete days as in the earlier experiment. Require ≥730 complete days before artificial masking inside first and last accepted rain hours. Gregorian 1996–2025 has 10,958 dates including leap days. Fixed winter UTC offsets, 24-hour local days, ERA5 accumulation shift and spike rules are unchanged. Pin observed and withheld counts before fitting. Hide whole calendar months and rotating 1, 6 and 12 hour blocks on separate dates. Score only accepted answers. Use months with every original hour present for monthly depth, wet days and peak, and complete days for partial-day depth and peak errors. Verify retained values exactly.
+
+Primary comparison uses the same complete test months for all four methods. Compare mean absolute monthly depth, wet-day count and peak hourly rate. Look for improvement on all three against F0 and F1 within each cohort. Report wins by station, hourly errors, partial-day behavior, missing fits and bias above 10 mm/h separately. Compare F4 against F6 on the same loss scale as before, with no choice of method using the true peak. Show uncertainty by resampling stations as intact clusters. Keep conclusions separate if the networks disagree. Independent review required.
