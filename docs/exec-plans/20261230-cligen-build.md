@@ -11,7 +11,7 @@ after proof of recovery.
 ## Progress
 
 - [x] 2026-12-30 18:00 UTC. Recorded the [design and local evidence](../work-packages/20261230-cligen-build-design/package.md) and proposed [CLI and data contract](../specifications/SPEC-CLIGEN-BUILD.md).
-- [ ] B0. Freeze the dependency inventory, reference signatures and storage budget.
+- [x] 2026-12-30 18:26 UTC. [B0](../work-packages/20261230-cligen-build-b0/package.md) froze the inventory, signatures and disk budget.
 - [ ] B1. Implement the Rust planner, receipts, recovery and publication.
 - [ ] B2. Produce the portable snapshot and validate offline intake.
 - [ ] B3. Rebuild GHCN v4 with the new runner.
@@ -32,6 +32,12 @@ locally as a separate DuckDB. None of these observations proves a clean
 build. The design machine had approximately 18 GiB free at inspection.
 Measure again before staging anything.
 
+B0 found all fixed-width daily source lines and 42 separate cutoff caches.
+Preserve the original v3 alignment for the v4 veto. GHCN records physical
+intermediate hashes in logical provenance. B3 must report any mismatch
+and resolve it before claiming parity. SNOTEL clips one initial hour at
+1005:CO:SNTL. The reference includes that correction.
+
 ## Decision Log
 
 - 2026-12-30. Use an independent Rust package at `research/cligen-build/`
@@ -46,7 +52,10 @@ Measure again before staging anything.
 
 ## Outcomes & Retrospective
 
-Design complete. Implementation has not started. At B5 record the old and
+Design and B0 complete. B1 can proceed on fixtures. Budget 96 GiB free
+for sequential builds with transient publication copies, 108 GiB for
+concurrent builds or 218 GiB including a local input copy. The design
+volume had 17.92 GiB free during B0. At B5 record the old and
 new logical signatures, unresolved differences and proof of isolation.
 At B6 compare measured cold, warm, incremental and recovery costs against
 the original goal. Record the retained bytes and the space actually freed
@@ -243,3 +252,6 @@ execution path or declare and pin any remaining runtime explicitly.
 
 Revision 2026-12-30. Initial plan records B0–B6 and separates the design
 from the pending clean-build demonstration.
+
+Revision 2026-12-30 B0. Recorded the measured inventory, publication
+assumptions and strict provenance risk before starting the build engine.

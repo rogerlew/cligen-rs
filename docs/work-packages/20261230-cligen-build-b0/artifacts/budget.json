@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "unit": "GiB unless suffixed",
+  "volume": "repository data volume",
+  "free_bytes": 19246018560,
+  "inventory_bytes": 287194905042,
+  "input_bytes": 106790681447,
+  "existing_reference_bytes": 13585637376,
+  "reserve": 10,
+  "networks": {
+    "ghcn": {
+      "n": 525972,
+      "stage_bytes": 9028895,
+      "wal_bytes": 21406,
+      "db_bytes": 13381632,
+      "spill_bytes": 0,
+      "projected_bytes": 3665475201,
+      "historical_bytes": 18962029935,
+      "allowances": {
+        "cache": 27,
+        "candidate": 7,
+        "publication_copy": 7,
+        "wal": 1,
+        "spill": 4
+      },
+      "increment": 46
+    },
+    "snotel": {
+      "n": 517200,
+      "stage_bytes": 29282473,
+      "wal_bytes": 39766,
+      "db_bytes": 35926016,
+      "spill_bytes": 0,
+      "projected_bytes": 6335378873,
+      "historical_bytes": 16354676736,
+      "allowances": {
+        "cache": 27,
+        "candidate": 10,
+        "publication_copy": 10,
+        "wal": 1,
+        "spill": 4
+      },
+      "increment": 52
+    }
+  },
+  "required_free": {
+    "ghcn": 56,
+    "snotel": 62,
+    "serial": 96,
+    "concurrent": 108,
+    "concurrent_with_local_snapshot": 218,
+    "separate_snapshot_volume": 120
+  }
+}

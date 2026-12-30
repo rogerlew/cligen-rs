@@ -1,0 +1,42 @@
+id	role	producer	consumers	retention
+common.climate	input	I0 Köppen-Geiger grid and Fullhart coefficients	both factor stages	Keep raster, header and coefficient table
+common.i7	input	I2 paired development files mounted by I6	both I7 stages	Export only events inventory and 118 development pairs
+common.calibration	evidence	I2 and SNOTEL I7 locks	I7 audit	Keep checksums in Git
+ghcn.catalog	input	NOAA GHCNh listing and acquisition	hourly ingestion, coordinates	Keep inventories and metadata with original files
+ghcn.hourly	input	NOAA GHCNh by year	screen, donors, v4 remarks and rain	Keep all station years
+ghcn.daily	input	GHCNd fixed-width monthly archive	eligibility, daily budgets, rain	Retain until B2 lossless export and B5
+ghcn.metadata	input	GHCNd acquisition	daily export	Keep source revision and catalogs
+ghcn.clocks	decision	geo-tz winter offsets	joint windows	Freeze offsets with policy
+ghcn.obstime	input	O7 NOAA by-station reports	reported cutoff matching	Dereference 42 station pairs
+ghcn.crn	input	NOAA USCRN hourly text	solar donor packing	Keep text and receipts
+ghcn.solar	input	national solar packing and transfer donor inventory	solar reconstruction	Copy packed series, roster and donor inventory
+ghcn.donors	decision	station reconstruction dev_ids	neighbor graph	Freeze allowed donor identities only
+ghcn.exceptions	decision	reviewed sensor intervals and v3 rain evidence	ingestion, rain review	Keep evidence and exact exclusions
+ghcn.terrain	input	GDAL samples of NED 2024	temperature and neighbor features	Freeze point inputs, samples and topography
+ghcn.factors	evidence	I0 station lookup	factor check	Recreate from classes and coefficients, verify against lookup
+ghcn.era	input	expanded and national Open-Meteo extraction	air, moisture, wind, rain, solar	Copy grid pairs and both request lists
+ghcn.prism	input	expanded PRISM packing	thermal and moisture controls	Keep combined series plus next day
+ghcn.population	evidence	eligibility and rain grading	roster and edge checks	Regenerate membership, compare windows and donor graph
+ghcn.screen	evidence	national screening	eligibility and donor panels	Regenerate from hourly source
+ghcn.stage	evidence	expanded and national rain kernels	storage sizing, stage parity	Recompute measured intermediate partitions
+ghcn.weather	evidence	expanded weather assembly	v4 driver	Replace with B3 stage
+ghcn.v3	evidence	original climate assembly	v4 preflight, alignment veto and donor panels	Reproduce original alignment before recovery
+ghcn.provenance	evidence	generated kernels and v4 inputs	B3 source identity audit	Regenerate from pinned code and observations
+ghcn.bookkeeping	evidence	expanded and rain diagnostics	B3 source identity audit	Recreate with model outputs
+ghcn.reference	reference	station-rain-rebuild	B5 verifier	Protect read-only
+snotel.catalog	input	AWDB inventory and request planner	screen and coverage	Keep both queues, roster, sensors and metadata
+snotel.primary	input	AWDB primary pack	screen and controls	Preserve all receipt pairs and absence evidence
+snotel.supplement	input	AWDB weather pack	screen and controls	Preserve all receipt pairs and absence evidence
+snotel.thermal	input	thermal validation extraction	S8 temperature	Export grid and PRISM pairs only
+snotel.precip	input	precipitation validation and PRISM acquisition	P8/P7 and Porter Canyon	Export grid and three PRISM pairs once
+snotel.forcing	input	climate v1 extraction	humidity, wind and radiation	Keep ERA5 cache and dew controls
+snotel.porter	decision	Porter Canyon reconciliation	v3 precipitation	Keep reviewed clock and source checks
+snotel.screen	evidence	AWDB screening	roster and observation check	Recompute from packed AWDB
+snotel.cohort	evidence	precipitation fixture	v1 site selection	Reproduce stations only, exclude validation data
+snotel.v1	evidence	unmasked climate builder	I7 preflight	Replace with B4 stage
+snotel.v2	evidence	I7 upgrade	Porter preflight	Replace with B4 stage
+snotel.reference	reference	Porter Canyon upgrade	B5 verifier	Protect read-only
+terrain.ned	reserve	USGS NED 2024 mosaic	GDAL sample regeneration	Keep separately, no tile copy needed for frozen samples
+tools.locks	tool	Cargo and Open-Meteo lockfiles	historical replay	Pin before retiring generated trees
+tools.legacy	tool	generated weather manifest, geo-tz metadata, DuckDB CLI	migration and verifier	Keep identities, supply locked offline toolchain separately
+tools.recipes	tool	Pinned GHCN source recipes	B3 provenance check	Keep tracked scripts, rebuild generated kernels

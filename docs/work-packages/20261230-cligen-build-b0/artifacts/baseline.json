@@ -1,0 +1,5690 @@
+{
+ "version": 1,
+ "snapshot_id": "0171464e7176c1d856c337c49e578efa3d8e65b69255d7198d30da731d49c959",
+ "policy_revision": "2c520e0e6bd187e9cf229277b2670810f5ebfdf5",
+ "engine": "DuckDB v2.0.1 8d78114e90",
+ "columns": [
+  "name",
+  "data_type",
+  "is_nullable"
+ ],
+ "comparison": "exact typed DuckDB to_json(row), no tolerances or excluded columns",
+ "unordered": "SHA256 of sorted SHA256 row hex strings separated by LF, preserving duplicates, UTF-8, no final LF",
+ "hourly": "SHA256 of LF-joined localYear:yearDigest in year order per station. yearDigest is SHA256 of LF-joined row JSON in UTC start order. No final LF.",
+ "networks": {
+  "ghcn": {
+   "schema": "station-climate-v4",
+   "artifact": {
+    "bytes": 5574766592,
+    "sha256": "c5b1065ccb91c1e8ff228066a35cc1f505cc5f8ab64c450bc936f37785456483"
+   },
+   "tables": [
+    {
+     "name": "annual",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "y",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "calendar_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "days",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "span_hours",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "t_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rh_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "dew_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rain_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "wind_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "solar_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rh_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "dew_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "wind_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "solar_outside",
+       "INTEGER",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "y"
+     ],
+     "n": 24961,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 24961,
+       "sha256": "ddb8d4944709ec80d20388d99a4bedd454d7225f717588241f4d9a4d8a5be997"
+      }
+     ]
+    },
+    {
+     "name": "daily",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "hours_in_span",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "max_hour_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_mj_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "t_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rh_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "dew_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "solar_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rh_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "dew_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "solar_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "reviewed",
+       "UTINYINT",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "local_date"
+     ],
+     "n": 8898006,
+     "nulls": [
+      0,
+      0,
+      0,
+      2045,
+      2045,
+      2045,
+      2045,
+      2045,
+      2045,
+      2045,
+      2045,
+      2045,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "first": "USW00000209",
+       "last": "USW00003822",
+       "n": 493831,
+       "sha256": "bff54e5143e8191e79262a1f97310ec898f605c31dee10c068874229c42ea180"
+      },
+      {
+       "first": "USW00003847",
+       "last": "USW00004137",
+       "n": 534021,
+       "sha256": "29612053d121b191d914dbf3a4dd1ee71856779d71dcd5dbd51b6d1a85ad942a"
+      },
+      {
+       "first": "USW00004138",
+       "last": "USW00012850",
+       "n": 535355,
+       "sha256": "8f9465d01f2cd3244cb81ad66df4bf9aad5af38d8d4745fb6a89f67fdda0cbcf"
+      },
+      {
+       "first": "USW00012854",
+       "last": "USW00013773",
+       "n": 542135,
+       "sha256": "89c8ee8a473a7e4d33e1ba30d8ed221a491587bff66d563e3a862865f7a146c1"
+      },
+      {
+       "first": "USW00013776",
+       "last": "USW00013981",
+       "n": 587638,
+       "sha256": "e9344ffb3fca0ffb66f0266fd0d56a69df720cf1755c0808ee06358365866230"
+      },
+      {
+       "first": "USW00013984",
+       "last": "USW00014825",
+       "n": 561130,
+       "sha256": "4bb767126570802774c500ede37f64e016801287674bcc95af104d9807978c30"
+      },
+      {
+       "first": "USW00014826",
+       "last": "USW00022010",
+       "n": 578201,
+       "sha256": "27eb37c2d7627249dff7dffac4c0fbef6887363bceb181a6c779caa7eba190ff"
+      },
+      {
+       "first": "USW00022016",
+       "last": "USW00023257",
+       "n": 571634,
+       "sha256": "10899d81efca1e5a7fc635ea169626111fd6b784c750bb951e210b3b6865a24a"
+      },
+      {
+       "first": "USW00023258",
+       "last": "USW00024153",
+       "n": 511485,
+       "sha256": "1a14aa0236e5e38c953f36a1dd5788a94a9ad94552a3a6221ba81fdf4ec275aa"
+      },
+      {
+       "first": "USW00024154",
+       "last": "USW00026415",
+       "n": 534211,
+       "sha256": "e5904ee08b11a24c9c341dea8615ac47a20ba9ce202ec67356545be2804899bc"
+      },
+      {
+       "first": "USW00026422",
+       "last": "USW00053868",
+       "n": 489653,
+       "sha256": "cd360e2ccaf3037098fb0033ea08e469822e391817d15c5a5c113ad0671e421d"
+      },
+      {
+       "first": "USW00053869",
+       "last": "USW00054769",
+       "n": 493992,
+       "sha256": "e5c7d39a84e844e26b293e9649febc0f9c53791386a751b08d70fbe2ce7aceca"
+      },
+      {
+       "first": "USW00054770",
+       "last": "USW00073802",
+       "n": 484897,
+       "sha256": "c54cec631023dc69499908ae6f84ed21ff9cfb275c6b623b6d64e4e4b3c43e90"
+      },
+      {
+       "first": "USW00073803",
+       "last": "USW00093765",
+       "n": 501835,
+       "sha256": "0ec4b12d882b91ba7e28d3d0ff0705b552dd09f990ddcc7ab574c1a9c83f9c02"
+      },
+      {
+       "first": "USW00093773",
+       "last": "USW00094050",
+       "n": 510370,
+       "sha256": "081c72d3f7d955ea5ab1f6ea45d8d4ad8d10462fcef3dea1f10cc78d8b209d9a"
+      },
+      {
+       "first": "USW00094051",
+       "last": "USW00094741",
+       "n": 516457,
+       "sha256": "9658d71672c20610e768cb513f2a72e3ce2eade6bc96cec03adc7654fa99e58e"
+      },
+      {
+       "first": "USW00094746",
+       "last": "USW00094996",
+       "n": 451161,
+       "sha256": "4e18d46ab775bc78e75867333221da56724269faeaa38dd3a7e64326069e2b4a"
+      }
+     ]
+    },
+    {
+     "name": "element_support",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "element",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "eligible",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "first_hour",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "last_hour",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "first_utc",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "last_utc",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "span_hours",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "gaps",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "measured",
+       "INTEGER",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "element"
+     ],
+     "n": 6462,
+     "nulls": [
+      0,
+      0,
+      299,
+      299,
+      299,
+      300,
+      300,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 6462,
+       "sha256": "9c736e720634ef96f207828cf56861a9b053957eef31617348ce7dfd58788b13"
+      }
+     ]
+    },
+    {
+     "name": "estimated_rain_extremes",
+     "kind": "VIEW",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "utc_start",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rain_donors",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_gap",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rain_control",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "review_mask",
+       "UTINYINT",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 8,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 8,
+       "sha256": "562b96aabad2735d0c9153161e4f41dc5f8cc6df656a94cc4e6e0ce04732ae8a"
+      }
+     ]
+    },
+    {
+     "name": "flags",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "bit_value",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "variable",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 6,
+     "nulls": [
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 6,
+       "sha256": "c37163a4f7296caedd1c8fe318ac903b92e4471ceadcebc32fe0c6381cb04d7f"
+      }
+     ]
+    },
+    {
+     "name": "hourly",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "utc_start",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "temp_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rh_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_j_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_deg",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_probability",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rain_donors",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "thermo_flags",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_observed",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "era_direction",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "solar_method",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "solar_donors",
+       "USMALLINT",
+       "YES"
+      ],
+      [
+       "obs_temp_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_rh_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_wind_deg",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_solar_j_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "review_mask",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "outside_mask",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "fill_mask",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_ingest",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_gap",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rain_control",
+       "UTINYINT",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "utc_start"
+     ],
+     "n": 213529709,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      33354477,
+      213529709,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1785968,
+      26536075,
+      9479147,
+      27083305,
+      12414935,
+      65049635,
+      191726454,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "partitions": {
+      "file": "ghcn.csv",
+      "sha256": "c2a5223ef61f3388cb224b25609041b2714c366d2cb66ce33c19cceece426ef6",
+      "count": 1077
+     }
+    },
+    {
+     "name": "i7_factors",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "eligible",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "wet",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "calendar_months",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "storms",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "factor",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "member_p05",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "member_p95",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station"
+     ],
+     "n": 19,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 19,
+       "sha256": "c0cdef5efeb376c4250a936d3fa2df7528b3e0743efb3c4d2b44e95fb08a3b57"
+      }
+     ]
+    },
+    {
+     "name": "i7_monthly",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "month",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "eligible",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "hourly_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "p05_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "median_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "p95_mm_h",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "month"
+     ],
+     "n": 166,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 166,
+       "sha256": "d8fd9d2ff8c05dea11ee3c2f6b579455a4f8526198349ccab84e744f593ca685"
+      }
+     ]
+    },
+    {
+     "name": "identity",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "schema_id",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "scope",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "window_start",
+       "DATE",
+       "YES"
+      ],
+      [
+       "window_end",
+       "DATE",
+       "YES"
+      ],
+      [
+       "hour_basis",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "duckdb_version",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "inputs_sha256",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [
+      "schema_id"
+     ],
+     "n": 1,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 1,
+       "sha256": "691bc8e6a411526b028ee37ff3145d0ed07f7573eb43565a2ac840bd64ab6eb2"
+      }
+     ]
+    },
+    {
+     "name": "links",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "donor",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "meters",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "lat",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "lon",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "z",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "element",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 21891,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 21891,
+       "sha256": "09d46953c5f9d5b8343d81e11ef44145b04e17ee73777c43440cc1c12aa38b85"
+      }
+     ]
+    },
+    {
+     "name": "monthly",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "month",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "years",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "complete_months",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "mx1_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mx30_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmin_sd_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_sd_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_sd_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_sd_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_mj_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_sd_mj_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "daily_precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_days",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "wet_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_sd_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_skew",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_antecedents",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "dry_antecedents",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "wet_after_wet",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_after_dry",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "month"
+     ],
+     "n": 12924,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      10,
+      0,
+      0,
+      1,
+      0
+     ],
+     "parts": [
+      {
+       "n": 12924,
+       "sha256": "0ad50f248b6d898f56083e98256bbab64b7d8acba5910b2f8027349ee2d0daec"
+      }
+     ]
+    },
+    {
+     "name": "monthly_change",
+     "kind": "VIEW",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "month",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_points",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_points",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "daily_precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mx30_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_after_wet",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_after_dry",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "month"
+     ],
+     "n": 12924,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      1692,
+      6,
+      6,
+      383,
+      392,
+      620,
+      432,
+      430
+     ],
+     "parts": [
+      {
+       "n": 12924,
+       "sha256": "51fbc570ccdb7c3d97b8d1143a56cd2f28df6c756b34f2f3e1eb3e0e9aefe6ab"
+      }
+     ]
+    },
+    {
+     "name": "observed_monthly",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "month",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "wet_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_sd_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_skew",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_after_wet",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_after_dry",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmin_sd_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_sd_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mx30_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "complete_rain_months",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "wet_days",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "dew_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "t_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "rain_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "daily_precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rh_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "rhmin_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_sd_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_sd_pct",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "month"
+     ],
+     "n": 12924,
+     "nulls": [
+      0,
+      0,
+      392,
+      392,
+      436,
+      432,
+      430,
+      0,
+      0,
+      1692,
+      0,
+      0,
+      620,
+      0,
+      383,
+      0,
+      0,
+      0,
+      383,
+      0,
+      6,
+      6,
+      6,
+      6
+     ],
+     "parts": [
+      {
+       "n": 12924,
+       "sha256": "a299a68c286a8163a73c418e36764addcf8bddaa296d89284bbcc6de14671aeb"
+      }
+     ]
+    },
+    {
+     "name": "rain_alignment",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "source",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "n",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "matches",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "err",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "earlier",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "later",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "pass",
+       "BOOLEAN",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 2654,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 2654,
+       "sha256": "041314e5e06f372b9523f394ffa62368bdbab6427bbc7b316a57ad5ccf233bd4"
+      }
+     ]
+    },
+    {
+     "name": "rain_blocks",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "utc_start",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "duration",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "reported_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "applied_mm",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "utc_start",
+      "duration"
+     ],
+     "n": 427773,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 427773,
+       "sha256": "08084932fc4c23868419f09a2e59ec8043bccce387863673e110820775ded717"
+      }
+     ]
+    },
+    {
+     "name": "rain_episodes",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "dt",
+       "DATE",
+       "YES"
+      ],
+      [
+       "a",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "raw_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "peak",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "era",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "d",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dmax",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "nearby",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "remaining_mm",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 52,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      34,
+      9,
+      2,
+      0
+     ],
+     "parts": [
+      {
+       "n": 52,
+       "sha256": "34f3781a0cb25884e1863172cb816d38ff58bfcf514d704be847a4eac8e2d0e8"
+      }
+     ]
+    },
+    {
+     "name": "rain_fits",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "hours",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "missing",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "short",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "unsupported",
+       "BIGINT",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station"
+     ],
+     "n": 1077,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 1077,
+       "sha256": "2f72fcda6f20e774706de0a6422074a5d00a51603cf69f0c0a99168c365e9b1f"
+      }
+     ]
+    },
+    {
+     "name": "rain_review",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "hr",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "dt",
+       "DATE",
+       "YES"
+      ],
+      [
+       "mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "era_peak",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "era_sum",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "n",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "highest",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "daily_max",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "temp_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "reason",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 1783,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      819,
+      819,
+      841,
+      842,
+      848,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 1783,
+       "sha256": "91ecfd01776a1bd165d3386e552869d7ca9f95bb5ae3bf8c73f84bdebf5d12ac"
+      }
+     ]
+    },
+    {
+     "name": "rain_support",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "y",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "m",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "observed_hours",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "short_hours",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "long_hours",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "daily_hours",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "shifted_hours",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "uncontrolled_hours",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "reviewed_hours",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "extreme_estimates",
+       "HUGEINT",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "y",
+      "m"
+     ],
+     "n": 292908,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 292908,
+       "sha256": "9ebae1e65a324c42705387cccd879d21585e338b8584f6e17601445531b8d603"
+      }
+     ]
+    },
+    {
+     "name": "rain_timing_review",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "reported_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "missing_hours",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "route",
+       "TINYINT",
+       "YES"
+      ],
+      [
+       "block_count",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "filled_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "peak_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "estimated_before_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "weak_timing",
+       "BOOLEAN",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 281,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 281,
+       "sha256": "25ed6eb22d7e7d15b903319a160fd9cb9bf93fc03b422697cbe8fc15a08926c2"
+      }
+     ]
+    },
+    {
+     "name": "rain_windows",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "utc_start",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "clock_level",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "reported_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "missing_hours",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "route",
+       "TINYINT",
+       "YES"
+      ],
+      [
+       "weight",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "before_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "after_mm",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "utc_start"
+     ],
+     "n": 983804,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 983804,
+       "sha256": "a562225973eb7d729b61d4e2a74c39d57e13691a3208c42b4cb817562ddcad8f"
+      }
+     ]
+    },
+    {
+     "name": "reviewed",
+     "kind": "VIEW",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "utc_start",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "temp_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rh_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_j_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_deg",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_probability",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rain_donors",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "thermo_flags",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_observed",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "era_direction",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "solar_method",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "solar_donors",
+       "USMALLINT",
+       "YES"
+      ],
+      [
+       "obs_temp_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_rh_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_wind_deg",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_solar_j_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "review_mask",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "outside_mask",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "fill_mask",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_ingest",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_gap",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rain_control",
+       "UTINYINT",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "utc_start"
+     ],
+     "n": 388417,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      80356,
+      388417,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      39837,
+      70462,
+      47344,
+      2735,
+      44710,
+      143934,
+      356093,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 388417,
+       "sha256": "5600e5904b89e0c51c65b7ccf936638c555aaab4d552b6106a7b5172c2b6149f"
+      }
+     ]
+    },
+    {
+     "name": "sensor_review",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "begin_utc",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "end_exclusive_utc",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "bits",
+       "BIGINT",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 11,
+     "nulls": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 11,
+       "sha256": "268bab34d17ac39767cb4bf21834018d8b193ae3cc17885c2b50425c4640e452"
+      }
+     ]
+    },
+    {
+     "name": "sources",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "source",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "sha256",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 39965,
+     "nulls": [
+      7102,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 39965,
+       "sha256": "ebe86725984ea88b786302edad54ee579578f98a381c7e8769335bafe265dee8"
+      }
+     ]
+    },
+    {
+     "name": "stations",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "cohort",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "offset_hours",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "name",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "state",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "latitude",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "longitude",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "elevation_m",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "lo",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "hi",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "span_hours",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "first_local",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "last_local",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "air_model",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "moisture_model",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "prism",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "vector_hours",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "first_vector_hr",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "last_vector_hr",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "wind_model",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "solar_hours",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "first_solar_hr",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "last_solar_hr",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "solar_model",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "climate_class",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "fullhart_factor",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mx30_factor",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mx30_method",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "direction_screen",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "rain_model",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "first_joint_observation",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "last_joint_observation",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "years_touched",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "years_with_joint_observations",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "whole_years_in_span",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "gap_free_observed_years",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "joint_observed_hours",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "missing_joint_hours",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "six_eligible",
+       "BOOLEAN",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station"
+     ],
+     "n": 1077,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      142,
+      142,
+      0,
+      0,
+      952,
+      952,
+      0,
+      0,
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 1077,
+       "sha256": "6ead62d0b8f79810a2cdd95022f87f23161f014667a6770831823f6eb6f5671d"
+      }
+     ]
+    },
+    {
+     "name": "support",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "y",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "m",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "calendar_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "complete_days",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "span_hours",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "t_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rh_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "dew_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rain_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "wind_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "solar_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rh_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "dew_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "wind_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "solar_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "reviewed",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "month_peak_mm",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "y",
+      "m"
+     ],
+     "n": 292908,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2074
+     ],
+     "parts": [
+      {
+       "n": 292908,
+       "sha256": "6bb75ef3932e7daf0eee4cbbfae0972ac266c52581fa5c5a24c18a7ac899f9d5"
+      }
+     ]
+    },
+    {
+     "name": "wind_sectors",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "month",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "sector_id",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "sector",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "samples",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "observed_hours",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "frequency",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mean_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "sd_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "skew",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "month",
+      "sector_id"
+     ],
+     "n": 219708,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      7,
+      12954
+     ],
+     "parts": [
+      {
+       "n": 219708,
+       "sha256": "1ce055fa906c0dd7e93620c1764539b713c48d2814f186f8de93ba807b34e20a"
+      }
+     ]
+    }
+   ]
+  },
+  "snotel": {
+   "schema": "snotel-climate-v3",
+   "artifact": {
+    "bytes": 8010870784,
+    "sha256": "db20db30a027467925917f07551ec6cc2eca732ed52a17e559d33550e768ee4c"
+   },
+   "tables": [
+    {
+     "name": "alternate_rh",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "t",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "mean_rh",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "qm",
+       "INTEGER",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 574667,
+     "nulls": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 574667,
+       "sha256": "07c4624254f96debaf89313e08111865f0d1d9208335642c57cb1de105f9e0c9"
+      }
+     ]
+    },
+    {
+     "name": "annual",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "y",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "calendar_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "days",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "span_hours",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "t_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rh_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "dew_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rain_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "wind_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "solar_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rh_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "dew_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "wind_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "solar_outside",
+       "INTEGER",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "y"
+     ],
+     "n": 12876,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 12876,
+       "sha256": "3a1ee36db3ef1a8ab5a29083f9144407ae76a3cfa588cebce77436788e03b4f3"
+      }
+     ]
+    },
+    {
+     "name": "calendar",
+     "kind": "VIEW",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "first_local",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "last_local",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "whole_years_in_span",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "span_hours",
+       "INTEGER",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station"
+     ],
+     "n": 652,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 652,
+       "sha256": "6ac194f51549781a5374651a18f299a89813ac1b4d4954fd1754c6d90c293c9f"
+      }
+     ]
+    },
+    {
+     "name": "controls",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmin_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "tmax_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "precip_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "pulse_rejected",
+       "BOOLEAN",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "local_date"
+     ],
+     "n": 4662394,
+     "nulls": [
+      0,
+      0,
+      40150,
+      47965,
+      0,
+      0,
+      4912,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "first": "1000:OR:SNTL",
+       "last": "1105:MT:SNTL",
+       "n": 446501,
+       "sha256": "37eefd6c45e3ea2b682140b072ecbaa999a570d0c95f9bef2a529b2dca31b8fe"
+      },
+      {
+       "first": "1106:MT:SNTL",
+       "last": "1215:UT:SNTL",
+       "n": 348903,
+       "sha256": "b148b65eafe7afd4a658a43485224c12a8e8f9accc27826c227bf946fa7c6ee6"
+      },
+      {
+       "first": "1216:UT:SNTL",
+       "last": "352:WA:SNTL",
+       "n": 415891,
+       "sha256": "2888a247d735305f689d32cb74a9707b644d183021ca269465395fd486dd7545"
+      },
+      {
+       "first": "353:WY:SNTL",
+       "last": "446:CA:SNTL",
+       "n": 480680,
+       "sha256": "4cf26f329da31258295ac93d2316a1d16cb4c844e464745bf89e860ba73ca5a5"
+      },
+      {
+       "first": "448:MT:SNTL",
+       "last": "530:MT:SNTL",
+       "n": 495648,
+       "sha256": "40cd6528af65679d6a4e8856f9eeb5208104fe6a4a2f47e77bc1b8cf7ba3bfdc"
+      },
+      {
+       "first": "531:CO:SNTL",
+       "last": "613:MT:SNTL",
+       "n": 486519,
+       "sha256": "5f63c3f75f23415dd18527ef84afed0ec0cedb833b31787471fdb24c6d47b415"
+      },
+      {
+       "first": "614:OR:SNTL",
+       "last": "695:ID:SNTL",
+       "n": 471912,
+       "sha256": "e71631a7c1933ebc7c9784c407b6ea3c6ad29a5d6711f81df5e3e3dedd364ec9"
+      },
+      {
+       "first": "696:MT:SNTL",
+       "last": "777:WA:SNTL",
+       "n": 481362,
+       "sha256": "215497ed8b84ca4a5d4fd66d69339e41571b379a402c333cdb6a98c40bf28b13"
+      },
+      {
+       "first": "779:WY:SNTL",
+       "last": "863:WA:SNTL",
+       "n": 484325,
+       "sha256": "22d558ed497d040c3bab5009faf2353c7fe6da66842e7fcb4277ba7cc357be21"
+      },
+      {
+       "first": "864:UT:SNTL",
+       "last": "974:WA:SNTL",
+       "n": 456958,
+       "sha256": "7c4435ccff1a114d0b7d4c294f46e6a8647821ea2006273a7460902e7077e83c"
+      },
+      {
+       "first": "975:WA:SNTL",
+       "last": "999:WA:SNTL",
+       "n": 93695,
+       "sha256": "bb07dd122f65ec174146de8ce094ce9c810bd49db638def602128d658db28a9a"
+      }
+     ]
+    },
+    {
+     "name": "daily",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "hours_in_span",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "max_hour_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_mj_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "t_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rh_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "dew_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "solar_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rh_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "dew_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "solar_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "reviewed",
+       "UTINYINT",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "local_date"
+     ],
+     "n": 4662470,
+     "nulls": [
+      0,
+      0,
+      0,
+      77,
+      77,
+      77,
+      77,
+      77,
+      77,
+      77,
+      77,
+      77,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "first": "1000:OR:SNTL",
+       "last": "1105:MT:SNTL",
+       "n": 446530,
+       "sha256": "33041e74dee3efbba7cc939c9bef4ced3c2c3ed7761dc39ff384a9a2089f3658"
+      },
+      {
+       "first": "1106:MT:SNTL",
+       "last": "1215:UT:SNTL",
+       "n": 348920,
+       "sha256": "97d3eb49ef2848fe1856581cb08139070f0fa94fa5725dee754c83562bf72394"
+      },
+      {
+       "first": "1216:UT:SNTL",
+       "last": "352:WA:SNTL",
+       "n": 415901,
+       "sha256": "36861ae6051a5dc7e3903aff4d24239d7512c57c172dd2039855bc21f97159c3"
+      },
+      {
+       "first": "353:WY:SNTL",
+       "last": "446:CA:SNTL",
+       "n": 480680,
+       "sha256": "67e24eaa18160beed62f67206cd9056b2f76040f953d60b901ce3a20661cd082"
+      },
+      {
+       "first": "448:MT:SNTL",
+       "last": "530:MT:SNTL",
+       "n": 495652,
+       "sha256": "6562c6fee4608c42b7b4affe9ee31669a721667dd5f14f1a02e4ab982984db79"
+      },
+      {
+       "first": "531:CO:SNTL",
+       "last": "613:MT:SNTL",
+       "n": 486520,
+       "sha256": "5e69480cc24136838ced80ab056c0c513e6a51ba12c660e8ab4d46b394fb1125"
+      },
+      {
+       "first": "614:OR:SNTL",
+       "last": "695:ID:SNTL",
+       "n": 471912,
+       "sha256": "0ca4b050ffd64e93354d8949e054df7356333df785c29035906bdc7d7030b191"
+      },
+      {
+       "first": "696:MT:SNTL",
+       "last": "777:WA:SNTL",
+       "n": 481364,
+       "sha256": "dd6b7d8a0e6950ebc5e0e55411fe60aa50c3857ed409791b22ed18781580f570"
+      },
+      {
+       "first": "779:WY:SNTL",
+       "last": "863:WA:SNTL",
+       "n": 484327,
+       "sha256": "78473bd9409f5557d775466d27a4896d43cb562c50058937653eeb13b545aa75"
+      },
+      {
+       "first": "864:UT:SNTL",
+       "last": "974:WA:SNTL",
+       "n": 456964,
+       "sha256": "4d2973ad6b0048036643f73be334d1e18decfd0dbd63f820a3ff8cd28ab3c3c1"
+      },
+      {
+       "first": "975:WA:SNTL",
+       "last": "999:WA:SNTL",
+       "n": 93700,
+       "sha256": "421b2fbc71feb9d02be3ca16772ab955b0d83e0d44cdff89a2161c8746737421"
+      }
+     ]
+    },
+    {
+     "name": "daily_controls",
+     "kind": "VIEW",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "hours_in_span",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "max_hour_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_mj_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "t_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rh_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "dew_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "solar_fills",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rh_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "dew_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "solar_outside",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "reviewed",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "reported_tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "reported_tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmin_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "tmax_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "precip_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "pulse_rejected",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "reported_precip_mm",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "local_date"
+     ],
+     "n": 4662470,
+     "nulls": [
+      0,
+      0,
+      0,
+      77,
+      77,
+      77,
+      77,
+      77,
+      77,
+      77,
+      77,
+      77,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      40226,
+      48041,
+      76,
+      76,
+      76,
+      76,
+      4988
+     ],
+     "parts": [
+      {
+       "first": "1000:OR:SNTL",
+       "last": "1105:MT:SNTL",
+       "n": 446530,
+       "sha256": "34dcf133bdf9d3cb79afbc2162aae0957fb0e1e4102006ea7a59d27a7c05dc0b"
+      },
+      {
+       "first": "1106:MT:SNTL",
+       "last": "1215:UT:SNTL",
+       "n": 348920,
+       "sha256": "bd5d11f07ae0205115467d63ea37a407504899397be03b94fdc042e392d37694"
+      },
+      {
+       "first": "1216:UT:SNTL",
+       "last": "352:WA:SNTL",
+       "n": 415901,
+       "sha256": "2cdcfbabfc6ff3d367af0ff2e5c56adb02e15ac168ca7952a65b941bf7684c3b"
+      },
+      {
+       "first": "353:WY:SNTL",
+       "last": "446:CA:SNTL",
+       "n": 480680,
+       "sha256": "105aa2e4ac8b0ff7c0a4ee824418d815b79b4d5062159589a328899405b8379b"
+      },
+      {
+       "first": "448:MT:SNTL",
+       "last": "530:MT:SNTL",
+       "n": 495652,
+       "sha256": "6b057e9f096ea7a41c92a37e503a870951868e64defa69298f19a4b10ca05b88"
+      },
+      {
+       "first": "531:CO:SNTL",
+       "last": "613:MT:SNTL",
+       "n": 486520,
+       "sha256": "9ee2582fad2378cc0a5741818082b9cc1075a4524322bd1f69148ff3622810c4"
+      },
+      {
+       "first": "614:OR:SNTL",
+       "last": "695:ID:SNTL",
+       "n": 471912,
+       "sha256": "9b1888a6f919d144f978ee73db3ff9fda91ca513b05fde5fb76e17ecfc74b260"
+      },
+      {
+       "first": "696:MT:SNTL",
+       "last": "777:WA:SNTL",
+       "n": 481364,
+       "sha256": "a3845be9a269d2490a1f8d8737cb9dbb25b4db6b0554092fa11c10338e936d6b"
+      },
+      {
+       "first": "779:WY:SNTL",
+       "last": "863:WA:SNTL",
+       "n": 484327,
+       "sha256": "c2c0ef1188157e0f3737424dcb0fc342175e04c77e4eafca9415127276de5bc9"
+      },
+      {
+       "first": "864:UT:SNTL",
+       "last": "974:WA:SNTL",
+       "n": 456964,
+       "sha256": "91b848b2c25dafa13ad740b3ea2e11fb385b3c5dd56b0deb664a454635de16ad"
+      },
+      {
+       "first": "975:WA:SNTL",
+       "last": "999:WA:SNTL",
+       "n": 93700,
+       "sha256": "d628ed41df77f285dccfc259d0bb0da05d685612f75b10e65dceca811575fdc9"
+      }
+     ]
+    },
+    {
+     "name": "diagnostics",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "field",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "bit_value",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "meaning",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 20,
+     "nulls": [
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 20,
+       "sha256": "6e2e220306a5b141d8021b5c42e8d2390678088e7e525ee39d9ea361aed13921"
+      }
+     ]
+    },
+    {
+     "name": "element_support",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "element",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "accepted_in_screen",
+       "INTEGER",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "element"
+     ],
+     "n": 7172,
+     "nulls": [
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 7172,
+       "sha256": "9f3bd19ef5639ef81fe68962387ffb3b08bb3fdddba71f12ef4e5e12713f4037"
+      }
+     ]
+    },
+    {
+     "name": "flags",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "bit_value",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "variable",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 6,
+     "nulls": [
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 6,
+       "sha256": "c37163a4f7296caedd1c8fe318ac903b92e4471ceadcebc32fe0c6381cb04d7f"
+      }
+     ]
+    },
+    {
+     "name": "grades",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "code",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "meaning",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 4,
+     "nulls": [
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 4,
+       "sha256": "813bb4983ede5a426294b522f672e40d82f80e547bd9cb44039b4b961767ef7a"
+      }
+     ]
+    },
+    {
+     "name": "hourly",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "sid",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "t",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "utc_start",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "temp_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rh_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_j_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_deg",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "vapor_kpa",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "vpd_kpa",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_temp_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_rh_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_gauge_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_wind_deg",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_solar_j_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "temp_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rh_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "dew_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "gauge_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "speed_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "bearing_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "solar_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "air_method",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "moisture_route",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_method",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_donors",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_flags",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "thermo_flags",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_observed",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "startup_prior",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "speed_method",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "bearing_method",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "solar_method",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "solar_source",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "daylight",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "solar_flags",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_flags",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "prolonged_zero",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "outside_mask",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "review_mask",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "fill_mask",
+       "UTINYINT",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "utc_start"
+     ],
+     "n": 111898266,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1428667,
+      0,
+      0,
+      1037087,
+      105787944,
+      111812997,
+      111812996,
+      3053283,
+      101698681,
+      100454550,
+      107530167,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      111898265,
+      0,
+      441708,
+      0,
+      107530167,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "partitions": {
+      "file": "snotel.csv",
+      "sha256": "b5cfc50ebb9c92c281d721a9acb84fe719e90e57f3678292e2ddc04a5e089da0",
+      "count": 652
+     }
+    },
+    {
+     "name": "humidity_zero_runs",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "sid",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "t",
+       "INTEGER",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 155243,
+     "nulls": [
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 155243,
+       "sha256": "2b09e6763cee47994408cd88e72675ff59f21b019f065792b91ba2cfd474add1"
+      }
+     ]
+    },
+    {
+     "name": "i7_factors",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "eligible",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "wet",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "calendar_months",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "storms",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "factor",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "member_p05",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "member_p95",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station"
+     ],
+     "n": 139,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 139,
+       "sha256": "51b9096edeb7fe3e20f0479efead356ccd2f87b8938ea6108c7570d26b755c8d"
+      }
+     ]
+    },
+    {
+     "name": "i7_monthly",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "month",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "eligible",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "hourly_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "p05_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "median_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "p95_mm_h",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "month"
+     ],
+     "n": 785,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 785,
+       "sha256": "207544e7c4ba6bdf27544a5966e5f6bd0943e969b85d0fc5a026be73525c1948"
+      }
+     ]
+    },
+    {
+     "name": "identity",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "schema_id",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "usage_scope",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "network",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "parameter_first_year",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "parameter_last_year",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "search_first_year",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "calendar",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [
+      "schema_id"
+     ],
+     "n": 1,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 1,
+       "sha256": "cca65aa6294ec2ea1d32c20979c23b4ba0380448f99598f32a2679aeb4302f01"
+      }
+     ]
+    },
+    {
+     "name": "methods",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "field",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "code",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "meaning",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 26,
+     "nulls": [
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 26,
+       "sha256": "30f5af4368049e68045730a74ed991662c5bb1bc377511e9f40c73533949542a"
+      }
+     ]
+    },
+    {
+     "name": "monthly",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "month",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "years",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "complete_months",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "mx1_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mx30_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmin_sd_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_sd_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_sd_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_sd_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_mj_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_sd_mj_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "daily_precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_days",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "wet_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_sd_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_skew",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_antecedents",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "dry_antecedents",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "wet_after_wet",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_after_dry",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "month"
+     ],
+     "n": 7824,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 7824,
+       "sha256": "d9bc21dbf4dfeb841748c79b1371ea30038eb843036698dbc2d85c874818f126"
+      }
+     ]
+    },
+    {
+     "name": "monthly_change",
+     "kind": "VIEW",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "month",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_points",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_points",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "daily_precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mx30_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_after_wet",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_after_dry",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "month"
+     ],
+     "n": 7824,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      7812,
+      6966,
+      6966,
+      7812,
+      7812,
+      7812,
+      7812,
+      7812
+     ],
+     "parts": [
+      {
+       "n": 7824,
+       "sha256": "2109421c00dc03ccf3a8ab963491602bacfa7844a8c541172d33e03f45288bba"
+      }
+     ]
+    },
+    {
+     "name": "observed_monthly",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "month",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "wet_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_sd_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_skew",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_after_wet",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wet_after_dry",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmin_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmin_sd_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "tmax_sd_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mx30_mm_h",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "complete_rain_months",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "wet_days",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "dew_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "t_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "rain_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "daily_precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rh_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "rhmin_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmin_sd_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rhmax_sd_pct",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "month"
+     ],
+     "n": 7824,
+     "nulls": [
+      0,
+      0,
+      7812,
+      7812,
+      7812,
+      7812,
+      7812,
+      0,
+      0,
+      7812,
+      0,
+      0,
+      7812,
+      0,
+      7812,
+      0,
+      0,
+      0,
+      7812,
+      0,
+      6966,
+      6966,
+      6966,
+      6966
+     ],
+     "parts": [
+      {
+       "n": 7824,
+       "sha256": "5b59fc2808c97752a98d4f4da4ded09ccd1a5cf844fa00f191ce9be7f029ed7a"
+      }
+     ]
+    },
+    {
+     "name": "porter_daily",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "p1",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "q1",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "p2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "q2",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "prior_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "prior_flags",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "direct_hours",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "direct_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "final_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "action",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "adjusted_hours",
+       "HUGEINT",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "local_date"
+     ],
+     "n": 4018,
+     "nulls": [
+      0,
+      0,
+      2,
+      2,
+      7,
+      7,
+      0,
+      0,
+      0,
+      463,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 4018,
+       "sha256": "a6c217f9a8a40d957dc81cad1ccc7f13dbf7dcf9d09185d204252e25b4f3ac9c"
+      }
+     ]
+    },
+    {
+     "name": "predictors",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "field",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "source",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "sha256",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 2402,
+     "nulls": [
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 2402,
+       "sha256": "5766047df55a30db999dfe9a2f2fd0da7f446efc62915099c52fd009b3939836"
+      }
+     ]
+    },
+    {
+     "name": "reviewed",
+     "kind": "VIEW",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "sid",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "t",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "utc_start",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "local_date",
+       "DATE",
+       "YES"
+      ],
+      [
+       "temp_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "rh_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "solar_j_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "wind_deg",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "vapor_kpa",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "vpd_kpa",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_temp_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_rh_pct",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_dew_c",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_precip_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_gauge_mm",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_wind_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_wind_deg",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "obs_solar_j_m2",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "temp_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rh_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "dew_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "gauge_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "speed_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "bearing_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "solar_grade",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "air_method",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "moisture_route",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_method",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_donors",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "rain_flags",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "thermo_flags",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_observed",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "startup_prior",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "speed_method",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "bearing_method",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "solar_method",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "solar_source",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "daylight",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "solar_flags",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "wind_flags",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "prolonged_zero",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "outside_mask",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "review_mask",
+       "UTINYINT",
+       "YES"
+      ],
+      [
+       "fill_mask",
+       "UTINYINT",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "utc_start"
+     ],
+     "n": 787112,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      442048,
+      0,
+      0,
+      13430,
+      345323,
+      743397,
+      743397,
+      22866,
+      93705,
+      96807,
+      571512,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      787112,
+      0,
+      14121,
+      0,
+      571512,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 787112,
+       "sha256": "34dc6fc21066e32035dbad1ea2d447e8886b3fd0dc59e73a8a1614dc377450bf"
+      }
+     ]
+    },
+    {
+     "name": "sources",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "duration",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "job",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "request",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "parquet_sha256",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "partial",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "absent",
+       "VARCHAR[]",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 8581,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 8581,
+       "sha256": "bf2118ffd2a4e8733135e460673436a2f63697ae45ba5d273adc2d9fc4d98e00"
+      }
+     ]
+    },
+    {
+     "name": "stations",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "name",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "sid",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "state",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "latitude",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "longitude",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "elevation_m",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "offset_hours",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "cell",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "first_local",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "last_local",
+       "TIMESTAMP",
+       "YES"
+      ],
+      [
+       "whole_years_in_span",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "span_hours",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "lo",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "stop",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "first_t",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "stop_t",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rh_first",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rh_stop",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "td_first",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "td_stop",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "s_first",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "s_stop",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "d_first",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "d_stop",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "r_first",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "r_stop",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "climate_class",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "fullhart_gauges",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "fullhart_factor",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "prism",
+       "BOOLEAN",
+       "YES"
+      ],
+      [
+       "air_model",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "moisture_model",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "rain_model",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "wind_model",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "solar_model",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "mx30_factor",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mx30_method",
+       "VARCHAR",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station"
+     ],
+     "n": 652,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      576,
+      576,
+      651,
+      651,
+      548,
+      548,
+      538,
+      538,
+      554,
+      554,
+      0,
+      139,
+      139,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "parts": [
+      {
+       "n": 652,
+       "sha256": "e518dc043fd41704d984f0cb93df9786ee6bc3736244835fcbda4170ca9ff630"
+      }
+     ]
+    },
+    {
+     "name": "support",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "y",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "m",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "calendar_days",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "complete_days",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "span_hours",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "t_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rh_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "dew_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rain_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "wind_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "solar_fills",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "rh_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "dew_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "wind_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "solar_outside",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "reviewed",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "month_peak_mm",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "y",
+      "m"
+     ],
+     "n": 153219,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      96
+     ],
+     "parts": [
+      {
+       "n": 153219,
+       "sha256": "a7108ebd7dfefdc5d69bd28e7361dc15821c7aa71343c7faf74b8129e658e6bd"
+      }
+     ]
+    },
+    {
+     "name": "wind_review",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "sid",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "t",
+       "INTEGER",
+       "YES"
+      ],
+      [
+       "peak",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "flags",
+       "TINYINT",
+       "YES"
+      ]
+     ],
+     "key": [],
+     "n": 445689,
+     "nulls": [
+      0,
+      0,
+      19232,
+      0
+     ],
+     "parts": [
+      {
+       "n": 445689,
+       "sha256": "25662eeae2836e791713a26881cf90ae1280633028164b12643ba2830221c6c8"
+      }
+     ]
+    },
+    {
+     "name": "wind_sectors",
+     "kind": "BASE TABLE",
+     "columns": [
+      [
+       "station",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "month",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "sector_id",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "sector",
+       "VARCHAR",
+       "YES"
+      ],
+      [
+       "samples",
+       "BIGINT",
+       "YES"
+      ],
+      [
+       "observed_hours",
+       "HUGEINT",
+       "YES"
+      ],
+      [
+       "frequency",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "mean_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "sd_ms",
+       "DOUBLE",
+       "YES"
+      ],
+      [
+       "skew",
+       "DOUBLE",
+       "YES"
+      ]
+     ],
+     "key": [
+      "station",
+      "month",
+      "sector_id"
+     ],
+     "n": 133008,
+     "nulls": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      549,
+      549,
+      7841
+     ],
+     "parts": [
+      {
+       "n": 133008,
+       "sha256": "620e16d5dcc97a26c25ede21781907c297d3ac703152a5e6ea7d00194a81c8c2"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

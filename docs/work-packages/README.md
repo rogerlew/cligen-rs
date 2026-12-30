@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-cligen-build-b0](20261230-cligen-build-b0/package.md) | EXECUTED-COMPLETE — Frozen GHCN and SNOTEL inputs, 54 relation signatures, station masks, I7 panel and measured disk budget. |
 | [20261230-cligen-build-design](20261230-cligen-build-design/package.md) | EXECUTED-COMPLETE — [Build system design](../specifications/SPEC-CLIGEN-BUILD.md) and [B0–B6 plan](../exec-plans/20261230-cligen-build.md) for reproducible GHCN and SNOTEL databases. |
 | [20261230-station-alpha-a8](20261230-station-alpha-a8/package.md) | EXECUTED-COMPLETE — [Realized storm profiles, peak rates and energy](20261230-station-alpha-a8/report.html) on 35,442 measured station-days and paired 30- and 100-year weather runs at 142 gauges. The station-alpha study closed at A8. |
 | [20261230-station-alpha-a7](20261230-station-alpha-a7/package.md) | EXECUTED-COMPLETE — [Hourly transfer validation and interactive report](20261230-station-alpha-a7/report.html) on 30,927 national and 4,938 external Alabama station-days. |
