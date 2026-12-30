@@ -104,9 +104,9 @@ fn area(g: &Grid) -> f64 {
 }
 
 #[derive(Clone, Copy)]
-struct Output {
+struct Output<const N: usize = 9> {
     key: Key,
-    q: [f64; 9],
+    q: [f64; N],
     mean: f64,
     one: f64,
     model: &'static str,
@@ -117,6 +117,15 @@ fn forecasts(
     cal: &[Calibration; 4],
     baseline: (Fit, [f64; 9], f64),
 ) -> [Output; 6] {
+    at_probs(key, d, cal, baseline, P)
+}
+fn at_probs<const N: usize>(
+    key: Key,
+    d: i32,
+    cal: &[Calibration; 4],
+    baseline: (Fit, [f64; N], f64),
+    probs: [f64; N],
+) -> [Output<N>; 6] {
     let (fit, q, up) = baseline;
     let m = fit.q50;
     let atom = fit.one;
@@ -146,7 +155,7 @@ fn forecasts(
         let upper = &grids[j.min(2)];
         model.mean =
             fit.mean + t * (mass * area(upper) - up + if j == 3 { down - lower } else { 0. });
-        for (k, &p) in P.iter().enumerate() {
+        for (k, &p) in probs.iter().enumerate() {
             if p > 0.5 && p < 1. - atom {
                 let target = m + value(upper, (p - 0.5) / mass);
                 model.q[k] = mix(q[k], target, t);
@@ -156,7 +165,7 @@ fn forecasts(
             }
         }
     }
-    for (j, &p) in P.iter().enumerate() {
+    for (j, &p) in probs.iter().enumerate() {
         if p > 0.5 && p < 1. - atom {
             result[1].q[j] = mix(m, q[j], scale);
         }
@@ -237,6 +246,9 @@ pub(super) fn evaluate(
         .flatten()
         .collect();
     ensure!(output.len() == 34056 * 6);
+    write_output(&output, names)
+}
+fn write_output(output: &[Output], names: &[&str]) -> Result<()> {
     let col = |f: fn(&Output) -> i32| output.iter().map(f).collect::<Vec<_>>();
     let mut df = df!("station"=>output.iter().map(|r|names[r.key.0]).collect::<Vec<_>>(),
         "y"=>col(|r|r.key.1),"m"=>col(|r|r.key.2),"dom"=>col(|r|r.key.3),
@@ -321,4 +333,85 @@ mod tests {
             assert_eq!(model.one, 0.05);
         }
     }
+}
+
+// A5. No measured peaks or fitted quantities in the target table.
+pub(super) fn forward(
+    events: &[Record],
+    near: &[Vec<usize>],
+    names: &[&str],
+    requests: &DataFrame,
+    index: &BTreeMap<String, usize>,
+) -> Result<()> {
+    let rows = read("calibration.parquet")?;
+    ensure!(rows.height() == 7560 && rows.column("y")?.i32()?.max() == Some(2022));
+    let cal = calibration(&rows, 0);
+    let pool = samples(
+        &Task {
+            fold: (0, 0),
+            requests: vec![],
+        },
+        events,
+    );
+    let mut groups = vec![vec![]; 12 * names.len()];
+    let depths = requests.column("depth")?.i32()?;
+    for i in 0..requests.height() {
+        let k = key(requests, i, index);
+        ensure!((k.1, k.2, k.3) >= (2023, 1, 3));
+        groups[12 * k.0 + k.2 as usize - 1].push((k, depths.get(i).unwrap()));
+    }
+    let parts: Vec<_> = groups
+        .par_iter()
+        .enumerate()
+        .map(|(j, group)| {
+            let (i, m) = (j / 12, j % 12);
+            let illustrate =
+                matches!(names[i], "US03047" | "US03055" | "US63831" | "US04237") && m % 3 == 0;
+            let mut out = Vec::new();
+            let mut draws = String::new();
+            if !group.is_empty() || illustrate {
+                let region = KNOTS.map(|k| curve::knot(&pool[m], k, &near[i])[1]);
+                let models = depth::Models::train(&region);
+                let fit = |d| {
+                    let (label, center) = models.predict(&region, d).into_iter().next().unwrap();
+                    assert_eq!(label, "Blend");
+                    let (lo, hi, t) = curve::bracket(d);
+                    (&region[lo], &region[hi], t, center.q50)
+                };
+                for &(key, d) in group {
+                    let (a, b, t, center) = fit(d);
+                    let base = curve::summarize(a, b, a, b, t, center, P);
+                    let [blend, taper, _, _, _, both] = forecasts(key, d, &cal, base);
+                    out.extend([blend, taper, both]);
+                }
+                if illustrate {
+                    for mm in [5, 10, 25, 50, 75, 100, 125, 150] {
+                        let d = 100 * mm;
+                        let (a, b, t, center) = fit(d);
+                        let probs: [f64; 512] = std::array::from_fn(|k| (k as f64 + 0.5) / 512.);
+                        let base = curve::summarize(a, b, a, b, t, center, probs);
+                        let q = at_probs((i, 0, m as i32 + 1, 0), d, &cal, base, probs)[5].q;
+                        // Flat quantile intervals can differ by a rounding unit.
+                        assert!(
+                            q.windows(2).all(|w| w[0] <= w[1] + f64::EPSILON)
+                                && q[0] >= LOW
+                                && q[511] <= 1.
+                        );
+                        let grid = q.map(|v| format!("{v:.7}")).join(",");
+                        draws += &format!("{}|{}|{mm}|{grid}\n", names[i], m + 1);
+                    }
+                }
+            }
+            (out, draws)
+        })
+        .collect();
+    let mut samples = String::new();
+    let mut outputs = Vec::new();
+    for (part, text) in parts {
+        outputs.extend(part);
+        samples += &text;
+    }
+    ensure!(outputs.len() == requests.height() * 3);
+    std::fs::write("both.samples", samples)?;
+    write_output(&outputs, names)
 }

@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-station-alpha-a5](20261230-station-alpha-a5/package.md) | EXECUTED-COMPLETE — [Forward validation and interactive report](20261230-station-alpha-a5/report.html) comparing depth-conditioned peak rates with MX.5P on 30,504 days at 138 gauges. |
 | [20261230-station-alpha-a4](20261230-station-alpha-a4/package.md) | EXECUTED-COMPLETE — Cross-fitted dispersion around the A3 median with simultaneous year exclusions at 118 gauges. |
 | [20261230-station-alpha-a3](20261230-station-alpha-a3/package.md) | EXECUTED-COMPLETE — Compared four functional relationships for daily half-hour rainfall fractions and tested heavy-rain extrapolation. |
 | [20261230-station-alpha-a2](20261230-station-alpha-a2/package.md) | EXECUTED-COMPLETE — Tested continuous depth curves, geographic pooling, dispersion and the probability of all rain falling in 30 minutes. |

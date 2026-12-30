@@ -82,10 +82,7 @@ struct Site {
     id: String,
     days: Vec<Day>,
 }
-fn read(input: &Path, line: &str) -> Site {
-    let (name, z) = line.split_once(' ').unwrap();
-    let offset: i32 = z.parse().unwrap();
-    assert!((-10..=-5).contains(&offset));
+fn native(input: &Path, name: &str, hours: usize) -> (Int32Array, Int32Array) {
     let f = File::open(input.join(format!("{name}.parquet"))).unwrap();
     let mut reader = ParquetRecordBatchReaderBuilder::try_new(f)
         .unwrap()
@@ -111,8 +108,15 @@ fn read(input: &Path, line: &str) -> Site {
         assert_eq!(a.null_count(), 0);
         a
     };
-    let p = prefix("native", 35016 * 12, 61368 * 12);
-    let t = prefix("temperature", 35016, 61369);
+    let p = prefix("native", hours * 12, 61368 * 12);
+    let t = prefix("temperature", hours, 61369);
+    (p, t)
+}
+fn read(input: &Path, line: &str) -> Site {
+    let (name, z) = line.split_once(' ').unwrap();
+    let offset: i32 = z.parse().unwrap();
+    assert!((-10..=-5).contains(&offset));
+    let (p, t) = native(input, name, 35016);
     let days = (0..N)
         .map(|i| {
             let h = i * 24 + (-offset) as usize;
@@ -176,10 +180,15 @@ fn fixture(sites: &[Site], out: &Path) {
         ],
     );
 }
+mod gauge;
 mod models;
 fn main() {
     let a: Vec<_> = std::env::args().collect();
     let out = Path::new(&a[3]);
+    if a[1].starts_with("forward-") {
+        gauge::execute(&a[1], Path::new(&a[2]), out);
+        return;
+    }
     let lines = fs::read_to_string(out.join("sites")).unwrap();
     let sites: Vec<_> = lines
         .lines()

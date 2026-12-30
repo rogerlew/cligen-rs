@@ -12,3 +12,4 @@ arrow-array = "=59.1.0"
 parquet = { version = "=59.1.0", default-features = false, features = ["arrow", "zstd", "snap"] }
 chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
 rayon = "1.12"
+flate2 = "1.0"

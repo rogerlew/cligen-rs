@@ -1,4 +1,4 @@
-//! A2 development study. Uses the A1 daily fixture, never held-out gauge records.
+//! A2–A4 development studies and A5 chronological validation.
 use anyhow::{Result, ensure};
 use polars_core::prelude::*;
 use polars_io::prelude::{ParquetReader, ParquetWriter, SerReader};
@@ -51,12 +51,25 @@ fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
     ensure!(
         args.len() == 2
-            || (args.len() == 3 && matches!(args[2].as_str(), "--depth-models" | "--dispersion"))
+            || (args.len() == 3
+                && matches!(
+                    args[2].as_str(),
+                    "--depth-models" | "--dispersion" | "--forward"
+                ))
     );
     let a3 = args.len() == 3;
     let path = &args[1];
-    let d = read("days.parquet")?;
-    let requests = read("requests.parquet")?;
+    let forward = args.get(2).is_some_and(|s| s == "--forward");
+    let d = read(if forward {
+        "train.parquet"
+    } else {
+        "days.parquet"
+    })?;
+    let requests = read(if forward {
+        "targets.parquet"
+    } else {
+        "requests.parquet"
+    })?;
     let mut meta = BTreeMap::new();
     for r in csv::Reader::from_path(path)?.records() {
         let r = r?;
@@ -66,7 +79,11 @@ fn main() -> Result<()> {
     let mut names: Vec<_> = (0..d.height()).map(|i| station.get(i).unwrap()).collect();
     names.sort_unstable();
     names.dedup();
-    ensure!(names.len() == 118 && d.height() == 172044);
+    if forward {
+        ensure!(names.len() == 143)
+    } else {
+        ensure!(names.len() == 118 && d.height() == 172044);
+    }
     let index = names
         .iter()
         .enumerate()
@@ -91,6 +108,14 @@ fn main() -> Result<()> {
             month: k.2,
             s: Sample::new(k.0, depth, peak),
         });
+    }
+    if forward {
+        ensure!(
+            depths
+                .keys()
+                .all(|&(_, y, m, d)| (y, m, d) <= (2022, 12, 28))
+        );
+        return dispersion::forward(&events, &near, &names, &requests, &index);
     }
     ensure!(events.len() == 34296);
     let mut tasks: BTreeMap<Fold, Vec<Request>> = BTreeMap::new();

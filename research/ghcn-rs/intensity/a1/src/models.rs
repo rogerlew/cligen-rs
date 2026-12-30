@@ -54,9 +54,9 @@ fn forecast(x: &[f64], local_weight: f64, local: &[f64]) -> Forecast {
     }
 }
 #[derive(Clone, Copy)]
-struct Fold {
-    test: i32,
-    omit: i32,
+pub(super) struct Fold {
+    pub(super) test: i32,
+    pub(super) omit: i32,
 }
 impl Fold {
     fn train(self, d: &Day) -> bool {
@@ -92,14 +92,14 @@ fn local_prediction(pool: &[f64], local: &[f64]) -> Forecast {
     forecast(pool, n as f64, local)
 }
 #[derive(Default)]
-struct Rain {
+pub(super) struct Rain {
     wet: u32,
     amount: i64,
     prev: [u32; 2],
     wet_next: [u32; 2],
-    maxima: Vec<i32>,
+    pub(super) maxima: Vec<i32>,
 }
-fn inputs(days: &[Day], fold: Fold) -> [Rain; 12] {
+pub(super) fn inputs(days: &[Day], fold: Fold) -> [Rain; 12] {
     let mut rain: [Rain; 12] = Default::default();
     let mut prev = None;
     for block in days.chunk_by(|a, b| (a.year, a.month) == (b.year, b.month)) {
@@ -133,7 +133,7 @@ fn inputs(days: &[Day], fold: Fold) -> [Rain; 12] {
     }
     rain
 }
-fn ratios(rain: &[Rain; 12]) -> [Option<f32>; 12] {
+pub(super) fn ratios(rain: &[Rain; 12]) -> [Option<f32>; 12] {
     let mut b7 = Cbk7State::default();
     let mut b9 = Cbk9State::default();
     for (m, r) in rain.iter().enumerate() {
@@ -166,7 +166,7 @@ fn ratios(rain: &[Rain; 12]) -> [Option<f32>; 12] {
 }
 // Reuse the same standardized accepted sample across depths in a month.
 // See cligen::daily::alphb. Reset the stream for every fit for paired perturbations.
-fn accepted(m: usize, wi: f32) -> Vec<f32> {
+pub(super) fn accepted(m: usize, wi: f32) -> Vec<f32> {
     let mut seed = Cbk7State::default().k7;
     let _ = randn(&mut seed);
     let mut cr = Crandom3State {
@@ -181,7 +181,7 @@ fn accepted(m: usize, wi: f32) -> Vec<f32> {
         .map(|_| dstg(ai, &mut seed, &mut dg, &mut cr, &mut ctr))
         .collect()
 }
-fn scale(x: f32, r: f32) -> f32 {
+pub(super) fn scale(x: f32, r: f32) -> f32 {
     let hi = if r < 1. {
         1.
     } else {
