@@ -12,15 +12,22 @@ sed -i '' 's/files.len() == 119/files.len() == 141/;s/== 2462/== 2872/' solar.rs
 sed -i '' 's/ghcn-national-climate/ghcn-expanded/' ../Cargo.toml
 sed -i '' '/^pub(super) fn run(targets:/,$d' wind.rs
 cat "$src/wind-batches.rs" >> wind.rs
-cat "$src/temple.rs" >> moist.rs
+cp "$src"/{reviewed.rs,sensor-review.csv} .
 sed -i '' '/^    screen(\&mut o, \&t);/i\
-    review_temple(id, s.lo, \&mut o)?;
+    reviewed::exclude(id, s.lo, "temperature", \&mut o.t);\
+    reviewed::exclude(id, s.lo, "relative_humidity", \&mut o.rh);\
+    reviewed::exclude(id, s.lo, "dew_point_temperature", \&mut o.td);
 ' moist.rs
-sed -i '' '/Some("thermal") => {/i\
-        Some("temple") => {\
+sed -i '' '/^pub(super) fn panel(/,/^}/s/return Ok(v);/reviewed::exclude(\&e.id, s.lo, field_name, \&mut v); return Ok(v);/' inputs.rs
+grep -q 'reviewed::exclude' inputs.rs
+grep -q 'reviewed::exclude' moist.rs
+sed -i '' -e '/^mod inputs;/a\
+mod reviewed;
+' -e '/Some("thermal") => {/i\
+        Some("refit") => {\
             inputs::prepare_daily()?;\
             fs::create_dir_all("thermal")?;\
-            moist::rerun_temple(\&sites)\
+            reviewed::refit(\&sites)\
         }
 ' main.rs
 # The national PRISM table is shared, in memory, across all target threads.

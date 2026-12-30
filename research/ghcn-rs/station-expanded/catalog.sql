@@ -30,3 +30,4 @@ SELECT IF(countif(station IS NOT NULL)=29991+2872 AND count(*)=count(DISTINCT so
 CREATE TABLE identity AS SELECT 'ghcn-weather-supplement-v1' AS schema_id,'retrospective, unmasked' AS scope,
  DATE '1996-01-01' AS window_start, DATE '2025-12-31' AS window_end, 'fixed offset, interval start' AS hour_basis,
  version() AS duckdb_version,sha256(string_agg(source||':'||sha256,chr(10) ORDER BY source)) AS inputs_sha256 FROM sources;
+CREATE TABLE sensor_review AS FROM 'sensor-review.csv' ORDER BY station,begin_utc;

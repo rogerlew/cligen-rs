@@ -7,16 +7,17 @@ export PATH=$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH 
 cd docs/work-packages/20261230-ghcn-multivariate/raw
 db=output/build.duckdb
 dest=output/weather.duckdb
-if [[ -f "$dest" ]];then duckdb -readonly -list -bail "$dest" < "$src/verify.sql";duckdb -readonly -list -bail "$dest" < "$src/temple.sql";exit;fi
+if [[ -f "$dest" ]];then duckdb -readonly -list -bail "$dest" < "$src/verify.sql";duckdb -readonly -list -bail "$dest" < "$src/temple.sql";duckdb -readonly -list -bail "$dest" < "$src/sensors.sql";exit;fi
 mkdir -p parts
 tail -n +2 sites.csv | cut -d, -f1 |split -l 20 - parts/group-
 if [[ ! -e "$db" ]];then
+ cp "$src/sensor-review.csv" sensor-review.csv
  {
   echo filename,digest
   {
    shasum -a256 sites.csv expected.csv spans.parquet station-records.csv edges.csv dev_ids noaa.txt dem/topography solar/donors.parquet prism/grid.{parquet,json} tail.{parquet,json} grid/*.parquet vectors/*/*.parquet
    awk -F, 'NR>1&&$7!="precipitation"{print "screen/"$2"/panels.parquet"}' edges.csv|sort -u|xargs shasum -a256
-   (cd "$src/..";shasum -a256 station-expanded/*.{sql,rs,sh,mjs} station-national/*.{sql,rs,sh,patch,sha256} station-reconstruction/{*.sh,kernels.sha256} temperature-terrain.sh Cargo.lock Cargo.toml)
+   (cd "$src/..";shasum -a256 station-expanded/*.{sql,rs,sh,mjs,csv} station-national/*.{sql,rs,sh,patch,sha256} station-reconstruction/{*.sh,kernels.sha256} temperature-terrain.sh Cargo.lock Cargo.toml)
   }|awk '{print $2","$1}'
  } > inputs.csv
  { echo "SET threads=6; SET memory_limit='4GB';"; cat "$src/catalog.sql"; } |duckdb -list -bail output/catalog.duckdb
@@ -46,5 +47,6 @@ for f in parts/group-??;do
 done
 duckdb -readonly -list -bail "$db" < "$src/verify.sql"
 duckdb -readonly -list -bail "$db" < "$src/temple.sql"
+duckdb -readonly -list -bail "$db" < "$src/sensors.sql"
 mv "$db" "$dest"
 (cd output;shasum -a256 weather.duckdb >weather.duckdb.sha256)
