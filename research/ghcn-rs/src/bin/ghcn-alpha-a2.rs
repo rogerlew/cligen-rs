@@ -1,0 +1,166 @@
+//! A2 development study. Uses the A1 daily fixture, never held-out gauge records.
+use anyhow::{Result, ensure};
+use polars_core::prelude::*;
+use polars_io::prelude::{ParquetReader, ParquetWriter, SerReader};
+use rayon::prelude::*;
+use std::{collections::BTreeMap, fs::File};
+#[path = "ghcn-alpha-a2/curve.rs"]
+mod curve;
+use curve::{Fit, Gauge, KNOTS, Sample};
+
+type Fold = (i32, i32);
+type Key = (usize, i32, i32, i32);
+struct Request {
+    key: Key,
+    depth: i32,
+    site_idx: usize,
+}
+struct Record {
+    year: i32,
+    month: i32,
+    s: Sample,
+}
+struct Task {
+    fold: Fold,
+    requests: Vec<Request>,
+}
+struct Prediction {
+    key: Key,
+    omit: i32,
+    label: &'static str,
+    depth: i32,
+    fit: Fit,
+}
+fn read(file: &str) -> Result<DataFrame> {
+    Ok(ParquetReader::new(File::open(file)?).finish()?)
+}
+fn key(df: &DataFrame, i: usize, index: &BTreeMap<String, usize>) -> Key {
+    let n = |k| df.column(k).unwrap().i32().unwrap().get(i).unwrap();
+    (
+        index[df.column("station").unwrap().str().unwrap().get(i).unwrap()],
+        n("y"),
+        n("m"),
+        n("dom"),
+    )
+}
+fn main() -> Result<()> {
+    let path = std::env::args().nth(1).unwrap();
+    let d = read("days.parquet")?;
+    let requests = read("requests.parquet")?;
+    let mut meta = BTreeMap::new();
+    for r in csv::Reader::from_path(path)?.records() {
+        let r = r?;
+        meta.insert(r[0].to_string(), Gauge::new(r[3].parse()?, r[4].parse()?));
+    }
+    let station = d.column("station")?.str()?;
+    let mut names: Vec<_> = (0..d.height()).map(|i| station.get(i).unwrap()).collect();
+    names.sort_unstable();
+    names.dedup();
+    ensure!(names.len() == 118 && d.height() == 172044);
+    let index = names
+        .iter()
+        .enumerate()
+        .map(|(i, s)| (s.to_string(), i))
+        .collect();
+    let sites: Vec<_> = names.iter().map(|s| meta[*s]).collect();
+    let near: Vec<_> = (0..sites.len())
+        .map(|i| Gauge::neighbors(i, &sites))
+        .collect();
+    let mut events = Vec::new();
+    let mut depths = BTreeMap::new();
+    for i in 0..d.height() {
+        if d.column("phase")?.i32()?.get(i) != Some(1) {
+            continue;
+        }
+        let k = key(&d, i, &index);
+        let depth = d.column("depth")?.i32()?.get(i).unwrap();
+        let peak = d.column("peak")?.i32()?.get(i).unwrap();
+        ensure!(depths.insert(k, depth).is_none());
+        events.push(Record {
+            year: k.1,
+            month: k.2,
+            s: Sample::new(k.0, depth, peak),
+        });
+    }
+    ensure!(events.len() == 34296);
+    let mut tasks: BTreeMap<Fold, Vec<Request>> = BTreeMap::new();
+    for i in 0..requests.height() {
+        let k = key(&requests, i, &index);
+        let omit = requests.column("omitted")?.i32()?.get(i).unwrap();
+        ensure!(omit != k.1);
+        tasks.entry((k.1, omit)).or_default().push(Request {
+            key: k,
+            depth: depths[&k],
+            site_idx: k.0,
+        });
+    }
+    let tasks: Vec<_> = tasks
+        .into_iter()
+        .map(|(fold, requests)| Task { fold, requests })
+        .collect();
+    let groups: Vec<_> = tasks
+        .par_iter()
+        .map(|task| run(task, &events, &near))
+        .collect();
+    let rows: Vec<_> = groups.into_iter().flatten().collect();
+    ensure!(rows.len() == requests.height() * 4);
+    let real = |f: fn(&Fit) -> f64| rows.iter().map(|r| f(&r.fit)).collect::<Vec<_>>();
+    let int = |f: fn(&Prediction) -> i32| rows.iter().map(f).collect::<Vec<_>>();
+    let mut df = df!("station"=>rows.iter().map(|r|names[r.key.0]).collect::<Vec<_>>(),
+        "y"=>int(|r|r.key.1),"m"=>int(|r|r.key.2),"dom"=>int(|r|r.key.3),
+        "omitted"=>int(|r|r.omit),"model"=>rows.iter().map(|r|r.label).collect::<Vec<_>>(),
+        "input_depth"=>int(|r|r.depth),"p10"=>real(|f|f.q10),"p50"=>real(|f|f.q50),
+        "p90"=>real(|f|f.q90),"p99"=>real(|f|f.q99),"expected"=>real(|f|f.mean),
+        "at_one"=>real(|f|f.one))?;
+    ParquetWriter::new(File::create("curves.parquet")?)
+        .set_parallel(false)
+        .finish(&mut df)?;
+    Ok(())
+}
+fn run(task: &Task, events: &[Record], near: &[Vec<usize>]) -> Vec<Prediction> {
+    let (test, omit) = task.fold;
+    let mut samples: [Vec<Sample>; 12] = Default::default();
+    for e in events.iter().filter(|e| e.year != test && e.year != omit) {
+        for j in [e.month - 2, e.month - 1, e.month] {
+            samples[j.rem_euclid(12) as usize].push(e.s);
+        }
+    }
+    for v in &mut samples {
+        v.sort_by(|a, b| a.alpha.total_cmp(&b.alpha));
+    }
+    let parts: Vec<_> = task
+        .requests
+        .chunk_by(|a, b| a.site_idx == b.site_idx && a.key.2 == b.key.2)
+        .collect();
+    let results: Vec<_> = parts
+        .par_iter()
+        .map(|part| {
+            let i = part[0].site_idx;
+            let mon = &samples[part[0].key.2 as usize - 1];
+            let mut knots = [None; KNOTS.len()];
+            let mut out = Vec::new();
+            for r in *part {
+                let (lo, hi, t) = curve::bracket(r.depth);
+                for k in [lo, hi] {
+                    knots[k].get_or_insert_with(|| curve::knot(mon, KNOTS[k], &near[i]));
+                }
+                let a = knots[lo].as_ref().unwrap();
+                let b = knots[hi].as_ref().unwrap();
+                let models = ["Smooth", "Region", "Tail", "Wide"];
+                for (j, label) in models.into_iter().enumerate() {
+                    let center = j.min(1);
+                    let fit = curve::interpolate(&a[center], &b[center], &a[j], &b[j], t);
+                    out.push(Prediction {
+                        key: r.key,
+                        depth: r.depth,
+                        omit,
+                        label,
+                        fit,
+                    });
+                }
+            }
+            out
+        })
+        .collect();
+    results.into_iter().flatten().collect()
+}
