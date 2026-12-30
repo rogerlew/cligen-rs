@@ -44,7 +44,17 @@ CREATE TABLE grades AS WITH metrics AS (
  ('depth_mm',era_depth,storm_depth,hybrid_depth),('wet_days',era_wet,storm_wet,hybrid_wet),
  ('peak_mm_h',era_peak,storm_peak,hybrid_peak)) u(measure,baseline,storm,hybrid))
 SELECT * FROM metrics CROSS JOIN LATERAL (VALUES ('storm',storm),('hybrid',hybrid)) v(model,mae);
+-- Wet-day errors are integer counts. Compare totals exactly, including ties.
+CREATE MACRO wet_band(test_count,ref_count,pct) AS CASE
+ WHEN 100*test_count<ref_count*(100-pct) THEN 'lower'
+ WHEN 100*test_count>ref_count*(100+pct) THEN 'higher'
+ ELSE 'comparable' END;
+SELECT IF(wet_band(45,50,10)='comparable' AND wet_band(55,50,10)='comparable'
+ AND wet_band(44,55,20)='comparable' AND wet_band(32,40,20)='comparable'
+ AND wet_band(0,0,5)='comparable' AND wet_band(44,50,10)='lower'
+ AND wet_band(56,50,10)='higher','ok',error('band boundary'));
 CREATE MACRO grade(tol) AS CASE WHEN status<>'ok' OR coalesce(n,0)<8 OR years<3 OR quarters<4 THEN 'insufficient'
+ WHEN measure='wet_days' THEN wet_band(round(mae*n)::BIGINT,round(baseline*n)::BIGINT,round(100*tol)::INT)
  WHEN mae<baseline*(1-tol) THEN 'lower' WHEN mae>baseline*(1+tol) THEN 'higher' ELSE 'comparable' END;
 CREATE TABLE labels AS SELECT *,grade(tol) AS label FROM grades CROSS JOIN (VALUES (.05),(.10),(.20)) t(tol);
 COPY (SELECT cohort,measure,model,tol,countif(label='lower') AS lower_error,countif(label='comparable') AS comparable,

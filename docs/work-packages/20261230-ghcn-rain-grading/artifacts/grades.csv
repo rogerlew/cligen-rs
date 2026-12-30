@@ -16,7 +16,7 @@ daily,wet_days,hybrid,.10,417,1,4,234
 daily,wet_days,hybrid,.20,416,2,4,234
 daily,wet_days,storm,.05,287,30,105,234
 daily,wet_days,storm,.10,266,67,89,234
-daily,wet_days,storm,.20,228,125,69,234
+daily,wet_days,storm,.20,227,126,69,234
 hourly,depth_mm,hybrid,.05,315,2,7,97
 hourly,depth_mm,hybrid,.10,314,3,7,97
 hourly,depth_mm,hybrid,.20,313,8,3,97
@@ -33,5 +33,5 @@ hourly,wet_days,hybrid,.05,322,1,1,97
 hourly,wet_days,hybrid,.10,322,1,1,97
 hourly,wet_days,hybrid,.20,321,2,1,97
 hourly,wet_days,storm,.05,219,21,84,97
-hourly,wet_days,storm,.10,211,35,78,97
-hourly,wet_days,storm,.20,189,74,61,97
+hourly,wet_days,storm,.10,210,36,78,97
+hourly,wet_days,storm,.20,188,75,61,97
