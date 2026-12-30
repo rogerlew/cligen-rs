@@ -7,7 +7,7 @@ export PATH=$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH 
 cd docs/work-packages/20261230-ghcn-multivariate/raw
 db=output/build.duckdb
 dest=output/weather.duckdb
-if [[ -f "$dest" ]];then duckdb -readonly -list -bail "$dest" < "$src/verify.sql";exit;fi
+if [[ -f "$dest" ]];then duckdb -readonly -list -bail "$dest" < "$src/verify.sql";duckdb -readonly -list -bail "$dest" < "$src/temple.sql";exit;fi
 mkdir -p parts
 tail -n +2 sites.csv | cut -d, -f1 |split -l 20 - parts/group-
 if [[ ! -e "$db" ]];then
@@ -45,5 +45,6 @@ for f in parts/group-??;do
  echo "$a $b stored"
 done
 duckdb -readonly -list -bail "$db" < "$src/verify.sql"
+duckdb -readonly -list -bail "$db" < "$src/temple.sql"
 mv "$db" "$dest"
 (cd output;shasum -a256 weather.duckdb >weather.duckdb.sha256)

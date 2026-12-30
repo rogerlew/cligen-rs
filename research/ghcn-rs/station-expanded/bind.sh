@@ -12,6 +12,17 @@ sed -i '' 's/files.len() == 119/files.len() == 141/;s/== 2462/== 2872/' solar.rs
 sed -i '' 's/ghcn-national-climate/ghcn-expanded/' ../Cargo.toml
 sed -i '' '/^pub(super) fn run(targets:/,$d' wind.rs
 cat "$src/wind-batches.rs" >> wind.rs
+cat "$src/temple.rs" >> moist.rs
+sed -i '' '/^    screen(\&mut o, \&t);/i\
+    review_temple(id, s.lo, \&mut o)?;
+' moist.rs
+sed -i '' '/Some("thermal") => {/i\
+        Some("temple") => {\
+            inputs::prepare_daily()?;\
+            fs::create_dir_all("thermal")?;\
+            moist::rerun_temple(\&sites)\
+        }
+' main.rs
 # The national PRISM table is shared, in memory, across all target threads.
 sed -i '' -e '/^pub(super) fn prism(/i\
 static DAILY: std::sync::OnceLock<(DataFrame,DataFrame)> = std::sync::OnceLock::new();\

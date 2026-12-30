@@ -59,3 +59,6 @@ COPY (SELECT solar_method,count(*) AS hours,count(DISTINCT station) AS stations 
 COPY (SELECT sum(temp_review) AS temp_review,sum(rh_review) AS rh_review,sum(dew_review) AS dew_review,
  sum(solar_review) AS solar_review,sum(humidity_unanchored) AS humidity_unanchored,sum(zero_rh) AS zero_rh,
  sum(humidity_disagreement) AS humidity_disagreement FROM audit) TO '../artifacts/review.csv' (HEADER);
+SELECT IF(count(*)=34 AND bool_and(review_mask&7=3 AND fill_mask&7=3 AND dew_c=obs_dew_c AND temp_c<35 AND temp_c>=dew_c),
+ 'ok',error('Temple sensor review')) FROM hourly WHERE station='USW00093984'
+ AND utc_start>=timestamp '2012-07-12 05:00' AND utc_start<timestamp '2012-07-13 15:00';
