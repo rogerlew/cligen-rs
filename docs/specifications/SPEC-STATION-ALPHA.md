@@ -1,7 +1,9 @@
 # Direct half-hour rainfall fractions
 
 **Proposed for native generation.** This draft defines the station input
-and calibration target. The sampler and its validation are pending.
+and calibration target. The [station-alpha study](../work-packages/20261230-station-alpha-a8/package.md#decision)
+closed at A8 after testing the Bounds sampler on measured days and
+generated storms. The native interface remains a proposal.
 [Station document v1](SPEC-STATION-DOCUMENT.md), [faithful generation](SPEC-FAITHFUL-GENERATION.md)
 and [climate v4](SPEC-STATION-CLIMATE.md) retain their existing behavior.
 

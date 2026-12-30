@@ -24,7 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
-| [20261230-station-alpha-a8](20261230-station-alpha-a8/package.md) | EXECUTED-COMPLETE — [Realized storm profiles, peak rates and energy](20261230-station-alpha-a8/report.html) on 35,442 measured station-days and paired 30- and 100-year weather runs at 142 gauges. |
+| [20261230-station-alpha-a8](20261230-station-alpha-a8/package.md) | EXECUTED-COMPLETE — [Realized storm profiles, peak rates and energy](20261230-station-alpha-a8/report.html) on 35,442 measured station-days and paired 30- and 100-year weather runs at 142 gauges. The station-alpha study closed at A8. |
 | [20261230-station-alpha-a7](20261230-station-alpha-a7/package.md) | EXECUTED-COMPLETE — [Hourly transfer validation and interactive report](20261230-station-alpha-a7/report.html) on 30,927 national and 4,938 external Alabama station-days. |
 | [20261230-station-alpha-a6](20261230-station-alpha-a6/package.md) | EXECUTED-COMPLETE — [Hourly and cumulative-gauge transfer development](20261230-station-alpha-a6/results.md) on 34,056 days. Froze the A7 protocol. |
 | [20261230-station-alpha-a5](20261230-station-alpha-a5/package.md) | EXECUTED-COMPLETE — [Forward validation and interactive report](20261230-station-alpha-a5/report.html) comparing depth-conditioned peak rates with MX.5P on 30,504 days at 138 gauges. |

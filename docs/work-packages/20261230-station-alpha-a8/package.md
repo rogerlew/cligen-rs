@@ -13,13 +13,16 @@ rates and energy. No WEPP simulation ran.
 
 ## Decision
 
-Retain Bounds as the research candidate. A common single pulse gives
-substantially better peak estimates with Bounds than either MX.5P
-control. Energy improves too, yet the national index hides important
-differences between days, regions and assumptions about duration. Keep
-production activation pending. The next experiment should hold depth
-and half-hour rate fixed and vary dry intervals and burst timing before
-testing the response of runoff and erosion.
+The station-alpha study closed at A8 on 2026-12-30. Bounds is the
+preferred research method for estimating daily half-hour concentration
+from hourly histories, with regional estimates where local support
+is absent. On matched days it improved realized peak and energy
+estimates relative to both MX.5P controls.
+
+A single pulse cannot represent dry gaps between bursts. We accept
+that limitation for this study and have closed the work without a
+runoff or erosion experiment. The [direct station input](../../specifications/SPEC-STATION-ALPHA.md)
+remains a proposal. Production continues to use MX.5P.
 
 ## Measured dates
 
