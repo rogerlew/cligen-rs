@@ -24,3 +24,4 @@ cargo build --release --locked --manifest-path code/Cargo.toml --example score -
 time "$CARGO_TARGET_DIR/release/examples/score" > natural.csv
 time duckdb -list -bail :memory: < "$src/report.sql"
 time "$CARGO_TARGET_DIR/release/examples/bootstrap" > ../artifacts/paired.csv
+duckdb -list -bail :memory: < "$src/panel/reference.sql"

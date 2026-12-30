@@ -3,7 +3,7 @@ set -euo pipefail
 zmodload zsh/datetime
 src=${0:A:h}
 cd "$src/../../../.."
-export CARGO_TARGET_DIR=$PWD/target/ghcn-rs RAYON_NUM_THREADS=10 POLARS_MAX_THREADS=10
+export CARGO_TARGET_DIR=$PWD/target/ghcn-rs RAYON_NUM_THREADS=${1:-8} POLARS_MAX_THREADS=${1:-8}
 cd docs/work-packages/20261230-ghcn-rain-combined/raw
 mkdir -p timed/{out,grid}
 sed 's/rows.len() == 1496/rows.len() == 48/' "$src/../model.rs" >code/examples/timed.rs
