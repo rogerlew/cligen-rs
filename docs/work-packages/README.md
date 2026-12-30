@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-snotel-climate](20261230-snotel-climate/package.md) | EXECUTED-COMPLETE — Standalone DuckDB for 652 screened SNOTEL stations, 111,898,266 hourly rows and 7,824 monthly profiles. |
 | [20261229-snotel-solar-v2](20261229-snotel-solar-v2/package.md) | EXECUTED-COMPLETE — Current S8 solar archive. Interval-start L3 and L5 reconstruction for 534 stations and 72,046,839 hours. |
 | [20261229-snotel-solar-validation](20261229-snotel-solar-validation/package.md) | EXECUTED-COMPLETE — L3 and L5 beat ERA5 in five independent tests on both clocks. The interval-start interpretation won for both radiation channels. |
 | [20261229-snotel-solar](20261229-snotel-solar/package.md) | EXECUTED-COMPLETE — L3 for interior solar gaps, L5 without radiation history. 534 sites and 72,046,842 hours. The clock remains provisional. |

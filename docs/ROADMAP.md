@@ -16,15 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-Use [SNOTEL solar v2](work-packages/20261229-snotel-solar-v2/package.md) for the S8 panel. Review high radiation errors, suspicious sensor totals and the ERA5 fallback before integrating with other forcing. Check SWINV energy bias when extending coverage beyond 2021. The independent validation targets are spent.
-
-For SNOTEL forcing, use [guarded R5 within humidity records and separately labeled R6 estimates](work-packages/20261229-snotel-humidity-validation/package.md) where humidity is unavailable. Review prolonged zero reports before using derived vapor pressure. Check transfer in Alaska during concurrent temperature outages before making regional claims for R6. The humidity validation targets are spent.
-
-Use the [N2/N4 wind policy with N7 at startup](work-packages/20261229-snotel-wind-policy/package.md) for subsequent SNOTEL builds. Audit real startup gaps when new stations arrive. Review suspect source periods and the strong-wind deficit before integration.
-
-Use [validated S8](work-packages/20261229-snotel-s8-validation/package.md) for retrospective SNOTEL temperature reconstruction within observed support. Retain the fallback when native controls are absent. Audit control provenance and availability during genuine sensor failures before making outage claims. Temperature v1 and v2 targets are spent.
-
-Check [P8 with P7 fallback](work-packages/20261229-snotel-validation/package.md) where the target gauge did not feed PRISM. Evaluate timing with more direct hourly stations before integration. The SNOTEL v1 station and time folds have been scored.
+Use the [SNOTEL climate archive](work-packages/20261230-snotel-climate/package.md) for retrospective station research. Investigate the Porter Canyon hourly and daily precipitation discrepancy and validate timing with more direct hourly gauges. Check PRISM gauge dependence, strong winds, prolonged zero humidity, SWINV energy bias and concurrent outages in Alaska before making transfer claims. Dsb stations need independent evidence for half-hour peak conversion. Keep the unmasked data out of validation. The existing holdouts are spent.
 
 Extend the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
 for 1980–2025. Freeze station and time exclusions and test gauge lags
