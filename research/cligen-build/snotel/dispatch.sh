@@ -1,7 +1,7 @@
 #!/bin/bash
 # This script runs inside one private, network-disabled attempt.
 set -euo pipefail
-export LC_ALL=C POLARS_MAX_THREADS=1 RAYON_NUM_THREADS=10
+export LC_ALL=C POLARS_MAX_THREADS=1 RAYON_NUM_THREADS=${CLIGEN_RAYON_WORKERS:-10}
 kit=$1 data=$2 sn=$1/snotel c=$1/snotel/climate checks=$1/checks
 export B4_DUCKDB=$kit/tools/duckdb
 export PATH="$kit/adapter:$kit/tools:/usr/bin:/bin:/usr/sbin:/sbin"

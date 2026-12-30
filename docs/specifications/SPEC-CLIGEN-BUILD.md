@@ -403,3 +403,28 @@ refactor. The old driver identity is eligible only for the original
 snapshot, kit and stage when the recomputed key with its verified
 parents equals the accepted B3 key. Require the original payload
 digest and receipt as well. A new graph uses the current driver.
+
+## B5 local national publication
+
+With both kits, `--all` builds SNOTEL then GHCN serially in a single
+national store. A single-network build in that store preserves the
+unselected entry. Use `plan`, `build` and `verify` with the same kit
+selection. Keep the B3/B4 single-kit candidate commands available.
+Validate both requested terminal objects before changing `current.json`.
+Write immutable files and receipts below `releases/<release-id>`, save
+the previous mapping and replace the mapping atomically. Bind release
+identity to the network, schema, snapshot, terminal key and file digest.
+A verified no-op must leave these files untouched. Local releases are
+private pending external comparison. The B0 distribution gate stands.
+
+Use `--rayon-workers N` to change the station kernels' Rayon pools
+within each kit's normal limit. Include the override in the execution
+key and reject old kits that ignore it. This does not resize explicit
+GHCN screen pools, Polars or SQL recipes. Supply both kit paths for
+local publication even when selecting one network. Use one writer lock
+and immutable same-volume hard links to avoid duplicating terminal
+files. A writable copy requires a separate export. Reserve 22 GiB for
+SNOTEL, 27 GiB for GHCN, 5 GiB for WAL and spill, and an additional
+10 GiB for SNOTEL's archive transition while it runs. Serial peak
+including the 10 GiB reserve is 64 GiB for an empty store. This
+replaces the B0 estimate only for this measured, serial layout.

@@ -1,7 +1,7 @@
 #!/bin/bash
 # The work tree belongs to a single attempt. Inputs are mounted read-only.
 set -euo pipefail
-export LC_ALL=C POLARS_MAX_THREADS=1 RAYON_NUM_THREADS=8
+export LC_ALL=C POLARS_MAX_THREADS=1 RAYON_NUM_THREADS=${CLIGEN_RAYON_WORKERS:-8}
 source_dir=$1
 export data=$2 g=$source_dir/recipes src=$source_dir/adapter
 export PATH="$source_dir/tools:/usr/bin:/bin:/usr/sbin:/sbin"

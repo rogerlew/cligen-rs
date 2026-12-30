@@ -2,6 +2,7 @@ mod engine;
 mod fixture;
 mod graph;
 mod national;
+mod pair;
 mod store;
 mod telemetry;
 
@@ -35,7 +36,7 @@ struct Args {
     snapshot: PathBuf,
     #[arg(long)]
     ghcn_kit: Option<PathBuf>,
-    #[arg(long, conflicts_with = "ghcn_kit")]
+    #[arg(long)]
     snotel_kit: Option<PathBuf>,
     #[arg(long)]
     store: PathBuf,
@@ -53,6 +54,8 @@ struct Args {
     intermediates: bool,
     #[arg(long)]
     threads: Option<usize>,
+    #[arg(long, requires = "ghcn_kit", requires = "snotel_kit")]
+    rayon_workers: Option<u8>,
     #[arg(long,default_value_t=1024*graph::MIB)]
     memory_bytes: u64,
     #[arg(long,default_value_t=256*graph::MIB)]
@@ -101,6 +104,16 @@ impl Args {
             "store must be a directory"
         );
         store::check_root(&root)?;
+        for kit in [&self.ghcn_kit, &self.snotel_kit].into_iter().flatten() {
+            let kit = kit.canonicalize()?;
+            ensure!(
+                !root.starts_with(&kit)
+                    && !kit.starts_with(&root)
+                    && !input.starts_with(&kit)
+                    && !kit.starts_with(input),
+                "keep the kit, store and snapshot separate"
+            );
+        }
         self.store = root;
         Ok(())
     }
@@ -148,7 +161,9 @@ fn main() -> ExitCode {
             result["command"] = json!(args.command);
             result["networks"] = json!(args.networks());
             let outcome = args.validate().and_then(|_| {
-                if args.ghcn_kit.is_some() || args.snotel_kit.is_some() {
+                if args.ghcn_kit.is_some() && args.snotel_kit.is_some() {
+                    pair::run(&args, &mut result, &mut code)
+                } else if args.ghcn_kit.is_some() || args.snotel_kit.is_some() {
                     national::run(&args, &mut result, &mut code)
                 } else {
                     engine::run(&args, &mut result, &mut code)

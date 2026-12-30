@@ -301,6 +301,7 @@ fn inventory(root: &Path) -> Result<Value> {
 
 struct Job<'a> {
     network: &'a Network,
+    workers: u8,
     kit: &'a Path,
     root: &'a Path,
     input: &'a Path,
@@ -392,7 +393,7 @@ impl Job<'_> {
             .iter()
             .map(|id| self.objects[id].join("data"))
             .collect::<Vec<_>>();
-        let sandbox = profile(self.kit, self.input, &parents, &run)?;
+        let sandbox = profile(self.kit, self.input, &parents, Some(&run))?;
         let status = Command::new("/usr/bin/sandbox-exec")
             .current_dir(&run)
             .args(["-p", &sandbox, "/bin/bash"])
@@ -401,6 +402,7 @@ impl Job<'_> {
             .arg(self.input.join("data"))
             .arg(s.name)
             .env_clear()
+            .env("CLIGEN_RAYON_WORKERS", self.workers.to_string())
             .env("PATH", "/usr/bin:/bin:/usr/sbin:/sbin")
             .stdin(Stdio::null())
             .stdout(log.try_clone()?)
@@ -414,6 +416,13 @@ impl Job<'_> {
         );
         let staged = run.join("complete");
         let data = staged.join("data");
+        if s.name == "archive" {
+            let wal = run.join(format!("{}.wal", self.network.file));
+            ensure!(
+                !wal.try_exists()? && !wal.is_symlink(),
+                "uncheckpointed archive"
+            );
+        }
         for output in s.outputs {
             let from = run.join(output);
             ensure!(!from.is_symlink(), "linked stage output");
@@ -433,7 +442,7 @@ impl Job<'_> {
     }
 }
 
-fn profile(kit: &Path, input: &Path, parents: &[PathBuf], run: &Path) -> Result<String> {
+fn profile(kit: &Path, input: &Path, parents: &[PathBuf], run: Option<&Path>) -> Result<String> {
     let path = |p: &Path| -> Result<String> {
         let t = p.to_str().context("path encoding")?;
         ensure!(!t.contains(['"', '\\', '\n', '\r']), "invalid sandbox path");
@@ -441,6 +450,7 @@ fn profile(kit: &Path, input: &Path, parents: &[PathBuf], run: &Path) -> Result<
     };
     // Default-deny filesystem access outside system libraries, kit, input,
     // immutable stage objects and this private attempt. No network or startup files.
+    let scratch = run.map(path).transpose()?.unwrap_or_default();
     Ok(format!(
         r#"(version 1)
 (allow default)
@@ -456,8 +466,8 @@ fn profile(kit: &Path, input: &Path, parents: &[PathBuf], run: &Path) -> Result<
             .map(|p| path(p))
             .collect::<Result<Vec<_>>>()?
             .join(" "),
-        path(run)?,
-        path(run)?
+        scratch,
+        scratch
     ))
 }
 
@@ -480,8 +490,13 @@ fn snapshot(args: &Args, kit: &Path) -> Result<String> {
     let expected: Value = serde_json::from_str(ACCEPTED)?;
     let id = expected["receipt"]["snapshot_id"].as_str().unwrap();
     let exe = std::env::current_exe()?.with_file_name("cligen-snapshot");
+    let input = args.snapshot.parent().unwrap();
+    let policy = profile(kit, input, std::slice::from_ref(&exe), None)?;
     let out = Command::new("/usr/bin/sandbox-exec")
-        .args(["-p", "(version 1) (allow default) (deny network*)"])
+        .current_dir(input)
+        .env_clear()
+        .env("PATH", "/usr/bin:/bin:/usr/sbin:/sbin")
+        .args(["-p", &policy])
         .arg(exe)
         .args(["verify", "--snapshot"])
         .arg(&args.snapshot)
@@ -499,12 +514,16 @@ fn snapshot(args: &Args, kit: &Path) -> Result<String> {
     Ok(id.to_owned())
 }
 
-// Only reuse the explicitly recorded B3 candidate. A partial old store
+// Only reuse the explicitly recorded B3 or B4 candidate. A partial old store
 // must plan fresh keys for every descendant whose parent key changed.
-fn approved_b3(material: &Value, accepted: &Value, objects: &Path) -> Result<Option<Value>> {
+fn approved_prior(material: &Value, accepted: &Value, objects: &Path) -> Result<Option<Value>> {
     let key = accepted["key"].as_str().context("missing B3 key")?;
     let mut prior = material.clone();
-    prior["driver"] = json!("40e095c529f3ab6db3248de10b9ce38743fae20d0981ebee1d9ce7fcb335f612");
+    prior["driver"] = if material["adapter"] == SNOW.adapter {
+        json!("7f54b117d2304e3f1d5e0fff18d90da9e89bb43bb7bfc4aaf2dd73188e799684")
+    } else {
+        json!("40e095c529f3ab6db3248de10b9ce38743fae20d0981ebee1d9ce7fcb335f612")
+    };
     if sha(serde_json::to_vec(&prior)?) == key && objects.join(key).try_exists()? {
         Ok(Some(prior))
     } else {
@@ -513,14 +532,39 @@ fn approved_b3(material: &Value, accepted: &Value, objects: &Path) -> Result<Opt
 }
 
 pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
-    let (network, kit) = match (&args.ghcn_kit, &args.snotel_kit) {
-        (Some(kit), None) => (&WEATHER, kit),
-        (None, Some(kit)) => (&SNOW, kit),
+    let name = match (&args.ghcn_kit, &args.snotel_kit) {
+        (Some(_), None) => WEATHER.name,
+        (None, Some(_)) => SNOW.name,
         _ => anyhow::bail!("select one national kit"),
     };
     ensure!(
-        args.network.as_deref() == Some(network.name) && args.command != Action::Clean,
+        args.network.as_deref() == Some(name),
         "national kit requires its matching --network and plan, build or verify"
+    );
+    *code = 4;
+    let _lock = (args.command == Action::Build)
+        .then(|| store::lock(&args.store))
+        .transpose()?;
+    execute(args, name, out, code, None)
+}
+
+// The caller owns the store lock for the whole transaction.
+pub(super) fn execute(
+    args: &Args,
+    name: &str,
+    out: &mut Value,
+    code: &mut u8,
+    shared: Option<&str>,
+) -> Result<()> {
+    let (network, kit) = match name {
+        "ghcn" => (&WEATHER, args.ghcn_kit.as_ref()),
+        "snotel" => (&SNOW, args.snotel_kit.as_ref()),
+        _ => anyhow::bail!("unknown network"),
+    };
+    let kit = kit.context("missing kit")?;
+    ensure!(
+        args.command != Action::Clean,
+        "national cleanup unavailable"
     );
     ensure!(
         !args.full,
@@ -531,6 +575,17 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
         "national kits use a fixed resource profile"
     );
     let kit = kit.canonicalize()?;
+    let workers = args.rayon_workers.unwrap_or(network.workers);
+    ensure!(
+        (1..=network.workers).contains(&workers),
+        "invalid Rayon worker count for {name}"
+    );
+    if args.rayon_workers.is_some() {
+        ensure!(
+            fs::read_to_string(kit.join("adapter/dispatch.sh"))?.contains("CLIGEN_RAYON_WORKERS"),
+            "recompile the {name} kit for worker overrides"
+        );
+    }
     let root = &args.store;
     ensure!(
         !root.starts_with(&kit) && !kit.starts_with(root),
@@ -549,22 +604,21 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
         "wrong or incomplete {} kit",
         network.name
     );
-    let id = snapshot(args, &kit)?;
+    let id = match shared {
+        Some(id) => id.to_owned(),
+        None => snapshot(args, &kit)?,
+    };
     out["snapshot_id"] = json!(id);
     out["kit"] = tools.clone();
     let mut job = Job {
         network,
+        workers,
         kit: &kit,
         root,
         input: args.snapshot.parent().unwrap(),
         objects: BTreeMap::new(),
     };
     *code = 4;
-    let _lock = if build {
-        Some(store::lock(root)?)
-    } else {
-        None
-    };
     let objects = root.join("objects");
     if build {
         for d in ["objects", "runs"] {
@@ -578,11 +632,19 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
     let mut missing = false;
     let mut keys: BTreeMap<&str, Value> = BTreeMap::new();
     let driver = sha(include_bytes!("national.rs"));
-    // Reuse the recorded B3 objects across this scheduler refactor only
+    // Reuse recorded B3/B4 objects across scheduler refactors only
     // when both their complete key and payload match the accepted run.
-    let b3: Value = serde_json::from_str(include_str!(
-        "../../../docs/work-packages/20261230-cligen-build-b3/artifacts/build.json"
-    ))?;
+    let published: Value = serde_json::from_str(if name == "ghcn" {
+        include_str!("../../../docs/work-packages/20261230-cligen-build-b3/artifacts/build.json")
+    } else {
+        include_str!("../../../docs/work-packages/20261230-cligen-build-b4/artifacts/build.json")
+    })?;
+    let paired = args.ghcn_kit.is_some() && args.snotel_kit.is_some();
+    let budget = if paired {
+        crate::pair::budget(name)
+    } else {
+        network.budget
+    };
     for (index, stage) in network.stages.iter().enumerate() {
         let parents = stage
             .requires
@@ -591,13 +653,15 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
             .collect::<BTreeMap<_, _>>();
         let mut material = json!({"adapter":network.adapter,"stage":stage.name,"snapshot":id,
             "driver":driver,"kit":tools["sha256"],"parents":parents});
-        let accepted = &b3["stages"][index];
-        let prior = if network.name == "ghcn"
-            && tools == b3["kit"]
-            && id == b3["snapshot_id"]
+        if workers != network.workers {
+            material["rayon_workers"] = json!(workers);
+        }
+        let accepted = &published["stages"][index];
+        let prior = if tools == published["kit"]
+            && id == published["snapshot_id"]
             && accepted["stage"] == stage.name
         {
-            approved_b3(&material, accepted, &objects)?
+            approved_prior(&material, accepted, &objects)?
         } else {
             None
         };
@@ -616,7 +680,7 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
             if old {
                 ensure!(
                     r["payload"] == accepted["output"],
-                    "historical B3 payload changed"
+                    "historical payload changed"
                 );
             }
             cached += r["payload"]["bytes"].as_u64().unwrap();
@@ -628,21 +692,19 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
                 *code = 4;
                 if !admitted {
                     ensure!(
-                        free >= reserve.saturating_add(network.budget - cached.min(27 * GIB)),
+                        free >= reserve.saturating_add(budget - cached.min(27 * GIB)),
                         "insufficient space for {}",
                         network.name
                     );
                     admitted = true;
                 }
+                let stage_space = match (name, stage.name) {
+                    ("snotel", "archive") => 25,
+                    ("ghcn", "archive" | "publish") => 12,
+                    _ => 6,
+                };
                 ensure!(
-                    available(root)?
-                        > reserve.saturating_add(
-                            if network.name == "snotel" && stage.name == "archive" {
-                                25 * GIB
-                            } else {
-                                6 * GIB
-                            }
-                        ),
+                    available(root)? >= reserve.saturating_add(stage_space * GIB),
                     "reserve reached before {}",
                     stage.name
                 );
@@ -674,10 +736,10 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
     let needed = if !missing {
         0
     } else {
-        reserve.saturating_add(network.budget - cached.min(27 * GIB))
+        reserve.saturating_add(budget - cached.min(27 * GIB))
     };
     out["resources"] = json!({"available_bytes":free,"required_bytes":needed,"admissible":free>=needed,
-          "reserve_bytes":reserve,"rayon_workers":network.workers,"screen_workers":if network.name=="ghcn" {"available CPUs"}else{"10"},"polars_workers":1});
+          "reserve_bytes":reserve,"rayon_workers":workers,"screen_workers":if network.name=="ghcn" {"available CPUs".to_owned()}else{workers.to_string()},"polars_workers":1});
     if !missing || build {
         let path = job.objects["archive"].join("data").join(network.file);
         out["candidate"] = json!({"path":path.strip_prefix(root)?,"sha256":store::hash_file(&path)?,
@@ -716,11 +778,11 @@ mod tests {
         let key = sha(serde_json::to_vec(&original)?);
         let accepted = json!({"key":key});
         original["driver"] = json!("new");
-        assert!(approved_b3(&original, &accepted, &dir)?.is_none());
+        assert!(approved_prior(&original, &accepted, &dir)?.is_none());
         fs::create_dir(dir.join(&key))?;
-        assert!(approved_b3(&original, &accepted, &dir)?.is_some());
+        assert!(approved_prior(&original, &accepted, &dir)?.is_some());
         original["parents"]["a"]["key"] = json!("fresh");
-        assert!(approved_b3(&original, &accepted, &dir)?.is_none());
+        assert!(approved_prior(&original, &accepted, &dir)?.is_none());
         fs::remove_dir_all(dir)?;
         Ok(())
     }
@@ -762,10 +824,16 @@ mod tests {
             &root.join("kit"),
             &root.join("snap"),
             &[root.join("objects/declared")],
-            &run,
+            Some(&run),
         )?;
         let status=Command::new("sandbox-exec").current_dir(&run).args(["-p",&sb,"/bin/bash","-ec",
-    "cat ../snap/input >copy; cmp ../snap/input copy; cmp ../objects/declared/file copy; ! cat ../objects/other >leak 2>/dev/null; ! cat ../old >leak 2>/dev/null; ! touch ../snap/input 2>/dev/null; shasum -a256 copy >/dev/null"]).status()?;
+    r#"cat ../snap/input >copy; cmp ../snap/input copy; cmp ../objects/declared/file copy
+       if cat ../objects/other >leak 2>/dev/null || cat ../old >leak 2>/dev/null || touch ../snap/input 2>/dev/null; then exit 1; fi
+       shasum -a256 copy >/dev/null"#]).status()?;
+        assert!(status.success());
+        let policy = profile(&root.join("kit"), &root.join("snap"), &[], None)?;
+        let status = Command::new("/usr/bin/sandbox-exec").current_dir(root.join("snap")).args(["-p",&policy,"/bin/bash","-ec",
+        "cmp ../snap/input ../snap/input; if touch copy 2>/dev/null || cat ../old >/dev/null 2>&1; then exit 1; fi"]).status()?;
         assert!(status.success());
         fs::remove_dir_all(root)?;
         Ok(())
@@ -786,6 +854,7 @@ fn portable_intake() -> Result<()> {
     fs::create_dir(root.join("runs"))?;
     let job = Job {
         network: &WEATHER,
+        workers: WEATHER.workers,
         kit: &kit,
         root: &root,
         input: &input,
