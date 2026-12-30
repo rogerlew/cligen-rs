@@ -105,6 +105,10 @@ fn main() -> Result<()> {
     let root = PathBuf::from(args.next().context("missing hourly root")?);
     let base = PathBuf::from(args.next().context("missing output directory")?);
     let mut ids: Vec<_> = args.collect();
+    let screen_only = ids == ["--screen-only"];
+    if screen_only {
+        ids.clear();
+    }
     if ids.len() == 2 && ids[0] == "--annual-donors" {
         return donor::annual(&root, &base, Path::new(&ids[1]));
     }
@@ -184,6 +188,9 @@ fn main() -> Result<()> {
     );
     eprintln!("screen={} masks={}", screen.display(), masks.display());
     for screening in [true, false] {
+        if screen_only && !screening {
+            break;
+        }
         let t = Instant::now();
         let n = AtomicUsize::new(0);
         let rows = AtomicUsize::new(0);

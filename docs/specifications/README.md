@@ -33,7 +33,7 @@ machinery without an ADR.
 | [SPEC-GHCNH-STATION-ARCHIVE](SPEC-GHCNH-STATION-ARCHIVE.md) | Observed station parameters, humidity extrema and masks | research only |
 | [SPEC-SNOTEL](SPEC-SNOTEL.md) | NRCS SNTL archive and screening, P0–P10 precipitation, S0–S8 temperature, joint humidity, N0–N7 wind, L0–L5 solar, P8, S7–S8, R5–R6, N2/N4 and L3/L5 validation | research only |
 | [SPEC-STATION-EXPLORER](SPEC-STATION-EXPLORER.md) | Combined GHCN and SNOTEL map, station profiles, monthly evidence, comparisons and static releases | Q0–Q2 and E0–E1 implemented |
-| [SPEC-CLIGEN-BUILD](SPEC-CLIGEN-BUILD.md) | Offline GHCN and SNOTEL builds, dependency tracking, verified reuse, publication and cleanup | B1 fixture and B2 portable intake implemented, production builds proposed |
+| [SPEC-CLIGEN-BUILD](SPEC-CLIGEN-BUILD.md) | Offline GHCN and SNOTEL builds, dependency tracking, verified reuse, publication and cleanup | B1–B3 implemented through the private GHCN candidate, B4–B6 proposed |
 | [SPEC-STATION-CLIMATE](SPEC-STATION-CLIMATE.md) | Native DuckDB with hourly, daily and monthly station climate | research v2 and expanded GHCN v3 and v4 |
 | [SPEC-GHCN-WEATHER-SUPPLEMENT](SPEC-GHCN-WEATHER-SUPPLEMENT.md) | GHCN hourly and daily temperature, humidity, radiation and wind | research v1 |
 | [SPEC-GHCNH-PRISM](SPEC-GHCNH-PRISM.md) | Spokane hourly pilot with daily PRISM predictors | research only |

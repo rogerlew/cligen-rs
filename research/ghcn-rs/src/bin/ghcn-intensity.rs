@@ -100,6 +100,9 @@ fn main() -> Result<()> {
         .context("expected staging directory")?;
     let dir = Path::new(&root);
     let sites = lookup(dir)?;
+    if std::env::args().nth(2).as_deref() == Some("--lookup-only") {
+        return Ok(());
+    }
     let input = read_rain(dir)?;
     let mut months = csv::Writer::from_path(dir.join("months.csv"))?;
     months.write_record([

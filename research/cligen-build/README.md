@@ -60,8 +60,7 @@ They govern admission, not process-wide OS quotas. Each partition reserves
 
 The [build contract](../../docs/specifications/SPEC-CLIGEN-BUILD.md)
 defines the input and output schemas. This fixture only tests data movement,
-dependency tracking and publication. Scientific kernels and production
-builds follow in B3–B5.
+dependency tracking and publication. The [GHCN adapter](#b3-ghcn-v4-candidate) runs the national scientific kernels.
 
 ### Development checks
 
@@ -99,7 +98,7 @@ calendar probes and inventory. Without `--expect` it checks internal
 consistency alone. Restore a damaged file at its reported relative path
 with the expected SHA-256 and verify again. Keep unrelated files, even
 logs, outside the snapshot. The B1 fixture runner still takes its own
-synthetic inputs. B3 and B4 implement the scientific consumers.
+synthetic inputs. B3 consumes the GHCN inputs. SNOTEL follows in B4.
 
 ### One-time migration from the B0 machine
 
@@ -134,3 +133,91 @@ one sidecar in its second disposable copy, then restores and retests it.
 ```bash
 bash research/cligen-build/relocation.sh "$snapshot" "$PWD/target/b2-proof"
 ```
+
+## B3 GHCN v4 candidate
+
+Use the B2 snapshot from above with a **new, dedicated local store**.
+Run these commands in Bash at the checkout root on macOS. The B3 profile
+uses the pinned DuckDB CLI, Rust 1.95, cached locked dependencies for
+both research crates, BSD sed, patch, shasum and sandbox-exec. Use a
+volume with at least 56 GiB free after tool preparation. This includes
+10 GiB of reserve. Keep the store and kit separate from the snapshot.
+Use the same kit for retries.
+
+```bash
+set -euo pipefail
+src=research/cligen-build
+b2=docs/work-packages/20261230-cligen-build-b2
+b3=docs/work-packages/20261230-cligen-build-b3
+snapshot="$PWD/$b2/raw/portable/snapshot.json"
+kit="$PWD/target/b3-tools"
+store="$PWD/$b3/raw/build"
+exe="$PWD/$src/target/release/cligen-build"
+mkdir -p "$b3/raw" target
+CARGO_TARGET_DIR="$PWD/$src/target" cargo build --manifest-path "$src/Cargo.toml" --offline --release --locked
+# Prepare once, in a fresh destination. This also runs the bound kernel tests.
+bash "$src/ghcn/compile.sh" "$kit"
+args=(--network ghcn --ghcn-kit "$kit" --snapshot "$snapshot" --store "$store" --json)
+"$exe" plan "${args[@]}" > "$b3/raw/plan.json"
+"$exe" build "${args[@]}" > "$b3/raw/build.json"
+"$exe" verify "${args[@]}" > "$b3/raw/verified.json"
+db="$store/$(jq -er .candidate.path "$b3/raw/verified.json")"
+```
+
+Tool preparation invokes the historical Rust kernel binders in new
+directories. It compiles and tests offline, then collects the frozen
+programs and recipes. It reads no observation or prior release.
+The runtime consumes the prepared kit. It rehashes the B2 inputs, checks
+calendar and sidecar evidence, then runs each stage with the network
+disabled and writes restricted to a fresh attempt. The scheduler runs
+one national stage at a time. Screening uses available CPUs. Other
+Rust kernels use eight Rayon workers with one Polars thread each.
+DuckDB uses the bounded batch settings in the recipes.
+
+Stage keys include the kit, adapter, snapshot, parent keys and verified
+parent payload digests. A cold plan cannot know intermediate file hashes
+yet. Pending keys are provisional. On interruption, inspect
+`runs/<stage>-<attempt>/stage.log` and repeat the same build command.
+Completed objects stay intact. A corrupt receipt or changed payload
+fails verification. Recover the affected object from a trusted copy
+or build in a fresh store. Switching kits conservatively invalidates
+the network. The final DuckDB is an independently readable candidate.
+The operator controls distribution. No existing database is replaced.
+
+### Independent comparison
+
+Keep verification separate from the sandbox that builds the candidate.
+The B0 verifier uses the pinned DuckDB CLI on PATH, Node 26 and jq.
+Use a fresh report directory. A strict mismatch exits 6 after recording
+`comparison.json` and the exact source differences. If the only changes
+are the provenance columns, run the additional lineage audit. It
+requires the original weather workspace and the B2 Git revision.
+
+```bash
+pk=docs/work-packages
+ref="$pk/20261230-ghcn-rain-rebuild/raw/output/climate.duckdb"
+old="$pk/20261230-ghcn-multivariate/raw"
+report="$PWD/$b3/raw/independent"
+PATH="$kit/tools:$PATH"
+status=0
+bash "$src/ghcn/verify.sh" "$db" "$report" "$ref" || status=$?
+case $status in
+  0) echo "Exact B0 match" ;;
+  6) bash "$src/ghcn/lineage.sh" "$b3/raw/verified.json" "$kit" "$report" "$old" "$store" ;;
+  *) exit "$status" ;;
+esac
+```
+
+Alternatively, start both checks in a fresh report directory with a
+single command. This overlaps the strict audit with the wind and weather
+comparisons. The six-argument form runs the strict verifier itself.
+
+```bash
+bash "$src/ghcn/lineage.sh" "$b3/raw/verified.json" "$kit" "$report" "$old" "$store" "$ref"
+```
+
+The second audit verifies replacement hashes, typed weather rows, wind
+vectors, and the source names, stations and metadata. A successful
+lineage audit still leaves the historical digest differences on record.
+See the [work package](../../docs/work-packages/20261230-cligen-build-b3/package.md)
+for the exact results and release status.

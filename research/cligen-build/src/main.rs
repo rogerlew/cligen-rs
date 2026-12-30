@@ -1,5 +1,6 @@
 mod engine;
 mod fixture;
+mod ghcn;
 mod graph;
 mod store;
 mod telemetry;
@@ -25,13 +26,15 @@ enum Action {
 #[derive(Parser)]
 #[command(
     version,
-    about = "Offline climate build engine (B1 synthetic fixtures)"
+    about = "Offline climate build engine (fixture and GHCN adapters)"
 )]
 struct Args {
     #[arg(value_enum)]
     command: Action,
     #[arg(long)]
     snapshot: PathBuf,
+    #[arg(long)]
+    ghcn_kit: Option<PathBuf>,
     #[arg(long)]
     store: PathBuf,
     #[arg(long, conflicts_with = "network", required_unless_present = "network")]
@@ -142,9 +145,13 @@ fn main() -> ExitCode {
             machine = args.json;
             result["command"] = json!(args.command);
             result["networks"] = json!(args.networks());
-            let outcome = args
-                .validate()
-                .and_then(|_| engine::run(&args, &mut result, &mut code));
+            let outcome = args.validate().and_then(|_| {
+                if args.ghcn_kit.is_some() {
+                    ghcn::run(&args, &mut result, &mut code)
+                } else {
+                    engine::run(&args, &mut result, &mut code)
+                }
+            });
             match outcome {
                 Ok(()) => {
                     code = 0;

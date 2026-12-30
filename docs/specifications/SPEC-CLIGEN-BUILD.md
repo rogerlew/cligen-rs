@@ -1,6 +1,6 @@
 # Reproducible climate database builds
 
-**B1 fixtures and B2 intake implemented • production builds proposed** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
+**B1–B3 implemented through the private GHCN candidate • B4–B6 proposed** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
 
 A clean checkout, a locked toolchain and a documented input snapshot must
 suffice to rebuild either station database offline. The second build must
@@ -67,8 +67,8 @@ only, after candidate construction. No stage may discover inputs in
 
 ## Operator interface
 
-The commands below describe the interface. The B1 fixture adapter and B2 intake tool
-are implemented. See the [operator guide](../../research/cligen-build/README.md) for runnable paths. `--snapshot` selects the manifest and its parent directory is the
+The commands below describe the interface. The B1 fixture adapter, B2 intake tool
+and B3 GHCN candidate adapter are implemented. See the [operator guide](../../research/cligen-build/README.md) for runnable paths. `--snapshot` selects the manifest and its parent directory is the
 read-only input root. `--store` names a separate build root. Both options
 are required. Select exactly one of `--all` or `--network ghcn|snotel`.
 The default is offline. Missing files produce a list of logical IDs and
@@ -311,3 +311,42 @@ Preserve absent requests separately from missing files. The snapshot
 contains no prior climate databases, validation labels or model outputs.
 Daily observations are fixed-width records in Parquet with station and
 source tables. The fixture-only build adapter remains separate.
+
+## B3 GHCN v4 candidate adapter
+
+Use `cligen-build plan|build|verify --network ghcn --ghcn-kit DIR` with
+the B2 `--snapshot` and an exclusive `--store`. Prepare the locked native
+tools separately. The kit freezes executable kernels and recipe bytes.
+Run on macOS with filesystem and network isolation. Require the B2 ID,
+an initially empty store or a matching verified cache, and the B0 disk
+budget. The adapter uses whole-network stage receipts. Finer invalidation,
+joint release mapping and disposal remain later work. Only a private
+candidate is created. A historical release is never a construction input.
+Verify the candidate separately against B0. Report physical provenance
+differences in full and withhold historical parity on any mismatch.
+
+### B3 lineage comparison
+
+Keep B0 strict verification unchanged. A B3 candidate may separately
+pass a reconstructed-lineage check. Require the same 27 relations,
+schemas and column order. Match all 25 scientific relations with B0
+exactly, including hourly station signatures and masks. Check both
+remaining relations as follows.
+
+- `sources` must have identical source keys, multiplicity, station
+  assignments and nulls. All observation, decision and predictor hashes
+  must match. Rehash each changed file. Only the two tool preparation
+  scripts (`station-expanded/bind.sh` and `station-rain-rebuild/bind.sh`),
+  regenerated wind-vector partitions and the new weather intermediate
+  may differ. Check historical binder hashes against revision `3823f2c2`.
+  The only permitted binder edit redirects scratch for tool preparation.
+- Compare all wind pairs and weather tables by typed multiset, including
+  duplicate counts. Confirm the weather identity is derived from its
+  actual inputs. Preserve separate digests for the kit and stage payloads.
+- Recompute `identity.inputs_sha256` from the sorted candidate sources
+  using the v4 rule. All other identity fields must match.
+- Run the original Temple and sensor checks, the 13-hour storm audit,
+  the dry and storm day controls, and Pensacola. Report every changed
+  digest and retain the strict result independently. No tolerance
+  applies to the B0 signatures. An unexplained difference fails this
+  migration. Passing it grants no authority to replace or delete a release.

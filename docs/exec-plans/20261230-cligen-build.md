@@ -14,7 +14,7 @@ after proof of recovery.
 - [x] 2026-12-30 18:26 UTC. [B0](../work-packages/20261230-cligen-build-b0/package.md) froze the inventory, signatures and disk budget.
 - [x] 2026-12-30 18:53 UTC. [B1](../work-packages/20261230-cligen-build-b1/package.md) verified the Rust planner, receipts, recovery and publication on fixtures.
 - [x] 2026-12-30 19:34 UTC. [B2](../work-packages/20261230-cligen-build-b2/package.md) verified portable intake, daily parity and relocation.
-- [ ] B3. Rebuild GHCN v4 with the new runner.
+- [x] 2026-12-30 21:00 UTC. [B3](../work-packages/20261230-cligen-build-b3/package.md) matched all 25 GHCN scientific relations and verified reconstructed provenance. The historical identity differs.
 - [ ] B4. Rebuild SNOTEL v3 with the new runner.
 - [ ] B5. Prove clean, independent rebuilds and combined publication.
 - [ ] B6. Benchmark incremental work and prove safe reclamation.
@@ -38,7 +38,17 @@ intermediate hashes in logical provenance. B3 must report any mismatch
 and resolve it before claiming parity. SNOTEL clips one initial hour at
 1005:CO:SNTL. The reference includes that correction.
 
+B3 reproduced the original climate factors with a single writer. Wind
+partitions and the weather DuckDB can encode identical rows differently.
+The full accumulation join exceeded the spill allowance. Partitioning by
+station kept the check bounded without discarding any accumulation.
+
 ## Decision Log
+
+- 2026-12-30. Keep the strict B0 result separate from the B3
+  [lineage audit](../specifications/SPEC-CLIGEN-BUILD.md#b3-lineage-comparison).
+  Require independent typed comparisons for regenerated data and
+  pinned identities for the two binder edits. Keep releases unchanged.
 
 - 2026-12-30. Export unchanged inputs as independent APFS clones on
   the research volume. Preserve all GHCN-Daily flags in fixed-width
@@ -61,7 +71,16 @@ the repeat zero. Two B2 exports produced identical manifests. The
 offline reader verified 215,316 payloads and relocated a nine-file
 sample with the historical directories denied. Reproduce intake with
 the [B2 commands](../../research/cligen-build/README.md#b2-portable-intake).
-B3 and B4 still require space. Budget 96 GiB free
+B3 ran all 15 stages in 1,099.963 seconds and reused all 15 in
+145.726 seconds. The 1,077 station signatures and 213,529,709 hourly
+rows matched B0. All 711 changed hashes were accounted for. The strict
+comparison still differs in sources and identity. Keep the candidate
+private and retain the historical databases for B5. After the approved
+build-cache cleanup and B3, 39.5 GiB remained available.
+
+The [GHCN operator guide](../../research/cligen-build/README.md#b3-ghcn-v4-candidate)
+covers the offline build and the separate comparison. B4 still needs
+62 GiB free under B0. Budget 96 GiB free
 for sequential builds with transient publication copies, 108 GiB for
 concurrent builds or 218 GiB including a local input copy. The design
 volume had 17.92 GiB free during B0. At B5 record the old and
@@ -274,3 +293,6 @@ fixture commands and the boundary between synthetic and real inputs.
 
 Revision 2026-12-30 B2. Recorded portable input verification, relocation,
 the operator commands and outstanding production build budgets.
+
+Revision 2026-12-30 B3. Recorded the GHCN rebuild, verified reuse and
+the distinction between scientific parity and historical provenance.

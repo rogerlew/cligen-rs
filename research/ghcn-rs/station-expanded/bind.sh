@@ -3,7 +3,7 @@ set -euo pipefail
 src=$(cd "$(dirname "$0")" && pwd)
 cd "$src/../../.."
 export CARGO_TARGET_DIR=$PWD/target/ghcn-rs
-raw=$PWD/docs/work-packages/20261230-ghcn-multivariate/raw
+raw=${B3_WEATHER:-$PWD/docs/work-packages/20261230-ghcn-multivariate/raw}
 bash "$src/../station-national/bind.sh" "$raw/code"
 cd "$raw/code/src"
 sed -i '' -e 's/73c914ff52b4dbaffa69bbc47b0747492c1fa418e4d723bb01bd46b51fa03fad/9122a805f205c25a864333924243a78e15d94eefbd77974e79cb7695a9b3fb20/' \

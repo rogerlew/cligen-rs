@@ -4,7 +4,7 @@ src=$(cd "$(dirname "$0")" && pwd)
 rs=$(cd "$src/.." && pwd)
 cd "$rs/../.."
 export CARGO_TARGET_DIR=$PWD/target/ghcn-rs
-cd docs/work-packages/20261230-ghcn-rain-rebuild/raw
+cd "${B3_RAIN:-docs/work-packages/20261230-ghcn-rain-rebuild/raw}"
 mkdir -p code/src/bin
 sed '/^\[\[bin\]\]/,$d' weather/code/Cargo.toml > code/Cargo.toml
 cp weather/code/Cargo.lock code/
