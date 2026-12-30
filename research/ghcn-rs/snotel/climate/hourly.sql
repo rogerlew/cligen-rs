@@ -13,8 +13,7 @@ WITH streams AS (
  POSITIONAL JOIN read_parquet(getvariable('air')) a
  POSITIONAL JOIN read_parquet(getvariable('wind')) w
  POSITIONAL JOIN read_parquet(getvariable('sun')) l
- POSITIONAL JOIN (SELECT * FROM read_parquet(getvariable('rain')) WHERE (sid,t) NOT IN
- (SELECT (sid,lo) FROM stations WHERE first_t=lo+1)) p),
+ POSITIONAL JOIN (SELECT r.* FROM read_parquet(getvariable('rain')) r JOIN stations USING(sid) WHERE t>=first_t AND t<stop_t ORDER BY sid,t) p),
  joined AS (SELECT x.*,s.* EXCLUDE(sid),coalesce(w.flags,0) AS wind_flags,z.t IS NOT NULL AS prolonged_zero,sc.sensor
  FROM streams x JOIN stations s USING(sid) LEFT JOIN wind_review w USING(sid,t)
  LEFT JOIN humidity_zero_runs z USING(sid,t) LEFT JOIN solar_codes sc USING(sid,t)),

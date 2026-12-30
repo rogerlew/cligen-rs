@@ -6,7 +6,7 @@ CREATE TABLE identity AS SELECT 'snotel-climate-v1' schema_id,'retrospective, un
  'NRCS AWDB' network,1996 parameter_first_year,2025 parameter_last_year,1980 search_first_year,
  'UTC interval starts, local dates on fixed AWDB offsets' calendar;
 CREATE TABLE stations AS
- SELECT id AS station,sid,state,lat AS latitude,lon AS longitude,elevation_m,utc_offset AS offset_hours,cell,
+ SELECT id AS station,n.name,sid,state,lat AS latitude,lon AS longitude,elevation_m,utc_offset AS offset_hours,cell,
  timestamp '1980-01-01'+first_t*interval 1 hour AS first_local,
  timestamp '1980-01-01'+(stop_t-1)*interval 1 hour AS last_local,
  year(last_local+interval 1 hour)-year(first_local)-if(first_local=date_trunc('year',first_local),0,1) AS whole_years_in_span,
@@ -15,7 +15,7 @@ CREATE TABLE stations AS
  'S8' air_model,if(rh_first IS NULL,'R6','R5/R6') moisture_model,
  if(state='AK','P7','P8/P7') rain_model,if(s_first IS NULL,if(d_first IS NULL,'N4','N4/N2'),'N2/N4/N7') wind_model,
  if(r_first IS NULL,'L5','L3/L5') solar_model
- FROM 'panel.parquet' JOIN 'factors.parquet' USING(id) ORDER BY station;
+ FROM 'panel.parquet' JOIN 'factors.parquet' USING(id) JOIN (SELECT id,name FROM 'base/roster.parquet') n USING(id) ORDER BY station;
 SELECT if(count(*)=652 AND countif(fullhart_factor IS NULL AND climate_class='Dsb')=139 AND
  count(fullhart_factor)=513 AND sum(span_hours)=111898266,'pass',error('inventory')) AS roster FROM stations;
 ATTACH 'preflight.duckdb' AS manifest (READ_ONLY);
