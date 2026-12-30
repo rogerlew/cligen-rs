@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-Use the [SNOTEL climate archive with I7 factors](work-packages/20261230-snotel-i7/package.md) for retrospective station research. Investigate the Porter Canyon hourly and daily precipitation discrepancy and validate timing with more direct hourly gauges. Check PRISM gauge dependence, strong winds, prolonged zero humidity, SWINV energy bias and concurrent outages in Alaska before making transfer claims. Validate the Dsb correction factors against independent subhourly rainfall, particularly outside the warm season. Keep the unmasked data out of validation. The existing holdouts are spent.
+Use the [SNOTEL climate v3 archive](work-packages/20261230-snotel-porter/package.md) for retrospective station research. Validate timing with more direct hourly gauges. Check PRISM gauge dependence, strong winds, prolonged zero humidity, SWINV energy bias and concurrent outages in Alaska before making transfer claims. Validate the Dsb correction factors against independent subhourly rainfall, particularly outside the warm season. Keep the unmasked data out of validation. The existing holdouts are spent.
 
 Extend the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
 for 1980–2025. Freeze station and time exclusions and test gauge lags

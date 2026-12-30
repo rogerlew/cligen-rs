@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-snotel-porter](20261230-snotel-porter/package.md) | EXECUTED-COMPLETE — SNOTEL climate v3 reconciles all 997 Porter Canyon precipitation conflicts and retains both sources. |
 | [20261230-snotel-i7](20261230-snotel-i7/package.md) | EXECUTED-COMPLETE — SNOTEL climate v2 with I7 peak factors for 139 Dsb stations and published Fullhart factors at the other 513. |
 | [20261230-snotel-climate](20261230-snotel-climate/package.md) | EXECUTED-COMPLETE — Standalone DuckDB for 652 screened SNOTEL stations, 111,898,266 hourly rows and 7,824 monthly profiles. |
 | [20261229-snotel-solar-v2](20261229-snotel-solar-v2/package.md) | EXECUTED-COMPLETE — Current S8 solar archive. Interval-start L3 and L5 reconstruction for 534 stations and 72,046,839 hours. |
