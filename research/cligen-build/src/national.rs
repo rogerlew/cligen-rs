@@ -541,14 +541,11 @@ pub fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
         args.network.as_deref() == Some(name),
         "national kit requires its matching --network and plan, build or verify"
     );
-    *code = 4;
-    let _lock = (args.command == Action::Build)
-        .then(|| store::lock(&args.store))
-        .transpose()?;
     execute(args, name, out, code, None)
 }
 
-// The caller owns the store lock for the whole transaction.
+// A paired caller owns the lock across both networks. Candidate-only
+// runs acquire their own lock after validating the inputs.
 pub(super) fn execute(
     args: &Args,
     name: &str,
@@ -619,6 +616,8 @@ pub(super) fn execute(
         objects: BTreeMap::new(),
     };
     *code = 4;
+    let paired = args.ghcn_kit.is_some() && args.snotel_kit.is_some();
+    let _lock = (build && !paired).then(|| store::lock(root)).transpose()?;
     let objects = root.join("objects");
     if build {
         for d in ["objects", "runs"] {
@@ -639,7 +638,6 @@ pub(super) fn execute(
     } else {
         include_str!("../../../docs/work-packages/20261230-cligen-build-b4/artifacts/build.json")
     })?;
-    let paired = args.ghcn_kit.is_some() && args.snotel_kit.is_some();
     let budget = if paired {
         crate::pair::budget(name)
     } else {

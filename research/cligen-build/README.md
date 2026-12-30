@@ -296,3 +296,79 @@ jq -e '.strict_b0 and .controls_match' "$report/comparison.json"
 The last command deliberately returns nonzero on a strict difference.
 See the [B4 evidence](../../docs/work-packages/20261230-cligen-build-b4/package.md)
 for the comparison and publication status.
+
+## B5 local release pair
+
+Prepare the two kits as above from the same checkout. Both must use
+the same DuckDB executable. Keep the B2 snapshot, kits and store in
+separate directories. Use a fresh local filesystem that supports
+hard links. Allow 64 GiB free for a clean pair in addition to the
+inputs and toolchain. This includes the 10 GiB reserve.
+
+```bash
+src=research/cligen-build
+cargo build --offline --locked --release --manifest-path "$src/Cargo.toml"
+cli="$src/target/release/cligen-build"
+args=(--all --snapshot "$snapshot" --store "$store" --ghcn-kit "$ghcn_kit"
+      --snotel-kit "$snotel_kit" --rayon-workers 6 --json)
+"$cli" plan "${args[@]}" >plan.json
+jq -e '.status=="ok" and .resources.admissible' plan.json
+"$cli" build "${args[@]}" >build.json
+"$cli" build "${args[@]}" >repeat.json
+"$cli" verify "${args[@]}" >verify.json
+```
+
+Passing both kits selects local publication. Use `--network snotel` or
+`--network ghcn` in place of `--all` with both kits to update one entry
+and preserve its sibling. Passing just the matching kit still selects
+the older candidate-only command. The pair runs serially under one
+writer lock. It verifies the shared B2 snapshot once per invocation.
+Each network gets its own calendar and mask checks. The optional
+`--rayon-workers` overrides the station kernels' Rayon defaults of 8
+for GHCN and 10 for SNOTEL. A joint override must be between 1 and 8.
+The GHCN initial screen has its own CPU pool. SQL and Polars retain
+their recipe settings. A changed override selects new stage keys.
+
+Read `current.json` **once** for both entries. Resolve each
+`release_id` to `releases/<release_id>/climate.duckdb`. Both files
+are immutable, read-only hard links to verified terminal objects.
+Open them with DuckDB read-only. Make a separate writable copy before
+any edit. Do not edit permissions or write next to the release.
+If either build or release validation fails, the old pointer remains
+current. After a successful change the transaction's `previous.json`
+under `runs/` records the old mapping. An identical rerun rechecks
+inputs, receipts and releases without a new transaction.
+
+```bash
+export PATH="$ghcn_kit/tools:$PATH"
+jq -e '.results.ghcn' build.json >ghcn.json
+jq -e '.results.snotel' build.json >snotel.json
+bash "$src/paired/reader.sh" "$store/$(jq -r .files.ghcn build.json)" \
+  "$store/$(jq -r .files.snotel build.json)" >reader.json
+```
+
+This is a private store. Local success grants no distribution
+approval. Run external verification from the repository root with
+the frozen reference databases available only to the verifier.
+Use new audit directories. Retain the build JSON beside the audits.
+For candidate-only runs, the two original CLI receipts are already
+in the right format for `ghcn.json` and `snotel.json`.
+
+```bash
+pk=docs/work-packages
+bash "$src/paired/audit.sh" ghcn ghcn.json "$store" "$ghcn_kit" ghcn-audit \
+  "$pk/20261230-ghcn-rain-rebuild/raw/output/climate.duckdb" \
+  "$pk/20261230-ghcn-multivariate/raw"
+bash "$src/paired/audit.sh" snotel snotel.json "$store" "$snotel_kit" snotel-audit \
+  "$pk/20261230-snotel-porter/raw/snotel-climate-v3.duckdb" serial.duckdb
+```
+
+For this snapshot the strict comparison reports the B3 and B4
+differences. The wrapper requires the independent supplemental
+checks to finish before writing `checked.sha256`. It never changes
+the comparison result. To reproduce the B5 report, keep each run's
+`ghcn.json`, `snotel.json` and both audit directories together. Run
+`node research/cligen-build/paired/report.mjs "$solo_dir" "$pair_dir"`
+from the repository root. This regression check requires independent
+cold runs, distinct Rayon counts, the frozen table-level differences
+and exact B4 serial results.

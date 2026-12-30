@@ -104,6 +104,13 @@ impl Args {
             "store must be a directory"
         );
         store::check_root(&root)?;
+        if let (Some(g), Some(s)) = (&self.ghcn_kit, &self.snotel_kit) {
+            let (g, s) = (g.canonicalize()?, s.canonicalize()?);
+            ensure!(
+                !g.starts_with(&s) && !s.starts_with(&g),
+                "use distinct GHCN and SNOTEL kits"
+            );
+        }
         for kit in [&self.ghcn_kit, &self.snotel_kit].into_iter().flatten() {
             let kit = kit.canonicalize()?;
             ensure!(

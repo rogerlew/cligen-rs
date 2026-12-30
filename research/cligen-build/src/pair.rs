@@ -166,6 +166,17 @@ pub(super) fn run(args: &Args, out: &mut Value, code: &mut u8) -> Result<()> {
         "invalid Rayon count"
     );
     *code = 3;
+    for &name in &requested {
+        let (kit, program) = if name == "ghcn" {
+            (args.ghcn_kit.as_ref().unwrap(), "tools/ghcn-hourly")
+        } else {
+            (args.snotel_kit.as_ref().unwrap(), "tools/snotel-climate")
+        };
+        ensure!(
+            kit.join(program).is_file() && kit.join("adapter/dispatch.sh").is_file(),
+            "wrong or incomplete {name} kit"
+        );
+    }
     if args.all {
         let duck = |kit: &Option<std::path::PathBuf>| {
             store::hash_file(&kit.as_ref().unwrap().join("tools/duckdb"))

@@ -394,5 +394,7 @@ fn national_kit_must_match_network_before_any_execution() {
         .output()
         .unwrap();
     assert_eq!(both.status.code(), Some(2));
+    fs::create_dir_all(c.file("snow")).unwrap();
+    c.run("build --ghcn-kit tools --snotel-kit snow", 3);
     assert!(!c.file("store").exists());
 }
