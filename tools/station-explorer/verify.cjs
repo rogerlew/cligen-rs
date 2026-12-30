@@ -60,6 +60,76 @@ async function exercise(browser, mobile) {
     ),
   );
   await screenshot("default");
+  // The three notebook pages also work without the catalog or a web server.
+  const noOverflow = async () =>
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      page.url(),
+    );
+  const checkLinks = async () => {
+    const links = await at("a").evaluateAll((nodes) =>
+      nodes.map((a) => a.href),
+    );
+    for (const href of links) {
+      const u = new URL(href);
+      if (u.protocol === "https:") continue;
+      const name = u.pathname.split("/").pop();
+      const pathOnDisk = path.join(site, name);
+      assert(fs.existsSync(pathOnDisk), href);
+      if (u.hash && name !== "index.html")
+        assert(
+          fs
+            .readFileSync(pathOnDisk, "utf8")
+            .includes('id="' + u.hash.slice(1) + '"'),
+          href,
+        );
+    }
+  };
+  assert.deepEqual(await at("header nav a").allTextContents(), [
+    "Stations",
+    "Guide",
+    "Methods",
+    "About",
+  ]);
+  await at('nav a[href="guide.htm"]').press("Enter");
+  for (const [title, pathName] of [
+    ["Guide", "guide.htm"],
+    ["Methods", "methods.html"],
+    ["About", "about.html"],
+  ]) {
+    if (title !== "Guide") await at('nav a[href="' + pathName + '"]').click();
+    await at("main.notebook").waitFor();
+    assert.equal(await at("nav [aria-current]").textContent(), title);
+    assert.equal(await at("main h1").count(), 1);
+    assert.equal(await at("#data,dialog").count(), 0);
+    await noOverflow();
+    await checkLinks();
+    await page.screenshot({
+      path: path.join(raw, prefix + "-" + title.toLowerCase() + ".png"),
+    });
+    if (title === "Guide") {
+      assert.match(await at("#example").textContent(), /7,219/);
+      await at("#example a").click();
+      await at("#estimate").waitFor();
+      assert.equal(await at("#estimate").textContent(), "0.53 mm");
+      await checkLinks();
+      await page.goBack();
+      await at("#observed").waitFor();
+    }
+    if (title === "Methods") {
+      for (const net of ["ghcn", "snotel"])
+        for (const field of ["air", "rain", "moisture", "solar", "wind"])
+          assert.equal(await at("#" + net + "-" + field).count(), 1);
+      await at('a[href="#models"]').click();
+      await at('a[href="#ghcn-wind"]').click();
+      assert.equal(new URL(page.url()).hash, "#ghcn-wind");
+    }
+  }
+  await at("nav a").first().click();
+  await at("#list a").first().waitFor();
+
   assert.equal(await at("#page").textContent(), "Page 1 of 143");
   assert(await at("#prev").isDisabled());
   await at("#query").press("Enter");
@@ -234,6 +304,23 @@ async function exercise(browser, mobile) {
     ),
   );
   await screenshot("evidence");
+  assert.match(await at(".reading").textContent(), /Assembled/);
+  for (const [mode, reading, description] of [
+    ["observed", "0.58", "Observed baseline"],
+    ["share", "88.2", "Unfilled %"],
+    ["assembled", "0.53", "July"],
+  ]) {
+    await at("#mode").selectOption(mode);
+    const current = at('#bodyRows [aria-pressed="true"]');
+    assert.equal(await current.textContent(), reading);
+    assert((await current.getAttribute("aria-label")).startsWith(description));
+    assert.equal(await at("#estimate").textContent(), "0.53 mm");
+  }
+  await at('#inspect a[href="methods.html#snotel-rain"]').click();
+  await at("#snotel-rain").waitFor();
+  assert.equal(new URL(page.url()).hash, "#snotel-rain");
+  await page.goBack();
+  await at("#estimate").waitFor();
   await at("#chart [data-line=baseline]").click();
   assert(!(await at("#chart svg g").first().isVisible()));
   await at("#chart [data-line=baseline]").click();
@@ -270,6 +357,22 @@ async function exercise(browser, mobile) {
   );
   await at("#inspect").waitFor();
   assert.match(await at("#inspect").textContent(), /I7 fit months/);
+  assert.match(await at("#inspect").textContent(), /I7 percentiles/);
+  await at('.facts a[href*="tab=sources"]').click();
+  await at(".provenance").waitFor();
+  assert.equal(await at(".provenance dl a").count(), 6);
+  await checkLinks();
+  await at('.provenance a[href="methods.html#peaks"]').click();
+  await at("#peaks").waitFor();
+  await noOverflow();
+  await at('nav a[href="guide.htm"]').click();
+  await at('a[href*="1000%3AOR"]').click();
+  await at("#estimate").waitFor();
+  assert.match(
+    await at("#inspect").textContent(),
+    /No direct hourly precipitation reports/,
+  );
+  assert.match(await at("#inspect").textContent(), /651 of 651/);
   await page.goto(
     file +
       porter
@@ -286,7 +389,7 @@ async function exercise(browser, mobile) {
   assert.deepEqual(errors, []);
   console.log(
     prefix,
-    "PASS · six-row paging, filters, direct links, search Enter, map, overlap, state restoration, US 2027 seasonal tabs and lines, unknown identities, local file, profiles, matrix, monthly controls, I7 missing baseline and Q2 evidence",
+    "PASS · Guide, Methods, About, anchor links, sample definitions, six-row paging, filters, direct links, search Enter, map, overlap, state restoration, US 2027 seasonal tabs and lines, unknown identities, local file, profiles, matrix, monthly controls, I7 missing baseline and Q2 evidence",
   );
   await page.close();
 }

@@ -46,7 +46,7 @@ module.exports = function reference(pages, stage) {
   // relief map, network filters and evidence matrix untouched.
   fs.writeFileSync(
     path.join(stage, "us2027.css"),
-    "@scope (#filters, .panels, #picker, .station-overview, .station-plot) to (.map) {\n" +
+    "@scope (header, #filters, .panels, #picker, .station-overview, .station-plot) to (.map) {\n" +
       read("atlas.css") +
       "\n}\n",
   );

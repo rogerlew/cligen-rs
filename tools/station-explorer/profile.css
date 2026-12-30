@@ -340,3 +340,8 @@
     font-size: 0.71rem;
   }
 }
+.reading a {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 650;
+}

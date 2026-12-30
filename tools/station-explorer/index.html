@@ -15,28 +15,7 @@
   </head>
   <body data-sha="@DIGEST@" data-relief="@RELIEF@">
     <a class="skip" href="#list">Skip to station list</a>
-    <header>
-      <div class="wrap bar">
-        <a class="brand" href="index.html">
-          <svg aria-hidden="true" viewBox="0 0 44 40" width="42" height="40">
-            <circle cx="29" cy="12" r="9" fill="#ffcd75" />
-            <path fill="#103839" d="M1 28L14 10L27 28L34 18L43 30V40H1Z" />
-            <path
-              d="M2 26L14 10L26 26L33 17L42 27M2 31Q11 27 21 31T42 31M2 36Q11 32 21 36T42 36"
-              fill="none"
-              stroke="#8fe5cf"
-              stroke-width="2.6"
-              stroke-linejoin="round"
-            /></svg
-          >CLIGEN</a
-        >
-        <nav>
-          <a aria-current="page" href="index.html">Stations</a
-          ><button id="guide">Guide</button>
-        </nav>
-        <span class="edition">US climate <b>Research</b></span>
-      </div>
-    </header>
+    @HEADER@
     <main class="wrap">
       <div class="intro">
         <div>
@@ -184,51 +163,6 @@
         ><span>GHCN v2 &nbsp; · &nbsp; SNOTEL v3</span>
       </footer>
     </main>
-    <dialog id="details">
-      <form method="dialog"><button>Close</button></form>
-      <h2>Station guide</h2>
-      <h3>Find a station</h3>
-      <p>
-        Enter a name, station ID, state or decimal coordinates such as 40.036,
-        -105.545. Coordinates order stations by approximate great-circle
-        distance. Borders and relief give context. Select a listed site to see
-        its precise coordinates.
-      </p>
-      <p>
-        Use the network checkboxes to show or hide stations. Select an
-        overlapping point to choose among nearby stations. Drag to pan. With the
-        map focused, use arrow keys to pan, + and − to zoom, and Home to reset.
-        Use the station list with Tab, arrow keys and Enter. Press Enter in the
-        search box to open a single result.
-      </p>
-      <h3>Record support</h3>
-      <p>
-        Whole years count complete calendar years within a station’s
-        reconstructed record. Unfilled hours selects stations with at least one
-        hour for the variable outside both the internal fill and supplemental
-        estimate masks. Agency estimates may remain. A measured daily total can
-        have entirely reconstructed hourly precipitation.
-      </p>
-      <p>
-        Local dates use the station’s fixed offset from UTC. The period varies
-        by station. Coverage alone does not establish measurement accuracy.
-      </p>
-      <h3>Monthly evidence</h3>
-      <p>
-        Select a station to open its summary. Choose a month and parameter below
-        the summary to inspect its evidence. In the table, use arrow keys to
-        move between months and measures. Color shows the share of contributing
-        hours without an internal or supplemental estimate. Raw readings can be
-        replaced during screening. Each sample has its own date coverage.
-      </p>
-      <h3>Sources</h3>
-      <p>
-        NOAA GHCN hourly and NRCS SNOTEL.
-        <a href="US-Atlas-LICENSE.txt">US Atlas boundaries by Mike Bostock</a>.
-        <span id="reliefCredit"></span>Alaska and Hawaii use separate map
-        scales.
-      </p>
-    </dialog>
     <script id="data" type="application/json">
       @DATA@
     </script>

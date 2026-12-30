@@ -1,10 +1,5 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-$("guide").onclick = () => $("details").showModal();
-$("reliefCredit").textContent =
-  document.body.dataset.relief === "true"
-    ? "Contiguous US relief from the 2024 USGS National Elevation Dataset. "
-    : "";
 const filters = ["query", "state", "elev", "years", "coverage"];
 const nets = ["SNOTEL", "GHCN"];
 const fmt = (x) => Math.round(x).toLocaleString("en-US");
@@ -227,7 +222,7 @@ async function initialize() {
       : pair
         ? "Enter decimal latitude from −90 to 90 and longitude from −180 to 180."
         : channel
-          ? "At least one unfilled hour for this variable. See Guide for the definition."
+          ? "At least one hour without a project estimate for this variable. Wind requires a paired report."
           : "";
     $("help").textContent = hint;
     $("help").hidden = !hint;

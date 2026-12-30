@@ -160,7 +160,7 @@ async function showProfile({ release, stations, profiles }, params) {
     ${heading(
       `<i class="${s.network}"></i> ${s.network} &nbsp; <span class="filename">${s.station}</span>`,
       header,
-      `${s.latitude}°, ${s.longitude}° &nbsp; · &nbsp; ${fmt(s.elevation_m)} m &nbsp; · &nbsp; ${s.climate_class} &nbsp; · &nbsp; UTC${s.offset_hours}`,
+      `${s.latitude}°, ${s.longitude}° &nbsp; · &nbsp; ${fmt(s.elevation_m)} m &nbsp; · &nbsp; <a href="guide.htm#classes" aria-label="Climate class ${s.climate_class}">${s.climate_class}</a> &nbsp; · &nbsp; UTC${s.offset_hours}`,
     )}
     </div><div id="profileBody" tabindex="-1"></div>`;
   root.hidden = false;
@@ -226,7 +226,7 @@ async function showProfile({ release, stations, profiles }, params) {
       months[c.month - 1] +
       " · " +
       labels[c.parameter] +
-      " · " +
+      " · Assembled " +
       value(c) +
       " · " +
       fmt(c.sample_n) +
@@ -234,7 +234,7 @@ async function showProfile({ release, stations, profiles }, params) {
       sampleType(c) +
       (c.baseline == null
         ? ""
-        : " · Baseline " +
+        : " · Observed baseline " +
           display(c, c.baseline) +
           " " +
           unit(c) +
@@ -249,8 +249,8 @@ async function showProfile({ release, stations, profiles }, params) {
       days: "days",
       wet_days: "wet days",
       complete_months: "complete months",
-      wet_antecedents: "days following rain",
-      dry_antecedents: "days following dry weather",
+      wet_antecedents: "days following a wet day",
+      dry_antecedents: "days following a dry day",
     }[c.denominator];
   }
   function rose(m) {
@@ -299,25 +299,39 @@ async function showProfile({ release, stations, profiles }, params) {
       <div>${table}<p class="minor">Averages over ${s.whole_years_in_span} whole calendar years. Wet days have more than 0 mm of precipitation. Temperatures average daily highs and lows.</p></div></div>
       </section>
       <div class="facts panel"><div><span class="minor">Station record</span><strong>${s.first_local.slice(0, 10)} – ${s.last_local.slice(0, 10)}</strong><small>${fmt(s.span_hours)} hours</small></div>
-      <div><span class="minor">Precipitation</span><strong>${esc(s.rain_model)}</strong><small>30 min peak · ${s.mx30_method} × ${s.mx30_factor.toFixed(3)}</small></div>
+      <div><span class="minor">Precipitation</span><strong>${methodLink("rain", s.rain_model)}</strong><small>30 min peak · ${methodLink("peaks", s.mx30_method)} × ${s.mx30_factor.toFixed(3)}</small></div>
       <div><a href="${link("quality", "wind_ms", month)}">Wind sectors</a> &nbsp; · &nbsp; <a href="${link("sources")}">Provenance</a></div>
       <button id="copy">Copy station link</button></div></div>`;
+  }
+  function methodLink(key, name) {
+    const anchor = key === "peaks" ? key : s.network.toLowerCase() + "-" + key;
+    return `<a href="methods.html#${anchor}">${esc(name)}</a>`;
+  }
+  function channel(c) {
+    return {
+      1: "air",
+      2: "moisture",
+      4: "moisture",
+      8: "rain",
+      16: "wind",
+      32: "solar",
+    }[c.bit_value];
   }
   function provenance() {
     const source = ids.find((i) => i.network === s.network);
     return `<article class="card provenance"><h2>Record and methods</h2><p>${sn ? "NRCS SNOTEL · AWDB" : "NOAA GHCN hourly"} · ${source.schema_id}</p>
     <p>Local interval starts from ${s.first_local} to ${s.last_local}, fixed UTC${s.offset_hours}. ${fmt(s.span_hours)} hours fall inside the 1996–2025 archive window.</p>
     ${rows([
-      ["Air temperature", s.air_model],
-      ["Humidity and dew point", s.moisture_model],
-      ["Precipitation", s.rain_model],
-      ["Peak multiplier", s.mx30_method + " × " + s.mx30_factor],
-      ["Wind", s.wind_model],
-      ["Solar", s.solar_model],
+      ["Air temperature", s.air_model, "air"],
+      ["Humidity and dew point", s.moisture_model, "moisture"],
+      ["Precipitation", s.rain_model, "rain"],
+      ["Peak multiplier", s.mx30_method + " × " + s.mx30_factor, "peaks"],
+      ["Wind", s.wind_model, "wind"],
+      ["Solar", s.solar_model, "solar"],
     ])}
     <p>${s.mx30_method === "I7" ? "I7 estimates a station factor from eligible wet months. Monthly diagnostics can be unavailable for an individual month." : "Fullhart supplies the climate-class factor."} This multiplier converts the mean fixed-hour monthly maximum to an estimated 30-minute rate.</p>
-    ${s.station === "2170:NV:SNTL" ? `<h3>Porter Canyon reconciliation</h3><p>Use primary daily PRCP::1 for amounts and the direct hourly reports at their labeled interval starts for timing. The secondary daily series remains in the archive’s porter_daily table. The original 997 disagreements are reconciled. <a href="${link("quality", "daily_precip_mm", 7)}">Inspect July controls</a>.</p>` : ""}
-    <h3>Archive identity</h3><p>SHA-256</p><code>${source.file_sha256}</code><p>Profile data · ${release}</p><code>${s.profile}</code>
+    ${s.station === "2170:NV:SNTL" ? `<h3>Porter Canyon reconciliation</h3><p>Use primary daily PRCP::1 for amounts and the direct hourly reports at their labeled interval starts for timing. The secondary daily series remains in the archive’s porter_daily table. The earlier archive differed from the primary daily total on 997 days. <a href="methods.html#porter">How we reconciled them</a>. <a href="${link("quality", "daily_precip_mm", 7)}">Inspect July controls</a>.</p>` : ""}
+    <h3><a href="methods.html#sources">Archive identity</a></h3><p>SHA-256</p><code>${source.file_sha256}</code><p>Profile data · ${release}</p><code>${s.profile}</code>
     <p>Retrospective data. Validation results apply to the tested methods and cohorts. Local accuracy may differ.</p></article>`;
   }
   function rows(list) {
@@ -326,8 +340,8 @@ async function showProfile({ release, stations, profiles }, params) {
       list
         .filter((x) => x[1] != null)
         .map(
-          ([label, v]) =>
-            `<div><dt>${label}</dt><dd>${typeof v === "number" ? fmt(v) : esc(v)}</dd></div>`,
+          ([label, v, method]) =>
+            `<div><dt>${label}</dt><dd>${method ? methodLink(method, v) : typeof v === "number" ? fmt(v) : esc(v)}</dd></div>`,
         )
         .join("") +
       "</dl>"
@@ -342,7 +356,7 @@ async function showProfile({ release, stations, profiles }, params) {
       unavailable: "No applicable validation",
     };
     return `<section id="validation"><h3>${notices[c.status]}</h3>
-    <p>Validation describes tested methods across stations. It cannot establish the error of this monthly value. PRISM and ERA5 may reuse station observations.</p>
+    <p><a href="methods.html#validation">Validation</a> describes tested methods across stations. It cannot establish the error of this monthly value. PRISM and ERA5 may reuse station observations.</p>
     ${c.limitations.map((l) => `<p>${esc(l)}</p>`).join("")}
     ${c.receipt_ids
       .map((code) => {
@@ -363,7 +377,9 @@ async function showProfile({ release, stations, profiles }, params) {
     const reason = {
       no_archive_baseline: "No archived baseline for this statistic",
       no_local_readings:
-        "No raw readings of this variable in the station record",
+        c.bit_value === 8
+          ? "No direct hourly precipitation reports for this station."
+          : "No raw readings from an hourly sensor for this variable",
       no_complete_observed_sample: "No complete observed sample",
       undefined_statistic: "Observed statistic undefined",
     };
@@ -373,20 +389,20 @@ async function showProfile({ release, stations, profiles }, params) {
       ["Outside sensor span", c.outside_hours],
     ];
     return `<div class="pick"><select id="parameter" aria-label="Parameter">${fields.map((k) => `<option value="${k}" ${sel(field, k)}>${labels[k]}</option>`).join("")}</select><select id="month" aria-label="Month">${months.map((name, i) => `<option value="${i + 1}" ${sel(month, i + 1)}>${name}</option>`).join("")}</select></div>
-      <div class="reading"><strong id="estimate" aria-live="polite">${value(c)}</strong><button id="copyCell">Copy cell link</button></div>
-      <p>${fmt(c.sample_n)} ${sampleType(c)} · ${c.contributing_years} contributing years</p>
+      <div class="reading"><div aria-live="polite"><a href="guide.htm#observed">Assembled</a><strong id="estimate">${value(c)}</strong></div><button id="copyCell">Copy cell link</button></div>
+      <p>${fmt(c.sample_n)} ${sampleType(c)} · ${c.contributing_years} contributing years · <a href="guide.htm#measures">Measure definitions</a></p>
       ${chart(field, month)}
-      <p>${c.baseline === null ? reason[c.baseline_reason] || "No observed baseline" : `Observed baseline ${display(c, c.baseline)} ${unit(c)} · ${fmt(c.baseline_n)} ${sampleType(c)}. Samples can cover different dates.`}</p>
+      <p>${c.baseline === null ? reason[c.baseline_reason] || "No observed baseline" : `<a href="guide.htm#observed">Observed baseline</a> ${display(c, c.baseline)} ${unit(c)} · ${fmt(c.baseline_n)} ${sampleType(c)}. Samples can cover different dates.`}</p>
       ${control ? `<div class="control"><strong>${fmt(c.eligible_days - control[0])} of ${fmt(c.eligible_days)} daily ${c.bit_value === 8 ? "precipitation" : "temperature"} controls</strong><p>${gradeText(control)}. ${control[0]} missing or rejected.${c.rejected_days ? " " + c.rejected_days + " rejected pulse." : ""}</p>${c.bit_value === 8 ? "<p>Daily amounts constrain totals. Hourly timing may still be reconstructed.</p>" : ""}</div>` : ""}
-      <h3>Hourly support · ${fmt(n)} hours</h3>
+      <h3><a href="guide.htm#support">Hourly support</a> · ${fmt(n)} hours</h3>
       ${rows(counts.map(([k, v], i) => [`<b class="swatch s${i}"></b>${k}`, fmt(v) + " · " + pct(v, n)]))}
       ${c.reviewed_hours ? `<p class="warn">${fmt(c.reviewed_hours)} flagged hours · ${sn ? "warnings can overlap observations and estimates" : "replaced after screening"}.</p>` : ""}
-      ${c.local_readings_in_span ? "" : "<p class='warn'>No raw readings of this variable in the station span.</p>"}
+      ${c.local_readings_in_span || c.baseline_reason === "no_local_readings" ? "" : "<p class='warn'>No direct hourly reports for this variable.</p>"}
       ${rows([
         [c.family === "wind" ? "Raw speed hours" : "Raw hours", c.raw_hours],
         ["Complete raw days", c.raw_days],
         ["Longest internal run", fmt(c.longest_fill_hours) + " h"],
-        ["Archive method", c.archive_method],
+        ["Archive method", c.archive_method, channel(c)],
         ["Derived from companion", c.companion_hours],
         ["Wet days in sample", c.wet_days],
         ["Adjusted reports", c.adjusted_hours],
@@ -398,6 +414,7 @@ async function showProfile({ release, stations, profiles }, params) {
           c.correction_method
             ? c.correction_method + " × " + c.correction_factor.toFixed(4)
             : null,
+          "peaks",
         ],
         ["I7 fit months", c.i7_months],
         [
@@ -430,7 +447,7 @@ async function showProfile({ release, stations, profiles }, params) {
               )}</p><p>Daylight uses ${sn ? "the station archive’s ERA5 envelope" : "an approximate flat-horizon midpoint test"}.</p>`
           : ""
       }
-      ${c.family === "peak" ? "<p>Wet peaks use the first hour tied for the maximum. The 30-minute rate is an estimate.</p>" : ""}
+      ${c.family === "peak" ? `<p>Wet peaks use the first hour tied for the maximum. The <a href="methods.html#peaks">30-minute rate</a> is an estimate.${c.correction_method === "I7" ? " I7 percentiles describe simulations of eligible months. The displayed rate uses a station-wide multiplier and can fall outside that range." : ""}</p>` : ""}
       ${c.family === "wind" ? rose(month) : ""}
       ${validation(c)}
       <a class="backgrid" href="#matrix">Return to monthly matrix ↑</a>`;
@@ -439,7 +456,8 @@ async function showProfile({ release, stations, profiles }, params) {
     return `<div class="matrix-layout"><section id="matrix" class="card">
       <div class="matrix-top"><h2>Monthly evidence</h2><select id="mode" aria-label="Values displayed"><option value="assembled">Assembled</option><option value="share">Unfilled %</option><option value="observed">Observed baseline</option></select></div>
       <div class="key"><span>Unfilled hours</span>0% <b></b> 100% <span>— unavailable</span></div>
-      <p>Includes eligible days in partial years. Color shows hourly support for the assembled sample. Agency estimates can remain. Choose a value or use the arrow keys.</p>
+      <p><strong>Assembled</strong> includes adjustments and gap fills. <strong>Observed baseline</strong> uses complete source reports and can cover different dates. Both can include partial years.</p>
+      <p>Color shows the share of hours without project estimates in the assembled sample. Agency estimates can remain. The menu changes the table only. <a href="guide.htm#observed">See an example</a>.</p>
       <div class="tablebox"><table aria-label="Monthly values and unfilled hour shares"><thead><tr><th>Measure</th>${months.map((m) => "<th scope='col'>" + m.slice(0, 3) + "</th>").join("")}</tr></thead><tbody id="bodyRows"></tbody></table></div>
       <p>RH · relative humidity &nbsp; SD · population standard deviation &nbsp; pp · percentage points</p></section><aside id="inspect" tabindex="-1" class="card"></aside></div>`;
   }
@@ -462,7 +480,18 @@ async function showProfile({ release, stations, profiles }, params) {
                     $("mode").value === "observed" ? c.baseline : c.estimate,
                   );
             const title = esc(
-              $title(c) +
+              ($("mode").value === "assembled"
+                ? ""
+                : $("mode").selectedOptions[0].textContent +
+                  " · " +
+                  text +
+                  (text === "—"
+                    ? ""
+                    : $("mode").value === "share"
+                      ? "%"
+                      : " " + unit(c)) +
+                  " · ") +
+                $title(c) +
                 " · Unfilled " +
                 pct(c.unmarked_hours, c.eligible_hours),
             );

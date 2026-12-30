@@ -27,6 +27,10 @@ body {
 [hidden] {
   display: none !important;
 }
+header a {
+  color: inherit;
+  text-decoration: none;
+}
 header {
   background: var(--ink);
   color: white;
@@ -35,9 +39,6 @@ header {
   width: min(1370px, 93%);
   margin: auto;
 }
-.bar,
-.brand,
-nav,
 .intro,
 .toolbar,
 .networks,
@@ -49,58 +50,9 @@ footer,
   display: flex;
   align-items: center;
 }
-.bar {
-  height: 72px;
-  gap: 52px;
-}
-.brand {
-  letter-spacing: 0.09em;
-  font-weight: 780;
-  font-size: 21px;
-  gap: 11px;
-}
 a {
   color: var(--teal);
   text-underline-offset: 3px;
-}
-header a,
-header button,
-header button:hover {
-  color: inherit;
-  background: none;
-  border: 0;
-  text-decoration: none;
-  border-radius: 0;
-  padding: 0;
-}
-nav {
-  gap: 28px;
-  height: 100%;
-}
-nav a {
-  border-bottom: 3px solid #8fe5cf;
-  display: grid;
-  align-items: center;
-  height: 100%;
-  font-weight: 650;
-}
-nav button {
-  color: #d0e3e2;
-  font-weight: 500;
-  font-size: 1rem;
-}
-.edition {
-  margin-left: auto;
-  font-size: 0.9rem;
-  color: #d0e3e2;
-}
-.edition b {
-  background: #164e4b;
-  color: #a7f4df;
-  margin-left: 9px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-size: 0.8rem;
 }
 .intro,
 .toolbar,
@@ -373,28 +325,6 @@ footer {
   margin: 19px 0 28px;
   gap: 12px;
 }
-dialog {
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  width: min(92%, 560px);
-  color: var(--ink);
-  padding: 24px;
-}
-dialog::backdrop {
-  background: #03252780;
-}
-dialog p {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 0.93rem;
-}
-dialog form {
-  float: right;
-}
-dialog h3 {
-  margin-bottom: 7px;
-  font-size: 1rem;
-}
 @media (max-width: 1060px) {
   #filters {
     grid-template-columns: repeat(5, 1fr);
@@ -418,9 +348,6 @@ dialog h3 {
 @media (max-width: 840px) {
   .panels {
     grid-template-columns: 1fr;
-  }
-  .edition {
-    font-size: 0;
   }
   .mapfoot {
     font-size: 0.77rem;
@@ -456,24 +383,6 @@ dialog h3 {
   .window strong {
     font-size: 0.9rem;
     white-space: nowrap;
-  }
-  .bar {
-    height: 57px;
-    gap: 20px;
-  }
-  .brand {
-    font-size: 17px;
-    gap: 7px;
-  }
-  .brand svg {
-    width: 30px;
-  }
-  nav {
-    gap: 14px;
-  }
-  nav a,
-  nav button {
-    font-size: 0.9rem;
   }
   select,
   input {
@@ -520,11 +429,6 @@ dialog h3 {
     font-size: 0.7rem;
     padding: 9px;
   }
-  .edition b {
-    font-size: 0.7rem;
-    padding: 4px;
-    margin: 0;
-  }
   #fit {
     padding: 5px;
     font-size: 0.74rem;
@@ -538,7 +442,6 @@ dialog h3 {
   }
 }
 @media (max-width: 365px) {
-  .edition,
   .networks span {
     display: none;
   }

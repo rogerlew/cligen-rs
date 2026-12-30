@@ -1,0 +1,61 @@
+<main class="wrap notebook" id="main" tabindex="-1">
+  <div class="eyebrow">US climate &nbsp; / &nbsp; Open science notebook</div>
+  <h1>About the US climate station collection</h1>
+  <p class="lead">
+    How much rain fell on a burned slope? Did it fall over an afternoon or in a
+    single hour? A gauge can tell us the daily total and leave the second
+    question open. That distinction matters when we estimate runoff and erosion.
+  </p>
+  <p>
+    CLIGEN, the climate generator, uses station statistics to produce possible
+    sequences of daily weather. The Water Erosion Prediction Project (WEPP) uses
+    weather to simulate runoff and soil loss. This explorer shows the historical
+    records behind those statistics, including where we had to estimate missing
+    weather.
+  </p>
+  <h2>Why combine two station networks?</h2>
+  <p>
+    A valley station can be close to a watershed and still have a very different
+    winter. The National Oceanic and Atmospheric Administration’s Global
+    Historical Climatology Network hourly archive (GHCN) gives us broad
+    geographic coverage. Snow Telemetry (SNOTEL) stations operated by the US
+    Department of Agriculture’s Natural Resources Conservation Service add
+    high-elevation records across the West and Alaska.
+  </p>
+  <p>
+    We selected <strong>202 GHCN and 652 SNOTEL stations</strong> with usable
+    precipitation and temperature records. The two networks report different
+    measurements. At many mountain stations a daily precipitation total is
+    available even when hourly amounts are missing.
+  </p>
+  <h2>How we built the collection</h2>
+  <p>
+    We screened the records, kept the source reports and assembled a continuous
+    hourly series within each station’s usable dates. Depending on the variable,
+    we used the station’s own history, nearby instruments, daily station
+    readings and gridded weather estimates. We then calculated daily and monthly
+    statistics.
+  </p>
+  <p>
+    We use <strong>1996–2025</strong> as the common window. Individual records
+    cover 10 to 30 whole years. The explorer describes the recent past. It
+    cannot tell us exactly what happened at an unmeasured hillslope or project a
+    future climate.
+  </p>
+  <h2>Why publish a notebook?</h2>
+  <p>
+    We want readers to see which observations support a number and where
+    uncertainty enters. The <a href="guide.htm">guide</a> walks through a real
+    station month. The <a href="methods.html">methods</a> explain how the
+    estimates were made and
+    <a href="methods.html#validation">what independent tests covered</a>. Open a
+    <a href="index.html">station</a> and choose Provenance to see its sources
+    and model choices.
+  </p>
+  <p>
+    This research release pairs the GHCN v2 and SNOTEL v3 climate archives.
+    Those version numbers identify our assembled collections. The
+    <a href="methods.html#sources">source notes</a> identify the contributing
+    agencies, data products and archive identifiers.
+  </p>
+</main>

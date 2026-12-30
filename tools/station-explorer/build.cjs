@@ -171,7 +171,9 @@ try {
   }
   const marker = fs.existsSync(vrt);
   require("./reference.cjs")(pages, stage);
+  const header = require("./reader.cjs")(pages, stage, marker);
   const html = read(path.join(__dirname, "index.html"))
+    .replace("@HEADER@", () => header)
     .replace("@DATA@", () => payload)
     .replace("@DIGEST@", digest)
     .replace("@RELIEF@", String(marker));
