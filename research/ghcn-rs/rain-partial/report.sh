@@ -15,3 +15,6 @@ SELECT IF(count(*)=67535 AND bool_and(a.actual=b.actual AND a.peak=b.peak AND a.
  WHERE a.midnight AND a.model='F0';
 SQL
 fi
+if [[ "$1" == validation ]];then
+ duckdb -bail -list :memory: < "$src/sensitivity.sql"
+fi
