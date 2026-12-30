@@ -43,16 +43,14 @@ Build [one research explorer](specifications/SPEC-STATION-EXPLORER.md) for
 the two station climate archives. Follow the [execution plan](exec-plans/20261230-station-explorer.md)
 and [package acceptance tests](specifications/SPEC-STATION-EXPLORER.md#work-packages).
 
-1. Start **Q1 and E0** in parallel from the [verified Q0 bundle](work-packages/20261230-station-explorer-q0/package.md). Calculate monthly support by
-   parameter and build the linked map and directory with purple SNOTEL
-   triangles and green GHCN circles.
-2. **E1** delivers the first usable station profiles and monthly evidence
-   matrix. **E2** adds record inspection. **E3** compares stations across
-   networks over common periods.
-3. Alongside the station views, **Q2** maps validation evidence to each
-   reconstruction method. **Q3** evaluates whether grades are justified.
-   Keep the evidence visible even if grades are withheld.
-4. **E4** verifies the static build, downloads, version history and methods
+1. **E1** links the [map and directory](work-packages/20261230-station-explorer-e0/package.md)
+   to [monthly evidence](work-packages/20261230-station-explorer-q1/package.md)
+   in the first station profiles. **E2** adds record inspection. **E3**
+   compares stations across networks over common periods.
+2. In parallel, **Q2** maps validation evidence to each reconstruction method.
+   **Q3** evaluates whether grades are justified. Keep the evidence visible
+   even if grades are withheld.
+3. **E4** verifies the static build, downloads, version history and methods
    against both archives. Keep public hosting separate.
 
 ## 2027 US station database and stochastic forcing

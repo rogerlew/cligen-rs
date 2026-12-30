@@ -1,6 +1,6 @@
 # US Climate Station Explorer
 
-Q0 v1 implemented · site proposed · 30 December 2026 · [Roadmap](../ROADMAP.md#combined-ghcn-and-snotel-explorer) · [Execution plan](../exec-plans/20261230-station-explorer.md)
+Q0, Q1 and E0 implemented · research interface · 30 December 2026 · [Roadmap](../ROADMAP.md#combined-ghcn-and-snotel-explorer) · [Execution plan](../exec-plans/20261230-station-explorer.md)
 
 ## Purpose
 
@@ -91,7 +91,7 @@ Use a versioned link such as `?release=v1&network=SNOTEL&station=2170%3ANV%3ASNT
 
 ## Work packages
 
-The [Q0 read model](#q0-read-model) is implemented. The remaining packages are proposed. Create its dated execution record and pin fixtures before implementation. The [execution plan](../exec-plans/20261230-station-explorer.md) coordinates delivery.
+The [Q0 read model](#q0-read-model), [Q1 evidence](#q1-evidence) and [E0 explorer](../work-packages/20261230-station-explorer-e0/package.md) are implemented. The remaining packages are proposed. Create its dated execution record and pin fixtures before implementation. The [execution plan](../exec-plans/20261230-station-explorer.md) coordinates delivery.
 
 | ID | Depends on | Deliverable and acceptance test |
 |---|---|---|
@@ -105,7 +105,7 @@ The [Q0 read model](#q0-read-model) is implemented. The remaining packages are p
 | E3 | E1, E2 | Deliver cross-network comparisons. Verify matched dates, full-record mode, different offsets, missing overlap and the four-station limit with independent queries. |
 | E4 | E2, E3, Q2 and Q3 disposition | Package versioned static assets, downloads, methods and release notes. Rebuild from pinned sources, verify checksums and run desktop, mobile, keyboard and broken-link tests. A documented decision to withhold grades is a valid disposition. |
 
-Q1 and E0 can now proceed in parallel. The first useful release candidate is E1 with evidence visible. Grading research can proceed independently of the station and record views. Public deployment is a separate decision.
+E1 and Q2 can now proceed in parallel. The first useful release candidate is E1 with evidence visible. Grading research can proceed independently of the station and record views. Public deployment is a separate decision.
 
 ## Q0 read model
 
@@ -120,6 +120,8 @@ The offline `station-explorer` Rust command accepts GHCN and SNOTEL DuckDB paths
 - Check the pinned layouts, keys, month and year coverage, calendar and masks against both sources before publishing. Reject inconsistent inputs. Build into a fresh directory beside the destination and publish by rename after all checks pass. A failed run must leave any prior publication intact.
 
 ## Q1 evidence
+
+[Build and verify Q1](../work-packages/20261230-station-explorer-q1/package.md) · [Field dictionary](../../research/ghcn-rs/station-explorer/evidence/dictionary.json)
 
 Produce long-form `evidence.parquet` keyed by release, network, station, month and parameter for every monthly quantity with a sample field in `fields.json` plus wet-day frequency. Include the published value, unit, actual sample count and contributing years, observed comparison and its own denominator where available. Report undefined quantities as null with a reason. Compare samples descriptively. No grades or validation assignments in Q1.
 

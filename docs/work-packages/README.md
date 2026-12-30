@@ -24,6 +24,8 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-station-explorer-q1](20261230-station-explorer-q1/package.md) | EXECUTED-COMPLETE — Q1 parameter-specific observational and statistical support for 215,208 station-month quantities. |
+| [20261230-station-explorer-e0](20261230-station-explorer-e0/package.md) | EXECUTED-COMPLETE — E0 offline linked map and searchable directory for 652 SNOTEL and 202 GHCN stations. |
 | [20261230-station-explorer-q0](20261230-station-explorer-q0/package.md) | EXECUTED-COMPLETE — Q0 unified 854-station catalog, 10,248 monthly profiles, calendar checks and reproducible archive adapters. |
 | [20261230-station-explorer-design](20261230-station-explorer-design/package.md) | EXECUTED-COMPLETE — Combined GHCN and SNOTEL explorer design, archive inventory and proposed Q0–Q3 and E0–E4 packages. |
 | [20261230-snotel-porter](20261230-snotel-porter/package.md) | EXECUTED-COMPLETE — SNOTEL climate v3 reconciles all 997 Porter Canyon precipitation conflicts and retains both sources. |
