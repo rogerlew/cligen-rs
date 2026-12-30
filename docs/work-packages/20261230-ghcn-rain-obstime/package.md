@@ -17,3 +17,7 @@ Leave the 64 stations already passing D5 intact. At remaining sites test O5 usin
 Subtract visible rain and distribute the remainder with the existing C5/F4 estimates, then ERA5, gauges or uniform weights if needed. Preserve D5 when controls conflict with visible rain or are unavailable. Preserve all measurements. No correction crosses the five-year record boundary.
 
 Compare mean station-level partial-block depth MAE against D5 and S5 at sites receiving O5 on any complete partial block. Resample stations within network 2,000 times. Report pooled hourly errors including incomplete blocks, bias, daily peaks, natural support and conflicts. Check whether reductions in depth error come at the cost of systematic excess rain, especially on short outages. No production or grade changes.
+
+### Targeted panel amendment before inspecting errors
+
+None of the original 48 sites received new controls. Preserve that check and add a separate operational comparison to WEPPCLIFF-Python 2.1.1 MICE for the affected population. Before examining the error tables, take the first 48 sites by SHA-256 of `obstime-panel-v1/` plus station ID among stations with a valid elevation and at least one accepted new window, including natural gaps. Use all original hidden measurements there. Freeze O5, identical masks and [combined predictor privileges and scoring](../20261230-ghcn-rain-combined/package.md) for the isolated request. Do not select sites using answer values, score or improvement.
