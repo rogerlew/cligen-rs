@@ -460,3 +460,7 @@ In `solar.duckdb`, `station_hours` includes `watts`, `observed_wm2`, `energy_mj_
 ## Independent solar validation
 
 `bash research/ghcn-rs/snotel/l-validation.sh` replays the [L3 and L5 validation](../work-packages/20261229-snotel-solar-validation/protocol.md) without scoring. Pair by station and source hour, compare the nominal interval end with the alternative interval start, and separate SRADV from SWINV. Use the union of both daylight windows and keep the same physical targets. No change to the development archive.
+
+## SNOTEL solar v2
+
+Run `bash research/ghcn-rs/snotel/solar-v2.sh` for the [interval-start archive](../work-packages/20261229-snotel-solar-v2/package.md). This is the current 534-site S8 solar database. The previous `solar.sh` workflow remains available for v1 reproduction. For radiation only, assign AWDB `period − 87648` to `t` before intersecting with the station window. Use the ERA5 flux ending at `t + west + 1` UTC, where `west` is 8 or 9 hours. Keep the existing `station_hours` and `station_days` interfaces, methods 3, 5 and 6, observed grades and review definitions. Calculate energy over complete local dates from midnight through the hour beginning at 23. Archive metadata identifies the interpretation and epoch conversion.
