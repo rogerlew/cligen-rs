@@ -1,6 +1,6 @@
 # US Climate Station Explorer
 
-Proposed research interface · 30 December 2026 · [Roadmap](../ROADMAP.md#combined-ghcn-and-snotel-explorer) · [Execution plan](../exec-plans/20261230-station-explorer.md)
+Q0 v1 implemented · site proposed · 30 December 2026 · [Roadmap](../ROADMAP.md#combined-ghcn-and-snotel-explorer) · [Execution plan](../exec-plans/20261230-station-explorer.md)
 
 ## Purpose
 
@@ -60,7 +60,7 @@ Neither input contains a quality grade per monthly parameter. Keep the published
 | Statistical support | Give the statistic's own denominator, contributing years, complete months where relevant, longest internal gap and missing baseline reason. Show event and antecedent counts for conditional statistics. |
 | Reconstruction evidence | Identify methods, review reasons and applicable validation results with network, variable, gap type, evaluation period, metric, units, sample and limitations. Explain missing or inapplicable evidence. |
 
-Read `support` and `annual` for coverage. Decode `fill_mask`, `outside_mask` and `review_mask` against each archive's `flags`. The first two masks are disjoint for a variable. Review may overlap. GHCN review indicates replacement after screening. SNOTEL review can include a retained reading. The `support.reviewed` count spans variables. Derive variable-specific review counts from hourly bits. A raw reading may be preserved even when the assembled value was adjusted.
+Read `support` and `annual` for coverage. Decode `fill_mask`, `outside_mask` and `review_mask` against each archive's `flags`. The first two masks are disjoint for a variable. Subtracting both counts from the span gives unmarked forcing hours. Count raw availability separately using the observation and grade fields. Review may overlap. GHCN review indicates replacement after screening. SNOTEL review can include a retained reading. The `support.reviewed` count spans variables. Derive variable-specific review counts from hourly bits. A raw reading may be preserved even when the assembled value was adjusted.
 
 ### Denominators by parameter
 
@@ -91,7 +91,7 @@ Use a versioned link such as `?release=v1&network=SNOTEL&station=2170%3ANV%3ASNT
 
 ## Work packages
 
-Each row defines a proposed package. Create its dated execution record and pin fixtures before implementation. The [execution plan](../exec-plans/20261230-station-explorer.md) coordinates delivery.
+The [Q0 read model](#q0-read-model) is implemented. The remaining packages are proposed. Create its dated execution record and pin fixtures before implementation. The [execution plan](../exec-plans/20261230-station-explorer.md) coordinates delivery.
 
 | ID | Depends on | Deliverable and acceptance test |
 |---|---|---|
@@ -105,14 +105,16 @@ Each row defines a proposed package. Create its dated execution record and pin f
 | E3 | E1, E2 | Deliver cross-network comparisons. Verify matched dates, full-record mode, different offsets, missing overlap and the four-station limit with independent queries. |
 | E4 | E2, E3, Q2 and Q3 disposition | Package versioned static assets, downloads, methods and release notes. Rebuild from pinned sources, verify checksums and run desktop, mobile, keyboard and broken-link tests. A documented decision to withhold grades is a valid disposition. |
 
-Start with Q0, then run Q1 and E0 in parallel. The first useful release candidate is E1 with evidence visible. Grading research can proceed independently of the station and record views. Public deployment is a separate decision.
+Q1 and E0 can now proceed in parallel. The first useful release candidate is E1 with evidence visible. Grading research can proceed independently of the station and record views. Public deployment is a separate decision.
 
 ## Q0 read model
+
+[Builder](../../research/ghcn-rs/station-explorer/src/main.rs) · [SQL views](../../research/ghcn-rs/station-explorer/views.sql) · [Build and verification](../work-packages/20261230-station-explorer-q0/package.md#replay)
 
 The offline `station-explorer` Rust command accepts GHCN and SNOTEL DuckDB paths and a new destination directory, in that order. It uses the DuckDB 2.0.1 CLI on read-only inputs. See [Q0 fixtures](../work-packages/20261230-station-explorer-q0/package.md). This stage produces internal inputs to the static builder.
 
 - `catalog.json` is an array ordered by network and unmodified station ID. Include state, name, coordinates in decimal degrees, elevation in meters, climate class, offset hours east of UTC, first and last local interval starts, span hours, whole years, method choices and peak factor provenance. UI layers and quality summaries follow in separate packages.
-- `monthly.parquet` contains the full native climatology, keyed by network, station and month. For GHCN only, add `mx1_mm_h` as the arithmetic mean of the non-null complete monthly maxima in `support` over years, in ascending year order. An hourly depth in mm over one fixed hour is numerically the rate in mm/h. Verify peak factors against native `mx30_mm_h`. Retain the SNOTEL values exactly.
+- `monthly.parquet` contains the full native climatology, keyed by network, station and month. For GHCN only, add `mx1_mm_h` as the arithmetic mean of the non-null complete monthly maxima in `support` over years, in ascending year order. An hourly depth in mm over one fixed hour is numerically the rate in mm/h. Verify peak factors against native `mx30_mm_h`. Retain the SNOTEL values exactly. Export wet-day and antecedent counts as signed 64-bit integers so Parquet retains their integer type.
 - `support.parquet`, `annual.parquet` and `observed_monthly.parquet` retain native columns plus network. Use the SQL adapters with attached aliases `g` and `s` to read daily and hourly data on demand. Keep agency codes, controls and reconciliation data in the corresponding source. Unavailable network-specific columns remain null.
 - `fields.json` defines monthly quantities and denominators, hourly mask bits, review semantics and calendar convention. `manifest.json` binds schema and source fingerprints, inventory, builder revision and asset digests. Q0 does not introduce a grade policy.
 - Check the pinned layouts, keys, month and year coverage, calendar and masks against both sources before publishing. Reject inconsistent inputs. Build into a fresh directory beside the destination and publish by rename after all checks pass. A failed run must leave any prior publication intact.

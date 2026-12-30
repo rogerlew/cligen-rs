@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-station-explorer-q0](20261230-station-explorer-q0/package.md) | EXECUTED-COMPLETE — Q0 unified 854-station catalog, 10,248 monthly profiles, calendar checks and reproducible archive adapters. |
 | [20261230-station-explorer-design](20261230-station-explorer-design/package.md) | EXECUTED-COMPLETE — Combined GHCN and SNOTEL explorer design, archive inventory and proposed Q0–Q3 and E0–E4 packages. |
 | [20261230-snotel-porter](20261230-snotel-porter/package.md) | EXECUTED-COMPLETE — SNOTEL climate v3 reconciles all 997 Porter Canyon precipitation conflicts and retains both sources. |
 | [20261230-snotel-i7](20261230-snotel-i7/package.md) | EXECUTED-COMPLETE — SNOTEL climate v2 with I7 peak factors for 139 Dsb stations and published Fullhart factors at the other 513. |

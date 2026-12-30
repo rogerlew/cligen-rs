@@ -7,7 +7,7 @@ A user can find GHCN and SNOTEL records on one map, inspect the observations beh
 ## Progress
 
 - [x] 2026-12-30 01:46 UTC — Inspected the US 2027 explorer and both research archives. Recorded the [inventory](../work-packages/20261230-station-explorer-design/artifacts/inventory.txt) and design.
-- [ ] Q0 — Verify input identities and construct a unified read model.
+- [x] 2026-12-30 01:55 UTC — [Q0](../work-packages/20261230-station-explorer-q0/package.md) produced the catalog, field dictionary and verified archive adapters.
 - [ ] Q1 — Publish descriptive support for monthly parameters.
 - [ ] E0 — Implement the map and linked directory.
 - [ ] E1 — Connect station profiles, climate plots and evidence cells.
@@ -27,7 +27,7 @@ Use the US 2027 navigation and cell interaction patterns in a separate static bu
 
 ## Outcomes & Retrospective
 
-The design milestone records existing coverage and defines proposed behavior. No site, grading policy or new station estimates have shipped. At E4 compare the delivered views with the three tasks in the purpose, record any missing evidence and link each package's final disposition.
+The design milestone records existing coverage and defines proposed behavior. Q0 verified a byte-identical replay of the combined bundle. Q1 and E0 are ready. No site, grading policy or new station estimates have shipped. At E4 compare the delivered views with the three tasks in the purpose, record any missing evidence and link each package's final disposition.
 
 ## Context and Orientation
 
@@ -56,7 +56,7 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-An empty diff confirms the snapshot counts and example identities. This check alone does not satisfy Q0. Create the dated Q0 package from `docs/work-packages/templates/package.md`. Before numerical work, pin the local-date transforms, expected observed and masked counts, first and last hours, leap dates, incomplete periods and eligibility rules. Record the executable build and test commands as each implementation lands.
+An empty diff confirms the snapshot counts and example identities. Run `bash research/ghcn-rs/station-explorer/verify.sh` to build or verify the ignored Q0 bundle. Create the dated Q1 and E0 packages from `docs/work-packages/templates/package.md`. Before numerical work, pin the local-date transforms, expected observed and masked counts, first and last hours, leap dates, incomplete periods and eligibility rules. Record the executable build and test commands as each implementation lands.
 
 ## Validation and Acceptance
 
@@ -74,6 +74,4 @@ Keep small receipts, fixture identifiers, review findings and release manifests 
 
 [Station explorer contract](../specifications/SPEC-STATION-EXPLORER.md) · [GHCN climate schema](../specifications/SPEC-STATION-CLIMATE.md) · [SNOTEL climate schema](../specifications/SPEC-SNOTEL.md#porter-canyon-reconciliation). The build uses Rust and DuckDB. The site runs from static HTTP assets.
 
-2026-12-30 01:49 UTC — Q0 in progress. Bound the [preflight fixtures](../work-packages/20261230-station-explorer-q0/package.md) to daily summaries from both archives.
-
-Revision 2026-12-30 — Established the design, archive fixtures and parallel work sequence. Implementation starts at Q0.
+Revision 2026-12-30 — Established the design and parallel work sequence. Added the verified Q0 read model, preflight and replay command.
