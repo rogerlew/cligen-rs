@@ -1,6 +1,6 @@
 # Station-disjoint confirmation of precipitation fallback
 
-IN PROGRESS · 2026-12-30 · feat/ghcn from 598e7645
+EXECUTED-COMPLETE · 2026-12-30 · feat/ghcn from 598e7645
 
 ## Frozen design
 
@@ -17,3 +17,17 @@ The roster excluded 1,092 distinct prior target and donor IDs. Of 2,191 initial 
 Rotate whole-month loss, 1-hour, 6-hour, 12-hour and unmasked months on a five-month cycle with a station-specific hash offset. In partial months mask one contiguous within-day block every third day. Rotate its start across eligible positions. For each length require all selected hours observed for a complete-block diagnostic and an entirely observed original day for a completed-day score. Resample stations with replacement 2,000 times, keeping each station's months together. Use paired station-mean errors for uncertainty and retain the original pooled monthly comparison for continuity.
 
 Before fitting, the hourly screen matched the gap-based mask exactly. Of 27,999,369 accepted reports, retain 20,915,577 visible and reserve 7,083,792. No spikes were removed. The two cohorts respectively hide 4,240,360 and 1,360,891 known hours in the whole-month arm and the remaining 1,482,541 in partial days. No target ID occurs among donors. Use the frozen Rust kernels without adjusting any fit rule.
+
+## Reproduction and disposition
+
+Run `bash research/ghcn-rs/rain-confirm/replay.sh` at the repository root. Requires the [original acquisition](../20261226-ghcn/package.md), prior [grading fixture](../20261230-ghcn-rain-grading/package.md), national station inputs and their pinned timezone and Open-Meteo reader dependencies. The scripts use the national Rust source binding, Polars, DuckDB, the existing PCG stream for bootstrap indices, Node for local standard offsets and Copernicus ERA5 access via Open-Meteo. The model receives the masked target, screened nearby gauges and ERA5 precipitation. The run stores grids in Parquet with JSON sidecars and keeps all large files under ignored `raw/`. No historical answer tables or climate archive entered the fit. The cached replay took 18.53 seconds and reproduced the roster, observation counts, donor edges, fit parameters and four tracked reports exactly.
+
+Use the [results](results.md) to compare the baselines, spatial contribution and partial-day limitations. The experiment applies the previous equations to separate sites with local calibration data. All four estimators fit every station. Only 640 had a fully observed month selected for whole-month testing. The mask code 30 means one calendar month. For that code, a complete 24-hour block in the [outage report](artifacts/outages.csv) means one complete day in the hidden month. The [monthly report](artifacts/months.csv) requires all days of that month. For shorter outages a complete block requires all 1, 6 or 12 answers. Hourly MAE uses all available hidden answers. The completed-day measures require all 24 reports, including the retained hours.
+
+The station bootstrap uses the lower empirical quantiles at 2.5% and 97.5% (ranks 50 and 1,950 of 2,000 sorted draws) and a common index stream per network. These are paired differences in station-mean absolute errors. The counts of lower errors exclude ties. This comparison assigns no new production grade.
+
+Rust formatting, Clippy, root tests, research Clippy and the fixture, frozen fallback and bootstrap tests passed. Production selection, the station archive and the explorer remain unchanged.
+
+## Independent review
+
+station_confirm_review approved 598e7645..3919d62a with no open findings. The reviewer independently checked roster exclusions, the 10,055.53 m minimum separation, unchanged F4/F6 equations, all 29,737,056 hourly mask assignments and preservation of visible reports. All monthly, peak and outage tables matched at published precision. The 2,560 station/model summaries agreed within 1.14 × 10⁻¹³ and all 30 paired bootstrap comparisons reproduced.
