@@ -1,6 +1,6 @@
 # Partial-day precipitation conditioned on visible reports
 
-IN PROGRESS · feat/ghcn at 9a440078 · 2026-12-30
+EXECUTED-COMPLETE · feat/ghcn at 9a440078 · 2026-12-30
 
 ## Question and test boundary
 
@@ -26,4 +26,23 @@ Freeze **C2**. Its normalized score is 0.815226 across the six within-day networ
 
 ## Supplemental midnight check, after the primary run
 
-All 72,652 intended midnight gaps fell back to F0 for C0–C2 in the original validation. The schedule consumed every intact pair of days. Keep those results. Repeat the same 6 and 12 hour midnight targets alone, leaving the within-day test dates in their previously visible state. Do not change the candidates, touch earlier masks, score those restored dates or pool these results into the primary test. Compare the paired midnight targets against the original identities and observed totals. This diagnostic is exploratory. Also break down missing volume by observed intensity to distinguish lost heavy rain from excess light rain.
+All 72,652 intended midnight gaps fell back to F0 for C0–C2 in the original validation. The primary schedule left at most 22 consecutive complete-day pairs per station. Matching requires 24. Keep those results. Repeat the same 6 and 12 hour midnight targets alone, leaving the within-day test dates in their previously visible state. Do not change the candidates, touch earlier masks, score those restored dates or pool these results into the primary test. Compare the paired midnight targets against the original identities and observed totals. This diagnostic is exploratory. Also break down missing volume by observed intensity to distinguish lost heavy rain from excess light rain.
+
+## Implementation and reproduction
+
+Run `bash research/ghcn-rs/rain-partial/replay.sh` at the repository root after reproducing the [station confirmation inputs](../20261230-ghcn-rain-confirm/package.md). The Rust examples use the pinned research manifest, Rayon, Polars Parquet and the existing station calibration and donor code. DuckDB aggregates the reports. The new inputs, keys, fits and scoring files stay under ignored `raw/`. Only the development fixture reads old development-site answer files. The fitting process reads masked observations, schedules, sites, grids, edges and donor observations. Scoring verifies aligned hours, unchanged visible reports, preserved unknowns outside the mask and finite nonnegative fills at every requested slot.
+
+[Model source](../../../research/ghcn-rs/rain-partial/model.rs) and [scoring source](../../../research/ghcn-rs/rain-partial/score.rs) implement the following choices.
+
+- Combine ERA5 and the inverse-square gauge estimate equally where gauges are available. F4 applies the previous station-level wet-day cutoff, depth adjustment and concentration calibration fitted on complete visible days.
+- C0 matches block totals and maxima of ERA5 and the uncalibrated blend, plus the blend in the two bordering hours. C1 adds the adjacent station reports with double weight in the squared distance. C2 adds separate before and after station totals within the affected dates, excluding the bordering reports. Scale each such total by its visible fraction's reciprocal if at least 75% is present, otherwise omit it. Transform each feature as `ln(1 + 2x)` with numerical inputs in mm.
+- Weight each of the 24 matches by `1 / (0.35 + squared distance)`. Scale mean observed depth by the ratio of target to weighted example blend depth, adding 1 mm to both and bounding the ratio to 0.5–2. Where the blend is wet, split this depth equally between the average observed profile and the blend's time distribution. Otherwise retain the scaled example mean. Set hourly predictions below 0.05 mm to zero.
+- C3 adds the station minus ERA5 residual at each bordering hour to the ERA5 series, halving its contribution per hour into the gap. Omit absent residuals and clip at zero. C4 averages C2 and ERA5 hour by hour.
+
+The [results](results.md) retain all candidates and the original validation scores. The supplemental midnight run and the leave-one-block-out sensitivity are diagnostic only. No production change. C2 improved typical error but lost too much depth to recommend.
+
+## Verification and independent review
+
+Protocol `8d5c6f8d`, development decision `e1dfd5c3`, validation `6bde56f3` and sensitivity `5b086bff`. The final cached end-to-end replay took 22.09 s locally. SHA-256 checks matched all 20 tracked CSV summaries, six site fit and error tables, and the fixture counts. The first validation fit, scoring and report took 2.77, 2.79 and 0.21 s including build steps. Root formatting, Clippy with warnings denied and tests passed (256 passed, 10 ignored). The four research examples passed release tests, rustfmt and release Clippy with warnings denied. No production functions changed.
+
+Independent reviewer `partial_review` checked `9a440078..5b086bff`. No blocking findings. The reviewer verified donor and station separation, all validation slots, matched midnight events, normalized scores, 72 paired interval rows and 14 sensitivity rows. The Indian Springs caveat is addressed in the sensitivity analysis. The reviewer corrected the explanation of midnight support. A separate count of consecutive fully observed local dates confirmed 0–22 pairs per station. Both documents now distinguish insufficient examples from none.
