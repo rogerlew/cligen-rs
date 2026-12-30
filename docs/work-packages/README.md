@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-ghcn-rain-rebuild](20261230-ghcn-rain-rebuild/package.md) | EXECUTED-COMPLETE — Recovered 3,756,933 hourly reports, applied nested rain constraints and rebuilt all 1,077 station records. |
 | [20261230-ghcn-storm-audit](20261230-ghcn-storm-audit/package.md) | EXECUTED-COMPLETE — Compared 13 peak estimates with NOAA reports. Eight have strong counterevidence and five remain unresolved. |
 | [20261230-ghcn-climate](20261230-ghcn-climate/package.md) | EXECUTED-COMPLETE — Assembled unmasked rainfall and the full DuckDB climate archive for 1,077 GHCN stations with 12,924 monthly profiles. |
 | [20261230-ghcn-multivariate](20261230-ghcn-multivariate/package.md) | EXECUTED-COMPLETE — Reconstructed temperature, RH, dew point, wind and solar for 1,077 GHCN stations over 213,529,709 hours. |
