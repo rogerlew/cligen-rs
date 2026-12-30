@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>US climate stations · CLIGEN</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+    <script defer src="map.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body data-sha="@DIGEST@" data-relief="@RELIEF@">
+    <a class="skip" href="#list">Skip to station list</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="index.html">
+          <svg aria-hidden="true" viewBox="0 0 44 40" width="42" height="40">
+            <circle cx="29" cy="12" r="9" fill="#ffcd75" />
+            <path fill="#103839" d="M1 28L14 10L27 28L34 18L43 30V40H1Z" />
+            <path
+              d="M2 26L14 10L26 26L33 17L42 27M2 31Q11 27 21 31T42 31M2 36Q11 32 21 36T42 36"
+              fill="none"
+              stroke="#8fe5cf"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+            /></svg
+          >CLIGEN</a
+        >
+        <nav>
+          <a aria-current="page" href="index.html">Stations</a
+          ><button id="guide">Guide</button>
+        </nav>
+        <span class="edition">US climate <b>Research</b></span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1>US climate stations</h1>
+          <p>
+            Explore <strong>854 stations</strong> across 44 states. Choose a
+            point or search the directory.
+          </p>
+        </div>
+        <div class="window">Record window <strong>1996–2025</strong></div>
+      </div>
+      <div id="pending" role="status">Checking the station catalog…</div>
+      <div id="explorer" hidden>
+        <form id="filters" role="search">
+          <label class="search"
+            >Find a station<input
+              id="query"
+              type="search"
+              autocomplete="off"
+              placeholder="Name, ID, state or lat, lon"
+          /></label>
+          <label
+            >State<select id="state">
+              <option value="">All states</option>
+            </select></label
+          >
+          <label
+            >Elevation<select id="elev">
+              <option value="">All elevations</option>
+              <option value="low">Below 500 m</option>
+              <option value="mid">500–1,499 m</option>
+              <option value="high">1,500–2,499 m</option>
+              <option value="alpine">2,500 m and up</option>
+            </select></label
+          >
+          <label
+            >Whole years<select id="years">
+              <option value="">Any length</option>
+              <option value="15">15 or more</option>
+              <option value="20">20 or more</option>
+              <option value="25">25 or more</option>
+              <option value="30">All 30</option>
+            </select></label
+          >
+          <label
+            >Unfilled hours
+            <select id="coverage">
+              <option value="">Any variable</option>
+              <option value="t">Temperature</option>
+              <option value="rh">Relative humidity</option>
+              <option value="dew">Dew point</option>
+              <option value="rain">Hourly precipitation</option>
+              <option value="wind">Wind vector</option>
+              <option value="solar">Solar radiation</option>
+            </select></label
+          >
+          <button type="reset" id="reset">Reset</button>
+        </form>
+        <p id="help" hidden></p>
+        <div class="panels">
+          <section class="card map" aria-label="Station map">
+            <div class="toolbar">
+              <div class="networks" role="group" aria-label="Filter networks">
+                <label
+                  ><input type="checkbox" id="SNOTEL" checked /><i
+                    class="SNOTEL"
+                  ></i
+                  >SNOTEL <span id="snCount">652</span></label
+                >
+                <label
+                  ><input type="checkbox" id="GHCN" checked /><i
+                    class="GHCN"
+                  ></i
+                  >GHCN <span id="ghCount">202</span></label
+                >
+              </div>
+              <button id="fit">Fit results</button>
+            </div>
+            <div id="canvas">
+              <svg
+                id="map"
+                viewBox="0 0 1000 628"
+                role="img"
+                aria-label="Station locations. Use the directory to select a station with the keyboard."
+                tabindex="0"
+              ></svg>
+              <div class="zoom">
+                <button aria-label="Zoom in" id="plus">+</button
+                ><button aria-label="Zoom out" id="minus">−</button
+                ><button
+                  id="home"
+                  aria-label="Show entire US"
+                  title="Show entire US"
+                >
+                  <svg
+                    viewBox="0 0 20 20"
+                    width="17"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 8V2H8 M12 2H18V8 M18 12V18H12 M8 18H2V12" />
+                  </svg>
+                </button>
+              </div>
+              <div id="tip" hidden></div>
+              <div
+                id="picker"
+                role="region"
+                aria-label="Nearby points"
+                hidden
+              ></div>
+            </div>
+            <div class="mapfoot">
+              <span id="hint">Drag to pan · Click nearby markers to choose</span
+              ><a href="US-Atlas-LICENSE.txt">US Atlas</a>
+            </div>
+          </section>
+          <section class="card results" aria-labelledby="heading">
+            <div class="toolbar">
+              <h2 id="heading">Station list</h2>
+              <span id="count" role="status"></span>
+            </div>
+            <div id="selection" hidden></div>
+            <div id="list" tabindex="0" aria-label="Matching stations"></div>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span>CLIGEN &nbsp; / &nbsp; Retrospective research</span
+        ><span>GHCN v2 &nbsp; · &nbsp; SNOTEL v3</span>
+      </footer>
+    </main>
+    <dialog id="details">
+      <form method="dialog"><button>Close</button></form>
+      <h2>Station guide</h2>
+      <h3>Find a station</h3>
+      <p>
+        Enter a name, station ID, state or decimal coordinates such as 40.036,
+        -105.545. Coordinates order stations by approximate great-circle
+        distance. Borders and relief give context. Select a listed site to see
+        its precise coordinates.
+      </p>
+      <p>
+        Use the network checkboxes to show or hide stations. Select an
+        overlapping point to choose among nearby stations. Drag to pan. With the
+        map focused, use arrow keys to pan, + and − to zoom, and Home to reset.
+        Use the station list with Tab, arrow keys and Enter.
+      </p>
+      <h3>Record support</h3>
+      <p>
+        Whole years count complete calendar years within a station’s
+        reconstructed record. Unfilled hours selects stations with at least one
+        hour for the variable outside both the internal fill and supplemental
+        estimate masks. Agency estimates may remain. A measured daily total can
+        have entirely reconstructed hourly precipitation.
+      </p>
+      <p>
+        Local dates use the station’s fixed offset from UTC. The period varies
+        by station. Coverage alone does not establish measurement accuracy.
+      </p>
+      <h3>Sources</h3>
+      <p>
+        NOAA GHCN hourly and NRCS SNOTEL.
+        <a href="US-Atlas-LICENSE.txt">US Atlas boundaries by Mike Bostock</a>.
+        <span id="reliefCredit"></span>Alaska and Hawaii use separate map
+        scales.
+      </p>
+    </dialog>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+  </body>
+</html>
