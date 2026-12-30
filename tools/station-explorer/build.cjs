@@ -18,7 +18,12 @@ const pinned = JSON.parse(
 assert.equal(manifest.format, "station-explorer-q0-v1");
 assert.equal(manifest.release, pinned.release);
 assert.equal(manifest.calendar, "fixed-offset-start-v1");
-for (const key of ["catalog.json", "support.parquet", "fields.json"]) {
+for (const key of [
+  "catalog.json",
+  "support.parquet",
+  "fields.json",
+  "annual.parquet",
+]) {
   const data = fs.readFileSync(path.join(bundle, key));
   assert.deepEqual(manifest.assets[key], pinned.assets[key]);
   assert.equal(hash(data), manifest.assets[key].sha256, key + " has changed");
@@ -165,6 +170,7 @@ try {
     ]);
   }
   const marker = fs.existsSync(vrt);
+  require("./reference.cjs")(pages, stage);
   const html = read(path.join(__dirname, "index.html"))
     .replace("@DATA@", () => payload)
     .replace("@DIGEST@", digest)

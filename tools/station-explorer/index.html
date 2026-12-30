@@ -8,6 +8,8 @@
     <link rel="icon" href="data:," />
     <script defer src="map.js"></script>
     <link rel="stylesheet" href="profile.css" />
+    <link rel="stylesheet" href="us2027.css" />
+    <script defer src="us2027.js"></script>
     <script defer src="profile.js"></script>
     <script defer src="app.js"></script>
   </head>
@@ -50,15 +52,18 @@
       <div id="explorer" hidden>
         <form id="filters" role="search">
           <label class="search"
-            >Find a station<input
-              id="query"
-              type="search"
-              autocomplete="off"
-              placeholder="Name, ID, state or lat, lon"
-          /></label>
+            >Search stations
+            <div>
+              <input
+                id="query"
+                type="search"
+                autocomplete="off"
+                placeholder="Name, ID, state or lat, lon"
+              /></div
+          ></label>
           <label
-            >State<select id="state">
-              <option value="">All states</option>
+            >State or territory<select id="state">
+              <option value="">All locations</option>
             </select></label
           >
           <label
@@ -91,7 +96,7 @@
               <option value="solar">Solar radiation</option>
             </select></label
           >
-          <button type="reset" id="reset">Reset</button>
+          <button class="plain" type="reset" id="reset">Reset filters</button>
         </form>
         <p id="help" hidden></p>
         <div class="panels">
@@ -154,13 +159,22 @@
               ><a href="US-Atlas-LICENSE.txt">US Atlas</a>
             </div>
           </section>
-          <section class="card results" aria-labelledby="heading">
-            <div class="toolbar">
+          <section class="panel directory" aria-labelledby="heading">
+            <div class="panelhead">
               <h2 id="heading">Station list</h2>
-              <span id="count" role="status"></span>
+              <span class="count" id="count" role="status"></span>
             </div>
-            <div id="selection" hidden></div>
-            <div id="list" tabindex="0" aria-label="Matching stations"></div>
+            <div
+              id="list"
+              class="rows"
+              tabindex="0"
+              aria-label="Matching stations"
+            ></div>
+            <div class="pager">
+              <button id="prev" aria-label="Previous stations">←</button
+              ><span id="page" aria-live="polite"></span
+              ><button id="next" aria-label="Next stations">→</button>
+            </div>
           </section>
         </div>
       </div>
@@ -184,7 +198,8 @@
         Use the network checkboxes to show or hide stations. Select an
         overlapping point to choose among nearby stations. Drag to pan. With the
         map focused, use arrow keys to pan, + and − to zoom, and Home to reset.
-        Use the station list with Tab, arrow keys and Enter.
+        Use the station list with Tab, arrow keys and Enter. Press Enter in the
+        search box to open a single result.
       </p>
       <h3>Record support</h3>
       <p>
@@ -200,11 +215,11 @@
       </p>
       <h3>Monthly evidence</h3>
       <p>
-        Open a station and choose View climate. Select a chart month for its
-        supporting evidence. In the table, use arrow keys to move between months
-        and measures. Color shows the share of contributing hours without an
-        internal or supplemental estimate. Raw readings can be replaced during
-        screening. Each sample has its own date coverage.
+        Select a station to open its summary. Choose a month and parameter below
+        the summary to inspect its evidence. In the table, use arrow keys to
+        move between months and measures. Color shows the share of contributing
+        hours without an internal or supplemental estimate. Raw readings can be
+        replaced during screening. Each sample has its own date coverage.
       </p>
       <h3>Sources</h3>
       <p>

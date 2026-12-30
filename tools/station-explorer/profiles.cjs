@@ -68,6 +68,28 @@ module.exports = function profiles({
     }
   }
   const file = (d, f) => "'" + path.join(d, f).replaceAll("'", "''") + "'";
+  // Hash the large archives incrementally, before reading any daily values.
+  const sources = [
+    ["GHCN", "20261229-station-national/raw/database/climate.duckdb", "g"],
+    ["SNOTEL", "20261230-snotel-porter/raw/snotel-climate-v3.duckdb", "s"],
+  ];
+  const attach = sources.map(([network, name, alias]) => {
+    const fd = fs.openSync(path.join(pk, name), "r");
+    const digest = createHash("sha256"),
+      buffer = Buffer.allocUnsafe(1 << 22);
+    try {
+      for (let n; (n = fs.readSync(fd, buffer)) > 0; )
+        digest.update(buffer.subarray(0, n));
+    } finally {
+      fs.closeSync(fd);
+    }
+    assert.equal(
+      digest.digest("hex"),
+      manifest.sources.find((s) => s.network === network).file_sha256,
+      network,
+    );
+    return "ATTACH " + file(pk, name) + " AS " + alias + " (READ_ONLY);";
+  });
   const link = "q.status,q.receipt_ids,q.limitations";
   const join = `LEFT JOIN ${file(q2, "links.parquet")} q USING(network,station,month,parameter)`;
   execFileSync(
@@ -79,12 +101,16 @@ module.exports = function profiles({
       "/dev/null",
       ":memory:",
       `
+    ${attach.join("\n")}
+    CREATE TEMP VIEW annual AS FROM ${file(bundle, "annual.parquet")};
+    ${read(path.join(__dirname, "seasonal.sql"))}
     COPY (SELECT e.*,${link} FROM ${file(q1, "evidence.parquet")} e ${join} ORDER BY 1,2,3,4,5) TO 'cells.ndjson' (FORMAT JSON);
     COPY (FROM ${file(q1, "wind_sectors.parquet")} ORDER BY network,station,month,sector_id) TO 'wind.ndjson' (FORMAT JSON);
     `,
     ],
     { cwd: stage },
   );
+  const seasonal = lines(path.join(stage, "seasonal.ndjson"));
   const pack = {};
   const cells = lines(path.join(stage, "cells.ndjson")),
     wind = lines(path.join(stage, "wind.ndjson"));
@@ -128,7 +154,20 @@ module.exports = function profiles({
       assert.equal(keys.size, n);
       return all;
     }
+    const summary = Array.from({ length: 13 }, (_, month) => {
+      const v = JSON.parse(seasonal.next().value);
+      assert.equal(v.network + "/" + v.station, id);
+      assert.equal(v.month, month);
+      assert.equal(v.years, s.whole_years_in_span);
+      assert.equal(v.last_year - v.first_year + 1, v.years);
+      const values = [v.mm, v.wet, v.high, v.low];
+      assert(values.every(Number.isFinite));
+      return { values, first: v.first_year, last: v.last_year };
+    });
     const data = {
+      years: [summary[0].first, summary[0].last],
+      annual: summary[0].values,
+      normals: summary.slice(1).map((r) => r.values),
       id,
       release,
       cells: collect(cells, 252, "cells"),
@@ -143,8 +182,8 @@ module.exports = function profiles({
     );
   }
   assert.equal(groups.size, 21);
-  for (const it of [cells, wind]) assert(it.next().done);
-  for (const f of ["cells.ndjson", "wind.ndjson"])
+  for (const it of [cells, wind, seasonal]) assert(it.next().done);
+  for (const f of ["cells.ndjson", "wind.ndjson", "seasonal.ndjson"])
     fs.unlinkSync(path.join(stage, f));
   pack.sources = manifest.sources.map(
     ({ network, schema_id, file_sha256 }) => ({

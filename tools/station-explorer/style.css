@@ -45,8 +45,7 @@ nav,
 .mapfoot,
 footer,
 .row,
-.focusHead,
-.facts {
+.focusHead {
   display: flex;
   align-items: center;
 }
@@ -201,7 +200,7 @@ input {
 }
 .panels {
   display: grid;
-  grid-template-columns: minmax(0, 2.25fr) minmax(335px, 1fr);
+  grid-template-columns: minmax(0, 1.95fr) minmax(333px, 1fr);
   gap: 18px;
   margin-top: 21px;
 }
@@ -243,7 +242,6 @@ h2 {
   cursor: pointer;
 }
 .networks span,
-#count,
 .mapfoot,
 small,
 footer {
@@ -346,56 +344,15 @@ i {
 .mapfoot a {
   white-space: nowrap;
 }
-.results {
-  display: flex;
-  flex-direction: column;
-  height: 0;
-  min-height: 100%;
-}
-#list {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-  min-height: 100px;
-}
-#list:focus-visible,
-.row:focus-visible {
+#list:focus-visible {
   outline-offset: -3px;
 }
-.row {
-  gap: 12px;
-  text-align: left;
-  padding: 13px 18px;
-  border: 0;
-  border-bottom: 1px solid #e7eeee;
-  border-radius: 0;
-  width: 100%;
-  color: var(--ink);
-  line-height: 1.35;
-}
-.row[aria-pressed="true"] {
+.row[aria-current="location"] {
   background: #ddf3eb;
   box-shadow: inset 4px 0 var(--teal);
 }
-small {
-  display: block;
-  margin-top: 4px;
-}
 .row span {
   overflow-wrap: anywhere;
-}
-.arrow {
-  margin-left: auto;
-  font-size: 1.2rem;
-  color: #678488;
-}
-#selection {
-  flex: none;
-  background: #edf7f5;
-  padding: 13px 18px;
-  border-bottom: 1px solid #bcd9d3;
-  max-height: 66%;
-  overflow: auto;
 }
 .focusHead {
   gap: 8px;
@@ -407,12 +364,6 @@ small {
 .focusHead button {
   font-size: 1.1rem;
   min-width: 34px;
-}
-.facts {
-  font-size: 0.85rem;
-  flex-wrap: wrap;
-  column-gap: 14px;
-  margin: 8px 0;
 }
 .empty {
   padding: 24px;
@@ -457,9 +408,6 @@ dialog h3 {
   .toolbar {
     padding: 0 12px;
   }
-  .row {
-    padding: 11px 13px;
-  }
   .networks {
     gap: 4px;
   }
@@ -470,10 +418,6 @@ dialog h3 {
 @media (max-width: 840px) {
   .panels {
     grid-template-columns: 1fr;
-  }
-  .results {
-    height: 510px;
-    min-height: 0;
   }
   .edition {
     font-size: 0;
@@ -584,9 +528,6 @@ dialog h3 {
   #fit {
     padding: 5px;
     font-size: 0.74rem;
-  }
-  .row {
-    padding: 13px;
   }
   .mapfoot a {
     display: none;

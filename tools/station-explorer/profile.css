@@ -1,9 +1,3 @@
-.selection-actions,
-.station-title,
-.crumb,
-.tabstrip,
-.climate h2,
-.plotkey,
 .matrix-top,
 .key,
 .reading,
@@ -14,132 +8,63 @@
   align-items: center;
   gap: 12px;
 }
-.selection-actions {
-  margin-top: 9px;
-  flex-wrap: wrap;
-}
-#selection .selection-actions button {
-  margin: 0;
-  min-height: 34px;
-  padding: 5px 9px;
-  font-size: 0.84rem;
-}
-#openProfile {
-  background: var(--teal);
-  color: white;
-  border-color: var(--teal);
-}
-#openProfile:hover {
-  background: var(--ink);
-}
+
 #profile {
   font-variant-numeric: tabular-nums;
+  padding-top: 32px;
 }
-#profile p,
-.crumb,
-.period {
-  color: var(--muted);
-  font-size: 0.9rem;
+.station-overview {
   line-height: 1.48;
 }
-.crumb,
-.station-title,
-.climate h2,
-.matrix-top,
+.station-overview .heading i {
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.station-overview .note {
+  margin: 14px 0 20px;
+}
+.station-overview .facts strong {
+  text-transform: none;
+}
+#profile .crumb {
+  margin-bottom: 15px;
+}
+#profile .matrix-top,
 .reading,
 #profile dl div {
   justify-content: space-between;
 }
-.crumb {
-  margin: 20px 0;
-  font-size: 0.83rem;
-}
-.crumb a,
-.tabstrip a,
-.climate h2 a {
-  font-weight: 680;
-  text-decoration: none;
-}
-.crumb a:hover,
-.climate a:hover,
-.tabstrip a:hover {
-  text-decoration: underline;
-}
-.byline {
+#matrix p,
+#inspect p,
+.provenance p,
+.rose text {
   color: var(--muted);
-  font-size: 0.79rem;
-  font-weight: 680;
-  letter-spacing: 0.061em;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  line-height: 1.48;
 }
-#profile h1 {
-  margin: 6px 0;
-}
-.period {
-  text-align: right;
-}
-.period strong {
-  display: block;
-  color: var(--ink);
-  font-size: 1.2rem;
-}
-.tabstrip {
-  margin: 14px 0 18px;
-  border-bottom: 1px solid var(--line);
-  gap: 26px;
-}
-.tabstrip a {
-  font-size: 0.96rem;
-  color: var(--muted);
-  padding: 11px 0;
-  border-bottom: 3px solid transparent;
-}
-.tabstrip [aria-current] {
-  color: var(--ink);
-  border-bottom-color: var(--teal);
-}
-.tiles {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 14px 0;
-}
-.climate,
 .provenance,
 #inspect,
 #matrix {
   padding: 20px;
   min-width: 0;
 }
-.climate h2 a {
-  color: var(--ink);
+#chart.padded {
+  padding: 0;
 }
-.climate h2 span {
-  color: var(--teal);
-  font-size: 0.94rem;
+#chart .panelhead {
+  margin-top: 16px;
+  gap: 8px;
 }
-.climate h2 {
-  margin-bottom: 12px;
+#chart .series button:disabled {
+  opacity: 1;
+  cursor: default;
 }
-.plot {
+#chart .plot {
   position: relative;
-}
-.plot svg {
-  width: 100%;
-  display: block;
-  overflow: visible;
-}
-.plot text,
-.rose text {
-  fill: var(--muted);
-  font-size: 11px;
 }
 .hotspots {
   position: absolute;
-  left: 7%;
-  right: 0;
+  left: 11.1%;
+  right: 1.44%;
   display: flex;
   inset-block: 0;
 }
@@ -149,12 +74,10 @@
 .hotspots a:hover {
   background: #0d726214;
 }
-.plotkey {
-  font-size: 0.76rem;
-  color: var(--muted);
-  padding: 7px 0;
+.rose text {
+  fill: var(--muted);
+  font-size: 11px;
 }
-.plotkey span:before,
 .swatch {
   content: "";
   background: #54a99c;
@@ -163,21 +86,6 @@
   height: 10px;
   margin-right: 6px;
   border-radius: 2px;
-}
-.plotkey span + span:before {
-  background: #a24912;
-  border-radius: 50%;
-}
-.chartnote {
-  border-top: 1px solid var(--line);
-  padding-top: 9px;
-  font-size: 0.8rem;
-  min-height: 46px;
-}
-.statlink {
-  display: inline-block;
-  font-size: 0.86rem;
-  margin: 8px 12px 0 0;
 }
 #profile select,
 #copyCell {
@@ -212,7 +120,7 @@
 }
 .matrix-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(365px, 1fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(410px, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -277,7 +185,7 @@
 .tablebox button {
   display: block;
   min-height: 27px;
-  min-width: 41px;
+  min-width: 39px;
   width: 100%;
   padding: 2px;
   font-weight: 500;
@@ -331,21 +239,12 @@
 .warn {
   background: #fff5de;
 }
-.share {
-  display: flex;
-  overflow: hidden;
-  border-radius: 3px;
-  height: 9px;
-}
-.share span:first-child,
 .s0 {
   background: #177b6b;
 }
-.share span:nth-child(2),
 .s1 {
   background: #e5ae55;
 }
-.share span:last-child,
 .s2 {
   background: #707d9b;
 }
@@ -383,11 +282,6 @@
 .provenance p {
   margin: 12px 0;
 }
-@media (max-width: 1200px) {
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 1080px) {
   .matrix-layout {
     grid-template-columns: 100%;
@@ -414,31 +308,9 @@
   }
 }
 @media (max-width: 720px) {
-  .station-title {
-    display: block;
+  #profile {
+    padding-top: 20px;
   }
-  .period {
-    text-align: left;
-    margin-top: 10px;
-    font-size: 0.79rem;
-  }
-  .period strong {
-    font-size: 1rem;
-  }
-  .tiles {
-    grid-template-columns: 100%;
-  }
-  .tabstrip {
-    gap: 15px;
-  }
-  .tabstrip a {
-    font-size: 0.84rem;
-  }
-  .crumb {
-    font-size: 0.75rem;
-    margin: 13px 0;
-  }
-  .climate,
   .provenance,
   #inspect,
   #matrix {
@@ -466,8 +338,5 @@
   }
   .key {
     font-size: 0.71rem;
-  }
-  .plotkey {
-    font-size: 0.73rem;
   }
 }

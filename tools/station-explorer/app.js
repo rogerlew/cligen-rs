@@ -44,6 +44,10 @@ async function initialize() {
   if (["field", "month", "tab"].some((k) => route.has(k))) {
     return showProfile({ release, stations, profiles }, route);
   }
+  $("query").insertAdjacentHTML(
+    "beforebegin",
+    us2027.icon("M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"),
+  );
   const sorted = stations.sort(
     (a, b) =>
       a.name.localeCompare(b.name) || a.station.localeCompare(b.station),
@@ -70,7 +74,9 @@ async function initialize() {
     if (present.has(code)) $("state").add(new Option(name, code));
   $("pending").hidden = true;
   $("explorer").hidden = false;
-  let selected = null,
+  const size = 6;
+  let page = 0,
+    selected = null,
     rows = [],
     coords = false,
     restoring = false;
@@ -80,33 +86,45 @@ async function initialize() {
     picker.hidden = true;
     save();
   });
-  function save(push = false) {
-    if (restoring) return;
+  function parameters(s) {
     const p = new URLSearchParams({ release });
     for (const key of filters) if ($(key).value) p.set(key, $(key).value);
     for (const key of nets) if (!$(key).checked) p.set(key, "off");
-    if (selected) {
-      p.set("network", selected.network);
-      p.set("station", selected.station);
+    if (s) {
+      p.set("network", s.network);
+      p.set("station", s.station);
     }
+    if (page) p.set("page", page + 1);
+    return p;
+  }
+  function save() {
+    if (restoring) return;
+    const p = parameters(selected);
     const view = map.view.join(",");
     if (view !== "500,314,1") p.set("view", view);
-    if (list.scrollTop) p.set("scroll", Math.round(list.scrollTop));
-    history[push ? "pushState" : "replaceState"](null, "", "?" + p);
+    history.replaceState(null, "", "?" + p);
+  }
+  function stationLink(s) {
+    const p = parameters(s);
+    p.set("tab", "climate");
+    return "index.html?" + p;
   }
   function row(s) {
-    const button = document.createElement("button");
-    button.className = "row";
-    button.dataset.id = s.id;
-    button.setAttribute("aria-pressed", String(s === selected));
-    button.setAttribute(
+    const anchor = document.createElement("a");
+    anchor.href = stationLink(s);
+    anchor.className = "row";
+    anchor.dataset.id = s.id;
+    if (s === selected) anchor.setAttribute("aria-current", "location");
+    anchor.setAttribute(
       "aria-label",
       s.name + ", " + s.state + ", " + s.network + ", " + s.station,
     );
     const marker = document.createElement("i");
     marker.className = s.network;
     const info = document.createElement("span");
-    info.textContent = s.name + ", " + s.state;
+    const name = document.createElement("strong");
+    name.textContent = s.name + ", " + s.state;
+    info.append(name);
     const sub = document.createElement("small");
     sub.textContent =
       (coords ? s.distance.toFixed(1) + " km · " : "") +
@@ -116,12 +134,9 @@ async function initialize() {
       " yr · " +
       s.station;
     info.append(sub);
-    const arrow = document.createElement("span");
-    arrow.className = "arrow";
-    arrow.textContent = "›";
-    button.append(marker, info, arrow);
-    button.onclick = () => choose(s);
-    return button;
+    anchor.append(marker, info);
+    anchor.insertAdjacentHTML("beforeend", us2027.forward);
+    return anchor;
   }
   function focusHead(title) {
     const head = document.createElement("div");
@@ -136,7 +151,7 @@ async function initialize() {
   }
   function pick(sites) {
     picker.hidden = true;
-    if (sites.length === 1) return choose(sites[0]);
+    if (sites.length === 1) return location.assign(stationLink(sites[0]));
     if (!sites.length) return;
     const [head, close] = focusHead(sites.length + " nearby stations");
     close.onclick = closePicker;
@@ -152,83 +167,29 @@ async function initialize() {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !picker.hidden) closePicker();
   });
-  function details() {
-    const box = $("selection");
-    box.hidden = !selected;
-    box.replaceChildren();
-    if (!selected) return;
-    const s = selected;
-    const [head, close] = focusHead(s.name + ", " + s.state);
-    const marker = document.createElement("i");
-    marker.className = s.network;
-    head.prepend(marker);
-    close.onclick = () => {
-      choose(null);
-      list.focus({ preventScroll: true });
-    };
-    const metadata = document.createElement("small");
-    metadata.textContent =
-      s.network + " · " + s.station + " · " + s.climate_class;
-    const facts = document.createElement("div");
-    facts.className = "facts";
-    for (const field of [
-      s.latitude + "°, " + s.longitude + "°",
-      fmt(s.elevation_m) + " m",
-      s.first_local.slice(0, 10) + " – " + s.last_local.slice(0, 10),
-      s.whole_years_in_span + " whole years",
-      "UTC" + s.offset_hours,
-    ]) {
-      const v = document.createElement("span");
-      v.textContent = field;
-      facts.append(v);
+  function show(target) {
+    const total = Math.ceil(rows.length / size);
+    page = Math.max(0, Math.min(total - 1, target));
+    $("page").textContent = total
+      ? "Page " + (page + 1) + " of " + total
+      : "No matches";
+    $("prev").disabled = page === 0;
+    $("next").disabled = page + 1 >= total;
+    list.replaceChildren(
+      ...rows.slice(page * size, (page + 1) * size).map(row),
+    );
+    if (!rows.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent =
+        "No station matches. Try a different name or reset the filters.";
+      list.append(empty);
     }
-    const link = document.createElement("button");
-    link.id = "copy";
-    link.textContent = "Copy station link";
-    link.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(location.href);
-        link.textContent = "Link copied";
-      } catch {
-        window.prompt("Copy station link", location.href);
-      }
-    };
-    const profile = document.createElement("button");
-    profile.id = "openProfile";
-    profile.textContent = "View climate →";
-    profile.onclick = () => {
-      save();
-      const u = new URL(location.href);
-      u.searchParams.set("tab", "climate");
-      location.assign(u);
-    };
-    const actions = document.createElement("div");
-    actions.className = "selection-actions";
-    actions.append(profile, link);
-    box.append(head, metadata, facts, actions);
-  }
-  function choose(s) {
     save();
-    restoring = true;
-    selected = s;
-    picker.hidden = true;
-    map.set(rows, selected);
-    if (s) map.focus(s);
-    details();
-    for (const b of list.children)
-      b.setAttribute("aria-pressed", String(b.dataset.id === s?.id));
-    const current = list.querySelector('[aria-pressed="true"]');
-    if (current) {
-      list.scrollTop +=
-        current.getBoundingClientRect().top - list.getBoundingClientRect().top;
-      current.focus({ preventScroll: true });
-      if (matchMedia("(max-width:840px)").matches)
-        $("selection").scrollIntoView({ block: "nearest" });
-    }
-    restoring = false;
-    save(true);
   }
-  function update(position) {
+  $("prev").onclick = () => show(page - 1);
+  $("next").onclick = () => show(page + 1);
+  function update(position, requestedPage) {
     picker.hidden = true;
     const text = $("query").value.trim().toLowerCase();
     const pair = text.match(
@@ -274,18 +235,12 @@ async function initialize() {
       (s) => s.network === "SNOTEL",
     ).length;
     $("ghCount").textContent = rows.filter((s) => s.network === "GHCN").length;
-    $("count").textContent = rows.length + " of 854";
-    list.replaceChildren(...rows.map(row));
-    list.scrollTop = 0;
-    if (!rows.length) {
-      const empty = document.createElement("p");
-      empty.className = "empty";
-      empty.textContent =
-        "No matching stations. Adjust the filters or reset the search.";
-      list.append(empty);
-    }
-    details();
+    $("count").textContent = rows.length + " results";
     map.set(rows, selected, position);
+    show(
+      requestedPage ??
+        (selected ? Math.floor(rows.indexOf(selected) / size) : 0),
+    );
     if (!position) {
       if (selected) map.focus(selected);
       else map.fit(coords ? rows.slice(0, 5) : rows);
@@ -299,18 +254,14 @@ async function initialize() {
     $(key).addEventListener("input", resetSelection);
   $("filters").onsubmit = (e) => {
     e.preventDefault();
-    if (rows.length) choose(rows[0]);
+    if (rows.length === 1) list.querySelector("a").click();
   };
   $("filters").onreset = (e) => {
     e.preventDefault();
     for (const id of filters) $(id).value = "";
     for (const id of nets) $(id).checked = true;
     resetSelection();
-  };
-  let timer;
-  list.onscroll = () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => save(), 120);
+    $("query").focus();
   };
   list.onkeydown = (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -349,15 +300,17 @@ async function initialize() {
       );
       if (!selected) throw Error("Unknown network or station ID.");
     }
-    update(view);
+    const requested = params.has("page") ? Number(params.get("page")) : null;
+    if (
+      requested !== null &&
+      (!Number.isSafeInteger(requested) || requested < 1)
+    )
+      throw Error("Invalid page.");
+    update(view, requested === null ? undefined : requested - 1);
     if (selected && !rows.includes(selected))
       throw Error("Station excluded by the selected filters.");
-    const current = list.querySelector('[aria-pressed="true"]');
-    if (params.has("scroll")) list.scrollTop = Number(params.get("scroll"));
-    else if (current)
-      list.scrollTop +=
-        current.getBoundingClientRect().top - list.getBoundingClientRect().top;
     restoring = false;
+    if (selected && !view) $("map").scrollIntoView({ block: "center" });
   }
   restore();
   window.onpopstate = () => {

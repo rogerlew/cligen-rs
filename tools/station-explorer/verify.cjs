@@ -34,8 +34,9 @@ async function exercise(browser, mobile) {
   });
   const at = (x) => page.locator(x);
   const count = async (n) => {
-    assert.equal(await at("#list .row").count(), n);
+    assert.equal(await at("#list a.row").count(), Math.min(n, 6));
     assert.equal(await at("#points g").count(), n);
+    assert.equal(await at("#count").textContent(), n + " results");
   };
   page.setDefaultTimeout(3000);
   await page.route("http://localhost/**", async (route) => {
@@ -59,8 +60,25 @@ async function exercise(browser, mobile) {
     ),
   );
   await screenshot("default");
+  assert.equal(await at("#page").textContent(), "Page 1 of 143");
+  assert(await at("#prev").isDisabled());
+  await at("#query").press("Enter");
+  await count(854);
+  await at("#next").click();
+  await count(854);
+  assert.equal(await at("#page").textContent(), "Page 2 of 143");
+  const id = await at("#list a").first().getAttribute("data-id");
+  await at("#list a").first().click();
+  await at(".station-normals").waitFor();
+  await at("#returnMap").click();
+  await at("#list a").first().waitFor();
+  assert.equal(await at("#page").textContent(), "Page 2 of 143");
+  assert.equal(await at("#list [aria-current]").getAttribute("data-id"), id);
+  await at("#prev").click();
+  await at("#next").click();
   await at("#SNOTEL").uncheck();
   await count(202);
+  assert.equal(await at("#page").textContent(), "Page 1 of 34");
   await at("#GHCN").uncheck();
   await count(0);
   await at("#SNOTEL").check();
@@ -71,7 +89,9 @@ async function exercise(browser, mobile) {
   await at("#reset").click();
   await count(854);
   await at("#state").selectOption("AK");
-  assert.match(await at("#list").textContent(), /Alaska|Anchorage/);
+  assert(
+    (await at("#list .row").allTextContents()).every((v) => v.includes(", AK")),
+  );
   await at("#state").selectOption("HI");
   assert((await at("#list .row").count()) > 0);
   await at("#state").selectOption("CO");
@@ -95,21 +115,38 @@ async function exercise(browser, mobile) {
   await at("#picker " + near).waitFor();
   await at("#picker " + boulder).waitFor();
   await screenshot("nearby");
+  if (mobile) {
+    for (let attempt = 0; attempt < 5; attempt++) {
+      await at("#picker button").click();
+      await page.touchscreen.tap(...tap);
+      await at("#picker " + boulder).waitFor();
+    }
+  }
   await at("#picker " + boulder).click();
-  assert.match(await at("#selection").textContent(), /BOULDER 14 W/);
+  await at(".station-normals").waitFor();
+  assert.match(await at("#profile h1").textContent(), /BOULDER 14 W/);
+  await at("#returnMap").click();
+  await at("#list a").first().waitFor();
   await at("#plus").click();
   const view = await at("#map").getAttribute("viewBox");
   await page.reload();
-  await at("#selection").waitFor();
+  await at("#list a").first().waitFor();
   assert.equal(await at("#map").getAttribute("viewBox"), view);
   assert.equal(await at("#query").inputValue(), "40.03581, -105.5452");
   await at("#list " + near).focus();
   await page.keyboard.press("Enter");
-  assert.match(await at("#selection").textContent(), /Niwot/);
+  await at(".station-normals").waitFor();
+  assert.match(await at("#profile h1").textContent(), /Niwot/);
   await screenshot("chosen");
   await page.goBack();
-  assert.match(await at("#selection").textContent(), /BOULDER 14 W/);
+  await at("#list a").first().waitFor();
+  assert.equal(await at("#map").getAttribute("viewBox"), view);
   await at("#query").fill("663:CO:SNTL");
+  await count(1);
+  await at("#query").press("Enter");
+  await at(".station-normals").waitFor();
+  await at("#returnMap").click();
+  await at("#list a").first().waitFor();
   await count(1);
   await at("#query").fill("nonsense-query");
   await count(0);
@@ -118,15 +155,31 @@ async function exercise(browser, mobile) {
   await at("#list").focus();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
-  assert.match(await at("#selection").textContent(), /ABERDEEN/);
-  await at("#reset").click();
-  await at("#list .row").nth(550).click();
-  await page.waitForTimeout(180);
-  const scroll = await at("#list").evaluate((e) => e.scrollTop);
-  assert(scroll > 0);
-  await page.reload();
-  await at("#selection").waitFor();
-  assert.equal(await at("#list").evaluate((e) => e.scrollTop), scroll);
+  await at(".station-normals").waitFor();
+  assert.match(await at("#profile h1").textContent(), /ABERDEEN/);
+  assert.deepEqual(await at(".annual strong").allTextContents(), [
+    "495.8 mm",
+    "94.3 days",
+    "11.1 °C",
+    "0.4 °C",
+  ]);
+  assert.match(await at(".station-normals h2").textContent(), /2008–2024/);
+  assert.equal(
+    await at(".station-normals tbody tr")
+      .nth(1)
+      .locator("td")
+      .first()
+      .textContent(),
+    "12.7",
+  );
+  await screenshot("aberdeen");
+  await at("#returnMap").click();
+  await at("#list a").first().waitFor();
+  await at("#query").fill("USW00054933");
+  await count(1);
+  await at("#points g").click();
+  await at(".station-normals").waitFor();
+  assert.match(await at("#profile h1").textContent(), /ABERDEEN/);
   await page.goto("http://localhost/index.html?release=bad");
   await at("#pending").filter({ hasText: "Unknown release" }).waitFor();
   await page.goto(
@@ -142,18 +195,29 @@ async function exercise(browser, mobile) {
   await at("#query").fill("Niwot");
   await count(1);
   await at("#list .row").first().click();
-  assert.match(await at("#selection").textContent(), /Niwot/);
-  await at("#openProfile").click();
-  await at(".climate").first().waitFor();
-  assert.equal(await at(".tiles .plot").count(), 10);
-  await screenshot("climate");
-  await at("#roseMonth").selectOption("7");
-  assert.equal(await at(".sectors tbody tr").count(), 17);
-  await at(".hotspots a").first().click();
-  await at("#inspect").waitFor();
+  await at(".station-normals").waitFor();
+  assert.match(await at("#profile h1").textContent(), /Niwot/);
+  assert.equal(await at(".station-normals tbody tr").count(), 12);
+  assert.equal(await at(".station-normals .plot:visible").count(), 1);
+  assert.equal(await at("#season-panel-0 circle").count(), 12);
+  assert.equal(await at("#season-panel-0 rect").count(), 12);
+  assert.equal(await at("#chart svg rect").count(), 1);
   assert.equal(await at("#bodyRows button").count(), 252);
+  const sources = await at("#seasonal title").allTextContents();
+  assert.equal(sources.length, 48);
+  assert(sources.every((t) => t.endsWith("SNOTEL 2003–2025")));
+  await screenshot("climate");
+  await at("#season-tab-1").click();
+  assert(await at("#season-panel-1").isVisible());
+  await screenshot("temperature");
+  await page.keyboard.press("ArrowLeft");
+  assert(await at("#season-panel-0").isVisible());
+  await at(".hotspots a").nth(6).click();
+  assert.equal(await at("#month").inputValue(), "7");
+  await at("#parameter").selectOption("wind_ms");
+  assert.equal(await at(".sectors tbody tr").count(), 17);
   await at("#returnMap").click();
-  await at("#selection").waitFor();
+  await at("#list a").first().waitFor();
   assert.equal(await at("#query").inputValue(), "Niwot");
   await count(1);
   const porter =
@@ -170,11 +234,17 @@ async function exercise(browser, mobile) {
     ),
   );
   await screenshot("evidence");
+  await at("#chart [data-line=baseline]").click();
+  assert(!(await at("#chart svg g").first().isVisible()));
+  await at("#chart [data-line=baseline]").click();
+  assert(await at("#chart svg g").first().isVisible());
   assert.match(
     await at("#validation").textContent(),
     /Porter Canyon hourly reconciliation/,
   );
+  await at("#chart summary").click();
   await at("#parameter").selectOption("solar_mj_m2");
+  assert.equal(await at("#chart details[open] tbody tr").count(), 12);
   assert.equal(await at("#validation details").count(), 2);
   await at("#validation summary").first().click();
   assert.match(await at("#validation").textContent(), /s-l3-swinv/);
@@ -216,7 +286,7 @@ async function exercise(browser, mobile) {
   assert.deepEqual(errors, []);
   console.log(
     prefix,
-    "PASS · map, filters, navigation, overlap, state restoration, unknown identities, local file, profiles, matrix, monthly controls, I7 missing baseline and Q2 evidence",
+    "PASS · six-row paging, filters, direct links, search Enter, map, overlap, state restoration, US 2027 seasonal tabs and lines, unknown identities, local file, profiles, matrix, monthly controls, I7 missing baseline and Q2 evidence",
   );
   await page.close();
 }

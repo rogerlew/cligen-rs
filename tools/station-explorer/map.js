@@ -93,6 +93,7 @@ function drawMap(topology, stations, onPick, onChange) {
   let view = [500, 314, 1],
     shown = [],
     selected,
+    tap,
     drag;
   const pixels = () => (svg.getBoundingClientRect().width / 1000) * view[2];
   const points = svg.querySelector("#points");
@@ -181,6 +182,7 @@ function drawMap(topology, stations, onPick, onChange) {
   }
   svg.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0) return;
+    tap = null;
     svg.setPointerCapture(e.pointerId);
     drag = { id: e.pointerId, start: view, x: e.clientX, y: e.clientY };
   };
@@ -215,14 +217,19 @@ function drawMap(topology, stations, onPick, onChange) {
   };
   svg.onpointerup = (e) => {
     if (drag?.id !== e.pointerId) return;
-    if (!drag.moved) {
-      const options = nearest(e);
-      requestAnimationFrame(() => onPick(options));
-    } else onChange(view);
+    if (!drag.moved) tap = nearest(e);
+    else onChange(view);
     drag = null;
     tip.hidden = true;
   };
+  // A touch produces a click after pointerup. Open the chooser on that
+  // click so the same tap can never activate a newly inserted link.
+  svg.onclick = () => {
+    if (tap) onPick(tap);
+    tap = null;
+  };
   svg.onpointercancel = () => {
+    tap = null;
     drag = null;
     tip.hidden = true;
   };

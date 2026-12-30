@@ -38,20 +38,16 @@ async function showProfile({ release, stations, profiles }, params) {
     wind_ms: "Wind speed",
   };
   const fields = Object.keys(labels);
-  const tabs = {
-    climate: "Climate",
-    quality: "Monthly evidence",
-    sources: "Provenance",
-  };
+  const tabs = ["climate", "quality", "sources"];
   let field = params.get("field") ?? "daily_precip_mm",
     month = Number(params.get("month") ?? 1);
-  let tab = params.get("tab") ?? "quality";
+  const tab = params.get("tab") ?? "quality";
   if (
     !fields.includes(field) ||
     !Number.isInteger(month) ||
     month < 1 ||
     month > 12 ||
-    !Object.hasOwn(tabs, tab) ||
+    !tabs.includes(tab) ||
     params.has("field") !== params.has("month")
   )
     throw Error("Unknown parameter, month or view.");
@@ -123,7 +119,7 @@ async function showProfile({ release, stations, profiles }, params) {
       throw Error("Incomplete monthly evidence.");
   const root = $("profile");
   const base = new URLSearchParams(params);
-  for (const k of ["field", "month", "tab"]) base.delete(k);
+  for (const k of ["field", "month", "tab", "scroll", "view"]) base.delete(k);
   const back = "index.html?" + base;
   const link = (which, k = field, m = month) => {
     const q = new URLSearchParams(base);
@@ -139,49 +135,91 @@ async function showProfile({ release, stations, profiles }, params) {
   $("pending").hidden = true;
   document.querySelector(".skip").href = "#profileBody";
   document.querySelector("nav a").href = back;
-  root.innerHTML = `<div class="crumb"><a href="${back}" id="returnMap">← Station map</a><span>${release}</span></div>
-    <div class="station-title"><div><div class="byline"><i class="${s.network}"></i>${s.network} &nbsp; / &nbsp; ${s.station}</div>
-    <h1>${header}</h1><p>${s.latitude}°, ${s.longitude}° &nbsp; · &nbsp; ${fmt(s.elevation_m)} m &nbsp; · &nbsp; ${s.climate_class} &nbsp; · &nbsp; UTC${s.offset_hours}</p></div>
-    <div class="period"><small>Station climatology</small><strong>${s.first_local.slice(0, 10)} – ${s.last_local.slice(0, 10)}</strong>${s.whole_years_in_span} whole calendar years</div></div>
-    <div class="tabstrip">${Object.entries(tabs)
-      .map(
-        ([k, name]) =>
-          `<a ${tab === k ? 'aria-current="page"' : ""} href="${link(k)}">${name}</a>`,
-      )
-      .join("")}</div>
-    <div id="profileBody" tabindex="-1"></div>`;
+  const {
+    heading,
+    normalLabels,
+    normalUnits,
+    seasonalPlot,
+    seasonalTabs,
+    monthlyPlot,
+    wrapTable,
+  } = us2027;
+  const stationURL = new URL(
+    "index.html?" +
+      new URLSearchParams({
+        release,
+        network: s.network,
+        station: s.station,
+        tab: "climate",
+      }),
+    location.href,
+  );
+  root.innerHTML = `<div class="station-overview">
+    <a class="back" href="${back}" id="returnMap">← All stations</a>
+    <p class="note">${release} · Retrospective station climate · ${s.first_local.slice(0, 10)} – ${s.last_local.slice(0, 10)}</p>
+    ${heading(
+      `<i class="${s.network}"></i> ${s.network} &nbsp; <span class="filename">${s.station}</span>`,
+      header,
+      `${s.latitude}°, ${s.longitude}° &nbsp; · &nbsp; ${fmt(s.elevation_m)} m &nbsp; · &nbsp; ${s.climate_class} &nbsp; · &nbsp; UTC${s.offset_hours}`,
+    )}
+    </div><div id="profileBody" tabindex="-1"></div>`;
   root.hidden = false;
-  function chart(key, selected = 0) {
-    const xs = series[key],
-      hasRaw = xs.some((c) => c.baseline !== null);
-    const values = xs
-      .flatMap((c) => [c.estimate, c.baseline])
-      .filter(Number.isFinite);
-    const low = Math.min(0, ...values),
-      high = Math.max(0, ...values);
-    const y = (v) => Math.round(132 - (114 * (v - low)) / (high - low || 1));
-    const guides = [
-      high,
-      low < 0 && high > 0 ? 0 : low + (high - low) / 2,
-      low,
-    ];
-    const paths = xs.map((c, i) => {
-      const x = 44 + i * 31;
-      const fill = c.month === selected ? "#0c594e" : "#54a99c";
-      return `<g>${c.month === selected ? `<rect fill="#e6f3ef" x="${x - 14}" width="28" height="163" rx="5"/>` : ""}
-      ${c.estimate === null ? "" : `<rect x="${x - 9}" y="${Math.min(y(0), y(c.estimate))}" width="18" height="${Math.max(1, Math.abs(y(c.estimate) - y(0)))}" rx="2" fill="${fill}"/>`}
-      ${c.baseline === null ? "" : `<circle cx="${x}" cy="${y(c.baseline)}" r="3.8" stroke="white" stroke-width="1.4" fill="#a24912"/>`}
-      <text x="${x}" y="153" text-anchor="middle">${months[i].slice(0, 3)}</text></g>`;
-    });
-    return `<div class="plot"><svg viewBox="0 0 405 165" aria-hidden="true">
-      ${[...new Set(guides)].map((g) => `<text x="26" text-anchor="end" y="${y(g) + 4}">${display(xs[0], g, 1)}</text><line x1="31" x2="403" y1="${y(g)}" y2="${y(g)}" stroke="#cddddd"/>`).join("")}
-      ${paths.join("")}</svg><div class="hotspots">${xs
-        .map((c, i) => {
-          const title = $title(c);
-          return `<a href="${link("quality", key, i + 1)}" aria-label="${title}" title="${title}" data-time="${i + 1}"></a>`;
-        })
-        .join("")}</div></div>
-      <div class="plotkey"><span>Assembled</span>${hasRaw ? "<span>Observed baseline</span>" : "No observed baseline"}</div>`;
+  const hiddenLines = new Set();
+  function chart(key, selected) {
+    const xs = series[key];
+    const items = [
+      ["Observed baseline", "baseline", "#5c677c"],
+      ["Assembled", "estimate", "#006852"],
+    ].filter(
+      ([, prop]) => prop === "estimate" || xs.some((c) => c.baseline !== null),
+    );
+    const values = items.map(([, prop]) =>
+      xs.map((c) =>
+        c[prop] === null ? null : c[prop] * (c.units === "fraction" ? 100 : 1),
+      ),
+    );
+    const plot = monthlyPlot(
+      labels[key],
+      unit(xs[0]),
+      values,
+      selected - 1,
+      items.map((i) => i[2]),
+      items.map((i) => i[0]),
+    );
+    return `<div class="station-plot"><div class="padded" id="chart">${plot}
+      <div class="series"><strong>${us2027.months[selected - 1]}</strong>${items.map(([name, prop, color], i) => `<button type="button" data-line="${prop}" data-index="${i}" aria-pressed="true" style="--series:${color}">${name} <b>${display(xs[selected - 1], xs[selected - 1][prop])}</b></button>`).join("")}</div>
+      <details><summary>Monthly data table · ${unit(xs[0]) || "dimensionless"}</summary>${wrapTable(["Month", ...items.map((i) => i[0])], xs.map((c) => `<tr ${c.month === selected ? 'aria-current="true"' : ""}><th>${us2027.months[c.month - 1]}</th>${items.map(([, prop]) => `<td>${display(c, c[prop])}</td>`).join("")}</tr>`).join(""))}</details></div></div>`;
+  }
+  function setupChart() {
+    const plot = $("chart").querySelector(".plot");
+    if (!plot) {
+      $("chart").querySelector(".series").hidden = true;
+      return;
+    }
+    const lines = plot.querySelectorAll("svg > g");
+    const buttons = $("chart").querySelectorAll("[data-line]");
+    function visibility(button) {
+      const hidden = buttons.length > 1 && hiddenLines.has(button.dataset.line);
+      lines[+button.dataset.index].style.display = hidden ? "none" : "";
+      button.setAttribute("aria-pressed", String(!hidden));
+    }
+    for (const button of buttons) {
+      visibility(button);
+      if (buttons.length === 1) {
+        button.disabled = true;
+        continue;
+      }
+      button.onclick = () => {
+        const prop = button.dataset.line;
+        if (hiddenLines.has(prop)) hiddenLines.delete(prop);
+        else hiddenLines.add(prop);
+        visibility(button);
+      };
+    }
+    plot.insertAdjacentHTML(
+      "beforeend",
+      `<div class="hotspots">${series[field].map((c) => `<a href="${link("quality", field, c.month)}" aria-label="${esc($title(c))}" title="${esc($title(c))}" data-time="${c.month}"></a>`).join("")}</div>`,
+    );
   }
   function $title(c) {
     return (
@@ -230,36 +268,40 @@ async function showProfile({ release, stations, profiles }, params) {
       <details><summary>Wind sectors and samples</summary><table class="sectors"><thead><tr><th>From</th><th>Hours</th><th>Paired</th><th>Share</th><th>m/s</th></tr></thead><tbody>${sectors.map((w) => `<tr><td>${w.sector}</td><td>${fmt(w.samples)}</td><td>${fmt(w.observed_hours)}</td><td>${pct(w.frequency, 1)}</td><td>${w.mean_ms == null ? "—" : w.mean_ms.toFixed(2)}</td></tr>`).join("")}</tbody></table></details>`;
   }
   function overview() {
-    const main = [
-      "daily_precip_mm",
-      "tmax_c",
-      "tmin_c",
-      "wet_frequency",
-      "mx30_mm_h",
-      "dew_c",
-      "rhmax_pct",
-      "rhmin_pct",
-      "solar_mj_m2",
-      "wind_ms",
-    ];
-    return `<p class="hintline">Choose any month to inspect its source data. Dots use complete observed samples, which can cover different dates. <a href="${link("quality")}">All 21 parameters →</a></p><div class="tiles">
-      ${main
+    const { normals, annual, years } = data;
+    const buttons = seasonalTabs
+      .map(
+        (name, i) =>
+          `<button role="tab" id="season-tab-${i}" aria-controls="season-panel-${i}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${name}<span class="indicators">${[2 * i, 2 * i + 1].map((f) => `<span>${normalLabels[f]}<strong>${us2027.fmt(annual[f], 1)} ${normalUnits[f]}</strong></span>`).join("")}</span></button>`,
+      )
+      .join("");
+    // The US 2027 renderer labels its own release in every SVG tooltip.
+    // These series come from the selected network’s whole-year record.
+    const panels = seasonalTabs
+      .map(
+        (_, i) =>
+          `<div id="season-panel-${i}" role="tabpanel" aria-labelledby="season-tab-${i}" tabindex="0" ${i ? "hidden" : ""}>${seasonalPlot(i, normals, normals).replaceAll(" · B3.8</title>", ` · ${s.network} ${years.join("–")}</title>`)}</div>`,
+      )
+      .join("");
+    const table = wrapTable(
+      ["Month", "Precip. (mm)", "Wet days", "High (°C)", "Low (°C)"],
+      normals
         .map(
-          (
-            k,
-          ) => `<section class="card climate"><h2><a href="${link("quality", k)}">${labels[k]} <span>↗</span></a><small>${unit(series[k][0])}</small></h2>${chart(k)}
-       <div class="chartnote">${k === "mx30_mm_h" ? "Estimated · " + s.mx30_method + " × " + s.mx30_factor.toFixed(3) : k === "daily_precip_mm" ? "Mean daily amount including dry days" : "Monthly climatology"}</div></section>`,
+          (row, i) =>
+            `<tr><th scope="row">${us2027.months[i]}</th>${row.map((v) => `<td>${us2027.fmt(v, 1)}</td>`).join("")}</tr>`,
         )
-        .join("")}
-      <section class="card climate"><h2>Wind direction <select id="roseMonth" aria-label="Wind month">${months.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("")}</select></h2><div id="rose">${rose(1)}</div></section>
-      <section class="card climate"><h2>Climate statistics</h2><p>Choose a statistic to see all monthly values, sample sizes and source support.</p>
-      ${fields
-        .filter((k) => !main.includes(k))
-        .map(
-          (k) =>
-            `<a class="statlink" href="${link("quality", k)}">${labels[k]}</a>`,
-        )
-        .join("")}</section></div>`;
+        .join(""),
+    );
+    return `<div class="station-overview"><section class="panel padded station-normals">
+      <div class="panelhead"><h2>Station summary · ${years.join("–")}</h2><a href="#matrix">Monthly evidence ↓</a></div>
+      <div class="two"><div><div class="annual" role="tablist" aria-label="Annual station values">${buttons}</div>
+      <div id="seasonal">${panels}</div></div>
+      <div>${table}<p class="minor">Averages over ${s.whole_years_in_span} whole calendar years. Wet days have more than 0 mm of precipitation. Temperatures average daily highs and lows.</p></div></div>
+      </section>
+      <div class="facts panel"><div><span class="minor">Station record</span><strong>${s.first_local.slice(0, 10)} – ${s.last_local.slice(0, 10)}</strong><small>${fmt(s.span_hours)} hours</small></div>
+      <div><span class="minor">Precipitation</span><strong>${esc(s.rain_model)}</strong><small>30 min peak · ${s.mx30_method} × ${s.mx30_factor.toFixed(3)}</small></div>
+      <div><a href="${link("quality", "wind_ms", month)}">Wind sectors</a> &nbsp; · &nbsp; <a href="${link("sources")}">Provenance</a></div>
+      <button id="copy">Copy station link</button></div></div>`;
   }
   function provenance() {
     const source = ids.find((i) => i.network === s.network);
@@ -337,7 +379,6 @@ async function showProfile({ release, stations, profiles }, params) {
       <p>${c.baseline === null ? reason[c.baseline_reason] || "No observed baseline" : `Observed baseline ${display(c, c.baseline)} ${unit(c)} · ${fmt(c.baseline_n)} ${sampleType(c)}. Samples can cover different dates.`}</p>
       ${control ? `<div class="control"><strong>${fmt(c.eligible_days - control[0])} of ${fmt(c.eligible_days)} daily ${c.bit_value === 8 ? "precipitation" : "temperature"} controls</strong><p>${gradeText(control)}. ${control[0]} missing or rejected.${c.rejected_days ? " " + c.rejected_days + " rejected pulse." : ""}</p>${c.bit_value === 8 ? "<p>Daily amounts constrain totals. Hourly timing may still be reconstructed.</p>" : ""}</div>` : ""}
       <h3>Hourly support · ${fmt(n)} hours</h3>
-      <div class="share">${counts.map(([k, v]) => `<span style="width:${n ? (v / n) * 100 : 0}%"></span>`).join("")}</div>
       ${rows(counts.map(([k, v], i) => [`<b class="swatch s${i}"></b>${k}`, fmt(v) + " · " + pct(v, n)]))}
       ${c.reviewed_hours ? `<p class="warn">${fmt(c.reviewed_hours)} flagged hours · ${sn ? "warnings can overlap observations and estimates" : "replaced after screening"}.</p>` : ""}
       ${c.local_readings_in_span ? "" : "<p class='warn'>No raw readings of this variable in the station span.</p>"}
@@ -396,13 +437,13 @@ async function showProfile({ release, stations, profiles }, params) {
   }
   function matrix() {
     return `<div class="matrix-layout"><section id="matrix" class="card">
-      <div class="matrix-top"><h2>Monthly values</h2><select id="mode" aria-label="Values displayed"><option value="assembled">Assembled</option><option value="share">Unfilled %</option><option value="observed">Observed baseline</option></select></div>
+      <div class="matrix-top"><h2>Monthly evidence</h2><select id="mode" aria-label="Values displayed"><option value="assembled">Assembled</option><option value="share">Unfilled %</option><option value="observed">Observed baseline</option></select></div>
       <div class="key"><span>Unfilled hours</span>0% <b></b> 100% <span>— unavailable</span></div>
-      <p>Color shows hourly support for the assembled sample. Agency estimates can remain. Choose a value or use the arrow keys.</p>
+      <p>Includes eligible days in partial years. Color shows hourly support for the assembled sample. Agency estimates can remain. Choose a value or use the arrow keys.</p>
       <div class="tablebox"><table aria-label="Monthly values and unfilled hour shares"><thead><tr><th>Measure</th>${months.map((m) => "<th scope='col'>" + m.slice(0, 3) + "</th>").join("")}</tr></thead><tbody id="bodyRows"></tbody></table></div>
       <p>RH · relative humidity &nbsp; SD · population standard deviation &nbsp; pp · percentage points</p></section><aside id="inspect" tabindex="-1" class="card"></aside></div>`;
   }
-  function paint() {
+  function paint(updateURL = true) {
     $("bodyRows").innerHTML = fields
       .map((k, i) => {
         const xs = series[k];
@@ -430,15 +471,18 @@ async function showProfile({ release, stations, profiles }, params) {
           .join("")}</tr>`;
       })
       .join("");
-    selectCell(field, month);
+    selectCell(field, month, false, updateURL);
   }
-  function selectCell(k, m, focus = false) {
+  function selectCell(k, m, focus = false, updateURL = true) {
     field = k;
     month = m;
     const u = link("quality");
-    history.replaceState(null, "", u);
+    if (updateURL) history.replaceState(null, "", u);
     const current = series[field][month - 1];
+    const tableOpen = $("chart")?.querySelector("details")?.open;
     $("inspect").innerHTML = inspector(current);
+    if (tableOpen) $("chart").querySelector("details").open = true;
+    setupChart();
     $("parameter").onchange = (e) => {
       selectCell(e.target.value, month);
       $("parameter").focus({ preventScroll: true });
@@ -482,28 +526,25 @@ async function showProfile({ release, stations, profiles }, params) {
     }
   }
   $("profileBody").innerHTML =
-    tab === "climate"
-      ? overview()
-      : tab === "sources"
-        ? provenance()
-        : matrix();
-  if (tab === "climate") {
-    $("roseMonth").onchange = (e) =>
-      ($("rose").innerHTML = rose(+e.target.value));
-    for (const a of document.querySelectorAll(".hotspots a")) {
-      const note = a.closest(".climate").querySelector(".chartnote");
-      const original = note.textContent;
-      a.onmouseover = a.onfocus = () => (note.textContent = a.title);
-      a.onmouseleave = a.onblur = () => (note.textContent = original);
-    }
-  }
-  if (tab === "quality") {
-    paint();
+    tab === "sources"
+      ? `<p class="crumb"><a href="${link("climate")}">← Station summary</a></p>${provenance()}`
+      : overview() + matrix();
+  if (tab !== "sources") {
+    us2027.setupTabs(".annual");
+    $("copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(stationURL.href);
+        $("copy").textContent = "Link copied";
+      } catch {
+        window.prompt("Copy station link", stationURL.href);
+      }
+    };
+    paint(false);
     const mobile = () => matchMedia("(max-width:1080px)").matches;
     function inspect() {
       if (mobile()) $("inspect").scrollIntoView({ block: "start" });
     }
-    $("mode").onchange = paint;
+    $("mode").onchange = () => paint();
     $("bodyRows").onclick = (e) => {
       const b = e.target.closest("button");
       if (!b) return;
@@ -534,6 +575,9 @@ async function showProfile({ release, stations, profiles }, params) {
         selectCell(field, +a.dataset.time);
       }
     };
-    inspect();
+    if (tab === "quality")
+      (mobile() ? $("inspect") : $("matrix")).scrollIntoView({
+        block: "start",
+      });
   }
 }
