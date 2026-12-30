@@ -43,12 +43,10 @@ Build [one research explorer](specifications/SPEC-STATION-EXPLORER.md) for
 the two station climate archives. Follow the [execution plan](exec-plans/20261230-station-explorer.md)
 and [package acceptance tests](specifications/SPEC-STATION-EXPLORER.md#work-packages).
 
-1. **E1** links the [map and directory](work-packages/20261230-station-explorer-e0/package.md)
-   to [monthly evidence](work-packages/20261230-station-explorer-q1/package.md)
-   in the first station profiles. **E2** adds record inspection. **E3**
-   compares stations across networks over common periods.
-2. In parallel, **Q2** maps validation evidence to each reconstruction method.
-   **Q3** evaluates whether grades are justified. Keep the evidence visible
+1. **E2** adds a calendar and hourly inspection to the [station profiles](work-packages/20261230-station-explorer-e1/package.md).
+   **E3** compares stations across networks over common periods.
+2. In parallel, **Q3** evaluates whether the [validation evidence](work-packages/20261230-station-explorer-q2/package.md)
+   supports grades. Obtain independent review and keep the evidence visible
    even if grades are withheld.
 3. **E4** verifies the static build, downloads, version history and methods
    against both archives. Keep public hosting separate.

@@ -32,7 +32,7 @@ machinery without an ADR.
 | [SPEC-GHCNH-NATIONAL](SPEC-GHCNH-NATIONAL.md) | Rust station screening and holdout | research only |
 | [SPEC-GHCNH-STATION-ARCHIVE](SPEC-GHCNH-STATION-ARCHIVE.md) | Observed station parameters, humidity extrema and masks | research only |
 | [SPEC-SNOTEL](SPEC-SNOTEL.md) | NRCS SNTL archive and screening, P0–P10 precipitation, S0–S8 temperature, joint humidity, N0–N7 wind, L0–L5 solar, P8, S7–S8, R5–R6, N2/N4 and L3/L5 validation | research only |
-| [SPEC-STATION-EXPLORER](SPEC-STATION-EXPLORER.md) | Combined GHCN and SNOTEL map, station profiles, monthly evidence, comparisons and static releases | Q0, Q1 and E0 implemented |
+| [SPEC-STATION-EXPLORER](SPEC-STATION-EXPLORER.md) | Combined GHCN and SNOTEL map, station profiles, monthly evidence, comparisons and static releases | Q0–Q2 and E0–E1 implemented |
 | [SPEC-STATION-CLIMATE](SPEC-STATION-CLIMATE.md) | Native DuckDB with hourly, daily and monthly station climate | research v2 |
 | [SPEC-GHCNH-PRISM](SPEC-GHCNH-PRISM.md) | Spokane hourly pilot with daily PRISM predictors | research only |
 | [SPEC-EXECUTABLE-METADATA](SPEC-EXECUTABLE-METADATA.md) | Capability query and executable sidecars | active (probe v3, sidecars v1–2) |

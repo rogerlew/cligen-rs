@@ -24,6 +24,8 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-station-explorer-e1](20261230-station-explorer-e1/package.md) | EXECUTED-COMPLETE — E1 offline climate charts, wind sectors and monthly evidence for 854 GHCN and SNOTEL stations. |
+| [20261230-station-explorer-q2](20261230-station-explorer-q2/package.md) | EXECUTED-COMPLETE — Q2 links 215,208 monthly cells to applicable reconstruction evidence from 24 independent cohort results. |
 | [20261230-station-explorer-q1](20261230-station-explorer-q1/package.md) | EXECUTED-COMPLETE — Q1 parameter-specific observational and statistical support for 215,208 station-month quantities. |
 | [20261230-station-explorer-e0](20261230-station-explorer-e0/package.md) | EXECUTED-COMPLETE — E0 offline linked map and searchable directory for 652 SNOTEL and 202 GHCN stations. |
 | [20261230-station-explorer-q0](20261230-station-explorer-q0/package.md) | EXECUTED-COMPLETE — Q0 unified 854-station catalog, 10,248 monthly profiles, calendar checks and reproducible archive adapters. |

@@ -10,8 +10,8 @@ A user can find GHCN and SNOTEL records on one map, inspect the observations beh
 - [x] 2026-12-30 01:55 UTC — [Q0](../work-packages/20261230-station-explorer-q0/package.md) produced the catalog, field dictionary and verified archive adapters.
 - [x] 2026-12-30 02:16 UTC — [Q1](../work-packages/20261230-station-explorer-q1/package.md) publishes 215,208 monthly evidence records.
 - [x] 2026-12-30 02:11 UTC — [E0](../work-packages/20261230-station-explorer-e0/package.md) links the searchable 854-station directory to the offline map.
-- [ ] E1 — Connect station profiles, climate plots and evidence cells.
-- [ ] Q2 — Bind independent validation evidence to applicable routes.
+- [x] 2026-12-30 02:29 UTC — [E1](../work-packages/20261230-station-explorer-e1/package.md) connects all 854 station profiles to climate plots, monthly evidence and Q2.
+- [x] 2026-12-30 02:28 UTC — [Q2](../work-packages/20261230-station-explorer-q2/package.md) links applicable routes to 24 independent cohort results.
 - [ ] Q3 — Record the grading decision after independent review.
 - [ ] E2 — Inspect station records down to individual hours.
 - [ ] E3 — Compare stations using explicitly aligned data.
@@ -21,13 +21,15 @@ A user can find GHCN and SNOTEL records on one map, inspect the observations beh
 
 Both archives support the same six weather mask bits but use different meanings for review. A SNOTEL station may have almost all daily precipitation totals locally constrained while lacking direct measurements of timing. The two sources therefore need distinct adapters. Only Porter Canyon has complete direct precipitation days in the SNOTEL observed baseline.
 
+Current-day precipitation masks missed preceding-day fills in 159 GHCN transition cells. Q2 checks both dates. A rejected pulse at a SNOTEL site affects only that date. The other eligible outages in the month retain their evidence.
+
 ## Decision Log
 
 Use the US 2027 navigation and cell interaction patterns in a separate static build. Keep network identity visible through shape and color. Preserve the original DuckDB files. Expose support counts first. Decide grading separately with independently reviewed evidence. Use the station's available local record within 1996–2025.
 
 ## Outcomes & Retrospective
 
-The design milestone records existing coverage and defines proposed behavior. Q0 verified a byte-identical replay of the combined bundle. E0 works locally on desktop and mobile. Q1 supplies counts, source distinctions and denominators. E1 can now connect them. No grading policy or public deployment is in place. At E4 compare the delivered views with the three tasks in the purpose, record any missing evidence and link each package's final disposition.
+The design milestone records existing coverage and defines proposed behavior. Q0 verified a byte-identical replay of the combined bundle. E0 works locally on desktop and mobile. Q1 supplies counts, source distinctions and denominators. E1 displays those records and Q2 limitations. Independent review matched 1,260 assembled values and their observed baselines to Q1 across five stations. Q2 found applicable component evidence for 108,031 cells, including 70,232 with partial coverage. No grading policy or public deployment is in place. At E4 compare the delivered views with the three tasks in the purpose, record any missing evidence and link each package's final disposition.
 
 ## Context and Orientation
 
@@ -56,7 +58,7 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-An empty diff confirms the snapshot counts and example identities. Run `bash research/ghcn-rs/station-explorer/verify.sh` to build or verify the ignored Q0 bundle. Run `bash research/ghcn-rs/station-explorer/evidence/replay.sh` for Q1. Build E0 with `node tools/station-explorer/build.cjs` and run `node tools/station-explorer/verify.cjs` with Playwright available. Create the dated E1 and Q2 packages from `docs/work-packages/templates/package.md`. Before numerical work, pin the local-date transforms, expected observed and masked counts, first and last hours, leap dates, incomplete periods and eligibility rules. Record the executable build and test commands as each implementation lands.
+An empty diff confirms the snapshot counts and example identities. Run `bash research/ghcn-rs/station-explorer/verify.sh` to build or verify the ignored Q0 bundle. Run `bash research/ghcn-rs/station-explorer/evidence/replay.sh` for Q1. Run `bash research/ghcn-rs/station-explorer/validation/replay.sh` for Q2. Build E1 with `node tools/station-explorer/build.cjs` and run `node tools/station-explorer/verify.cjs` with Playwright available. Create the dated E2 and Q3 packages from `docs/work-packages/templates/package.md`. Before numerical work, pin the local-date transforms, expected observed and masked counts, first and last hours, leap dates, incomplete periods and eligibility rules. Record the executable build and test commands as each implementation lands.
 
 ## Validation and Acceptance
 
@@ -74,4 +76,4 @@ Keep small receipts, fixture identifiers, review findings and release manifests 
 
 [Station explorer contract](../specifications/SPEC-STATION-EXPLORER.md) · [GHCN climate schema](../specifications/SPEC-STATION-CLIMATE.md) · [SNOTEL climate schema](../specifications/SPEC-SNOTEL.md#porter-canyon-reconciliation). The build uses Rust and DuckDB. The site runs from static HTTP assets.
 
-Revision 2026-12-30 — Established the design and parallel work sequence. Added the verified Q0 read model, then completed Q1 and E0 in parallel. Recorded verification and entry points for E1 and Q2.
+Revision 2026-12-30 — Established the design and parallel work sequence. Added the verified Q0 read model, then completed Q1 and E0 in parallel. Completed E1 and Q2 in parallel and verified both builds against the frozen archives. E2 and Q3 are ready to start.

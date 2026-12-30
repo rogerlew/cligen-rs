@@ -1,6 +1,6 @@
 # US Climate Station Explorer
 
-Q0, Q1 and E0 implemented · research interface · 30 December 2026 · [Roadmap](../ROADMAP.md#combined-ghcn-and-snotel-explorer) · [Execution plan](../exec-plans/20261230-station-explorer.md)
+Q0–Q2 and E0–E1 implemented · research interface · 30 December 2026 · [Roadmap](../ROADMAP.md#combined-ghcn-and-snotel-explorer) · [Execution plan](../exec-plans/20261230-station-explorer.md)
 
 ## Purpose
 
@@ -84,14 +84,14 @@ Build static assets offline with Rust and DuckDB. Serve through ordinary static 
 |---|---|
 | `manifest.json` | Release and format IDs, source schema IDs and fingerprints, build revision, policy versions, inventory, relative asset paths, sizes and checksums. |
 | `catalog.json` | Network-qualified keys, coordinates, elevation in m, state, searchable labels, actual span, whole years, climate class and map summaries. |
-| `stations/<network>/<encoded-id>/profile.json` | Monthly values, units, observed baselines, evidence, year-month coverage, proximity index, methods and links to detail assets. |
+| `profiles/<sha256>.js` | E1 loads one JSON payload in a script wrapper so local files work offline. It contains monthly values, observed baselines, evidence, wind sectors and applicable validation results. The catalog pins the payload checksum. |
 | Station detail partitions | Daily inputs for common-period comparisons and on-demand hourly data partitioned by station and year. Offer compressed Parquet downloads with units, masks and a provenance manifest. |
 
 Use a versioned link such as `?release=v1&network=SNOTEL&station=2170%3ANV%3ASNTL&field=mx30_mm_h&month=7`. Encode the station as one URL component. Keep source IDs unchanged in data. A missing release, unknown key, checksum mismatch or incompatible schema must produce an explicit error. Never silently load another station or version. Keep generated assets and source databases out of Git. Track code, specifications and small verification receipts.
 
 ## Work packages
 
-The [Q0 read model](#q0-read-model), [Q1 evidence](#q1-evidence) and [E0 explorer](../work-packages/20261230-station-explorer-e0/package.md) are implemented. The remaining packages are proposed. Create its dated execution record and pin fixtures before implementation. The [execution plan](../exec-plans/20261230-station-explorer.md) coordinates delivery.
+The [Q0 read model](#q0-read-model), [Q1 evidence](#q1-evidence), [Q2 validation links](../work-packages/20261230-station-explorer-q2/package.md), [E0 explorer](../work-packages/20261230-station-explorer-e0/package.md) and [E1 profiles](../work-packages/20261230-station-explorer-e1/package.md) are implemented. The remaining packages are proposed. For each package, create a dated execution record and pin fixtures before implementation. The [execution plan](../exec-plans/20261230-station-explorer.md) coordinates delivery.
 
 | ID | Depends on | Deliverable and acceptance test |
 |---|---|---|
@@ -105,7 +105,7 @@ The [Q0 read model](#q0-read-model), [Q1 evidence](#q1-evidence) and [E0 explore
 | E3 | E1, E2 | Deliver cross-network comparisons. Verify matched dates, full-record mode, different offsets, missing overlap and the four-station limit with independent queries. |
 | E4 | E2, E3, Q2 and Q3 disposition | Package versioned static assets, downloads, methods and release notes. Rebuild from pinned sources, verify checksums and run desktop, mobile, keyboard and broken-link tests. A documented decision to withhold grades is a valid disposition. |
 
-E1 and Q2 can now proceed in parallel. The first useful release candidate is E1 with evidence visible. Grading research can proceed independently of the station and record views. Public deployment is a separate decision.
+E1 exposes Q2 evidence in the local explorer. E2 record inspection and Q3 grading research can proceed independently. Public deployment is a separate decision.
 
 ## Q0 read model
 
@@ -130,6 +130,8 @@ Count input evidence over complete days for ordinary fields, positive days for w
 Combine SNOTEL daily temperature or rain controls with their appropriate parameters. Never count a rejected pulse as an accepted control. Distinguish missing sensor history over the station span from absent observations in the selected sample. Use the native SNOTEL daylight flag. For GHCN use an explicitly labeled local solar-time midpoint daylight approximation from station coordinates and seasonal declination. Neither is a terrain shading estimate. Expose wind speed and vector availability, dew/RH companion derivation, solar routes and method and support for peak factors. An I7 monthly diagnostic may be absent even when a station factor applies.
 
 ## Q2 validation links
+
+[Build and verify Q2](../work-packages/20261230-station-explorer-q2/package.md) · [Inspect the E1 profiles](../work-packages/20261230-station-explorer-e1/package.md)
 
 Bind each Q1 key to a list of independent aggregate receipts for reconstruction components actually used on eligible dates. The list can be empty. Show the tested cohort, period, method, gap scenario, variable, error metric, unit, sample size, limitations and source. A linked component supplies context only. Never display it as a station-specific error bound, monthly validation score or grade. Exclude development-only scores. Preserve predictor reuse caveats and the distinction between internal gaps, absent sensors and observed or derived values.
 
