@@ -64,13 +64,10 @@ shasum -a256 -c "$art/predictors.sha256"
 duckdb -list < "$src/warnings.sql"
 shasum -a256 -c maxima.sha256 >/dev/null
 time bash "$src/publish.sh"
-time duckdb -readonly -list candidate.duckdb < "$src/check.sql" |tee checks.txt
-cmp checks.txt "$art/checks.txt"
-duckdb -readonly -list candidate.duckdb < "$src/reports.sql"
-for name in hourly coverage origins summary controls;do cmp "$art/$name.csv" "reports/$name.csv";done
+time bash "$src/audit.sh" candidate.duckdb "$art"
 dest=$raw/snotel-climate.duckdb
 if [[ -e $dest ]];then
- duckdb -readonly -list "$dest" < "$src/check.sql" |cmp - checks.txt
+ bash "$src/audit.sh" "$dest" "$art"
  echo "Replay matches the frozen archive reports. Preserved $dest."
 else
  chmod 400 candidate.duckdb
