@@ -1,0 +1,342 @@
+{
+  "snapshot_id": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+  "content": {
+    "schema": "cligen-snapshot-v1",
+    "scope": "full",
+    "b0_source_id": "0171464e7176c1d856c337c49e578efa3d8e65b69255d7198d30da731d49c959",
+    "parent": null,
+    "usage": "Local research snapshot. No redistribution grant. Preserve source notices and review provider terms before sharing.",
+    "groups": {
+      "common.climate": {
+        "role": "input",
+        "producer": "I0 Köppen-Geiger grid and Fullhart coefficients",
+        "interpretation": "Koppen-Geiger class grid with header and Fullhart factors.",
+        "b0_sha256": "03eec04e301928bc27e61127d9a7ebf77d13be26903a53cb5d7f0e82649611d9",
+        "files": 3,
+        "bytes": 9331880,
+        "inventory": {
+          "path": "inventory/common.climate.json",
+          "bytes": 388,
+          "sha256": "b389e94610b9bbdf77adff3ff8fcbdf6754f9a75128a846fe4ef3cfd2cb2bff4"
+        }
+      },
+      "common.i7": {
+        "role": "input",
+        "producer": "I2 paired development files mounted by I6",
+        "interpretation": "Paired development files and inventory only. Retain I2 donor IDs and native event clocks.",
+        "b0_sha256": "a7d02de9f50ec629663af6bc1c0508b3d4d70c08515d6e1a9a7b6f90ae778b97",
+        "files": 237,
+        "bytes": 3476175,
+        "inventory": {
+          "path": "inventory/common.i7.json",
+          "bytes": 33158,
+          "sha256": "14ba2f7f8bb8d70425d75ff28f1e3168cbe172bbee3337f7e682cdb44e073297"
+        }
+      },
+      "ghcn.catalog": {
+        "role": "input",
+        "producer": "NOAA GHCNh listing and acquisition",
+        "interpretation": "NOAA GHCNh 1980-2025. UTC report times and original element units, quality codes and remarks. No resampling.",
+        "b0_sha256": "daab70813bb3b4d363de4ab3dc0425cce2d4ad2064901b8b89cb6b2a3007547a",
+        "files": 3,
+        "bytes": 39776554,
+        "inventory": {
+          "path": "inventory/ghcn.catalog.json",
+          "bytes": 415,
+          "sha256": "6011e786ebe8da7d32f9ff9f804132215cf4f2eb9cd5ba210daa6bd8e88ec342"
+        }
+      },
+      "ghcn.clocks": {
+        "role": "decision",
+        "producer": "geo-tz winter offsets",
+        "interpretation": "Fixed winter offsets in hours, 2025-01-15.",
+        "b0_sha256": "34e1806c9db14e1becd57ad2b13a01c0a10453fad929c64a45b72239ea00740d",
+        "files": 1,
+        "bytes": 16186,
+        "inventory": {
+          "path": "inventory/ghcn.clocks.json",
+          "bytes": 131,
+          "sha256": "ec95648e931a9c6d96f89e102c5cbe3b4aaecd7d974252e03f94dff88832dd8f"
+        }
+      },
+      "ghcn.crn": {
+        "role": "input",
+        "producer": "NOAA USCRN hourly text",
+        "interpretation": "USCRN hourly products. Keep native clocks, raw text, packed fields and source receipts.",
+        "b0_sha256": "bc23f8653ed170c6970283c9f2633934b5d75f5cc4472e07eace06e26d8716bf",
+        "files": 2872,
+        "bytes": 6005993632,
+        "inventory": {
+          "path": "inventory/ghcn.crn.json",
+          "bytes": 465013,
+          "sha256": "3ebd05750500f766cfc4c4cc7d7b3f8071cacfc50855e1ad3ab9d4cdb132dd7f"
+        }
+      },
+      "ghcn.daily": {
+        "role": "input",
+        "producer": "GHCNd fixed-width monthly archive",
+        "interpretation": "GHCNd 3.35-upd-2026122518, US 1980-2025. Civil dates, native 269-byte lines. PRCP tenths of mm including M/Q/S flags.",
+        "b0_sha256": "2397085846367f3ca149a0c2ec63c058e62fe9ed2063e182025a1f50e6b65511",
+        "files": 44,
+        "bytes": 1468613824,
+        "inventory": {
+          "path": "inventory/ghcn.daily.json",
+          "bytes": 6105,
+          "sha256": "9ec1d1398400813eb7d54cf40021acfb81f42d7982de0d73d7e579693f031dd6"
+        }
+      },
+      "ghcn.donors": {
+        "role": "decision",
+        "producer": "station reconstruction dev_ids",
+        "interpretation": "Frozen membership, exclusions or review decisions. Apply the versioned network policy.",
+        "b0_sha256": "5e1083a4ec73f78f788bd0bdc987ce124fe8765d72fc0b3645e2097e53596a89",
+        "files": 1,
+        "bytes": 16272,
+        "inventory": {
+          "path": "inventory/ghcn.donors.json",
+          "bytes": 127,
+          "sha256": "816925d8ee4f6dc7ab35cf30881c7e1b44ea46d72f7f989b57b290160bf5edd4"
+        }
+      },
+      "ghcn.era": {
+        "role": "input",
+        "producer": "expanded and national Open-Meteo extraction",
+        "interpretation": "Copernicus ERA5 via Open-Meteo or PRISM. Read grid ID, time origin, offsets, accumulation shifts and units from paired JSON. Retain next-day PRISM boundary.",
+        "b0_sha256": "802752a6cbc868889a9a0910d6d5d94341ace39b32272341f30a4609089bec1d",
+        "files": 3142,
+        "bytes": 3972688624,
+        "inventory": {
+          "path": "inventory/ghcn.era.json",
+          "bytes": 422523,
+          "sha256": "6a1d27fd546502f91d94499cd58f59ce8d52cffd770b0191d67ccdbfc9d51e59"
+        }
+      },
+      "ghcn.exceptions": {
+        "role": "decision",
+        "producer": "reviewed sensor intervals and v3 rain evidence",
+        "interpretation": "Frozen membership, exclusions or review decisions. Apply the versioned network policy.",
+        "b0_sha256": "024e35c3b3a65e2ec84f697ddd1161f96444cc371f804bd1501c70765679eb4e",
+        "files": 4,
+        "bytes": 165639,
+        "inventory": {
+          "path": "inventory/ghcn.exceptions.json",
+          "bytes": 544,
+          "sha256": "f564d2fc8a27be43f04a7394200bb50b1238d0a4374c391ffefc4848d6a67353"
+        }
+      },
+      "ghcn.hourly": {
+        "role": "input",
+        "producer": "NOAA GHCNh by year",
+        "interpretation": "NOAA GHCNh 1980-2025. UTC report times and original element units, quality codes and remarks. No resampling.",
+        "b0_sha256": "83fb06eb9093b446964cf8dbc47dd6e51398a82ebc9c2b3c9fc9a3a7cca6c955",
+        "files": 166575,
+        "bytes": 85149768186,
+        "inventory": {
+          "path": "inventory/ghcn.hourly.json",
+          "bytes": 25843090,
+          "sha256": "985b1de69cb477f86353c9acad12af34b6fc6512acf4b8d4a16478142de39bbf"
+        }
+      },
+      "ghcn.metadata": {
+        "role": "input",
+        "producer": "GHCNd acquisition",
+        "interpretation": "GHCNd 3.35-upd-2026122518, US 1980-2025. Civil dates, native 269-byte lines. PRCP tenths of mm including M/Q/S flags.",
+        "b0_sha256": "3dec997059a8a6720c9d007026288a2e1fa086ec36d02be34ec7ab24b6cdebab",
+        "files": 6,
+        "bytes": 47864543,
+        "inventory": {
+          "path": "inventory/ghcn.metadata.json",
+          "bytes": 826,
+          "sha256": "a5a6015010ba919fad9cab484fdc83feffe7589facf9585d9390037456bc396a"
+        }
+      },
+      "ghcn.obstime": {
+        "role": "input",
+        "producer": "O7 NOAA by-station reports",
+        "interpretation": "NOAA by-station PRCP dates, tenths of mm and original report HHMM. Retain source and flags.",
+        "b0_sha256": "8ed6cd950157d4e4e87d00203e279928b5528140fc1c0696eb75e3a283645f49",
+        "files": 85,
+        "bytes": 995527,
+        "inventory": {
+          "path": "inventory/ghcn.obstime.json",
+          "bytes": 12092,
+          "sha256": "6af17c65e394f0b4cbc11141e71d6c17e9569f419d91671a181a1bcc3dd57f36"
+        }
+      },
+      "ghcn.prism": {
+        "role": "input",
+        "producer": "expanded PRISM packing",
+        "interpretation": "Copernicus ERA5 via Open-Meteo or PRISM. Read grid ID, time origin, offsets, accumulation shifts and units from paired JSON. Retain next-day PRISM boundary.",
+        "b0_sha256": "ae20a37286ea07c8ac0e0e4c0492eac7c6389c00ecc928f35e19386d0f077b8a",
+        "files": 4,
+        "bytes": 74286729,
+        "inventory": {
+          "path": "inventory/ghcn.prism.json",
+          "bytes": 525,
+          "sha256": "38dfa77479d7b4818cbde09fb8d690ab5198f728739d3217f780e120d69f4a69"
+        }
+      },
+      "ghcn.solar": {
+        "role": "input",
+        "producer": "national solar packing and transfer donor inventory",
+        "interpretation": "USCRN hourly products. Keep native clocks, raw text, packed fields and source receipts.",
+        "b0_sha256": "4e833e5466260cefb8d1c668d8610902cdba88350c58a1748f2c6677a9f4efb3",
+        "files": 286,
+        "bytes": 96224724,
+        "inventory": {
+          "path": "inventory/ghcn.solar.json",
+          "bytes": 42259,
+          "sha256": "d399c5da941949f155008835d79528be46839fb61ed6604ac04a6215bceda7c6"
+        }
+      },
+      "ghcn.terrain": {
+        "role": "input",
+        "producer": "GDAL samples of NED 2024",
+        "interpretation": "USGS 2024 NED sampled support only. No live DEM paths.",
+        "b0_sha256": "3e270d4fbd30e320d2214404a5bb03faa39cd17905713ea872dc7a807c30a5fa",
+        "files": 4,
+        "bytes": 2041431,
+        "inventory": {
+          "path": "inventory/ghcn.terrain.json",
+          "bytes": 532,
+          "sha256": "3d40f2d011ec410e2a95695716a03b3cafaff05df2b3acbab56cb33cb9087042"
+        }
+      },
+      "snotel.catalog": {
+        "role": "input",
+        "producer": "AWDB inventory and request planner",
+        "interpretation": "NRCS AWDB. Preserve requested periods, sensor ordinals, quality flags and stored units. Hourly and daily period keys use local epoch hours and roster offsets.",
+        "b0_sha256": "3b77ff4e971201df3803d937dffe96aabd579714b825376d38a1245ee0faf1e2",
+        "files": 204,
+        "bytes": 75901318,
+        "inventory": {
+          "path": "inventory/snotel.catalog.json",
+          "bytes": 31199,
+          "sha256": "91fc8c90bcc8812145d8336de983b0c68e28268d1336c8504f485daabe09268a"
+        }
+      },
+      "snotel.forcing": {
+        "role": "input",
+        "producer": "climate v1 extraction",
+        "interpretation": "Copernicus ERA5 via Open-Meteo or PRISM. Read grid ID, time origin, offsets, accumulation shifts and units from paired JSON. Retain next-day PRISM boundary.",
+        "b0_sha256": "f8f74fab895686fbcd5b3c0a343b9e6bc440f406405ed5518139526fb5e3e616",
+        "files": 2876,
+        "bytes": 596727097,
+        "inventory": {
+          "path": "inventory/snotel.forcing.json",
+          "bytes": 424656,
+          "sha256": "ade0151546be7961e4c33f921c927b8a9fa68c236e62865264a652190eb8dba7"
+        }
+      },
+      "snotel.porter": {
+        "role": "decision",
+        "producer": "Porter Canyon reconciliation",
+        "interpretation": "Frozen membership, exclusions or review decisions. Apply the versioned network policy.",
+        "b0_sha256": "b450cbb3a460966ea7486805dee24b2ecf17f9c2f25e3549552d0e54f3e5715d",
+        "files": 3,
+        "bytes": 1648,
+        "inventory": {
+          "path": "inventory/snotel.porter.json",
+          "bytes": 390,
+          "sha256": "e2a0d9f6584cf541ee2f5624975ca6f33e66c7c24dfe47ceee5c4feabfe3b030"
+        }
+      },
+      "snotel.precip": {
+        "role": "input",
+        "producer": "precipitation validation and PRISM acquisition",
+        "interpretation": "Copernicus ERA5 via Open-Meteo or PRISM. Read grid ID, time origin, offsets, accumulation shifts and units from paired JSON. Retain next-day PRISM boundary.",
+        "b0_sha256": "5492346e0c09fc7406347ddf8739355f756cf41a208934ef72379efa8ab6692c",
+        "files": 964,
+        "bytes": 48824318,
+        "inventory": {
+          "path": "inventory/snotel.precip.json",
+          "bytes": 133618,
+          "sha256": "32a1a4b6070e2f22ef82b7ed737c3765f07b85414c39f9f775a45d95dbedb6df"
+        }
+      },
+      "snotel.primary": {
+        "role": "input",
+        "producer": "AWDB primary pack",
+        "interpretation": "NRCS AWDB. Preserve requested periods, sensor ordinals, quality flags and stored units. Hourly and daily period keys use local epoch hours and roster offsets.",
+        "b0_sha256": "1140dde53c0440df1144f2022736a3e82e080ffcce04588da6e704ff2c65ebed",
+        "files": 28438,
+        "bytes": 5039395392,
+        "inventory": {
+          "path": "inventory/snotel.primary.json",
+          "bytes": 5056323,
+          "sha256": "45394876d41287d0858dcb27f738020c200eeadd4d425811067fe9bd30458718"
+        }
+      },
+      "snotel.supplement": {
+        "role": "input",
+        "producer": "AWDB weather pack",
+        "interpretation": "NRCS AWDB. Preserve requested periods, sensor ordinals, quality flags and stored units. Hourly and daily period keys use local epoch hours and roster offsets.",
+        "b0_sha256": "d9a5c618118f92eeb60ea3af8f7db70091fa36d98ccebe59d2d5d06b69b64c12",
+        "files": 8604,
+        "bytes": 1137518008,
+        "inventory": {
+          "path": "inventory/snotel.supplement.json",
+          "bytes": 1509774,
+          "sha256": "f74217ca7eb0cd14be0cdd9e2c08a10633e6c73fdb420198f9919d452e01fea0"
+        }
+      },
+      "snotel.thermal": {
+        "role": "input",
+        "producer": "thermal validation extraction",
+        "interpretation": "Copernicus ERA5 via Open-Meteo or PRISM. Read grid ID, time origin, offsets, accumulation shifts and units from paired JSON. Retain next-day PRISM boundary.",
+        "b0_sha256": "97ba7cb9baaefb910b916d25291c8a92bdef1e65448963a3cc7bc33d20bbf780",
+        "files": 960,
+        "bytes": 229083172,
+        "inventory": {
+          "path": "inventory/snotel.thermal.json",
+          "bytes": 134401,
+          "sha256": "9a5dc3e554eafa340ec3f46b472bca84ce91a19f93cd00f542a89e1194e98768"
+        }
+      }
+    },
+    "daily": {
+      "controls": 8830083,
+      "first_month": "1980-01-01",
+      "last_month": "2025-12-01",
+      "leap_controls": "6111",
+      "monthly_rows": 41265925,
+      "parity": "pass",
+      "prcp_rows": "8055574",
+      "stations": 78513,
+      "target_stations": 1077,
+      "traces": "962364"
+    },
+    "calendar": {
+      "awdb_first_utc": "2024-01-01 08:00:00",
+      "awdb_last_utc": "2025-01-01 07:00:00",
+      "awdb_mask": "2365efc2d147247d842507b3eac23abf885158d44d23d7e4a6287ef0f92c925d",
+      "awdb_slots": 8783,
+      "awdb_temperatures": 8783,
+      "ghcn_hours": 8784,
+      "ghcn_mask": "7423ed1fa7532cd59a1e39a0be0d93be2eb3d95967e6c747e4e3300c2fc50515",
+      "ghcn_reports": 105408,
+      "ghcn_temp_hours": 8781,
+      "hours_in_year": 8784,
+      "leap_hours": 24,
+      "prcp_flags": "8cd082dc6863578ea25771a8f9e89c3e24948a972e12b008a633f61e4299d9da",
+      "prcp_months": 12,
+      "temperatures": 105354,
+      "unique_stamps": 105408
+    },
+    "receipts": {
+      "no_response": 16008,
+      "pairs": {
+        "ghcn.era": 1570,
+        "ghcn.obstime": 42,
+        "ghcn.prism": 2,
+        "snotel.forcing": 1438,
+        "snotel.precip": 482,
+        "snotel.primary": 8947,
+        "snotel.supplement": 2865,
+        "snotel.thermal": 480
+      },
+      "partial": 800,
+      "responses": 11812
+    }
+  }
+}

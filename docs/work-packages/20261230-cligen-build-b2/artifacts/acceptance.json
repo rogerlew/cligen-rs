@@ -1,0 +1,67 @@
+{
+  "receipt": {
+    "b0_source_id": "0171464e7176c1d856c337c49e578efa3d8e65b69255d7198d30da731d49c959",
+    "bytes": 103998710879,
+    "calendar": {
+      "awdb_first_utc": "2024-01-01 08:00:00",
+      "awdb_last_utc": "2025-01-01 07:00:00",
+      "awdb_mask": "2365efc2d147247d842507b3eac23abf885158d44d23d7e4a6287ef0f92c925d",
+      "awdb_slots": 8783,
+      "awdb_temperatures": 8783,
+      "ghcn_hours": 8784,
+      "ghcn_mask": "7423ed1fa7532cd59a1e39a0be0d93be2eb3d95967e6c747e4e3300c2fc50515",
+      "ghcn_reports": 105408,
+      "ghcn_temp_hours": 8781,
+      "hours_in_year": 8784,
+      "leap_hours": 24,
+      "prcp_flags": "8cd082dc6863578ea25771a8f9e89c3e24948a972e12b008a633f61e4299d9da",
+      "prcp_months": 12,
+      "temperatures": 105354,
+      "unique_stamps": 105408
+    },
+    "daily": {
+      "controls": 8830083,
+      "first_month": "1980-01-01",
+      "last_month": "2025-12-01",
+      "leap_controls": "6111",
+      "monthly_rows": 41265925,
+      "parity": "pass",
+      "prcp_rows": "8055574",
+      "stations": 78513,
+      "target_stations": 1077,
+      "traces": "962364"
+    },
+    "files": 215316,
+    "groups": 22,
+    "parent": null,
+    "receipts": {
+      "no_response": 16008,
+      "pairs": {
+        "ghcn.era": 1570,
+        "ghcn.obstime": 42,
+        "ghcn.prism": 2,
+        "snotel.forcing": 1438,
+        "snotel.precip": 482,
+        "snotel.primary": 8947,
+        "snotel.supplement": 2865,
+        "snotel.thermal": 480
+      },
+      "partial": 800,
+      "responses": 11812
+    },
+    "schema": "cligen-snapshot-v1",
+    "scope": "full",
+    "snapshot_id": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7"
+  },
+  "checks": {
+    "matching_exports": 2,
+    "identical_manifests": true,
+    "offline_full_verifications": 3,
+    "export_ms": 164553,
+    "verify_ms": 61057,
+    "rehearsal_verify_ms": 77765,
+    "insufficient_space_refused": true,
+    "staging": "APFS clonefile and fresh daily Parquet",
+    "pinned_verify_ms": 56539
+  }
+}

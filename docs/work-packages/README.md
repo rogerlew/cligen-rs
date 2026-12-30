@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-cligen-build-b2](20261230-cligen-build-b2/package.md) | EXECUTED-COMPLETE — 215,316 portable payloads verified offline across both networks. Daily controls matched and relocation preserved observed masks. |
 | [20261230-cligen-build-b1](20261230-cligen-build-b1/package.md) | EXECUTED-COMPLETE — Rust planner, stage receipts and atomic publication verified on two synthetic networks. Zero partitions executed on repeat. |
 | [20261230-cligen-build-b0](20261230-cligen-build-b0/package.md) | EXECUTED-COMPLETE — Frozen GHCN and SNOTEL inputs, 54 relation signatures, station masks, I7 panel and measured disk budget. |
 | [20261230-cligen-build-design](20261230-cligen-build-design/package.md) | EXECUTED-COMPLETE — [Build system design](../specifications/SPEC-CLIGEN-BUILD.md) and [B0–B6 plan](../exec-plans/20261230-cligen-build.md) for reproducible GHCN and SNOTEL databases. |

@@ -1,5 +1,6 @@
 [package]
 name = "cligen-build"
+default-run = "cligen-build"
 version = "0.1.0"
 edition = "2024"
 publish = false

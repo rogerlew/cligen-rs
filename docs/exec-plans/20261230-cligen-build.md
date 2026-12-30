@@ -13,7 +13,7 @@ after proof of recovery.
 - [x] 2026-12-30 18:00 UTC. Recorded the [design and local evidence](../work-packages/20261230-cligen-build-design/package.md) and proposed [CLI and data contract](../specifications/SPEC-CLIGEN-BUILD.md).
 - [x] 2026-12-30 18:26 UTC. [B0](../work-packages/20261230-cligen-build-b0/package.md) froze the inventory, signatures and disk budget.
 - [x] 2026-12-30 18:53 UTC. [B1](../work-packages/20261230-cligen-build-b1/package.md) verified the Rust planner, receipts, recovery and publication on fixtures.
-- [ ] B2. Produce the portable snapshot and validate offline intake.
+- [x] 2026-12-30 19:34 UTC. [B2](../work-packages/20261230-cligen-build-b2/package.md) verified portable intake, daily parity and relocation.
 - [ ] B3. Rebuild GHCN v4 with the new runner.
 - [ ] B4. Rebuild SNOTEL v3 with the new runner.
 - [ ] B5. Prove clean, independent rebuilds and combined publication.
@@ -40,6 +40,10 @@ and resolve it before claiming parity. SNOTEL clips one initial hour at
 
 ## Decision Log
 
+- 2026-12-30. Export unchanged inputs as independent APFS clones on
+  the research volume. Preserve all GHCN-Daily flags in fixed-width
+  Parquet. Pin the accepted ID separately from the movable directory.
+
 - 2026-12-30. Use an independent Rust package at `research/cligen-build/`
   with a locked dependency graph. Keep the generator workspace separate.
   Reuse scientific kernels and SQL. Make the build graph explicit in Rust.
@@ -53,8 +57,11 @@ and resolve it before claiming parity. SNOTEL clips one initial hour at
 ## Outcomes & Retrospective
 
 B1 passed on synthetic stations. The first run executed 12 partitions,
-the repeat zero. B2 must translate B0 source identities without importing
-old validation workspaces. Budget 96 GiB free
+the repeat zero. Two B2 exports produced identical manifests. The
+offline reader verified 215,316 payloads and relocated a nine-file
+sample with the historical directories denied. Reproduce intake with
+the [B2 commands](../../research/cligen-build/README.md#b2-portable-intake).
+B3 and B4 still require space. Budget 96 GiB free
 for sequential builds with transient publication copies, 108 GiB for
 concurrent builds or 218 GiB including a local input copy. The design
 volume had 17.92 GiB free during B0. At B5 record the old and
@@ -264,3 +271,6 @@ assumptions and strict provenance risk before starting the build engine.
 
 Revision 2026-12-30 B1. Recorded verified engine capabilities, runnable
 fixture commands and the boundary between synthetic and real inputs.
+
+Revision 2026-12-30 B2. Recorded portable input verification, relocation,
+the operator commands and outstanding production build budgets.

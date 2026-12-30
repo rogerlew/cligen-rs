@@ -1,6 +1,6 @@
 # Reproducible climate database builds
 
-**B1 fixtures implemented • production v1 proposed** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
+**B1 fixtures and B2 intake implemented • production builds proposed** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
 
 A clean checkout, a locked toolchain and a documented input snapshot must
 suffice to rebuild either station database offline. The second build must
@@ -67,8 +67,8 @@ only, after candidate construction. No stage may discover inputs in
 
 ## Operator interface
 
-The commands below describe the interface. Only the B1 fixture adapter
-is implemented. See the [operator guide](../../research/cligen-build/README.md) for runnable paths. `--snapshot` selects the manifest and its parent directory is the
+The commands below describe the interface. The B1 fixture adapter and B2 intake tool
+are implemented. See the [operator guide](../../research/cligen-build/README.md) for runnable paths. `--snapshot` selects the manifest and its parent directory is the
 read-only input root. `--store` names a separate build root. Both options
 are required. Select exactly one of `--all` or `--network ghcn|snotel`.
 The default is offline. Missing files produce a list of logical IDs and
@@ -287,3 +287,27 @@ and the full source snapshot ID. Release IDs use the network projection
 of that snapshot so changes to unrelated inputs preserve the other
 publication. A run records the global ID. B1 accepts no cleanup
 application. B2–B5 introduce actual intake and scientific verification.
+
+## B2 portable intake
+
+`cligen-snapshot` is the offline Rust migration and verification tool.
+`export --repo ROOT --index FILE --output DIR` selects the pinned B0
+input and decision groups from the migration index. The index is only
+needed at export. The output uses independent copy-on-write files on
+APFS by default. `--copy` requests physical copies. Fail on drift or
+insufficient space. Never replace a published snapshot.
+`verify --snapshot DIR/snapshot.json --expect ID` checks the portable manifest,
+partition inventories and payload digests without opening the migration
+sources. Pin the ID from the separate B2 acceptance receipt. Omitting
+`--expect` only verifies internal consistency. Both export and sample
+require a fresh destination and a fresh adjacent staging directory.
+`sample --snapshot DIR/snapshot.json --output DIR` exports a
+small, explicitly non-production relocation fixture from that snapshot.
+
+The `cligen-snapshot-v1` manifest binds the B0 source ID, scope, source
+group identities and sorted partition inventories. Paths are relative to
+the snapshot root. Input identity includes SHA-256 and byte count.
+Preserve absent requests separately from missing files. The snapshot
+contains no prior climate databases, validation labels or model outputs.
+Daily observations are fixed-width records in Parquet with station and
+source tables. The fixture-only build adapter remains separate.

@@ -24,7 +24,6 @@ archives and caches until independent recovery is proven. Follow the
 
 | Package | Deliverable | Exit evidence |
 |---|---|---|
-| B2 | Portable source and predictor snapshots | Offline intake, including lossless daily GHCN controls and AWDB metadata |
 | B3 | GHCN v4 reconstruction | All 1,077 stations match without previous weather or climate databases |
 | B4 | SNOTEL v3 reconstruction | All 652 stations match without v1 or v2, including Porter Canyon |
 | B5 | Isolated clean rebuild of both networks | Independent table equivalence, reader checks and no-op replay |
@@ -32,7 +31,8 @@ archives and caches until independent recovery is proven. Follow the
 
 [B0](work-packages/20261230-cligen-build-b0/package.md) froze the reference signatures and disk budget.
 [B1](work-packages/20261230-cligen-build-b1/package.md) verified the Rust engine on synthetic stations.
-B2 establishes portable inputs. B3 and B4 can then proceed separately before B5. Enable deletion of disposable build
+[B2](work-packages/20261230-cligen-build-b2/package.md) verified the portable snapshot offline.
+B3 and B4 can proceed separately before B5. Enable deletion of disposable build
 outputs only after B5 passes.
 
 ## Observed U.S. hourly forcing

@@ -61,7 +61,7 @@ They govern admission, not process-wide OS quotas. Each partition reserves
 The [build contract](../../docs/specifications/SPEC-CLIGEN-BUILD.md)
 defines the input and output schemas. This fixture only tests data movement,
 dependency tracking and publication. Scientific kernels and production
-snapshot support follow in B2–B5.
+builds follow in B3–B5.
 
 ### Development checks
 
@@ -74,3 +74,63 @@ cargo test --offline --locked
 Run the ordinary debug tests to include commit-boundary fault injection.
 The tests use disposable stores. The release binary ignores the debug
 fault environment variable.
+
+## B2 portable intake
+
+Run the following from the checkout root. Use the same pinned DuckDB CLI
+as above. The portable reader needs the executable, DuckDB and the entire
+snapshot directory. The [acceptance receipt](../../docs/work-packages/20261230-cligen-build-b2/artifacts/acceptance.json)
+supplies a trusted ID. Keep it separate from any data copy under test.
+
+```bash
+src=research/cligen-build
+b2=docs/work-packages/20261230-cligen-build-b2
+export CARGO_TARGET_DIR="$PWD/$src/target"
+cargo build --release --locked --offline --manifest-path "$src/Cargo.toml" --bin cligen-snapshot
+exe="$CARGO_TARGET_DIR/release/cligen-snapshot"
+snapshot="$b2/raw/portable/snapshot.json"
+id=$(jq -er .receipt.snapshot_id "$b2/artifacts/acceptance.json")
+"$exe" verify --snapshot "$snapshot" --expect "$id"
+```
+
+After moving the directory, change `snapshot` to the new manifest path.
+Verification reads every payload and checks the request queues, sidecars,
+calendar probes and inventory. Without `--expect` it checks internal
+consistency alone. Restore a damaged file at its reported relative path
+with the expected SHA-256 and verify again. Keep unrelated files, even
+logs, outside the snapshot. The B1 fixture runner still takes its own
+synthetic inputs. B3 and B4 implement the scientific consumers.
+
+### One-time migration from the B0 machine
+
+Only export needs the historical checkout. Use the B0 `index.tsv`, or
+regenerate it with [B0 replay](../ghcn-rs/build-audit/replay.sh) and
+select `index.tsv` in its printed audit directory. The exporter checks
+the pinned source groups and the frozen station bounds from
+`20261230-ghcn-climate/raw/sites.csv` used only to test daily controls.
+Choose a fresh destination with an existing parent. This example uses
+the variables above and creates a separate copy.
+
+```bash
+index=docs/work-packages/20261230-cligen-build-b0/raw/index.tsv
+out="$b2/raw/second-export"
+"$exe" export --repo . --index "$index" --output "$out"
+"$exe" verify --snapshot "$out/snapshot.json" --expect "$id"
+```
+
+The default requires a common APFS volume. Use `--copy` for physical
+copies, including migration to another filesystem. Allow the indexed
+input size for that mode plus 4 GiB of conversion space and the default
+10 GiB reserve (`--reserve-bytes`). Hashing uses Rayon. Set `--threads`
+to limit workers. DuckDB uses up to eight threads, a single writer thread
+per daily export, an 8 GiB buffer limit and no spill. Failed nonempty
+`.partial` directories stay available for diagnosis. Choose a fresh
+destination for a retry. Verify an existing export in place.
+
+On macOS, run the relocation test with `jq` and `sandbox-exec`. Use a
+fresh proof directory outside `docs/work-packages`. The script moves
+one sidecar in its second disposable copy, then restores and retests it.
+
+```bash
+bash research/cligen-build/relocation.sh "$snapshot" "$PWD/target/b2-proof"
+```
