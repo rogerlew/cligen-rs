@@ -1,4 +1,4 @@
-panel,scope,model,stations,hours,controlled_by_extension,mm,estimated,mae,rmse,pct_bias
+panel,scope,model,stations,hours,hours_in_extension_windows,mm,estimated,mae,rmse,pct_bias
 primary,all,D5,350,631258,94220,98475.7,81623.212,0.1808633,1.1096112,-17.1133
 primary,all,O5,350,631258,94220,98475.7,83762.085,0.1807112,1.1107733,-14.9414
 primary,all,O7,350,631258,94220,98475.7,82211.54,0.1799415,1.1038859,-16.5159

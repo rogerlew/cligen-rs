@@ -1,0 +1,8 @@
+cohort,aligned,status,hhmm,days,stations
+daily,false,blank,"",60019,35
+daily,false,midnight,2400,25553,14
+daily,false,whole,0700,3553,2
+daily,false,whole,0800,5622,4
+daily,false,whole,1600,1138,1
+hourly,false,blank,"",1808,1
+hourly,false,midnight,2400,14588,8

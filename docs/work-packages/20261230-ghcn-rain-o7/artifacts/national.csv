@@ -1,0 +1,5 @@
+cohort,stations,previously_fit,aligned,extended,fallback_only,supported,insufficient,gains,losses,complete_months
+all,1077,1048,1014,1,62,746,331,0,0,10147
+daily,656,627,602,1,53,422,234,0,0,5593
+hourly,219,219,213,0,6,153,66,0,0,2122
+published,202,202,199,0,3,171,31,0,0,2432
