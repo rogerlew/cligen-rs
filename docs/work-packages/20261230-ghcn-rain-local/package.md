@@ -21,3 +21,7 @@ Compute each depth factor as (observed + 100 mm) / (estimated + 100 mm), bounded
 ### Decision
 
 Primary comparison is C5 against C3 on the mean across stations of the absolute **net** gap depth error per hidden hour. Pool all durations and both geometries within a station first. Compare paired changes by resampling stations within each network 2,000 times. Also report gap depth MAE, hourly MAE, completed daily peak MAE, hidden heavy peaks above 10 mm/h, false wet and missed wet gaps and aggregate bias by network, duration and midnight status. Compare C6 and L0 as diagnostics. Do not promote on aggregate bias alone or ignore damage to storm peaks or typical errors. Any further model change requires fresh evidence.
+
+### Preflight before fitting
+
+The mask schedules 91,385 gaps over 14,917,320 slots, with 9,863,290 visible reports and 637,427 withheld answers. All 85,362 complete gaps enter scoring, 64,777 at 256 USC sites and 20,585 at 93 USW sites. Any naturally missing hour inside a scheduled gap excludes that gap. All 349 sites are distinct from the previous validation roster and from donors.
