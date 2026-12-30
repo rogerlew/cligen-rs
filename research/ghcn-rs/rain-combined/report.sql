@@ -34,7 +34,7 @@ COPY (SELECT kind,coalesce(network,'all') AS cohort,coalesce(band,'all') AS cove
  round(sum(day_depth_ae)/nullif(sum(dates),0),6) AS daily_depth_mae,
  round(sum(day_peak_ae)/nullif(sum(dates),0),6) AS daily_peak_mae,
  round(100*(sum(depth)/nullif(sum(actual),0)-1),4) AS pct_bias,
- countif(actual>0) AS wet,countif(actual=0 AND depth>0) AS false_wet,countif(actual>0 AND depth=0) AS missed_wet,
+ countif(actual>1e-12) AS wet,countif(actual<=1e-12 AND depth>1e-12) AS false_wet,countif(actual>1e-12 AND depth<=1e-12) AS missed_wet,
  countif(peak>10) AS heavy,round(avg(high) FILTER(peak>10),4) AS estimated_heavy,round(avg(peak) FILTER(peak>10),4) AS reported_heavy
  FROM blocks GROUP BY GROUPING SETS ((kind,model),(kind,network,model),(kind,band,model),(kind,controls,model),
  (kind,midnight,gap,model),(kind,shifted>0,model))
@@ -65,3 +65,7 @@ COPY (SELECT kind,model,CASE WHEN a.station IS NOT NULL THEN 'midnight'
 COPY (SELECT network,aligned,model,count(DISTINCT station) AS stations,sum(known) AS hours,
  round(sum(ae)/sum(known),8) AS mae,round(sqrt(sum(se)/sum(known)),8) AS rmse,round(sum(depth-actual)/sum(known),8) AS bias
  FROM d WHERE panel AND known>0 GROUP BY ALL ORDER BY 1,2,3) TO '../artifacts/panel-native.csv' (HEADER);
+COPY (SELECT network,known=gap AS whole,model,sum(known) AS hours,
+ round(sum(actual)/sum(known),6) AS reported,round(sum(depth)/sum(known),6) AS reconstructed,
+ round(sum(ae)/sum(known),6) AS mae,round(sqrt(sum(se)/sum(known)),6) AS rmse,round(100*sum(used)/sum(known),4) AS pct_constrained
+ FROM d WHERE known>0 GROUP BY ALL ORDER BY 1,2,3) TO '../artifacts/completeness.csv' (HEADER);
