@@ -1,0 +1,9 @@
+network|status|cells|multiple_receipts
+GHCN|linked|6706|1188
+GHCN|observed|3249|0
+GHCN|partial|14758|1188
+GHCN|unavailable|26191|0
+SNOTEL|linked|31093|8096
+SNOTEL|observed|408|0
+SNOTEL|partial|55474|37892
+SNOTEL|unavailable|77329|0
