@@ -1,0 +1,13 @@
+panel,model,n,above90,above99
+10_to_25mm,Depth,5707,554,16
+10_to_25mm,Local,5707,490,30
+10_to_25mm,MX,5707,614,228
+10_to_25mm,Season,5707,0,0
+ge25mm,Depth,3000,295,31
+ge25mm,Local,3000,260,40
+ge25mm,MX,3000,156,52
+ge25mm,Season,3000,0,0
+ge50mm,Depth,709,72,8
+ge50mm,Local,709,68,11
+ge50mm,MX,709,30,11
+ge50mm,Season,709,0,0

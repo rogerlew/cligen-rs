@@ -1,0 +1,10 @@
+panel,model,n,better_i30,better_alpha,median_delta_i30
+all,Depth,118,90,115,-0.7357
+all,Local,118,112,118,-0.9549
+all,Season,118,80,69,-0.3197
+ge25mm,Depth,105,81,78,-5.9534
+ge25mm,Local,105,89,86,-6.4062
+ge25mm,Season,105,69,71,-1.8893
+wi_le_1,Depth,118,86,117,-0.5296
+wi_le_1,Local,118,109,118,-0.7657
+wi_le_1,Season,118,67,73,-0.1541
