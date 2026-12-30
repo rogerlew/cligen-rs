@@ -1,6 +1,6 @@
 # Daily precipitation and C5 on less complete records
 
-IN PROGRESS · feat/ghcn from b17b657a · 2026-12-30
+EXECUTED-COMPLETE · feat/ghcn from b17b657a · 2026-12-30
 
 ## Protocol before fitting
 
@@ -50,3 +50,7 @@ Run `zsh research/ghcn-rs/rain-combined/panel/time.zsh 8` with the native cache 
 - The same reviewer separately checked the external scoring and receipt contract, MICE request identity, expected counts and timing, without access to the private predictions or authentication material. The review passed. The independent gate performed the private authentication.
 
 After the count fix the native replay took 40.73 s with cached ERA5, including compilation steps and tests. Fitting and writing the five main model branches took 7.41 s. The separate cutoff diagnostic runs outside that timing. All 22 file checks matched, including the native intermediates, summaries and MICE comparison. Workspace formatting, Clippy and tests passed (256 passed and 10 ignored). Native research examples passed release tests, formatting and release Clippy with warnings denied. No production functions changed.
+
+## Disposition
+
+Use the [matched WEPPCLIFF comparison](results.md) for the external baseline and the [full native experiment](native.md) for coverage. MICE returned a validated 48-station aggregate. PHIGI returned only a failure code. The gate confirmed cleanup of both disposable runs, synthetic environments, private bundle, scoring inputs and logs. All scores use the frozen candidate. Retain the existing daily screen and C5/F4 fallback as research candidates. Do not apply the fitted reporting-time expansion to production.

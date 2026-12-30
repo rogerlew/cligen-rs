@@ -18,6 +18,8 @@ Each hour gets equal weight. Bias means prediction minus observation. The estima
 
 The external system received the masked station series, site metadata and ERA5 daily non-rain weather. Rust additionally used gridded precipitation, nearby gauges and screened daily precipitation. The comparison measures each configured system. It cannot isolate the effect of the algorithm from the inputs.
 
+WEPPCLIFF-Python PHIGI used the identical 48-site input digest, case list and frozen Rust comparator. Its [registered attempt](artifacts/receipts/65d8984b-0b2c-4db5-8cd2-04e428d57602.json) returned `run_failed`. The [47.538 seconds](artifacts/receipts/65d8984b-0b2c-4db5-8cd2-04e428d57602.timing.json) measure time spent attempting the job. No PHIGI prediction or score was released.
+
 ### Timing
 
 At eight workers [MICE](artifacts/receipts/60d2c567-bbad-4fa3-80d7-3d6f9c998fdd.timing.json) took 59.694 s plus 2.910 s for independent scoring. The [native median](artifacts/native-timing.csv) covers three eight-worker prediction runs, each matching the frozen station outputs byte for byte. Native timing includes loading the cached inputs, generating the native comparison branches together and writing Parquet. MICE timing covers the isolated station batch. These are observed wall times with different invocation and output costs. Both exclude acquisition, dependency installation, staging and scoring.

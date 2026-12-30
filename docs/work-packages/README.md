@@ -24,7 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
-| [20261230-ghcn-rain-combined](20261230-ghcn-rain-combined/package.md) | IN PROGRESS — Tested daily controls and C5 in less complete windows, with a matched WEPPCLIFF panel. |
+| [20261230-ghcn-rain-combined](20261230-ghcn-rain-combined/package.md) | EXECUTED-COMPLETE — Tested daily controls and C5 in less complete windows, with a matched WEPPCLIFF panel. |
 | [20261230-ghcn-rain-clock](20261230-ghcn-rain-clock/package.md) | EXECUTED-COMPLETE — Tested two local start-hour adjustments at 349 stations. Retain C5 for unconstrained partial days. |
 | [20261230-ghcn-rain-local](20261230-ghcn-rain-local/package.md) | EXECUTED-COMPLETE — Local C3 calibration reduced mean station water imbalance by 13.9%. Check the nighttime deficit before deployment. |
 | [20261230-ghcn-rain-partial](20261230-ghcn-rain-partial/package.md) | EXECUTED-COMPLETE — Adjacent reports reduced typical gap error. Withhold the analogue model because of depth loss and false wet gaps. |
