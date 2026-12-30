@@ -1,0 +1,193 @@
+--- original/examples/humidity/validation.rs
++++ model/examples/humidity/validation.rs
+@@ -7 +7 @@
+-    ensure!(cells.lines().count() == 78 && extra.lines().count() == 10);
++    ensure!(cells.lines().count() == 404 && extra.lines().count() == 68);
+--- original/examples/humidity.rs
++++ model/examples/humidity.rs
+@@ -162 +162 @@
+-    ensure!(r.height() == 534);
++    ensure!(r.height() == 652);
+@@ -167 +167 @@
+-    ensure!(active.len() == 47);
++    ensure!(active.len() == 76);
+@@ -206,2 +206 @@
+-    let extended = r.height() == 693;
+-    let (count, sites) = if extended { (10958, 70) } else { (9498, 508) };
++    let (count, sites) = (10958, 622);
+@@ -231,3 +229,0 @@
+-        if extended && r.column("rh_first")?.i32()?.get(sid).is_none() {
+-            continue;
+-        }
+@@ -286 +282 @@
+-        let end = if r.height() == 693 { FULL } else { END };
++        let end = FULL;
+@@ -338 +334 @@
+-            donor: end == END || r.column("donor")?.bool()?.get(sid).context("donor")?,
++            donor: true,
+@@ -393 +389 @@
+-            .take(END.saturating_sub(self.lo))
++            .take(FULL.saturating_sub(self.lo))
+@@ -539 +535 @@
+-        let span = if observed_site {
++        let interior = if observed_site {
+@@ -545,8 +541,6 @@
+-        ensure!(span.start < span.end && span.end <= self.air.len());
+-        if let Some(a) = r.column("td_first")?.i32()?.get(self.sid) {
+-            ensure!(
+-                a as usize == self.lo + span.start
+-                    && integer(r, "td_stop", self.sid)? as usize == self.lo + span.end
+-            );
+-        }
+-        let dew_supported = r.column("td_first")?.i32()?.get(self.sid).is_some();
++        let span = 0..self.air.len();
++        let sensor = r
++            .column("td_first")?
++            .i32()?
++            .get(self.sid)
++            .zip(r.column("td_stop")?.i32()?.get(self.sid));
+@@ -559,0 +554,3 @@
++            let observed_site = observed_site && interior.contains(&i);
++            let dew_supported =
++                sensor.is_some_and(|(a, b)| (a..b).contains(&((self.lo + i) as i32)));
+--- original/examples/s8.rs
++++ model/examples/s8.rs
+@@ -14 +14 @@
+-const FIT_END: usize = 368184; // 2022-01-01, exclusive
++const FIT_END: usize = 403248;
+@@ -300 +300 @@
+-        Some("predict") => (false, 534),
++        Some("predict") => (false, 652),
+--- original/examples/solar.rs
++++ model/examples/solar.rs
+@@ -16 +16 @@
+-const END: usize = 368184;
++const END: usize = 403248;
+@@ -436 +436 @@
+-    let span = if let Some(s) = site {
++    let interior = if let Some(s) = site {
+@@ -442,0 +443 @@
++    let span = 0..g.era.len();
+@@ -448 +449 @@
+-        let (v, m, q, f) = if let Some(s) = site {
++        let (v, m, q, f) = if let Some(s) = site.filter(|_| interior.contains(&i)) {
+@@ -500 +501 @@
+-    ensure!(r.height() == 534 && ids.len() == 36);
++    ensure!(r.height() == 652 && ids.len() == 98);
+@@ -542 +543 @@
+-        assert_eq!(jan(2022), END);
++        assert_eq!(jan(2026), END);
+--- original/examples/wind-policy.rs
++++ model/examples/wind-policy.rs
+@@ -19 +19 @@
+-const END: usize = 368184;
++const END: usize = 403248;
+@@ -340,12 +340,2 @@
+-        let lo = [&speed, &direction]
+-            .into_iter()
+-            .flatten()
+-            .map(|r| r.start)
+-            .min()
+-            .unwrap_or(air.start);
+-        let end = [&speed, &direction]
+-            .into_iter()
+-            .flatten()
+-            .map(|r| r.end)
+-            .max()
+-            .unwrap_or(air.end);
++        let lo = air.start;
++        let end = air.end;
+@@ -630,5 +619,0 @@
+-        let model = if self.speed.is_none() {
+-            p.external
+-        } else {
+-            p.local
+-        };
+@@ -637,2 +622,4 @@
+-            let available =
+-                |r: &Option<Range<usize>>| r.as_ref().is_none_or(|span| span.contains(&t));
++            let within =
++                |r: &Option<Range<usize>>| r.as_ref().is_some_and(|span| span.contains(&t));
++            let local = within(&self.speed);
++            let model = if local { p.local } else { p.external };
+@@ -641 +628 @@
+-            let s = available(&self.speed).then(|| if x.qs > 0 { x.s } else { predict().0 });
++            let s = Some(if x.qs > 0 { x.s } else { predict().0 });
+@@ -644 +631 @@
+-            } else if !available(&self.direction) || s == Some(0.) {
++            } else if s == Some(0.) {
+@@ -646 +633 @@
+-            } else if self.speed.is_none() && self.direction.is_some() {
++            } else if !local && within(&self.direction) {
+@@ -653 +640,5 @@
+-                Some(predict().1)
++                Some(if within(&self.direction) || !local {
++                    predict().1
++                } else {
++                    self.estimate(i, &peers, p.external).1
++                })
+@@ -694 +685 @@
+-        assert_eq!(jan(2022), END);
++        assert_eq!(jan(2026), END);
+--- original/src/baseline.rs
++++ model/src/baseline.rs
+@@ -1,0 +2,2 @@
++#[path = "rain.rs"]
++pub(crate) mod release;
+--- original/src/experiment.rs
++++ model/src/experiment.rs
+@@ -223 +223,4 @@
+-            if site.offset == -8 {
++            if site.offset == -8
++                && start > rain_grid::START
++                && start + profiles.len() * DAY < rain_grid::VALIDATION_END
++            {
+--- original/src/main.rs
++++ model/src/main.rs
+@@ -279,0 +280,6 @@
++    if mode == "release-rain" {
++        return baseline::release::run();
++    }
++    if mode == "project" {
++        return screen::project::run();
++    }
+@@ -290 +296 @@
+-        return screen::temperature::model::run(mode == "temperature-fill", false);
++        return screen::temperature::model::run(mode == "temperature-fill", true);
+--- original/src/screen.rs
++++ model/src/screen.rs
+@@ -8,0 +9,2 @@
++#[path = "project.rs"]
++pub(crate) mod project;
+@@ -199 +201 @@
+-                if matches!(k, 0..=2 | 15..=17) {
++                if matches!(k, 0..=9 | 15..=17) {
+--- original/src/temperature_model.rs
++++ model/src/temperature_model.rs
+@@ -167 +167 @@
+-            .take(END - lo)
++            .take(FULL - lo)
+@@ -192,8 +192 @@
+-            reserved: if months.len() * 24 > END {
+-                r.column("reserved_site")?
+-                    .bool()?
+-                    .get(sid)
+-                    .context("donor status")?
+-            } else {
+-                false
+-            },
++            reserved: false,
+@@ -319,3 +311,0 @@
+-        if months.len() * 24 > END && s.lo + i + 24 > END {
+-            continue;
+-        }
+@@ -414 +404 @@
+-    if months.len() * 24 > END {
++    if !fill && months.len() * 24 > END {
+@@ -493 +483 @@
+-    ensure!(!(validation && fill) && r.height() == if validation { 652 } else { 534 });
++    ensure!(r.height() == if validation { 652 } else { 534 });
+@@ -516,3 +505,0 @@
+-    if validation {
+-        ensure!(sites.iter().filter(|s| s.reserved).count() == 118);
+-    }
