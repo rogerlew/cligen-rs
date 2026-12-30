@@ -2,7 +2,7 @@
 set -euo pipefail
 src=$(cd "$(dirname "$0")" && pwd)
 cd "$src/../../../docs/work-packages/20261230-ghcn-multivariate/raw"
-sed 's/i+=10/i+=16/;s/i+10/i+16/' "$src/../station-reconstruction/receive.mjs" >era/receive.mjs
+cp "$src/receive.mjs" era/receive.mjs
 awk -F, 'NR>1{print int(($2+90)*4+0.5),int(($3+180)*4+0.5)}' sites.csv|sort -u >era/targets
 awk -F, 'NR>1&&$7!="precipitation"{print int(($4+90)*4+0.5),int(($5+180)*4+0.5)}' edges.csv|sort -u|grep -vxFf era/targets >era/neighbors
 for group in targets neighbors;do
