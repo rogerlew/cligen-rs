@@ -1,4 +1,4 @@
-//! A2–A7 daily rainfall concentration studies.
+//! A2–A8 daily rainfall concentration studies.
 use anyhow::{Result, ensure};
 use polars_core::prelude::*;
 use polars_io::prelude::{ParquetReader, ParquetWriter, SerReader};
@@ -54,8 +54,11 @@ fn main() -> Result<()> {
     if args.len() == 2 {
         match args[1].as_str() {
             "--factors" => return dispersion::transfer::validation::factors(),
-            "--transfer" | "--validate-transfer" => {
-                return dispersion::transfer::run_transfer(args[1] == "--validate-transfer");
+            "--transfer" | "--validate-transfer" | "--profile-transfer" => {
+                return dispersion::transfer::run_transfer(
+                    args[1] != "--transfer",
+                    args[1] == "--profile-transfer",
+                );
             }
             _ => {}
         }

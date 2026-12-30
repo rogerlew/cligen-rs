@@ -1,6 +1,8 @@
 //! A6 development. Paired donor days and station histories have separate types.
 //! Depths are in hundredths of mm. Day boundaries never wrap.
 use super::*;
+#[path = "profiles.rs"]
+mod profiles;
 #[path = "validation.rs"]
 pub(crate) mod validation;
 use curve::Curve;
@@ -464,7 +466,20 @@ fn read_paired(
     );
     Ok(out)
 }
-pub(crate) fn run_transfer(validate: bool) -> Result<()> {
+pub(crate) fn run_transfer(validate: bool, profiles: bool) -> Result<()> {
+    if profiles {
+        for f in [
+            "dispersion.parquet",
+            "displays.samples",
+            "folds.csv",
+            "support.csv",
+        ] {
+            ensure!(
+                !std::path::Path::new(f).is_symlink(),
+                "refusing linked output {f}"
+            );
+        }
+    }
     let mut ids = Vec::new();
     let mut groups = Vec::new();
     let mut states = Vec::new();
@@ -642,6 +657,9 @@ pub(crate) fn run_transfer(validate: bool) -> Result<()> {
                 }
                 for (model, ref knots) in chosen {
                     let models = depth::Models::train(knots);
+                    if profiles && model == "Bounds" {
+                        profiles::sample(names[i], j % 12, knots, &models, &cal);
+                    }
                     if validate
                         && matches!(model, "Region" | "Bounds" | "Native")
                         && validation::illustrative(names[i], j % 12)

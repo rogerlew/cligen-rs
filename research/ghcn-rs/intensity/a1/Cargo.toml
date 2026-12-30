@@ -1,5 +1,6 @@
 [package]
 name = "station-alpha-a1"
+default-run = "station-alpha-a1"
 version = "0.1.0"
 edition = "2024"
 publish = false
