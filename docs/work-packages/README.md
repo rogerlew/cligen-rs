@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-ghcn-rain-o7](20261230-ghcn-rain-o7/package.md) | EXECUTED-COMPLETE — Confirmed O7 on new IDs and reconstructed all 1,077 national precipitation test windows. |
 | [20261230-ghcn-rain-obstime](20261230-ghcn-rain-obstime/package.md) | EXECUTED-COMPLETE — Tested NOAA observation times and proportional daily adjustments on 268 additional stations. |
 | [20261230-ghcn-rain-combined](20261230-ghcn-rain-combined/package.md) | EXECUTED-COMPLETE — Tested daily controls and C5 in less complete windows, with a matched WEPPCLIFF panel. |
 | [20261230-ghcn-rain-clock](20261230-ghcn-rain-clock/package.md) | EXECUTED-COMPLETE — Tested two local start-hour adjustments at 349 stations. Retain C5 for unconstrained partial days. |

@@ -1,6 +1,6 @@
 # Confirm O7 at new station IDs and reconcile national coverage
 
-Protocol frozen before fitting · feat/ghcn from 8a0b1653 · 2026-12-30
+EXECUTED-COMPLETE · feat/ghcn from 8a0b1653 · 2026-12-30
 
 Test the [locked O7 correction](../20261230-ghcn-rain-obstime/package.md) directly against D5 and O5, retaining the [published WEPPCLIFF-Python MICE baseline](../20261230-ghcn-rain-obstime/results.md) on its own 48 stations. No new external comparison, cross-panel ranking or tuning on confirmation answers. Assess rainfall quality separately from counting joint temperature and precipitation candidates.
 
@@ -15,3 +15,24 @@ Preflight confirmed 9,031,766 visible, 685,721 withheld and 6,411,809 missing ho
 ## Separate national application before national scoring
 
 The 368 independent IDs deliberately exclude the earlier joint roster. To answer the count question directly, run the locked D5 and O7 models on all 1,077 stations in the existing [national grading fixture](../20261230-ghcn-rain-grading/package.md), including its 29 earlier missing outputs. This is an application to existing development masks. Keep its calendar, complete-month requirements, ERA5 reference, wet day (>0), three measures, comparison bands and support requirements unchanged. Require 47,190,216 slots, 30,985,575 visible hours, 14,297,016 hidden observations and fully finite reconstructions that preserve every visible value. Limit the observation-time lookup to sites without an aligned source. Count monthly evidence and error categories separately from model output and from production eligibility. Do not collapse the measures to a pass rule. Include overlap with the published 202 and check for changes in evidence. Do not read any historic reserved keys.
+
+## Reproducibility
+
+From the repository root run `bash research/ghcn-rs/rain-o7/replay.sh`. Restore the prior [eligibility](../20261230-ghcn-eligibility/package.md), [grading](../20261230-ghcn-rain-grading/package.md), [combined](../20261230-ghcn-rain-combined/package.md) and [observation-time](../20261230-ghcn-rain-obstime/package.md) caches first, including the combined native Rust build inputs. New station data and intermediate databases stay in the ignored `raw/` directory. The scripts reuse the locked Rust model and scorers from these packages with local input paths and cohort sizes. This replay does not invoke an external comparator. It obtains ERA5 precipitation using the existing Open-Meteo transport and the [NOAA reporting schedule](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme-by_station.txt) using the previous Parquet and sidecar workflow. It checks the exact joins for [401,033 fresh reports](artifacts/identity.csv) and [112,281 national reports](artifacts/national-identity.csv). Use the local cache for the same vintage. A revised station history can change the observation-time checksums.
+
+The fresh roster excludes prior stations and covers 338 cells. We used no exclusion for sharing grid cells or proximity to the earlier stations. Fixed local offsets, an explicit interval-end shift for accumulated ERA5 precipitation and three consecutive fully visible dates for alignment match the original experiment. Reported times represent station history and can differ from actual reading times. In [hourly results](artifacts/hourly.csv) `hours_in_extension_windows` indicates common support across methods. D5 does not apply the extra adjustment. The primary bootstrap is stratified by USC and USW with 2,000 draws. Wet spells count adjacent calendar dates, independently of any storm generator.
+
+Open `raw/national/assessment.duckdb` for the local tables `roster`, `grades` and `months`. Grades include the selected UTC hour range, fixed local offset, number of test months, years, quarters, ERA5 reference, model error and label. The `controlled_days` value tracks the original aligned D5 dates for both models. Additional windows can cross local dates and are flagged separately by `roster.extended`. Check the single changed peak grade with
+
+```sql
+SELECT station, origin, model, measure, n, baseline, mae, label
+FROM grades JOIN roster USING (station)
+WHERE extended
+ORDER BY station, model, measure;
+```
+
+The cached replay took 37.53 s. All 4,348 SHA-256 checks matched across predictions and CSVs. Ten release fixture tests, workspace formatting, Clippy and workspace tests passed (256 passed and 10 ignored). Release Clippy passed on all ten generated research entry points. See [results](results.md) for the coverage, limitations and disposition. No production function, database or explorer grade changed.
+
+## Review
+
+Independent reviewer `o7_validation_review` checked `8a0b1653..a21eced5`. They reproduced the new station exclusions, calibration decisions, window-hour status, conservation and blend checks, 1,050 primary per-site rows, all 36 paired results and intervals, complete-block and transition support, 6,462 national grades and all 23 previous-label comparison rows. They verified the 202 published IDs, the 29 formerly missing stations and the single D5 to O7 grade change. Clean review, no blocking or nonblocking findings. The results retain caveats about one USW site in the primary comparison, one-hour error and additional false wet dates and starts.
