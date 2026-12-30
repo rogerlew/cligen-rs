@@ -23,3 +23,7 @@ Use 24 nearest fully observed windows from other days at the same local hour and
 ## Development decision before validation
 
 Freeze **C2**. Its normalized score is 0.815226 across the six within-day network × duration groups, ahead of C1 at 0.827661. The pooled development depth bias of −11.64% already cautions against deployment. Evaluate the frozen set once, with C2 the only selected candidate. For each network and midnight status, compare station-average MAEs with F0, F4, C0 and C1 using a paired station bootstrap. Report the pooled diagnostics separately. Define heavy as a hidden observed maximum above 10 mm/h and wet as positive block depth. A wet boundary requires at least one positive adjacent report. Both adjacent reports must be present zeros for a dry boundary. Only complete blocks contribute, including for daily statistics.
+
+## Supplemental midnight check, after the primary run
+
+All 72,652 intended midnight gaps fell back to F0 for C0–C2 in the original validation. The schedule consumed every intact pair of days. Keep those results. Repeat the same 6 and 12 hour midnight targets alone, leaving the within-day test dates in their previously visible state. Do not change the candidates, touch earlier masks, score those restored dates or pool these results into the primary test. Compare the paired midnight targets against the original identities and observed totals. This diagnostic is exploratory. Also break down missing volume by observed intensity to distinguish lost heavy rain from excess light rain.

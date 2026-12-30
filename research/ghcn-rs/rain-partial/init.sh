@@ -5,7 +5,7 @@ cd "$src/../../.."
 pk=$PWD/docs/work-packages
 export PATH=$pk/20261226-ghcn/raw/hourly/national/bin:$PATH CARGO_TARGET_DIR=$PWD/target/ghcn-rs
 raw=$pk/20261230-ghcn-rain-partial/raw
-mkdir -p "$raw"/{dev,validation}/{inputs,keys,out,scores}
+mkdir -p "$raw"/{dev,validation,midnight}/{inputs,keys,out,scores}
 cd "$raw"
 ln -sfn "$pk/20261230-ghcn-rain-confirm/raw" prior
 mkdir -p code/examples code/src
@@ -25,7 +25,8 @@ SELECT IF(count(*)=698 AND count(DISTINCT station)=698 AND sum(hi-lo)=29737056,'
 COPY (FROM roster WHERE part='dev' ORDER BY station) TO 'dev/sites.csv' (HEADER);
 COPY (FROM roster WHERE part='validation' ORDER BY station) TO 'validation/sites.csv' (HEADER);
 SQL
-for set in dev validation;do
+sed "s/,validation$/,midnight/" validation/sites.csv > midnight/sites.csv
+for set in dev validation midnight;do
  for f in donors.parquet edges.csv grid;do ln -sfn "$raw/prior/$f" "$set/$f";done
 done
 cp "$src/fixture.rs" code/examples/

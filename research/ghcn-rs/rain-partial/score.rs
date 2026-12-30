@@ -170,6 +170,7 @@ fn main() -> Result<()> {
     let expected = match &rows[0][9] {
         "dev" => [10500717, 743394, 124487, 116641],
         "validation" => [9150230, 1264630, 181610, 169430],
+        "midnight" => [9799576, 615284, 72652, 67535],
         _ => anyhow::bail!("unknown set"),
     };
     ensure!(expected == counts, "{counts:?}");

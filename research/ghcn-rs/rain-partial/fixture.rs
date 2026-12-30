@@ -11,7 +11,7 @@ fn load(dir: &str, id: &str) -> Result<DataFrame> {
             .finish()?,
     )
 }
-fn fresh(old: &[i32], phase: usize) -> Vec<i32> {
+fn fresh(old: &[i32], phase: usize, midnight_only: bool) -> Vec<i32> {
     let mut mask = vec![0; old.len()];
     let (mut day, mut seq) = (0, phase);
     while day + 1 < old.len() / 24 {
@@ -27,7 +27,9 @@ fn fresh(old: &[i32], phase: usize) -> Vec<i32> {
         } else {
             23 - (seq / 5 + phase) % (n - 1)
         };
-        mask[a + start..a + start + n].fill(n as i32);
+        if !midnight_only || k >= 3 {
+            mask[a + start..a + start + n].fill(n as i32);
+        }
         day += 2;
         seq += 1;
     }
@@ -65,8 +67,8 @@ fn run(s: &csv::StringRecord) -> Result<String> {
             })
             .collect()
     } else {
-        ensure!(set == "validation");
-        let m = fresh(&old, usize::from(Sha256::digest(id)[0]));
+        ensure!(matches!(set, "validation" | "midnight"));
+        let m = fresh(&old, usize::from(Sha256::digest(id)[0]), set == "midnight");
         for (i, &g) in m.iter().enumerate() {
             if g > 0 {
                 ensure!(old[i] == 0);
@@ -107,7 +109,7 @@ fn run(s: &csv::StringRecord) -> Result<String> {
 }
 fn main() -> Result<()> {
     println!("part,station,network,n,visible,answers,blocks,whole");
-    for set in ["dev", "validation"] {
+    for set in ["dev", "validation", "midnight"] {
         let rows = csv::Reader::from_path(format!("{set}/sites.csv"))?
             .records()
             .collect::<csv::Result<Vec<_>>>()?;
@@ -122,11 +124,11 @@ fn main() -> Result<()> {
 #[test]
 fn leap_midnight() {
     // Feb 28 through March 2 in a leap year.
-    let mask = fresh(&[0; 96], 3);
+    let mask = fresh(&[0; 96], 3, false);
     assert_eq!(mask.iter().filter(|&&g| g == 6).count(), 6);
     assert!(mask[23] == 6 && mask[24] == 6 && mask[71] == 12 && mask[72] == 12);
     let mut old = [0; 96];
     old[24] = 1;
-    let m = fresh(&old, 0);
+    let m = fresh(&old, 0, false);
     assert!(m[..48].iter().all(|&x| x == 0));
 }
