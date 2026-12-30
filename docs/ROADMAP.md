@@ -16,7 +16,7 @@ axes. A revision of one does not imply a revision of another.
 
 ## Observed U.S. hourly forcing
 
-Use the [independently tested solar clock](work-packages/20261229-snotel-solar-validation/package.md) for the next versioned SNOTEL build. Treat SRADV and SWINV timestamps as interval starts, recheck channel boundaries and recompute local daily totals. Retain L3 inside measured records and L5 for modeled windows. Document the ERA5 fallback where peers are absent. Review SWINV energy bias and strong-light errors before integration. The validation targets are spent.
+Use [SNOTEL solar v2](work-packages/20261229-snotel-solar-v2/package.md) for the S8 panel. Review high radiation errors, suspicious sensor totals and the ERA5 fallback before integrating with other forcing. Check SWINV energy bias when extending coverage beyond 2021. The independent validation targets are spent.
 
 For SNOTEL forcing, use [guarded R5 within humidity records and separately labeled R6 estimates](work-packages/20261229-snotel-humidity-validation/package.md) where humidity is unavailable. Review prolonged zero reports before using derived vapor pressure. Check transfer in Alaska during concurrent temperature outages before making regional claims for R6. The humidity validation targets are spent.
 
