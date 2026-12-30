@@ -74,4 +74,6 @@ Keep small receipts, fixture identifiers, review findings and release manifests 
 
 [Station explorer contract](../specifications/SPEC-STATION-EXPLORER.md) · [GHCN climate schema](../specifications/SPEC-STATION-CLIMATE.md) · [SNOTEL climate schema](../specifications/SPEC-SNOTEL.md#porter-canyon-reconciliation). The build uses Rust and DuckDB. The site runs from static HTTP assets.
 
+2026-12-30 01:49 UTC — Q0 in progress. Bound the [preflight fixtures](../work-packages/20261230-station-explorer-q0/package.md) to daily summaries from both archives.
+
 Revision 2026-12-30 — Established the design, archive fixtures and parallel work sequence. Implementation starts at Q0.
