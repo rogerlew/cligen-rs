@@ -8,6 +8,7 @@ fn score(s: &csv::StringRecord) -> Result<String> {
     let key = input("prior/keys", id, a, b)?;
     let out = input("prior/out", id, a, b)?;
     let timed = input("timed", id, a, b)?;
+    let soft = input("soft", id, a, b)?;
     let mask = x.column("gap")?.i32()?;
     let obs = x.column("observed")?.f64()?;
     let truth = key.column("truth")?.f64()?;
@@ -45,8 +46,10 @@ fn score(s: &csv::StringRecord) -> Result<String> {
         }
     }
     let mut rows = vec![];
-    for (model, level) in [("O5", 1), ("O6", 2)] {
-        let pred = timed.column(model)?.f64()?;
+    for (model, level) in [("O5", 1), ("O6", 2), ("O7", 1)] {
+        let pred = if model == "O7" { &soft } else { &timed }
+            .column(model)?
+            .f64()?;
         ensure!(pred.null_count() == 0);
         let p: Vec<_> = pred.into_no_null_iter().collect();
         for (i, &v) in p.iter().enumerate() {

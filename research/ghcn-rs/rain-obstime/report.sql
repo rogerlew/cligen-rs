@@ -15,15 +15,15 @@ CREATE TABLE scores AS
  UNION ALL
  SELECT station,start,model,gap,known,ae,se,actual,depth,dates,day_depth_ae,day_peak_ae,
  if(model='S5',shifted,0),0 FROM 'prior/scores/*.parquet' WHERE model IN ('D5','S5');
-SELECT IF(count(*)=455080 AND bool_and(n=4 AND methods=4 AND nkeys=1),'ok',error('blocks'))
+SELECT IF(count(*)=455080 AND bool_and(n=5 AND methods=5 AND nkeys=1),'ok',error('blocks'))
  FROM (SELECT station,start,count(*) n,count(DISTINCT model) methods,count(DISTINCT(gap,known,actual,dates)) nkeys
  FROM scores GROUP BY ALL);
 CREATE TABLE d AS SELECT r.*,s.* EXCLUDE(station),o.used AS controlled,o.rejected AS conflict,
  if(r.gap=24,'full','partial') AS kind FROM scores r JOIN sites s USING(station)
  JOIN (SELECT station,start,used,rejected FROM scores WHERE model='O5') o USING(station,start);
-SELECT IF(sum(known)=2565562*4 AND countif(known=gap)=243095*4 AND sum(known) FILTER(original)=82906*4
- AND sum(known) FILTER(targeted)=81560*4 AND countif(used+rejected>known)=0 AND
- round(sum(actual) FILTER(original),1)=9061.5*4,'ok',error('answers')) FROM d;
+SELECT IF(sum(known)=2565562*5 AND countif(known=gap)=243095*5 AND sum(known) FILTER(original)=82906*5
+ AND sum(known) FILTER(targeted)=81560*5 AND countif(used+rejected>known)=0 AND
+ round(sum(actual) FILTER(original),1)=9061.5*5,'ok',error('answers')) FROM d;
 COPY (SELECT scope,model,count(DISTINCT station) AS sites,sum(known) AS hours,sum(used) AS additional_hours,
  round(sum(actual),1) AS measured_mm,round(sum(depth),3) AS estimated_mm,
  round(sum(ae)/sum(known),8) AS mae,round(sqrt(sum(se)/sum(known)),8) AS rmse,

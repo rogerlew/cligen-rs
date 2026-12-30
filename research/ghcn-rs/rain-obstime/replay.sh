@@ -8,7 +8,7 @@ bash "$src/fetch.sh"
 bash "$src/cache.sh"
 cd docs/work-packages/20261230-ghcn-rain-obstime/raw
 duckdb -list -bail :memory: < "$src/check.sql"
-mkdir -p timed scores code/src
+mkdir -p timed soft scores code/src
 cp prior/code/examples/{reader,constraint}.rs code/examples/
 cp "$src"/{obstime,score_clock}.rs code/examples/
 cp "$src/../src/rng.rs" code/src/

@@ -44,7 +44,13 @@ fn main() -> Result<()> {
     }
     ensure!(sites.len() == 2 && sites["USC"].len() == 1337 && sites["USW"].len() == 159);
     println!("stratum,model,reference,measure,stations,lower,higher,mean_change,lo_95,hi_95");
-    for (m, r) in [("O5", "D5"), ("O5", "S5"), ("O6", "D5")] {
+    for (m, r) in [
+        ("O5", "D5"),
+        ("O5", "S5"),
+        ("O6", "D5"),
+        ("O7", "D5"),
+        ("O7", "O5"),
+    ] {
         for group in ["all", "USC", "USW", "applied"] {
             for (k, measure) in ["block_mae", "hourly_mae", "station_imbalance"]
                 .iter()

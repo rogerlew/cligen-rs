@@ -89,6 +89,7 @@ fn run(r: &csv::StringRecord, all: &BTreeMap<String, Daily>, pool: &Pool) -> Res
     let mut path: Vec<_> = original.column("D5")?.f64()?.into_no_null_iter().collect();
     ensure!(path.len() == obs.len());
     let mut strict = path.clone();
+    let mut soft = path.clone();
     let mut status = vec![0i32; obs.len()];
     let mut windows = vec![];
     let (
@@ -150,6 +151,7 @@ fn run(r: &csv::StringRecord, all: &BTreeMap<String, Daily>, pool: &Pool) -> Res
                     accepted_high += 1;
                     strict[p.clone()].copy_from_slice(&path[p.clone()]);
                 }
+                mix(&obs[p.clone()], &mut soft[p.clone()], &path[p.clone()]);
                 status[p].fill(level);
             } else if route < 0 {
                 conflict += 1;
@@ -158,6 +160,10 @@ fn run(r: &csv::StringRecord, all: &BTreeMap<String, Daily>, pool: &Pool) -> Res
             }
         }
     }
+    write(
+        &format!("soft/{id}.parquet"),
+        df!("hr"=>x.column("hr")?.i32()?.clone(),"O7"=>soft)?,
+    )?;
     write(
         &format!("timed/{id}.parquet"),
         df!("hr"=>x.column("hr")?.i32()?.clone(),"O5"=>path,"O6"=>strict,"status"=>status)?,
@@ -209,4 +215,23 @@ fn visible_only() {
         x[d * 24 + 27] = f64::NAN;
     }
     assert_eq!(support(&x, 7, &rows), 0);
+}
+fn mix(obs: &[f64], base: &mut [f64], target: &[f64]) {
+    let weight = obs.iter().filter(|v| !v.is_finite()).count() as f64 / 24.;
+    for (k, v) in base.iter_mut().enumerate() {
+        if !obs[k].is_finite() {
+            *v = (1. - weight) * *v + weight * target[k];
+        }
+    }
+}
+#[test]
+fn blend() {
+    let mut obs = [1.; 24];
+    let mut base = [1.; 24];
+    obs[23] = f64::NAN;
+    mix(&obs, &mut base, &[25.; 24]);
+    assert_eq!(base[23], 2.);
+    assert_eq!(base[22], 1.);
+    mix(&[f64::NAN; 24], &mut base, &[25.; 24]);
+    assert_eq!(base, [25.; 24]);
 }
