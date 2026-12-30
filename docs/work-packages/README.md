@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-station-explorer-design](20261230-station-explorer-design/package.md) | EXECUTED-COMPLETE — Combined GHCN and SNOTEL explorer design, archive inventory and proposed Q0–Q3 and E0–E4 packages. |
 | [20261230-snotel-porter](20261230-snotel-porter/package.md) | EXECUTED-COMPLETE — SNOTEL climate v3 reconciles all 997 Porter Canyon precipitation conflicts and retains both sources. |
 | [20261230-snotel-i7](20261230-snotel-i7/package.md) | EXECUTED-COMPLETE — SNOTEL climate v2 with I7 peak factors for 139 Dsb stations and published Fullhart factors at the other 513. |
 | [20261230-snotel-climate](20261230-snotel-climate/package.md) | EXECUTED-COMPLETE — Standalone DuckDB for 652 screened SNOTEL stations, 111,898,266 hourly rows and 7,824 monthly profiles. |

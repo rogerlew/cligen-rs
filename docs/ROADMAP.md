@@ -37,6 +37,25 @@ Keep Fullhart for supported stations after the [I7 station test](work-packages/2
 Keep the [R2 rate model frozen](work-packages/20261229-rate-validation/results.md) pending stronger independent evidence on distribution accuracy. Retain I3 for trajectories.
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).
 
+## Combined GHCN and SNOTEL explorer
+
+Build [one research explorer](specifications/SPEC-STATION-EXPLORER.md) for
+the two station climate archives. Follow the [execution plan](exec-plans/20261230-station-explorer.md)
+and [package acceptance tests](specifications/SPEC-STATION-EXPLORER.md#work-packages).
+
+1. **Q0** binds the source versions, station identities, calendars and units.
+2. **Q1 and E0** can then proceed in parallel. Calculate monthly support by
+   parameter and build the linked map and directory with purple SNOTEL
+   triangles and green GHCN circles.
+3. **E1** delivers the first usable station profiles and monthly evidence
+   matrix. **E2** adds record inspection. **E3** compares stations across
+   networks over common periods.
+4. Alongside the station views, **Q2** maps validation evidence to each
+   reconstruction method. **Q3** evaluates whether grades are justified.
+   Keep the evidence visible even if grades are withheld.
+5. **E4** verifies the static build, downloads, version history and methods
+   against both archives. Keep public hosting separate.
+
 ## 2027 US station database and stochastic forcing
 
 **Prioritize WEPP-Forest Harder–Pomeroy sensitivity studies with the
