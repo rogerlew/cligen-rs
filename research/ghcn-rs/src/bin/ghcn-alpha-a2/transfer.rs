@@ -1,6 +1,8 @@
 //! A6 development. Paired donor days and station histories have separate types.
 //! Depths are in hundredths of mm. Day boundaries never wrap.
 use super::*;
+#[path = "validation.rs"]
+pub(crate) mod validation;
 use curve::Curve;
 const MEMBERS: usize = 32;
 type Hours = [f64; 24];
@@ -16,6 +18,7 @@ struct Paired {
     ordinal: i32,
     depth: i32,
     peak: i32,
+    strict: bool,
     bins: Profiles,
     hours: Hours,
 }
@@ -386,7 +389,11 @@ fn spread(data: &[&Paired], eligible: &[usize], sites: &[Gauge]) -> ([Calibratio
         .map(|s| Calibration::new(&residuals, s));
     (cal, residuals.len())
 }
-fn read_paired(names: &[&str], index: &BTreeMap<String, usize>) -> Result<Vec<Paired>> {
+fn read_paired(
+    names: &[&str],
+    index: &BTreeMap<String, usize>,
+    validate: bool,
+) -> Result<Vec<Paired>> {
     let df = read("donors.parquet")?;
     let int = |name| df.column(name).unwrap().i32().unwrap();
     let mut arrays = Vec::new();
@@ -401,7 +408,11 @@ fn read_paired(names: &[&str], index: &BTreeMap<String, usize>) -> Result<Vec<Pa
         let depth = int("depth").get(j).unwrap();
         let peak = int("peak").get(j).unwrap();
         let ordinal = int("ordinal").get(j).unwrap();
-        ensure!((0..4745).contains(&ordinal) && key.1 <= 2018);
+        ensure!(if validate {
+            (0..=6205).contains(&ordinal) && (key.1, key.2, key.3) <= (2022, 12, 28)
+        } else {
+            (0..4745).contains(&ordinal) && key.1 <= 2018
+        });
         let array = &arrays[site][next[site]..next[site] + 576];
         next[site] += 576;
         let bins: Profiles = std::array::from_fn(|h| {
@@ -420,6 +431,7 @@ fn read_paired(names: &[&str], index: &BTreeMap<String, usize>) -> Result<Vec<Pa
                 == Some(peak)
         );
         out.push(Paired {
+            strict: !validate || df.column("strict")?.bool()?.get(j).unwrap(),
             key,
             ordinal,
             depth,
@@ -428,17 +440,44 @@ fn read_paired(names: &[&str], index: &BTreeMap<String, usize>) -> Result<Vec<Pa
             hours,
         })
     }
-    ensure!(out.len() == 96853 && arrays.iter().zip(next).all(|(v, n)| v.len() == n));
+    if validate {
+        ensure!(out.iter().filter(|d| d.strict).count() == 184114);
+        // Preserve the A6 row indices for donor tie resolution.
+        out.sort_by_key(|d| {
+            (
+                !d.strict,
+                d.key.0 >= 118,
+                d.ordinal >= 4745,
+                d.key.0,
+                d.ordinal,
+            )
+        });
+        ensure!(
+            out.iter()
+                .take(96853)
+                .all(|d| d.strict && d.key.0 < 118 && d.ordinal < 4745)
+        );
+    }
+    ensure!(
+        out.len() == if validate { 186911 } else { 96853 }
+            && arrays.iter().zip(next).all(|(v, n)| v.len() == n)
+    );
     Ok(out)
 }
-pub(crate) fn run_transfer() -> Result<()> {
+pub(crate) fn run_transfer(validate: bool) -> Result<()> {
     let mut ids = Vec::new();
     let mut groups = Vec::new();
+    let mut states = Vec::new();
     let mut sites = Vec::new();
     for r in csv::Reader::from_path("sites.csv")?.records() {
         let r = r?;
         ids.push(r[0].to_owned());
-        groups.push(r[1].parse::<usize>()?);
+        states.push(r[2].to_owned());
+        groups.push(if &r[1] == "-1" {
+            r[2].to_owned()
+        } else {
+            r[1].to_owned()
+        });
         sites.push(Gauge::new(r[3].parse()?, r[4].parse()?));
     }
     let names: Vec<_> = ids.iter().map(String::as_str).collect();
@@ -448,8 +487,13 @@ pub(crate) fn run_transfer() -> Result<()> {
         .enumerate()
         .map(|(i, s)| (s, i))
         .collect();
-    ensure!(index.len() == 118 && groups.iter().all(|&g| g < 5));
-    let paired = read_paired(&names, &index)?;
+    ensure!(
+        index.len() == if validate { 159 } else { 118 }
+            && groups[..118]
+                .iter()
+                .all(|g| matches!(g.as_str(), "0" | "1" | "2" | "3" | "4"))
+    );
+    let paired = read_paired(&names, &index, validate)?;
     let hours: Vec<_> = paired.iter().map(|d| Hourly::new(d.hours)).collect();
     let coarse: Vec<_> = paired
         .iter()
@@ -464,7 +508,11 @@ pub(crate) fn run_transfer() -> Result<()> {
     let mut query = vec![Vec::new(); 12 * names.len()];
     for j in 0..requests.height() {
         let k = key(&requests, j, &index);
-        ensure!((2019..=2022).contains(&k.1));
+        ensure!(if validate {
+            (2023..=2025).contains(&k.1)
+        } else {
+            (2019..=2022).contains(&k.1)
+        });
         query[k.0 * 12 + k.2 as usize - 1]
             .push((k, requests.column("depth")?.i32()?.get(j).unwrap()));
     }
@@ -472,8 +520,23 @@ pub(crate) fn run_transfer() -> Result<()> {
     let mut audit = String::from(
         "group_id,stations,donors,residuals,local_days,targets,thin20,thin80,gauge_days,sparse_days\n",
     );
-    for g in 0..5 {
-        let eligible: Vec<_> = (0..sites.len()).filter(|&i| groups[i] != g).collect();
+    let mut displays = String::new();
+    let mut counts = format!(
+        "station,m,local_days,gauge_days,sparse_days,empty_knots,no_local,partial_local,both_local,{}\n",
+        KNOTS.map(|k| format!("k{k}")).join(",")
+    );
+    let folds: std::collections::BTreeSet<_> = groups.iter().cloned().collect();
+    for g in folds {
+        let allowed: Vec<_> = (0..sites.len())
+            .map(|i| i < 118 && groups[i] != g && states[i] != g)
+            .collect();
+        let eligible: Vec<_> = (0..118).filter(|&i| allowed[i]).collect();
+        ensure!(
+            !eligible.is_empty()
+                && eligible
+                    .iter()
+                    .all(|&i| !(0..sites.len()).any(|j| groups[j] == g && states[i] == states[j]))
+        );
         let mut donors = vec![];
         let mut history = vec![];
         let mut pool = vec![];
@@ -483,7 +546,12 @@ pub(crate) fn run_transfer() -> Result<()> {
                 history.push((i, d));
                 continue;
             }
-            donors.push(d);
+            if !allowed[d.key.0] || !d.strict {
+                continue;
+            }
+            if d.ordinal < 4745 {
+                donors.push(d);
+            }
             pool.push(Donor {
                 x: hours[i].features,
                 row: i,
@@ -522,7 +590,7 @@ pub(crate) fn run_transfer() -> Result<()> {
             .collect();
         let mut keep = vec![Vec::new(); sites.len()];
         for (j, ((_, d), l)) in history.iter().zip(&local).enumerate() {
-            if l.cumulative.is_some() {
+            if d.strict && l.cumulative.is_some() {
                 let key = tie(d.ordinal as usize * sites.len() + d.key.0);
                 keep[d.key.0].push((key, j));
             }
@@ -534,52 +602,94 @@ pub(crate) fn run_transfer() -> Result<()> {
             }
         }
         let mut month = vec![Vec::new(); sites.len() * 12];
+        let mut proxy = month.clone();
         for ((_, d), l) in history.iter().zip(&local) {
             let (site, _, m, _) = d.key;
             for k in [m - 2, m - 1, m] {
-                month[site * 12 + k.rem_euclid(12) as usize]
-                    .push((l, d.peak as f64 / d.depth as f64))
+                let idx = site * 12 + k.rem_euclid(12) as usize;
+                if d.strict {
+                    month[idx].push((l, d.peak as f64 / d.depth as f64));
+                }
+                if validate {
+                    // Only the Bounds curve is consumed for this sensitivity.
+                    proxy[idx].push((l, l.uniform));
+                }
             }
         }
-        let parts: Vec<Vec<_>> = query
+        let parts: Vec<_> = query
             .par_iter()
             .enumerate()
             .map(|(j, queries)| {
                 let i = j / 12;
-                if groups[i] != g || queries.is_empty() {
-                    return vec![];
+                let mut charts = String::new();
+                let mut support = String::new();
+                if groups[i] != g || (!validate && queries.is_empty()) {
+                    return (vec![], charts, support);
                 }
                 let near = regions(&sites, &eligible, i);
                 let fits = fit_knots(&season[j % 12], &month[j], &near);
                 let mut rows = Vec::new();
-                for (model, knots) in LABELS.iter().zip(&fits) {
+                let mut chosen: Vec<_> = LABELS.iter().copied().zip(fits).collect();
+                if validate {
+                    support = validation::support(names[i], j % 12, &month[j], queries);
+                    chosen.retain(|(model, _)| !matches!(*model, "Thin20" | "Thin80" | "Blurred"));
+                    let proxy_bounds = if proxy[j].len() == month[j].len() {
+                        fits[3]
+                    } else {
+                        fit_knots(&season[j % 12], &proxy[j], &near)[3]
+                    };
+                    chosen.push(("Proxy", proxy_bounds));
+                }
+                for (model, ref knots) in chosen {
                     let models = depth::Models::train(knots);
+                    if validate
+                        && matches!(model, "Region" | "Bounds" | "Native")
+                        && validation::illustrative(names[i], j % 12)
+                    {
+                        charts +=
+                            &validation::scenario(i, names[i], j % 12, knots, model, &models, &cal);
+                    }
                     for &(k, d) in queries {
                         let (lo, hi, t) = curve::bracket(d);
                         let (a, b) = (&knots[lo], &knots[hi]);
                         let base = curve::summarize(a, b, a, b, t, center(&models, knots, d), P);
-                        let mut out = forecasts(k, d, &cal, base)[5];
+                        let fitted = forecasts(k, d, &cal, base);
+                        if validate && model == "Bounds" {
+                            rows.push(fitted[1]);
+                        }
+                        let mut out = fitted[5];
                         out.model = model;
                         rows.push(out)
                     }
                 }
-                rows
+                (rows, charts, support)
             })
             .collect();
-        let nrows = parts.iter().map(Vec::len).sum::<usize>() / LABELS.len();
+        let nrows = parts.iter().map(|p| p.0.len()).sum::<usize>()
+            / if validate { 10 } else { LABELS.len() };
         audit += &format!(
             "{g},{},{},{n},{},{nrows},{},{},{},{}\n",
-            sites.len() - eligible.len(),
-            donors.len(),
+            groups.iter().filter(|s| **s == g).count(),
+            pool.len(),
             history.len(),
             local.iter().filter(|l| l.subset == 0).count(),
             local.iter().filter(|l| l.subset < 4).count(),
             local.iter().filter(|l| l.cumulative.is_some()).count(),
             local.iter().filter(|l| l.sparse).count()
         );
-        output.extend(parts.into_iter().flatten());
+        for (rows, charts, support) in parts {
+            output.extend(rows);
+            displays += &charts;
+            counts += &support;
+        }
     }
-    ensure!(output.len() == 34056 * LABELS.len());
+    if validate {
+        ensure!(output.len() == 35865 * 10);
+        std::fs::write("displays.samples", displays)?;
+        std::fs::write("support.csv", counts)?;
+    } else {
+        ensure!(output.len() == 34056 * LABELS.len());
+    }
     std::fs::write("folds.csv", audit)?;
     write_output(&output, &names)
 }

@@ -25,12 +25,18 @@ struct Annual {
     size: usize,
     y: i32,
 }
-fn archive(out: &Path, early: bool) -> BTreeMap<String, Vec<Annual>> {
+fn archive(out: &Path, early: bool, validate: bool) -> BTreeMap<String, Vec<Annual>> {
     let root = out.join("noaa");
     let mut files = BTreeMap::<String, Vec<Annual>>::new();
     for line in fs::read_to_string(root.join("selected")).unwrap().lines() {
         let a: Vec<_> = line.split_whitespace().collect();
-        let source = if early {
+        let source = if validate {
+            root.join(if a[0].parse::<i32>().unwrap() < 2019 {
+                "early"
+            } else {
+                "late"
+            })
+        } else if early {
             root.join("files")
         } else {
             root.clone()
@@ -49,7 +55,13 @@ fn archive(out: &Path, early: bool) -> BTreeMap<String, Vec<Annual>> {
     }
     files
 }
-fn load(line: &str, files: &BTreeMap<String, Vec<Annual>>, input: &Path, early: bool) -> Site {
+fn load(
+    line: &str,
+    files: &BTreeMap<String, Vec<Annual>>,
+    input: &Path,
+    early: bool,
+    validate: bool,
+) -> Site {
     let v: Vec<_> = line.split_whitespace().collect();
     let id = v[0];
     let offset: i64 = v[1].parse().unwrap();
@@ -57,6 +69,8 @@ fn load(line: &str, files: &BTreeMap<String, Vec<Annual>>, input: &Path, early: 
     let lon: f64 = v[3].parse().unwrap();
     assert!((-10..=-5).contains(&offset));
     let h = days_until(date(2019, 1, 1)) * 24;
+    let h = if validate { h + 61368 } else { h };
+    let mut last = vec![-9999; h];
     let mut rain = vec![-1; h * 12];
     let mut air = vec![i32::MAX; h];
     let mut count = vec![0u8; h];
@@ -88,6 +102,9 @@ fn load(line: &str, files: &BTreeMap<String, Vec<Annual>>, input: &Path, early: 
                 rain[i] = if p < 0 { -2 } else { 10 * p };
                 let t = tenth(&row[57..64]);
                 air[i / 12] = air[i / 12].min(if (-900..=600).contains(&t) { t } else { -9999 });
+                if i % 12 == 11 && (-900..=600).contains(&t) {
+                    last[i / 12] = t;
+                }
                 count[i / 12] += 1;
             }
         }
@@ -102,6 +119,13 @@ fn load(line: &str, files: &BTreeMap<String, Vec<Annual>>, input: &Path, early: 
     }
     let n = if early {
         days_until(date(2018, 12, 29))
+    } else if validate {
+        let (p, t) = native(&input.join("native"), id, 61368);
+        assert!(
+            rain.ends_with(p.values()) && air.ends_with(t.values()),
+            "I2 mismatch at {id}"
+        );
+        days_until(date(2026, 1, 1)) - 1
     } else {
         let (p, t) = native(input, id, 61368);
         rain.extend_from_slice(p.values());
@@ -110,12 +134,29 @@ fn load(line: &str, files: &BTreeMap<String, Vec<Annual>>, input: &Path, early: 
     };
     assert_eq!(n, if early { 4745 } else { 7304 });
     let mut bins = Vec::new();
+    let mut details = String::from("station,ordinal,mh,proxy\n");
     let days = (0..n)
         .map(|i| {
             let h = i * 24 + (-offset) as usize;
             let dt = begin() + Days::new(i as u64);
             let mut d = measure(&rain[12 * h..12 * h + 288], &air[h..h + 24]);
-            if early && d.warm() {
+            let mut proxy = false;
+            if validate {
+                let mut mh = 0;
+                if d.complete() && d.rain > 0 {
+                    proxy = true;
+                    for (j, block) in rain[12 * h..12 * h + 288].chunks_exact(12).enumerate() {
+                        let total = block.iter().sum::<i32>();
+                        mh = mh.max(total);
+                        if total > 0 && last[h + j] <= 30 {
+                            proxy = false;
+                        }
+                    }
+                }
+                details += &format!("{id},{i},{mh},{proxy}\n");
+            }
+            if (early && d.warm()) || (validate && (d.warm() || proxy) && dt <= date(2022, 12, 28))
+            {
                 for &v in &rain[12 * h..12 * h + 288] {
                     bins.extend_from_slice(&u16::try_from(v).unwrap().to_le_bytes());
                 }
@@ -126,7 +167,10 @@ fn load(line: &str, files: &BTreeMap<String, Vec<Annual>>, input: &Path, early: 
             d
         })
         .collect();
-    if early {
+    if validate {
+        fs::write(input.join("extra").join(format!("{id}.csv")), details).unwrap();
+    }
+    if early || validate {
         fs::write(input.join("bins").join(id), bins).unwrap();
     }
     Site {
@@ -135,10 +179,10 @@ fn load(line: &str, files: &BTreeMap<String, Vec<Annual>>, input: &Path, early: 
     }
 }
 const PROBS: [f64; 9] = [0.01, 0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95, 0.99];
-fn mx(s: &Site) -> Vec<String> {
+fn mx(s: &Site, scale: f64, endpoint: bool) -> Vec<String> {
     let end = days_until(date(2022, 12, 29));
     let inputs = models::inputs(&s.days[..end], models::Fold { test: 0, omit: 0 });
-    let wi = models::ratios(&inputs);
+    let wi = models::scaled_ratios(&inputs, scale);
     let mut lines = Vec::new();
     for m in 0..12 {
         let Some(w) = wi[m] else { continue };
@@ -150,7 +194,7 @@ fn mx(s: &Site) -> Vec<String> {
             .min()
             .unwrap();
         let maxima = &inputs[m].maxima;
-        let rate = maxima.iter().sum::<i32>() as f64 / maxima.len() as f64 / 50.;
+        let rate = maxima.iter().sum::<i32>() as f64 / maxima.len() as f64 * scale / 50.;
         let header = format!("{},{},{support},{rate},{w}", s.id, m + 1);
         let sample = |d: i32| {
             let r = (d as f64 / 2540.) as f32;
@@ -159,7 +203,12 @@ fn mx(s: &Site) -> Vec<String> {
                 .map(|p| scale((p * 4096.).ceil() as usize - 1).to_string())
                 .join(",");
             let mean = raw.iter().map(|&x| models::scale(x, r) as f64).sum::<f64>() / 4096.;
-            format!("{header},{d},{q},{mean}")
+            let mut record = format!("{header},{d},{q},{mean}");
+            if endpoint {
+                let one = raw.iter().filter(|&&x| models::scale(x, r) == 1.).count() as f64 / 4096.;
+                record += &format!(",{one}");
+            }
+            record
         };
         let mut depths: Vec<_> = s.days[days_until(date(2023, 1, 3))..]
             .iter()
@@ -182,13 +231,12 @@ fn mx(s: &Site) -> Vec<String> {
     }
     lines
 }
-fn stored(out: &Path) -> Vec<Site> {
+fn stored(out: &Path, file: &str, sites_expected: usize) -> Vec<Site> {
     let mut sites = Vec::<Site>::new();
-    let reader =
-        ParquetRecordBatchReaderBuilder::try_new(File::open(out.join("days.parquet")).unwrap())
-            .unwrap()
-            .build()
-            .unwrap();
+    let reader = ParquetRecordBatchReaderBuilder::try_new(File::open(out.join(file)).unwrap())
+        .unwrap()
+        .build()
+        .unwrap();
     for b in reader {
         let b = b.unwrap();
         let numbers = |name: &str| {
@@ -225,13 +273,14 @@ fn stored(out: &Path) -> Vec<Site> {
             });
         }
     }
-    assert!(sites.len() == 143 && sites.iter().all(|s| s.days.len() == 7304));
+    assert!(sites.len() == sites_expected && sites.iter().all(|s| s.days.len() == 7304));
     sites
 }
 pub(super) fn execute(mode: &str, input: &Path, out: &Path) {
     let early = mode == "forward-early";
-    if early || mode == "forward-fixture" {
-        let files = archive(out, early);
+    let validate = mode == "forward-a7";
+    if early || validate || mode == "forward-fixture" {
+        let files = archive(out, early, validate);
         let lines = fs::read_to_string(out.join("sites")).unwrap();
         let mut manifest = String::from("station,year,file,bytes,selected_site\n");
         for (id, group) in &files {
@@ -250,17 +299,60 @@ pub(super) fn execute(mode: &str, input: &Path, out: &Path) {
             .lines()
             .collect::<Vec<_>>()
             .par_iter()
-            .map(|line| load(line, &files, input, early))
+            .map(|line| load(line, &files, input, early, validate))
             .collect();
-        assert_eq!(sites.len(), if early { 118 } else { 143 });
+        assert_eq!(
+            sites.len(),
+            if early {
+                118
+            } else if validate {
+                159
+            } else {
+                143
+            }
+        );
         fixture(&sites, out);
     } else {
-        assert_eq!(mode, "forward-mx");
-        let all = stored(out);
-        let lines: Vec<_> = all.par_iter().map(mx).collect();
+        let (file, number, prefix) = match mode {
+            "forward-mx" => ("days.parquet", 143, "mx"),
+            "forward-a7-mx" => ("masked.parquet", 159, "mx"),
+            "forward-a7-adjusted" => ("hourly.parquet", 159, "adjusted"),
+            _ => panic!("invalid mode"),
+        };
+        let factors: BTreeMap<String, f64> = if prefix == "adjusted" {
+            fs::read_to_string(out.join("factors.csv"))
+                .unwrap()
+                .lines()
+                .skip(1)
+                .filter_map(|s| {
+                    let v: Vec<_> = s.split(',').collect();
+                    (!v[2].is_empty()).then(|| (v[0].to_owned(), v[2].parse().unwrap()))
+                })
+                .collect()
+        } else {
+            BTreeMap::new()
+        };
+        let all = stored(out, file, number);
+        let lines: Vec<_> = all
+            .par_iter()
+            .map(|s| {
+                if prefix == "adjusted" {
+                    factors
+                        .get(&s.id)
+                        .map(|f| mx(s, *f / 2., true))
+                        .unwrap_or_default()
+                } else {
+                    mx(s, 1., number == 159)
+                }
+            })
+            .collect();
         let mut scores = String::from(
             "station,m,support,mx30,wi,depth,p01,p05,p10,p25,p50,p75,p90,p95,p99,expected\n",
         );
+        if number == 159 {
+            scores.pop();
+            scores += ",at_one\n";
+        }
         let mut samples = String::new();
         for row in lines.into_iter().flatten() {
             if let Some(rec) = row.strip_prefix('#') {
@@ -271,8 +363,8 @@ pub(super) fn execute(mode: &str, input: &Path, out: &Path) {
                 scores.push('\n');
             }
         }
-        fs::write(out.join("mx.tmp"), scores).unwrap();
-        fs::write(out.join("mx.samples"), samples).unwrap();
+        fs::write(out.join(format!("{prefix}.tmp")), scores).unwrap();
+        fs::write(out.join(format!("{prefix}.samples")), samples).unwrap();
     }
 }
 #[cfg(test)]

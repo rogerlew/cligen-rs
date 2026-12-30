@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From hourly totals to half-hour rainfall · CLIGEN-RS A7</title>
+<style>
+/*BASE*/
+:root{--region:#66599b;--native:#366494}
+.stat small{letter-spacing:0}
+h1{max-width:1000px}
+label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+label select{margin:0}
+.controls{justify-content:flex-start}
+#downloads{display:flex;gap:12px 22px;flex-wrap:wrap;font-size:15px}
+#list{max-height:510px}#scatter svg{max-width:560px;margin:auto}
+#list th{position:sticky;top:0}
+#list td:first-child{white-space:normal;min-width:155px}
+#scores tr.selected,#matrix tr.selected{background:var(--ice);font-weight:600}
+.grid figure{padding:18px}
+#detail{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center}
+#detail>div{min-width:0}
+#detail p{font-size:16px}
+.big{display:block;font-size:36px}
+#evidence select,#matrix select{max-width:100%}
+#paired{font-size:15px}
+#guide p{font-size:16px}
+.controls select:focus,button:focus,input:focus{outline:3px solid #729fbd}
+@media(max-width:790px){#detail{grid-template-columns:1fr;gap:4px}.grid{grid-template-columns:1fr}#detail p{font-size:15px}.grid figure{padding:14px}}
+@media print{#list{max-height:none}#detail{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}#downloads{display:none}}
+</style>
+<body>
+<nav aria-label="Report sections"><strong>CLIGEN-RS <span class="alt">/</span> Rainfall studies</strong>
+<div><a href="#observed">Gauges</a><a href="#draws">Simulate</a><a href="#evidence">Validation</a><a href="#sites">Stations</a><a href="#methods">Methods</a></div></nav>
+<header>
+<div class="eyebrow">A7 &nbsp; / &nbsp; Hourly transfer &nbsp; / &nbsp; Forward test 2023–2025</div>
+<h1>What can hourly rain tell us about the wettest half hour?</h1>
+<p class="lead">At 25 gauges outside transfer model development, local hourly records recovered <strong class="alt">82%</strong> of the improvement that five-minute records offered over a regional estimate.</p>
+<p>We tested 5,021 warm wet days at these 25 primary gauges. Every model received the same measured daily amount. Only their historical information differed. The hourly model used no information about when rain fell on the test day.</p>
+<div class="stats">
+<div class="stat"><span class="num">2.37 <small style="display:inline">mm/h</small></span><small>Peak-rate error with local hourly history, versus 2.52 for regional estimates and 2.33 with five-minute history</small></div>
+<div class="stat"><span class="num alt">20 <small style="display:inline">of 25</small></span><small>Primary gauges where local hours reduced error. Two did worse and three had no local history.</small></div>
+<div class="stat"><span class="num">24% <small style="display:inline">lower</small></span><small>Error versus measured MX.5P on the 4,707 primary days with enough data for both methods</small></div>
+</div></header>
+<main>
+<section id="observed">
+<div class="eyebrow">01 &nbsp; / &nbsp; What the clock hides</div>
+<h2>One day, two views of the same rain</h2>
+<p><a href="../20261230-station-alpha-a5/report.html">The first report</a> showed that the share of a day’s rain falling in its wettest half hour changes with daily depth. That model learned from five-minute records. Many stations supply only hourly totals. We tested how much they can tell us about that share.</p>
+<figure>
+<div class="row"><h3 id="exampleTitle">Measured rainfall</h3><label>Gauge <select id="example"></select></label></div>
+<div id="detail"><div id="timeline"></div><div id="arithmetic" aria-live="polite"></div></div>
+<div id="interval"></div>
+<figcaption>The measured day nearest 25 mm at each of the four A5 gauges. Both timelines use fixed local standard time and show depth per interval, with different vertical scales. Orange marks the measured wettest half hour. A five-minute gauge supplies the answer for this demonstration.</figcaption>
+</figure>
+<h3>How the hourly model learns</h3>
+<p>The wettest hour must have at least half its rain in one of its two halves. A rolling half hour can also straddle the clock boundary, so the largest total in two adjacent hours sets the upper limit.</p>
+<p>For each historical wet day, we found 32 days with similar hourly patterns at other gauges. We calculated where each donor’s measured half-hour depth sat between its limits, then transferred that position to the local limits. This <b>Bounds</b> method gives 32 plausible concentrations per day. Each historical day gets one vote in the station curve before weighting by depth and season.</p>
+<div class="callout"><b>From depth to rate.</b> If the daily total is P and the wettest half hour holds H, its share is α = H/P. We compare the measured and predicted 30-minute average rate, I₃₀ = 2H = 2Pα, in mm/h. Twice the half-hour depth gives the equivalent hourly rate.</div>
+</section>
+<section id="draws">
+<div class="eyebrow">02 &nbsp; / &nbsp; Stochastic events</div>
+<h2>What changes when we lose the five-minute record?</h2>
+<p>Select the same month and depth for four climates. The teal row uses hourly history. Compare it with the blue five-minute reference, the purple estimate from other stations alone and the orange CLIGEN baseline. Each dot is a simulated day’s peak rate.</p>
+<div class="row controls"><label>Daily depth <select id="depth"></select></label>
+<label>Month <select id="month"><option value="1">January</option><option value="4">April</option><option value="7" selected>July</option><option value="10">October</option></select></label>
+<button id="redraw">Resample 100 days</button></div>
+<p class="note" id="sampleNote" aria-live="polite"></p>
+<div class="grid" id="scenarios"></div>
+<p class="note">Vertical marks show distribution medians. All rows use the same 100 random percentile ranks and the same horizontal scale. Vertical position separates dots. The four gauges are from the replication panel. Large depths may be rare at some sites. These are draws of peak rate given a daily total. Neither event timing nor a complete storm profile is simulated.</p>
+</section>
+<section id="evidence">
+<div class="eyebrow">03 &nbsp; / &nbsp; Forward validation</div>
+<h2>Local history helped most outside Alabama</h2>
+<p>Across the primary gauges, hourly history reduced mean absolute error by 0.156 mm/h relative to regional estimates. A paired station bootstrap put the 95% interval at 0.063 to 0.257 mm/h. The nine-quantile loss, which evaluates the whole distribution, fell from 0.544 to 0.515 mm/h.</p>
+<p>At the 16 external Alabama gauges, regional estimates were already close to the five-minute reference. The hourly advantage was 0.022 mm/h, with an interval from −0.012 to +0.054. The evidence there supports an improvement over MX.5P, with little separation between hourly and regional estimates.</p>
+<figure>
+<h3>How much error did hourly history save?</h3>
+<div class="row controls">
+<label>Comparison <select id="reference"><option value="Region">Regional estimate</option><option value="MX">Measured MX.5P</option><option value="Fullhart">Hourly MX.5P + Fullhart</option><option value="Native">Five-minute reference</option></select></label>
+<label>Score <select id="score"><option value="mae">Mean absolute error</option><option value="loss9">Nine-quantile loss</option></select></label>
+<label>Weight <select id="weight"><option value="day">Equal days</option><option value="site">Equal gauges</option></select></label>
+<label>Daily rainfall <select id="threshold"></select></label></div>
+<div id="comparison"></div>
+<figcaption id="paired"></figcaption></figure>
+<p>Positive values mean lower error with Bounds. Equal days gives every station-day the same weight. Equal gauges gives each station one vote regardless of its day count. Horizontal lines span the middle 95% of 2,000 station resamples. The national row combines the primary gauges and the 118 gauges used in transfer development. We tested those 118 in groups, excluding each group from its own donor network. It excludes Alabama’s separate regional network. A small group or a wide interval limits what we can infer.</p>
+<h3>Compare the models on the same days</h3>
+<div class="row controls">
+<label>Population <select id="population"></select></label>
+<label>Sample <select id="sample"><option value="practical">Matched MX.5P</option><option value="direct">All eligible days</option><option value="long">Long MX.5P history</option><option value="local">With local history</option><option value="fallback">Regional fallback</option></select></label>
+<label>Period or depth <select id="band"></select></label></div>
+<p id="scope" aria-live="polite"></p>
+<div class="scroll" id="scores"></div>
+<p class="note">Error is the mean absolute error of the predicted median. Bias is predicted median minus measured rate, averaged across days. Loss averages nine quantile scores. Rate scores are in mm/h. Coverage counts measured peaks inside the central 80% interval. Width is the central interval in mm/h. ¹ Predicted percentage of days with all rain in a half hour. ² Mean absolute error in daily energy times rate (MJ mm ha⁻¹ h⁻¹). Energy bias compares sums, using measured energy times the model’s mean rate.</p>
+<details id="guide"><summary>What each row means</summary>
+<p><b>Regional</b> uses five-minute donors and no local rainfall history. <b>Five-minute</b> adds measured local peaks. <b>Hourly</b> uses the Bounds method instead. <b>Pulses</b> borrows and rescales complete within-hour shapes. <b>Uniform</b> spreads each hour evenly. <b>Taper</b> keeps the hourly median and reduces positive deviations at depths above 65 mm. <b>Hourly temperature</b> changes which local training days qualify as warm rain.</p>
+<p><b>Measured MX.5P</b> uses the mean of the maximum rolling half-hour rates for each calendar month across years with complete observations for that month. <b>Adjusted MX.5P</b> uses maxima of fixed hourly totals instead, then applies the Fullhart climate-class multiplier to the resulting monthly parameter. The three coarse-instrument rows are explained below.</p>
+<p>The direct comparison includes all eligible dates, including those where the regional curve supplied the entire local estimate. For long history, each of the three calendar months used to smooth MX.5P needs at least ten complete instances. Dates in the local and fallback samples are separated by whether any warm wet training days occur in the three-month season.</p></details>
+</section>
+<section>
+<div class="eyebrow">04 &nbsp; / &nbsp; The legacy comparison</div>
+<h2>How much better than MX.5P?</h2>
+<p>CLIGEN averages month-specific maxima, smooths adjacent months and adjusts for expected wet-day frequency and average wet-day depth. That ratio shapes a random rainfall fraction. An unusually large maximum can therefore affect ordinary wet days. The alternative learns a distribution directly from days of comparable depth and season.</p>
+<p>We ran the same CLIGEN fraction sampler with measured and adjusted monthly maxima. Every one of the 159 candidate gauges mapped to a published Fullhart coefficient. Both MX versions had the same eligible dates. Bounds used the same observed daily depth as both baselines.</p>
+<div class="scroll" id="matrix"></div>
+<p class="note">Mean absolute error of the predicted median in mm/h. The percentage reduction uses measured MX.5P. Gauge wins compare each station’s average error on its own matched days.</p>
+<h3>Where the comparison changes</h3>
+<p>Restricting the comparison to long MX.5P histories left 25,185 national days. Error fell from 3.59 to 2.62 mm/h with hourly history.</p>
+<p>On the 670 national days with at least 50 mm, hourly error dropped to 14.10 mm/h from 24.18 for measured MX.5P. But MX.5P still had lower 99th-percentile loss, 0.591 versus 0.627 mm/h. A model can get the middle of the distribution right and still miss the most intense bursts.</p>
+<div class="callout"><b>Only eight primary days exceeded 100 mm.</b> On those days the regional estimate had lower median error than the hourly fit, 24.66 versus 28.93 mm/h. Only seven days qualified for the MX comparison. Across all 87 national days above 100 mm the ranking reversed in favor of hourly history.</div>
+<h3>Year-to-year behavior</h3>
+<div class="scroll" id="years"></div>
+<p>For the matched national sample, the energy-weighted sum was 5.9% low with hourly history, 33.7% high with measured MX.5P and 34.8% high with adjusted MX.5P. We used the measured five-minute energy for each day to isolate the effect of intensity. These numbers do not describe generated storm energy or measured erosion.</p>
+</section>
+<section id="gauges">
+<div class="eyebrow">05 &nbsp; / &nbsp; Coarse cumulative gauges</div>
+<h2>A gauge increment can hide when the rain fell</h2>
+<p>For a separate stress test, we made the training record report only when accumulated rain crossed a 2.54 mm threshold. A small amount can push the gauge over the threshold after several quiet hours. Treating a full increment as rainfall in the hour it appeared exaggerates the concentration of light rain.</p>
+<div class="scroll" id="coarse"></div>
+<p class="note">All 30,927 eligible national days. “Coarse donors” means the donor readings were quantized in the same way before matching. Their measured five-minute concentrations supplied the responses. The sparse case kept at most 34 positive-increment days per station.</p>
+<p>The <a href="../20261230-station-alpha-a6/results.md">A6 inventory</a> found a median of 34 days per SNOTEL site with consistent cumulative readings under a strict screen. Only five of 345,906 complete warm wet days in the assembled SNOTEL archive had 24 directly observed precipitation hours. The smaller gain with sparse history favors keeping the regional estimate available. This stress test used altered USCRN observations. It did not measure performance on SNOTEL storms.</p>
+</section>
+<section id="sites">
+<div class="eyebrow">06 &nbsp; / &nbsp; Station results</div>
+<h2>Check each gauge</h2>
+<p>On matched dates, Bounds beat measured MX.5P at 134 of 138 national gauges and all 16 Alabama gauges. The four national exceptions were Tucson, Yuma, Sebring and Toolik Lake. For nine-quantile loss it improved on MX.5P at all 138 national gauges.</p>
+<figure><h3>Matched station errors</h3><div id="scatter"></div><figcaption>Each point represents a gauge. Below the diagonal, the hourly estimate has less error. The symbols distinguish the three populations. Select a population below to filter the chart and list.</figcaption></figure>
+<div class="row controls"><input type="search" id="search" aria-label="Search stations" placeholder="Gauge, state or ID">
+<label>Panel <select id="filter"></select></label><label>Order <select id="order"><option value="state">State</option><option value="gain">Largest gain</option><option value="loss">Smallest gain</option><option value="count">Matched days</option></select></label></div>
+<small id="count"></small><div id="list" class="scroll" tabindex="0" aria-label="Scrollable station results"></div>
+<p class="note">Training counts are warm wet days. Days means eligible test dates. Matched means dates with both MX estimates. The three rates use matched days only. A dash indicates no matched forecast. The station download includes all-day estimates and local support.</p>
+</section>
+<section id="methods">
+<div class="eyebrow">07 &nbsp; / &nbsp; Methods and evidence</div>
+<h2>Which observations entered each estimate?</h2>
+<p><b>Primary.</b> We withheld the 25 gauges outside the original development set from the donor network. For each target we also removed donors in its state. Its hourly history could inform the local curve. Its measured half-hour peaks were available only to the reference methods.</p>
+<p><b>Replication.</b> At the original 118 U.S. Climate Reference Network (USCRN) gauges, we kept A6’s five groups of states. We excluded the entire target group when fitting the regional estimate, matching donors and calibrating spread. A5 previously reported 2023–2025 results at these and the primary gauges. The test years were held back from A6 development. The national comparison is a follow-up on a previously studied archive.</p>
+<p><b>Alabama.</b> Sixteen gauges from the separate regional network were inventoried in the earlier I2 study and excluded from its event analysis and from A5. Each supplied at least 138 complete training months and one complete calendar year. We excluded Alabama donors and report results separately.</p>
+<div class="scroll" id="flow"></div>
+<p>Ivotuk and Gadsden had no eligible test days. Huslia, Galena and Blue Hill supplied 314 eligible dates without local training history, so Bounds used the regional estimate. Bethel and Cordova lacked monthly MX support on another 109 dates. The full sample and the matched sample therefore answer different questions.</p>
+<details><summary>Calendar, temperature and local support</summary>
+<p>We used five-minute NOAA precipitation from 2006 where available. Each UTC end label represents the preceding interval, converted to fixed local standard time. We required all 288 bins in a day and measured the largest sum across any six consecutive bins within the day. Missing observations stay missing. Training ends December 28, 2022. Testing spans January 3, 2023 to December 30, 2025. Five days separate the samples.</p>
+<p>All temperatures in every wet clock hour had to exceed 3 °C. Using just the last five-minute temperature of each wet hour as an hourly proxy would add 2,797 training days and 700 national test days plus 19 Alabama test days. The sensitivity changed local training only, keeping the same strict test dates. National error changed from 2.448 to 2.447 mm/h.</p>
+<p>An observed daily total falls on or between two depth points on the station curve. We checked for local support within a factor of two of each point in the three-month season. At exact depths we count the single point for both ends. The smallest depth point is fixed at a share of one. Counts describe data availability, including that point. A missing local point uses regional information. The fitted deep-rain curve also draws on other depths.</p>
+<div class="scroll" id="coverage"></div><p>Coarse and sparse counts are training days with positive simulated increments. Empty knots counts unsupported points across all stations, months and depths. The last three columns count test days by the number of locally supported depth points. The 326 dates with neither point include 314 without any local seasonal history.</p></details>
+<details><summary>Curves and forecast generation</summary>
+<p>We match donors using daily depth, maximum hourly depth, number of wet hours, two- and six-hour rainfall shares and the four hours around the first hourly maximum. Matches within seven days of the historical target date are excluded. Within a season we pool these local distributions with a regional prior weighted like 20 observations. Up to 16 nearby gauges borrow support from the wider network. The median blends a regional fit with a saturation curve from 45 to 100 mm. The A4 two-sided distribution learns upper and lower errors separately from 2013–2018 donor observations predicted using 2006–2012 records.</p>
+<p>The measured MX.5P path uses complete calendar months, including dry months, all precipitation phases, wet-day depths and transitions across consecutive complete days. It requires valid inputs in the target month and maxima for both adjacent months. We reset CLIGEN’s sampler per station and month, use 4,096 accepted draws, and rescale for the daily amount. The adjusted path uses the corresponding Fullhart (2021) multiplier by Beck climate class. Neither estimate changes the station database.</p>
+<p>The illustrations use 512 percentile values per distribution, with deterministic common ranks sampled with replacement. The coarse stress uses deterministic starting phases and 2.54 mm increments. Starting phases can repeat across sites and dates. Scoring uses the full numerical predictions separately from the display draws.</p></details>
+<details><summary>Scoring, uncertainty and limitations</summary>
+<p>Every paired station-day gets equal weight in pooled results. For observation minus predicted quantile e and probability p, the quantile loss is max(pe, (p − 1)e). We average over 1, 5, 10, 25, 50, 75, 90, 95 and 99%. Lower is better. Interval coverage includes both endpoints. The share can equal one, so a nominal 80% interval can cover more than 80%. For energy we sum Brown–Foster contributions from measured five-minute depths, then multiply by predicted mean or observed I₃₀.</p>
+<p>Bootstrap intervals resample gauges with replacement 2,000 times, keeping all of each gauge’s dates. Spatially correlated storms can affect several stations at once, and three years cannot establish long-term performance in rare storms. The comparisons download includes equal-station estimates. A positive gain means the comparison method had more error. The recovered percentage divides the regional-to-hourly error reduction by the regional-to-five-minute reduction when that denominator is positive.</p></details>
+<h3>Decision</h3>
+<p>Carry Bounds forward for measured hourly histories, with regional estimates where local evidence is missing. Keep the cumulative-gauge route experimental. The next step is to measure realized half-hour peaks and energy in generated storm profiles before changing production behavior.</p>
+<h3>Download the evidence</h3>
+<p class="note">These CSV files are embedded. The comparisons include paired intervals and the metrics include every available cohort, depth and year. The support file lists local day counts for the 19 depth points, labeled in hundredths of a millimeter. Its three-month seasons overlap. Fold totals include the extra training dates used to test hourly temperature, while support and calendar counts distinguish strict histories. The thin20 and thin80 fold counters come from A6 and have no role in A7.</p>
+<div id="downloads"></div>
+</section>
+</main>
+<footer><b>CLIGEN-RS · A7</b> &nbsp; Rainfall studies &nbsp; / &nbsp; 30 December 2026
+<p><a href="../20261230-station-alpha-a5/report.html">A5 · Five-minute study</a> &nbsp; / &nbsp; <a href="../20261230-station-alpha-a6/results.md">A6 · Transfer development</a> &nbsp; / &nbsp; <a href="../20261230-station-alpha-a6/validation.md">Validation plan</a> &nbsp; / &nbsp; <a href="package.md">A7 · Reproduction and review</a></p>
+<p>Sources include <a href="https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01/">NOAA NCEI five-minute observations</a>, <a href="../20261229-hourly-peaks/package.md">I0 Fullhart coefficients and climate map</a> and the <a href="../../../crates/cligen/src/daily.rs">CLIGEN monthly conversion and sampler</a>. The <a href="../../../research/ghcn-rs/intensity/a7/replay.sh">replay script</a>, <a href="artifacts/config.sha256">source hashes</a> and <a href="artifacts/forecasts.sha256">forecast hashes</a> are in the repository. Local links require a checkout.</p></footer>
+<script>
+'use strict'
+const {files,samples,examples}=/*DATA*/
+/*TOOLS*/
+const read=name=>{
+ const [first,...rows]=files[name].trim().split('\n')
+ const fields=first.split(',')
+ return rows.map(s=>{
+ const values=s.split(',')
+ if(values.length!==fields.length)throw Error('invalid '+name)
+ return Object.fromEntries(fields.map((k,i)=>[k,values[i]===''?null:Number.isFinite(+values[i])?+values[i]:values[i]]))
+ })
+}
+const metrics=read('metrics'),comparisons=read('comparisons'),stations=read('stations')
+const pops={primary:'Primary',replication:'Replication',national:'National',alabama:'Alabama'}
+const bands={all:'All days',ge25:'≥25 mm',ge50:'≥50 mm',gt100:'>100 mm',y2023:'2023',y2024:'2024',y2025:'2025'}
+const labels={Bounds:'Hourly · Bounds',Region:'Regional',Native:'Five-minute',MX:'Measured MX.5P',Fullhart:'Adjusted MX.5P',Pulses:'Pulses',Uniform:'Uniform',Proxy:'Hourly temperature',Taper:'Taper',Gauge:'Coarse donors',Ticks:'Ticks as exact rain',Sparse:'Coarse · 34 days'}
+const colors={MX:rust,Region:'#675997',Native:'#366494',Bounds:teal}
+const options=items=>Object.entries(items).map(([v,t])=>`<option value="${v}">${t}</option>`).join('')
+const metric=(pop,model,sample='direct',band='all')=>metrics.find(r=>r.pop===pop&&r.model===model&&r.sample===sample&&r.band===band)
+const pair=(pop,model,sample,band,score='mae')=>comparisons.find(r=>r.pop===pop&&r.model===model&&r.sample===sample&&r.band===band&&r.metric===score)
+$('population').innerHTML=options(pops)
+$('threshold').innerHTML=$('band').innerHTML=options(bands)
+$('filter').innerHTML=options({all:'All gauges',...pops})
+$('example').innerHTML=options(Object.fromEntries(climates.map(([id,name])=>[id,name])))
+$('example').value='US03055'
+const total=a=>a.reduce((x,y)=>x+y,0)
+const sum=(a,key)=>total(a.map(r=>r[key]))
+const sign=(v,n=2)=>(v>0?'+':'')+fmt(v,n)
+function observed(){
+ const id=$('example').value
+ const {dt,rain,depth,peak}=examples.find(r=>r.station===id)
+ const hr=Array.from({length:24},(_,i)=>total(rain.slice(i*12,i*12+12)))
+ const k=rain.findIndex((_,i)=>i<=282&&total(rain.slice(i,i+6))===peak)
+ const m=Math.max(...hr),b=Math.max(...hr.slice(1).map((v,i)=>v+hr[i]))
+ const lo=m/200,hi=b/100,v=peak/100
+ $('exampleTitle').textContent=dt+'  ·  '+fmt(depth/100,1)+' mm total'
+ $('arithmetic').innerHTML=`<span class="eyebrow">Measured half-hour depth</span><span class="big alt">${fmt(v,1)} mm</span><p>The wettest hour held <b>${fmt(m/100,1)} mm</b>. Half of that sets the lower limit at <b>${fmt(lo)} mm</b>. The wettest pair of adjacent hours held <b>${fmt(hi,1)} mm</b>, the upper limit.</p><p>The measured depth falls ${Math.round(100*(v-lo)/(hi-lo))}% of the way between the limits. Its half-hour rate was <b>${fmt(v*2,1)} mm/h</b>.</p>`
+ let w=Math.max(244,$('timeline').clientWidth)
+ const x=i=>30+(w-44)*i/24
+ let s=''
+ for(const [y,label,max] of [[125,'Five-minute depth (mm)',8],[268,'Hourly depth (mm)',22]]){
+  s+=text(0,y-107,label,'start',13)
+  for(const z of [0,max/2,max])s+=line(x(0),y-z/max*89,x(24),y-z/max*89)+text(22,y+4-z/max*89,z,'end',12)
+ }
+ s+=`<rect x="${x(k/12)-2}" y="34" width="${x(.5)-x(0)+4}" height="91" fill="#f5d4b8"/>`
+ rain.forEach((v,i)=>{if(v)s+=line(x((i+.5)/12),125,x((i+.5)/12),125-v/800*89,i>=k&&i<k+6?rust:ink,Math.max(1,(w-44)/288))})
+ hr.forEach((v,i)=>{if(v)s+=`<rect x="${x(i)+1}" y="${268-v/2200*89}" width="${x(1)-x(0)-2}" height="${v/2200*89}" fill="${teal}"><title>Hour ${i} · ${v/100} mm</title></rect>`})
+ for(let j=0;j<=24;j+=6)for(const y of [142,285])s+=text(x(j),y,j)
+ $('timeline').innerHTML=svg(w,292,'Measured rainfall, five minutes and hourly',s)
+ w=$('interval').clientWidth
+ const middle=15+(w-30)*(v-lo)/(hi-lo)
+ $('interval').innerHTML=svg(w,85,'Measured depth between hourly limits',line(15,42,w-15,42,gray,6)+dot(15,42,4,ink)+dot(w-15,42,4,ink)+dot(middle,42,7,rust)+text(Math.max(60,middle),24,fmt(v,1)+' mm observed','middle',13,rust)+text(0,69,fmt(lo)+' mm lower','start')+text(w,69,fmt(hi,1)+' mm upper','end'))
+}
+$('example').onchange=observed
+$('depth').innerHTML=options(Object.fromEntries(depths.map(x=>[x,x+' mm'])))
+$('depth').value='25'
+let run=1
+function draw(){
+ const d=+$('depth').value,m=$('month').value,idx=ranks(run)
+ $('sampleNote').textContent=`Sample ${run} · ${d} mm · ${$('month').selectedOptions[0].text} · Distribution medians at right`
+ $('scenarios').innerHTML=climates.map(([id,name,regime])=>{
+ const grid=samples[[id,m,d].join('|')]
+ let s=''
+ const x=v=>16+372*v/(2*d)
+ for(let j=0;j<=4;j++)s+=text(x(j*d/2),279,j*d/2)
+ ;['MX','Region','Bounds','Native'].forEach((model,k)=>{
+   const q=grid[model],y=45+65*k,c=colors[model],mid=median(q,d)
+   s+=text(6,y-26,labels[model],'start',15,c)+text(399,y-26,fmt(mid,1)+' mm/h','end',15,c)
+   for(let j=0;j<=4;j++)s+=line(x(j*d/2),y-18,x(j*d/2),y+18)
+   idx.forEach((j,i)=>{
+    const v=q[j]*d/5e5
+    s+=dot(x(v),y+(i%10-4.5)*3.6,2.25,c,fmt(v,1)+' mm/h',.66)
+   })
+   s+=line(x(mid),y-20,x(mid),y+20,ink,1.9)
+ })
+ return `<figure><div class="tag">${regime}</div><h3>${name}</h3>${svg(406,289,name+' peak-rate draws at '+d+' mm',s)}<small>Peak rate (mm/h) · 100 draws per row</small></figure>`
+ }).join('')
+}
+$('depth').onchange=$('month').onchange=draw
+$('redraw').onclick=()=>{run++;draw()}
+const panel=p=>stations.filter(r=>p==='all'||(p==='national'?r.cohort!=='alabama':r.cohort===p))
+const pct=x=>fmt(x,1)+'%'
+const populations=Object.keys(pops)
+function comparison(){
+ const ref=$('reference').value,score=$('score').value,band=$('threshold').value
+ const sample=ref==='MX'?'matched':ref==='Fullhart'?'practical':'direct'
+ const series=populations.map(p=>{
+  const r=pair(p,ref,sample,band,score)
+  if(!r||$('weight').value==='day')return r
+  return {...r,gain:r.equal_gain,lo:r.equal_lo,hi:r.equal_hi}
+ })
+ const values=series.filter(Boolean)
+ const lo=Math.min(0,...values.map(r=>r.lo)),hi=Math.max(.0001,...values.map(r=>r.hi))
+ const w=$('comparison').clientWidth, x=v=>26+(w-52)*(v-lo)/(hi-lo)
+ let s=''
+ series.forEach((r,i)=>{
+  const y=i*67+42,name=pops[populations[i]]
+  s+=text(0,y-22,name,'start',13)
+  if(!r){s+=text(w,y-22,'No pairs','end');return}
+  const c=r.lo>0?teal:r.hi<0?rust:ink
+  s+=text(w,y-22,sign(r.gain,3)+'  ['+fmt(r.lo,3)+', '+fmt(r.hi,3)+']','end',w<345?11:13,c)
+  s+=line(26,y,w-26,y)+line(x(0),y-13,x(0),y+13,ink,1.2)+line(x(r.lo),y,x(r.hi),y,c,3)+dot(x(r.gain),y,5,c,name+' · '+int(r.n)+' days')
+ })
+ for(let i=0;i<=4;i++){
+  const v=lo+(hi-lo)*i/4
+  s+=text(x(v),283,fmt(v,hi-lo<.1?3:2),'middle',12)
+ }
+ $('comparison').innerHTML=svg(w,315,'Change in error with hourly history, 95% station intervals',s+text(w/2,309,'Error saved (mm/h)'))
+ $('paired').textContent=series.map((r,i)=>pops[populations[i]]+' · '+(r?int(r.n)+' days at '+r.sites+' gauges':'no pairs')).join('   /   ')
+}
+function scores(){
+ const p=$('population').value,s=$('sample').value,b=$('band').value
+ const universe=panel(p),base=metric(p,'Bounds','direct',b)
+ const rows=Object.keys(labels).map(k=>metric(p,k,s,b)).filter(Boolean)
+ const n=rows[0]?.n??0,g=rows[0]?.sites??0
+ $('scope').textContent=`${int(n)} of ${int(base?.n??0)} eligible days in this selection · ${g} of ${universe.length} candidate gauges. ${int((base?.n??0)-n)} days excluded by the sample restriction.`
+ if(!rows.length){$('scores').textContent='No qualifying days.';return}
+ table('scores',['Model','Error','Bias','Loss','P90 loss','P99 loss','Coverage','Width','All in 30 min¹','Energy bias','Energy MAE²'],
+ rows.map(r=>[labels[r.model],fmt(r.mae,3),sign(r.bias),fmt(r.loss9,3),fmt(r.loss90,3),fmt(r.loss99,3),pct(r.coverage80),fmt(r.width80),pct(r.estimated_one),sign(r.ei_bias,1)+'%',fmt(r.ei_mae)]))
+ $('scores').querySelector('tbody tr').classList.add('selected')
+ $('scope').textContent+=' Observed share of days with all rain in 30 minutes · '+pct(rows[0].pct_one)+'.'
+}
+table('matrix',['Panel','Days','Measured MX','Adjusted MX','Hourly','Reduction','Gauge wins'],populations.map(p=>{
+ const r=pair(p,'MX','practical','all')
+ return [pops[p],int(r.n),fmt(r.reference,3),fmt(metric(p,'Fullhart','practical').mae,3),fmt(r.hourly,3),pct(100*r.gain/r.reference),r.wins+' / '+r.sites]
+}))
+table('years',['National','Gauges','Days','Measured MX','Adjusted MX','Hourly','Error saved vs MX','Energy bias · hourly'],[2023,2024,2025].map(y=>{
+ const m=k=>metric('national',k,'practical','y'+y),r=m('Bounds')
+ return [y,r.sites,int(r.n),fmt(m('MX').mae),fmt(m('Fullhart').mae),fmt(r.mae),sign(m('MX').mae-r.mae),sign(r.ei_bias,1)+'%']
+}))
+table('coarse',['Training input','Error (mm/h)','Loss (mm/h)','All in 30 min','Energy bias'],['Region','Bounds','Ticks','Gauge','Sparse'].map(k=>{
+ const r=metric('national',k)
+ return [labels[k],fmt(r.mae,3),fmt(r.loss9,3),pct(r.estimated_one),sign(r.ei_bias,1)+'%']
+}))
+table('flow',['Panel','Gauges','Complete days','Warm wet','MX paired','MX excluded','Long history'],populations.map(p=>{
+ const a=panel(p),n=sum(a,'requests'),m=sum(a,'matched')
+ return [pops[p],a.length,...[sum(a,'complete_test'),n,m,n-m,sum(a,'long_n')].map(int)]
+}))
+const support=read('support')
+table('coverage',['Panel','Warm training','Coarse','Sparse','Empty knots','No ends','One end','Both ends'],populations.map(p=>{
+ const a=panel(p),n=sum(a,'requests'),e=sum(a,'empty_knots'),z=sum(a,'no_local'),h=sum(a,'partial_local')
+ const seasons=support.filter(r=>a.some(q=>q.station===r.station))
+ return [pops[p],int(sum(a,'warm_train')),int(sum(seasons,'gauge_days')/3),int(sum(seasons,'sparse_days')/3),int(e)+' / '+int(19*12*a.length),int(z),int(h),int(n-z-h)]
+}))
+function lookup(){
+ const needle=$('search').value.trim().toLowerCase(),order=$('order').value
+ const a=panel($('filter').value).filter(r=>[r.gauge,r.station,r.state].join(' ').toLowerCase().includes(needle))
+ const rank=r=>order==='count'?-r.matched:order==='state'?0:r.matched?(r.mx-r.matched_bounds)*(order==='gain'?-1:1):Infinity
+ a.sort((x,y)=>rank(x)-rank(y)||x.state.localeCompare(y.state)||x.gauge.localeCompare(y.gauge))
+ const matched=a.filter(r=>r.matched)
+ $('count').textContent=a.length+' gauges listed · '+matched.length+' with paired scores'
+ table('list',['Gauge','ID','Panel','Training','Days','Matched','Measured MX','Adjusted MX','Hourly','Saved vs MX'],a.map(r=>[
+ esc(r.gauge)+', '+r.state,r.station,pops[r.cohort],int(r.warm_train),int(r.requests),int(r.matched),fmt(r.mx),fmt(r.fullhart),fmt(r.matched_bounds),r.matched?sign(r.mx-r.matched_bounds):'—']))
+ const w=Math.min(560,$('scatter').clientWidth),x=v=>42+v*(w-62)/7,y=v=>w+8-x(v)
+ let s=''
+ for(let j=0;j<=7;j++){
+  s+=line(x(j),y(0),x(j),y(7))+line(x(0),y(j),x(7),y(j))
+  s+=text(x(j),y(0)+18,j)+text(x(0)-12,y(j)+4,j)
+ }
+ s+=line(x(0),y(0),x(7),y(7),ink)
+ s+=text(0,14,'Hourly error (mm/h)','start')+text(w/2,w+12,'Measured MX.5P error (mm/h)')
+ for(const r of matched){
+  const a=x(r.mx),b=y(r.matched_bounds)
+  const label=esc(r.gauge)+', '+r.state+' · MX '+fmt(r.mx)+' · hourly '+fmt(r.matched_bounds)
+  s+=r.cohort==='primary'?dot(a,b,4.5,teal,label,.91):r.cohort==='replication'?
+   `<rect x="${a-3}" y="${b-3}" width="6" height="6" fill="${colors.Native}" opacity=".67"><title>${label}</title></rect>`:
+   `<path d="M${a} ${b-5}l5 9h-10z" fill="${rust}"><title>${label}</title></path>`
+ }
+ $('scatter').innerHTML=svg(w,w+25,'Gauge errors in mm/h, measured MX versus hourly',s)+
+ `<div style="text-align:center;font-size:14px"><span style="color:${teal}">● Primary</span> &nbsp; <span style="color:${colors.Native}">■ Replication</span> &nbsp; <span style="color:${rust}">▲ Alabama</span></div>`
+}
+for(const name of Object.keys(files)){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([files[name]],{type:'text/csv'}))
+ a.download='A7-'+name+'.csv'
+ a.textContent=name+'.csv'
+ $('downloads').append(a)
+}
+$('weight').onchange=$('reference').onchange=$('score').onchange=$('threshold').onchange=comparison
+$('sample').onchange=$('population').onchange=$('band').onchange=scores
+$('search').oninput=$('filter').onchange=$('order').onchange=lookup
+function charts(){observed();comparison();lookup()}
+charts()
+scores()
+draw()
+window.addEventListener('resize',charts)
+</script>
+</body>
+</html>

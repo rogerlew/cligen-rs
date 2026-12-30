@@ -134,12 +134,16 @@ pub(super) fn inputs(days: &[Day], fold: Fold) -> [Rain; 12] {
     rain
 }
 pub(super) fn ratios(rain: &[Rain; 12]) -> [Option<f32>; 12] {
+    scaled_ratios(rain, 1.)
+}
+pub(super) fn scaled_ratios(rain: &[Rain; 12], scale: f64) -> [Option<f32>; 12] {
     let mut b7 = Cbk7State::default();
     let mut b9 = Cbk9State::default();
     for (m, r) in rain.iter().enumerate() {
         // Unavailable months are rejected below, including adjacent maxima.
         if !r.maxima.is_empty() {
-            b9.wi[m] = (r.maxima.iter().sum::<i32>() as f64 / r.maxima.len() as f64 / 2540.) as f32;
+            b9.wi[m] = (r.maxima.iter().sum::<i32>() as f64 / r.maxima.len() as f64 * scale / 2540.)
+                as f32;
         }
         if r.wet > 0 {
             b7.rst[m][0] = (r.amount as f64 / r.wet as f64 / 2540.) as f32;

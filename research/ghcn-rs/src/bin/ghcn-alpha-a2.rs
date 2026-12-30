@@ -1,9 +1,11 @@
-//! A2–A4 development studies and A5 chronological validation.
+//! A2–A7 daily rainfall concentration studies.
 use anyhow::{Result, ensure};
 use polars_core::prelude::*;
 use polars_io::prelude::{ParquetReader, ParquetWriter, SerReader};
 use rayon::prelude::*;
 use std::{collections::BTreeMap, fs::File};
+#[path = "ghcn-intensity/climate.rs"]
+mod climate;
 #[path = "ghcn-alpha-a2/curve.rs"]
 mod curve;
 #[path = "ghcn-alpha-a2/depth.rs"]
@@ -49,8 +51,14 @@ fn key(df: &DataFrame, i: usize, index: &BTreeMap<String, usize>) -> Key {
 }
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
-    if args.len() == 2 && args[1] == "--transfer" {
-        return dispersion::transfer::run_transfer();
+    if args.len() == 2 {
+        match args[1].as_str() {
+            "--factors" => return dispersion::transfer::validation::factors(),
+            "--transfer" | "--validate-transfer" => {
+                return dispersion::transfer::run_transfer(args[1] == "--validate-transfer");
+            }
+            _ => {}
+        }
     }
     ensure!(
         args.len() == 2
