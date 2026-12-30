@@ -1,6 +1,6 @@
 # GHCN precipitation when daily totals disappear
 
-IN PROGRESS · 2026-12-30 · feat/ghcn at 76f9772b
+EXECUTED-COMPLETE · 2026-12-30 · feat/ghcn at 76f9772b
 
 ## Precommitment
 
@@ -25,3 +25,19 @@ Fresh-period mask construction left 30,299,970 visible, 13,985,755 hidden and 12
 ## Locked development choice
 
 F4 narrowly minimizes the prescribed sum on additional candidates (2.088606352 against 2.088608909 for F6). Treat these as practically tied. F4 had slightly smaller errors in depth and peak rate in both cohorts. F6 had slightly lower wet-day errors. Select F4 as primary and retain F6 as the no-donor comparison. Do not reselect from the second period. F3 did best on hourly error but underestimated peaks. Keep the original seven configurations and report all. No validation target answers have been scored at this decision.
+
+## Replay
+
+Run `bash research/ghcn-rs/rain-fallback/replay.sh` from the repository with the [earlier grading inputs](../20261230-ghcn-rain-grading/package.md), the original hourly and daily download caches and the installed national transport dependency available. The first phase builds the second roster from presence alone and requests precipitation for each new ERA5 interval. Mask the union of the two outage schedules for every contributing gauge. The refit of F1 on development dates can therefore differ from the earlier F1 scores. The model reads visible station values, development gauges and Copernicus ERA5 via Open-Meteo. Both sets are scored before daily control availability is joined for subgroup analysis. Cache the local grid slices in Parquet with JSON metadata and hashes. Inputs, answers and predictions remain ignored.
+
+The two [development](artifacts/dev-roster.csv) and [validation](artifacts/validation-roster.csv) rosters include no-pair sites. F1 and F5 require visible adjacent observations with both wet and dry outcomes. Other methods can operate with sparse evidence. A station short of calibration support uses the original blended or ERA5 estimates without a local correction. Within F2–F5 an hour without a donor uses the ERA5 input before any calibration. Daily calibration ranks predictor totals across fully visible training dates, keeping as many rainy days as observed with ties at the cutoff retained. After thresholding, the depth multiplier uses (observed total + 100 mm) / (retained predictor total + 100 mm) within the stated limits. F4 and F6 use twelve bisection steps to match the share of total depth in the daily maxima. This transformation conserves predicted daily totals on fully missing days. Partial days preserve reported hours and apply estimates only to the missing slots.
+
+## Checks
+
+- The [mask schedule](../../../research/ghcn-rs/rain-grading/fixture.rs) hides whole local dates. The nominal 30 code spans each actual calendar month. Disjoint station bounds, leap days, the January 2022 ERA5 transition, masked targets, donor exclusion and observed-value preservation were checked. January 2022 uses the first chunked accumulation sequence after the annual files.
+- The cached replay took 43.4 seconds. It reproduced both rosters, masks, fitted parameters, primary errors and station summaries. The independent post-fit diagnostics were rerun after the subgroup correction. The repository gates and the research Rust format, tests and Clippy checks passed.
+- Independent numerical review by fallback_review found a subgroup bug at ff1f6da6. Counting passing sources returned null when no source was recorded at all. Commit 695f817d counts explicit passes, checks for missing classifications and includes the omitted six development and four validation months. Final review passed at 695f817d. The reviewer reproduced all 28 no-control rows and 56 peak-split rows and confirmed no hidden values at 5,173,560 masked donor overlaps, all 1,077 disjoint station windows and the locked F4 selection. No open findings.
+
+## Disposition
+
+See [results](results.md). Retain F4 as the prespecified candidate and F6 as a simpler comparator. Confirm the fallback on separate sites and partial days before promotion. This experiment establishes no skill claim for entirely unobserved stations.

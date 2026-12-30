@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-ghcn-rain-fallback](20261230-ghcn-rain-fallback/package.md) | EXECUTED-COMPLETE — Evaluated seven precipitation fallbacks on disjoint dates. Retain F4 and F6 for confirmation. |
 | [20261230-ghcn-rain-grading](20261230-ghcn-rain-grading/package.md) | EXECUTED-COMPLETE — Compared reconstructed precipitation with 30,436 masked monthly records. Retain distinct development grades for depth, wet days and peak rate. |
 | [20261230-ghcn-eligibility](20261230-ghcn-eligibility/package.md) | EXECUTED-COMPLETE — 421 hourly and 656 additional daily-control candidates for precipitation evaluation. |
 | [20261230-station-explorer-reader](20261230-station-explorer-reader/package.md) | EXECUTED-COMPLETE — Added Guide, Methods and About and verified the terminology and examples with a fresh reader. |
