@@ -22,6 +22,9 @@ SQL
  sed -n '31,$p' "$old"
  cat <<'SQL'
 SELECT IF(count(*)=count(DISTINCT (station,dt)),'ok',error('duplicate daily amount')) FROM daily;
+COPY (SELECT station,(dt-first_day)::INTEGER AS day_index,source,tenths FROM daily JOIN sites USING(station)
+ ANTI JOIN (SELECT DISTINCT station FROM alignment WHERE pass) USING(station) ORDER BY station,dt)
+ TO 'offset-input.parquet' (FORMAT parquet);
 COPY (SELECT s.cohort,count(*) AS sites,countif(a.n>0) AS with_qc_daily,countif(a.aligned>0) AS with_alignment,
  sum(coalesce(a.n,0)) AS qc_days,sum(coalesce(a.aligned,0)) AS aligned_days
  FROM sites s LEFT JOIN (SELECT station,count(*) AS n,countif(pass) AS aligned FROM daily LEFT JOIN alignment USING(station,source) GROUP BY station) a USING(station) GROUP BY ALL ORDER BY 1)

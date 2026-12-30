@@ -4,7 +4,7 @@ src=$(cd "$(dirname "$0")" && pwd)
 cd "$src/../../.."
 export CARGO_TARGET_DIR=$PWD/target/ghcn-rs
 cd docs/work-packages/20261230-ghcn-rain-combined/raw
-cp "$src"/*.rs code/examples/
+cp "$src"/{model,score,bootstrap}.rs code/examples/
 cp "$src/../src/rng.rs" code/src/
 cp ../../20261230-ghcn-rain-partial/raw/code/examples/shared.rs code/examples/
 # Reuse controls, grid alignment and C5 unchanged.
