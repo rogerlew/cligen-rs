@@ -1,0 +1,3 @@
+cohort,stations,passed,strict_passed,applied,conflicts,overlapping,strict_applied,strict_conflicts,natural_hours,extra_hours,strict_extra_hours
+USC,1337,264,9,139374,16605,0,4576,480,25017134,2243505,80936
+USW,159,4,0,1847,327,0,0,0,4211833,26651,0

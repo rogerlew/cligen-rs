@@ -21,3 +21,8 @@ done
 cargo build --release --locked --manifest-path code/Cargo.toml --example obstime --example score_clock
 time "$CARGO_TARGET_DIR/release/examples/obstime" > uptake.csv
 time "$CARGO_TARGET_DIR/release/examples/score_clock" > coverage.csv
+duckdb -list -bail :memory: < "$src/panel.sql"
+duckdb -list -bail :memory: < "$src/report.sql"
+cp "$src/paired_clock.rs" code/examples/
+cargo test --release --locked --manifest-path code/Cargo.toml --example paired_clock
+cargo run --release --locked --manifest-path code/Cargo.toml --example paired_clock > ../artifacts/paired.csv

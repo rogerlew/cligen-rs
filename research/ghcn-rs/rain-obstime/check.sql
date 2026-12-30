@@ -23,3 +23,9 @@ COPY (SELECT cohort,aligned,status,hhmm,count(*) AS days,count(DISTINCT station)
  FROM matched GROUP BY ALL ORDER BY ALL) TO '../artifacts/metadata.csv' (HEADER);
 COPY (SELECT station,source,day_index,tenths,hhmm[:2]::INT AS cutoff FROM matched
  WHERE NOT aligned AND status='whole' ORDER BY station,day_index) TO 'reported.parquet' (FORMAT parquet);
+-- Pin the analysis inputs independently of Parquet serialization or later NOAA corrections.
+COPY (WITH by_site AS (SELECT station,sha256(string_agg(
+ strftime(dt,'%Y%m%d')||'|'||tenths||'|'||mflag||'|'||source||'|'||status||'|'||coalesce(hhmm,''),
+ chr(10) ORDER BY dt)) AS digest FROM matched GROUP BY station)
+ SELECT count(*) AS stations,sha256(string_agg(station||digest,chr(10) ORDER BY station)) AS report_sha256 FROM by_site)
+ TO '../artifacts/identity.csv' (HEADER);
