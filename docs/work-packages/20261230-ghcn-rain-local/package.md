@@ -1,0 +1,23 @@
+# Local calibration of C3 for partial precipitation gaps
+
+IN PROGRESS · feat/ghcn from cea59e18 · 2026-12-30
+
+## Frozen protocol
+
+The [earlier experiment](../20261230-ghcn-rain-partial/results.md) found that C3 nearly balanced depth in aggregate, despite large errors at individual stations and one suspect report in Nevada. Can we reduce station-level water imbalance without losing the advantage of conditioning on observations?
+
+Use 349 sites from the earlier development half, disjoint from that validation set, including Indian Springs in neither training nor scoring for this run. Use **new held-out dates**. These stations and their visible history contributed to previous work. No claim of new stations. Use the original masked inputs, grid, station spans, time conventions and development donors from [station confirmation](../20261230-ghcn-rain-confirm/package.md). Skip every date touched by the confirmation masks. Greedily pair untouched consecutive local dates, using alternate pairs for testing to leave contiguous history available. Rotate within-day 1, 6 and 12 hour gaps and midnight-crossing 6 and 12 hour gaps by calendar and station hash. Keep old outages missing. Do not consult prior answers or any reserved national test data. Score only complete gaps, counting each complete original date once for daily diagnostics. No new downloads, station daily totals or production changes.
+
+### Candidates
+
+Compare raw ERA5 F0, the existing calibrated gauge blend F4, unaltered C3 and three local estimates. Fit separately at each station and duration on **all** sliding windows where the entire pseudo-gap and both bordering hours are visible. Use the same retrospective information for all models. Do not use the interior observations to form boundary corrections. One missing neighbor at inference means its contribution is zero.
+
+- L0 scales ERA5 by a local water balance factor without any boundary adjustment.
+- **C5 is primary.** Scale C3 after nonnegative clipping. C3 adds observed minus ERA5 at each boundary with weight 0.5 raised to the distance in hours.
+- C6 tests whether C3 transfers too much of a storm to the next hour. Estimate one gain multiplying both corrections by least squares on the hourly ERA5 residuals before clipping. Shrink toward gain one with 100 mm² of quadratic penalty and constrain to [0,1]. Then clip and scale as in C5.
+
+Compute each depth factor as (observed + 100 mm) / (estimated + 100 mm), bounded to 0.5–2. Divide both sums by window length before shrinkage to account for overlapping windows. Require 90 times the duration in eligible windows and 20 wet interior windows. Otherwise use unit gain and scale. Never fit on predictions.
+
+### Decision
+
+Primary comparison is C5 against C3 on the mean across stations of the absolute **net** gap depth error per hidden hour. Pool all durations and both geometries within a station first. Compare paired changes by resampling stations within each network 2,000 times. Also report gap depth MAE, hourly MAE, completed daily peak MAE, hidden heavy peaks above 10 mm/h, false wet and missed wet gaps and aggregate bias by network, duration and midnight status. Compare C6 and L0 as diagnostics. Do not promote on aggregate bias alone or ignore damage to storm peaks or typical errors. Any further model change requires fresh evidence.
