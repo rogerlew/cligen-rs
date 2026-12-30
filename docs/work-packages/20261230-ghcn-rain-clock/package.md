@@ -1,6 +1,6 @@
 # Time-of-day calibration for C5 precipitation gaps
 
-IN PROGRESS · feat/ghcn from 5cb64690 · 2026-12-30
+EXECUTED-COMPLETE · feat/ghcn from 5cb64690 · 2026-12-30
 
 ## Frozen protocol
 
@@ -19,3 +19,13 @@ Primary comparison is the change from C5 to C7 in absolute pooled percent depth 
 ## Preflight
 
 Advance the previous calendar phase by one to select its unused pairs. Verified old masks at each site and no target date overlap. From 14,917,320 slots, 9,225,645 reports stay visible and 637,645 become answers. Of 91,421 intended gaps, 85,418 have complete answers, including 64,797 at USC sites and 20,621 at USW sites.
+
+## Reproduction
+
+Run `bash research/ghcn-rs/rain-clock/replay.sh` from the repository root after the [C5 local calibration replay](../20261230-ghcn-rain-local/package.md). It reuses the reviewed calendar, station and ERA5 kernels and block scorer from the preceding work. Only the original confirmation time and gap columns supply the pairing calendar. The [fixture builder](../../../research/ghcn-rs/rain-clock/fixture.rs) reads the last run's masked observations and verifies its schedule before advancing the phase. The [model](../../../research/ghcn-rs/rain-clock/model.rs) receives only the resulting masked reports, site and gap metadata, grid and donor panels. Data and per-site outputs remain in ignored `raw/`. [Aggregate results](results.md) are tracked.
+
+The warm local replay took 8.65 s including builds and tests. Fitting and prediction took 1.27 s, scoring 1.16 s. SHA-256 checks reproduced ten summary tables and four intermediate CSVs. The root formatting and Clippy checks passed, as did 256 workspace tests with 10 ignored. The four research examples passed seven release tests, rustfmt and release Clippy with warnings denied. No production functions changed.
+
+## Independent review and disposition
+
+Reviewer `clock_c5_review` independently checked `5cb64690..c4ff4a6e` under the protocol frozen at `1946897a`. Clean review, no findings. The reviewer checked all 14,917,320 slots for target overlap and prior mask exposure, recalculated the aggregate scores, checked clock weighting and fallback and reproduced the primary estimate and interval by station resampling. Retain C5 as the research reference. Neither C7 nor C8 advances to production.
