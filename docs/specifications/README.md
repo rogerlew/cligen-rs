@@ -39,6 +39,7 @@ machinery without an ADR.
 | [SPEC-EXECUTABLE-METADATA](SPEC-EXECUTABLE-METADATA.md) | Capability query and executable sidecars | active (probe v3, sidecars v1–2) |
 | [SPEC-PAR](SPEC-PAR.md) | Station parameter (`.par`) format + typed par model | active |
 | [SPEC-STATION-DOCUMENT](SPEC-STATION-DOCUMENT.md) | Modern fixed-monthly station JSON + shared typed model ([JSON Schema](station-document.schema.json)) | active (rev 1; A4a) |
+| [SPEC-STATION-ALPHA](SPEC-STATION-ALPHA.md) | Direct depth-conditioned half-hour fractions for native station parameters | proposed |
 | [SPEC-US-2027-EVIDENCE](SPEC-US-2027-EVIDENCE.md) | B1 and B2 station and source audit | research only |
 | [SPEC-US-2027-B3](SPEC-US-2027-B3.md) | B3 reconciliation, provisional flags and immutable identities | research only |
 | [SPEC-US-2027-AGREEMENT](SPEC-US-2027-AGREEMENT.md) | Fixed B3.1 station and monthly agreement grades for the 2027 series | B4 research contract |

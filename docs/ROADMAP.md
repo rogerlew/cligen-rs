@@ -36,6 +36,7 @@ Use the [rebuilt precipitation archive](work-packages/20261230-ghcn-rain-rebuild
 Keep [I0 hourly peak adjustments](work-packages/20261229-hourly-peaks/results.md) external to generation. Check physical recovery against independent subhourly records before extending to unsupported climates.
 Keep Fullhart for supported stations after the [I7 station test](work-packages/20261229-hourly-peaks-i7/results.md). Test TimePk and summer peak bias on longer records with fresh confirmation. Evaluate [I6 multiple pulses](work-packages/20261229-hourly-peaks-i6/results.md) separately for WEPP-Forest replay against uniform forcing.
 Keep the [R2 rate model frozen](work-packages/20261229-rate-validation/results.md) pending stronger independent evidence on distribution accuracy. Retain I3 for trajectories.
+Test the [direct half-hour fraction proposal](specifications/SPEC-STATION-ALPHA.md) on complete local wet days. Compare pooled depth-conditioned medians and stochastic spread with the existing MX.5P path, including heavy-rain sensitivity and erosion impacts.
 Follow the [campaign plan](exec-plans/20261226-ghcn.md).
 
 ## Combined GHCN and SNOTEL explorer
