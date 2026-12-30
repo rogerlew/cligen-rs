@@ -38,3 +38,7 @@ SELECT if(count(*)=0,'pass',error('external dependency')) AS standalone FROM duc
 COPY (SELECT state,count(*) AS sites,round(min(mx30_factor),6) AS low,round(median(mx30_factor),6) AS median_factor,
  round(max(mx30_factor),6) AS high,sum(wet) AS wet_months FROM stations JOIN i7_factors USING(station)
  GROUP BY state ORDER BY state) TO 'states.csv' (HEADER);
+SELECT if((SELECT count(*) FROM i7_monthly)=785 AND (SELECT count(*) FROM i7_factors)=139
+ AND (SELECT count(*) FROM (FROM 'parallel/months.csv' EXCEPT ALL FROM i7_monthly))=0
+ AND (SELECT count(*) FROM (FROM 'parallel/factors.csv' EXCEPT ALL FROM i7_factors))=0,
+ 'pass',error('model receipts')) AS evidence;
