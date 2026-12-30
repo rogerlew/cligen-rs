@@ -1,0 +1,267 @@
+# Reproducible climate database builds
+
+**Proposed • cligen-build v1** · [Execution plan](../exec-plans/20261230-cligen-build.md) · [Design record](../work-packages/20261230-cligen-build-design/package.md)
+
+A clean checkout, a locked toolchain and a documented input snapshot must
+suffice to rebuild either station database offline. The second build must
+perform no scientific work. After an interruption the same command resumes
+from verified outputs. A change to one input must invalidate every result
+that depends on it and leave unrelated results reusable.
+
+## Authority and scope
+
+The proposed Rust CLI owns input verification, execution order, resource
+limits, receipts, recovery and publication. Scientific behavior belongs to
+the existing Rust and SQL implementations and their contracts. The first
+release must reproduce these two unmasked retrospective research archives.
+
+| Network | Consumer contract | Stations | Hourly rows | Daily rows | Monthly rows |
+|---|---|---:|---:|---:|---:|
+| GHCN | [station-climate-v4](SPEC-STATION-CLIMATE.md#national-precipitation-rebuild-station-climate-v4) | 1,077 | 213,529,709 | 8,898,006 | 12,924 |
+| SNOTEL | [snotel-climate-v3](SPEC-SNOTEL.md#porter-canyon-reconciliation) | 652 | 111,898,266 | 4,662,470 | 7,824 |
+
+Counts describe the current snapshot. A new snapshot needs a new baseline.
+Build each network as one self-contained DuckDB file readable without the
+build directory. Preserve existing schemas, units, masks, grades, warnings,
+support counts, provenance and station IDs. Keep existing readers, CLIGEN
+generation, MX.5P, public releases and the explorer unchanged. The
+[station-alpha study](../work-packages/20261230-station-alpha-a8/package.md)
+is closed. Holdout development, external benchmarks, grade changes and
+site publishing have no place in the build graph.
+
+## Build from a documented boundary
+
+Acquisition writes immutable files and a versioned `snapshot.json`.
+B0 identifies each external observation, predictor, calibration input and
+curated decision by logical ID, role, network, relative path, byte count,
+SHA-256, source revision and applicable clock, units, period and coverage.
+A manifest may reference sorted partition inventories by digest. Include
+sidecars used for interpretation and the source and redistribution terms
+for external data. Reject duplicate IDs, missing partitions, absolute
+paths, traversal and symlinks escaping the input root. Separate absence
+recorded at acquisition from files lost after acquisition.
+
+| Boundary | Required evidence or input |
+|---|---|
+| GHCN hourly | Original NOAA station-year Parquet, inventory, receipt digests, metadata, source flags, aviation remarks and clock evidence. Retain the screening population and donor pool, including rejected targets used as donors. |
+| GHCN daily | The same NOAA daily snapshot, station inventory and all source flags used for controls. Preserve the version and exact fixed-width records or prove a lossless Parquet export and readback. |
+| SNOTEL | AWDB roster, primary and supplemental request queues, Parquet and JSON pairs, partial returns, absent elements, sensor identity, grades and offset metadata. |
+| Predictors | ERA5 and PRISM tiles or immutable extracted series with their JSON receipts, grid coordinates, units, clocks and source revisions. Include solar and wind inputs, 2024 terrain support and the climate-class grid. |
+| Shared calibration | Fullhart coefficients, frozen I7 development inputs and donor identities, model versions, exclusions, manual corrections and their source evidence. Document how every derived donor input is regenerated or frozen. |
+
+The local GHCN-Daily `us-1980-2025.duckdb` currently supplies daily
+observations. Preserve it until a portable replacement passes parity.
+B0 must distinguish inputs that can be exported from inputs that need
+reacquisition. B2 must demonstrate the chosen daily representation before
+a clean-build claim. A future NOAA release cannot silently replace it.
+
+Historic weather databases, prior climate releases, grading workspaces,
+holdout fixtures, generated Rust source trees and validation directories
+are **migration references**. Extract legitimate inputs such as donor
+membership or station selection rules into versioned records. Regenerate
+computed rosters and other build products. Do not ship validation labels,
+hidden masks or already imputed target series as source observations.
+Final databases and reference signatures may be opened by verification
+only, after candidate construction. No stage may discover inputs in
+`docs/work-packages/*/raw`, a user's home or a network cache by convention.
+
+## Operator interface
+
+The examples below specify the proposed binary. Run from the repository
+root. `--snapshot` selects the manifest and its parent directory is the
+read-only input root. `--store` names a separate build root. Both options
+are required. Select exactly one of `--all` or `--network ghcn|snotel`.
+The default is offline. Missing files produce a list of logical IDs and
+expected digests. Acquisition is a separate operation.
+
+```sh
+cligen-build plan --all --snapshot inputs/snapshot.json --store build --json
+cligen-build build --network ghcn --snapshot inputs/snapshot.json --store build
+cligen-build build --all --snapshot inputs/snapshot.json --store build
+cligen-build verify --all --snapshot inputs/snapshot.json --store build --full --baseline reference/baseline.json
+cligen-build clean --all --snapshot inputs/snapshot.json --store build --intermediates
+```
+
+- `plan` is read-only, including on an empty store. Show topological order,
+  stage and partition, action, reason, dependencies, input identities,
+  estimated bytes read and written, peak additional space, free space and
+  the limiting stage. Mark unknown estimates explicitly. Report all
+  missing inputs together. An unapplied valid plan returns success.
+- `build` executes that plan after checking it under the writer lock.
+  Re-evaluate changed facts before use. Verify staged outputs and publish
+  locally. Report reused, rebuilt, blocked and failed partitions, timings,
+  peak memory, disk high-water mark and resulting release paths.
+- `verify` is read-only. Check the selected release, identities, file
+  hashes and schema. `--full --baseline FILE` also rehashes the source snapshot, validates
+  all published tables and compares logical signatures with the selected
+  baseline. Report missing baseline data as incomplete verification.
+- `clean --intermediates` previews exact eligible files, reasons and
+  estimated reclaimable bytes. Application requires `--apply PLAN_ID`
+  with the ID printed by the preview. Recompute under lock and refuse a
+  stale plan. An empty preview succeeds. The command never deletes inputs,
+  reference databases, releases, receipts, active work or unrelated files.
+
+All commands accept `--json` for a single versioned result on stdout.
+Include `schema_version`, `command`, `snapshot_id`, `networks`, `status`,
+`stages`, `resources`, `releases` and `errors`. Send progress to stderr.
+Every error includes a stable category, affected ID and recovery action.
+Exit codes are 0 for success, 2 for invalid arguments or manifests, 3 for
+missing or corrupt inputs, 4 for insufficient resources or lock contention,
+5 for stage failure and 6 for verification failure. Interruption returns
+a nonzero status and leaves the prior release readable.
+
+## Stage graph
+
+Express dependencies in Rust, with typed inputs and outputs. Use immutable
+Parquet partitions and JSON receipts between expensive stages. Use DuckDB
+for joins, reductions and final assembly. Reuse the Rust reconstruction
+kernels with Rayon and Polars. Avoid dynamic source splicing or mutable
+working directories shared between stages.
+
+| Stage | Scope and material dependencies | Output |
+|---|---|---|
+| Inventory and normalization | Per source partition, flags, clocks, metadata and ingestion policy | Original readings, corrected interval keys, validity and source lineage |
+| Eligibility and donors | Network, measurement, coverage windows, station coordinates, screening and review decisions | Station windows, eligible donors, neighbor edges and support |
+| Predictors | Distinct grid cell, field and period plus spatial and temporal transforms | Validated forcing series with explicit missingness |
+| Reconstruction | Network, measure or coupled group, target, donor inputs, selected models, forcing and controls | Unmasked values, observations, masks and diagnostics |
+| Daily and peak inputs | Complete local days, precipitation constraints, phase inputs and eligible months | Daily summaries, storm evidence and Fullhart or I7 inputs |
+| Parameters and evidence | Station record, eligible dates, transitions, correction factors and existing grading rules | Monthly and annual statistics, support, grades and warnings |
+| Assembly and verification | Entire network and provenance | Independently readable candidate, signatures and audit receipt |
+
+Choose the smallest safe partition. A per-station fit may use the full
+station history. A changed donor invalidates every dependent fit, including
+other stations. A change in eligibility can alter the neighbor graph even
+for a previously unused donor. Carry both the old and new dependency sets
+through planning. Recompute affected cross-year transitions, adjacent-day
+controls, rolling windows and season boundaries. Broaden the partition when
+the dependency cannot be bounded. Do not assume model independence from
+field names. An isolated humidity change must leave independent rain
+work reusable, while coupled products must be refreshed.
+
+Normalize UTC interval starts and fixed local-standard dates using each
+network's documented transforms. Search the 1980–2025 source period where
+available. Preserve the published 1996–2025 station windows, including
+partial endpoints. Never extrapolate beyond station support. Before fitting,
+check uniqueness, leap days, offset and boundary cases, observed and missing
+counts by variable and complete-day, month and year masks. Keep estimated
+and direct observations distinguishable. Retain the existing GHCN
+precipitation alignment and reviewed exclusions, SNOTEL reset handling,
+interval-start solar and the Porter Canyon exception.
+
+## Identity, receipts and recovery
+
+A stage key is the SHA-256 of the canonical UTF-8 JSON object below.
+Use sorted object keys, no whitespace, unique keys, ordered lists, integer
+counts and exact string representations for noninteger configuration
+values. Sort named inputs by ID. Exclude timestamps, absolute locations,
+hostnames and elapsed time. A key contains only the relevant input
+partitions. A change elsewhere in the snapshot must not invalidate all work.
+
+```json
+{
+  "version": 1,
+  "stage": "reconstruct",
+  "partition": "ghcn/USW00003055/precipitation",
+  "implementation": "<digest of relevant code, SQL and locked dependencies>",
+  "configuration": "<digest of scientific settings, clock and RNG policy>",
+  "inputs": [{"id": "<partition ID>", "digest": "<content digest>"}],
+  "parents": [{"id": "<upstream partition>", "key": "<verified key>"}],
+  "output_contract": "<versioned schema and verifier>"
+}
+```
+
+Record the full snapshot ID, repository revision and local changes,
+executable hashes, tool versions, platform, worker counts, per-stage seeds
+where applicable, timing and resource observations in the run receipt.
+Include settings that can affect results in the key. Changes in scheduling
+may be excluded only after worker-count equivalence is demonstrated.
+Never key a stage solely on a Git commit, filename, mtime or file size.
+
+1. Keep immutable objects under `objects/<key>/` and a receipt there with
+   the key material, output paths, byte lengths, file and logical digests,
+   row and key counts, bounds, masks, schema and validation results.
+   Run logs live under `runs/<run-id>/`. An existing output alone proves
+   nothing. A cache hit requires a matching verified receipt and intact
+   required outputs. Missing, stale or corrupt objects trigger targeted
+   repair. Invalid source inputs stop dependent work.
+2. Use a single OS writer lock per store and bounded parallelism inside
+   the run. Readers use only immutable published releases. Write private
+   temporary files on the destination filesystem, close DuckDB, checkpoint
+   any WAL, reopen read-only and validate before committing. Flush data
+   and receipts, then atomically rename the completed directory. A failed
+   attempt cannot be reused. Restart from verified partition boundaries.
+3. Stage verified releases under `releases/<release-id>/`. A release ID
+   covers the network, snapshot, terminal key and output contract. Maintain
+   one atomic `current.json` mapping networks to immutable files. For
+   `--all` replace the mapping only after both pass. A single-network run
+   preserves the other mapping. Record the prior mapping for rollback.
+   A no-op leaves release bytes, receipts and publication pointers unchanged.
+4. A verified downstream object can survive cleanup of its intermediates.
+   Resolve expected keys from manifests before scheduling work. Traverse
+   upstream execution only when a requested result needs rebuilding.
+   Never silently trust a missing dependency required by an executing stage.
+
+## Resource and cleanup policy
+
+`--threads`, `--memory-bytes`, `--scratch-bytes` and `--reserve-bytes`
+are shared limits. Default to available logical CPUs, one coordinated
+memory and spill budget, and a free-space reserve disclosed by the plan.
+B0 measures representative pressure and records conservative defaults.
+Count source staging, concurrent outputs, DuckDB temporary space, WAL,
+publication copies, and the previous release on each affected volume.
+Do not count the same retained file twice or assume copy-on-write savings.
+If a peak is unknown, budget it explicitly before starting that stage.
+Reduce concurrency or batch size where possible, then stop before
+exhaustion. Recheck free bytes at partition boundaries.
+
+Use a shared scheduler for Rayon, Polars and DuckDB so nested workers
+cannot each claim the entire machine. Start with one Polars thread per
+parallel Rust job and bounded DuckDB writers. Record cold and warm timing,
+throughput and peak memory and temporary bytes separately from acquisition.
+
+A cleanup plan lists only explicitly owned, regenerable intermediates.
+Verify retained inputs and release receipts, account for all networks
+sharing a cache, and reject symlinks, escaped paths, identity changes and
+active references. Leave unknown files alone. B6 enables application only
+after B5 proves clean recovery. The command has no authority over existing
+research directories. Retirement of prior archives requires a separate
+decision.
+
+## Acceptance
+
+B0 writes a versioned baseline.json for the verifier. Bind it to the
+snapshot ID, scientific policy revision, network and output schema.
+List the reference artifact digest, table and partition names, key order,
+column rules, row counts, signatures and any required read-only reference
+values for tolerant comparisons. Keep the baseline outside the build
+store. An ordinary build performs internal checks and publishes only to
+the local store. Full verification records a separate result tied to the
+baseline and release IDs. A candidate that fails external comparison is
+ineligible for distribution. Never replace the reference with that
+candidate.
+
+Freeze reference signatures and per-column rules before comparing outputs.
+Check every published table, column type, key, null mask and multiplicity,
+including source lineage. Order by declared stable keys, encode typed
+values unambiguously and compare partition digests. For tables without a
+unique key, sort complete typed rows and retain duplicates. A byte hash
+identifies a specific DuckDB artifact. Logical equivalence must survive
+changed storage order and compaction.
+
+Require exact IDs, times, counts, source flags, observations, grades,
+model selections and categorical decisions. Default to exact numeric
+comparison. Any justified per-column floating-point tolerance must be
+frozen before the run with units, absolute and relative limits. Compare
+such columns row by row and report maximum differences. Never normalize
+away changed missingness or lineage. Explicitly enumerate any permitted
+volatile fields and compare their semantics separately. Reject unexpected
+tables, omissions, duplicate hours, extrapolation, conservation failures
+or unexplained differences. Preserve discrepancy samples and prevent
+release approval on failure.
+
+The release gate is a network-disabled rebuild from an empty store, with
+the earlier work-package trees unavailable, followed by full verification,
+a no-op rerun, targeted invalidation, interrupted recovery, a changed
+worker count and cleanup followed by selective reconstruction. The
+[execution plan](../exec-plans/20261230-cligen-build.md) assigns the
+fixtures, evidence and gates to B0–B6.

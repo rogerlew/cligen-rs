@@ -1,0 +1,3 @@
+schema_id,stations,hourly_rows,monthly_rows,daily_rows,hours_in_span,full_dates,leap_dates,first_date,last_date
+snotel-climate-v3,652,111898266,7824,4662470,111898266,4662393,3268,1996-01-01,2025-12-31
+station-climate-v4,1077,213529709,12924,8898006,213529709,8895961,6178,1996-01-01,2025-12-31

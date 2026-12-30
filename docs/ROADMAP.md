@@ -14,6 +14,28 @@ The station-file schema version, station-model identifier, generation
 profile, and typed-output schema version are independent compatibility
 axes. A revision of one does not imply a revision of another.
 
+## Reproducible climate database builds
+
+Make the GHCN v4 and SNOTEL v3 databases reproducible offline from
+a clean checkout and a portable input snapshot. Preserve the current
+archives and caches until independent recovery is proven. Follow the
+[build specification](specifications/SPEC-CLIGEN-BUILD.md) and
+[execution plan](exec-plans/20261230-cligen-build.md).
+
+| Package | Deliverable | Exit evidence |
+|---|---|---|
+| B0 | Inventory sources, hidden dependencies and storage requirements | Reference signatures, retention decisions and a per-volume disk budget |
+| B1 | Rust planner and resumable build engine | Fixture no-op, invalidation, locking and failure recovery |
+| B2 | Portable source and predictor snapshots | Offline intake, including lossless daily GHCN controls and AWDB metadata |
+| B3 | GHCN v4 reconstruction | All 1,077 stations match without previous weather or climate databases |
+| B4 | SNOTEL v3 reconstruction | All 652 stations match without v1 or v2, including Porter Canyon |
+| B5 | Isolated clean rebuild of both networks | Independent table equivalence, reader checks and no-op replay |
+| B6 | Incremental benchmarks and safe cleanup | Bounded resource use, verified reclamation and successful recovery |
+
+B0 comes first. B1 and B2 establish the common foundation. B3 and B4
+can proceed separately before B5. Enable deletion of disposable build
+outputs only after B5 passes.
+
 ## Observed U.S. hourly forcing
 
 Use the [SNOTEL climate v3 archive](work-packages/20261230-snotel-porter/package.md) for retrospective station research. Validate timing with more direct hourly gauges. Check PRISM gauge dependence, strong winds, prolonged zero humidity, SWINV energy bias and concurrent outages in Alaska before making transfer claims. Validate the Dsb correction factors against independent subhourly rainfall, particularly outside the warm season. Keep the unmasked data out of validation. The existing holdouts are spent.
