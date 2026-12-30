@@ -1,0 +1,9 @@
+action,days,prior_conflicts,unresolved,adjusted_hours,prior_mm,final_mm
+direct,2,,,0,0.0,0.0
+era,16,16,0,63,9.652,53.34
+gauge,45,45,0,137,143.764,373.38
+grid,330,324,0,3795,737.87,2034.54
+matched,2553,6,0,0,47.498,40.64
+prior,463,0,0,0,370.84,370.84
+scaled,499,497,0,1456,1803.654,982.98
+uniform,110,109,0,2640,22.352,312.42
