@@ -8,6 +8,8 @@ use std::{collections::BTreeMap, fs::File};
 mod curve;
 #[path = "ghcn-alpha-a2/depth.rs"]
 mod depth;
+#[path = "ghcn-alpha-a2/dispersion.rs"]
+mod dispersion;
 use curve::{Fit, Gauge, KNOTS, Sample};
 
 type Fold = (i32, i32);
@@ -47,7 +49,10 @@ fn key(df: &DataFrame, i: usize, index: &BTreeMap<String, usize>) -> Key {
 }
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
-    ensure!(args.len() == 2 || (args.len() == 3 && args[2] == "--depth-models"));
+    ensure!(
+        args.len() == 2
+            || (args.len() == 3 && matches!(args[2].as_str(), "--depth-models" | "--dispersion"))
+    );
     let a3 = args.len() == 3;
     let path = &args[1];
     let d = read("days.parquet")?;
@@ -103,6 +108,9 @@ fn main() -> Result<()> {
         .into_iter()
         .map(|(fold, requests)| Task { fold, requests })
         .collect();
+    if args.get(2).is_some_and(|s| s == "--dispersion") {
+        return dispersion::evaluate(&tasks, &events, &near, &names, &requests, &index);
+    }
     let groups: Vec<_> = tasks
         .par_iter()
         .map(|task| run(task, &events, &near, a3))
@@ -126,7 +134,7 @@ fn main() -> Result<()> {
     .finish(&mut df)?;
     Ok(())
 }
-fn run(task: &Task, events: &[Record], near: &[Vec<usize>], a3: bool) -> Vec<Prediction> {
+fn samples(task: &Task, events: &[Record]) -> [Vec<Sample>; 12] {
     let (test, omit) = task.fold;
     let mut samples: [Vec<Sample>; 12] = Default::default();
     for e in events.iter().filter(|e| e.year != test && e.year != omit) {
@@ -137,6 +145,11 @@ fn run(task: &Task, events: &[Record], near: &[Vec<usize>], a3: bool) -> Vec<Pre
     for v in &mut samples {
         v.sort_by(|a, b| a.alpha.total_cmp(&b.alpha));
     }
+    samples
+}
+fn run(task: &Task, events: &[Record], near: &[Vec<usize>], a3: bool) -> Vec<Prediction> {
+    let omit = task.fold.1;
+    let samples = samples(task, events);
     let parts: Vec<_> = task
         .requests
         .chunk_by(|a, b| a.site_idx == b.site_idx && a.key.2 == b.key.2)

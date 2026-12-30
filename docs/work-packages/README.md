@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261230-station-alpha-a4](20261230-station-alpha-a4/package.md) | EXECUTED-COMPLETE — Cross-fitted dispersion around the A3 median with simultaneous year exclusions at 118 gauges. |
 | [20261230-station-alpha-a3](20261230-station-alpha-a3/package.md) | EXECUTED-COMPLETE — Compared four functional relationships for daily half-hour rainfall fractions and tested heavy-rain extrapolation. |
 | [20261230-station-alpha-a2](20261230-station-alpha-a2/package.md) | EXECUTED-COMPLETE — Tested continuous depth curves, geographic pooling, dispersion and the probability of all rain falling in 30 minutes. |
 | [20261230-station-alpha-a1](20261230-station-alpha-a1/package.md) | EXECUTED-COMPLETE — Compared local depth-conditioned half-hour fractions with MX.5P on 32,143 daily targets across 118 USCRN sites. |

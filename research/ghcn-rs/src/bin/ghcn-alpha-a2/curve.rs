@@ -179,16 +179,31 @@ pub fn interpolate(a: &Curve, b: &Curve, left: &Curve, right: &Curve, t: f64) ->
     recenter(a, b, left, right, t, median(a, b, t))
 }
 pub(super) fn recenter(a: &Curve, b: &Curve, left: &Curve, right: &Curve, t: f64, q50: f64) -> Fit {
+    summarize(a, b, left, right, t, q50, []).0
+}
+pub(super) fn summarize<const N: usize>(
+    a: &Curve,
+    b: &Curve,
+    left: &Curve,
+    right: &Curve,
+    t: f64,
+    q50: f64,
+    probs: [f64; N],
+) -> (Fit, [f64; N], f64) {
     let one = mix(a.one, b.one, t);
     if one == 1. {
-        return Fit {
-            q10: 1.,
-            q50: 1.,
-            q90: 1.,
-            q99: 1.,
-            mean: 1.,
-            one,
-        };
+        return (
+            Fit {
+                q10: 1.,
+                q50: 1.,
+                q90: 1.,
+                q99: 1.,
+                mean: 1.,
+                one,
+            },
+            [1.; N],
+            0.,
+        );
     }
     // If dispersion donors all give one, use the local shape when available.
     let left = if left.one == 1. { a } else { left };
@@ -226,25 +241,34 @@ pub(super) fn recenter(a: &Curve, b: &Curve, left: &Curve, right: &Curve, t: f64
         }
     };
     let mut integral = 0.;
+    let mut positive = 0.;
     for j in 0..100 {
         let u = j as f64 / 100.;
         let w = (j + 1) as f64 / 100.;
         let x = adjust(q[j]);
         let y = adjust(q[j + 1]);
+        // Area above the median in the continuous body, excluding the atom.
+        if w > anchor {
+            positive += ((x - q50).max(0.) + (y - q50)) * (w - u.max(anchor)) / 2.;
+        }
         integral += if u < anchor && anchor < w {
             ((x + q50) * (anchor - u) + (y + q50) * (w - anchor)) / 2.
         } else {
             (x + y) * (w - u) / 2.
         };
     }
-    Fit {
-        q10: at(0.1),
-        q50,
-        q90: at(0.9),
-        q99: at(0.99),
-        mean: one + (1. - one) * integral,
-        one,
-    }
+    (
+        Fit {
+            q10: at(0.1),
+            q50,
+            q90: at(0.9),
+            q99: at(0.99),
+            mean: one + (1. - one) * integral,
+            one,
+        },
+        probs.map(at),
+        positive * (1. - one),
+    )
 }
 
 #[cfg(test)]
@@ -318,5 +342,21 @@ mod tests {
         let y = interpolate(&c, &c, &pure, &pure, 0.5);
         assert!((y.mean - 0.6).abs() < 1e-12);
         assert!(y.q99 < 1.);
+    }
+}
+
+#[cfg(test)]
+mod integration_tests {
+    use super::*;
+    #[test]
+    fn excess_excludes_probability_at_one() {
+        let c = Curve {
+            one: 0.2,
+            body: std::array::from_fn(|j| 0.2 + 0.8 * (j as f64 / 100.)),
+        };
+        // A mass of 0.8 uniform on [0.2,1) and 0.2 at one.
+        let (fit, _, area) = summarize(&c, &c, &c, &c, 0., 0.7, [0.5]);
+        assert!((fit.mean - 0.68).abs() < 1e-12);
+        assert!((area - 0.045).abs() < 1e-12);
     }
 }
