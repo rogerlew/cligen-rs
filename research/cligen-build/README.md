@@ -1,5 +1,8 @@
 # cligen-build
 
+For hourly Parquet from an existing B5 pair and lossless E2 station
+records, use the [hourly export adapter](hourly/README.md).
+
 The B1 engine runs the [two-network fixture](fixtures/inputs/snapshot.json).
 It needs Rust 1.95, cached dependencies for the locked offline build, and
 the DuckDB 2.0.1 CLI (8d78114e90) with built-in Parquet. On the research

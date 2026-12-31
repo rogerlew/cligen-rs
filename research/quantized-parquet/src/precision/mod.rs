@@ -15,7 +15,13 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{fmt::Write, fs, path::Path, sync::Arc, time::Instant};
 
-fn footer(source: &Source, name: &str, p: Profile) -> Result<Vec<KeyValue>> {
+fn footer(
+    source: &Source,
+    name: &str,
+    p: Profile,
+    schema: &str,
+    revision: &str,
+) -> Result<Vec<KeyValue>> {
     let st = &source.meta["station"];
     let offset = st["offset_hours"].as_i64().unwrap();
     let first = &source.days[0];
@@ -38,7 +44,7 @@ fn footer(source: &Source, name: &str, p: Profile) -> Result<Vec<KeyValue>> {
         methods[key] = st[format!("{key}_model")].clone();
     }
     let provenance = json!({"schema_id":if st["network"]=="GHCN"{"station-climate-v4"}else{"snotel-climate-v3"},
-        "release_id":source.meta["release"],"database_sha256":source.meta["source"],"encoder_revision":"qp1-research-1",
+        "release_id":source.meta["release"],"database_sha256":source.meta["source"],"encoder_revision":revision,
         "input_manifest_sha256":source.meta["manifest"],"methods":methods});
     let mass = if p.root { "root-mass8" } else { "mass8" };
     let enc = [
@@ -69,7 +75,7 @@ fn footer(source: &Source, name: &str, p: Profile) -> Result<Vec<KeyValue>> {
           "mask":MASK[[0,0,0,1,0,2,3][k]],"quality_bit":if k==6{4}else{k},"references":refs});
     }
     Ok([
-        ("schema", "qp1-research".to_owned()),
+        ("schema", schema.to_owned()),
         ("profile", name.to_owned()),
         ("station", station.to_string()),
         ("clock", "fixed-offset-start-v1".to_owned()),
@@ -85,7 +91,13 @@ struct Packed {
     data: Bytes,
     exact_bytes: i64,
 }
-fn pack(s: &Source, common: &[Column], rows: &[Row], name: &str, p: Profile) -> Result<Packed> {
+fn pack(
+    s: &Source,
+    common: &[Column],
+    rows: &[Row],
+    p: Profile,
+    metadata: Vec<KeyValue>,
+) -> Result<Packed> {
     let mut cols = common.to_vec();
     for (k, key) in FIELDS.into_iter().enumerate() {
         cols.push((
@@ -112,7 +124,7 @@ fn pack(s: &Source, common: &[Column], rows: &[Row], name: &str, p: Profile) -> 
     let props = WriterProperties::builder()
         .set_compression(Compression::ZSTD(ZstdLevel::try_new(3)?))
         .set_dictionary_enabled(true)
-        .set_key_value_metadata(Some(footer(s, name, p)?))
+        .set_key_value_metadata(Some(metadata))
         .build();
     let mut buf = vec![];
     let mut w = ArrowWriter::try_new(&mut buf, b.schema(), Some(props))?;
@@ -260,7 +272,13 @@ fn station(
             .iter()
             .map(|d| Row::encode(d, p, &mut pre))
             .collect::<Vec<_>>();
-        let f = pack(&s, &common, &rows, name, p)?;
+        let f = pack(
+            &s,
+            &common,
+            &rows,
+            p,
+            footer(&s, name, p, "qp1-research", "qp1-research-1")?,
+        )?;
         let bytes = f.data.len();
         fs::write(out.join(name).join(format!("{id}.parquet")), &f.data)?;
         let a = verify(f.data, &s, &common, p)?;
@@ -349,3 +367,23 @@ pub fn run(cat: &[Value], sites: &[Value], dir: &Path, out: &Path, mode: &str) -
 
 #[cfg(test)]
 mod fixtures;
+
+/// Reuse the selected QP1 encoder with distribution metadata only.
+pub fn encode_v1(s: &Source, schema: &str, profile: &str, revision: &str) -> Result<Bytes> {
+    let p = Profile::parse("bounded-linear")?;
+    let mut pre = Before::default();
+    let rows = s
+        .days
+        .iter()
+        .map(|d| Row::encode(d, p, &mut pre))
+        .collect::<Vec<_>>();
+    let meta = footer(s, profile, p, schema, revision)?;
+    Ok(pack(s, &s.columns()?, &rows, p, meta)?.data)
+}
+
+/// Check every daily scalar and provenance column, and decode against E2.
+pub fn audit_v1(s: &Source, data: Bytes) -> Result<u64> {
+    let a = verify(data, s, &s.columns()?, Profile::parse("bounded-linear")?)?;
+    ensure!(a.closure.iter().all(|&x| x <= 1e-9), "daily closure");
+    Ok(a.unique)
+}

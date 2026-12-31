@@ -429,6 +429,17 @@ SNOTEL, 27 GiB for GHCN, 5 GiB for WAL and spill, and an additional
 including the 10 GiB reserve is 64 GiB for an empty store. This
 replaces the B0 estimate only for this measured, serial layout.
 
+## Hourly Parquet export
+
+The [QP3 adapter](../../research/cligen-build/hourly/README.md) consumes the
+B5 pair through verified E2 station partitions. Keep this downstream
+store separate from B5 so exporter changes never invalidate reconstruction.
+Expose `plan`, `build` and `verify`. Pin the B5 files, station metadata
+and E2 catalog, bind station keys to local inputs, schema, profile and
+implementation, and verify file contents on reuse. Publish a complete
+pair by switching a single local pointer after all stations pass the
+[reader contract](SPEC-QUANTIZED-PARQUET.md). No external publication.
+
 ## B6 intermediate retirement and restoration
 
 `clean --intermediates` remains a preview. Pass `--apply PLAN_ID`

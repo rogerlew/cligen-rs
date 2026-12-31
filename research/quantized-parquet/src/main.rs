@@ -1,8 +1,5 @@
 //! Offline all-station comparison. This is not a public interchange reader.
-mod codec;
-mod input;
 mod metrics;
-mod precision;
 use anyhow::{Context, Result, ensure};
 use arrow_array::*;
 use bytes::Bytes;
@@ -13,6 +10,7 @@ use parquet::{
     basic::{Compression, ZstdLevel},
     file::{metadata::KeyValue, properties::WriterProperties},
 };
+use qp_bench::{codec, input, precision};
 use rayon::prelude::*;
 use serde_json::Value;
 use std::{fs, hint::black_box, path::Path, time::Instant};

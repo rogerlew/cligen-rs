@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261231-quantized-parquet-qp3](20261231-quantized-parquet-qp3/package.md) | EXECUTED-COMPLETE — QP3 produced 1,729 v1 station files and a private catalog. Independent builds with ten and seven workers were byte-identical. |
 | [20261231-quantized-parquet-qp2](20261231-quantized-parquet-qp2/package.md) | EXECUTED-COMPLETE — Standalone Rust decoder, checked projections and UTC ranges. Verified all 1,729 QP1 stations and five synthetic v1 files. |
 | [20261231-quantized-parquet-qp1](20261231-quantized-parquet-qp1/package.md) | EXECUTED-COMPLETE — QP1 froze hourly precision and exact overrides across 325,427,975 hours. Includes positive and negative decoder fixtures. |
 | [20261231-quantized-parquet](20261231-quantized-parquet/package.md) | EXECUTED-COMPLETE — QP0 compared three hourly encodings plus an exact control on all 1,729 stations. Fixed 24-byte arrays were smallest on every station. |

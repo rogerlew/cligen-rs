@@ -23,9 +23,10 @@ selected fixed 24-byte arrays. The [precision study](work-packages/20261231-quan
 froze the numerical rules. The [Rust decoder](../crates/cligen-hourly-parquet/README.md)
 passed [QP2](work-packages/20261231-quantized-parquet-qp2/package.md).
 
-1. **QP3** adds an idempotent export stage for both station networks.
-2. **QP4** verifies daily SQL, hourly UTC and simulation consumers, then
-   measures final distribution size and release reproducibility.
+[QP3](work-packages/20261231-quantized-parquet-qp3/package.md) produced the private two-network distribution.
+
+**QP4** verifies daily SQL, hourly UTC and simulation consumers against
+that distribution, then checks fresh-checkout reproduction and delivery.
 
 ## Daily climate codec for historical replay
 

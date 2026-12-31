@@ -1,0 +1,15 @@
+rustc 1.95.0 (59807616e 2026-04-14)
+binary: rustc
+commit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860
+commit-date: 2026-04-14
+host: aarch64-apple-darwin
+release: 1.95.0
+LLVM version: 22.1.2
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+v26.0.0
+v2.0.1 (Cyanoptera) 8d78114e90
+Apple M4
+3cf519ffa6b3ae7401500c52ee16051b654bbd36f3eca0d9d76673e9bea7f9a3  research/cligen-build/hourly/Cargo.lock
+b3f5ed24ba3f53cd73f288acae5624119496edfd6ce54dc229074d1d289eb69b  target/qp-bench/release/cligen-hourly-build
+757d415931264b35ab1dc8163418bc9808d28fdb
+store_kib 2484944

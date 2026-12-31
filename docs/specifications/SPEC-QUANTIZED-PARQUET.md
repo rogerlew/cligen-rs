@@ -1,6 +1,6 @@
 # Quantized hourly climate in Parquet
 
-Draft · 31 December 2026 · [Execution plan](../exec-plans/20261231-quantized-parquet.md) · [Packing measurements](../work-packages/20261231-quantized-parquet/package.md)
+Private v1 · 31 December 2026 · [Execution plan](../exec-plans/20261231-quantized-parquet.md) · [Packing measurements](../work-packages/20261231-quantized-parquet/package.md)
 
 ## Decision and scope
 
@@ -11,11 +11,12 @@ No Forest, generator, GIS, database server or external weather model is
 needed to decode a file. This product records the chronology of assembled
 historical weather. It makes no claim to recover subhourly storm structure.
 
-The proposed schema ID is `cligen-observed-hourly-v1`. QP0 selected a
+The schema ID is `cligen-observed-hourly-v1`. QP0 selected a
 physical representation. [QP1](../work-packages/20261231-quantized-parquet-qp1/package.md)
 froze the precision rules. [QP2](../work-packages/20261231-quantized-parquet-qp2/package.md)
-implements the v1 reader and synthetic conformance files. QP3 will
-produce distribution files. Keep [observed Parquet v2](SPEC-OBSERVED-PARQUET.md), the
+implements the v1 reader and synthetic conformance files.
+[QP3](../work-packages/20261231-quantized-parquet-qp3/package.md) produced
+the private distribution. Keep [observed Parquet v2](SPEC-OBSERVED-PARQUET.md), the
 [station research archives](SPEC-STATION-CLIMATE.md), [SNOTEL](SPEC-SNOTEL.md)
 and [lossless explorer downloads](SPEC-STATION-EXPLORER.md#e2-record-partitions)
 unchanged. The [storm codec](SPEC-DAILY-CODEC.md) remains deferred.
@@ -47,6 +48,25 @@ date bounds, available profiles and row counts for discovery. Verify the
 whole-file SHA-256 when ingesting a distribution. Do not put a file's
 own digest in its footer. Subsetting or rewriting must preserve the
 required footer or explicitly create a different product.
+
+## Local distribution
+
+The [hourly build adapter](../../research/cligen-build/hourly/README.md)
+uses a separate output store. Resolve `current.json` once, then use
+`releases/<release_id>/catalog.json`. The release ID is the lowercase
+hexadecimal SHA-256 of those catalog bytes. File paths are relative to
+that release. The catalog contract is `cligen-hourly-catalog-v1`.
+Top-level fields include `schema`, `profile`, `clock`, `encoder_revision`,
+input identities, `distribution_approved` and a `stations` array in
+station key order. Each entry includes the `network` and original
+`station` string, location, offset, inclusive first and last local dates,
+half-open UTC hour bounds, counts, path, byte size, SHA-256, manifest
+digest and build key. Keep the catalog and all referenced files together.
+The v1 footer source includes `input_manifest_sha256` for the E2
+station manifest. The release ID in the source footer names the upstream
+data release, independent of the distribution ID.
+
+## Time axis
 
 Hour `h` occupies byte offset `h`, with midnight at zero, and covers the
 half-open interval starting at local midnight plus `h` hours. Subtract

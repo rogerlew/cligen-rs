@@ -1,0 +1,18 @@
+[package]
+name = "cligen-hourly-build"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
+clap = { version = "4", features = ["derive"] }
+cligen-hourly-parquet = { path = "../../../crates/cligen-hourly-parquet" }
+fs2 = "0.4"
+qp-bench = { path = "../../quantized-parquet" }
+rayon = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"

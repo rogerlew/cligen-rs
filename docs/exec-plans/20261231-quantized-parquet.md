@@ -14,7 +14,7 @@ explicit so two applications recover the same weather.
 - [x] 2026-12-31 15:04 UTC — [QP0](../work-packages/20261231-quantized-parquet/package.md) completed full-record packing, independent reader checks, error audit and repeat measurements.
 - [x] 2026-12-31 15:50 UTC — [QP1](../work-packages/20261231-quantized-parquet-qp1/package.md) froze precision, published decoder vectors and reproduced all receipts.
 - [x] 2026-12-31 16:16 UTC — [QP2](../work-packages/20261231-quantized-parquet-qp2/package.md) verified the standalone Rust reader on both station networks.
-- [ ] QP3 — Build the versioned distribution from both station archives.
+- [x] 2026-12-31 16:58 UTC — [QP3](../work-packages/20261231-quantized-parquet-qp3/package.md) built both networks twice and verified reuse, repair and byte identity.
 - [ ] QP4 — Verify downstream use, interoperability and reproducible delivery.
 
 ## Surprises & Discoveries
@@ -63,8 +63,13 @@ profile cost 0.058% more than the smallest development arm, inside the
 predefined tolerance for preferring linear weights.
 
 QP2 read every selected QP1 station, and a separate implementation
-matched Rust on 660,327 hours including flags. The exporter must now
-produce v1 files and validate them through `StationReader::open`.
+matched Rust on 660,327 hours including flags. QP3 used `StationReader::open`
+to validate the distribution against its source.
+
+Two independent builds with ten and seven workers matched on every
+byte. The complete release including the catalog totals 2,526,860,003
+bytes. A verified no-op takes about 25 s because it still hashes all
+input and output files. Keep this integrity check in the private build.
 
 ## Context and Orientation
 
@@ -82,7 +87,7 @@ The 1980–2025 acquisition window is a separate population.
 specified the split, four arms, precision limits and selection rule.
 QP2 inherits the [decoder examples](../work-packages/20261231-quantized-parquet-qp1/fixtures/)
 and the profile in the contract. Keep the research footer distinct
-from the proposed distribution.
+from the distribution.
 
 **QP2 · Decoder.** The [crate](../../crates/cligen-hourly-parquet/README.md)
 implements the checked core, projected reads and independent cursors.
@@ -90,14 +95,10 @@ The [external consumer](../work-packages/20261231-quantized-parquet-qp2/consumer
 and [portable example](../work-packages/20261231-quantized-parquet-qp2/examples/)
 exercise the two build configurations and independent interpretation.
 
-**QP3 · Producer.** Add a restartable Rust export stage keyed by source
-digests, encoder revision, profile and station. Verify the catalog
-against B5, then materialize each station to a temporary file. Validate
-every date, scalar, mask, range and decoded field before promotion.
-Run twice and require identical checksums with pinned toolchains.
-Change one fixture station and prove only affected artifacts rebuild.
-Measure elapsed time, peak memory, disk use and actual distribution
-bytes against the matched control again.
+**QP3 · Producer.** The [hourly adapter](../../research/cligen-build/hourly/README.md)
+uses B5 and E2 as read-only inputs. Keep its own restartable station
+store and atomic pointer separate from reconstruction. Compare cold
+builds, no-op behavior and targeted repair with the [QP3 replay](../work-packages/20261231-quantized-parquet-qp3/replay.sh).
 
 **QP4 · Consumers.** Demonstrate a SQL daily extraction, a multi-site UTC
 join across offsets and an external Rust simulation input adapter.
@@ -119,6 +120,7 @@ cargo clippy --locked --release --manifest-path "$m" --all-targets -- -D warning
 cargo test --locked --release --manifest-path "$m"
 bash "$w/replay.sh"
 bash "${w}-qp2/replay.sh" # includes QP1 replay
+bash "${w}-qp3/replay.sh"
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
@@ -129,6 +131,7 @@ cargo crap --workspace --lcov target/lcov.info --exclude 'tests/**' --fail-above
 Expect all deterministic receipts to match. QP0 retains four layouts and
 timing tables. QP1 retains four development arms and one confirmation arm
 in a separate workspace. QP2 verifies both subsets through the reader.
+QP3 regenerates the intake and writes two private stores for comparison.
 Run the workspace tests and coverage sequentially because some legacy
 fixtures share output paths. For each successor
 add exact commands and thresholds to a new package before execution.
@@ -169,3 +172,6 @@ Revision 2026-12-31 — Recorded the QP1 decision, fixtures and replay.
 
 Revision 2026-12-31 — Verified the QP2 reader and documented the QP3
 handoff and sequential validation commands.
+
+Revision 2026-12-31 — Recorded local v1 publication and the QP3 replay.
+QP4 will use the release catalog and distribution reader directly.
