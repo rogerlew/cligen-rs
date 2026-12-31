@@ -10,7 +10,7 @@
     <a href="#observed">Observed and assembled</a
     ><a href="#find">Find a station</a><a href="#years">Years and charts</a
     ><a href="#measures">Measures</a><a href="#support">Hourly support</a
-    ><a href="#classes">Climate codes</a>
+    ><a href="#record">Hourly record</a><a href="#classes">Climate codes</a>
   </div>
   <div class="article">
     <h2 id="observed">What do Assembled and Observed mean?</h2>
@@ -40,7 +40,7 @@
       <strong
         >Try July at
         <a
-          href="index.html?release=ghcn-v2-snotel-v3&amp;network=SNOTEL&amp;station=2170%3ANV%3ASNTL&amp;field=daily_precip_mm&amp;month=7"
+          href="index.html?release=ghcn-v4-snotel-v3&amp;network=SNOTEL&amp;station=2170%3ANV%3ASNTL&amp;field=daily_precip_mm&amp;month=7"
           >Porter Canyon, Nevada</a
         ></strong
       >
@@ -109,8 +109,8 @@
       The <strong>station summary</strong> uses whole calendar years, including
       leap days. For example,
       <a
-        href="index.html?release=ghcn-v2-snotel-v3&amp;network=GHCN&amp;station=USW00054933&amp;tab=climate"
-        >Aberdeen</a
+        href="index.html?release=ghcn-v4-snotel-v3&amp;network=GHCN&amp;station=USW00054933&amp;tab=climate"
+        >Aberdeen 35 WNW</a
       >
       has reports in 2007 and 2025. Neither boundary year has every local hour,
       so the summary uses 2008–2024.
@@ -214,12 +214,19 @@
       treatment of a reading.
     </p>
     <p>
+      Some GHCN hours have precipitation recovered from another report or
+      revised during ingestion. A recovered amount can count as unfilled even
+      when the original hourly column is empty. A revised amount can differ from
+      the raw value. Daily timing warnings are independent of hourly review
+      flags.
+    </p>
+    <p>
       <strong>Daily controls</strong> are separate station totals or temperature
       extremes that can constrain hourly estimates. They may be missing or
       rejected. A temperature control can be available even when a safety check
       prevents its use.
       <a
-        href="index.html?release=ghcn-v2-snotel-v3&amp;network=SNOTEL&amp;station=1000%3AOR%3ASNTL&amp;field=daily_precip_mm&amp;month=1"
+        href="index.html?release=ghcn-v4-snotel-v3&amp;network=SNOTEL&amp;station=1000%3AOR%3ASNTL&amp;field=daily_precip_mm&amp;month=1"
         >Annie Springs in January</a
       >
       has daily totals for all 651 days and no direct hourly precipitation
@@ -230,6 +237,31 @@
       station. Read <a href="methods.html">how the models work</a> and
       <a href="methods.html#validation">how to interpret the error figures</a>
       before comparing estimates.
+    </p>
+    <h2 id="record">How do I check a particular hour?</h2>
+    <p>
+      Follow <strong>Hourly record</strong> from the station summary or a
+      monthly cell. Choose a row, then a year, month and day. Change the
+      percentage selector to locate internal fills, supplemental hours or review
+      flags. This calendar separates agency estimates from other unfilled
+      inputs. The monthly matrix combines both. A dash in the calendar means the
+      station record does not cover that period.
+    </p>
+    <p>
+      At
+      <a
+        href="index.html?release=ghcn-v4-snotel-v3&amp;network=SNOTEL&amp;station=2170%3ANV%3ASNTL&amp;tab=record&amp;variable=rain&amp;date=2018-04-06&amp;hour=17"
+        >Porter Canyon on April 6, 2018</a
+      >, the 17:00 report was 3.048 mm. We reduced it to about 2.82 mm so that
+      the 24 amounts sum to the primary daily total of 25.4 mm. Select an hour
+      to see its local and UTC interval starts. The table below the plot gives
+      all 24 positions. Missing reports stay blank in the raw trace even when an
+      assembled value is available.
+    </p>
+    <p>
+      Download the selected local year of hourly data or the station’s daily
+      record as compressed Parquet. The provenance manifest lists the source
+      archive, units, time convention, flag meanings and file checksums.
     </p>
     <h2 id="classes">What does the climate code mean?</h2>
     <p>

@@ -1,0 +1,119 @@
+#record .card {
+  padding: 20px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+#record p {
+  color: var(--muted);
+  line-height: 1.48;
+  font-size: 0.82rem;
+  margin-top: 6px;
+}
+#record #recordSummary {
+  color: var(--ink);
+  font-weight: 600;
+}
+#recordTabs {
+  max-width: 410px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 12px 0;
+}
+#recordTabs button {
+  text-align: center;
+  font-size: 0.9rem;
+}
+#recordCalendar button {
+  position: relative;
+  min-width: 34px;
+}
+#recordCalendar button:disabled {
+  cursor: default;
+  box-shadow: none;
+  color: var(--muted);
+}
+#recordCalendar button:focus-visible {
+  outline-offset: -2px;
+}
+#record .review-mark {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c25500;
+  border: 1px solid white;
+}
+#recordCalendar .review-mark {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+#record .record-pick,
+#record .matrix-top,
+#record .key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#record .record-pick input,
+#record .record-pick button {
+  width: auto;
+  margin: 0;
+  min-height: 35px;
+  padding: 5px 9px;
+  font-size: 0.85rem;
+}
+#record .record-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+  gap: 24px;
+  margin-top: 12px;
+}
+#record .station-plot {
+  min-width: 0;
+}
+#record .hotspots {
+  left: 13%;
+  right: 3.5%;
+}
+#record .hotspots button {
+  background: transparent;
+  padding: 0;
+  width: calc(100% / 24);
+  border: none;
+}
+#record .hotspots button:hover {
+  background: #0d726214;
+}
+#record .record-files {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 900px) {
+  #record .record-layout {
+    grid-template-columns: 100%;
+    gap: 4px;
+  }
+  #record .card {
+    padding: 13px;
+  }
+  #record .key {
+    gap: 5px;
+  }
+  #record .matrix-top {
+    gap: 5px;
+  }
+  #recordTabs button {
+    font-size: 0.8rem;
+    padding: 6px;
+  }
+  #recordCalendar button {
+    min-width: 42px;
+  }
+}
+@media (max-width: 480px) {
+  #record .record-pick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

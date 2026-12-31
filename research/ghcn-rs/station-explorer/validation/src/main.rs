@@ -30,7 +30,7 @@ fn read(path: &str) -> Result<Value> {
 fn main() -> Result<()> {
     let q0 = read("q0/manifest.json")?;
     let q1 = read("q1/manifest.json")?;
-    let release = "ghcn-v2-snotel-v3";
+    let release = "ghcn-v4-snotel-v3";
     ensure!(
         q1["format"] == "station-explorer-q1-v1"
             && q0["format"] == "station-explorer-q0-v1"

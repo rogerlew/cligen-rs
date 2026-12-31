@@ -5,11 +5,9 @@ umask 077
 src=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$src/../../.." && pwd)
 pk=$root/docs/work-packages
-pkg=$pk/20261230-station-explorer-q0
+source "$src/release.sh"
 export PATH="$pk/20261226-ghcn/raw/hourly/national/bin:$PATH" LC_ALL=C
 export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$root/target/ghcn-rs}
-g=$pk/20261229-station-national/raw/database/climate.duckdb
-s=$pk/20261230-snotel-porter/raw/snotel-climate-v3.duckdb
 mkdir -p "$pkg/raw" "$CARGO_TARGET_DIR"
 bin=$(cd "$CARGO_TARGET_DIR" && pwd)/release/station-explorer
 cargo build --manifest-path "$src/Cargo.toml" --release --locked
@@ -33,14 +31,14 @@ reject() {
     echo "Rejected $2"
     if [[ -n "$3" ]];then duckdb -bail -list bad.duckdb "$3" >/dev/null;fi
 }
-reject "UPDATE identity SET schema_id='unknown'" "archive version" "UPDATE identity SET schema_id='station-climate-v2'"
+reject "UPDATE identity SET schema_id='unknown'" "archive version" "UPDATE identity SET schema_id='station-climate-v4'"
 reject "UPDATE flags SET bit_value=64 WHERE bit_value=32" "mask dictionary" "UPDATE flags SET bit_value=32 WHERE bit_value=64"
 reject "UPDATE stations SET station='USW00014732' WHERE station='USW00094075'" "duplicate station" "UPDATE stations SET station='USW00094075' WHERE name='BOULDER 14 W'"
 reject "UPDATE monthly SET month=1 WHERE station='USW00014732' AND month=2" "duplicate or missing monthly key" "UPDATE monthly SET month=2 WHERE station='USW00014732' AND month=1 AND rowid=(SELECT max(rowid) FROM monthly WHERE station='USW00014732' AND month=1)"
 reject "UPDATE hourly SET utc_start=utc_start+INTERVAL 1 HOUR WHERE rowid=0" "hourly calendar" "UPDATE hourly SET utc_start=utc_start-INTERVAL 1 HOUR WHERE rowid=0"
 reject "DROP TABLE sources" "missing or incompatible source relation" ""
 
-dest=$pkg/raw/bundle
+dest=$pkg/raw/q0
 "$bin" "$g" "$s" replay > checks.txt
 if [[ ! -e $dest ]];then "$bin" "$g" "$s" "$dest";fi
 diff -qr "$dest" replay

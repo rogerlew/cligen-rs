@@ -19,7 +19,7 @@ fn hash(path: &str) -> Result<String> {
 
 pub fn verify() -> Result<()> {
     let q: Value = serde_json::from_reader(File::open("q0/manifest.json")?)?;
-    ensure!(q["release"] == "ghcn-v2-snotel-v3" && q["format"] == "station-explorer-q0-v1");
+    ensure!(q["release"] == "ghcn-v4-snotel-v3" && q["format"] == "station-explorer-q0-v1");
     for name in [
         "fields.json",
         "monthly.parquet",
@@ -61,9 +61,9 @@ pub fn publish() -> Result<()> {
             json!({"sha256":hash(&path)?,"bytes":fs::metadata(path)?.len()}),
         );
     }
-    let receipt = json!({"format":"station-explorer-q1-v1","release":"ghcn-v2-snotel-v3",
+    let receipt = json!({"format":"station-explorer-q1-v1","release":"ghcn-v4-snotel-v3",
         "q0_manifest_sha256":manifest,"assets":assets,"grade_policy":null,
-        "scope":"retrospective research only","profiles":10248,"parameters":21,"records":215208});
+        "scope":"retrospective research only","profiles":20748,"parameters":21,"records":435708});
     fs::write(
         "out/manifest.json",
         serde_json::to_string_pretty(&receipt)? + "\n",

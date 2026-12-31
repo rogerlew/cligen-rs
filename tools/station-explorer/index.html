@@ -9,7 +9,10 @@
     <script defer src="map.js"></script>
     <link rel="stylesheet" href="profile.css" />
     <link rel="stylesheet" href="us2027.css" />
+    <link rel="stylesheet" href="record.css" />
     <script defer src="us2027.js"></script>
+    <script defer src="records-loader.js"></script>
+    <script defer src="record.js"></script>
     <script defer src="profile.js"></script>
     <script defer src="app.js"></script>
   </head>
@@ -21,7 +24,7 @@
         <div>
           <h1>US climate stations</h1>
           <p>
-            Explore <strong>854 stations</strong> across 44 states. Choose a
+            Explore <strong>1,729 stations</strong> across 50 states. Choose a
             point or search the directory.
           </p>
         </div>
@@ -92,7 +95,7 @@
                   ><input type="checkbox" id="GHCN" checked /><i
                     class="GHCN"
                   ></i
-                  >GHCN <span id="ghCount">202</span></label
+                  >GHCN <span id="ghCount">1077</span></label
                 >
               </div>
               <button id="fit">Fit results</button>
@@ -160,7 +163,7 @@
       <section id="profile" hidden></section>
       <footer>
         <span>CLIGEN &nbsp; / &nbsp; Retrospective research</span
-        ><span>GHCN v2 &nbsp; · &nbsp; SNOTEL v3</span>
+        ><span>GHCN v4 &nbsp; · &nbsp; SNOTEL v3</span>
       </footer>
     </main>
     <script id="data" type="application/json">

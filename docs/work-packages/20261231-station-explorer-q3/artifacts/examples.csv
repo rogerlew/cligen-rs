@@ -1,0 +1,21 @@
+network,station,month,parameter,sample_n,contributing_years,unmarked_n,applicable_control_grades,supported_n,source_n,local_readings_in_span,reviewed_hours,status,support_class
+GHCN,USW00014732,7,daily_precip_mm,930,30,904,,904,930,true,0,unavailable,met
+GHCN,USW00014732,7,mx1_mm_h,30,30,29,,29,30,true,0,unavailable,met
+GHCN,USW00014732,7,solar_mj_m2,930,30,0,,0,13102,false,0,linked,missed
+GHCN,USW00014732,7,tmax_c,930,30,927,,927,930,true,0,linked,met
+GHCN,USW00023234,7,daily_precip_mm,930,30,900,,900,930,true,4,unavailable,met
+GHCN,USW00023234,7,mx1_mm_h,30,30,2,,2,2,true,4,unavailable,missed
+GHCN,USW00023234,7,solar_mj_m2,930,30,0,,0,13020,false,0,linked,missed
+GHCN,USW00023234,7,tmax_c,930,30,928,,928,930,true,0,linked,met
+GHCN,USW00093205,7,wet_after_wet,0,0,0,,0,0,true,0,observed,no_eligible_sample
+GHCN,USW00093205,7,wet_mm,0,0,0,,0,0,true,0,observed,no_eligible_sample
+SNOTEL,2170:NV:SNTL,7,daily_precip_mm,341,11,260,"[2, 179, 0, 160]",339,341,true,0,unavailable,met
+SNOTEL,2170:NV:SNTL,7,mx1_mm_h,11,11,2,,2,8,true,0,unavailable,missed
+SNOTEL,2170:NV:SNTL,7,solar_mj_m2,341,11,733,,733,5417,true,0,linked,missed
+SNOTEL,2170:NV:SNTL,7,tmax_c,341,11,338,"[1, 0, 0, 340]",340,341,true,0,linked,met
+SNOTEL,308:AZ:SNTL,7,daily_precip_mm,930,30,0,"[1, 579, 0, 350]",929,930,false,0,partial,met
+SNOTEL,308:AZ:SNTL,7,mx1_mm_h,30,30,0,,0,29,false,0,unavailable,missed
+SNOTEL,308:AZ:SNTL,7,solar_mj_m2,930,30,0,,0,13950,false,0,linked,missed
+SNOTEL,308:AZ:SNTL,7,tmax_c,930,30,906,"[6, 0, 615, 309]",924,930,true,2,linked,met
+SNOTEL,727:MT:SNTL,10,wind_ms,403,13,736,,736,9672,true,0,partial,missed
+SNOTEL,734:WA:SNTL,12,daily_precip_mm,713,23,0,"[10, 291, 0, 412]",703,713,false,0,partial,met

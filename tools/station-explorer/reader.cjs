@@ -55,7 +55,7 @@ module.exports = function reader(reference, stage, relief) {
 <a class="skip" href="#main">Skip to content</a>
 ${header(file)}
 ${body}
-<footer class="wrap"><span>CLIGEN &nbsp; / &nbsp; Retrospective research</span><span>GHCN v2 &nbsp; · &nbsp; SNOTEL v3</span></footer>
+<footer class="wrap"><span>CLIGEN &nbsp; / &nbsp; Retrospective research</span><span>GHCN v4 &nbsp; · &nbsp; SNOTEL v3</span></footer>
 </body></html>`;
     fs.writeFileSync(path.join(stage, file), html);
   }

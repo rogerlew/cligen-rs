@@ -1,4 +1,4 @@
-// Offline E1 builder. The published directory also opens directly from disk.
+// Offline station builder. The published directory also opens directly from disk.
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
@@ -6,17 +6,18 @@ const { execFileSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "../..");
 const pk = path.join(root, "docs/work-packages");
-const raw = path.join(pk, "20261230-station-explorer-e1/raw");
-const bundle = path.join(pk, "20261230-station-explorer-q0/raw/bundle");
+const raw = path.join(pk, "20261231-station-explorer-refresh/raw");
+const bundle = path.join(pk, "20261231-station-explorer-refresh/raw/q0");
 const pages = path.join(root, "tools/pages/static");
 const read = (p) => fs.readFileSync(p, "utf8");
 const hash = (data) => createHash("sha256").update(data).digest("hex");
 const manifest = JSON.parse(read(path.join(bundle, "manifest.json")));
 const pinned = JSON.parse(
-  read(path.join(pk, "20261230-station-explorer-q0/artifacts/manifest.json")),
+  read(path.join(pk, "20261231-station-explorer-refresh/artifacts/q0.json")),
 );
 assert.equal(manifest.format, "station-explorer-q0-v1");
 assert.equal(manifest.release, pinned.release);
+assert.deepEqual(manifest.sources, pinned.sources);
 assert.equal(manifest.calendar, "fixed-offset-start-v1");
 for (const key of [
   "catalog.json",
@@ -63,14 +64,14 @@ const support = JSON.parse(
 const rows = new Map(
   support.map((row) => [row.network + "/" + row.station, row]),
 );
-assert.equal(rows.size, 854);
+assert.equal(rows.size, 1729);
 assert.equal(
   support.reduce((v, x) => v + x.months, 0),
-  207869,
+  446127,
 );
 assert.equal(
   support.reduce((v, x) => v + x.hours, 0),
-  151755587,
+  325427975,
 );
 for (const s of stations) {
   const id = s.network + "/" + s.station;
@@ -87,7 +88,7 @@ for (const s of stations) {
 }
 assert.equal(rows.size, 0);
 for (const [network, n] of [
-  ["GHCN", 202],
+  ["GHCN", 1077],
   ["SNOTEL", 652],
 ])
   assert.equal(stations.filter((s) => s.network === network).length, n);
@@ -100,6 +101,7 @@ const vrt = path.join(pk, "20261226-ghcn/raw/ned1/2024/ned1-2024.vrt");
 const run = (cmd, args) =>
   execFileSync(cmd, ["-q", ...args], { cwd: terrain, stdio: "inherit" });
 try {
+  const recordCatalog = require("./records.cjs")({ pk, stage, stations, hash });
   const payload = JSON.stringify({
     release: manifest.release,
     stations,
@@ -184,6 +186,9 @@ try {
     "app.js",
     "profile.js",
     "profile.css",
+    "records-loader.js",
+    "record.js",
+    "record.css",
   ])
     fs.copyFileSync(path.join(__dirname, file), path.join(stage, file));
   fs.copyFileSync(
@@ -195,12 +200,13 @@ try {
   const out = path.join(raw, "site");
   const names = fs
     .readdirSync(stage)
-    .filter((f) => f !== "profiles")
+    .filter((f) => f !== "profiles" && f !== "records")
     .sort();
   const release = {
     release: manifest.release,
     payload_sha256: digest,
     station_profiles: stations.length,
+    record_catalog_sha256: recordCatalog,
     relief: marker,
     assets: Object.fromEntries(
       names.map((f) => [f, hash(fs.readFileSync(path.join(stage, f)))]),

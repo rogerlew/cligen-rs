@@ -24,6 +24,9 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261231-station-explorer-e2](20261231-station-explorer-e2/package.md) | EXECUTED-COMPLETE — Calendar, hourly traces, provenance and downloads across 37,837 station-years. |
+| [20261231-station-explorer-q3](20261231-station-explorer-q3/package.md) | EXECUTED-COMPLETE — Independent review supports descriptive evidence for all 21 parameters. |
+| [20261231-station-explorer-refresh](20261231-station-explorer-refresh/package.md) | EXECUTED-COMPLETE — Rebuilt the combined explorer for 1,077 GHCN and 652 SNOTEL stations. |
 | [20261231-daily-codec-synthetic](20261231-daily-codec-synthetic/package.md) | EXECUTED-COMPLETE — 240 distributed Forest runs. Eight-bit rainfall weights retained modeled hourly responses. The 20.95× size reduction applies to dense synthetic rainfall only. |
 | [20261231-daily-codec-design](20261231-daily-codec-design/package.md) | EXECUTED-COMPLETE — Daily climate codec study design, B5 coverage inventory, proposed Rust decoder and [DC0–DC8 plan](../exec-plans/20261231-daily-codec.md). |
 | [20261230-cligen-build-b6](20261230-cligen-build-b6/package.md) | EXECUTED-COMPLETE — Fixture changes and interrupted builds matched fresh runs. A disposable national store retired 22 intermediates, reused both releases and restored GHCN intake exactly. |

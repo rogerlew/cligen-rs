@@ -73,12 +73,10 @@ Build [one research explorer](specifications/SPEC-STATION-EXPLORER.md) for
 the two station climate archives. Follow the [execution plan](exec-plans/20261230-station-explorer.md)
 and [package acceptance tests](specifications/SPEC-STATION-EXPLORER.md#work-packages).
 
-1. **E2** adds a calendar and hourly inspection to the [station profiles](work-packages/20261230-station-explorer-e1/package.md).
-   **E3** compares stations across networks over common periods.
-2. In parallel, **Q3** evaluates whether the [validation evidence](work-packages/20261230-station-explorer-q2/package.md)
-   supports grades. Obtain independent review and keep the evidence visible
-   even if grades are withheld.
-3. **E4** verifies the static build, downloads, version history and methods
+1. **E3** compares two to four stations over common periods using the
+   [record downloads](work-packages/20261231-station-explorer-e2/package.md).
+   Check local daily intersections, complete months and common UTC hours.
+2. **E4** verifies the static build, downloads, version history and methods
    against both archives. Keep public hosting separate.
 
 ## 2027 US station database and stochastic forcing

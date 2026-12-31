@@ -1,6 +1,6 @@
 -- The archives are physically ordered by station and hour. A constant
 -- time minus row number and a dense range prove unique consecutive hours
--- without building a 152 million key hash set. Row numbers never identify sites.
+-- without building a 325 million key hash set. Row numbers never identify sites.
 CREATE TEMP TABLE hours AS
 WITH native AS (
  SELECT 'GHCN' AS network,rowid AS rid,station,utc_start,local_date,fill_mask,outside_mask,review_mask FROM g.hourly
@@ -24,7 +24,7 @@ SELECT network,station,year(local_date) AS y,month(local_date) AS m,
  countif(outside_mask&16<>0) AS wind_outside,countif(outside_mask&32<>0) AS solar_outside,
  countif(review_mask<>0) AS reviewed
 FROM aligned GROUP BY 1,2,3,4;
-SELECT if(count(*)=854 AND countif(invalid>0 OR lo<>hi OR epoch_us(first_local)<>begin_us
+SELECT if(count(*)=1729 AND countif(invalid>0 OR lo<>hi OR epoch_us(first_local)<>begin_us
  OR epoch_us(last_local)<>end_us OR n<>span_hours)=0,'pass',error('Q0 hourly calendar or mask mismatch')) AS hourly_axis
 FROM (SELECT network,station,min(lo) lo,max(hi) hi,min(begin_us) begin_us,max(end_us) end_us,
  sum(invalid) invalid,sum(span_hours) n FROM hours GROUP BY 1,2) FULL JOIN q0_stations USING(network,station);

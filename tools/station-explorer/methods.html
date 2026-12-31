@@ -18,21 +18,20 @@
     <ol>
       <li>
         <strong>Find usable records.</strong> We screened the historical station
-        files for length, coverage and long outages. The standard test for a
-        weather variable requires 87,660 accepted hours, at least 90% coverage,
-        no gap longer than 90 days and at most 5% of its span in gaps of 30 days
-        or more. A daily report can cover 24 hours for this test without
-        supplying any hourly measurements. Optional sensors can have much
-        shorter records.
+        files for length, coverage and long outages. The expanded GHCN archive
+        includes 421 stations selected from hourly records and 656 additional
+        sites selected with daily support. A daily report can constrain the
+        amount without identifying which hours were wet. Optional sensors can
+        have much shorter records.
       </li>
       <li>
         <strong>Set the station clock.</strong> We restrict this collection to
         1996–2025 and the station’s usable overlap of precipitation and
-        temperature. GHCN uses the common span of qualifying hourly records.
-        SNOTEL uses the screened weather interval clipped to accepted air
-        temperature support. We align interval totals to their start and use a
-        fixed local offset from UTC throughout the year. We keep partial first
-        and last days without inventing hours.
+        temperature. GHCN uses the joint span of station reports. SNOTEL uses
+        the screened weather interval clipped to accepted air temperature
+        support. We align interval totals to their start and use a fixed local
+        offset from UTC throughout the year. We keep partial first and last days
+        without inventing hours.
       </li>
       <li>
         <strong>Keep the original reports.</strong> We preserve source values
@@ -90,7 +89,7 @@
         <tbody>
           <tr>
             <th scope="row">Precipitation</th>
-            <td><a href="#ghcn-rain">storm-v1/0</a></td>
+            <td><a href="#ghcn-rain">C5, F4 and D5</a></td>
             <td><a href="#snotel-rain">P8, P7</a></td>
           </tr>
           <tr>
@@ -115,7 +114,7 @@
           </tr>
           <tr>
             <th scope="row">30-minute peak</th>
-            <td><a href="#peaks">Fullhart</a></td>
+            <td><a href="#peaks">Fullhart, I7</a></td>
             <td><a href="#peaks">Fullhart, I7</a></td>
           </tr>
         </tbody>
@@ -125,7 +124,7 @@
 
   <article id="ghcn">
     <a href="#contents">Back to methods</a>
-    <h2>GHCN hourly · 202 stations</h2>
+    <h2>GHCN hourly · 1,077 stations</h2>
     <p>
       We use screened US records from NOAA’s Global Historical Climatology
       Network hourly archive (GHCNh). For air temperature, dew point and
@@ -133,28 +132,29 @@
       away. Only available donor observations contribute. The archive preserves
       the original reports when additional checks replace a suspect value.
     </p>
-    <h3 id="ghcn-rain">Precipitation · storm-v1/0</h3>
+    <h3 id="ghcn-rain">Precipitation · C5, F4 and D5</h3>
     <p>
-      We estimate whether each missing hour was wet before estimating its
-      amount. A station-specific statistical model uses the preceding wet or dry
-      state, ERA5 precipitation and nearby gauges during the hour and the hours
-      just before and after. The wet and dry reports on both sides of a gap
-      constrain the sequence inside it.
+      Before filling gaps, we checked the original series against reporting
+      times, aviation reports and accumulations. We recovered 3,756,933 missing
+      hours and revised 289 reported amounts. The Record view preserves the
+      original column alongside the assembled values. It also identifies reports
+      excluded because of outages, incomplete messages or review.
     </p>
     <p>
-      We draw one sequence of wet and dry hours. For wet hours we sample
-      positive amounts the station reported in comparable gauge and grid
-      conditions. When examples are scarce we broaden the sample to similar grid
-      conditions and then to the station’s full set of wet hours. This keeps
-      storms intermittent. PRISM daily precipitation does not constrain these
-      draws.
+      For gaps up to 12 hours, <strong>C5</strong> uses the surrounding
+      observations and local time of day to calibrate estimated rainfall. For
+      longer gaps, <strong>F4</strong> combines ERA5 with available gauges.
+      These estimates also supply a fallback when no reliable daily total is
+      available.
     </p>
     <p>
-      The <strong>/0</strong> identifies the single reproducible sequence
-      selected in advance. Other plausible sequences could place a burst in a
-      different hour. We screened specific recurring gauge spikes before fitting
-      and kept the original reports for inspection. The
-      <a href="#peaks">peak-rate adjustment</a> is a separate calculation.
+      At 1,035 stations we could align at least one daily source with the
+      station clock. <strong>D5</strong> uses compatible daily totals to
+      distribute the remaining depth among missing hours. We retain accepted
+      hourly reports when a daily total conflicts. The other 42 stations use C5
+      and F4 alone. A local daily total does not establish the timing or
+      intensity of a burst. The <a href="#peaks">peak-rate adjustment</a>
+      is a separate calculation.
     </p>
     <h3 id="ghcn-air">Daily high and low temperatures · T14 and T13</h3>
     <p>
@@ -164,7 +164,7 @@
       seasonal and daily cycle and evidence from other stations.
     </p>
     <p>
-      <strong>T14</strong> serves 184 stations with PRISM coverage. We weight
+      <strong>T14</strong> serves 1,012 stations with PRISM coverage. We weight
       neighboring temperature departures by distance and terrain similarity,
       including elevation and the surrounding land surface. We let the
       temperature gradient with elevation vary. We taper the correction from
@@ -179,12 +179,12 @@
       of the original hourly variation.
     </p>
     <p>
-      <strong>T13</strong> serves the 18 sites in Alaska and Hawaii without
-      PRISM coverage. It uses chained imputation, a procedure that repeatedly
-      updates estimates using related weather variables. For each missing value,
-      predictive mean matching finds observations with similar predictions and
-      draws from those observations. We combine repeated estimates. T14 uses
-      this matching approach for its separate whole-day extremes.
+      <strong>T13</strong> serves 65 sites without PRISM coverage. It uses
+      chained imputation, a procedure that repeatedly updates estimates using
+      related weather variables. For each missing value, predictive mean
+      matching finds observations with similar predictions and draws from those
+      observations. We combine repeated estimates. T14 uses this matching
+      approach for its separate whole-day extremes.
     </p>
     <h3 id="ghcn-moisture">Relative humidity and dew point · H13</h3>
     <p>
@@ -230,7 +230,7 @@
     <h3 id="ghcn-solar">Solar radiation · observed, S2, F4 and F0</h3>
     <p>
       We matched NOAA US Climate Reference Network (USCRN) Hourly02 reports by
-      station identity, location and time. Of the 202 stations, 103 had usable
+      station identity, location and time. Of the 1,077 stations, 125 had usable
       radiation measurements. We shifted interval-ending energy to the hour it
       describes and screened flags and implausible daily totals.
     </p>
@@ -294,7 +294,7 @@
     <h3 id="porter">Why Porter Canyon is different</h3>
     <p>
       <a
-        href="index.html?release=ghcn-v2-snotel-v3&amp;network=SNOTEL&amp;station=2170%3ANV%3ASNTL&amp;field=daily_precip_mm&amp;month=7"
+        href="index.html?release=ghcn-v4-snotel-v3&amp;network=SNOTEL&amp;station=2170%3ANV%3ASNTL&amp;field=daily_precip_mm&amp;month=7"
         >Porter Canyon</a
       >
       is the only SNOTEL site here with direct hourly precipitation amounts. The
@@ -409,21 +409,20 @@
       one-hour average by a factor to estimate a 30-minute rate in mm/h.
     </p>
     <p>
-      <strong>Fullhart.</strong> For all GHCN and 513 SNOTEL stations, we use
+      <strong>Fullhart.</strong> For 1,058 GHCN and 513 SNOTEL stations, we use
       the published factor for 60-minute data in the station’s
       <a href="guide.htm#classes">climate class</a>. The correction applies to a
       monthly statistic. It cannot recover the half-hour peak or time of a
       particular storm.
     </p>
     <p>
-      <strong>I7.</strong> The published table has no factor for Dsb, a
-      continental climate with dry, warm summers. For 139 SNOTEL stations in
-      this class, we estimate a separate multiplier at each station. We start
-      with complete months where storms have enough surrounding observations to
-      identify their boundaries. We use six dry hours to separate events and
-      temperatures above 3 °C at both ends of each wet hour as a conservative
-      screen for rain. Dry months can qualify. A cold or incomplete storm can
-      exclude a month.
+      <strong>I7.</strong> For 19 GHCN and 139 SNOTEL stations without an
+      applicable published factor, we estimate a separate multiplier at each
+      station. We start with complete months where storms have enough
+      surrounding observations to identify their boundaries. We use six dry
+      hours to separate events and temperatures above 3 °C at both ends of each
+      wet hour as a conservative screen for rain. Dry months can qualify. A cold
+      or incomplete storm can exclude a month.
     </p>
     <p>
       For each storm we find similar events in a library of 31,818 USCRN storms
@@ -447,16 +446,16 @@
       It can fall outside these percentiles or exist when the monthly diagnostic
       is missing. See
       <a
-        href="index.html?release=ghcn-v2-snotel-v3&amp;network=SNOTEL&amp;station=1010%3AOR%3ASNTL&amp;field=mx30_mm_h&amp;month=8"
+        href="index.html?release=ghcn-v4-snotel-v3&amp;network=SNOTEL&amp;station=1010%3AOR%3ASNTL&amp;field=mx30_mm_h&amp;month=8"
         >August at Crazyman Flat</a
       >.
     </p>
     <p>
-      None of the 139 stations has direct hourly precipitation reports in this
-      collection. The simulation spread omits uncertainty about reconstructed
-      timing, precipitation phase and regional transfer. The model tended to
-      underestimate peaks in tests on other US states. Applying the factor to
-      winter precipitation requires particular caution.
+      None of the 139 SNOTEL stations using I7 has direct hourly precipitation
+      reports in this collection. The simulation spread omits uncertainty about
+      reconstructed timing, precipitation phase and regional transfer. The model
+      tended to underestimate peaks in tests on other US states. Applying the
+      factor to winter precipitation requires particular caution.
     </p>
   </article>
   <article id="statistics">
@@ -516,6 +515,13 @@
     <a href="#contents">Back to methods</a>
     <h2>What the validation results tell us</h2>
     <p>
+      We evaluated grading rules for all 21 monthly parameters. None of the 24
+      tests measures monthly error by proposed grade. For example, a daily rain
+      total can support the monthly amount while leaving the largest hour
+      uncertain. We show sample counts, source shares and applicable tests
+      separately so you can judge their relevance to your use.
+    </p>
+    <p>
       During development we hid known readings, reconstructed them and compared
       the predictions with the withheld reports. A cohort is a group of stations
       or cases tested together. A fold is a group set aside for one round of
@@ -540,8 +546,9 @@
     </p>
     <ul>
       <li>
-        <strong>Observed support.</strong> The contributing inputs did not
-        require a tested fill. An observed comparison may still be unavailable.
+        <strong>No modeled gaps in this sample.</strong> The contributing inputs
+        did not require a tested fill. An observed comparison may still be
+        unavailable.
       </li>
       <li>
         <strong>Method evidence linked.</strong> An independent test covers a
@@ -572,8 +579,8 @@
     <h2>Sources and archive identifiers</h2>
     <ul>
       <li>
-        <strong>GHCN v2</strong> identifies our
-        <code>station-climate-v2</code> archive. We retain NOAA station IDs as
+        <strong>GHCN v4</strong> identifies our
+        <code>station-climate-v4</code> archive. We retain NOAA station IDs as
         printed, including leading zeros. NOAA also supplies the
         <a href="https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/"
           >USCRN hourly radiation records</a
@@ -616,7 +623,7 @@
     <p>
       <strong>Provenance</strong> records where the data came from. A schema
       identifies the structure of the database. The release
-      <code>ghcn-v2-snotel-v3</code> pairs the two archive versions. SHA-256
+      <code>ghcn-v4-snotel-v3</code> pairs the two archive versions. SHA-256
       fingerprints identify the exact database and station profile contents. A
       validation identifier and repository path point to the aggregate test
       result used in the station view.

@@ -14,7 +14,7 @@ use std::{
 macro_rules! fixture {
     ($name:literal) => {
         include_str!(concat!(
-            "../../../../docs/work-packages/20261230-station-explorer-q0/artifacts/",
+            "../../../../docs/work-packages/20261231-station-explorer-refresh/artifacts/",
             $name
         ))
     };
@@ -159,7 +159,7 @@ fn build(dir: &Path, g: &Path, s: &Path) -> Result<()> {
         );
     }
     let manifest = json!({
-        "format":"station-explorer-q0-v1","release":"ghcn-v2-snotel-v3",
+        "format":"station-explorer-q0-v1","release":"ghcn-v4-snotel-v3",
         "scope":"retrospective research only","builder_version":env!("CARGO_PKG_VERSION"),
         "builder_sha256":digest(&env::current_exe()?)?,
         "duckdb":"v2.0.1","calendar":"fixed-offset-start-v1","grade_policy":null,

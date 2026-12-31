@@ -330,7 +330,7 @@ fn main() -> Result<()> {
         _ => anyhow::bail!("expected verify, manifest, or no arguments"),
     }
     let sites: Vec<Site> = serde_json::from_reader(File::open("sites.json")?)?;
-    ensure!(sites.len() == 854);
+    ensure!(sites.len() == 1729);
     let result = sites.par_iter().map(station).collect::<Result<Vec<_>>>()?;
     let mut w = BufWriter::new(File::create("samples.ndjson")?);
     for (s, months) in sites.iter().zip(result) {

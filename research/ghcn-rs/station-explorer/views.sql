@@ -3,7 +3,7 @@ CREATE TEMP VIEW q0_stations AS
  SELECT 'GHCN' AS network,station,name,state,latitude,longitude,elevation_m,climate_class,
  offset_hours,first_local,last_local,whole_years_in_span,span_hours,
  air_model,moisture_model,rain_model,wind_model,solar_model,prism,
- fullhart_factor AS mx30_factor,'Fullhart' AS mx30_method FROM g.stations
+ mx30_factor,mx30_method FROM g.stations
  UNION ALL
  SELECT 'SNOTEL',station,name,state,latitude,longitude,elevation_m,climate_class,
  offset_hours,first_local,last_local,whole_years_in_span,span_hours,
@@ -13,9 +13,7 @@ CREATE TEMP VIEW q0_stations AS
 CREATE TEMP VIEW q0_support AS
  SELECT 'GHCN' AS network,* FROM g.support UNION ALL BY NAME SELECT 'SNOTEL' AS network,* FROM s.support;
 CREATE TEMP VIEW q0_monthly AS
- WITH peaks AS (SELECT station,m AS month,avg(month_peak_mm ORDER BY y) AS mx1_mm_h
- FROM g.support GROUP BY station,m)
- SELECT 'GHCN' AS network,b.*,p.mx1_mm_h FROM g.monthly b LEFT JOIN peaks p USING(station,month)
+ SELECT 'GHCN' AS network,* FROM g.monthly
  UNION ALL BY NAME SELECT 'SNOTEL' AS network,* FROM s.monthly;
 CREATE TEMP VIEW q0_observed_monthly AS
  SELECT 'GHCN' AS network,* FROM g.observed_monthly

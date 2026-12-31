@@ -10,9 +10,9 @@ CREATE TEMP TABLE eligible AS
   SELECT network, station, y, month(local_date) AS m, local_date, precip_mm, tmax_c, tmin_c
   FROM days d JOIN annual a USING(network, station)
   WHERE a.days = a.calendar_days AND year(d.local_date) = a.y AND d.hours_in_span = 24;
-SELECT if(count(*)=6188581 AND count(DISTINCT (network,station,local_date))=count(*)
+SELECT if(count(*)=12980412 AND count(DISTINCT (network,station,local_date))=count(*)
   AND countif(precip_mm IS NULL OR tmax_c IS NULL OR tmin_c IS NULL)=0
-  AND countif(m=2 AND day(local_date)=29)=4386,
+  AND countif(m=2 AND day(local_date)=29)=9407,
   'ok',error('Unexpected summary day coverage')) FROM eligible;
 COPY (
   SELECT network, station, coalesce(m,0) AS month, min(y) AS first_year, max(y) AS last_year,

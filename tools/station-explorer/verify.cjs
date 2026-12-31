@@ -6,7 +6,7 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const raw = path.resolve(
   __dirname,
-  "../../docs/work-packages/20261230-station-explorer-e1/raw",
+  "../../docs/work-packages/20261231-station-explorer-refresh/raw",
 );
 const site = path.join(raw, "site");
 const file = pathToFileURL(path.join(site, "index.html")).href;
@@ -51,9 +51,9 @@ async function exercise(browser, mobile) {
   });
   await page.goto("http://localhost/index.html");
   await at("#list .row").first().waitFor();
-  await count(854);
+  await count(1729);
   assert.equal(await at('#points path[fill="#8054C7"]').count(), 652);
-  assert.equal(await at('#points circle[fill="#21865B"]').count(), 202);
+  assert.equal(await at('#points circle[fill="#21865B"]').count(), 1077);
   assert(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -130,25 +130,25 @@ async function exercise(browser, mobile) {
   await at("nav a").first().click();
   await at("#list a").first().waitFor();
 
-  assert.equal(await at("#page").textContent(), "Page 1 of 143");
+  assert.equal(await at("#page").textContent(), "Page 1 of 289");
   assert(await at("#prev").isDisabled());
   await at("#query").press("Enter");
-  await count(854);
+  await count(1729);
   await at("#next").click();
-  await count(854);
-  assert.equal(await at("#page").textContent(), "Page 2 of 143");
+  await count(1729);
+  assert.equal(await at("#page").textContent(), "Page 2 of 289");
   const id = await at("#list a").first().getAttribute("data-id");
   await at("#list a").first().click();
   await at(".station-normals").waitFor();
   await at("#returnMap").click();
   await at("#list a").first().waitFor();
-  assert.equal(await at("#page").textContent(), "Page 2 of 143");
+  assert.equal(await at("#page").textContent(), "Page 2 of 289");
   assert.equal(await at("#list [aria-current]").getAttribute("data-id"), id);
   await at("#prev").click();
   await at("#next").click();
   await at("#SNOTEL").uncheck();
-  await count(202);
-  assert.equal(await at("#page").textContent(), "Page 1 of 34");
+  await count(1077);
+  assert.equal(await at("#page").textContent(), "Page 1 of 180");
   await at("#GHCN").uncheck();
   await count(0);
   await at("#SNOTEL").check();
@@ -157,7 +157,7 @@ async function exercise(browser, mobile) {
   await count(1);
   assert.match(await at("#list").textContent(), /Porter Canyon/);
   await at("#reset").click();
-  await count(854);
+  await count(1729);
   await at("#state").selectOption("AK");
   assert(
     (await at("#list .row").allTextContents()).every((v) => v.includes(", AK")),
@@ -221,26 +221,26 @@ async function exercise(browser, mobile) {
   await at("#query").fill("nonsense-query");
   await count(0);
   await at("#reset").click();
-  await count(854);
+  await count(1729);
   await at("#list").focus();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await at(".station-normals").waitFor();
   assert.match(await at("#profile h1").textContent(), /ABERDEEN/);
   assert.deepEqual(await at(".annual strong").allTextContents(), [
-    "495.8 mm",
-    "94.3 days",
-    "11.1 °C",
-    "0.4 °C",
+    "520.5 mm",
+    "98.5 days",
+    "13.1 °C",
+    "0.7 °C",
   ]);
-  assert.match(await at(".station-normals h2").textContent(), /2008–2024/);
+  assert.match(await at(".station-normals h2").textContent(), /2003–2024/);
   assert.equal(
     await at(".station-normals tbody tr")
       .nth(1)
       .locator("td")
       .first()
       .textContent(),
-    "12.7",
+    "15.9",
   );
   await screenshot("aberdeen");
   await at("#returnMap").click();
@@ -257,7 +257,7 @@ async function exercise(browser, mobile) {
   );
   await at("#pending").filter({ hasText: "Missing release" }).waitFor();
   await page.goto(
-    "http://localhost/index.html?release=ghcn-v2-snotel-v3&network=GHCN&station=unknown",
+    "http://localhost/index.html?release=ghcn-v4-snotel-v3&network=GHCN&station=unknown",
   );
   await at("#pending").filter({ hasText: "Unknown network" }).waitFor();
   await page.goto(file);
@@ -291,7 +291,7 @@ async function exercise(browser, mobile) {
   assert.equal(await at("#query").inputValue(), "Niwot");
   await count(1);
   const porter =
-    "?release=ghcn-v2-snotel-v3&network=SNOTEL&station=2170%3ANV%3ASNTL&field=daily_precip_mm&month=7";
+    "?release=ghcn-v4-snotel-v3&network=SNOTEL&station=2170%3ANV%3ASNTL&field=daily_precip_mm&month=7";
   await page.goto("http://localhost/index.html" + porter);
   await at("#estimate").waitFor();
   assert.equal(await at("#estimate").textContent(), "0.53 mm");

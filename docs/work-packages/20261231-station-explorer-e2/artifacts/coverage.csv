@@ -1,0 +1,3 @@
+network,stations,station_years,station_months,hours,complete_days,reviewed_hours
+GHCN,1077,24961,292908,213529709,8895961,388417
+SNOTEL,652,12876,153219,111898266,4662393,787112

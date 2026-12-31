@@ -14,8 +14,9 @@ A user can find GHCN and SNOTEL records on one map, inspect the observations beh
 - [x] 2026-12-30 02:28 UTC — [Q2](../work-packages/20261230-station-explorer-q2/package.md) links applicable routes to 24 independent cohort results.
 - [x] 2026-12-30 02:43 UTC — Restored the [US 2027 station and directory conventions](../work-packages/20261230-station-explorer-consistency/package.md) and verified the complete-year summaries.
 - [x] 2026-12-30 03:00 UTC — Added [Guide, Methods and About](../work-packages/20261230-station-explorer-reader/package.md) with a fresh-reader review and checked links and examples on desktop and mobile.
-- [ ] Q3 — Record the grading decision after independent review.
-- [ ] E2 — Inspect station records down to individual hours.
+- [x] 2026-12-31 01:06 UTC — [Refreshed Q0–Q2 and E0–E1](../work-packages/20261231-station-explorer-refresh/package.md) from the 1,729-station B5 pair.
+- [x] 2026-12-31 01:12 UTC — [Q3](../work-packages/20261231-station-explorer-q3/package.md) retains descriptive evidence after independent review of all 21 parameters.
+- [x] 2026-12-31 01:21 UTC — [E2](../work-packages/20261231-station-explorer-e2/package.md) adds calendar drill-down, hourly traces and Parquet downloads.
 - [ ] E3 — Compare stations using explicitly aligned data.
 - [ ] E4 — Verify a reproducible static release candidate.
 
@@ -31,11 +32,11 @@ Reuse US 2027 renderers, styles and interaction patterns for every station explo
 
 ## Outcomes & Retrospective
 
-The design milestone records existing coverage and defines proposed behavior. Q0 verified a byte-identical replay of the combined bundle. E0 works locally on desktop and mobile. Q1 supplies counts, source distinctions and denominators. E1 displays those records and Q2 limitations. Independent review matched 1,260 assembled values and their observed baselines to Q1 across five stations. Q2 found applicable component evidence for 108,031 cells, including 70,232 with partial coverage. Guide, Methods and About explain how the two networks supply each statistic and why the observed and assembled samples may differ. No grading policy or public deployment is in place. At E4 compare the delivered views with the three tasks in the purpose, record any missing evidence and link each package's final disposition.
+The refresh retained the 854 original stations and added 875 GHCN sites. Each of the 435,708 monthly cells has descriptive evidence. There are 219,396 cells with at least one validation link, including 150,156 with partial coverage. Q3 confirmed that these tests cannot grade monthly accuracy. E2 covers 37,837 station-years. No public deployment is authorized.
 
 ## Context and Orientation
 
-Start from the repository root on `feat/ghcn`. See [GHCN](../work-packages/20261229-station-national/package.md) and [SNOTEL](../work-packages/20261230-snotel-porter/package.md) for the two local archives. Use `tools/pages/static/index.html`, `app.js` and `guide.htm` in that directory as UI references. Place new offline build code under `research/ghcn-rs/station-explorer/` and static sources under `tools/station-explorer/`. Keep the US 2027 build and deployment untouched.
+Start from the repository root on `feat/ghcn`. Use the [B5 pair](../work-packages/20261230-cligen-build-b5/package.md) pinned by the [refresh](../work-packages/20261231-station-explorer-refresh/package.md). Use `tools/pages/static/index.html`, `app.js` and `guide.htm` in that directory as UI references. Place new offline build code under `research/ghcn-rs/station-explorer/` and static sources under `tools/station-explorer/`. Keep the US 2027 build and deployment untouched.
 
 ## Plan of Work
 
@@ -49,18 +50,24 @@ Start from the repository root on `feat/ghcn`. See [GHCN](../work-packages/20261
 
 ## Concrete Steps
 
-From the repository root, with the existing archives and DuckDB 2.0.1, verify the design snapshot.
+From the repository root with the pinned local B5 releases, DuckDB 2.0.1 and Playwright available, run the following commands.
 
 ```sh
-export PATH="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH"
-audit=docs/work-packages/20261230-station-explorer-design/artifacts
-duckdb -list :memory: < "$audit/inventory.sql" | diff -u "$audit/inventory.txt" -
+x=research/ghcn-rs/station-explorer
+bash "$x/verify.sh"
+bash "$x/evidence/replay.sh"
+bash "$x/validation/replay.sh"
+bash "$x/record/replay.sh"
+bash docs/work-packages/20261231-station-explorer-q3/replay.sh
+node tools/station-explorer/build.cjs
+node tools/station-explorer/verify.cjs
+node tools/station-explorer/verify-records.cjs
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-An empty diff confirms the snapshot counts and example identities. Run `bash research/ghcn-rs/station-explorer/verify.sh` to build or verify the ignored Q0 bundle. Run `bash research/ghcn-rs/station-explorer/evidence/replay.sh` for Q1. Run `bash research/ghcn-rs/station-explorer/validation/replay.sh` for Q2. Build E1 with `node tools/station-explorer/build.cjs` and run `node tools/station-explorer/verify.cjs` with Playwright available. Create the dated E2 and Q3 packages from `docs/work-packages/templates/package.md`. Before numerical work, pin the local-date transforms, expected observed and masked counts, first and last hours, leap dates, incomplete periods and eligibility rules. Record the executable build and test commands as each implementation lands.
+Each replay checks the frozen receipts. The historical design inventory refers to the earlier 854-station archives. Use the refresh fixtures for current comparisons.
 
 ## Validation and Acceptance
 
@@ -76,6 +83,8 @@ Keep small receipts, fixture identifiers, review findings and release manifests 
 
 ## Interfaces and Dependencies
 
-[Station explorer contract](../specifications/SPEC-STATION-EXPLORER.md) · [GHCN climate schema](../specifications/SPEC-STATION-CLIMATE.md) · [SNOTEL climate schema](../specifications/SPEC-SNOTEL.md#porter-canyon-reconciliation). The build uses Rust and DuckDB. The site runs from static HTTP assets.
+[Station explorer contract](../specifications/SPEC-STATION-EXPLORER.md) · [GHCN climate schema](../specifications/SPEC-STATION-CLIMATE.md) · [SNOTEL climate schema](../specifications/SPEC-SNOTEL.md#porter-canyon-reconciliation). The build uses Rust and DuckDB. The site opens directly from disk or from static HTTP assets.
 
 Revision 2026-12-30 — Established the design and parallel work sequence. Added the verified Q0 read model, then completed Q1 and E0 in parallel. Completed E1 and Q2 in parallel and verified both builds against the frozen archives. Restored US 2027 navigation and the seasonal station summary after user review. Added the US 2027 reading pages after reviewing the terminology with a fresh reader. E2 and Q3 are ready to start.
+
+Revision 2026-12-31 — Rebased the local explorer on B5, added year-partitioned records and closed Q3 with descriptive evidence. E3 is next.

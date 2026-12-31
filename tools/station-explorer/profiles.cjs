@@ -34,8 +34,7 @@ module.exports = function profiles({
   manifest,
   duckdb,
 }) {
-  const input = (k) =>
-    path.join(pk, "20261230-station-explorer-" + k, "raw/bundle");
+  const input = (k) => path.join(path.dirname(bundle), k);
   const release = manifest.release;
   const q1 = input("q1"),
     q2 = input("q2");
@@ -56,12 +55,20 @@ module.exports = function profiles({
     "wind_sectors.parquet",
   ]);
   const pinned = JSON.parse(
-    read(path.join(pk, "20261230-station-explorer-q1/artifacts/manifest.json")),
+    read(path.join(pk, "20261231-station-explorer-refresh/artifacts/q1.json")),
   );
   assert.deepEqual(evidence.assets, pinned.assets);
   const receipts = new Map();
   {
-    check(q2, "q2", "q1", ["links.parquet", "receipts.json"]);
+    const links = check(q2, "q2", "q1", ["links.parquet", "receipts.json"]);
+    assert.deepEqual(
+      links,
+      JSON.parse(
+        read(
+          path.join(pk, "20261231-station-explorer-refresh/artifacts/q2.json"),
+        ),
+      ),
+    );
     for (const r of JSON.parse(read(path.join(q2, "receipts.json")))) {
       assert(r.id && !receipts.has(r.id));
       receipts.set(r.id, r);
@@ -69,10 +76,16 @@ module.exports = function profiles({
   }
   const file = (d, f) => "'" + path.join(d, f).replaceAll("'", "''") + "'";
   // Hash the large archives incrementally, before reading any daily values.
+  const store = "20261230-cligen-build-b5/raw/build";
+  const current = JSON.parse(read(path.join(pk, store, "current.json")));
   const sources = [
-    ["GHCN", "20261229-station-national/raw/database/climate.duckdb", "g"],
-    ["SNOTEL", "20261230-snotel-porter/raw/snotel-climate-v3.duckdb", "s"],
-  ];
+    ["GHCN", "g"],
+    ["SNOTEL", "s"],
+  ].map(([network, alias]) => {
+    const id = current[network.toLowerCase()].release_id;
+    assert(/^[a-f0-9]{64}$/.test(id));
+    return [network, path.join(store, "releases", id, "climate.duckdb"), alias];
+  });
   const attach = sources.map(([network, name, alias]) => {
     const fd = fs.openSync(path.join(pk, name), "r");
     const digest = createHash("sha256"),

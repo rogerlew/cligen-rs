@@ -1,7 +1,7 @@
 -- Check source identity before reading large tables.
 SELECT if(version()='v2.0.1' AND (SELECT count(*) FROM g.identity)=1 AND (SELECT count(*) FROM s.identity)=1
- AND (SELECT schema_id='station-climate-v2' AND window_start='1996-01-01' AND window_end='2025-12-31'
- AND hour_basis='fixed offset, interval start' AND inputs_sha256='5f7aaa6d2e220c932ff5448f5d5889ef80b098722714033487887d2950f7e3ac'
+ AND (SELECT schema_id='station-climate-v4' AND window_start='1996-01-01' AND window_end='2025-12-31'
+ AND hour_basis='fixed offset, interval start' AND inputs_sha256='ed0c4d7d2c18b582f736275ae749f14de4861f1bce594a6c3544f2d16c50f1f9'
  FROM g.identity)
  AND (SELECT schema_id='snotel-climate-v3' AND network='NRCS AWDB' AND parameter_first_year=1996
  AND parameter_last_year=2025 AND calendar='UTC interval starts, local dates on fixed AWDB offsets' FROM s.identity),

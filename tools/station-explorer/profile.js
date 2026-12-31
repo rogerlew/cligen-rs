@@ -38,7 +38,7 @@ async function showProfile({ release, stations, profiles }, params) {
     wind_ms: "Wind speed",
   };
   const fields = Object.keys(labels);
-  const tabs = ["climate", "quality", "sources"];
+  const tabs = ["climate", "quality", "record", "sources"];
   let field = params.get("field") ?? "daily_precip_mm",
     month = Number(params.get("month") ?? 1);
   const tab = params.get("tab") ?? "quality";
@@ -119,7 +119,19 @@ async function showProfile({ release, stations, profiles }, params) {
       throw Error("Incomplete monthly evidence.");
   const root = $("profile");
   const base = new URLSearchParams(params);
-  for (const k of ["field", "month", "tab", "scroll", "view"]) base.delete(k);
+  for (const k of [
+    "field",
+    "month",
+    "tab",
+    "scroll",
+    "view",
+    "date",
+    "hour",
+    "variable",
+    "level",
+    "share",
+  ])
+    base.delete(k);
   const back = "index.html?" + base;
   const link = (which, k = field, m = month) => {
     const q = new URLSearchParams(base);
@@ -164,6 +176,17 @@ async function showProfile({ release, stations, profiles }, params) {
     )}
     </div><div id="profileBody" tabindex="-1"></div>`;
   root.hidden = false;
+  if (tab === "record") {
+    $("profileBody").innerHTML =
+      `<p class="crumb"><a href="${link("climate")}">← Station summary</a> &nbsp; · &nbsp; <a href="${link("quality")}">Monthly evidence</a> &nbsp; · &nbsp; <a href="${link("sources")}">Provenance</a></p><div id="record" role="status">Loading station record…</div>`;
+    try {
+      await showRecord(s, params, esc);
+    } catch (error) {
+      root.hidden = true;
+      throw error;
+    }
+    return;
+  }
   const hiddenLines = new Set();
   function chart(key, selected) {
     const xs = series[key];
@@ -298,7 +321,7 @@ async function showProfile({ release, stations, profiles }, params) {
       <div id="seasonal">${panels}</div></div>
       <div>${table}<p class="minor">Averages over ${s.whole_years_in_span} whole calendar years. Wet days have more than 0 mm of precipitation. Temperatures average daily highs and lows.</p></div></div>
       </section>
-      <div class="facts panel"><div><span class="minor">Station record</span><strong>${s.first_local.slice(0, 10)} – ${s.last_local.slice(0, 10)}</strong><small>${fmt(s.span_hours)} hours</small></div>
+      <div class="facts panel"><div><span class="minor">Station record</span><strong>${s.first_local.slice(0, 10)} – ${s.last_local.slice(0, 10)}</strong><small><a href="${link("record")}">Hourly record</a> · ${fmt(s.span_hours)} hours</small></div>
       <div><span class="minor">Precipitation</span><strong>${methodLink("rain", s.rain_model)}</strong><small>30 min peak · ${methodLink("peaks", s.mx30_method)} × ${s.mx30_factor.toFixed(3)}</small></div>
       <div><a href="${link("quality", "wind_ms", month)}">Wind sectors</a> &nbsp; · &nbsp; <a href="${link("sources")}">Provenance</a></div>
       <button id="copy">Copy station link</button></div></div>`;
@@ -349,8 +372,15 @@ async function showProfile({ release, stations, profiles }, params) {
   }
 
   function validation(c) {
+    if (c.estimate == null) {
+      const message =
+        c.sample_n === 0
+          ? "There were no eligible samples for this statistic."
+          : "This statistic is undefined for the available sample.";
+      return `<section id="validation"><h3>Statistic unavailable</h3><p>${message}</p></section>`;
+    }
     const notices = {
-      observed: "Observed support",
+      observed: "No modeled gaps in this sample",
       linked: "Method evidence linked",
       partial: "Partial method evidence",
       unavailable: "No applicable validation",
@@ -394,7 +424,7 @@ async function showProfile({ release, stations, profiles }, params) {
       ${chart(field, month)}
       <p>${c.baseline === null ? reason[c.baseline_reason] || "No observed baseline" : `<a href="guide.htm#observed">Observed baseline</a> ${display(c, c.baseline)} ${unit(c)} · ${fmt(c.baseline_n)} ${sampleType(c)}. Samples can cover different dates.`}</p>
       ${control ? `<div class="control"><strong>${fmt(c.eligible_days - control[0])} of ${fmt(c.eligible_days)} daily ${c.bit_value === 8 ? "precipitation" : "temperature"} controls</strong><p>${gradeText(control)}. ${control[0]} missing or rejected.${c.rejected_days ? " " + c.rejected_days + " rejected pulse." : ""}</p>${c.bit_value === 8 ? "<p>Daily amounts constrain totals. Hourly timing may still be reconstructed.</p>" : ""}</div>` : ""}
-      <h3><a href="guide.htm#support">Hourly support</a> · ${fmt(n)} hours</h3>
+      <h3><a href="guide.htm#support">Hourly support</a> · ${fmt(n)} hours · <a href="${link("record")}&variable=${recordVariables[Math.log2(c.bit_value)].key}">Hourly record</a></h3>
       ${rows(counts.map(([k, v], i) => [`<b class="swatch s${i}"></b>${k}`, fmt(v) + " · " + pct(v, n)]))}
       ${c.reviewed_hours ? `<p class="warn">${fmt(c.reviewed_hours)} flagged hours · ${sn ? "warnings can overlap observations and estimates" : "replaced after screening"}.</p>` : ""}
       ${c.local_readings_in_span || c.baseline_reason === "no_local_readings" ? "" : "<p class='warn'>No direct hourly reports for this variable.</p>"}

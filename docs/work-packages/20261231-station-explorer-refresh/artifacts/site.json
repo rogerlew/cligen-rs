@@ -1,0 +1,26 @@
+{
+  "release": "ghcn-v4-snotel-v3",
+  "payload_sha256": "206804cfe54cd7e3ff06104ee8cabc49728441b6b2bd8e5f216c4b7408d39180",
+  "station_profiles": 1729,
+  "record_catalog_sha256": "ed30e0eecb74ccb7204b67f3bcd89381dd1330263a4b9fd1c7d18c20e45c3572",
+  "relief": true,
+  "assets": {
+    "US-Atlas-LICENSE.txt": "8048290dfdb6e83fbed17e8985c8cfc4ce9da9b842642f3d3e497280790cfa31",
+    "about.html": "ff03fe03dbb6528ed3f8b5fc33c59bfb2673ef930cc91d093512336ff8aa7589",
+    "app.js": "7795263ad95661a828743ef9830ee2b2f0b52de1e8f14683e2a1e58b041c23f5",
+    "atlas.css": "3badf7919d6fcf694116c0f199d94db9d104ed39d6c3ce2be1722b22df13e659",
+    "guide.htm": "42acfd4f38815f845fd9e36469c9063694369801e6a7f0e6a4ea35cceb31a0f8",
+    "index.html": "b3dd324d866d70adcb2fdd6763c45d4e3dca0f90733217233d68533da6cf98af",
+    "map.js": "88aebb43ed7f3c7b45d8adab0dd18846232759d1348ba1c93b25d7ec312b1f27",
+    "methods.html": "bb4f48919af737dc0838f4bf7f3332be1b7a6dc47a6db610b4babdd74fc17a94",
+    "profile.css": "5a113cc934f4dc397e0d76fa734eccd282533c489629024de6b70a6413785058",
+    "profile.js": "f3a47c8b6253c4425211f2059ec9c444a83017cc2445381057d11e3e2b04bb02",
+    "record.css": "a70cb15653b852a809383a29f61ec7aa1f5a4b8014a559860d351eddc5c11ed4",
+    "record.js": "a3edb6c6961db0e454a7e18571c0f8bf568ad66ae58486b2384fd9c55ab19cf4",
+    "records-loader.js": "4c687c2d753adf42294cbeb272d81e09ff67e1c9b0d5817d43ae576c8a9aad89",
+    "relief.png": "21840753f0d0ed8d518f7283c80f7e21b3689bf8190b192a5c6f9130a4f72d1b",
+    "style.css": "b4a55db39168c2f202740f25773d728e9630e74b2d9fc306950a22082971df6f",
+    "us2027.css": "f1bdad879f8848d63c21510d46b880791876b6379d7426ebeb53de46cbaee268",
+    "us2027.js": "a0ce494275312a39ea41836d7333a412eebabdf3e6466d5de40e961e67b642c9"
+  }
+}

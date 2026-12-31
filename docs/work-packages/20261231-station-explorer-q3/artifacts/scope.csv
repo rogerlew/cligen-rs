@@ -1,0 +1,25 @@
+network,id,variable,metric,unit,target,sample,uses
+GHCN,g-f0,Solar energy,Station-average daily MAE,MJ/m²,daily,"18 withheld sites, 19530 days",22834
+GHCN,g-f4,Solar energy,Station-average daily MAE,MJ/m²,daily,"18 withheld sites, 19530 days",22840
+GHCN,g-h9-rh,Relative humidity,Station-average hourly MAE,percentage points,hourly,"48 continental sites, 61291 held hours",45952
+GHCN,g-h9-td,Dew point,Station-average hourly MAE,°C,hourly,"46 continental sites, 58724 held hours",10479
+GHCN,g-s2,Solar energy,Station-average daily MAE,MJ/m²,daily,67 independent sites with complete hidden days,2798
+GHCN,g-t13-max,Daily maximum temperature,Station-average daily MAE,°C,daily,"16 Alaska and Hawaii sites, 16731 hidden hours",1532
+GHCN,g-t13-min,Daily minimum temperature,Station-average daily MAE,°C,daily,"16 Alaska and Hawaii sites, 16731 hidden hours",1532
+GHCN,g-t14-max,Daily maximum temperature,Station-average daily MAE,°C,daily,"48 continental sites, 52956 hidden hours",23844
+GHCN,g-t14-min,Daily minimum temperature,Station-average daily MAE,°C,daily,"48 continental sites, 52956 hidden hours",23844
+SNOTEL,s-l3-sradv,Solar energy · SRADV,Pooled 24-hour energy MAE,MJ/m²,24-hour energy,"14 reserved sites, 356 verified blocks",1008
+SNOTEL,s-l3-swinv,Solar energy · SWINV,Pooled 24-hour energy MAE,MJ/m²,24-hour energy,"10 reserved sites, 265 verified blocks",662
+SNOTEL,s-l5-sradv,Solar energy · SRADV,Pooled 24-hour energy MAE,MJ/m²,24-hour energy,"14 reserved sites, 356 verified blocks",13838
+SNOTEL,s-l5-swinv,Solar energy · SWINV,Pooled 24-hour energy MAE,MJ/m²,24-hour energy,"10 reserved sites, 265 verified blocks",14640
+SNOTEL,s-n2,Wind speed,Station-average hourly MAE,m/s,hourly,"24 reserved sites, 29420 hidden hours",1171
+SNOTEL,s-n4,Wind speed,Station-average hourly MAE,m/s,hourly,"24 reserved sites, 29420 hidden hours",7500
+SNOTEL,s-p7-ak,Daily precipitation,Pooled daily MAE,mm,daily,"3 reserved Alaska sites, 28 verified days",114
+SNOTEL,s-p7-conus,Daily precipitation,Pooled daily MAE,mm,daily,"114 reserved continental sites, 3176 verified days",1
+SNOTEL,s-p8-conus,Daily precipitation,Pooled daily MAE,mm,daily,"114 reserved continental sites, 3176 verified days",809
+SNOTEL,s-r5-air,Relative humidity,Station-average hourly MAE,percentage points,hourly,"14 reserved sites, 10553 positive RH hours",2952
+SNOTEL,s-r5-outage,Relative humidity,Station-average hourly MAE,percentage points,hourly,"14 reserved sites, 10553 positive RH hours",1888
+SNOTEL,s-r6-air,Relative humidity,Station-average hourly MAE,percentage points,hourly,"14 reserved sites, 10553 positive RH hours",30228
+SNOTEL,s-r6-outage,Relative humidity,Station-average hourly MAE,percentage points,hourly,"14 reserved sites, 10553 positive RH hours",29572
+SNOTEL,s-s8-max,Daily maximum temperature,Pooled daily MAE,°C,daily,"25 new sites, 676 verified days",15446
+SNOTEL,s-s8-min,Daily minimum temperature,Pooled daily MAE,°C,daily,"25 new sites, 676 verified days",15446

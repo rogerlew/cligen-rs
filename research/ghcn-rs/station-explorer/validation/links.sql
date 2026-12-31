@@ -1,8 +1,8 @@
 SET threads=10;
 SET memory_limit='8GB';
 CREATE TEMP TABLE evidence AS FROM 'q1/evidence.parquet';
-SELECT if(count(*)=215208 AND count(DISTINCT(network,station,month,parameter))=215208
- AND countif(release_id IS DISTINCT FROM 'ghcn-v2-snotel-v3')=0,'pass',error('Q1 key or release mismatch')) AS q1_keys FROM evidence;
+SELECT if(count(*)=435708 AND count(DISTINCT(network,station,month,parameter))=435708
+ AND countif(release_id IS DISTINCT FROM 'ghcn-v4-snotel-v3')=0,'pass',error('Q1 key or release mismatch')) AS q1_keys FROM evidence;
 
 -- Q1 cannot disaggregate a policy label into its per-hour branches. Read those
 -- branches only on eligible days. These counts never use prediction residuals.
@@ -49,7 +49,7 @@ FROM evidence e JOIN metadata m USING(network,station) LEFT JOIN antecedents USI
 LEFT JOIN s_routes s ON e.network='SNOTEL' AND s.station=e.station AND s.month=e.month
 LEFT JOIN g_routes g ON e.network='GHCN' AND g.station=e.station AND g.month=e.month;
 
-SELECT if(count(*)=215208 AND countif(route_hours IS NULL OR
+SELECT if(count(*)=435708 AND countif(route_hours IS NULL OR
  (family IN ('air','rain','rh','dew','solar','wind') AND eligible_hours<>route_hours)
  OR (network='SNOTEL' AND family='wind' AND n2+n4+n7<>eligible_hours-raw_hours)
  OR (family IN ('prev_wet','prev_dry') AND sample_n IS DISTINCT FROM coalesce(pairs,0))
@@ -88,7 +88,7 @@ WITH context AS (SELECT *,network='SNOTEL' AS sn, family='rh' AS rh,
  if(sn AND bit_value=8 AND changed>0,'Daily gauge totals do not validate hourly storm timing.',NULL),
  if(sn AND bit_value=8 AND rejected_days>0,'An isolated daily pulse was rejected. The replacement policy lacks a matching test.',NULL),
  if(sn AND bit_value=8 AND adjusted_hours>0,'Porter Canyon hourly reconciliation has no independent validation.',NULL),
- if(NOT sn AND bit_value=8 AND changed>0,'Fixed-member storm results are developmental. No independent estimate applies.',NULL),
+ if(NOT sn AND bit_value=8 AND changed>0,'The GHCN reconstruction uses daily or subdaily constraints where available. No independent score applies to this monthly statistic.',NULL),
  if(parameter='mx30_mm_h',correction_method||' estimates a 30-minute rate. No independent subhourly score applies to this station.',NULL)
  ],lambda x:x IS NOT NULL) AS unsupported
  FROM context)

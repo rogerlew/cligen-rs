@@ -18,7 +18,7 @@ CREATE TEMP TABLE coverage AS
  [sum(t_fills),sum(rh_fills),sum(dew_fills),sum(rain_fills),sum(wind_fills),sum(solar_fills)]::BIGINT[] AS filled,
  [0,sum(rh_outside),sum(dew_outside),0,sum(wind_outside),sum(solar_outside)]::BIGINT[] AS supplemental
  FROM 'q0/support.parquet' GROUP BY 1,2,3;
-SELECT if(count(*)=10248 AND countif(c.hours<>s.span_hours OR c.reviewed<>s.reviewed)=0,
+SELECT if(count(*)=20748 AND countif(c.hours<>s.span_hours OR c.reviewed<>s.reviewed)=0,
  'pass',error('full-span coverage mismatch')) AS coverage_check FROM coverage c JOIN span s USING(network,station,month);
 CREATE TEMP TABLE channels AS
  WITH detail AS (SELECT network,station,month,span_hours,
@@ -70,7 +70,7 @@ CREATE TEMP TABLE quantities AS
  LEFT JOIN previous USING(network,station,month);
 
 CREATE TEMP TABLE evidence AS
- SELECT 'ghcn-v2-snotel-v3' AS release_id,q.*,years AS contributing_years,dates AS eligible_days,
+ SELECT 'ghcn-v4-snotel-v3' AS release_id,q.*,years AS contributing_years,dates AS eligible_days,
  hours AS eligible_hours,raw AS raw_hours,unmarked AS unmarked_hours,filled AS filled_hours,
  outside AS outside_hours,reviewed AS reviewed_hours,longest_fill AS longest_fill_hours,
  raw_days,unchanged_days,if(q.bit_value=8,wet_dates,NULL) AS wet_days,
@@ -104,4 +104,4 @@ CREATE TEMP TABLE evidence AS
  FROM quantities q JOIN samples USING(network,station,month,family)
  JOIN channels c USING(network,station,month,bit_value)
  JOIN q0_stations USING(network,station)
- LEFT JOIN s.i7_monthly i ON q.network='SNOTEL' AND q.parameter='mx30_mm_h' AND q.station=i.station AND q.month=i.month;
+ LEFT JOIN (SELECT 'GHCN' AS network,* FROM g.i7_monthly UNION ALL BY NAME SELECT 'SNOTEL' AS network,* FROM s.i7_monthly) i ON q.network=i.network AND q.parameter='mx30_mm_h' AND q.station=i.station AND q.month=i.month;
