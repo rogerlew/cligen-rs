@@ -1,0 +1,13 @@
+network,layout,sum_worker_seconds,median_us_per_day
+All,binary,80.418,5.71
+All,exact,151.567,11.094
+All,fixed,71.408,5.042
+All,list,124.116,8.799
+GHCN,binary,54.228,5.871
+GHCN,exact,95.245,10.354
+GHCN,fixed,48.931,5.265
+GHCN,list,84.883,9.182
+SNOTEL,binary,26.191,5.563
+SNOTEL,exact,56.322,11.98
+SNOTEL,fixed,22.478,4.781
+SNOTEL,list,39.233,8.377

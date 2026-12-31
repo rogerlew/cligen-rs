@@ -14,13 +14,28 @@ The station-file schema version, station-model identifier, generation
 profile, and typed-output schema version are independent compatibility
 axes. A revision of one does not imply a revision of another.
 
+## Quantized hourly Parquet for historical replay
+
+Follow the [schema and decoder contract](specifications/SPEC-QUANTIZED-PARQUET.md)
+and [execution plan](exec-plans/20261231-quantized-parquet.md).
+The [full-archive packing benchmark](work-packages/20261231-quantized-parquet/package.md)
+selects fixed 24-byte arrays for the next experiment.
+
+1. **QP1** tests zero-preserving temperature, joint humidity and rain
+   peak exceptions. Freeze precision policy and publish golden examples.
+2. **QP2** builds a standalone Rust decoder with projected reads, bounded
+   memory, independent SQL verification and downstream fixture tests.
+3. **QP3** adds an idempotent export stage for both station networks.
+4. **QP4** verifies daily SQL, hourly UTC and simulation consumers, then
+   measures final distribution size and release reproducibility.
+
 ## Daily climate codec for historical replay
 
 **Deferred after the [synthetic Forest pilot](work-packages/20261231-daily-codec-synthetic/package.md).**
 If resumed, start with hourly quantization that preserves wet-hour timing
 and daily precipitation totals. The [study plan](exec-plans/20261231-daily-codec.md)
 and [decoder proposal](specifications/SPEC-DAILY-CODEC.md) remain available
-for reference. No further experiments are scheduled.
+for reference. The separate Parquet work above retains hourly chronology.
 
 ## Reproducible climate database builds
 

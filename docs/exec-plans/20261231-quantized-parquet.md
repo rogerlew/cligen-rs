@@ -1,0 +1,148 @@
+# Portable hourly climate in Parquet
+
+## Purpose / Big Picture
+
+Give researchers, GIS tools and simulation engines the same historical
+weather. A daily query reads numeric columns with any Parquet reader.
+A Rust application can request, for example, only UTC rain and air
+temperature over two winters. Keep clocks, nulls and source flags
+explicit so two applications recover the same weather.
+
+## Progress
+
+- [x] 2026-12-31 14:56 UTC — Pinned B5 counts, calendars, input digests and [comparison protocol](../work-packages/20261231-quantized-parquet/protocol.md).
+- [x] 2026-12-31 15:04 UTC — [QP0](../work-packages/20261231-quantized-parquet/package.md) completed full-record packing, independent reader checks, error audit and repeat measurements.
+- [ ] QP1 — Resolve precision policy and publish golden test vectors.
+- [ ] QP2 — Implement standalone Rust decoder and independent consumers.
+- [ ] QP3 — Build the versioned distribution from both station archives.
+- [ ] QP4 — Verify downstream use, interoperability and reproducible delivery.
+
+## Surprises & Discoveries
+
+A full array of 24 bytes compresses well even where most hours are dry.
+It won on every station with the tested writer settings. The minimum
+positive rain weight can redistribute enough depth to reduce a large
+peak. Nearly every wet-hour change across freezing started at exactly
+zero. Independent temperature and dew-point rounding creates small
+physical inconsistencies. See the [effects audit](../work-packages/20261231-quantized-parquet/artifacts/effects.csv).
+
+## Decision Log
+
+Retain Parquet. Choose fixed-width hourly arrays for the first profile.
+Keep direct daily projections, independent quality flags and the
+authoritative full-precision archives. Separate the packing decision
+from precision acceptance. The earlier [storm shape study](20261231-daily-codec.md)
+remains deferred. No stochastic timing, generator or Forest changes.
+
+## Outcomes & Retrospective
+
+QP0 reduced the matched full-precision distribution from 7.727 to 2.507 GB.
+The 3.08× result includes controls and provenance. The earlier synthetic
+20× comparison used a different denominator and weather subset. Actual
+application sensitivity and final release size are still open.
+
+## Context and Orientation
+
+Work on `feat/ghcn` from the cligen-rs root. Read
+[the contract](../specifications/SPEC-QUANTIZED-PARQUET.md), the
+[B5 sources](../work-packages/20261230-cligen-build-b5/package.md) and
+[E2 input partitions](../work-packages/20261231-station-explorer-e2/package.md).
+QP0 uses all 1996–2025 station spans, never extends a record, and preserves
+original-report availability. Use E2 to retrieve actual source reports.
+The 1980–2025 acquisition window is a separate population.
+
+## Plan of Work
+
+**QP1 · Precision and fixtures.** Before fitting any changes, freeze
+a dated work package with numerical tolerances, corner cases and a
+development split for any tuned choices. Require unchanged valid slots,
+exact positive-hour support and flags, daily depth and energy closure
+within 1e-9 mm and MJ/m², and no new wet-hour freeze-side changes or
+dew-above-air violations. Test a signed temperature scale anchored at
+zero, a joint dew-point depression representation and an explicit
+exception path. Compare linear weights with a nonlinear weight scale
+and sparse exact precipitation-day overrides. Preserve existing source
+discrepancies explicitly. Count exception bytes, tail errors, peak ties,
+near-zero hours, angular error and full file cost. Select the simplest
+passing approach, preserving exact values where precision is unresolved.
+Publish the chosen schema, literal footer keys, reference equations,
+independently generated golden rows and negative fixtures. A scientific
+acceptance decision needs independent review.
+
+**QP2 · Decoder.** Create `crates/cligen-hourly-parquet` with a checked
+day decoder, projected daily reads and bounded UTC hour cursors.
+Exercise default and core-only builds from a separate consumer crate.
+Check malformed pages, unsupported profiles, time boundaries, concurrent
+cursors, random seeks, and projected versus full scans. Require byte-for-byte
+agreement of decoded outputs between retrieval paths. Read all golden
+rows with DuckDB or another independent implementation. Include a
+portable example for users working without Rust.
+
+**QP3 · Producer.** Add a restartable Rust export stage keyed by source
+digests, encoder revision, profile and station. Verify the catalog
+against B5, then materialize each station to a temporary file. Validate
+every date, scalar, mask, range and decoded field before promotion.
+Run twice and require identical checksums with pinned toolchains.
+Change one fixture station and prove only affected artifacts rebuild.
+Measure elapsed time, peak memory, disk use and actual distribution
+bytes against the matched control again.
+
+**QP4 · Consumers.** Demonstrate a SQL daily extraction, a multi-site UTC
+join across offsets and an external Rust simulation input adapter.
+Document conversions, remaining error and provenance. Test fresh-checkout
+reproduction without downloading new weather. Keep claims about hydrologic
+response separate until a consumer-specific paired study is authorized.
+Approval of public distribution is separate from a local build.
+
+## Concrete Steps
+
+From the repository root with B5 and E2 available, use the pinned
+DuckDB CLI, jq, shasum and Rust toolchain.
+
+```sh
+w=docs/work-packages/20261231-quantized-parquet
+m=research/quantized-parquet/Cargo.toml
+cargo fmt --manifest-path "$m" --check
+cargo clippy --locked --release --manifest-path "$m" --all-targets -- -D warnings
+cargo test --locked --release --manifest-path "$m"
+bash "$w/replay.sh"
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+Expect all deterministic receipts to match. The printed workspace contains
+the four experimental layouts and fresh timing tables. For each successor
+add exact commands and thresholds to a new package before execution.
+
+## Validation and Acceptance
+
+Follow [repository gates](../../AGENTS.md) including independent review,
+calendar preflight and production coverage gates for future crate code.
+Require a real measurement of file size, decoding, flags and physical
+errors before approving a precision profile. A packed archive can
+preserve weather timing and still change a simulated outcome.
+
+## Idempotence and Recovery
+
+Inputs are read-only. Each replay creates a new workspace below the
+package's ignored `raw/` directory. Allow 18 GiB free per replay plus
+the existing archives. Retain logs on failure. Correct the mismatch,
+rerun in a fresh workspace and reclaim only the verified scratch output.
+Never replace the source databases or E2 files with QP0 files.
+
+## Artifacts and Notes
+
+Commit the protocol, code and small [audit tables](../work-packages/20261231-quantized-parquet/artifacts/).
+Keep station histories and large benchmark outputs local. Timing results
+are machine-dependent.
+
+## Interfaces and Dependencies
+
+QP0 uses Rust Arrow/Parquet, Rayon, SHA-256 and DuckDB CLI. The proposed
+decoder depends on the published [schema](../specifications/SPEC-QUANTIZED-PARQUET.md)
+and standard Parquet metadata. Application adapters own downstream
+conventions such as snow phase, units and storm segmentation.
+
+Revision 2026-12-31 — Established the QP0–QP4 sequence and recorded the
+full-population packing decision and open precision issues.
