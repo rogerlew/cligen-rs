@@ -1,6 +1,6 @@
 # CLIGEN daily codec for historical replay
 
-**Proposed research interface.** [Study plan](../exec-plans/20261231-daily-codec.md) · [Input inventory](../work-packages/20261231-daily-codec-design/artifacts/inventory.json)
+**Deferred research proposal.** [Study plan](../exec-plans/20261231-daily-codec.md) · [Input inventory](../work-packages/20261231-daily-codec-design/artifacts/inventory.json)
 
 ## Purpose and authority
 

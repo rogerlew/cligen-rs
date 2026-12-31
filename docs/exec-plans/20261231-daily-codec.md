@@ -1,5 +1,9 @@
 # How much storm timing does WEPP-Forest need?
 
+**Deferred by request on 2026-12-31 after DC0-S.** The unchecked
+packages below are retained for reference. No further study or
+decoder implementation is scheduled.
+
 ## Purpose / Big Picture
 
 Find the smallest daily record that lets a user replay historical
@@ -39,11 +43,10 @@ depth. Require a forcing equivalence test before interpreting runoff.
 
 ## Decision Log
 
-- Start with lossy compression at the original hourly clock. Use
-  one newly initiated storm per date with unrestricted carry-in
-  and additive overlap as the primary compact hypothesis. Keep the
-  unrestricted comparator. Let the frequency and consequences of
-  exceptions determine whether the fixed slot survives.
+- Prefer quantizing hourly values while retaining the observed clock.
+  The pilot's eight-bit rain weights are a starting point if work resumes.
+  Defer the storm-shape comparisons and the rest of DC0–DC8. No bit
+  depth or production format has been selected.
 - Prioritize synchronization of large liquid events, then mixed phase
   and rain on snow. Score persistent cold snowfall separately. Cold
   geography alone does not identify snowfall. Keep unweighted errors
@@ -408,3 +411,6 @@ reference experiments and independent confirmation boundary.
 Revision 2026-12-31 DC0-S. Prioritized lossy hourly encoding, measured
 the distributed Forest sensitivity to rain resolution and defined the
 whole-file 20× comparison.
+
+Revision 2026-12-31. Deferred further work after the synthetic pilot
+and recorded hourly quantization as the preferred direction.
