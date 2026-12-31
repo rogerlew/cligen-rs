@@ -14,6 +14,30 @@ The station-file schema version, station-model identifier, generation
 profile, and typed-output schema version are independent compatibility
 axes. A revision of one does not imply a revision of another.
 
+## Daily climate codec for historical replay
+
+How much timing detail does WEPP-Forest need to reproduce peak flow,
+runoff and erosion? Start with the gap-filled GHCN and SNOTEL histories.
+Test one storm start per local day with carryover and additive overlap
+against unrestricted starts and exact compressed hourly data. Deliver
+a standalone Rust decoder that Forest can use directly.
+
+[Study design](work-packages/20261231-daily-codec-design/package.md) ·
+[Research plan and decision criteria](exec-plans/20261231-daily-codec.md) ·
+[Proposed decoder contract](specifications/SPEC-DAILY-CODEC.md)
+
+| Package | Question | Evidence needed |
+|---|---|---|
+| DC0 | Which records can answer each question? | Preregistered protocol, clock and mask fixtures, disjoint evaluation panels |
+| DC1 | How often does one start lose important information? | Storm census, midnight and multiple-start examples, regional arrival lags |
+| DC2 | Can we reproduce the reference forcing? | Rust decoder prototype, exact hourly controls, Forest equivalence fixtures |
+| DC3 | Which timing and shape fields earn their bytes? | Measured storage and error curves for D0–D6 and sparse exceptions |
+| DC4 | What other hourly weather matters? | Temperature, humidity, solar and wind comparisons with identical rain |
+| DC5 | What was lost before compression? | Native gauges, hourly aggregation and separate subhourly estimation tests |
+| DC6 | Do errors matter for hydrology? | Paired hillslope, snow, erosion and routed watershed simulations |
+| DC7 | Can the decoder serve real runs efficiently? | Frozen candidate, external crate build, throughput and random-access benchmarks |
+| DC8 | Does it transfer? | Locked independent confirmation, all-station accounting and HTML decision report |
+
 ## Reproducible climate database builds
 
 Make the GHCN v4 and SNOTEL v3 databases reproducible offline from

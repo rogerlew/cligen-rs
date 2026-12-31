@@ -1,0 +1,30 @@
+[
+  {
+    "network": "ghcn",
+    "release_id": "641550c2b4c175ee7bfff7e82ee5100c76e31749659b5a8f1fc37187021c8d68",
+    "schema_id": "station-climate-v4",
+    "stations": 1077,
+    "station_hours": 213529709,
+    "first_date": "1996-01-01",
+    "last_date": "2025-12-31",
+    "days": 8898006,
+    "full_spans": 8895961,
+    "partial_spans": 2045,
+    "daily_hours": 213529709,
+    "hourly_rows": 213529709
+  },
+  {
+    "network": "snotel",
+    "release_id": "89e91c7371b1449fcd727666e946912bbd8de2fe3dcb146abcca06bb6cfb16b9",
+    "schema_id": "snotel-climate-v3",
+    "stations": 652,
+    "station_hours": 111898266,
+    "first_date": "1996-01-01",
+    "last_date": "2025-12-31",
+    "days": 4662470,
+    "full_spans": 4662393,
+    "partial_spans": 77,
+    "daily_hours": 111898266,
+    "hourly_rows": 111898266
+  }
+]
