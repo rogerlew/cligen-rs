@@ -1,6 +1,13 @@
 # SPEC-CLI-PARQUET — Parametric Typed Climate Output
 
-Status: active (revision 2, preserving A1 revision 1)
+Status: active (revision 3, preserving revision 2 and A1 revision 1)
+
+## Hourly air for [observed_hourly_parquet_v1](SPEC-OBSERVED-HOURLY-PARQUET.md)
+
+Use [v3 fields](cli-parquet-v3.fields.json), header v2 and provenance 6.
+`PreparedRun::generate_climate_v3` and `parquet_output::read_cli_parquet_v3`
+return a daily structure and aligned `hourly_air_c` arrays. Never route
+v3 to either v2 reader.
 
 ## [Continuous climate v2](SPEC-STOCHASTIC-PARQUET.md)
 

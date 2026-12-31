@@ -543,10 +543,10 @@ pub fn run_to_cli(inp: &RunInputs<'_>) -> Result<RunOutput, RunError> {
             message: "wepppy_k10_v1 requires continuous or observed PRN input",
         });
     }
-    if inp.generation_profile.requires_v2() {
+    if inp.generation_profile.requires_climate_parquet() {
         return Err(RunError::InvalidInput {
             field: "generation_profile",
-            message: "climate v2 requires a resolved runspec",
+            message: "typed climate Parquet requires a resolved runspec",
         });
     }
     if inp.generation_profile == GenerationProfile::FastBatchV0 && inp.qc_filter == QcFilter::Off {
@@ -767,7 +767,8 @@ pub(crate) fn run_to_cli_resolved(inp: &ResolvedRunInputs<'_>) -> Result<Generat
 
 fn process_qc_filter(profile: GenerationProfile, qc: QcFilter) -> Option<String> {
     match profile {
-        GenerationProfile::ObservedParquetV1
+        GenerationProfile::ObservedHourlyParquetV1
+        | GenerationProfile::ObservedParquetV1
         | GenerationProfile::StochasticParquetV1
         | GenerationProfile::StochasticParquetWepppyK10V1
         | GenerationProfile::Faithful5323
@@ -809,7 +810,11 @@ pub(crate) struct GeneratedRun {
 impl GeneratedRun {
     /// Render the frozen WEPP-compatible `.cli` text from typed projections.
     pub(crate) fn render_cli(&self) -> String {
-        use crate::output::{write_daily_row, write_legacy_cli_header, write_run_end};
+        self.render_with(crate::output::write_daily_row)
+    }
+
+    pub(crate) fn render_with(&self, write_row: impl Fn(&mut String, &DailyRow)) -> String {
+        use crate::output::{write_legacy_cli_header, write_run_end};
 
         // Format 2000 emits 70 ASCII columns plus a newline per day.
         let mut cli = String::with_capacity(1024 + self.rows.len() * 71);
@@ -817,7 +822,7 @@ impl GeneratedRun {
             write_legacy_cli_header(&mut cli, header);
         }
         for row in &self.rows {
-            write_daily_row(&mut cli, row);
+            write_row(&mut cli, row);
         }
         // The run-end blank line is written only on normal termination
         // (main:941-973: the moveto = 225 stop path closes unit 7 without

@@ -1,5 +1,12 @@
 # Executable metadata
 
+## Hourly air for [observed_hourly_parquet_v1](SPEC-OBSERVED-HOURLY-PARQUET.md)
+
+[Development probe 4](capabilities-v4.schema.json) adds the hourly profile,
+method, separate two-file count, climate 3, provenance 6 and quality 7.
+The original observed_parquet_files_per_series remains one for A3.
+Released metadata stays unchanged.
+
 ## Development probe v3
 
 The [v3 fixture](../../crates/cligen/schemas/capabilities-v3.json) and

@@ -1,8 +1,14 @@
 # SPEC-PROVENANCE — Generated Climate Artifact Provenance
 
-Status: active (continuous v2 revision 5, K10 revisions 3 and 4, preserving A1 revision 1 and A3 revision 2)
+Status: active (hourly revision 6, continuous v2 revision 5, K10 revisions 3 and 4, preserving A1 revision 1 and A3 revision 2)
 Surface: deterministic provenance shared by text companions, Parquet metadata,
 and run-emitted quality reports.
+
+## Hourly air for [observed_hourly_parquet_v1](SPEC-OBSERVED-HOURLY-PARQUET.md)
+
+[Envelope 6](provenance-v6.schema.json) appends the resolved hourly binding
+to the effective runspec and the reconstructed air digest to diagnostics.
+The daily observed input remains separately identifiable.
 
 ## [Continuous climate v2](SPEC-STOCHASTIC-PARQUET.md)
 

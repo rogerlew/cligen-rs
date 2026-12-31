@@ -1,6 +1,6 @@
 # SPEC-RUNSPEC — The `inp.yaml` Run Specification and `cligen` CLI Surface
 
-Status: active (rev 10 adds continuous v2, rev 9 adds K10, rev 8 adds opt-in mapped weather, rev 7 — A1 adds optional `output.parquet`, mandatory text
+Status: active (rev 11 adds paired hourly input, rev 10 adds continuous v2, rev 9 adds K10, rev 8 adds opt-in mapped weather, rev 7 — A1 adds optional `output.parquet`, mandatory text
 provenance, and the portable canonical-effective-runspec contract; rev 6 — A4a adds exactly-one `station.par` or
 `station.document`, with the station-document version independent of this
 runspec revision; rev 5 — `qc_filter: faithful | off` accepted
@@ -172,6 +172,13 @@ continuous profiles keep their optional revision-1 output.
 
 ## Mapped observed selection
 
+For [observed_hourly_parquet_v1](SPEC-OBSERVED-HOURLY-PARQUET.md) require the daily observed Parquet mapping and exactly one
+additional `observed.hourly` object. Use the same explicit years or derive
+from the daily file. Both inputs must match before generation. Only this
+profile permits the additional block. Require climate v3 and use the same
+publication transaction as v2.
+
+
 For `observed_parquet_v1` and `observed_parquet_wepppy_k10_v1` apply [SPEC-OBSERVED-PARQUET](SPEC-OBSERVED-PARQUET.md)
 to the entire observed block, year resolution, echo, quality and publication.
 The input must be exactly one prepared daily file. Both climate destinations
@@ -185,12 +192,12 @@ The PRN year defaults and stop conditions below apply only to `observed.prn`.
 | `cligen_runspec` | integer, exactly 1 in this revision |
 | `station.par`, `station.document` | exactly one non-empty string path; syntax selected explicitly, never by extension |
 | `observed.prn`, `output.cli` | non-empty string paths |
-| `output.parquet` | required for climate v2, otherwise optional non-empty string path ending in `.cli.parquet`; distinct/non-aliasing from text, companions, and reserved staging paths (semantic filesystem check); rejected in storm modes |
+| `output.parquet` | required for climate v2 or v3, otherwise optional non-empty string path ending in `.cli.parquet`; distinct/non-aliasing from text, companions, and reserved staging paths (semantic filesystem check); rejected in storm modes |
 | `mode`, `simulation.interpolation` | closed enums as listed |
 | `simulation.begin_year` | integer 1–99,999 where accepted |
 | `simulation.years` | integer ≥ 1 whose final year is ≤ 99,999 |
-| `rng.burn` | integer 0–99,999 for climate v2, otherwise 0–2,147,483,647 |
-| `generation_profile` | closed enum: `faithful_5_32_3` (default), `fast_batch_v0`, `observed_parquet_v1`, `wepppy_k10_v1`, `observed_parquet_wepppy_k10_v1`, [`stochastic_parquet_v1` or `stochastic_parquet_wepppy_k10_v1`](SPEC-STOCHASTIC-PARQUET.md) per the [profile matrix](SPEC-GENERATION-PROFILES.md#runspec-field) |
+| `rng.burn` | integer 0–99,999 for climate v2 or v3, otherwise 0–2,147,483,647 |
+| `generation_profile` | closed enum: [observed_hourly_parquet_v1](SPEC-OBSERVED-HOURLY-PARQUET.md), `faithful_5_32_3` (default), `fast_batch_v0`, `observed_parquet_v1`, `wepppy_k10_v1`, `observed_parquet_wepppy_k10_v1`, [`stochastic_parquet_v1` or `stochastic_parquet_wepppy_k10_v1`](SPEC-STOCHASTIC-PARQUET.md) per the [profile matrix](SPEC-GENERATION-PROFILES.md#runspec-field) |
 | `qc_filter` | closed enum: `faithful` (default) or `off` (rev 5); rejected under `generation_profile: fast_batch_v0` |
 | `*.date` | month 1..12, day valid for the month under the **source's** calendar rules for the mode; storm year −9,999..99,999 (legacy `i5`) |
 | `amount_in`, `duration_h`, `max_intensity_in_per_h` | finite f32-convertible input, > 0 |
@@ -317,7 +324,7 @@ Every run writes `<output.cli>.provenance.json`, including when
 run identity with its independent output-schema descriptor. `output.overwrite`
 governs both declared climate destinations; derived provenance/quality
 companions are rewritten to match the newly produced text.
-Climate v2 uses [staging and rollback](SPEC-OBSERVED-PARQUET.md#publication-and-recovery)
+Climate v2 and v3 use [staging and rollback](SPEC-OBSERVED-PARQUET.md#publication-and-recovery)
 for the complete product set. The remaining publication rules apply to v1.
 
 One canonical-destination lock serializes cooperating writers. On success the

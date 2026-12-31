@@ -1,8 +1,15 @@
 # Observed weather from wepppy to WEPP Forest
 
+
+**Opt-in hourly air** · [Two prepared files](specifications/SPEC-OBSERVED-HOURLY-PARQUET.md)
+produce standalone climate v3. Keep the daily bindings below and supply
+one hourly donor on UTC interval starts. Set an explicit fixed offset and
+air unit. Run the [offline example](work-packages/20261225-observed-hourly-delivery/package.md)
+to verify a project. Retain both source files for regeneration. Forest
+needs its own v3 integration before using this air.
 **Implemented cligen-rs handoff, downstream work deferred · 23 December 2026** · [A3 implementation package](work-packages/20261223-a3-observed-parquet/package.md) · [Normative specification](specifications/SPEC-OBSERVED-PARQUET.md)
 
-**One daily Parquet file per observed series.** Any producer can use
+**Daily-only A3 profile.** Any producer can use
 this interface. The runspec names the file and maps its columns to
 weather variables. The `source` label records provenance only.
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/rogerlew/cligen-rs/main/docs/specifications/runspec.schema.json",
   "title": "CLIGEN runspec",
-  "description": "SPEC-RUNSPEC revision 9. A3 requires observed mode and both output paths. Rust resolves file identities, dates and unique physical column names.",
+  "description": "SPEC-RUNSPEC revision 11. Mapped profiles require observed mode and both output paths. Rust resolves file identities, dates and unique physical column names.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -335,7 +335,8 @@
           "generation_profile": {
             "enum": [
               "observed_parquet_v1",
-              "observed_parquet_wepppy_k10_v1"
+              "observed_parquet_wepppy_k10_v1",
+              "observed_hourly_parquet_v1"
             ]
           }
         },
@@ -440,6 +441,38 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "required": [
+          "generation_profile"
+        ],
+        "properties": {
+          "generation_profile": {
+            "const": "observed_hourly_parquet_v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observed": {
+            "required": [
+              "hourly"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "observed": {
+            "not": {
+              "required": [
+                "hourly"
+              ]
+            }
+          }
+        }
+      }
     }
   ],
   "$defs": {
@@ -497,7 +530,8 @@
         "wepppy_k10_v1",
         "observed_parquet_wepppy_k10_v1",
         "stochastic_parquet_v1",
-        "stochastic_parquet_wepppy_k10_v1"
+        "stochastic_parquet_wepppy_k10_v1",
+        "observed_hourly_parquet_v1"
       ],
       "default": "faithful_5_32_3"
     },
@@ -1071,6 +1105,65 @@
             "wind_direction_deg": [
               "wind_velocity_m_s"
             ]
+          }
+        },
+        "hourly": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "parquet",
+            "source",
+            "timestamp_utc",
+            "utc_offset_minutes",
+            "air_temperature",
+            "method"
+          ],
+          "properties": {
+            "parquet": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\.parquet$",
+              "not": {
+                "pattern": "[\\u0000\\r\\n*?\\[\\]{}]"
+              }
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timestamp_utc": {
+              "type": "string",
+              "minLength": 1
+            },
+            "utc_offset_minutes": {
+              "type": "integer",
+              "minimum": -840,
+              "maximum": 840
+            },
+            "air_temperature": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "column",
+                "unit"
+              ],
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "enum": [
+                    "K",
+                    "degC",
+                    "degF"
+                  ]
+                }
+              }
+            },
+            "method": {
+              "const": "bounded_smooth_v1"
+            }
           }
         }
       },

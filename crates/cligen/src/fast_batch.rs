@@ -34,7 +34,8 @@ impl MonthlyBatchBackend {
     /// Construct the selected backend after the faithful burn and warm draws.
     pub fn from_profile(profile: GenerationProfile, qc: QcFilter, seeds: &Cbk7State) -> Self {
         match profile {
-            GenerationProfile::ObservedParquetV1
+            GenerationProfile::ObservedHourlyParquetV1
+            | GenerationProfile::ObservedParquetV1
             | GenerationProfile::StochasticParquetV1
             | GenerationProfile::StochasticParquetWepppyK10V1
             | GenerationProfile::Faithful5323
