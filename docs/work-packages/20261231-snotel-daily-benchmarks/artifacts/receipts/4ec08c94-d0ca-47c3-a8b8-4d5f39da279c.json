@@ -1,0 +1,1 @@
+{"version":1,"request_sha256":"c436fd4aa640c038d78e88226158340cb7e03bda9876d1032aa1c5d439b840ea","method":"MICE","status":"ok","elapsed_ms":57864,"metrics":[{"panel":"solar","field":"solar_mj","sites":24,"days":3232,"bias":-7.514436530940624,"mae":7.514436530940624,"rmse":10.958725779935662}]}

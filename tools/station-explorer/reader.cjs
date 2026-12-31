@@ -14,6 +14,7 @@ module.exports = function reader(reference, stage, relief) {
     ["index.html", "Stations"],
     ["guide.htm", "Guide"],
     ["methods.html", "Methods"],
+    ["benchmarks.html", "Benchmarks"],
     ["about.html", "About"],
   ];
   function header(active) {
@@ -50,6 +51,18 @@ module.exports = function reader(reference, stage, relief) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${title} · US climate stations · CLIGEN</title>
 <link rel="stylesheet" href="atlas.css" />
+${
+  file === "benchmarks.html"
+    ? `<style>
+@media (max-width: 680px) {
+  .benchmarks :is(th, td) { white-space: normal; padding: 8px 3px }
+  .benchmarks thead th:not(:first-child), #native td:last-child { white-space: nowrap }
+  #sensors thead th { white-space: normal }
+  .benchmarks .study-links a { margin: 0; padding: 6px }
+}
+</style>`
+    : ""
+}
 <link rel="icon" href="data:," />
 </head><body>
 <a class="skip" href="#main">Skip to content</a>

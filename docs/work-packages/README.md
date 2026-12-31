@@ -28,6 +28,9 @@ Start from [templates/package.md](templates/package.md).
 | [20261231-quantized-parquet-qp2](20261231-quantized-parquet-qp2/package.md) | EXECUTED-COMPLETE — Standalone Rust decoder, checked projections and UTC ranges. Verified all 1,729 QP1 stations and five synthetic v1 files. |
 | [20261231-quantized-parquet-qp1](20261231-quantized-parquet-qp1/package.md) | EXECUTED-COMPLETE — QP1 froze hourly precision and exact overrides across 325,427,975 hours. Includes positive and negative decoder fixtures. |
 | [20261231-quantized-parquet](20261231-quantized-parquet/package.md) | EXECUTED-COMPLETE — QP0 compared three hourly encodings plus an exact control on all 1,729 stations. Fixed 24-byte arrays were smallest on every station. |
+| [20261231-matched-native-timings](20261231-matched-native-timings/package.md) | EXECUTED-COMPLETE — Seven matched cligen-rs batches on 38,851 GHCN and SNOTEL station-days. Verified all daily outputs and added the medians to the local explorer. |
+| [20261231-snotel-daily-benchmarks](20261231-snotel-daily-benchmarks/package.md) | EXECUTED-COMPLETE — Matched MICE and PHIGI on 21,324 SNOTEL temperature days and 11,410 wind days. MICE solar matched a zero reference. PHIGI solar failed visible agreement. |
+| [20261231-station-explorer-benchmarks](20261231-station-explorer-benchmarks/package.md) | EXECUTED-COMPLETE — Matched GHCN comparisons, SNOTEL holdouts and batch times in the explorer. |
 | [20261231-station-explorer-e2](20261231-station-explorer-e2/package.md) | EXECUTED-COMPLETE — Calendar, hourly traces, provenance and downloads across 37,837 station-years. |
 | [20261231-station-explorer-q3](20261231-station-explorer-q3/package.md) | EXECUTED-COMPLETE — Independent review supports descriptive evidence for all 21 parameters. |
 | [20261231-station-explorer-refresh](20261231-station-explorer-refresh/package.md) | EXECUTED-COMPLETE — Rebuilt the combined explorer for 1,077 GHCN and 652 SNOTEL stations. |

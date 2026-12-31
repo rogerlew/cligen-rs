@@ -1,0 +1,47 @@
+{
+  "machine": "Apple M4",
+  "rayon": 4,
+  "polars": 1,
+  "warmups": 1,
+  "batches": [
+    {
+      "panel": "temperature",
+      "stations": 534,
+      "prediction_sha256": "592b5a94f7bf80769cda23a3b88a2081f23c42f2f7f64b7ce2bdaa344bbfa6c9",
+      "trials_ms": [
+        3031,
+        3265,
+        3605,
+        3852,
+        3346
+      ],
+      "median_ms": 3346
+    },
+    {
+      "panel": "wind",
+      "stations": 83,
+      "prediction_sha256": "7d9de8f3897af5ac2511294fe90b4807bb0af2f68d92e47a37558207a42d49ac",
+      "trials_ms": [
+        386,
+        389,
+        424,
+        380,
+        387
+      ],
+      "median_ms": 387
+    },
+    {
+      "panel": "solar",
+      "stations": 36,
+      "prediction_sha256": "08c8eb7ad319baac3a496b802bfbca76292fb815e2762b36e8f137b38032bb05",
+      "trials_ms": [
+        231,
+        238,
+        234,
+        245,
+        239
+      ],
+      "median_ms": 238
+    }
+  ]
+}

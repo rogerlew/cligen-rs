@@ -1,0 +1,7 @@
+8658ef359033398b5317dd6af2d69a3aff81a28709866235cfb994f14239e102  docs/work-packages/20261231-matched-native-timings/protocol.md
+678a13eac51ae5e85958e9ac59db63e9f312cb71249154c15c3fdf4564c7f01a  research/ghcn-rs/matched-timings/build.py
+4ad9cd0ff3e5217ad25ba138a9947a2bc46c87e16aaa1577d28885a41056a3de  research/ghcn-rs/matched-timings/daily.sql
+209862fff03b351779744543d033ee28f7becdd42200e12c83fc40d8587ce10e  research/ghcn-rs/matched-timings/prepare.sh
+77df1749295b739681657b5ce2344c93d74b1f84333723e5042eec35b8192cda  research/ghcn-rs/matched-timings/time.mjs
+4115c9bbd73fc233bad43fb29d29b0fd83aa38aa6756e925adae80ddd196e0ac  research/ghcn-rs/predict-macos.sh
+bed71d219e70a01819677a1ca3a010d2d89f547e58b34df1069de776d2eda339  research/ghcn-rs/h13/policy.rs

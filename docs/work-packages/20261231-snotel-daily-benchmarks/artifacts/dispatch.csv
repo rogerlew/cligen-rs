@@ -1,0 +1,7 @@
+panel,method,eligible_sites,eligible_days,disposition,invocations,matched_days
+temperature,MICE,156,21324,isolation_unavailable,0,0
+temperature,PHIGI,156,21324,isolation_unavailable,0,0
+wind,MICE,77,11410,isolation_unavailable,0,0
+wind,PHIGI,77,11410,isolation_unavailable,0,0
+solar,MICE,24,3232,isolation_unavailable,0,0
+solar,PHIGI,24,3232,isolation_unavailable,0,0

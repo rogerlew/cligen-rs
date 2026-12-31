@@ -1,0 +1,681 @@
+<main class="wrap notebook benchmarks" id="main" tabindex="-1">
+  <div class="eyebrow">US climate &nbsp; / &nbsp; Benchmarks</div>
+  <h1>How close were the estimates?</h1>
+  <p class="lead">
+    We hid known station readings, filled the gaps and compared the estimates
+    with the original reports. For each measure, the methods in a row faced the
+    same missing observations.
+  </p>
+  <div class="study-links" id="contents" aria-label="Benchmark sections">
+    <a href="#methods">Methods</a>
+    <a href="#ghcn">GHCN</a>
+    <a href="#snotel">SNOTEL</a>
+    <a href="#snotel-validation">SNOTEL holdouts</a>
+    <a href="#performance">Performance</a>
+    <a href="#references">References</a>
+  </div>
+
+  <article id="methods">
+    <h2>Methods</h2>
+    <p>
+      The <strong>cligen-rs</strong> column shows our Rust reconstruction. We
+      used <a href="#references">WEPPCLIFF-Python 2.1.1</a> as the external
+      benchmark and tested two ways to fill gaps.
+    </p>
+    <ul>
+      <li>
+        <strong>MICE</strong> (multiple imputation by chained equations)
+        estimates one weather variable at a time from the others, refining the
+        estimates over repeated passes.
+      </li>
+      <li>
+        <strong>PHIGI</strong> uses physical relationships and local weather
+        patterns to guide estimates. For example, the sunlight available at a
+        station depends on its latitude and the time of year.
+      </li>
+    </ul>
+    <p>
+      For both networks, we hid 24 verified hourly readings at a time, from
+      midnight through 11 p.m. local standard time. Each station-day counted
+      equally. We used these cases to develop cligen-rs. Only the external runs
+      were blind. The
+      <a href="#snotel-validation">independent SNOTEL holdouts</a> cover later
+      years.
+    </p>
+    <p>
+      <strong>Lower error is better.</strong> Mean absolute error (MAE) is the
+      average size of the errors, regardless of direction. Compare values within
+      a row because the stations and weather differ across tests.
+    </p>
+    <aside class="notice">
+      <strong>What the comparison measures</strong>
+      <p>
+        MICE and PHIGI received daily station data and ERA5 estimates for other
+        weather variables. cligen-rs could also use hourly observations, nearby
+        stations and gridded estimates of the missing variable. PRISM and ERA5
+        may include reports from the station being tested. Differences in error
+        reflect both the methods and the data available to each.
+      </p>
+    </aside>
+  </article>
+
+  <article id="ghcn">
+    <a href="#contents">Back to benchmarks</a>
+    <h2>GHCN · comparison with WEPPCLIFF-Python</h2>
+    <p>The GHCN comparisons cover 2019–2021.</p>
+    <h3>Temperature and dew point</h3>
+    <p>
+      All three methods covered <strong>615 days at 18 stations</strong>. The
+      humidity comparison uses daily mean dew point from direct reports. The
+      external runs supplied no relative humidity scores.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Daily temperature errors"
+      tabindex="0"
+    >
+      <table id="temperature">
+        <thead>
+          <tr>
+            <th scope="col">Daily MAE (°C)</th>
+            <th scope="col">cligen-rs</th>
+            <th scope="col">MICE</th>
+            <th scope="col">PHIGI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="methods.html#ghcn-air">Minimum</a></th>
+            <td>0.952</td>
+            <td>3.961</td>
+            <td>5.041</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="methods.html#ghcn-air">Maximum</a></th>
+            <td>0.581</td>
+            <td>4.195</td>
+            <td>4.952</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="methods.html#ghcn-moisture">Mean dew point</a>
+            </th>
+            <td>0.599</td>
+            <td>3.994</td>
+            <td>5.017</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      We used T14 where PRISM was available, T13 elsewhere and H13 for dew
+      point.
+    </p>
+    <h3>Solar energy and wind speed · partial coverage</h3>
+    <p>
+      Solar covers
+      <strong>7 of 27 stations</strong>, including five in Alaska. Wind covers
+      <strong>51 of 169 stations</strong>. We grouped wind stations by the
+      number of complete days with wind observations available to MICE. No other
+      group passed the checks for a matched comparison.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Matched daily solar and wind errors"
+      tabindex="0"
+    >
+      <table id="subsets" aria-describedby="subsets-failure">
+        <thead>
+          <tr>
+            <th scope="col">Daily MAE</th>
+            <th scope="col">Sites</th>
+            <th scope="col">Days</th>
+            <th scope="col">cligen-rs</th>
+            <th scope="col">MICE</th>
+            <th scope="col">PHIGI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <a href="methods.html#ghcn-solar">Solar energy</a> (MJ/m²)
+            </th>
+            <td>7</td>
+            <td>239</td>
+            <td>2.323</td>
+            <td>6.266</td>
+            <td><strong>F</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="methods.html#ghcn-wind">Wind speed</a> (m/s) · ≥280 days
+            </th>
+            <td>11</td>
+            <td>546</td>
+            <td>0.592</td>
+            <td>2.010</td>
+            <td><strong>F</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="methods.html#ghcn-wind">Wind speed</a> (m/s) · &lt;200
+              days
+            </th>
+            <td>40</td>
+            <td>1,485</td>
+            <td>0.514</td>
+            <td>1.600</td>
+            <td><strong>F</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="subsets-failure">
+      <strong>F - PHIGI failed the synthetic checks</strong> for solar energy
+      (four attempts) and wind speed (three attempts). PHIGI never ran on these
+      GHCN station records.
+    </p>
+    <p>
+      These development tests used S2 for solar energy and W5G for mean wind
+      speed. Results apply only to the listed groups.
+    </p>
+  </article>
+
+  <article id="snotel">
+    <a href="#contents">Back to benchmarks</a>
+    <h2 id="development">SNOTEL · comparison with WEPPCLIFF-Python</h2>
+    <h3>Temperature</h3>
+    <p>
+      All three methods covered <strong>21,324 days at 156 stations</strong>
+      from 1996-05-09 to 2021-12-28.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Matched SNOTEL daily temperature errors"
+      tabindex="0"
+    >
+      <table id="snotel-temperature">
+        <thead>
+          <tr>
+            <th scope="col">Daily MAE (°C)</th>
+            <th scope="col">cligen-rs</th>
+            <th scope="col">MICE</th>
+            <th scope="col">PHIGI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="methods.html#snotel-air">Minimum</a></th>
+            <td>0.980</td>
+            <td>3.536</td>
+            <td>3.367</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="methods.html#snotel-air">Maximum</a></th>
+            <td>0.830</td>
+            <td>4.071</td>
+            <td>4.442</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      We used S8 and withheld both station temperature extrema on days with any
+      missing or hidden hour. Only Porter Canyon reported dew point directly, so
+      there is no network comparison for humidity.
+    </p>
+    <h3>Solar energy and wind speed</h3>
+    <p>
+      Solar energy covers 2002-11-27 to 2021-12-12. Wind speed covers 2000-08-10
+      to 2021-12-30. All three methods passed the wind checks. Only MICE passed
+      the external solar checks.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Matched SNOTEL daily solar and wind errors"
+      tabindex="0"
+    >
+      <table id="daily-errors" aria-describedby="daily-errors-failure">
+        <thead>
+          <tr>
+            <th scope="col">Daily MAE</th>
+            <th scope="col">Sites</th>
+            <th scope="col">Days</th>
+            <th scope="col">cligen-rs</th>
+            <th scope="col">MICE</th>
+            <th scope="col">PHIGI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <a href="methods.html#snotel-solar">Solar energy</a> (MJ/m²) ·
+              diagnostic
+            </th>
+            <td>24</td>
+            <td>3,232</td>
+            <td>2.088</td>
+            <td>7.514</td>
+            <td><strong>F</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="methods.html#snotel-wind">Wind speed</a> (m/s)
+            </th>
+            <td>77</td>
+            <td>11,410</td>
+            <td>0.332</td>
+            <td>0.561</td>
+            <td>0.471</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="daily-errors-failure">
+      <strong>F - PHIGI failed the solar agreement check</strong> on the full
+      sample and all seven groups defined by data availability. We required at
+      least 98% of visible daily totals at each site to agree within 0.1 MJ/m².
+    </p>
+    <p>
+      We used L3 for solar energy, with timestamps at the start of each hour,
+      and N2 for the daily mean of hourly wind speeds.
+    </p>
+    <p>
+      <strong>Solar is diagnostic.</strong> MICE had the same MAE, bias and root
+      mean square error as predicting zero every day. Only 31 of 3,232 observed
+      days had zero solar energy. The aggregate cannot explain the match.
+    </p>
+  </article>
+
+  <article id="snotel-validation">
+    <a href="#contents">Back to benchmarks</a>
+    <h2>SNOTEL · independent holdouts</h2>
+    <p>
+      These tests used observations from 2022–2025 at stations held out of
+      development. For the earlier development sample, see the
+      <a href="#snotel">WEPPCLIFF-Python comparison</a>. The temperature
+      comparison uses S4, an earlier station model. The other comparisons use
+      ERA5, a gridded weather reconstruction.
+    </p>
+    <h3>Daily temperature on 676 complete days at 25 stations</h3>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="SNOTEL daily temperature errors"
+      tabindex="0"
+    >
+      <table id="extrema">
+        <thead>
+          <tr>
+            <th scope="col">Daily MAE (°C)</th>
+            <th scope="col">S8</th>
+            <th scope="col">S4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="methods.html#snotel-air">Minimum</a></th>
+            <td>0.324</td>
+            <td>0.373</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="methods.html#snotel-air">Maximum</a></th>
+            <td>0.554</td>
+            <td>0.549</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Each verified day counted equally. S8 had smaller misses for the daily
+      low. S4 had slightly smaller misses for the daily high.
+    </p>
+    <h3>Humidity, wind speed and solar energy</h3>
+    <p>
+      We tested gaps inside a local record and repeated the test without local
+      history for that measure. The second case represents a station without
+      that sensor. The <a href="methods.html#snotel">SNOTEL methods</a>
+      explain the two reconstructions for each measure.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="SNOTEL errors with and without sensor history"
+      tabindex="0"
+    >
+      <table id="sensors">
+        <thead>
+          <tr>
+            <th scope="col">MAE</th>
+            <th scope="col">Sites</th>
+            <th scope="col">Sample</th>
+            <th scope="col">With history</th>
+            <th scope="col">Without history</th>
+            <th scope="col">ERA5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <a href="methods.html#snotel-moisture">Humidity</a> (points)
+            </th>
+            <td>14</td>
+            <td>10,553 hours</td>
+            <td>6.715</td>
+            <td>7.913</td>
+            <td>12.573</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="methods.html#snotel-wind">Wind speed</a> (m/s)
+            </th>
+            <td>24</td>
+            <td>29,420 hours</td>
+            <td>0.665</td>
+            <td>1.567</td>
+            <td>1.777</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="methods.html#snotel-solar">Solar</a> (MJ/m²) · SRADV
+            </th>
+            <td>14</td>
+            <td>356 blocks</td>
+            <td>3.543</td>
+            <td>5.225</td>
+            <td>7.410</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a href="methods.html#snotel-solar">Solar</a> (MJ/m²) · SWINV
+            </th>
+            <td>10</td>
+            <td>265 blocks</td>
+            <td>3.343</td>
+            <td>8.771</td>
+            <td>9.033</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Each station counted equally for hourly relative humidity (guarded R5 and
+      R6) and wind speed (N2 and N4). Humidity errors are in percentage points
+      for verified positive readings with measured air temperature. The speed
+      test measures average errors across gaps. Strong winds tend to be
+      underestimated. SRADV and SWINV identify two solar sensor series. Each
+      verified block of 24 consecutive readings counted equally for solar energy
+      (L3 and L5). Timestamps mark interval starts. Blocks can cross midnight.
+    </p>
+  </article>
+
+  <article id="performance">
+    <a href="#contents">Back to benchmarks</a>
+    <h2>Performance · elapsed batch time</h2>
+    <p>
+      The two batch tables use the same stations and dates as the accuracy tests
+      above. Times include process launch, file I/O and conversion. They exclude
+      input staging and scoring.
+    </p>
+    <p>
+      Each cligen-rs time is the median of five runs after one warm-up on an
+      Apple M4. We used the full masked hourly histories, prepared inputs from
+      nearby stations where needed and wrote daily results for the matched
+      dates. Every run reproduced the original predictions within rounding
+      precision. Each WEPPCLIFF-Python time comes from one accepted batch.
+    </p>
+    <h3>GHCN batches</h3>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="GHCN batch times in seconds"
+      tabindex="0"
+    >
+      <table id="batches" aria-describedby="batches-failure">
+        <thead>
+          <tr>
+            <th scope="col">Batch (seconds)</th>
+            <th scope="col">Sites</th>
+            <th scope="col">cligen-rs</th>
+            <th scope="col">MICE</th>
+            <th scope="col">PHIGI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Temperature and dew point</th>
+            <td>18</td>
+            <td>2.009</td>
+            <td>15.258</td>
+            <td>18.323</td>
+          </tr>
+          <tr>
+            <th scope="row">Solar energy</th>
+            <td>7</td>
+            <td>0.080</td>
+            <td>5.970</td>
+            <td><strong>F</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">Wind · ≥280 days</th>
+            <td>11</td>
+            <td>0.387</td>
+            <td>9.830</td>
+            <td><strong>F</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">Wind · &lt;200 days</th>
+            <td>40</td>
+            <td>0.552</td>
+            <td>32.408</td>
+            <td><strong>F</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="batches-failure">
+      <strong>F - PHIGI failed the synthetic checks</strong> for solar energy
+      (four attempts) and wind speed (three attempts). No GHCN solar or wind
+      batch ran for PHIGI, so there is no time to report.
+    </p>
+    <p>
+      GHCN used seven workers for solar energy and up to ten for the other
+      batches. The cligen-rs temperature time includes both the air temperature
+      and dew point calculations. All four cligen-rs times include a separate
+      DuckDB process for daily aggregation.
+    </p>
+    <h3>SNOTEL batches</h3>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="SNOTEL batch times in seconds"
+      tabindex="0"
+    >
+      <table id="external-times" aria-describedby="external-times-failure">
+        <thead>
+          <tr>
+            <th scope="col">Batch (seconds)</th>
+            <th scope="col">Sites</th>
+            <th scope="col">cligen-rs</th>
+            <th scope="col">MICE</th>
+            <th scope="col">PHIGI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Temperature</th>
+            <td>156</td>
+            <td>1.737</td>
+            <td>352.070</td>
+            <td>482.882</td>
+          </tr>
+          <tr>
+            <th scope="row">Solar energy</th>
+            <td>24</td>
+            <td>0.193</td>
+            <td>57.864</td>
+            <td><strong>F</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">Wind speed</th>
+            <td>77</td>
+            <td>0.318</td>
+            <td>162.263</td>
+            <td>161.843</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="external-times-failure">
+      <strong>F - PHIGI failed the solar agreement check</strong> on the full
+      sample and all seven groups defined by data availability. The table
+      includes times only for batches that passed.
+    </p>
+    <p>
+      SNOTEL used four workers for cligen-rs and up to ten station processes for
+      WEPPCLIFF-Python on the same Apple M4. The cligen-rs times include the
+      same daily aggregation step as GHCN. Differences in inputs, concurrency
+      and repetition affect these times.
+    </p>
+    <h3>SNOTEL · wider cligen-rs workloads</h3>
+    <p>
+      These earlier batches processed the full station panels, including sites
+      without a complete verified day in the
+      <a href="#snotel">daily sample</a>. The times include launch, cached
+      input, all models in each prediction pass and Parquet output. These
+      broader workloads do not support a speed ratio.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="SNOTEL development prediction times"
+      tabindex="0"
+    >
+      <table id="daily-times">
+        <thead>
+          <tr>
+            <th scope="col">Prediction batch</th>
+            <th scope="col">Sites</th>
+            <th scope="col">Seconds</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Temperature through S8</th>
+            <td>534</td>
+            <td>3.346</td>
+          </tr>
+          <tr>
+            <th scope="row">Wind · N0–N4</th>
+            <td>83</td>
+            <td>0.387</td>
+          </tr>
+          <tr>
+            <th scope="row">Solar · L0–L5</th>
+            <td>36</td>
+            <td>0.238</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Each time is the median of five runs after one warm-up on an Apple M4 with
+      four workers. Scoring the three panels together took 0.899 seconds
+      separately.
+    </p>
+    <h3>Other cligen-rs workloads</h3>
+    <p>
+      The earlier ten-worker GHCN experiments covered different stations and
+      model combinations. The SNOTEL times below cover the prediction steps
+      across the full validation tests, including other years and sites.
+    </p>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Separate cligen-rs prediction workloads"
+      tabindex="0"
+    >
+      <table id="native">
+        <thead>
+          <tr>
+            <th scope="col">Network and measure</th>
+            <th scope="col">Workload</th>
+            <th scope="col">Seconds</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">GHCN temperature</th>
+            <td>T14 · 41 sites, median</td>
+            <td>0.938</td>
+          </tr>
+          <tr>
+            <th scope="row">GHCN temperature</th>
+            <td>T13 · 50 sites, median</td>
+            <td>1.817</td>
+          </tr>
+          <tr>
+            <th scope="row">GHCN humidity</th>
+            <td>10 models · 47 sites, median</td>
+            <td>1.865</td>
+          </tr>
+          <tr>
+            <th scope="row">GHCN wind</th>
+            <td>5 hourly models · 169 sites</td>
+            <td>1.136</td>
+          </tr>
+          <tr>
+            <th scope="row">SNOTEL temperature</th>
+            <td>Initial forecast + S8 adjustment</td>
+            <td>3.78 + 2.09</td>
+          </tr>
+          <tr>
+            <th scope="row">SNOTEL humidity</th>
+            <td>Per moisture pass, air prepared</td>
+            <td>≈1.46</td>
+          </tr>
+          <tr>
+            <th scope="row">SNOTEL wind</th>
+            <td>Forecast and N4 isolation check</td>
+            <td>0.84</td>
+          </tr>
+          <tr>
+            <th scope="row">SNOTEL solar</th>
+            <td>Two prediction passes</td>
+            <td>0.84 + 1.06</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article id="references">
+    <a href="#contents">Back to benchmarks</a>
+    <h2>References</h2>
+    <p>
+      McGehee, R. P., Flanagan, D. C., &amp; Srivastava, P. (2020).
+      <a href="https://joss.theoj.org/papers/10.21105/joss.02029"
+        >WEPPCLIFF: A command-line tool to process climate inputs for soil loss
+        models</a
+      >. <cite>Journal of Open Source Software</cite>, 5(49), 2029. DOI
+      10.21105/joss.02029.
+    </p>
+    <p>
+      The paper describes the original
+      <a href="https://github.com/ryanpmcg/WEPPCLIFF"
+        >WEPPCLIFF repository on GitHub</a
+      >. The external comparisons used version 2.1.1 of
+      <a href="https://github.com/ryanpmcg/WEPPCLIFF-Python"
+        >WEPPCLIFF-Python on GitHub</a
+      >.
+    </p>
+    <p>
+      See <a href="methods.html#validation">how validation works</a> for the
+      relationship between these tests and the evidence on a station page.
+    </p>
+  </article>
+</main>

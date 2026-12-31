@@ -1,0 +1,133 @@
+{
+  "machine": "Apple M4",
+  "polars_threads": 1,
+  "duckdb_threads": 1,
+  "batches": [
+    {
+      "batch": "air",
+      "sites": 18,
+      "days": 615,
+      "workers": 10,
+      "keys_sha256": "bdbcafe87e0c2aca349a04b775cd2ffa644e9b081daecf5b03c17fb2e4b7e1e5",
+      "daily_sha256": "2e4b78889bf4351af2b922119b2e70b8c3622b9290c9ab6b39b528f8d6706732",
+      "max_delta": 3.552713678800501e-15,
+      "warmup_ms": 1943.635,
+      "trials_ms": [
+        2008.679,
+        2418.085,
+        1932.391,
+        1946.357,
+        2060.233
+      ],
+      "median_ms": 2008.679
+    },
+    {
+      "batch": "sun",
+      "sites": 7,
+      "days": 239,
+      "workers": 7,
+      "keys_sha256": "d47926f3a26bd8fd04774261aa612e979b19fea7a048f3a92c757741503981c9",
+      "daily_sha256": "a385f15b18d747f63693efe454f9f75791b693c0e2d91491093bc39b8e3bed0c",
+      "max_delta": 0,
+      "warmup_ms": 81.212,
+      "trials_ms": [
+        77.394,
+        81.049,
+        82.667,
+        77.942,
+        79.776
+      ],
+      "median_ms": 79.776
+    },
+    {
+      "batch": "dense",
+      "sites": 11,
+      "days": 546,
+      "workers": 10,
+      "keys_sha256": "6a1e714c83b0a015d9e86e2ec51f49a90189d382d435739976f70f4cdc042b81",
+      "daily_sha256": "1392d70973240b8872529c9b81cf52c5c3aabe0bc863e7278719748d7f72685a",
+      "max_delta": 0,
+      "warmup_ms": 380.548,
+      "trials_ms": [
+        387.473,
+        404.404,
+        386.61,
+        366.436,
+        367.398
+      ],
+      "median_ms": 386.61
+    },
+    {
+      "batch": "sparse",
+      "sites": 40,
+      "days": 1485,
+      "workers": 10,
+      "keys_sha256": "741d375746ff532747e3fe71480d1e0a1ca9d30718a0423e3e193a9817b111d4",
+      "daily_sha256": "b883af1f3a10ea5bacfccef3b82f8246ac0128bd925d091e6e5d65fe244d4295",
+      "max_delta": 0,
+      "warmup_ms": 551.552,
+      "trials_ms": [
+        548.955,
+        545.309,
+        551.685,
+        573.007,
+        564.972
+      ],
+      "median_ms": 551.685
+    },
+    {
+      "batch": "temperature",
+      "sites": 156,
+      "days": 21324,
+      "workers": 4,
+      "keys_sha256": "d4ca7afc471997b8da1e6d7dba0e2a6a3c8bc68567b20d79098d91788b45a3ba",
+      "daily_sha256": "19bec810b19cc6965b76832158832ce185bff2b0be040bfc6bbc59bcd83ce72e",
+      "max_delta": 0,
+      "warmup_ms": 1913.07,
+      "trials_ms": [
+        1697.974,
+        1681.239,
+        1745.592,
+        1737.378,
+        1787.707
+      ],
+      "median_ms": 1737.378
+    },
+    {
+      "batch": "solar",
+      "sites": 24,
+      "days": 3232,
+      "workers": 4,
+      "keys_sha256": "31afaf2dbd86a66ed67e497af72360b78407adcc68b4646a2a4bd411904b406f",
+      "daily_sha256": "eb5655beb2ff239b763bfaf7deecad618d3d7db6238c32b57542839d8b4311e6",
+      "max_delta": 0,
+      "warmup_ms": 228.818,
+      "trials_ms": [
+        192.513,
+        194.721,
+        188.127,
+        190.963,
+        200.962
+      ],
+      "median_ms": 192.513
+    },
+    {
+      "batch": "wind",
+      "sites": 77,
+      "days": 11410,
+      "workers": 4,
+      "keys_sha256": "9bb1ec85e5ed584d41173f3e39f7bb36d2647468bb6141ad9541e9393633d2a7",
+      "daily_sha256": "83f5b001ab1c63cf882b0de4d77660499a4d0d172354db75fa689a16b30211b6",
+      "max_delta": 0,
+      "warmup_ms": 363.577,
+      "trials_ms": [
+        311.856,
+        317.688,
+        308.98,
+        317.567,
+        320.257
+      ],
+      "median_ms": 317.567
+    }
+  ]
+}

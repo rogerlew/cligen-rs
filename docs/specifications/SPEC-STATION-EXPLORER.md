@@ -170,3 +170,25 @@ See the [implementation and reader review](../work-packages/20261230-station-exp
 Provide relative links from every view to Guide (`guide.htm`), Methods (`methods.html`) and About (`about.html`). Use the US 2027 notebook template and stylesheet with the combined explorer navigation. The pages must open directly from disk and support keyboard navigation, named sections and browser history.
 
 Explain Assembled and Observed beside the station matrix and in a worked example. Label the selected value and distinguish hourly coverage from sample counts, daily constraints and validation. The guide defines fields and unfamiliar terms. Methods starts with the common reconstruction process and then documents each archive’s inputs, choices, fallbacks, limitations and derived statistics. Link the displayed method codes to their explanations. About uses the US 2027 sequence of purpose, motivation, construction and transparency. Keep the reading pages independent of station data downloads.
+
+### Holdout benchmarks
+
+Link [Benchmarks](../work-packages/20261231-station-explorer-benchmarks/package.md)
+from the shared navigation and Methods. Use the notebook shell and static
+tables, with no station payload. Identify each comparison's network, held
+measure, sample, units, aggregation, reference method and input limitations.
+Show accepted external results only for matched subsets. Separate independent
+validation from development comparisons and measured batch times from
+accuracy. Cite the original WEPPCLIFF paper and both software repositories.
+
+For the [SNOTEL daily development sample](../work-packages/20261231-snotel-daily-benchmarks/package.md),
+show complete verified local dates by measure. Keep sample counts separate
+from wider prediction workloads. Require the same dates and one vote per
+station-day for every system in a row. Show errors and external timings
+only for accepted batches. Flag the zero-equivalent solar diagnostic.
+Preserve the independent validation rows.
+
+For [matched cligen-rs batch times](../work-packages/20261231-matched-native-timings/package.md),
+verify the station and day counts against each accuracy row. Show the
+median of five trials after a warm-up. Identify the worker counts,
+daily conversion and any wider workloads separately.

@@ -60,7 +60,7 @@ async function exercise(browser, mobile) {
     ),
   );
   await screenshot("default");
-  // The three notebook pages also work without the catalog or a web server.
+  // The notebook pages also work without the catalog or a web server.
   const noOverflow = async () =>
     assert(
       await page.evaluate(
@@ -91,12 +91,14 @@ async function exercise(browser, mobile) {
     "Stations",
     "Guide",
     "Methods",
+    "Benchmarks",
     "About",
   ]);
   await at('nav a[href="guide.htm"]').press("Enter");
   for (const [title, pathName] of [
     ["Guide", "guide.htm"],
     ["Methods", "methods.html"],
+    ["Benchmarks", "benchmarks.html"],
     ["About", "about.html"],
   ]) {
     if (title !== "Guide") await at('nav a[href="' + pathName + '"]').click();
@@ -117,6 +119,11 @@ async function exercise(browser, mobile) {
       await checkLinks();
       await page.goBack();
       await at("#observed").waitFor();
+    }
+    if (title === "Benchmarks") {
+      await require("./verify-benchmarks.cjs")(page);
+      await at('a[href="#performance"]').click();
+      assert.equal(new URL(page.url()).hash, "#performance");
     }
     if (title === "Methods") {
       for (const net of ["ghcn", "snotel"])
@@ -389,7 +396,7 @@ async function exercise(browser, mobile) {
   assert.deepEqual(errors, []);
   console.log(
     prefix,
-    "PASS · Guide, Methods, About, anchor links, sample definitions, six-row paging, filters, direct links, search Enter, map, overlap, state restoration, US 2027 seasonal tabs and lines, unknown identities, local file, profiles, matrix, monthly controls, I7 missing baseline and Q2 evidence",
+    "PASS · Guide, Methods, Benchmarks, About, anchor links, sample definitions, six-row paging, filters, direct links, search Enter, map, overlap, state restoration, US 2027 seasonal tabs and lines, unknown identities, local file, profiles, matrix, monthly controls, I7 missing baseline and Q2 evidence",
   );
   await page.close();
 }
