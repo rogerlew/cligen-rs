@@ -267,7 +267,12 @@ Use the effective header with existing coordinate format and integer
 elevation (nearest metre, ties away from zero). For the default echo
 replace PRN's `-O` token with `--observed-parquet=<lexical path>`.
 Always append `--generation-profile observed-parquet-v1` including on
-custom echoes. Reject numeric field overflow before publication even
+custom echoes. For observed climate v2 and its hourly v3 companion, keep
+the solar field at four ASCII columns. When the projected f32 radiation
+rounds to a four-digit integer (nearest langley/day, ties to even),
+emit the integer without the trailing decimal point. All other values
+retain F4.0. Keep the original f64 value in Parquet. Preserve the
+faithful and stochastic formats. Reject numeric field overflow before publication even
 with quality disabled. Never substitute text or v1 for v2.
 
 Extend [provenance](SPEC-PROVENANCE.md) to version 2 for this profile

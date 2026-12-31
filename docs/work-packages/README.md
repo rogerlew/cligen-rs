@@ -24,6 +24,7 @@ Start from [templates/package.md](templates/package.md).
 
 | Package | Status |
 |---|---|
+| [20261231-observed-solar](20261231-observed-solar/package.md) | EXECUTED-COMPLETE — Preserve observed four-digit solar radiation in daily and hourly profiles. |
 | [20261225-observed-hourly-delivery](20261225-observed-hourly-delivery/package.md) | EXECUTED-COMPLETE — H4. Standalone handoff. |
 | [20261225-observed-hourly-temperature](20261225-observed-hourly-temperature/package.md) | EXECUTED-COMPLETE — H3. Bounded temperature. |
 | [20261225-observed-hourly-input](20261225-observed-hourly-input/package.md) | EXECUTED-COMPLETE — H2. Pair validation. |

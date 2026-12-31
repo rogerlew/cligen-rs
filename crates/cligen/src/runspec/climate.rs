@@ -362,7 +362,8 @@ impl PreparedRun {
                 )
             })
             .collect::<Result<Vec<_>, _>>()?;
-        let (legacy_cli, table) = text_projection(&generated)?;
+        let (legacy_cli, table) =
+            text_projection(generated.render_with(crate::output::write_observed_row))?;
         let observed_days = rows.iter().filter(|r| r.source_observed).count();
         let diagnostics = DiagnosticsV2 {
             station_id: header.station_id.clone(),
@@ -410,9 +411,8 @@ impl PreparedRun {
 }
 
 pub(super) fn text_projection(
-    generated: &GeneratedRun,
+    legacy_cli: String,
 ) -> Result<(String, quality::intake::CliTable), RunspecError> {
-    let legacy_cli = generated.render_cli();
     // Monthly F5.1 fields can overflow independently of the daily table.
     if legacy_cli
         .lines()

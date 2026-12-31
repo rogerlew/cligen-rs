@@ -175,7 +175,7 @@ impl PreparedRun {
                 source_observed: false,
             });
         }
-        let (legacy_cli, table) = text_projection(&generated)?;
+        let (legacy_cli, table) = text_projection(generated.render_cli())?;
         let diagnostics = StochasticDiagnostics {
             station_id: header.station_id.clone(),
             station_location,

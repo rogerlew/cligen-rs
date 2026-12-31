@@ -109,3 +109,99 @@ fn standalone_v3_overwrite_and_version_isolation() {
     assert!(read_cli_parquet_v3(&path).is_err());
     fs::remove_dir_all(tmp).unwrap();
 }
+
+#[test]
+fn observed_solar_uses_four_columns_and_preserves_unrounded_measurements() {
+    use arrow_array::{Float64Array, RecordBatch};
+    use parquet::arrow::{arrow_reader::ParquetRecordBatchReaderBuilder, ArrowWriter};
+    use std::sync::Arc;
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let files = root.join("docs/work-packages/20261225-observed-hourly-contract/artifacts");
+    let tmp = std::env::temp_dir().join(format!("observed-solar-{}", std::process::id()));
+    fs::create_dir(&tmp).unwrap();
+    fs::copy(
+        files.join("inputs/hourly.parquet"),
+        tmp.join("hourly.parquet"),
+    )
+    .unwrap();
+    fs::copy(
+        root.join("fixtures/mt-wilson-ca/ca046006.par"),
+        tmp.join("station.par"),
+    )
+    .unwrap();
+    let hourly = fs::read_to_string(files.join("inp.yaml")).unwrap().replace(
+        "    date: day",
+        "    date: day\n    solar_langley_day: radiation",
+    );
+    let daily = hourly.replace("observed_hourly_parquet_v1", "observed_parquet_v1");
+    let daily = format!(
+        "{}output:{}",
+        daily.split("  hourly:").next().unwrap(),
+        hourly.split_once("output:").unwrap().1
+    );
+    let source = fs::File::open(files.join("inputs/daily.prn.parquet")).unwrap();
+    let batch = ParquetRecordBatchReaderBuilder::try_new(source)
+        .unwrap()
+        .build()
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap();
+    assert_eq!(batch.num_rows(), 731);
+    let write = |values: &[f64]| {
+        let mut solar = vec![500.; 731];
+        solar[..values.len()].copy_from_slice(values);
+        let mut columns: Vec<_> = batch
+            .schema()
+            .fields()
+            .iter()
+            .zip(batch.columns())
+            .map(|(f, a)| (f.name().clone(), a.clone()))
+            .collect();
+        columns.push(("radiation".into(), Arc::new(Float64Array::from(solar))));
+        let b = RecordBatch::try_from_iter(columns).unwrap();
+        let mut w = ArrowWriter::try_new(
+            fs::File::create(tmp.join("daily.prn.parquet")).unwrap(),
+            b.schema(),
+            None,
+        )
+        .unwrap();
+        w.write(&b).unwrap();
+        w.close().unwrap();
+    };
+    let cli = tmp.join("site.cli");
+    let path = tmp.join("site.cli.parquet");
+    for (spec, v3) in [(&daily, false), (&hourly, true)] {
+        let run = || {
+            cligen::runspec::RunspecDocument::parse(spec)
+                .unwrap()
+                .resolve(&tmp)
+                .unwrap()
+                .generate_and_write()
+        };
+        write(&[9999.5]);
+        assert!(run().is_err());
+        assert!(!cli.exists() && !path.exists());
+        let values = [999.49, 999.5, 999.51, 1066.729, 1066.5, 9999.49];
+        write(&values);
+        run().unwrap();
+        let typed = if v3 {
+            read_cli_parquet_v3(&path).unwrap().daily
+        } else {
+            read_cli_parquet_v2(&path).unwrap()
+        };
+        let text = fs::read_to_string(&cli).unwrap();
+        for (i, want) in ["999.", "1000", "1000", "1067", "1066", "9999"]
+            .iter()
+            .enumerate()
+        {
+            let line = text.lines().nth(15 + i).unwrap();
+            assert_eq!(line.len(), 70);
+            assert_eq!(line.split_whitespace().nth(9).unwrap(), *want);
+            assert_eq!(typed.rows[i].fields.solar_langley_day, values[i]);
+        }
+        fs::remove_file(&cli).unwrap();
+        fs::remove_file(&path).unwrap();
+    }
+    fs::remove_dir_all(tmp).unwrap();
+}
