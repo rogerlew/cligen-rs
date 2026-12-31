@@ -19,14 +19,13 @@ axes. A revision of one does not imply a revision of another.
 Follow the [schema and decoder contract](specifications/SPEC-QUANTIZED-PARQUET.md)
 and [execution plan](exec-plans/20261231-quantized-parquet.md).
 The [full-archive packing benchmark](work-packages/20261231-quantized-parquet/package.md)
-selects fixed 24-byte arrays for the next experiment.
+selected fixed 24-byte arrays. The [precision study](work-packages/20261231-quantized-parquet-qp1/package.md)
+froze the numerical rules and examples for the decoder.
 
-1. **QP1** tests zero-preserving temperature, joint humidity and rain
-   peak exceptions. Freeze precision policy and publish golden examples.
-2. **QP2** builds a standalone Rust decoder with projected reads, bounded
+1. **QP2** builds a standalone Rust decoder with projected reads, bounded
    memory, independent SQL verification and downstream fixture tests.
-3. **QP3** adds an idempotent export stage for both station networks.
-4. **QP4** verifies daily SQL, hourly UTC and simulation consumers, then
+2. **QP3** adds an idempotent export stage for both station networks.
+3. **QP4** verifies daily SQL, hourly UTC and simulation consumers, then
    measures final distribution size and release reproducibility.
 
 ## Daily climate codec for historical replay

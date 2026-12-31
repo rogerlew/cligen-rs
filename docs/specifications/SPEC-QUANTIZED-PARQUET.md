@@ -12,9 +12,9 @@ needed to decode a file. This product records the chronology of assembled
 historical weather. It makes no claim to recover subhourly storm structure.
 
 The proposed schema ID is `cligen-observed-hourly-v1`. QP0 selected a
-physical representation. Precision policy is provisional pending QP1.
-Do not publish the v1 identifier until that decision and conformance tests
-are complete. Keep [observed Parquet v2](SPEC-OBSERVED-PARQUET.md), the
+physical representation. [QP1](../work-packages/20261231-quantized-parquet-qp1/package.md)
+froze the precision rules for QP2. Reserve the v1 identifier until
+conformance tests pass. Keep [observed Parquet v2](SPEC-OBSERVED-PARQUET.md), the
 [station research archives](SPEC-STATION-CLIMATE.md), [SNOTEL](SPEC-SNOTEL.md)
 and [lossless explorer downloads](SPEC-STATION-EXPLORER.md#e2-record-partitions)
 unchanged. The [storm codec](SPEC-DAILY-CODEC.md) remains deferred.
@@ -35,7 +35,7 @@ without a companion manifest.
 | Key | Required meaning |
 |---|---|
 | `cligen.schema` | Exact schema ID above |
-| `cligen.profile` | Versioned precision profile. The candidate described here is `q8-fixed24-v1` |
+| `cligen.profile` | `q8-fixed24-v1`, corresponding to the selected QP1 `bounded-linear` arm |
 | `cligen.station` | JSON with network, station, name, latitude and longitude in decimal degrees on WGS84, elevation_m, offset_hours east of UTC, first_utc_hour and end_utc_hour as integer hours since 1970-01-01T00:00Z, end exclusive |
 | `cligen.clock` | `fixed-offset-start-v1` |
 | `cligen.source` | JSON with strings `schema_id`, `release_id`, `database_sha256`, `encoder_revision` and object `methods` with string IDs under `air`, `moisture`, `rain`, `solar` and `wind` |
@@ -89,7 +89,10 @@ control for a sum over the delivered hours.
 
 ## Hourly columns and reference decoder
 
-All seven are required unannotated `FIXED_LEN_BYTE_ARRAY(24)`. Every byte
+All seven codes are required unannotated `FIXED_LEN_BYTE_ARRAY(24)`.
+Read `exact_hours` first for any requested channel that allows overrides.
+For each channel marked exact, ignore the zero-filled code array and
+decode the original values as described below. Every code byte
 is unsigned. No lengths, terminators, native-endian words or reserved
 missing code. Read as Arrow FixedSizeBinary(24) or as a 24-byte blob
 where a reader exposes binary. Validate the physical schema and length.
@@ -97,23 +100,39 @@ An unsigned byte of 255 is legal. Apply masks before interpreting zeros.
 
 | Field | Encoding ID | Decoded quantity | Mask and references |
 |---|---|---|---|
-| `temp_q8` | range8 | °C | valid, tmin_c, tmax_c |
+| `temp_q8` | signed8 | °C | valid, tmin_c, tmax_c |
 | `rh_q8` | percent8 | % | valid, fixed 0–100 |
-| `dew_q8` | range8 | °C | valid, dewmin_c, dewmax_c |
+| `dew_q8` | bounded8 | °C | valid, temp_q8, dewmin_c, dewmax_c |
 | `precip_q8` | mass8 | mm per interval | wet_hours, precip_total_mm |
 | `speed_q8` | speed8 | m/s | valid, wind_max_ms |
 | `solar_q8` | mass8 | J/m² per interval | lit_hours, solar_mj_m2 × 1,000,000 |
 | `direction_q8` | bearing8 | meteorological direction from, degrees clockwise from north | direction_hours |
 
 Use binary64 arithmetic without fast math. For nonnegative arguments
-`round` means nearest integer with ties upward. Quantize using original
-binary64 extrema. Decode with stored references promoted to binary64.
+`round` means nearest integer with ties upward. Encode air and dew
+using stored FLOAT endpoints promoted to binary64. Use original
+binary64 peaks for mass and speed coding. Decode with stored references
+promoted to binary64. Evaluate expressions in the indicated order.
 In the following rules `v` is an original value and `q` its unsigned code.
 
-- **range8** uses `round((v − lo) × 255 / (hi − lo))`. Clamp roundoff
-  to 0–255. A constant original range emits zeros. Decode with
-  `lo + (hi − lo) × q / 255`. If stored endpoints coincide after
-  binary32 conversion, return that value even if some codes differ.
+- The **linear** helper uses `round((v − lo) × 255 / (hi − lo))`
+  clamped to 0–255. Decode with `lo + (hi − lo) × q / 255`.
+  Equal endpoints emit zero and decode to the common value.
+- **signed8** uses linear for constant ranges and ranges strictly on
+  one side of zero. Otherwise let p be the linear code of zero in
+  [lo, hi]. For a strictly straddling range clamp p to 1–254. For
+  lo = 0 use p = 0 and for hi = 0 use p = 255. Zero uses code p.
+  Negative values use `p − clamp(round(v × p / lo), 1, p)`.
+  Positive values use `p + clamp(round(v × (255 − p) / hi), 1, 255 − p)`.
+  Decode q below p as `lo × (p − q) / p` and q above p as
+  `hi × (q − p) / (255 − p)`. At p return zero. Never divide on an
+  empty side. If a nonzero value has no representable side, use an
+  exact pair for that day.
+- **bounded8** first decodes that hour's air temperature T. Encode dew
+  with the linear helper over `[min(dewmin_c, T), min(dewmax_c, T)]`.
+  Use the smaller of the upper endpoint and the decoded value to
+  absorb roundoff. A source pair with dew above air takes the exact
+  path before applying this bound.
 - **percent8** uses the same formula with bounds 0 and 100 regardless
   of the daily extremes. Return `100 × q / 255`.
 - **speed8** uses zero for calm. Positive speeds use
@@ -144,9 +163,48 @@ For example, depths of 1, 2 and 4 mm at 09, 10 and 13 local produce
 `wet_hours = 0x002600` and codes 64, 128 and 255 at those three indices.
 All other bytes are zero. Divide 7 mm among those hours in proportions
 64/447, 128/447 and 255/447. A trace beside a large peak can be rounded
-up to weight one and take water from that peak. Wet timing survives,
-while a peak can shift or become a tie. The decoder must not infer
+up to weight one and take water from that peak. If rounding changes
+which hours share the maximum, store exact rain for that day.
+The decoder must not infer
 storm identity, ignition timing or precipitation phase from these codes.
+
+## Exact hours and error limits
+
+`exact_hours` is a required, non-null, unannotated BYTE_ARRAY.
+An empty byte string means no overrides. Otherwise byte 0 is a
+nonzero bitmask. Bits 0 and 2 must be set together for air and dew.
+Bit 3 selects precipitation, bit 4 speed and bit 5 solar. Reject
+other bits. In increasing bit order store 24 IEEE-754 binary64 values
+per selected channel, little-endian, starting at byte 1. The exact
+length is `1 + 192 × popcount(tag)` for a nonempty value. A whole-day
+override replaces the entire affected channel. Require all 24 Q8
+bytes for it to be zero. Pad invalid exact positions with positive
+zero. Exact solar values use J/m² per hour, rain uses mm per hour.
+The decoder applies validity and rejects nonfinite values, illegal
+negative values, inconsistent positive-hour masks or invalid totals.
+Do not require a code of 255 on an overridden channel.
+
+Before writing, decode a complete candidate day and compare with the
+assembled source in binary64. Use an override if absolute error strictly
+exceeds 0.10 °C for air or dew, 0.05 mm for precipitation, 0.10 m/s for
+speed or 18,000 J/m² for solar energy. Reject RH error above 0.20
+percentage points or circular direction error above 0.704°. Also require
+
+- The air sign including exact zero must match for every valid hour.
+  Store the original air and dew day together for any sign change,
+  source dew above air, new dew inconsistency or error in either field.
+- Preserve positive support for precipitation, solar and wind speed.
+  Use exact values for the affected channel when needed.
+- Preserve the entire set of tied daily precipitation maxima. Compare
+  exact binary64 values at valid slots on wet days. Override even if
+  the error is small when a tie changes. Dry days have no peak.
+- Require daily depth and energy closure within 1e-9 mm and MJ/m² on
+  both paths. Recheck every invariant after applying overrides.
+
+The writer checks limits against source values. The reader can validate
+structure and internal consistency without access to that source.
+Expose the channel override mask independently of origin flags. An
+exact value can still be an estimate from the reconstruction engine.
 
 ## Quality and control fields
 
@@ -239,9 +297,14 @@ profile or major schema as applicable.
 
 QP0 files use experimental footer keys `qp0.layout` and `qp0.input`.
 Their seven channel names match source field names for a controlled
-comparison. They are private benchmark fixtures. Only the proposed
-distribution uses the explicit `_q8` suffix and full footer above.
-Do not advertise QP0 as a v1 release.
+comparison. QP1 uses `cligen.schema=qp1-research`, the experimental
+arm name as profile and `encoder_revision=qp1-research-1`. The
+additional source field `input_manifest_sha256` identifies its E2
+input. These research files do not carry the distribution identifier.
+
+Use the independently coded [golden rows](../work-packages/20261231-quantized-parquet-qp1/fixtures/golden.json)
+and [rejection cases](../work-packages/20261231-quantized-parquet-qp1/fixtures/negative.json)
+as the minimum QP2 numerical test corpus.
 
 Require golden files from both networks, an independent SQL or Arrow
 reader, corrupt-file fixtures, complete count reconciliation, lossless

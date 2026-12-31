@@ -2,6 +2,7 @@
 mod codec;
 mod input;
 mod metrics;
+mod precision;
 use anyhow::{Context, Result, ensure};
 use arrow_array::*;
 use bytes::Bytes;
@@ -183,6 +184,9 @@ fn main() -> Result<()> {
         "ef30940df8eb425bc5534496be730c2227df2ec06055bcc33de91d17b2f104c4",
     )?)?;
     ensure!(cat.len() == 1729 && sites.len() == cat.len());
+    if args[4].starts_with("qp1-") {
+        return precision::run(&cat, &sites, dir, out, &args[4]);
+    }
     if args[4] == "time" {
         return panel(&cat, out);
     }

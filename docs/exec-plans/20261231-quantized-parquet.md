@@ -12,7 +12,7 @@ explicit so two applications recover the same weather.
 
 - [x] 2026-12-31 14:56 UTC — Pinned B5 counts, calendars, input digests and [comparison protocol](../work-packages/20261231-quantized-parquet/protocol.md).
 - [x] 2026-12-31 15:04 UTC — [QP0](../work-packages/20261231-quantized-parquet/package.md) completed full-record packing, independent reader checks, error audit and repeat measurements.
-- [ ] QP1 — Resolve precision policy and publish golden test vectors.
+- [x] 2026-12-31 15:50 UTC — [QP1](../work-packages/20261231-quantized-parquet-qp1/package.md) froze precision, published decoder vectors and reproduced all receipts.
 - [ ] QP2 — Implement standalone Rust decoder and independent consumers.
 - [ ] QP3 — Build the versioned distribution from both station archives.
 - [ ] QP4 — Verify downstream use, interoperability and reproducible delivery.
@@ -26,6 +26,10 @@ peak. Nearly every wet-hour change across freezing started at exactly
 zero. Independent temperature and dew-point rounding creates small
 physical inconsistencies. See the [effects audit](../work-packages/20261231-quantized-parquet/artifacts/effects.csv).
 
+Even a small rounding error can make another hour tie the maximum.
+Compare the complete set of peak hours on wet days. A test against
+only the first maximum would miss some changes.
+
 ## Decision Log
 
 Retain Parquet. Choose fixed-width hourly arrays for the first profile.
@@ -34,12 +38,21 @@ authoritative full-precision archives. Separate the packing decision
 from precision acceptance. The earlier [storm shape study](20261231-daily-codec.md)
 remains deferred. No stochastic timing, generator or Forest changes.
 
+Use the QP1 `bounded-linear` profile with an exact zero in the air
+scale and an hourly dew bound. Fall back to binary64 per affected
+channel and date, pairing air and dew. Preserve source conflicts.
+
 ## Outcomes & Retrospective
 
 QP0 reduced the matched full-precision distribution from 7.727 to 2.507 GB.
 The 3.08× result includes controls and provenance. The earlier synthetic
 20× comparison used a different denominator and weather subset. Actual
 application sensitivity and final release size are still open.
+
+QP1 added 18.87 MB across both networks, retaining 3.06× compression
+against the exact control. Every held-out station passed. The selected
+profile cost 0.058% more than the smallest development arm, inside the
+predefined tolerance for preferring linear weights.
 
 ## Context and Orientation
 
@@ -53,21 +66,11 @@ The 1980–2025 acquisition window is a separate population.
 
 ## Plan of Work
 
-**QP1 · Precision and fixtures.** Before fitting any changes, freeze
-a dated work package with numerical tolerances, corner cases and a
-development split for any tuned choices. Require unchanged valid slots,
-exact positive-hour support and flags, daily depth and energy closure
-within 1e-9 mm and MJ/m², and no new wet-hour freeze-side changes or
-dew-above-air violations. Test a signed temperature scale anchored at
-zero, a joint dew-point depression representation and an explicit
-exception path. Compare linear weights with a nonlinear weight scale
-and sparse exact precipitation-day overrides. Preserve existing source
-discrepancies explicitly. Count exception bytes, tail errors, peak ties,
-near-zero hours, angular error and full file cost. Select the simplest
-passing approach, preserving exact values where precision is unresolved.
-Publish the chosen schema, literal footer keys, reference equations,
-independently generated golden rows and negative fixtures. A scientific
-acceptance decision needs independent review.
+**QP1 · Precision and fixtures.** The [frozen protocol](../work-packages/20261231-quantized-parquet-qp1/protocol.md)
+specified the split, four arms, precision limits and selection rule.
+QP2 inherits the [decoder examples](../work-packages/20261231-quantized-parquet-qp1/fixtures/)
+and the profile in the contract. Keep the research footer distinct
+from the proposed distribution.
 
 **QP2 · Decoder.** Create `crates/cligen-hourly-parquet` with a checked
 day decoder, projected daily reads and bounded UTC hour cursors.
@@ -97,7 +100,7 @@ Approval of public distribution is separate from a local build.
 ## Concrete Steps
 
 From the repository root with B5 and E2 available, use the pinned
-DuckDB CLI, jq, shasum and Rust toolchain.
+DuckDB CLI, jq, shasum, Node.js and Rust toolchain.
 
 ```sh
 w=docs/work-packages/20261231-quantized-parquet
@@ -106,13 +109,15 @@ cargo fmt --manifest-path "$m" --check
 cargo clippy --locked --release --manifest-path "$m" --all-targets -- -D warnings
 cargo test --locked --release --manifest-path "$m"
 bash "$w/replay.sh"
+bash "${w}-qp1/replay.sh"
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
-Expect all deterministic receipts to match. The printed workspace contains
-the four experimental layouts and fresh timing tables. For each successor
+Expect all deterministic receipts to match. QP0 retains four layouts and
+timing tables. QP1 retains four development arms and one confirmation arm
+in a separate workspace. For each successor
 add exact commands and thresholds to a new package before execution.
 
 ## Validation and Acceptance
@@ -146,3 +151,6 @@ conventions such as snow phase, units and storm segmentation.
 
 Revision 2026-12-31 — Established the QP0–QP4 sequence and recorded the
 full-population packing decision and open precision issues.
+
+Revision 2026-12-31 — Recorded the QP1 decision, fixtures and replay.
+The next implementation step is the standalone decoder.
