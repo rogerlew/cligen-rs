@@ -82,7 +82,8 @@ function decode(row) {
   assert(Math.abs(sum(x[5]) / 1e6 - row.solar_mj_m2) <= 1e-9);
   return { x, tag };
 }
-(async () => {
+module.exports = { decode };
+if (require.main === module) (async () => {
   const native = lines("native.jsonl"),
     counts = new Map();
   for await (const line of lines("packed.jsonl")) {

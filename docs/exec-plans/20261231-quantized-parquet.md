@@ -13,7 +13,7 @@ explicit so two applications recover the same weather.
 - [x] 2026-12-31 14:56 UTC — Pinned B5 counts, calendars, input digests and [comparison protocol](../work-packages/20261231-quantized-parquet/protocol.md).
 - [x] 2026-12-31 15:04 UTC — [QP0](../work-packages/20261231-quantized-parquet/package.md) completed full-record packing, independent reader checks, error audit and repeat measurements.
 - [x] 2026-12-31 15:50 UTC — [QP1](../work-packages/20261231-quantized-parquet-qp1/package.md) froze precision, published decoder vectors and reproduced all receipts.
-- [ ] QP2 — Implement standalone Rust decoder and independent consumers.
+- [x] 2026-12-31 16:16 UTC — [QP2](../work-packages/20261231-quantized-parquet-qp2/package.md) verified the standalone Rust reader on both station networks.
 - [ ] QP3 — Build the versioned distribution from both station archives.
 - [ ] QP4 — Verify downstream use, interoperability and reproducible delivery.
 
@@ -30,6 +30,10 @@ Even a small rounding error can make another hour tie the maximum.
 Compare the complete set of peak hours on wet days. A test against
 only the first maximum would miss some changes.
 
+Some GHCN controls encode an unavailable grade as zero. Original
+SNOTEL minimum and maximum reports sometimes conflict. Keep both
+forms intact when reading the stored controls.
+
 ## Decision Log
 
 Retain Parquet. Choose fixed-width hourly arrays for the first profile.
@@ -42,6 +46,10 @@ Use the QP1 `bounded-linear` profile with an exact zero in the air
 scale and an hourly dew bound. Fall back to binary64 per affected
 channel and date, pairing air and dew. Preserve source conflicts.
 
+Give v1 and the QP1 experiment distinct reader entry points. Keep the
+numerical core dependency-free. Project complete local years and clip
+UTC hours after decoding the complete local day.
+
 ## Outcomes & Retrospective
 
 QP0 reduced the matched full-precision distribution from 7.727 to 2.507 GB.
@@ -53,6 +61,10 @@ QP1 added 18.87 MB across both networks, retaining 3.06× compression
 against the exact control. Every held-out station passed. The selected
 profile cost 0.058% more than the smallest development arm, inside the
 predefined tolerance for preferring linear weights.
+
+QP2 read every selected QP1 station, and a separate implementation
+matched Rust on 660,327 hours including flags. The exporter must now
+produce v1 files and validate them through `StationReader::open`.
 
 ## Context and Orientation
 
@@ -72,14 +84,11 @@ QP2 inherits the [decoder examples](../work-packages/20261231-quantized-parquet-
 and the profile in the contract. Keep the research footer distinct
 from the proposed distribution.
 
-**QP2 · Decoder.** Create `crates/cligen-hourly-parquet` with a checked
-day decoder, projected daily reads and bounded UTC hour cursors.
-Exercise default and core-only builds from a separate consumer crate.
-Check malformed pages, unsupported profiles, time boundaries, concurrent
-cursors, random seeks, and projected versus full scans. Require byte-for-byte
-agreement of decoded outputs between retrieval paths. Read all golden
-rows with DuckDB or another independent implementation. Include a
-portable example for users working without Rust.
+**QP2 · Decoder.** The [crate](../../crates/cligen-hourly-parquet/README.md)
+implements the checked core, projected reads and independent cursors.
+The [external consumer](../work-packages/20261231-quantized-parquet-qp2/consumer/)
+and [portable example](../work-packages/20261231-quantized-parquet-qp2/examples/)
+exercise the two build configurations and independent interpretation.
 
 **QP3 · Producer.** Add a restartable Rust export stage keyed by source
 digests, encoder revision, profile and station. Verify the catalog
@@ -109,15 +118,19 @@ cargo fmt --manifest-path "$m" --check
 cargo clippy --locked --release --manifest-path "$m" --all-targets -- -D warnings
 cargo test --locked --release --manifest-path "$m"
 bash "$w/replay.sh"
-bash "${w}-qp1/replay.sh"
+bash "${w}-qp2/replay.sh" # includes QP1 replay
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
+cargo llvm-cov --workspace --lcov --output-path target/lcov.info
+cargo crap --workspace --lcov target/lcov.info --exclude 'tests/**' --fail-above
 ```
 
 Expect all deterministic receipts to match. QP0 retains four layouts and
 timing tables. QP1 retains four development arms and one confirmation arm
-in a separate workspace. For each successor
+in a separate workspace. QP2 verifies both subsets through the reader.
+Run the workspace tests and coverage sequentially because some legacy
+fixtures share output paths. For each successor
 add exact commands and thresholds to a new package before execution.
 
 ## Validation and Acceptance
@@ -144,7 +157,7 @@ are machine-dependent.
 
 ## Interfaces and Dependencies
 
-QP0 uses Rust Arrow/Parquet, Rayon, SHA-256 and DuckDB CLI. The proposed
+QP0 uses Rust Arrow/Parquet, Rayon, SHA-256 and DuckDB CLI. The
 decoder depends on the published [schema](../specifications/SPEC-QUANTIZED-PARQUET.md)
 and standard Parquet metadata. Application adapters own downstream
 conventions such as snow phase, units and storm segmentation.
@@ -153,4 +166,6 @@ Revision 2026-12-31 — Established the QP0–QP4 sequence and recorded the
 full-population packing decision and open precision issues.
 
 Revision 2026-12-31 — Recorded the QP1 decision, fixtures and replay.
-The next implementation step is the standalone decoder.
+
+Revision 2026-12-31 — Verified the QP2 reader and documented the QP3
+handoff and sequential validation commands.

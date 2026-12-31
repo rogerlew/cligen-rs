@@ -13,8 +13,9 @@ historical weather. It makes no claim to recover subhourly storm structure.
 
 The proposed schema ID is `cligen-observed-hourly-v1`. QP0 selected a
 physical representation. [QP1](../work-packages/20261231-quantized-parquet-qp1/package.md)
-froze the precision rules for QP2. Reserve the v1 identifier until
-conformance tests pass. Keep [observed Parquet v2](SPEC-OBSERVED-PARQUET.md), the
+froze the precision rules. [QP2](../work-packages/20261231-quantized-parquet-qp2/package.md)
+implements the v1 reader and synthetic conformance files. QP3 will
+produce distribution files. Keep [observed Parquet v2](SPEC-OBSERVED-PARQUET.md), the
 [station research archives](SPEC-STATION-CLIMATE.md), [SNOTEL](SPEC-SNOTEL.md)
 and [lossless explorer downloads](SPEC-STATION-EXPLORER.md#e2-record-partitions)
 unchanged. The [storm codec](SPEC-DAILY-CODEC.md) remains deferred.
@@ -235,7 +236,11 @@ disjoint. Review may overlap either. Decode two-bit grades with
 Carry nullable SNOTEL `reported_tmin_c`, `reported_tmax_c` and
 `reported_precip_mm` as DOUBLE with nullable INT32 `tmin_grade`,
 `tmax_grade`, `precip_grade` and nullable BOOLEAN `pulse_rejected`.
-A missing grade may also be encoded as 0. Keep `porter_action` as a
+A missing grade may also be encoded as 0, including a GHCN grade
+without a corresponding daily report. Preserve this distinction from
+null. The extrema ordering rule applies to assembled references.
+Original reported controls can conflict and must survive unchanged.
+Keep `porter_action` as a
 nullable string from [Porter Canyon](SPEC-SNOTEL.md#porter-canyon-reconciliation).
 Keep GHCN `timing_review` as nullable BOOLEAN. Null means unlisted,
 false means listed without weak timing and true means weak timing.
@@ -245,7 +250,7 @@ must retain the authoritative archives.
 
 ## Standalone Rust decoder
 
-Propose `cligen-hourly-parquet` as a separate Rust crate. A small core
+The [cligen-hourly-parquet crate](../../crates/cligen-hourly-parquet/README.md)
 decodes checked day views into caller-owned buffers. The default
 `parquet` feature adds Arrow/Parquet and Zstd, footer parsing, projection
 and row-group selection. Offer Arrow batches behind an adapter and
@@ -254,16 +259,17 @@ No dependency on the generator, Forest, DuckDB, network services or GIS.
 
 ```rust
 let reader = StationReader::open(file, Limits::default())?;
-let daily = reader.days(local_dates, DailyFields::PRECIP_TOTAL)?;
+let daily = reader.days(local_dates, DailyFields::PRECIP_TOTAL);
 let fields = Channels::PRECIP | Channels::AIR | Channels::WIND;
-for block in reader.hours(utc_range, fields, Quality::Include)? {
-    let hours = block?;
-    // Hour starts are UTC. Unavailable bearings and clipped slots stay distinct.
+for result in reader.hours(utc_range, fields, Quality::Include) {
+    let hour = result?;
+    // Each UTC interval start carries its original local date and hour.
 }
 ```
 
-This is proposed API syntax. `open` accepts an owned random-access
-source such as a file or byte buffer. `metadata()` returns validated
+`open` accepts an owned, immutable `Read + Seek + Send + 'static`
+source such as a file or a cursor over bytes. `open_qp1` is a separate
+entry point for the QP1 bounded-linear experiment. `metadata()` returns validated
 station identity, span, clock, source, profile and approximation
 semantics. `days` and `hours` take half-open ranges. Empty intersections
 produce an empty iterator. A day view exposes its 24-bit validity even
@@ -273,11 +279,24 @@ optional. Requested quality includes raw availability, all masks,
 applicable grades, methods and controls. Report approximation through
 the profile independently of reconstruction status.
 
+Dates are signed i32 epoch days. UTC ranges use signed i64 epoch hours.
+Both origins are 1970-01-01. The iterator yields one result per day or
+hour and stops at an error. `daily` optionally includes reported controls.
+`year_batches` returns projected Arrow batches of entire overlapping
+years, including reference columns. It checks schema and page envelopes.
+Use `verify` for full content checks before using the raw batch adapter.
+The core-only build accepts `EncodedDay` and fills `Samples` in place.
+On failure discard that output.
+
 Read only intersecting year groups. Project required references, masks
 and codes for selected channels. Daily-only scans skip hourly data.
 Read wind speed and direction together on a vector request. Bound memory
 by one year per cursor and configurable limits on footer, page and
-decompressed sizes. Check integer bounds before allocation. Support
+decompressed sizes. Default ceilings are 8 MiB of footer, 2 MiB per
+compressed or uncompressed page body and 16 MiB per projected year,
+charging the larger of the compressed and uncompressed chunk sizes
+per column. These are input budgets. Arrow buffers, typed output and
+file metadata also occupy memory. Check integer bounds before allocation. Support
 independent concurrent cursors and deterministic sequential, chunked,
 leap-day and random reads. A full verification mode scans all fields.
 
@@ -289,7 +308,7 @@ errors with station, date and field when known. Never silently reorder,
 clip physical outliers, invent a missing value or enforce dew ≤ air by
 altering the historical record. Report any new inconsistency in the
 precision audit. A row projection validates its dependencies only.
-Unknown optional extension columns may be skipped. Changes to units,
+Unknown flat extension columns may be skipped. Changes to units,
 clock semantics, flags, null semantics or quantization require a new
 profile or major schema as applicable.
 
