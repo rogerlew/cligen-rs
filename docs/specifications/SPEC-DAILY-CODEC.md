@@ -8,8 +8,10 @@ How few bytes per station-year can reproduce the timing, water balance
 and erosive effects of a measured or reconstructed climate record? An
 encoder sees the actual chronology. A decoder must replay a requested
 range deterministically using the encoded file alone. The first consumer
-is wepp-forest-rs. The primary experiment tests whether **one storm
-start per local day**, with carryover and overlap, is sufficient.
+is wepp-forest-rs. Optimize for hydrologic fidelity at **20× smaller
+complete files**. Start with lossy hourly observations. Test whether
+**one storm start per local day**, with carryover and overlap, can beat
+that representation. Treat exact hourly storage as a benchmark.
 
 This is a separate, versioned historical product. Preserve the CLIGEN
 generator, its random streams, the station databases and the existing
@@ -51,6 +53,19 @@ can confer observed status on a reconstructed hour.
 The encoder is an offline Rust research tool. Prefer a single indexed file
 for distribution. The following are logical requirements. DC7 selects the
 byte layout after measuring real compressed files.
+
+Allow an hourly block to encode a daily mass, a wet-hour bitmap and
+quantized relative weights instead of fitting a continuous storm.
+For a dry day omit the weights. For a positive total require at least
+one wet slot. Decode each wet amount in proportion to its weight.
+For integer output allocate the remaining ticks deterministically
+with at least one tick per positive slot or use the exact escape.
+The [synthetic screen](../work-packages/20261231-daily-codec-synthetic/package.md)
+used real-valued shares for the model input. Production tick closure,
+source continuity and arbitrary access still require verification.
+Use the same decoded daily controls, masks and range semantics on all
+paths. Never manufacture separately identifiable storms from a bitmap.
+If a consumer needs source boundaries, carry and charge those explicitly.
 
 | Record | Content |
 |---|---|
@@ -133,12 +148,13 @@ shared with the consumer. Test a separate minimal downstream build.
   absent continuations or inconsistent totals. No network, inference,
   implicit RNG, silent defaults or repairs in the decoder.
 
-In [Forest at 43c919f9](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/43c919f91ddf0e1b483855abf6f43f19dbfd2f87/docs/run-files/v1/hillslope.md#timed-rain),
+Target [distributed Forest at 45e406fc](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/45e406fc72e142d80d8072e95c5e7e92e6f748bb/docs/run-files/v1/hillslope.md#timed-rain).
+In that configuration
 untimed rain uses midnight for ordinary hourly placement. Winter has
 a separate clock. Existing timed events have uniform rates. Dated
 breakpoints and whole timed events have different source identities.
 Test both as controls. Prefer a thin in-memory adapter to the
-[timed precipitation path](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/43c919f91ddf0e1b483855abf6f43f19dbfd2f87/src/continuous/precipitation.rs).
+[timed precipitation path](https://github.com/wepp-in-the-woods/wepp-forest-rs/blob/45e406fc72e142d80d8072e95c5e7e92e6f748bb/src/continuous/precipitation.rs).
 Forest owns routing, phase, infiltration and snow. Count precipitation
 once. Never combine decoded arrivals with a second untimed input.
 

@@ -13,7 +13,8 @@ of these outcomes.
 ## Progress
 
 - [x] 2026-12-31 00:40 UTC. Inspected both B5 calendars and the Forest interface. Recorded the [design](../work-packages/20261231-daily-codec-design/package.md) and [proposed contract](../specifications/SPEC-DAILY-CODEC.md).
-- [ ] DC0 — Preregister the study and establish eligible records.
+- [x] 2026-12-31 00:53 UTC. [DC0-S](../work-packages/20261231-daily-codec-synthetic/package.md) ran the first synthetic precipitation screen on distributed Forest.
+- [ ] DC0 — Expand the sensitivity study, preregister station evaluation and establish eligible records.
 - [ ] DC1 — Census storm structure and quantify the limits of one start.
 - [ ] DC2 — Build the reference decoder and benchmark controls.
 - [ ] DC3 — Compare storm representations at equal storage cost.
@@ -38,7 +39,8 @@ depth. Require a forcing equivalence test before interpreting runoff.
 
 ## Decision Log
 
-- Use one newly initiated storm per date with unrestricted carry-in
+- Start with lossy compression at the original hourly clock. Use
+  one newly initiated storm per date with unrestricted carry-in
   and additive overlap as the primary compact hypothesis. Keep the
   unrestricted comparator. Let the frequency and consequences of
   exceptions determine whether the fixed slot survives.
@@ -56,8 +58,12 @@ depth. Require a forcing equivalence test before interpreting runoff.
 
 ## Outcomes & Retrospective
 
-Design and input inventory only. No fitted codec, measured compression
-ratio, model accuracy or Forest compatibility claim yet. At DC8 record
+The initial warm-rain screen compared 240 year runs. Eight-bit weights
+used 20.95× less space than dense hourly rain and 1.17× less after
+compressing both sides with Zstandard. The maximum aggregate response
+error over the decks and endpoints was 0.196%. The road had only six
+positive hourly-reference blocks. This leaves whole-file compression,
+other weather, wet climates and real station performance open. At DC8 record
 which fields earned their storage, how often fallback ran and where
 the validated use ends.
 
@@ -86,6 +92,34 @@ panels labeled as previously used.
 ## Plan of Work
 
 ### DC0 — Protocol, splits and clocks
+
+First extend the [synthetic study](../work-packages/20261231-daily-codec-synthetic/protocol.md).
+Pin `feature/distributed-hillslope-hydrology` at the tested revision.
+Set `distributed_hydrology = true` and hourly balance explicitly.
+Check upwind and D6 markers. Use a new sequence design before looking
+at its responses. Vary wet-hour density, long frontal rain, burst
+strength, dry gaps, antecedent wetness and surface conductivity.
+Include frequent storms near infiltration thresholds, overlapping
+sources, mixed phase and rain on snow. Pair a timing shift with an
+unchanged shape and separately perturb amplitude at fixed times.
+Test 4-, 6- and 8-bit wet-hour shares, companding and adaptive
+exceptions. Vary temperature, moisture, solar and wind precision
+individually and together. Record the smallest representation that
+passes each runoff, peak, sediment and snow criterion and compare
+with plausible parameter uncertainty. Avoid counting repeat timings
+or mostly dry runs as independent positive-response evidence.
+
+Use **20× smaller complete files** as the working storage target.
+Preregister the operational denominator from the actual delivery
+workflow. For engineering scale a 365-day year of seven dense f32
+fields occupies 245,280 bytes. A 20× budget gives 12,264 bytes per
+station-year before any shared overhead is deducted. Include metadata,
+templates, masks, offsets, checksums and fallback payloads in measured
+totals. Compare with equivalent losslessly compressed hourly files
+at matched random access and report both ratios. Do not credit a
+codec for omitting fields or removing audit tables from the B5 source.
+Report totals and per-climate distributions including the wettest
+sites. If only dense storage clears 20×, say so.
 
 Write the protocol, analysis code skeleton, fixture manifest and a
 dated hash receipt before scoring. Name the estimands, sampling units,
@@ -160,7 +194,8 @@ curve against the pinned Forest implementation and document differences.
 
 ### DC3 — Timing and shape at fixed cost
 
-Cross the viable DC1 start policies with these representations. Separate
+Start with the DC0 lossy hourly shortlist at fixed timing. Cross the
+viable DC1 start policies with these additional representations. Separate
 the benefit of moving onset from the benefit of changing shape. At each
 step compare both a high-precision fit and the actual quantized decode.
 
@@ -267,11 +302,12 @@ store=docs/work-packages/20261230-cligen-build-b5/raw/build
 export PATH="$PWD/docs/work-packages/20261226-ghcn/raw/hourly/national/bin:$PATH"
 set -o pipefail
 bash "$design/inventory.sh" "$store" | cmp - "$design/artifacts/inventory.json"
-git -C ../wepp-forest-rs rev-parse HEAD
+git -C ../wepp-forest-rs rev-parse origin/feature/distributed-hillslope-hydrology
 ```
 
-Expect silent equality and Forest `43c919f91ddf0e1b483855abf6f43f19dbfd2f87`
-for the design inspection. Record and review any revision change.
+Expect silent equality and Forest `45e406fc72e142d80d8072e95c5e7e92e6f748bb`
+for DC0-S. Record and review any revision change. Use a separate
+checkout and the [pilot replay](../work-packages/20261231-daily-codec-synthetic/package.md#scope-and-replay).
 Next create `docs/work-packages/YYYYMMDD-daily-codec-dc0/` with a
 protocol, calendar fixtures, split ledger, analysis plan and exact
 replay command. No codec executable exists at design time. Add the
@@ -368,3 +404,7 @@ phase. The initial study requires no acquisition or production changes.
 
 Revision 2026-12-31. Established DC0–DC8, the timed replay hypothesis,
 reference experiments and independent confirmation boundary.
+
+Revision 2026-12-31 DC0-S. Prioritized lossy hourly encoding, measured
+the distributed Forest sensitivity to rain resolution and defined the
+whole-file 20× comparison.
