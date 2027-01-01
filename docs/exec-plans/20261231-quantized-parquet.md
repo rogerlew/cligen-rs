@@ -15,7 +15,7 @@ explicit so two applications recover the same weather.
 - [x] 2026-12-31 15:50 UTC — [QP1](../work-packages/20261231-quantized-parquet-qp1/package.md) froze precision, published decoder vectors and reproduced all receipts.
 - [x] 2026-12-31 16:16 UTC — [QP2](../work-packages/20261231-quantized-parquet-qp2/package.md) verified the standalone Rust reader on both station networks.
 - [x] 2026-12-31 16:58 UTC — [QP3](../work-packages/20261231-quantized-parquet-qp3/package.md) built both networks twice and verified reuse, repair and byte identity.
-- [ ] QP4 — Verify downstream use, interoperability and reproducible delivery.
+- [x] 2027-01-01 01:10 UTC — [QP4](../work-packages/20261231-quantized-parquet-qp4/package.md) reproduced the private release offline and verified SQL and Rust consumers.
 
 ## Surprises & Discoveries
 
@@ -34,6 +34,10 @@ Some GHCN controls encode an unavailable grade as zero. Original
 SNOTEL minimum and maximum reports sometimes conflict. Keep both
 forms intact when reading the stored controls.
 
+At 11,871 of 94,975 shared UTC hours the four example stations disagreed
+on the local date. Keep local dates for daily controls and UTC interval
+starts for simultaneous forcing.
+
 ## Decision Log
 
 Retain Parquet. Choose fixed-width hourly arrays for the first profile.
@@ -50,12 +54,16 @@ Give v1 and the QP1 experiment distinct reader entry points. Keep the
 numerical core dependency-free. Project complete local years and clip
 UTC hours after decoding the complete local day.
 
+Deliver the catalog and station folder together. Pin the catalog digest
+separately. Expose a typed callback with the common UTC span, in request
+order. Keep unit conversions in the example application.
+
 ## Outcomes & Retrospective
 
 QP0 reduced the matched full-precision distribution from 7.727 to 2.507 GB.
 The 3.08× result includes controls and provenance. The earlier synthetic
-20× comparison used a different denominator and weather subset. Actual
-application sensitivity and final release size are still open.
+20× comparison used a different denominator and weather subset. Application
+sensitivity remains open. QP3 measured final release size.
 
 QP1 added 18.87 MB across both networks, retaining 3.06× compression
 against the exact control. Every held-out station passed. The selected
@@ -70,6 +78,11 @@ Two independent builds with ten and seven workers matched on every
 byte. The complete release including the catalog totals 2,526,860,003
 bytes. A verified no-op takes about 25 s because it still hashes all
 input and output files. Keep this integrity check in the private build.
+
+QP4 reproduced every byte from a clean checkout. The Rust and DuckDB
+daily summaries reconciled 325,427,975 hours. All four hourly histories
+met the precision limits, and the converted depths and energies summed
+back to daily totals within rounding error. This completes QP0–QP4.
 
 ## Context and Orientation
 
@@ -100,12 +113,11 @@ uses B5 and E2 as read-only inputs. Keep its own restartable station
 store and atomic pointer separate from reconstruction. Compare cold
 builds, no-op behavior and targeted repair with the [QP3 replay](../work-packages/20261231-quantized-parquet-qp3/replay.sh).
 
-**QP4 · Consumers.** Demonstrate a SQL daily extraction, a multi-site UTC
-join across offsets and an external Rust simulation input adapter.
-Document conversions, remaining error and provenance. Test fresh-checkout
-reproduction without downloading new weather. Keep claims about hydrologic
-response separate until a consumer-specific paired study is authorized.
-Approval of public distribution is separate from a local build.
+**QP4 · Consumers.** The [external Rust application](../../research/hourly-forcing/README.md)
+and [SQL examples](../work-packages/20261231-quantized-parquet-qp4/daily.sql)
+exercise a relocated delivery. Replay compares it with the private QP3
+release and checks [UTC alignment](../work-packages/20261231-quantized-parquet-qp4/utc.sql).
+Public distribution and hydrologic response studies remain separate.
 
 ## Concrete Steps
 
@@ -121,6 +133,7 @@ cargo test --locked --release --manifest-path "$m"
 bash "$w/replay.sh"
 bash "${w}-qp2/replay.sh" # includes QP1 replay
 bash "${w}-qp3/replay.sh"
+bash "${w}-qp4/replay.sh"
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
@@ -132,6 +145,7 @@ Expect all deterministic receipts to match. QP0 retains four layouts and
 timing tables. QP1 retains four development arms and one confirmation arm
 in a separate workspace. QP2 verifies both subsets through the reader.
 QP3 regenerates the intake and writes two private stores for comparison.
+QP4 requires the original QP3 distribution and cached Cargo dependencies.
 Run the workspace tests and coverage sequentially because some legacy
 fixtures share output paths. For each successor
 add exact commands and thresholds to a new package before execution.
@@ -175,3 +189,6 @@ handoff and sequential validation commands.
 
 Revision 2026-12-31 — Recorded local v1 publication and the QP3 replay.
 QP4 will use the release catalog and distribution reader directly.
+
+Revision 2027-01-01 UTC — Closed QP4 with the committed offline replay,
+consumer examples and five matching receipts.

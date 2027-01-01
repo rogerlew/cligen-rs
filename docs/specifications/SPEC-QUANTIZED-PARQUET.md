@@ -16,7 +16,9 @@ physical representation. [QP1](../work-packages/20261231-quantized-parquet-qp1/p
 froze the precision rules. [QP2](../work-packages/20261231-quantized-parquet-qp2/package.md)
 implements the v1 reader and synthetic conformance files.
 [QP3](../work-packages/20261231-quantized-parquet-qp3/package.md) produced
-the private distribution. Keep [observed Parquet v2](SPEC-OBSERVED-PARQUET.md), the
+the private distribution. [QP4](../work-packages/20261231-quantized-parquet-qp4/package.md)
+verified offline reproduction, daily SQL and multi-site simulation inputs.
+Keep [observed Parquet v2](SPEC-OBSERVED-PARQUET.md), the
 [station research archives](SPEC-STATION-CLIMATE.md), [SNOTEL](SPEC-SNOTEL.md)
 and [lossless explorer downloads](SPEC-STATION-EXPLORER.md#e2-record-partitions)
 unchanged. The [storm codec](SPEC-DAILY-CODEC.md) remains deferred.

@@ -14,27 +14,14 @@ The station-file schema version, station-model identifier, generation
 profile, and typed-output schema version are independent compatibility
 axes. A revision of one does not imply a revision of another.
 
-## Quantized hourly Parquet for historical replay
-
-Follow the [schema and decoder contract](specifications/SPEC-QUANTIZED-PARQUET.md)
-and [execution plan](exec-plans/20261231-quantized-parquet.md).
-The [full-archive packing benchmark](work-packages/20261231-quantized-parquet/package.md)
-selected fixed 24-byte arrays. The [precision study](work-packages/20261231-quantized-parquet-qp1/package.md)
-froze the numerical rules. The [Rust decoder](../crates/cligen-hourly-parquet/README.md)
-passed [QP2](work-packages/20261231-quantized-parquet-qp2/package.md).
-
-[QP3](work-packages/20261231-quantized-parquet-qp3/package.md) produced the private two-network distribution.
-
-**QP4** verifies daily SQL, hourly UTC and simulation consumers against
-that distribution, then checks fresh-checkout reproduction and delivery.
-
 ## Daily climate codec for historical replay
 
 **Deferred after the [synthetic Forest pilot](work-packages/20261231-daily-codec-synthetic/package.md).**
-If resumed, start with hourly quantization that preserves wet-hour timing
-and daily precipitation totals. The [study plan](exec-plans/20261231-daily-codec.md)
+The [private hourly Parquet release](work-packages/20261231-quantized-parquet-qp4/package.md)
+preserves wet-hour timing and daily precipitation totals. If the study
+resumes, compare its decoded inputs against full precision in Forest. The [study plan](exec-plans/20261231-daily-codec.md)
 and [decoder proposal](specifications/SPEC-DAILY-CODEC.md) remain available
-for reference. The separate Parquet work above retains hourly chronology.
+for reference.
 
 ## Reproducible climate database builds
 
