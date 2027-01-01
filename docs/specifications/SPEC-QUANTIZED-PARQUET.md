@@ -353,3 +353,17 @@ freezing crossing, north, calm, missing direction, offset year crossover,
 a partial day and leap day. Test a daily-only consumer and a separate
 hourly Rust application. Rebenchmark complete files after any precision
 changes. See [next packages](../exec-plans/20261231-quantized-parquet.md#plan-of-work).
+
+## Simulation input example
+
+The [QP4 consumer](../../research/hourly-forcing/README.md) accepts a
+relocated release directory and a separately trusted catalog SHA-256.
+Use the pair of network and original station ID to select sites. Join
+the half-open UTC intersection, including partial local days. Emit one
+complete set of sites per UTC interval or return an error. Convert each
+hour to kelvin, fractional RH, precipitation depth in metres, mean solar
+flux in W/m² and wind in m/s. With bearing θ measured clockwise from
+north, eastward and northward components are −speed × sin(θ) and
+−speed × cos(θ). Leave both components missing for an absent bearing.
+Keep local indices, masks, control information and release identity with
+the forcing. Consumers choose phase, subhourly structure and snow policy.
