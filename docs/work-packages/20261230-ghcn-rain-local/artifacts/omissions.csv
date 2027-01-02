@@ -1,0 +1,9 @@
+network,midnight,model,stations,low,mean_imbalance,min_omitted_bias_pct,max_omitted_bias_pct
+USC,false,C3,256,110,0.030896,2.096,3.026
+USC,false,C5,256,118,0.028049,0.259,1.196
+USC,true,C3,256,124,0.030141,-3.466,-2.059
+USC,true,C5,256,132,0.027703,-4.124,-3.099
+USW,false,C3,93,32,0.029442,6.385,10.97
+USW,false,C5,93,39,0.023921,-3.294,0.794
+USW,true,C3,93,41,0.030692,-5.776,-1.207
+USW,true,C5,93,49,0.027001,-14.504,-10.793

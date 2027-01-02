@@ -14,6 +14,72 @@ The station-file schema version, station-model identifier, generation
 profile, and typed-output schema version are independent compatibility
 axes. A revision of one does not imply a revision of another.
 
+## Daily climate codec for historical replay
+
+**Deferred after the [synthetic Forest pilot](work-packages/20261231-daily-codec-synthetic/package.md).**
+The [private hourly Parquet release](work-packages/20261231-quantized-parquet-qp4/package.md)
+preserves wet-hour timing and daily precipitation totals. If the study
+resumes, compare its decoded inputs against full precision in Forest. The [study plan](exec-plans/20261231-daily-codec.md)
+and [decoder proposal](specifications/SPEC-DAILY-CODEC.md) remain available
+for reference.
+
+## Reproducible climate database builds
+
+Make the GHCN v4 and SNOTEL v3 databases reproducible offline from
+a clean checkout and a portable input snapshot. Preserve the current
+archives and caches until independent recovery is proven. Follow the
+[build specification](specifications/SPEC-CLIGEN-BUILD.md) and
+[execution plan](exec-plans/20261230-cligen-build.md).
+
+[B0](work-packages/20261230-cligen-build-b0/package.md) froze the reference signatures and disk budget.
+[B1](work-packages/20261230-cligen-build-b1/package.md) verified the Rust engine on synthetic stations.
+[B2](work-packages/20261230-cligen-build-b2/package.md) verified the portable snapshot offline.
+[B3](work-packages/20261230-cligen-build-b3/package.md) reproduced all GHCN scientific tables and verified the changed source hashes.
+[B4](work-packages/20261230-cligen-build-b4/package.md) reproduced all 652 SNOTEL station signatures and verified the six summaries by serial recalculation.
+[B5](work-packages/20261230-cligen-build-b5/package.md) rebuilt the pair from relocated inputs and reused all 24 stages. All 1,729 hourly station signatures matched.
+[B6](work-packages/20261230-cligen-build-b6/package.md) verified targeted fixture changes and recovery after cleanup of a disposable national store.
+
+Keep the new pair private. The verified GHCN source digests and SNOTEL
+serial reductions differ from strict B0. Preserve the historical releases.
+For future national input revisions, map station, donor and grid dependencies
+to individual partitions before relying on station-level incremental builds.
+
+## Observed U.S. hourly forcing
+
+Use the [SNOTEL climate v3 archive](work-packages/20261230-snotel-porter/package.md) for retrospective station research. Validate timing with more direct hourly gauges. Check PRISM gauge dependence, strong winds, prolonged zero humidity, SWINV energy bias and concurrent outages in Alaska before making transfer claims. Validate the Dsb correction factors against independent subhourly rainfall, particularly outside the warm season. Keep the unmasked data out of validation. The existing holdouts are spent.
+
+Extend the [Rust hourly imputation engine](work-packages/20261228-ghcnh-imputation/package.md)
+for 1980–2025. Freeze station and time exclusions and test gauge lags
+against the [regional storm controls](work-packages/20261228-ghcnh-imputation/artifacts/regional-development.md).
+Evaluate wet-spell recovery, heavy rain, station water balance, auxiliary
+forcing and uncertainty before daily delivery.
+Keep external comparisons isolated under
+the [fresh-agent protocol](work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
+Interpret the [timed 41-site hourly benchmark](work-packages/20261228-ghcnh-imputation/artifacts/hourly-comparison.md) separately from daily delivery.
+Use the [chained imputation results](work-packages/20261228-ghcnh-imputation/artifacts/epistat-results.md) to check wet recall and volume bias in long gaps.
+Retain T14 with T13 fallback as the selected candidate. The [64-station validation](work-packages/20261228-temperature-validation/results.md) found mixed hourly evidence for T14. Address midnight continuity on development data. Disclose possible reuse of station observations in PRISM and ERA5 when reporting retrospective accuracy.
+Keep partial PRISM switching experimental after the [six-hour taper trial](work-packages/20261228-air-taper/results.md). Any replacement must jointly check changes at the switch, adjoining hours and daily extrema on separate dates.
+Freeze independent evaluation before national confirmation. Reserve
+1996–2025 for future normals and station parameter generation.
+Use the [national climate database](work-packages/20261229-station-national/package.md) for station reads. Evaluate sensitivity to screening, solar anomalies, storm draws and short records before operational use. Keep unmasked station data out of imputation benchmarks.
+Use the [rebuilt precipitation archive](work-packages/20261230-ghcn-rain-rebuild/package.md) for expanded retrospective profiles. Investigate weak hourly timing on large daily adjustments before using estimated peaks as event intensities. Use the [precipitation assessment](work-packages/20261230-ghcn-rain-o7/results.md) for performance evidence. Keep monthly evidence and peak grades distinct. Track false wet estimates and wet-spell frequency when adding proportional controls. Investigate selective rain reporting in incomplete blocks and verify the Indian Springs outlier. Keep heavy-storm peak bias separate from monthly depth.
+Keep [I0 hourly peak adjustments](work-packages/20261229-hourly-peaks/results.md) external to generation. Check physical recovery against independent subhourly records before extending to unsupported climates.
+Keep Fullhart for supported stations after the [I7 station test](work-packages/20261229-hourly-peaks-i7/results.md). Test TimePk and summer peak bias on longer records with fresh confirmation. Evaluate [I6 multiple pulses](work-packages/20261229-hourly-peaks-i6/results.md) separately for WEPP-Forest replay against uniform forcing.
+Keep the [R2 rate model frozen](work-packages/20261229-rate-validation/results.md) pending stronger independent evidence on distribution accuracy. Retain I3 for trajectories.
+Follow the [campaign plan](exec-plans/20261226-ghcn.md).
+
+## Combined GHCN and SNOTEL explorer
+
+Build [one research explorer](specifications/SPEC-STATION-EXPLORER.md) for
+the two station climate archives. Follow the [execution plan](exec-plans/20261230-station-explorer.md)
+and [package acceptance tests](specifications/SPEC-STATION-EXPLORER.md#work-packages).
+
+1. **E3** compares two to four stations over common periods using the
+   [record downloads](work-packages/20261231-station-explorer-e2/package.md).
+   Check local daily intersections, complete months and common UTC hours.
+2. **E4** verifies the static build, downloads, version history and methods
+   against both archives. Keep public hosting separate.
+
 ## Observed daily and hourly Parquet
 
 **Queued for separate operator decisions · H5 and H6.**

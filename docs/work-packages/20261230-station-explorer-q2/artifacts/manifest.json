@@ -1,0 +1,16 @@
+{
+  "assets": {
+    "links.parquet": {
+      "bytes": 159535,
+      "sha256": "9409f9e34a9847833e921fb51d6d1fb7ec798e13fc4b66359a4b76057f8f7262"
+    },
+    "receipts.json": {
+      "bytes": 11185,
+      "sha256": "463dc3c3dce18f129cef7aaf34d0e1f4a3fac6ebf7464852d96c5e335fe0e638"
+    }
+  },
+  "format": "station-explorer-q2-v1",
+  "grade_policy": null,
+  "q1_manifest_sha256": "8115b217aaf838bf952fb7ea2743487047cbb3413063581656b444bab27382ae",
+  "release": "ghcn-v2-snotel-v3"
+}

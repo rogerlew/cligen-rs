@@ -1,0 +1,4 @@
+10 workers 0.474095 s
+1 workers 2.506230 s
+10 workers 0.453862 s
+10 workers 0.466385 s

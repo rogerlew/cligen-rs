@@ -1,0 +1,24 @@
+[package]
+name = "cligen-hourly-parquet"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Checked daily and hourly access to quantized CLIGEN station weather"
+
+[features]
+default = ["parquet"]
+parquet = ["dep:parquet", "dep:arrow-array", "dep:arrow-schema", "dep:chrono", "dep:bytes", "dep:serde", "dep:serde_json", "dep:polars-parquet-format"]
+
+[dependencies]
+arrow-array = { version = "=59.1.0", optional = true }
+arrow-schema = { version = "=59.1.0", optional = true }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"], optional = true }
+bytes = { version = "1", optional = true }
+parquet = { version = "=59.1.0", default-features = false, features = ["arrow", "zstd", "snap"], optional = true }
+polars-parquet-format = { version = "=0.1.0", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", features = ["float_roundtrip"], optional = true }
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }

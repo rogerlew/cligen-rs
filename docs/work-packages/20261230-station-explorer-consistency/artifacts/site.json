@@ -1,0 +1,18 @@
+{
+  "release": "ghcn-v2-snotel-v3",
+  "payload_sha256": "a708bdebdbc4635a5d9f456b3faf13d4061770f0680c8f6312d7012013e588a0",
+  "station_profiles": 854,
+  "relief": true,
+  "assets": {
+    "US-Atlas-LICENSE.txt": "8048290dfdb6e83fbed17e8985c8cfc4ce9da9b842642f3d3e497280790cfa31",
+    "app.js": "b50e45baf8b90a76fbdc8e23a974e9aa2ce8dddb103928cdfb6dd597ae1e47f0",
+    "index.html": "289260432d7d70194a9249482a992be79b0a9a0396c7590a873775429642a0b9",
+    "map.js": "88aebb43ed7f3c7b45d8adab0dd18846232759d1348ba1c93b25d7ec312b1f27",
+    "profile.css": "6037a563607e5d3b1e5ab27b8018134dd048287b8b03a489682cf10a61dc6d85",
+    "profile.js": "a372ee271690e6935f7a24984f5360b40395f4c6edfdef5861d5c4657abc547e",
+    "relief.png": "21840753f0d0ed8d518f7283c80f7e21b3689bf8190b192a5c6f9130a4f72d1b",
+    "style.css": "200185db9f87eaeba29f462b3e55366f7090f8ea776e5ebef0ed7f99cd5d4da9",
+    "us2027.css": "9ef1158199e73a2e758dbed5c71c3f6eb06c39815183b0889f44cfd49da7aa4a",
+    "us2027.js": "a0ce494275312a39ea41836d7333a412eebabdf3e6466d5de40e961e67b642c9"
+  }
+}

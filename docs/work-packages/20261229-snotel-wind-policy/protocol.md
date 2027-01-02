@@ -1,0 +1,7 @@
+# SNOTEL wind policy acceptance checks
+
+Start at `beaec34f` on `feat/ghcn`. Apply the [development decision](../20261229-snotel-wind-hybrid/package.md) without changing the original database or its replay. This is an implementation check. No new model selection or holdout access.
+
+- Preflight the S8 roster, screened observations and grid against the original development digests. AWDB `period - 87649` converts the epoch and shifts interval ends to interval starts in local standard time since 1980. Stay inside the separate half-open speed and bearing ranges on the 1996–2021 S8 panel. Check leap day, both ends of support, gaps with surviving direction, calm, missing endpoints and later observations. Require 534 stations, 70,017,322 hours, 6,803,369 measured speeds and 7,800,060 measured bearings. No month or year completeness filter. Only source grades identify observations.
+- Test the measured history levels 0 and 6 against controls including 1, 5, 7 and 24. Check the forecast against the frozen hybrid arithmetic, including a peer and a long gap. Use only earlier observed vectors for N7 calibration. Require model codes to follow the emitted channels.
+- Expect no N7 hours on the existing snapshot. Compare the rebuilt samples, observed grades, support, warnings and original database checksum. Exercise positive routes on synthetic inputs. Reject any unexpected change. Keep the existing archive in place.

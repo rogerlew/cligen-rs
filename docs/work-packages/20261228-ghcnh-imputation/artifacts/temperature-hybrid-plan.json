@@ -1,0 +1,12 @@
+{
+  "base":"cad3fd1",
+  "design":"Development follow-up selected after examining T0-T9. Use unchanged temperature-preflight.csv windows, masks, local days, donors and seeds. Keep all observations fixed. No new sites, confirmation, tuning or precipitation changes.",
+  "T10":"Covered 41. T8 with linear interpolation only at a missing hour immediately bracketed by two visible observations.",
+  "T11":"Covered 41. T8 rescaled to the T9 temperature range only on completely missing local days. No single-hour override.",
+  "T12":"Primary hybrid on all 50. Combine T10 and T11 on the covered 41. Use T7 with the same single-hour override on the remaining nine.",
+  "T13":"All 50. T7 with the single-hour override. No PRISM inputs.",
+  "T14":"Sensitivity on covered 41. Same as T12 but move halfway from each original T8 value to the rescaled value.",
+  "rescale":"Use (value - T8 min) / (T8 max - T8 min) on each complete 24-hour local date with zero visible hours. Map endpoints exactly to T9 extrema. Constant T8 profile takes T9 midpoint. Leave incomplete dates unscaled. No artificial mask width or private truth in routing.",
+  "primary":"Compare equal-station average of Tmin and Tmax MAEs against T8 at the 41 covered stations. Compare T12 against T13 across all 50 and T13 against T7 outside coverage. Report paired wins and ties.",
+  "checks":"Pool hourly MAE, RMSE, signed bias, full versus partial extrema, range, timing, tails, freezing and crossing errors, observed-bracket singletons, gap widths and error of hourly temperature change across local midnight. Validate against T6-T9 frozen controls. Time one and ten workers and verify identical output bytes."
+}

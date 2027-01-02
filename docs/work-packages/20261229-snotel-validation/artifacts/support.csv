@@ -1,0 +1,16 @@
+fold,region,outage,fallback,bounded,sites,blocks,days,without_peer
+both,AK,false,true,false,4,100,107,51
+both,AK,true,true,true,4,8,67,43
+both,CONUS,false,false,false,114,5787,6214,4
+both,CONUS,true,false,true,114,447,5640,0
+station,AK,false,true,false,4,445,479,107
+station,AK,true,true,true,4,35,354,57
+station,CONUS,false,false,false,114,19484,20956,148
+station,CONUS,true,false,true,114,1528,20377,218
+station,CONUS,true,true,true,2,2,10,0
+time,AK,false,true,false,23,689,736,209
+time,AK,true,true,true,23,57,1018,304
+time,CONUS,false,false,false,504,25526,27407,114
+time,CONUS,true,false,false,9,9,120,0
+time,CONUS,true,false,true,504,1953,25607,167
+time,CONUS,true,true,true,5,5,27,0

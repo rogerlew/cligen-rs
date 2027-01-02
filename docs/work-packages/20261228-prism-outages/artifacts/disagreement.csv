@@ -1,0 +1,4 @@
+direction,pairs,p50_c,p95_c,at_least_one_c,at_least_two_c
+all,299,0.500534,1.851515,80,11
+loss,158,0.554618,2.011936,46,8
+return,141,0.46957,1.76143,34,3

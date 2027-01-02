@@ -1,0 +1,68 @@
+{
+  "schema": "cligen-build-fixture-v1",
+  "inputs": [
+    {
+      "id": "ghcn/A/rain",
+      "path": "ghcn-A-rain.json",
+      "bytes": 108,
+      "sha256": "04206b77fd67d05dbd04a1ce8dce5cea35f8a387ddfa8198408675cee05d52c1"
+    },
+    {
+      "id": "ghcn/A/rh",
+      "path": "ghcn-A-rh.json",
+      "bytes": 107,
+      "sha256": "ccc8d488b9058dc483f0a62d001b2e0868725e0cf63d4d83b1e954e127038ed2"
+    },
+    {
+      "id": "ghcn/B/rain",
+      "path": "ghcn-B-rain.json",
+      "bytes": 107,
+      "sha256": "ed69e2f1231845acf0f64da5d7102641277e4fc2ab7276abcf5f04e945828098"
+    },
+    {
+      "id": "shared/grid/rain",
+      "path": "shared-grid-rain.json",
+      "bytes": 106,
+      "sha256": "9d4c69e99bf1a4062dc10218b665dcd4125771b8ead83f902802bbf8ff32d250"
+    },
+    {
+      "id": "shared/grid/rh",
+      "path": "shared-grid-rh.json",
+      "bytes": 106,
+      "sha256": "4dbe465a6d95bdbfbe735338c665111778f2ef10c883f9200c61aa1d0968b48c"
+    },
+    {
+      "id": "snotel/C/rain",
+      "path": "snotel-C-rain.json",
+      "bytes": 107,
+      "sha256": "36cf541c533df656e663dc552ce5aeb5cfa843d4c3c4c117557bd88d33cdd943"
+    }
+  ],
+  "targets": [
+    {
+      "id": "ghcn/A/rain",
+      "fallbacks": [
+        "ghcn/B/rain",
+        "shared/grid/rain"
+      ]
+    },
+    {
+      "id": "ghcn/A/rh",
+      "fallbacks": [
+        "shared/grid/rh"
+      ]
+    },
+    {
+      "id": "ghcn/B/rain",
+      "fallbacks": [
+        "shared/grid/rain"
+      ]
+    },
+    {
+      "id": "snotel/C/rain",
+      "fallbacks": [
+        "shared/grid/rain"
+      ]
+    }
+  ]
+}

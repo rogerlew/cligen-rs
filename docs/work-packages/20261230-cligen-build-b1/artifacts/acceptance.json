@@ -1,0 +1,84 @@
+{
+  "snapshot_id": "a356832baab8b2badd12478fe9fcb4fae9eb4942fab221856d60c07fe11e7eaf",
+  "planned_before": 12,
+  "cold": {
+    "elapsed_ms": 585,
+    "counts": {
+      "rebuilt": 12
+    },
+    "resources": {
+      "admissible": true,
+      "estimated_peak_additional_bytes": 94371840,
+      "free_bytes": 18733981696,
+      "largest_child_peak_rss_bytes": 35340288,
+      "limiting_stage": "assemble/snotel",
+      "memory_bytes": 1073741824,
+      "parent_peak_rss_bytes": 4194304,
+      "planned_partitions": 12,
+      "reserve_bytes": 10737418240,
+      "sampled_peak_working_bytes": 2174996,
+      "scratch_bytes": 268435456,
+      "worker_limit": 8,
+      "workers": 6
+    }
+  },
+  "verified": {
+    "ghcn": {
+      "action": "verified",
+      "path": "releases/67f8795bf7d2e181cd37897559ea5ec7c49deb4a40d1040d9700ac761c8c9c24/climate.duckdb",
+      "release_id": "67f8795bf7d2e181cd37897559ea5ec7c49deb4a40d1040d9700ac761c8c9c24",
+      "stats": {
+        "filled": 4,
+        "first_utc_hour": 474767,
+        "keys": 78,
+        "last_utc_hour": 474792,
+        "logical_sha256": "bdf551e93fadb65f3bdd2352c8c523e154c684ea7accfea29ec2490b4e3ab0be",
+        "missing": 0,
+        "observed": 74,
+        "rows": 78
+      }
+    },
+    "snotel": {
+      "action": "verified",
+      "path": "releases/140288978f3ec2fabc09ca00b339fb152a02abb9742cd49b6c3c3622c84021bd/climate.duckdb",
+      "release_id": "140288978f3ec2fabc09ca00b339fb152a02abb9742cd49b6c3c3622c84021bd",
+      "stats": {
+        "filled": 1,
+        "first_utc_hour": 474767,
+        "keys": 26,
+        "last_utc_hour": 474792,
+        "logical_sha256": "bcd80388b84a873d4e06e156ed0b556489763e1aaf784a7b7440c1dc12ef475a",
+        "missing": 0,
+        "observed": 25,
+        "rows": 26
+      }
+    }
+  },
+  "warm": {
+    "elapsed_ms": 58,
+    "counts": {
+      "reuse": 12
+    },
+    "resources": {
+      "admissible": true,
+      "estimated_peak_additional_bytes": 0,
+      "free_bytes": 18732642304,
+      "largest_child_peak_rss_bytes": 0,
+      "limiting_stage": null,
+      "memory_bytes": 1073741824,
+      "parent_peak_rss_bytes": 3227648,
+      "planned_partitions": 0,
+      "reserve_bytes": 10737418240,
+      "sampled_peak_working_bytes": 0,
+      "scratch_bytes": 268435456,
+      "worker_limit": 8,
+      "workers": 0
+    }
+  },
+  "planned_after": 0,
+  "preview": {
+    "preview_only": true,
+    "bytes": 10294,
+    "files": 10
+  }
+}

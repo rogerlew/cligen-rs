@@ -1,0 +1,7 @@
+panel,source,stations,temperature_screen,in_joint_roster
+development,extended,268,2,0
+development,fallback,1164,63,0
+development,same_date,64,25,0
+validation,extended,71,0,0
+validation,fallback,267,8,0
+validation,same_date,30,8,0

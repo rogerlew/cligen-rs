@@ -1,0 +1,5 @@
+estimated,high,hours,with_max,above_max,conflict_sites
+false,false,6802177,6670694,3474,19
+false,true,1192,1001,853,10
+true,false,523209,9725,435,4
+true,true,1061,658,658,2

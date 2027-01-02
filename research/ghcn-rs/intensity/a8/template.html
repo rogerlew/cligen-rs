@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a generated storm · CLIGEN-RS A8</title>
+<style>
+/*BASE*/
+h1{max-width:1050px}
+.controls{justify-content:flex-start}
+label{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+label select{margin:0}
+.stat small{letter-spacing:0}
+#downloads{display:flex;flex-wrap:wrap;gap:9px 20px;font-size:15px}
+#stations{max-height:510px}
+#stations th{position:sticky;top:0}
+#stations td:first-child{min-width:160px;white-space:normal}
+#cards figure{padding:18px}
+#cards small{margin-top:8px}
+#stormkey{margin:0 0 12px}
+#history figure{padding:18px}
+#history .note{margin:8px 0 0}
+#measure tr:last-child,#gains tr:last-child{background:var(--ice)}
+.detail{font-size:16px}
+:focus-visible{outline:3px solid #47969c}
+@media(max-width:780px){.grid{grid-template-columns:1fr}#cards figure,#history figure{padding:12px}}
+@media print{#stations{max-height:none}.grid{grid-template-columns:1fr 1fr}}
+</style>
+<body>
+<nav aria-label="Report sections"><strong>CLIGEN-RS <span class="alt">/</span> Rainfall studies</strong>
+<div><a href="#profiles">Storms</a><a href="#test">Gauges</a><a href="#sim">Long runs</a><a href="#sites">Stations</a><a href="#method">Methods</a></div></nav>
+<header>
+<div class="eyebrow">A8 &nbsp; / &nbsp; Realized storm profiles &nbsp; / &nbsp; 30 and 100 years</div>
+<h1>How much of the peak survives storm generation?</h1>
+<p class="lead">The hourly model kept its advantage after we turned each daily total into a storm. Across 30,504 measured wet days, it reduced half-hour peak error by <strong class="alt">30%</strong> compared with measured MX.5P.</p>
+<p>The remaining weakness is duration. A single pulse can deliver the right amount of rain in half an hour and still miss hours of intermittent rain before and after it.</p>
+<div class="stats">
+<div class="stat"><span class="num">2.46 <small style="display:inline">mm/h</small></span><small>Mean absolute error in the wettest half-hour rate, down from 3.52 with MX.5P</small></div>
+<div class="stat"><span class="num alt">−1.8%</span><small>Bias in the sum of energy × peak rate on those days, versus +57.4% with MX.5P</small></div>
+<div class="stat"><span class="num">135 <small style="display:inline">of 138</small></span><small>National gauges where the hourly model reduced peak-rate error on matched dates</small></div>
+</div>
+</header>
+<main>
+<section id="profiles">
+<div class="eyebrow">01 &nbsp; / &nbsp; A closer look at the rainfall</div>
+<h2>Same total, different storm</h2>
+<p><a href="../20261230-station-alpha-a7/report.html">A7</a> estimated the fraction of a wet day’s rain that falls in its wettest half hour. A8 uses that fraction to set the shape of a storm. The example below takes a simulated day from a 100-year run and spreads its rainfall over time in two different ways.</p>
+<div class="row controls"><label>Climate <select id="climate"></select></label><label>Near <select id="depth"></select></label><button id="next">Next storm</button></div>
+<p class="note" id="choice" aria-live="polite"></p>
+<div class="grid" id="cards"></div>
+<div class="scroll" id="profileTable"></div>
+<p class="note">Both panels start at the onset of rain. Steps show five-minute average rates. Shading marks the wettest six consecutive bins. The vertical marker shows the instantaneous peak. The panels share both axes. Each depth offers the 12 closest simulated totals at that gauge, ordered by distance from the chosen amount.</p>
+<h3>Why the profiles differ</h3>
+<p>CLIGEN converts <b>MX.5P</b>, the mean of a calendar month’s maximum half-hour rates, into a monthly concentration parameter. It draws twice, once to set duration and again to set peak intensity. For these long runs the station database supplies hourly maxima adjusted with Fullhart’s climate-class coefficients.</p>
+<p><b>Bounds</b> uses local hourly history and similar days at gauges with five-minute records. It samples one fraction conditional on site, month and depth. That same draw determines both duration and peak. Both methods use the same relative peak time. The peak can occur at different hours because the durations differ.</p>
+<div class="callout"><b>Three rates matter.</b> The instantaneous peak is the highest point on the curve. The continuous half-hour rate is the largest average over any 30 minutes. The gauge can only start its window every five minutes. We use that last rate, I₃₀, to score both models.</div>
+</section>
+<section id="test">
+<div class="eyebrow">02 &nbsp; / &nbsp; Paired test against measured storms</div>
+<h2>Did the new profiles match the gauges?</h2>
+<p>We supplied the recorded daily total for each warm wet day in 2023–2025. Each method generated 64 storms per date without seeing the timing or peak that day. We checked the resulting five-minute rainfall against the gauge. This isolates the profile from the weather generator’s choice of rainy days and amounts.</p>
+<p>At 22 primary gauges outside transfer development, Bounds lowered mean absolute peak-rate error from 3.27 to 2.40 mm/h. The estimated improvement was 0.87 mm/h, with a 95% station bootstrap interval of 0.60 to 1.13. All 16 external Alabama gauges also improved on measured MX.5P.</p>
+<div class="row controls"><label>Panel <select id="population"></select></label><label>Days <select id="band"></select></label></div>
+<p id="sample" class="note" aria-live="polite"></p>
+<div class="scroll" id="measure"></div>
+<p class="note">Errors compare the ensemble median with the measured day. P90 and P99 loss score the upper quantiles of peak rate. Bias compares sums of ensemble means with measured sums. Lower error and loss are better. For bias, zero is best.</p>
+<figure>
+<h3>How much error did Bounds save?</h3>
+<div class="row controls"><label>Measure <select id="metric"><option value="i_mae">Peak rate</option><option value="ei_mae">Energy × peak rate</option></select></label><label>Weight <select id="weight"><option value="day">Equal days</option><option value="station">Equal gauges</option></select></label></div>
+<div id="intervals"></div><figcaption id="wins"></figcaption>
+</figure>
+<h3>The energy calculation changed since A7</h3>
+<p>A7 held measured kinetic energy fixed. Here every five-minute rate contributes its own kinetic energy, E. We multiply the day’s energy by its realized I₃₀ and average the products across draws. This daily EI₃₀ index describes rainfall’s potential to cause erosion. Soil loss also depends on surface conditions and runoff.</p>
+<div class="scroll" id="energy"></div>
+<p class="note">I₃₀ in mm/h. E in MJ/ha. EI₃₀ in MJ mm ha⁻¹ h⁻¹. The first row shows observations. The remaining rows give means over simulated storms.</p>
+<p>On 670 national days with at least 50 mm, the hourly model’s mean absolute peak error was 14.10 mm/h, versus 24.48 for measured MX.5P. Its summed EI₃₀ was 0.9% low. Only 86 matched national days exceeded 100 mm. With 64 draws the empirical 99th percentile is the sample maximum, so the upper tail is poorly resolved.</p>
+</section>
+<section id="duration">
+<div class="eyebrow">03 &nbsp; / &nbsp; Timing and duration</div>
+<h2>One pulse misses the dry gaps</h2>
+<p>On 16,110 national days with at least an hour of dry weather between bursts, the first and last wet bins spanned 11.40 hours on average. Only 2.24 hours actually contained rain. Bounds produced a continuous 5.30-hour storm. It filled time that could have been dry and lost part of the observed span.</p>
+<figure><h3>Mean duration and timing</h3><p id="durationLabel" class="note"></p><div id="span"></div><div class="scroll" id="clock"></div>
+<figcaption>Uses the panel and day selection <a href="#test">above</a>. Span includes intervening dry intervals. Wet hours count only five-minute intervals with measurable rain. Model durations are continuous. Relative time is measured from storm onset (0) to end (1).</figcaption></figure>
+<p>Across the national sample, all rain fit into 30 minutes on 22.1% of measured days. Bounds reproduced 22.6%, compared with 1.2% for measured MX.5P. Peak timing still ran late. The average measured peak came 41% of the way through the wet span. Both models placed it at 49%.</p>
+</section>
+<section id="sim">
+<div class="eyebrow">04 &nbsp; / &nbsp; Full stochastic weather</div>
+<h2>What changes over a century?</h2>
+<p>We ran CLIGEN at 142 gauges with matching station records. For each gauge, three starting positions in the random streams produced 30- and 100-year weather records. The first 30 years matched exactly. For each warm wet day we kept the generated rain total, weather and relative peak time, then compared the two profiles.</p>
+<p>Across the 126 national gauges, the mean annual EI₃₀ sum fell by 38.7% in the 30-year runs and 39.0% in the century runs. The 16 Alabama gauges are separate. These percentages compare two simulations. Only the measured-day test above estimates error against observations.</p>
+<div class="row controls">
+<label>Panel <select id="pop"></select></label><label>Horizon <select id="years"><option value="100">100 years</option><option value="30">30 years</option></select></label><label>Start <select id="burn"><option value="-1">All three</option><option value="0">Burn 0</option><option value="1">Burn 131071</option><option value="2">Burn 262147</option></select></label>
+</div>
+<p class="note" id="runInfo" aria-live="polite"></p>
+<div class="scroll" id="annual"></div>
+<p class="note">Each year contributes its maximum warm-day I₃₀ and its sums of E and EI₃₀. P95 is the 95th percentile of the annual maxima pooled over the selected gauges and runs. The largest recorded value depends on sample size.</p>
+<h3>Year by year in four climates</h3>
+<div class="row controls"><label>Annual measure <select id="series"><option value="max">Maximum I₃₀</option><option value="ei">Total EI₃₀</option><option value="e">Total energy</option></select></label></div>
+<div class="legend" id="stormkey"><b class="mx">Adjusted MX.5P</b><b class="alt">Bounds</b></div>
+<div class="grid" id="history"></div>
+<p class="note">These four examples always show the same replication gauges. The horizon and starting position follow the controls above. “All three” averages the three runs at each simulation year. The year labels mark simulated weather. Each panel uses its own vertical scale.</p>
+<h3>Did the curves deliver the requested peak?</h3>
+<p>Across all 3,049,775 warm days in the 100-year experiment, 19,293 Bounds storms needed the 24-hour duration limit. The instantaneous rate limit affected 13,468 storms. In 9,714 cases the realized continuous half-hour rate missed its requested value by more than 10⁻⁸ mm/h. A lower instantaneous peak can still preserve the half-hour total on a short storm.</p>
+<div class="row controls"><label>Simulated days <select id="slice"></select></label></div>
+<p id="sliceInfo" class="note"></p><div class="scroll" id="limits"></div>
+<p class="note">Uses the selected panel and horizon, pooling all three starts. Target is the sampled half-hour rate before physical limits. Continuous uses any half-hour window. Five-minute uses the gauge grid. Small differences in the mean can hide individual clipped peaks.</p>
+<div class="callout"><b>Deep storms still need scrutiny.</b> On 6,360 national simulated days above 100 mm the mean requested rate was 56.82 mm/h. The limit reduced the continuous mean to 54.55 mm/h and gauge sampling reduced it further to 54.41 mm/h. On one day the continuous peak missed its target by 227.56 mm/h.</div>
+</section>
+<section id="sites">
+<div class="eyebrow">05 &nbsp; / &nbsp; Local variation</div>
+<h2>Check a station</h2>
+<p>In the century runs, annual EI₃₀ decreased at 122 of 126 national gauges. At Yosemite Village it increased 44.6%. Gustavus, Metlakatla and Red Dog Mine also saw increases. The direction of a change between simulations alone cannot tell us which is closer to the local climate.</p>
+<div class="row controls"><input type="search" id="search" aria-label="Search by station, ID or state" placeholder="Gauge, ID or state"><label>Panel <select id="filter"></select></label><label>Order <select id="order"><option value="state">State</option><option value="high">Largest increase</option><option value="low">Largest decrease</option><option value="error">Largest error reduction</option></select></label></div>
+<small id="count"></small><div class="scroll" id="stations" tabindex="0" aria-label="Scrollable station table"></div>
+<p class="note">The first comparison uses errors on measured dates with the measured MX.5P control. The last columns compare simulated annual EI₃₀ with adjusted MX.5P. A dash indicates that the station did not qualify for that experiment. All 159 A7 candidates remain listed.</p>
+</section>
+<section id="method">
+<div class="eyebrow">06 &nbsp; / &nbsp; Methods and interpretation</div>
+<h2>What this test establishes</h2>
+<p>Bounds improves the daily peak-rate and energy estimates on matched days. The remaining bias depends on the station, rain depth and spacing between bursts. The study closes at A8 with Bounds as the preferred research method. A single pulse cannot represent dry gaps between bursts. We did not assess their effects on runoff or erosion. Production CLIGEN continues to use MX.5P.</p>
+<details><summary>Gauges, daily totals and controls</summary>
+<p>We reused the <a href="../20261230-station-alpha-a7/report.html">A7</a> fits and split. Training runs through December 28, 2022. The gauge test spans January 3, 2023 through December 30, 2025. Each local standard day needs 288 precipitation readings. Every temperature reading in every wet hour must exceed 3 °C. A5 and A7 already analyzed these dates.</p>
+<p>The primary U.S. Climate Reference Network panel includes 25 gauges outside transfer development. Training excluded donors in each target state. Replication held out groups of states across 118 development gauges. National combines those panels. A separate Alabama regional network supplies 16 external gauges.</p>
+<p>Two national gauges had no qualifying test days. Monthly support requirements excluded 423 of 30,927 national dates, leaving 4,707 primary and 25,797 replication dates. All 4,938 Alabama dates qualified. Measured MX.5P uses calendar-month maxima of rolling half-hour rates. Adjusted MX.5P uses fixed hourly maxima and the Fullhart coefficient for that climate class. The hourly Bounds fit transfers the relative position between physical limits from 32 similar donor days, pooling with regional estimates at poorly supported depths.</p></details>
+<details><summary>From CLIGEN output to a five-minute profile</summary>
+<p>The CLIGEN row gives depth P, duration D, relative time to peak and a peak-to-mean ratio r. Many profiles can share these values. We used one continuous two-sided exponential pulse for both branches. On each side, rate equals (P r / D) exp(−k x), where x runs from 0 at the peak to 1 at that edge. Solving r = k / (1 − exp(−k)) conserves rainfall. For a window w, the largest fraction is (1 − exp(−k min(w / D, 1))) / (1 − exp(−k)).</p>
+<p>Standard CLIGEN draws duration and intensity separately. Bounds starts with r = 3.99, solves the fraction equation for D and assigns half an hour at a fraction of one. Beyond 24 hours it fixes duration and solves for a flatter curve. We imposed the 1.01 ratio floor and a shared type II instantaneous ceiling of 154.94 mm/h as an experiment. The site’s storm type was not inferred. Predictions use depth rounded to 0.01 mm for the fit, preserving the original amount in the profile.</p>
+<p>We integrated every five-minute interval from onset and treated time outside the pulse as dry. Multiplying the wettest six-bin depth by two gives I₃₀. For each bin of depth d mm and rate i mm/h we added 0.29 d (1 − 0.72 exp(−0.05 i)) MJ/ha using Brown–Foster energy. Maximum absolute volume error was below 10⁻¹² mm. The profile is a research assumption. No downstream hydrology model ran.</p></details>
+<details><summary>Sampling, uncertainty and timing</summary>
+<p>Measured days use 64 equally spaced midpoint probabilities for Bounds and 64 stochastic CLIGEN draws per MX control. The empirical median averages ranks 32 and 33. P90 and P99 use ranks 58 and 64. For a measured rate minus predicted quantile difference e, the loss at probability q is max(qe, (q − 1)e). Paired intervals come from 2,000 whole-gauge resamples. Neighboring gauges can share storms.</p>
+<p>Time to peak uses the midpoint of the first maximum hourly bin relative to the full wet-hour span on each qualifying training day. The 12-bin distribution adds one count per bin. Observed timing uses five-minute bins. Relative timing comparisons therefore mix resolution and timing errors. In full runs a separate keyed uniform rank samples the hourly model for each station, start and date. The legacy burn advances streams 1–9, leaving the initial time-to-peak stream unchanged.</p></details>
+<details><summary>Long runs, quality warnings and sensitivity</summary>
+<p>The retrospective U.S. climate database supplied matching monthly weather at 142 gauges, identified by station number, state and coordinates within 0.01°. It includes the gauge test years. We used full CLIGEN mode 5, no interpolation and three random-stream offsets. The 30-year runs matched the first 30 years of the 100-year runs for every daily field. Since they overlap, their totals must not be added.</p>
+<p>Of 4,922,432 simulated wet days over 100 years, we evaluated 3,049,775 with minimum daily temperature above 3 °C. All other weather remained unchanged. These warm-day sums omit cold and mixed-phase precipitation. The synthetic temperature rule is stricter in time coverage than the gauge rule. Three observed years cannot establish century-scale extremes.</p>
+<p>CLIGEN reached its monthly random-deviate retry limit in 9,434 of 511,200 simulated station-months. It retained the final batches. Dropping those months changed the national century EI₃₀ difference from −39.0% to −39.1%. A separate intensity warning occurred at Sitka on November 14, 2025 in the measured MX control. Excluding that gauge left peak errors of 3.55 versus 2.48 mm/h. Use the day selector to exclude Sitka or omit a test year. National Bounds EI₃₀ bias ranged from −5.3% to +0.3% when omitting one year at a time.</p></details>
+<h3>Download the evidence</h3><p class="note">These CSV files are embedded. Columns starting with l and b in the long-run tables identify the adjusted legacy and Bounds profiles. The example and trace files contain the plotted simulations.</p>
+<div id="downloads"></div>
+</section></main>
+<footer><b>CLIGEN-RS · A8</b> &nbsp; Rainfall studies &nbsp; / &nbsp; 30 December 2026
+<p><a href="../20261230-station-alpha-a5/report.html">A5 · Measured peaks</a> &nbsp; / &nbsp; <a href="../20261230-station-alpha-a7/report.html">A7 · Hourly transfer</a> &nbsp; / &nbsp; <a href="protocol.md">A8 · Protocol</a> &nbsp; / &nbsp; <a href="package.md">Reproduction and review</a></p>
+<p>Local links require the repository. See the <a href="../../../research/ghcn-rs/intensity/a8/replay.sh">replay script</a>, <a href="../../../crates/cligen/src/storm.rs">CLIGEN storm equations</a> and <a href="../../../research/ghcn-rs/intensity/a1/src/bin/a8/shape.rs">profile integration</a>.</p></footer>
+<script>
+'use strict'
+const {files,bins}=/*DATA*/
+/*TOOLS*/
+const data={}
+for(const [key,csv] of Object.entries(files)){
+ const [h,...rows]=csv.trim().split('\n'),names=h.split(',')
+ data[key]=rows.map(row=>{
+ const v=row.split(',')
+ if(v.length!==names.length)throw Error('field count '+key)
+ return Object.fromEntries(names.map((k,i)=>[k,v[i]===''?null:Number.isFinite(+v[i])?+v[i]:v[i]]))
+ })
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
+ link.download='A8-'+key+'.csv'
+ link.textContent=key+'.csv'
+ $('downloads').append(link)
+}
+const panels={national:'National',primary:'Primary',replication:'Replication',alabama:'Alabama'}
+const bands={all:'All days',tiny:'Under 1 mm',ge25:'≥25 mm',ge50:'≥50 mm',gt100:'>100 mm',multi:'Separate bursts',omit23:'Omit 2023',omit24:'Omit 2024',omit25:'Omit 2025',noSitka:'Exclude Sitka'}
+const options=o=>Object.entries(o).map(([v,t])=>`<option value="${v}">${t}</option>`).join('')
+$('population').innerHTML=$('pop').innerHTML=options(panels)
+$('filter').innerHTML=options({all:'All gauges',...panels})
+$('band').innerHTML=options(bands)
+$('slice').innerHTML=options(Object.fromEntries(['all','tiny','ge25','ge50','gt100','clean'].map(k=>[k,bands[k]||'No retry-limit months'])))
+$('climate').innerHTML=options(Object.fromEntries(climates.map(([id,name])=>[id,name])))
+$('climate').value='US03055'
+$('depth').innerHTML=options(Object.fromEntries([1,5,10,25,50,100].map(d=>[d,d+' mm'])))
+$('depth').value='25'
+const pc=x=>x==null?'—':(x>0?'+':'')+fmt(x,1)+'%'
+const pct=x=>fmt(x,1)+'%'
+const num=(x,n=1)=>x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n})
+const names={MX:'Measured MX.5P',Adjusted:'Adjusted MX.5P',Bounds:'Bounds'}
+const burns=[0,131071,262147]
+let draw=0
+function profile(){
+ const r=data.examples.filter(v=>v.station===$('climate').value&&v.goal===+$('depth').value)[draw]
+ const q=bins[data.examples.indexOf(r)],end=Math.max(1,Math.ceil(Math.max(r.ld,r.bd)*2)/2)
+ const top=Math.ceil(Math.max(r.lp,r.bp)*1.06)
+ $('choice').textContent=`Storm ${draw+1} of 12 · ${fmt(r.p)} mm · Simulation year ${r.y-2000}, ${r.m}/${r.dom} · Burn ${burns[r.rep]}${r.cap?' · Bounds peak limit applied':''}${r.flagged==='true'?' · Retry limit in this month':''}`
+ $('cards').innerHTML=['l','b'].map(k=>{
+  const color=k==='l'?rust:teal,name=k==='l'?names.Adjusted:names.Bounds
+  const x=h=>37+354*h/end,y=v=>219-174*v/top
+  const {rates,start}=q[k]
+  let s=text(0,18,'Rainfall rate (mm/h)','start',14)
+  s+=`<rect x="${x(start/12)}" y="33" width="${x(.5)-x(0)}" height="186" fill="${color}" opacity=".12"/>`
+  for(let j=0;j<=4;j++){
+    let a=j*top/4
+    s+=line(37,y(a),391,y(a))+text(30,y(a)+4,+a.toFixed(2),'end',12)
+    s+=text(x(j*end/4),239,+(j*end/4).toFixed(3))
+  }
+  const path=rates.map((v,i)=>`V${y(v)}H${x((i+1)/12)}`).join('')
+  s+=`<path d="M37 219${path}V219Z" stroke="${color}" fill="${color}" fill-opacity=".21" stroke-width="1.6"/>`
+  const apex=x(r.t*r[k+'d'])
+  s+=line(apex,219,apex,y(r[k+'p']),color,1.5)+dot(apex,y(r[k+'p']),4,color)+text(214,266,'Hours since onset')
+  return `<figure><div class="tag" style="color:${color}">${name}</div><h3>${fmt(r[k+'i'],1)} mm/h in the wettest half hour</h3>${svg(414,278,name+' simulated profile',s)}<small>${fmt(r[k+'d'])} h duration · ${fmt(r[k+'e'])} MJ/ha energy</small></figure>`
+ }).join('')
+ table('profileTable',['Profile','Instantaneous','Continuous I₃₀','Gauge I₃₀','Peak at (h)','EI₃₀'],['l','b'].map(k=>[k==='l'?names.Adjusted:names.Bounds,fmt(r[k+'p']),fmt(r[k+'c']),fmt(r[k+'i']),fmt(r.t*r[k+'d']),num(r[k+'i']*r[k+'e'])]))
+}
+$('next').onclick=()=>{draw=(draw+1)%12;profile()}
+$('climate').onchange=$('depth').onchange=()=>{draw=0;profile()}
+function matched(){
+ const pop=$('population').value,band=$('band').value
+ const rows=['MX','Adjusted','Bounds'].map(model=>data.matched.find(r=>r.cohort===pop&&r.band===band&&r.model===model))
+ const o=rows[0],title=panels[pop]+' · '+bands[band]+' · '+int(o.n)+' days at '+o.sites+' gauges'
+ $('sample').textContent=$('durationLabel').textContent=title
+ table('measure',['Method','I₃₀ error','P90 loss','P99 loss','Energy error','EI₃₀ error','EI₃₀ bias'],rows.map(r=>[names[r.model],fmt(r.mae,3),fmt(r.loss90,3),fmt(r.loss99,3),fmt(r.energy_mae,3),fmt(r.ei_mae),pc(r.ei_bias)]))
+ table('energy',['Daily mean','I₃₀','Energy','EI₃₀','I₃₀ bias','Energy bias'],[['Gauge',fmt(o.obs_i),fmt(o.obs_e,3),fmt(o.obs_ei),'—','—'],...rows.map(r=>[names[r.model],fmt(r.pred_i),fmt(r.pred_e,3),fmt(r.pred_ei),pc(r.i_bias),pc(r.e_bias)])])
+ const metric=$('metric').value
+ const vals=['MX','Adjusted'].map(model=>{
+  const r=data.comparisons.find(v=>v.pop===pop&&v.band===band&&v.model===model&&v.metric===metric)
+  return $('weight').value==='day'?r:{...r,gain:r.equal_gain,lo:r.equal_lo,hi:r.equal_hi}
+ })
+ const w=$('intervals').clientWidth
+ const lo=Math.min(0,...vals.map(r=>r.lo)),hi=Math.max(.0001,...vals.map(r=>r.hi))
+ const x=v=>25+(w-50)*(v-lo)/(hi-lo)
+ let s=''
+ vals.forEach((r,i)=>{
+  const y=64+i*88,c=r.lo>0?teal:r.hi<0?rust:ink
+  s+=text(0,y-43,names[r.model],'start',14)+text(0,y-22,fmt(r.gain,3)+'   ['+fmt(r.lo,3)+', '+fmt(r.hi,3)+']','start',13,c)
+  s+=line(25,y,w-25,y)+line(x(0),y-11,x(0),y+11,ink)+line(x(r.lo),y,x(r.hi),y,c,3)+dot(x(r.gain),y,5,c)
+ })
+ for(let j=0;j<=4;j++){
+  const a=lo+j*(hi-lo)/4
+  s+=text(x(a),185,fmt(a,hi-lo<.1?4:hi-lo<10?2:1),'middle',w<340?11:13)
+ }
+ $('intervals').innerHTML=svg(w,218,'Difference in error and 95% station intervals',s+text(w/2,211,'Error saved '+(metric==='i_mae'?'(mm/h)':'(MJ mm ha⁻¹ h⁻¹)')))
+ $('wins').textContent=`Positive values favor Bounds. Lines show 95% paired station intervals. Bounds had less error at ${vals[0].wins} of ${o.sites} gauges versus measured MX.5P and ${vals[1].wins} versus adjusted MX.5P.`
+ const groups=[['Observed span',o.obs_span,ink],['Observed wet hours',o.wet,'#386497'],...rows.map(r=>[names[r.model],r.dur,r.model==='Bounds'?teal:rust])]
+ const max=Math.max(...groups.map(v=>v[1]))
+ const width=$('span').clientWidth
+ s=''
+ groups.forEach(([name,v,c],j)=>{
+  const y=j*45+20,u=width-6
+  s+=text(0,y,name,'start',14,c)+text(width,y,fmt(v)+' h','end',14,c)+line(0,y+13,u,y+13,gray)+line(0,y+13,u*v/max,y+13,c,3)+dot(u*v/max,y+13,4,c)
+ })
+ $('span').innerHTML=svg(width,226,'Observed wet hours, observed span and equivalent storm durations',s)
+ table('clock',['Source','All rain in 30 min','Relative peak time','Span error (h)'],[['Gauge',pct(o.obs_one),pct(100*o.obs_t),'—'],...rows.map(r=>[names[r.model],pct(r.pred_one),pct(100*r.rel_t),fmt(r.dur_mae)])])
+}
+for(const id of ['population','band','metric','weight'])$(id).onchange=matched
+function simulations(){
+ const pop=$('pop').value,n=+$('years').value,burn=+$('burn').value
+ const r=data.annual.find(a=>a.cohort===pop&&a.years===n&&a.stream===burn)
+ $('runInfo').textContent=panels[pop]+' · '+int(r.ny)+' station-years · '+int(r.days)+' warm wet days · '+fmt(r.depth,1)+' mm per year · '+pc(r.change)+' change in EI₃₀'
+ const labels=[names.Adjusted,names.Bounds]
+ table('annual',['Profile','Mean annual max','P95 annual max','Largest I₃₀','Annual E','Annual EI₃₀','Duration (h)'],['l','b'].map((k,j)=>[labels[j],fmt(r[k+'max']),fmt(r[k+'p95']),fmt(r['extreme_'+k]),num(r[k+'e']),num(r[k+'ei']),fmt(r[k+'d'])]))
+ const series=$('series').value
+ $('history').innerHTML=climates.map(([id,name,region])=>{
+  const a=data.traces.filter(t=>t.station===id&&t.y<=2000+n&&(burn<0||t.rep===burn))
+  const vals=['l','b'].map(k=>Array.from({length:n},(_,j)=>a.filter(t=>t.y===2001+j).reduce((v,t)=>v+t[k+series],0)/(burn<0?3:1)))
+  const max=Math.ceil(Math.max(...vals.flat())/2)*2
+  let s=text(0,18,$('series').selectedOptions[0].text,'start',14)
+  const x=i=>60+334*i/(n-1),y=v=>203-v*162/max
+  for(const v of [0,max/2,max])s+=line(x(0),y(v),x(n-1),y(v))+text(52,y(v)+4,num(v,0),'end',12)
+  for(const i of [0,n/2-1,n-1])s+=text(x(i),224,i+1)
+  for(const [j,v] of vals.entries()){
+   const c=j===0?rust:teal
+   s+=`<polyline fill="none" stroke="${c}" stroke-width="1.6" points="${v.map((z,i)=>x(i)+','+y(z)).join(' ')}"/>`
+   s+=v.map((z,i)=>dot(x(i),y(z),2,c,labels[j]+' · year '+(i+1)+' · '+num(z))).join('')
+  }
+  const avg=v=>num(v.reduce((a,b)=>a+b,0)/n)
+  return `<figure><div class="tag">${region}</div><h3>${name}</h3>${svg(415,250,name+' annual values',s+text(227,246,'Simulation year'))}<p class="note">Mean &nbsp; <b class="mx">${avg(vals[0])}</b> &nbsp; / &nbsp; <b class="alt">${avg(vals[1])}</b> ${({max:'mm/h',ei:'MJ mm ha⁻¹ h⁻¹',e:'MJ/ha'})[series]}</p></figure>`
+ }).join('')
+ const a=data.storms.find(s=>s.cohort===pop&&s.years===n&&s.band===$('slice').value)
+ $('sliceInfo').textContent=`${panels[pop]} · ${n} years · ${int(a.n)} days · ${int(a.limited)} hit the Bounds rate limit · ${int(a.missed)} missed the continuous target`
+ table('limits',['Mean rate (mm/h)','Target','Instantaneous','Continuous','Five-minute','All in 30 min','Mean EI₃₀'],['l','b'].map((k,i)=>[labels[i],i?fmt(a.target):'—',fmt(a[k+'p']),fmt(a[k+'c']),fmt(a[k+'i']),pct(a[k+'one']),num(a[k+'ei'],3)]))
+}
+for(const id of ['pop','years','burn','series','slice'])$(id).onchange=simulations
+function lookup(){
+ const p=$('filter').value,q=$('search').value.trim().toLowerCase(),order=$('order').value
+ const rows=data.crosswalk.filter(r=>(p==='all'||(p==='national'?r.cohort!=='alabama':r.cohort===p))&&[r.gauge,r.state,r.station,r.ghcn].join(' ').toLowerCase().includes(q)).map(r=>{
+ const f=k=>data.gauges.find(v=>v.station===r.station&&v.model===k)
+ const g=data.station_runs.find(v=>v.station===r.station&&v.years===100)
+ return {...r,g,m:f('MX'),b:f('Bounds')}
+ })
+ const rank=r=>order==='state'?0:order==='error'?(r.m?r.b.mae-r.m.mae:Infinity):r.g?(order==='high'?-1:1)*r.g.change:Infinity
+ rows.sort((a,b)=>rank(a)-rank(b)||a.state.localeCompare(b.state)||a.gauge.localeCompare(b.gauge))
+ $('count').textContent=rows.length+' gauges · '+rows.filter(r=>r.b).length+' measured comparisons · '+rows.filter(r=>r.g).length+' century runs'
+ table('stations',['Gauge','ID','Panel','Days','MX error','Bounds error','Adjusted EI₃₀','Bounds EI₃₀','Change'],rows.map(r=>[esc(r.gauge)+', '+r.state,r.station,panels[r.cohort],r.m?int(r.m.n):'—',fmt(r.m?.mae),fmt(r.b?.mae),r.g?num(r.g.lei):'—',r.g?num(r.g.bei):'—',pc(r.g?.change)]))
+}
+$('search').oninput=$('filter').onchange=$('order').onchange=lookup
+profile()
+matched()
+simulations()
+lookup()
+window.addEventListener('resize',matched)
+for(const [name,csv] of Object.entries(files))if(!csv.endsWith('\n'))throw Error('incomplete '+name)
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+measure,previous_label,o7_label,stations
+depth_mm,comparable,comparable,9
+depth_mm,higher,higher,9
+depth_mm,insufficient,insufficient,331
+depth_mm,lower,lower,728
+peak_mm_h,comparable,comparable,84
+peak_mm_h,comparable,lower,1
+peak_mm_h,higher,higher,91
+peak_mm_h,insufficient,insufficient,331
+peak_mm_h,lower,lower,570
+wet_days,comparable,comparable,2
+wet_days,insufficient,insufficient,331
+wet_days,lower,lower,744

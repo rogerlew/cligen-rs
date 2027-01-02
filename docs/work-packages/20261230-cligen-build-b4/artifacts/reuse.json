@@ -1,0 +1,36 @@
+{
+  "candidate_sha256": "e9eeaf9628dc54613cfe29e55f4ad2d8e724fcdb38183f7911adb7a64c44f487",
+  "bytes": 17920309493,
+  "identical": [
+    "kit",
+    "snapshot_id",
+    "candidate",
+    "stage order",
+    "stage keys",
+    "stage payloads"
+  ],
+  "cold": {
+    "command": "build",
+    "elapsed_ms": 410939,
+    "status": "ok",
+    "states": {
+      "built": 9
+    }
+  },
+  "repeat": {
+    "command": "build",
+    "elapsed_ms": 139910,
+    "status": "ok",
+    "states": {
+      "reuse": 9
+    }
+  },
+  "verification": {
+    "command": "verify",
+    "elapsed_ms": 127098,
+    "status": "ok",
+    "states": {
+      "reuse": 9
+    }
+  }
+}

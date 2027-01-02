@@ -1,0 +1,8 @@
+{
+  "stage":"regional-rank-v1",
+  "parent":"regional-joint-v1",
+  "motivation":"The joint conditional mean reduced RMSE but missed 2021 of 3745 wet hours, and its all-hour 99th percentile was 1.585 versus 2.2 mm.",
+  "hypothesis":"A deterministic empirical quantile map will improve wet recall and p99 over the joint mean without relying on imputed donor values. Record errors in volume, false positives and RMSE even if worse.",
+  "rule":"Rank the mean of same-hour ERA5 and expanded gauge amount against the visible paired distribution at each station. Use ERA5 alone where gauges are missing. Map the midpoint rank of ties to the visible target distribution, clamp at the sample extremes and keep zero predictor amounts dry. Use a binary wet decision from the mapped amount.",
+  "status":"Exploratory development on the same cases only. Do not promote."
+}

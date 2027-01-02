@@ -1,0 +1,3 @@
+fold,model,wet_days,missed_days,paired_days,center_mae_h,peak_mae_mm,peak_bias_mm
+time,P7,66,4,61,3.031737,1.678949,-1.16307
+time,P8,66,5,61,3.237079,1.74104,-0.889396

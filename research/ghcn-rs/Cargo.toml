@@ -1,0 +1,24 @@
+[package]
+name = "ghcn-hourly"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+delaunator = "=1.1.0"
+anyhow = "1"
+epistat-impute = "=0.1.0"
+chrono = {version = "0.4",default-features=false,features=["std"]}
+polars-core = { version = "=0.55.2", default-features=false }
+polars-io = { version = "=0.55.2", default-features=false, features=["parquet"] }
+rayon = "1"
+sha2 = "0.10"
+md-5 = "0.10"
+csv = "1"
+fs2 = "0.4"
+
+[profile.release]
+codegen-units=16
+opt-level=3

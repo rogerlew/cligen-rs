@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "snapshot_id": "0171464e7176c1d856c337c49e578efa3d8e65b69255d7198d30da731d49c959",
+  "revision": "2c520e0e6bd187e9cf229277b2670810f5ebfdf5",
+  "checks": {
+    "station_years": 166575,
+    "terrain_tiles": 3811,
+    "pairs": {
+      "ghcn.era": 1570,
+      "ghcn.prism": 2,
+      "ghcn.obstime": 42,
+      "ghcn.factors": 1,
+      "snotel.thermal": 480,
+      "snotel.forcing": 1438,
+      "snotel.precip": 482,
+      "snotel.primary": 8947,
+      "snotel.supplement": 2865
+    },
+    "i7_pairs": 118
+  },
+  "dependencies": [
+    {
+      "id": "common.climate",
+      "role": "input",
+      "producer": "I0 Köppen-Geiger grid and Fullhart coefficients",
+      "consumers": "both factor stages",
+      "retention": "Keep raster, header and coefficient table",
+      "files": 3,
+      "bytes": 9331880,
+      "sha256": "03eec04e301928bc27e61127d9a7ebf77d13be26903a53cb5d7f0e82649611d9"
+    },
+    {
+      "id": "common.i7",
+      "role": "input",
+      "producer": "I2 paired development files mounted by I6",
+      "consumers": "both I7 stages",
+      "retention": "Export only events inventory and 118 development pairs",
+      "files": 237,
+      "bytes": 3476175,
+      "sha256": "a7d02de9f50ec629663af6bc1c0508b3d4d70c08515d6e1a9a7b6f90ae778b97"
+    },
+    {
+      "id": "common.calibration",
+      "role": "evidence",
+      "producer": "I2 and SNOTEL I7 locks",
+      "consumers": "I7 audit",
+      "retention": "Keep checksums in Git",
+      "files": 3,
+      "bytes": 63026,
+      "sha256": "7c4676201e9d5a7d53e6ae93030facf40ce4f65ac498f5b7c1641120ed5b0903"
+    },
+    {
+      "id": "ghcn.catalog",
+      "role": "input",
+      "producer": "NOAA GHCNh listing and acquisition",
+      "consumers": "hourly ingestion, coordinates",
+      "retention": "Keep inventories and metadata with original files",
+      "files": 3,
+      "bytes": 39776554,
+      "sha256": "daab70813bb3b4d363de4ab3dc0425cce2d4ad2064901b8b89cb6b2a3007547a"
+    },
+    {
+      "id": "ghcn.hourly",
+      "role": "input",
+      "producer": "NOAA GHCNh by year",
+      "consumers": "screen, donors, v4 remarks and rain",
+      "retention": "Keep all station years",
+      "files": 166575,
+      "bytes": 85149768186,
+      "sha256": "83fb06eb9093b446964cf8dbc47dd6e51398a82ebc9c2b3c9fc9a3a7cca6c955"
+    },
+    {
+      "id": "ghcn.daily",
+      "role": "input",
+      "producer": "GHCNd fixed-width monthly archive",
+      "consumers": "eligibility, daily budgets, rain",
+      "retention": "Retain until B2 lossless export and B5",
+      "files": 1,
+      "bytes": 4261163008,
+      "sha256": "2397085846367f3ca149a0c2ec63c058e62fe9ed2063e182025a1f50e6b65511"
+    },
+    {
+      "id": "ghcn.metadata",
+      "role": "input",
+      "producer": "GHCNd acquisition",
+      "consumers": "daily export",
+      "retention": "Keep source revision and catalogs",
+      "files": 6,
+      "bytes": 47864543,
+      "sha256": "3dec997059a8a6720c9d007026288a2e1fa086ec36d02be34ec7ab24b6cdebab"
+    },
+    {
+      "id": "ghcn.clocks",
+      "role": "decision",
+      "producer": "geo-tz winter offsets",
+      "consumers": "joint windows",
+      "retention": "Freeze offsets with policy",
+      "files": 1,
+      "bytes": 16186,
+      "sha256": "34e1806c9db14e1becd57ad2b13a01c0a10453fad929c64a45b72239ea00740d"
+    },
+    {
+      "id": "ghcn.obstime",
+      "role": "input",
+      "producer": "O7 NOAA by-station reports",
+      "consumers": "reported cutoff matching",
+      "retention": "Dereference 42 station pairs",
+      "files": 85,
+      "bytes": 995527,
+      "sha256": "8ed6cd950157d4e4e87d00203e279928b5528140fc1c0696eb75e3a283645f49"
+    },
+    {
+      "id": "ghcn.crn",
+      "role": "input",
+      "producer": "NOAA USCRN hourly text",
+      "consumers": "solar donor packing",
+      "retention": "Keep text and receipts",
+      "files": 2872,
+      "bytes": 6005993632,
+      "sha256": "bc23f8653ed170c6970283c9f2633934b5d75f5cc4472e07eace06e26d8716bf"
+    },
+    {
+      "id": "ghcn.solar",
+      "role": "input",
+      "producer": "national solar packing and transfer donor inventory",
+      "consumers": "solar reconstruction",
+      "retention": "Copy packed series, roster and donor inventory",
+      "files": 286,
+      "bytes": 96224724,
+      "sha256": "4e833e5466260cefb8d1c668d8610902cdba88350c58a1748f2c6677a9f4efb3"
+    },
+    {
+      "id": "ghcn.donors",
+      "role": "decision",
+      "producer": "station reconstruction dev_ids",
+      "consumers": "neighbor graph",
+      "retention": "Freeze allowed donor identities only",
+      "files": 1,
+      "bytes": 16272,
+      "sha256": "5e1083a4ec73f78f788bd0bdc987ce124fe8765d72fc0b3645e2097e53596a89"
+    },
+    {
+      "id": "ghcn.exceptions",
+      "role": "decision",
+      "producer": "reviewed sensor intervals and v3 rain evidence",
+      "consumers": "ingestion, rain review",
+      "retention": "Keep evidence and exact exclusions",
+      "files": 4,
+      "bytes": 165639,
+      "sha256": "024e35c3b3a65e2ec84f697ddd1161f96444cc371f804bd1501c70765679eb4e"
+    },
+    {
+      "id": "ghcn.terrain",
+      "role": "input",
+      "producer": "GDAL samples of NED 2024",
+      "consumers": "temperature and neighbor features",
+      "retention": "Freeze point inputs, samples and topography",
+      "files": 4,
+      "bytes": 2041431,
+      "sha256": "3e270d4fbd30e320d2214404a5bb03faa39cd17905713ea872dc7a807c30a5fa"
+    },
+    {
+      "id": "ghcn.factors",
+      "role": "evidence",
+      "producer": "I0 station lookup",
+      "consumers": "factor check",
+      "retention": "Recreate from classes and coefficients, verify against lookup",
+      "files": 2,
+      "bytes": 70962,
+      "sha256": "b23884413e7319b73fe2c6fcde08c4fe589a3747ee7fd0499f35e0320da71383"
+    },
+    {
+      "id": "ghcn.era",
+      "role": "input",
+      "producer": "expanded and national Open-Meteo extraction",
+      "consumers": "air, moisture, wind, rain, solar",
+      "retention": "Copy grid pairs and both request lists",
+      "files": 3142,
+      "bytes": 3972688624,
+      "sha256": "802752a6cbc868889a9a0910d6d5d94341ace39b32272341f30a4609089bec1d"
+    },
+    {
+      "id": "ghcn.prism",
+      "role": "input",
+      "producer": "expanded PRISM packing",
+      "consumers": "thermal and moisture controls",
+      "retention": "Keep combined series plus next day",
+      "files": 4,
+      "bytes": 74286729,
+      "sha256": "ae20a37286ea07c8ac0e0e4c0492eac7c6389c00ecc928f35e19386d0f077b8a"
+    },
+    {
+      "id": "ghcn.population",
+      "role": "evidence",
+      "producer": "eligibility and rain grading",
+      "consumers": "roster and edge checks",
+      "retention": "Regenerate membership, compare windows and donor graph",
+      "files": 7,
+      "bytes": 9284378,
+      "sha256": "8e08baad476f6526933a2c9506fd61e05fa6383f0a214dad01846bc8e52cd5e5"
+    },
+    {
+      "id": "ghcn.screen",
+      "role": "evidence",
+      "producer": "national screening",
+      "consumers": "eligibility and donor panels",
+      "retention": "Regenerate from hourly source",
+      "files": 18265,
+      "bytes": 3694694879,
+      "sha256": "37424d99ab8922b8ce12c4dea8af1442fa81841af93758ca3a13e7de57ad5cad"
+    },
+    {
+      "id": "ghcn.stage",
+      "role": "evidence",
+      "producer": "expanded and national rain kernels",
+      "consumers": "storage sizing, stage parity",
+      "retention": "Recompute measured intermediate partitions",
+      "files": 4187,
+      "bytes": 3794563336,
+      "sha256": "985d8ab2dd3e1833caa846a9c60716d397d12867187eed1e3f81164c534f3f49"
+    },
+    {
+      "id": "ghcn.weather",
+      "role": "evidence",
+      "producer": "expanded weather assembly",
+      "consumers": "v4 driver",
+      "retention": "Replace with B3 stage",
+      "files": 1,
+      "bytes": 5212745728,
+      "sha256": "427f09b5237c175cdfcdac97d164ab3911620b9b58fe565618811514cf9bfd7b"
+    },
+    {
+      "id": "ghcn.v3",
+      "role": "evidence",
+      "producer": "original climate assembly",
+      "consumers": "v4 preflight, alignment veto and donor panels",
+      "retention": "Reproduce original alignment before recovery",
+      "files": 4,
+      "bytes": 5622963724,
+      "sha256": "63327c0a2971ff21d57426b0fb81fc3612d7e4c1fbd302aa4d88eab809159582"
+    },
+    {
+      "id": "ghcn.provenance",
+      "role": "evidence",
+      "producer": "generated kernels and v4 inputs",
+      "consumers": "B3 source identity audit",
+      "retention": "Regenerate from pinned code and observations",
+      "files": 1111,
+      "bytes": 637062268,
+      "sha256": "32389924a5ed8645407f2d7804f168896bab8fa2d3f1ad6b71b7229bc17625e7"
+    },
+    {
+      "id": "ghcn.bookkeeping",
+      "role": "evidence",
+      "producer": "expanded and rain diagnostics",
+      "consumers": "B3 source identity audit",
+      "retention": "Recreate with model outputs",
+      "files": 11,
+      "bytes": 57409210,
+      "sha256": "778a8e143706a7c7732df445240a3c7447664dd938f183103e0361f6670fb266"
+    },
+    {
+      "id": "ghcn.reference",
+      "role": "reference",
+      "producer": "station-rain-rebuild",
+      "consumers": "B5 verifier",
+      "retention": "Protect read-only",
+      "files": 1,
+      "bytes": 5574766592,
+      "sha256": "c80b76c4601d9c2f3a34f4101818e12d73215fa50711010c79091a5b61ae7b51"
+    },
+    {
+      "id": "snotel.catalog",
+      "role": "input",
+      "producer": "AWDB inventory and request planner",
+      "consumers": "screen and coverage",
+      "retention": "Keep both queues, roster, sensors and metadata",
+      "files": 203,
+      "bytes": 75322702,
+      "sha256": "3b77ff4e971201df3803d937dffe96aabd579714b825376d38a1245ee0faf1e2"
+    },
+    {
+      "id": "snotel.primary",
+      "role": "input",
+      "producer": "AWDB primary pack",
+      "consumers": "screen and controls",
+      "retention": "Preserve all receipt pairs and absence evidence",
+      "files": 28439,
+      "bytes": 5039395392,
+      "sha256": "1140dde53c0440df1144f2022736a3e82e080ffcce04588da6e704ff2c65ebed"
+    },
+    {
+      "id": "snotel.supplement",
+      "role": "input",
+      "producer": "AWDB weather pack",
+      "consumers": "screen and controls",
+      "retention": "Preserve all receipt pairs and absence evidence",
+      "files": 8609,
+      "bytes": 1137518008,
+      "sha256": "d9a5c618118f92eeb60ea3af8f7db70091fa36d98ccebe59d2d5d06b69b64c12"
+    },
+    {
+      "id": "snotel.thermal",
+      "role": "input",
+      "producer": "thermal validation extraction",
+      "consumers": "S8 temperature",
+      "retention": "Export grid and PRISM pairs only",
+      "files": 960,
+      "bytes": 229083172,
+      "sha256": "97ba7cb9baaefb910b916d25291c8a92bdef1e65448963a3cc7bc33d20bbf780"
+    },
+    {
+      "id": "snotel.precip",
+      "role": "input",
+      "producer": "precipitation validation and PRISM acquisition",
+      "consumers": "P8/P7 and Porter Canyon",
+      "retention": "Export grid and three PRISM pairs once",
+      "files": 964,
+      "bytes": 48824318,
+      "sha256": "5492346e0c09fc7406347ddf8739355f756cf41a208934ef72379efa8ab6692c"
+    },
+    {
+      "id": "snotel.forcing",
+      "role": "input",
+      "producer": "climate v1 extraction",
+      "consumers": "humidity, wind and radiation",
+      "retention": "Keep ERA5 cache and dew controls",
+      "files": 2876,
+      "bytes": 596727097,
+      "sha256": "f8f74fab895686fbcd5b3c0a343b9e6bc440f406405ed5518139526fb5e3e616"
+    },
+    {
+      "id": "snotel.porter",
+      "role": "decision",
+      "producer": "Porter Canyon reconciliation",
+      "consumers": "v3 precipitation",
+      "retention": "Keep reviewed clock and source checks",
+      "files": 3,
+      "bytes": 1648,
+      "sha256": "b450cbb3a460966ea7486805dee24b2ecf17f9c2f25e3549552d0e54f3e5715d"
+    },
+    {
+      "id": "snotel.screen",
+      "role": "evidence",
+      "producer": "AWDB screening",
+      "consumers": "roster and observation check",
+      "retention": "Recompute from packed AWDB",
+      "files": 1,
+      "bytes": 346304512,
+      "sha256": "6dd1c2ac628473ad6adc563e48aee19392d87d50d6fd99b9100fa5fcde9994bf"
+    },
+    {
+      "id": "snotel.cohort",
+      "role": "evidence",
+      "producer": "precipitation fixture",
+      "consumers": "v1 site selection",
+      "retention": "Reproduce stations only, exclude validation data",
+      "files": 1,
+      "bytes": 1312043008,
+      "sha256": "7d11043a9e1051a3e9d3098b325ceccda353dc7a9eab0bd8ad7fd3f8d7846d57"
+    },
+    {
+      "id": "snotel.v1",
+      "role": "evidence",
+      "producer": "unmasked climate builder",
+      "consumers": "I7 preflight",
+      "retention": "Replace with B4 stage",
+      "files": 1,
+      "bytes": 8003530752,
+      "sha256": "65241944e1ea59c0c57cfb00efc8aa2f1f5aedd1eefb49216822aa922a888fff"
+    },
+    {
+      "id": "snotel.v2",
+      "role": "evidence",
+      "producer": "I7 upgrade",
+      "consumers": "Porter preflight",
+      "retention": "Replace with B4 stage",
+      "files": 1,
+      "bytes": 8004841472,
+      "sha256": "da2a835c66c93112af95ef591d4aa0c6dfdde7865f735e57f577d69f644f3ae5"
+    },
+    {
+      "id": "snotel.reference",
+      "role": "reference",
+      "producer": "Porter Canyon upgrade",
+      "consumers": "B5 verifier",
+      "retention": "Protect read-only",
+      "files": 1,
+      "bytes": 8010870784,
+      "sha256": "ebd18bc4add15ef6cc3307f2e3325bff2ef7743f58f6133cd7d2899b8f6e0154"
+    },
+    {
+      "id": "terrain.ned",
+      "role": "reserve",
+      "producer": "USGS NED 2024 mosaic",
+      "consumers": "GDAL sample regeneration",
+      "retention": "Keep separately, no tile copy needed for frozen samples",
+      "files": 3815,
+      "bytes": 130056545393,
+      "sha256": "e7862408226910a60e0510701a786299de0ee0cb5adf75aa0e050e25914f6db9"
+    },
+    {
+      "id": "tools.locks",
+      "role": "tool",
+      "producer": "Cargo and Open-Meteo lockfiles",
+      "consumers": "historical replay",
+      "retention": "Pin before retiring generated trees",
+      "files": 5,
+      "bytes": 240153,
+      "sha256": "43f74205c872238cd594d6ba6693f1b54a0bc296e88517c29d985abafac1c2e3"
+    },
+    {
+      "id": "tools.legacy",
+      "role": "tool",
+      "producer": "generated weather manifest, geo-tz metadata, DuckDB CLI",
+      "consumers": "migration and verifier",
+      "retention": "Keep identities, supply locked offline toolchain separately",
+      "files": 3,
+      "bytes": 66043380,
+      "sha256": "af0b47583f028c606d1e77ba5be1c7b4127f9dfc414cf4db5f07fd8ed389b7c4"
+    },
+    {
+      "id": "tools.recipes",
+      "role": "tool",
+      "producer": "Pinned GHCN source recipes",
+      "consumers": "B3 provenance check",
+      "retention": "Keep tracked scripts, rebuild generated kernels",
+      "files": 74,
+      "bytes": 180038,
+      "sha256": "8b722ad65bd4e7e9049cf7351e7dd369f1632640352a3dee93db30219bb227e0"
+    }
+  ]
+}

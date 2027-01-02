@@ -1,0 +1,13 @@
+element,method,block_h,n,bias,mae,rmse,station_mae,actual_mm,predicted_mm,hits,misses,false_wet,brier,zero_donors,one_donor,multiple_donors
+temperature,era5,1,15,1.766667,2.420000,3.177525,,,,,,,,,,
+temperature,era5,6,42,3.700000,3.700000,4.983688,,,,,,,,,,
+temperature,era5,24,192,2.638542,2.762500,3.886502,,,,,,,,,,
+temperature,era5,168,672,2.941220,3.044494,4.299704,,,,,,,,,,
+temperature,era5,720,1440,2.251875,2.435069,3.504589,,,,,,,,,,
+temperature,era5,all,2361,2.502202,2.657560,3.806224,2.657560,,,,,,,,,
+temperature,era5_neighbors,1,15,0.201832,1.031692,1.327586,,,,,,,,0,0,15
+temperature,era5_neighbors,6,42,0.074626,1.017678,1.260820,,,,,,,,0,0,42
+temperature,era5_neighbors,24,192,-0.258312,1.879684,2.595804,,,,,,,,0,0,192
+temperature,era5_neighbors,168,672,0.168977,1.777249,2.445531,,,,,,,,0,0,672
+temperature,era5_neighbors,720,1440,-0.328442,1.141732,1.690560,,,,,,,,0,0,1440
+temperature,era5_neighbors,all,2361,-0.170622,1.379721,2.008182,1.379721,,,,,,,0,0,2361

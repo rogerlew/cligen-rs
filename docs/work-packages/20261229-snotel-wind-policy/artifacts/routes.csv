@@ -1,0 +1,14 @@
+kind,speed_method,bearing_method,startup_prior,hours
+direction_only,4,2,,20207
+direction_only,4,5,,726412
+direction_only,4,,,44
+modeled,4,4,,61390088
+modeled,4,,,238918
+paired,2,2,,478013
+paired,2,5,,40894
+paired,2,,,5363
+paired,5,2,,46327
+paired,5,5,,6746185
+paired,5,,,10857
+paired,,2,,27445
+paired,,5,,286569

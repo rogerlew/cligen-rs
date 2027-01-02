@@ -1,0 +1,8 @@
+model,flagged,flagged_bursts,flagged_large_burst_misses,retained_under20,resolved_under20,new_under20,no_burst_draw,no_draw_under20
+C0,157,105,4,26,15,2,10,0
+C1,227,163,6,24,17,3,10,0
+C2,162,106,3,26,15,3,10,0
+C3,163,109,4,26,15,3,10,0
+C4,230,164,7,25,16,4,10,0
+C5,230,165,5,22,19,4,10,0
+I3,81,57,2,41,0,0,10,0

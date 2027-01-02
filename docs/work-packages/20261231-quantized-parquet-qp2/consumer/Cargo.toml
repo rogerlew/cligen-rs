@@ -1,0 +1,12 @@
+[package]
+name = "qp2-consumer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+[workspace]
+[features]
+default = ["file"]
+file = ["cligen-hourly-parquet/parquet","dep:rayon"]
+[dependencies]
+cligen-hourly-parquet = { path = "../../../../crates/cligen-hourly-parquet", default-features=false }
+rayon = {version="1", optional=true}

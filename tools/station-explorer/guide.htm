@@ -1,0 +1,298 @@
+<main class="wrap notebook" id="main" tabindex="-1">
+  <div class="eyebrow">US climate &nbsp; / &nbsp; Guide</div>
+  <h1>Choosing a climate station</h1>
+  <p class="lead">
+    Start with the location, elevation and season you care about. Then check how
+    much of the weather came from the station itself. A complete series can
+    include hours the station never measured.
+  </p>
+  <div class="study-links" aria-label="Guide sections">
+    <a href="#observed">Observed and assembled</a
+    ><a href="#find">Find a station</a><a href="#years">Years and charts</a
+    ><a href="#measures">Measures</a><a href="#support">Hourly support</a
+    ><a href="#record">Hourly record</a><a href="#classes">Climate codes</a>
+  </div>
+  <div class="article">
+    <h2 id="observed">What do Assembled and Observed mean?</h2>
+    <p>
+      <strong>Assembled</strong> uses the weather series after screening,
+      adjustments and gap filling. It includes the original reports we kept,
+      estimates for missing hours and, where an instrument was absent, weather
+      supplied from other sources. The station summary and the large number
+      beside a selected cell use this series.
+    </p>
+    <p>
+      <strong>Observed baseline</strong> recalculates the statistic using
+      complete sets of original hourly reports for that variable, where
+      available. For a daily mean, all 24 reports must be present. A reporting
+      agency may already have corrected or estimated some of them. This
+      comparison keeps original reports even when the assembled series replaced
+      them.
+    </p>
+    <p>
+      <strong>Unfilled %</strong> counts the hours in the assembled sample that
+      the project neither filled nor supplied from outside the sensor record.
+      The cell color always represents this share where a value is shown. A dark
+      cell can still contain agency estimates. This percentage measures
+      coverage. It cannot establish accuracy.
+    </p>
+    <div class="notice" id="example">
+      <strong
+        >Try July at
+        <a
+          href="index.html?release=ghcn-v4-snotel-v3&amp;network=SNOTEL&amp;station=2170%3ANV%3ASNTL&amp;field=daily_precip_mm&amp;month=7"
+          >Porter Canyon, Nevada</a
+        ></strong
+      >
+      <p>
+        The average daily precipitation is
+        <strong>0.53 mm assembled</strong> over 341 days and
+        <strong>0.58 mm observed</strong> over 306 days. Both averages include
+        dry days. The samples cover different dates, and the project adjusted
+        some hourly amounts to match daily totals. Subtracting the averages
+        cannot tell us the error from filling gaps.
+      </p>
+      <p>
+        Of 8,184 hours, the station supplied 7,435 hourly reports. We adjusted
+        216 of them. That leaves 7,219 unfilled hours, or
+        <strong>88.2%</strong>. The station also supplied 339 accepted daily
+        totals. Those totals say how much fell during the day. They do not tell
+        us which hour was wet.
+      </p>
+    </div>
+    <p>
+      A dash means the value is unavailable. Zero is a value. A station may lack
+      hourly reports, a complete sample or enough variation to define a
+      statistic. Neither archive publishes an observed comparison for wind,
+      solar radiation or the one-hour peak. Even the observed 30-minute estimate
+      uses a multiplier.
+    </p>
+    <h2 id="find">Find a station</h2>
+    <p>
+      On the <a href="index.html">station map</a>, green circles represent GHCN
+      hourly stations and purple triangles represent SNOTEL mountain stations.
+      The <a href="about.html">network overview</a> explains who operates them.
+      The counts beside the checkboxes reflect your filters.
+    </p>
+    <p>
+      Enter a name, state, station identifier or coordinates such as
+      <strong>40.036, -105.545</strong>. Enter latitude first and use negative
+      longitude west of Greenwich. Coordinates sort the matching stations by
+      straight-line distance in kilometers (km) and frame the nearest five. Fit
+      results shows all matches. Elevation is in meters (m) and record length in
+      whole years (yr).
+    </p>
+    <p>
+      The Unfilled hours filter requires at least one qualifying hour for the
+      chosen variable anywhere in the record. For wind, the project checks the
+      speed and direction together. A station can pass the filter and still have
+      a long gap during the season you care about.
+    </p>
+    <p>
+      Select a map marker or a station link. When markers overlap, choose a
+      station from the list that opens. Drag to pan, or focus the map and use
+      the arrow keys, + and − to zoom and Home to reset. The list shows six
+      stations per page. Press Enter in Search stations to open a single match.
+      All stations centers the map on the site. Browser Back restores the
+      previous view.
+    </p>
+    <h2 id="years">Which years and hours am I looking at?</h2>
+    <p>
+      The map covers 1996–2025. The station record gives its actual first and
+      last dates in that window. The header lists latitude, longitude,
+      elevation, <a href="#classes">climate class</a> and the fixed difference
+      from Coordinated Universal Time (UTC). UTC−8 means eight hours behind UTC
+      year-round. An interval labeled 14:00 starts at 2 pm local standard time
+      and ends at 3 pm.
+    </p>
+    <p>
+      The <strong>station summary</strong> uses whole calendar years, including
+      leap days. For example,
+      <a
+        href="index.html?release=ghcn-v4-snotel-v3&amp;network=GHCN&amp;station=USW00054933&amp;tab=climate"
+        >Aberdeen 35 WNW</a
+      >
+      has reports in 2007 and 2025. Neither boundary year has every local hour,
+      so the summary uses 2008–2024.
+    </p>
+    <p>
+      Select Precipitation or Temperature to switch the chart. The buttons show
+      annual averages. Read precipitation totals on the left axis and wet days
+      on the right. The table gives the average for each month across whole
+      years. A fractional wet-day count is an average across years. High and Low
+      average the daily extremes.
+    </p>
+    <p>
+      <strong>Monthly evidence</strong> also includes eligible samples from
+      partial years. Each column pools one calendar month across years. Select a
+      cell, use arrow keys or choose the measure and month in the detail panel.
+      The menu above the matrix changes its numbers. The detail panel always
+      starts with Assembled and its own sample count.
+    </p>
+    <p>
+      The solid line shows Assembled. The dashed line shows the Observed
+      baseline where available. Select a chart month to inspect it. When there
+      are two lines, select a legend label to hide or show one. Open Monthly
+      data table for the numbers. Copy station link opens the summary. Copy cell
+      link preserves the measure and month, with the matrix initially set to
+      Assembled.
+    </p>
+    <h2 id="measures">What does each measure describe?</h2>
+    <p>
+      <strong>Daily precipitation</strong> averages all complete days, including
+      dry days. A wet day has more than zero millimeters (mm) of precipitation.
+      Wet-day frequency is the percentage of days that are wet. Wet-day amount
+      averages those wet days alone. For example, 60 mm in 30 days with 10 wet
+      days gives 2 mm per day overall, 33.3% wet days and 6 mm per wet day.
+    </p>
+    <p>
+      <strong>Wet after wet</strong> asks how often today is wet when yesterday
+      was wet. Wet after dry asks the same question after a dry day. Both days
+      must be complete. A pair spanning December 31 and January 1 counts toward
+      January. The hourly support describes the second day.
+    </p>
+    <p>
+      <strong>One-hour peak</strong> averages the largest fixed clock-hour
+      amount from each complete month of that name. Dry months count as zero.
+      The <a href="methods.html#peaks">30-minute peak</a> estimates a
+      shorter-duration rate. Both are expressed in millimeters per hour (mm/h).
+      Neither is the largest storm in the entire record.
+    </p>
+    <p>
+      <strong>Temperature and relative humidity (RH)</strong> show averages of
+      daily highs and lows sampled hourly. RH describes how close the air is to
+      saturation at its current temperature. Dew point is the temperature at
+      which the air would reach saturation if cooled without changing its
+      moisture content. We average the hourly dew points for each day.
+      Temperatures use degrees Celsius (°C).
+    </p>
+    <p>
+      <strong>SD</strong> is the population standard deviation, a measure of how
+      widely the values vary around their mean. Temperature SD describes
+      variation from day to day in the highs or lows. RH spread uses percentage
+      points (pp). A rise from 60% to 70% is 10 points. Wet-day skew measures
+      asymmetry without units. A large positive skew often means a few unusually
+      wet days.
+    </p>
+    <p>
+      <strong>Solar radiation</strong> averages daily incoming sunlight energy
+      in megajoules per square meter (MJ/m²). Hourly coverage includes night.
+      Daylight counts use the approximate sun position at the middle of the hour
+      for GHCN and a local time-of-day light range from ERA5 for SNOTEL. The two
+      tests can differ near sunrise and sunset.
+    </p>
+    <p id="wind">
+      <strong>Wind speed</strong> averages daily mean speeds in meters per
+      second (m/s). A bearing is the direction the wind comes from. A speed and
+      bearing together describe a wind vector. Calm has zero speed and no
+      direction. A speed report alone may be available when a moving wind lacks
+      a paired direction.
+    </p>
+    <p>
+      The wind rose divides the compass into 16 directions, starting at north
+      and moving clockwise. NNE means north-northeast, halfway between north and
+      northeast. Longer wedges mean more frequent winds from that direction.
+      Check the outer-ring percentage each month. The table counts all hours,
+      including partial dates, and shows paired reports, each direction’s share
+      and its mean speed. Calm is listed separately.
+    </p>
+    <h2 id="support">How much came from the station?</h2>
+    <p>
+      <strong>Hourly support</strong> splits the hours behind the selected
+      statistic into unfilled hours, estimates for gaps inside the sensor’s
+      record and supplemental estimates outside that record. A sensor may be
+      absent for the entire station record. The longest internal run counts
+      consecutive fills within one year and month. An excluded date or
+      supplemental hour breaks the run.
+    </p>
+    <p>
+      <strong>Raw hours</strong> count source reports before project
+      adjustments. A complete raw day has 24 such reports for the variable.
+      Flagged hours can overlap these counts. GHCN flags identify replacements
+      after screening. SNOTEL warnings can remain on reports that we kept.
+      Verified, corrected and estimated describe the reporting agency’s
+      treatment of a reading.
+    </p>
+    <p>
+      Some GHCN hours have precipitation recovered from another report or
+      revised during ingestion. A recovered amount can count as unfilled even
+      when the original hourly column is empty. A revised amount can differ from
+      the raw value. Daily timing warnings are independent of hourly review
+      flags.
+    </p>
+    <p>
+      <strong>Daily controls</strong> are separate station totals or temperature
+      extremes that can constrain hourly estimates. They may be missing or
+      rejected. A temperature control can be available even when a safety check
+      prevents its use.
+      <a
+        href="index.html?release=ghcn-v4-snotel-v3&amp;network=SNOTEL&amp;station=1000%3AOR%3ASNTL&amp;field=daily_precip_mm&amp;month=1"
+        >Annie Springs in January</a
+      >
+      has daily totals for all 651 days and no direct hourly precipitation
+      reports. All 15,624 hourly amounts required reconstruction.
+    </p>
+    <p>
+      Provenance identifies the source archive and the models available at a
+      station. Read <a href="methods.html">how the models work</a> and
+      <a href="methods.html#validation">how to interpret the error figures</a>
+      before comparing estimates.
+    </p>
+    <h2 id="record">How do I check a particular hour?</h2>
+    <p>
+      Follow <strong>Hourly record</strong> from the station summary or a
+      monthly cell. Choose a row, then a year, month and day. Change the
+      percentage selector to locate internal fills, supplemental hours or review
+      flags. This calendar separates agency estimates from other unfilled
+      inputs. The monthly matrix combines both. A dash in the calendar means the
+      station record does not cover that period.
+    </p>
+    <p>
+      At
+      <a
+        href="index.html?release=ghcn-v4-snotel-v3&amp;network=SNOTEL&amp;station=2170%3ANV%3ASNTL&amp;tab=record&amp;variable=rain&amp;date=2018-04-06&amp;hour=17"
+        >Porter Canyon on April 6, 2018</a
+      >, the 17:00 report was 3.048 mm. We reduced it to about 2.82 mm so that
+      the 24 amounts sum to the primary daily total of 25.4 mm. Select an hour
+      to see its local and UTC interval starts. The table below the plot gives
+      all 24 positions. Missing reports stay blank in the raw trace even when an
+      assembled value is available.
+    </p>
+    <p>
+      Download the selected local year of hourly data or the station’s daily
+      record as compressed Parquet. The provenance manifest lists the source
+      archive, units, time convention, flag meanings and file checksums.
+    </p>
+    <h2 id="classes">What does the climate code mean?</h2>
+    <p>
+      The station header uses Köppen–Geiger climate classes. The letters
+      summarize broad seasonal patterns. Sites in the same class can still
+      differ in elevation, exposure and precipitation.
+    </p>
+    <ul>
+      <li>
+        <strong>Af, Aw</strong> — tropical rainforest and tropical savanna with
+        a dry winter.
+      </li>
+      <li>
+        <strong>BWh, BWk</strong> — hot and cold deserts.
+        <strong>BSh, BSk</strong> — hot and cold semi-arid climates.
+      </li>
+      <li>
+        <strong>Cfa, Cfb</strong> — temperate with no dry season and a hot or
+        warm summer. <strong>Csa, Csb</strong> have dry summers.
+      </li>
+      <li>
+        <strong>Dfa, Dfb, Dfc</strong> — continental with no dry season and hot,
+        warm or short cool summers. <strong>Dsb, Dsc</strong> have dry, warm or
+        short cool summers. <strong>Dwa</strong> has a dry winter and hot
+        summer.
+      </li>
+      <li><strong>ET</strong> — tundra.</li>
+    </ul>
+    <p>
+      <a href="#main">Back to the guide</a> ·
+      <a href="index.html">Explore stations</a>
+    </p>
+  </div>
+</main>

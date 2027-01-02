@@ -1,0 +1,28 @@
+Success
+n_hours,stations
+525972,"USW00094814,USW00094908"
+wal_bytes
+21406
+Success
+ 9028895 ghcn.parquet
+ 13381632 ghcn.duckdb
+ 22410527 total
+{
+  "peak_buffer_memory": 190228336,
+  "peak_temp_dir_size": 0,
+  "total_bytes_spilled": 0
+}
+Success
+n_hours,stations
+517200,"308:AZ:SNTL,356:CA:SNTL"
+wal_bytes
+39766
+Success
+ 29282473 snotel.parquet
+ 35926016 snotel.duckdb
+ 65208489 total
+{
+  "peak_buffer_memory": 210138212,
+  "peak_temp_dir_size": 0,
+  "total_bytes_spilled": 0
+}

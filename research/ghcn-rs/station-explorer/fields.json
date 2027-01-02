@@ -1,0 +1,56 @@
+{
+  "calendar": {
+    "id": "fixed-offset-start-v1",
+    "window": ["1996-01-01", "2025-12-31"],
+    "bounds": "Inclusive local hour starts within each station span",
+    "local_time": "utc_start + offset_hours",
+    "month": "Calendar month 1 through 12 across contributing years",
+    "complete_day": "24 local hours",
+    "complete_month": "All local days complete"
+  },
+  "channels": [
+    {"bit": 1, "label": "temperature", "field": "temp_c", "unit": "degC", "support": "t"},
+    {"bit": 2, "label": "relative humidity", "field": "rh_pct", "unit": "%", "support": "rh"},
+    {"bit": 4, "label": "dew point", "field": "dew_c", "unit": "degC", "support": "dew"},
+    {"bit": 8, "label": "precipitation", "field": "precip_mm", "unit": "mm", "support": "rain"},
+    {"bit": 16, "label": "wind vector", "field": "wind_ms", "unit": "m/s", "support": "wind", "direction": "wind_deg, degrees clockwise from north, null in calm"},
+    {"bit": 32, "label": "solar radiation", "field": "solar_j_m2", "unit": "J/m2", "support": "solar"}
+  ],
+  "masks": {
+    "fill_mask": "Internal estimate, including daily rain distributed to hours and Porter adjustments",
+    "outside_mask": "Supplemental estimate beyond the sensor record, disjoint from fill_mask",
+    "review_mask": {"GHCN": "Replaced after screening", "SNOTEL": "Review warning, may retain observed value"},
+    "unmarked": "Neither filled nor supplemental. Consult SNOTEL agency grades separately.",
+    "support": "Counts in hours per station, year and month. Reviewed counts hours with any review bit."
+  },
+  "monthly": {
+    "days": ["days", "Complete local days"],
+    "years": ["years", "Years contributing complete days"],
+    "complete_months": ["months", "Complete local months"],
+    "tmin_c": ["degC", "Mean daily minimum", 1, "days"],
+    "tmax_c": ["degC", "Mean daily maximum", 1, "days"],
+    "tmin_sd_c": ["degC", "Population SD of daily minima", 1, "days"],
+    "tmax_sd_c": ["degC", "Population SD of daily maxima", 1, "days"],
+    "rhmin_pct": ["%", "Mean daily minimum RH", 2, "days"],
+    "rhmax_pct": ["%", "Mean daily maximum RH", 2, "days"],
+    "rhmin_sd_pct": ["percentage points", "Population SD of daily RH minima", 2, "days"],
+    "rhmax_sd_pct": ["percentage points", "Population SD of daily RH maxima", 2, "days"],
+    "dew_c": ["degC", "Mean daily dew point", 4, "days"],
+    "solar_mj_m2": ["MJ/m2", "Mean daily solar energy", 32, "days"],
+    "solar_sd_mj_m2": ["MJ/m2", "Population SD of daily solar energy", 32, "days"],
+    "wind_ms": ["m/s", "Mean daily speed", 16, "days"],
+    "daily_precip_mm": ["mm", "Mean daily total including dry days", 8, "days"],
+    "wet_days": ["days", "Days with a positive total"],
+    "wet_mm": ["mm", "Mean positive daily total", 8, "wet_days"],
+    "wet_sd_mm": ["mm", "Population SD of positive daily totals", 8, "wet_days"],
+    "wet_skew": ["1", "Population skewness of positive daily totals", 8, "wet_days"],
+    "wet_antecedents": ["days", "Days preceded by a wet day"],
+    "dry_antecedents": ["days", "Days preceded by a dry day"],
+    "wet_after_wet": ["fraction", "Wet probability after a wet day", 8, "wet_antecedents"],
+    "wet_after_dry": ["fraction", "Wet probability after a dry day", 8, "dry_antecedents"],
+    "mx1_mm_h": ["mm/h", "Mean fixed-hour maximum over complete months", 8, "complete_months"],
+    "mx30_mm_h": ["mm/h", "Estimated 30-minute rate from mx1 and station factor", 8, "complete_months"]
+  },
+  "monthly_columns": ["unit", "description", "channel bit if applicable", "sample count field if applicable"],
+  "baseline": "Observed monthly fields use their own complete direct day counts. A missing baseline is unavailable."
+}

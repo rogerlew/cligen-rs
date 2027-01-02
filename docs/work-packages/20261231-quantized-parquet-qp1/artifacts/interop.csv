@@ -1,0 +1,5 @@
+station,days,hours,exact_days,partial_days,leap_days,source_conflicts
+2170:NV:SNTL,4018,96432,423,0,3,876
+911:WA:SNTL,8401,201624,509,0,6,0
+USW00000209,4143,99399,36,2,3,0
+USW00093729,10953,262872,245,0,8,0

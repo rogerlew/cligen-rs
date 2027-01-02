@@ -1,0 +1,30 @@
+{
+  "id": "station-record-v1",
+  "period": "Each YYYY.parquet contains only station hours in the named local calendar year. daily.parquet covers the entire local record. Null means unavailable.",
+  "utc_hour": "Whole hours since 1970-01-01T00:00Z at interval start. Add offset_hours for local standard time throughout the year.",
+  "local_day": "Local dates as days since 1970-01-01. Require n_hours = 24 for a complete day.",
+  "channels": [
+    ["temp_c", "degC", 1, "temp_grade"],
+    ["rh_pct", "%", 2, "rh_grade"],
+    ["dew_c", "degC", 4, "dew_grade"],
+    ["precip_mm", "mm", 8, "rain_grade"],
+    ["wind_ms", "m/s", 16, "speed_grade"],
+    ["solar_j_m2", "J/m2", 32, "solar_grade"],
+    ["wind_deg", "degrees clockwise from north", 16, "bearing_grade"]
+  ],
+  "obs_": "Source reports in the same units before local adjustments.",
+  "fill_mask": "Bit set for internal reconstruction, including reconciliation.",
+  "outside_mask": "Bit set for supplemental values beyond sensor support inside the station span.",
+  "review_mask": "Independent warning. GHCN replacements or SNOTEL concerns including retained reports.",
+  "grades": "SNOTEL only. Missing or 0 unavailable, 1 agency estimate, 2 corrected, 3 verified.",
+  "rain_ingest": "GHCN. 0 unchanged, 1 recovered nominal hour, 2 recovered aviation report, 3 revised aviation report, 4 gauge unavailable, 5 corroborated outage, 6 truncated report, 7 retrospective rejection. Codes 4 through 7 use replacement estimates.",
+  "rain_control": "GHCN. 0 none, 1 daily constraint, 2 shifted daily constraint.",
+  "rain_method": "SNOTEL. 0 hourly PRCP, 7 P7, 8 P8, 9 direct reduced, 10 supplemented, 11 budget exhausted.",
+  "daily_units": "tmin_c, tmax_c, dew_c in degC. rhmin_pct, rhmax_pct in percent. wind_ms in m/s. solar_mj_m2 in MJ/m2. precip_mm, max_hour_mm and reported_precip_mm in mm.",
+  "reported_tmin_c, reported_tmax_c": "SNOTEL daily temperature controls in degC with tmin_grade and tmax_grade.",
+  "pulse_rejected": "True when the reported SNOTEL precipitation pulse was rejected. Null for unavailable controls.",
+  "reported_precip_mm": "SNOTEL reported daily total, independent of acceptance. precip_grade is its agency grade.",
+  "timing_review": "GHCN. Null outside the timing review list. True for weak timing, false for other listed cases.",
+  "porter_action": "Porter Canyon daily reconciliation action from the archive.",
+  "months": "January through December. Each month lists six channels in bit order. Each entry counts unfilled inputs excluding agency estimates, agency estimates, fills, supplemental hours and independently reviewed hours."
+}

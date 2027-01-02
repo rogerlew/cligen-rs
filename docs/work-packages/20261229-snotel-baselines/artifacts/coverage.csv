@@ -1,0 +1,6 @@
+kind,days,no_peer_days,donor_shape_days,wet_controls,wet_with_shape,constrained_blocks,zero_weight_blocks
+direct,203,0,37,147,34,0,0
+midnight,66776,1587,15135,33329,12236,0,0
+october,16312,360,0,4234,0,0,0
+outage,112275,3133,19354,,0,8472,55
+short,33481,803,5627,8893,3852,0,0

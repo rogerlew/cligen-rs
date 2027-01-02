@@ -1,0 +1,12 @@
+network|schema_id|stations|profiles|hours
+GHCN|station-climate-v2|202|2424|39857321
+SNOTEL|snotel-climate-v3|652|7824|111898266
+complete_days|accepted_daily_controls
+4662393|4657480
+stations_with_complete_direct_rain_days|first_station
+1|2170:NV:SNTL
+uniform_residual_days
+110
+station|name|latitude|longitude|elevation_m
+663:CO:SNTL|Niwot|40.03581|-105.5452|3029.712
+USW00094075|BOULDER 14 W|40.0353|-105.5408|2995.6

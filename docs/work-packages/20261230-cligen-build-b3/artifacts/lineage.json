@@ -1,0 +1,35 @@
+{
+  "candidate_sha256": "1fe9e492a8f7c692d6ca6e6d4de9905806d64d1e4d1d9977a1200190572dad00",
+  "strict_b0": false,
+  "comparison_sha256": "bfddf16141c29700598f14bb52d3d95176de17267627eac42c2cc60b5f42b6f8",
+  "reconstructed_lineage": "pass",
+  "source_count": 39965,
+  "source_files_rehashed": 711,
+  "unchanged_source_digests": 39254,
+  "verified_changes": {
+    "climate/station-rain-rebuild/bind.sh": 1,
+    "climate/weather.duckdb": 1,
+    "station-expanded/bind.sh": 1,
+    "wind vectors": 708
+  },
+  "binder_reference_revision": "3823f2c2",
+  "candidate_inputs_sha256": "c9c6d205b8b3baee58367112fb529f13d7cb49a05eeade7a9a5f40d29fa15fc4",
+  "historical_inputs_sha256": "c3eda496e15426e7188afa82564a702b148a97ee26526353d616850273be4fb6",
+  "wind_vector_pairs": 161220270,
+  "weather_typed_rows": {
+    "daily": 8898006,
+    "element_support": 6462,
+    "hourly": 213529709,
+    "links": 16611,
+    "sensor_review": 11,
+    "stations": 1077
+  },
+  "rain_diagnostics_matching_reference": {
+    "storm-hours.csv": "cfbbdb0687c87be645813a5e21e6f62606c4418896027c8a22b5775a05aedddf",
+    "actions.csv": "233b7163fbd42c2dac74c60fd4a7359c469c547c7d7adcb04367e54b38d5bc21",
+    "check-days.csv": "f7b600ae6b5425f2d6dd0b16616fae3641d4a67fb05e62bd85733573efcb8fa2"
+  },
+  "storm_hours": 13,
+  "pensacola_mm": 144.3,
+  "reference_replaced": false
+}

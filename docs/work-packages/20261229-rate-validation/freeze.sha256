@@ -1,0 +1,16 @@
+b3ca71db50a67e9d3fcad50f903351cc88c21f6509d5020948a9afee1393efc9  research/ghcn-rs/src/bin/ghcn-storm-continuity.rs
+71cf8a9917571fcbc16c3a5182cecdbd8ae54eaec8768ff0fe4fe1b996e258d9  research/ghcn-rs/src/bin/ghcn-storm-continuity/burst.rs
+c4d2e44e9a1e786a1baf843c881790ec8b8fc34919ec3e8a261ebb85ca6dbdfa  research/ghcn-rs/src/bin/ghcn-storm-continuity/fit.rs
+8bf3b0c2d3f1ed656d27c52031c0e72972ceca8173104cb2099329d3cfbcd018  research/ghcn-rs/src/bin/ghcn-storm-continuity/rate.rs
+d252e22dfd464e772ea5cfdc3c0bfc12377458a1dba2b843b2d2e96d44f93bd7  research/ghcn-rs/src/bin/ghcn-storm-continuity/score.rs
+80c7f97bee227e3c7f2061e92abd5e4edc59fa294f488069f93d0281e1489ae8  research/ghcn-rs/src/bin/ghcn-storm-continuity/rate/validation.rs
+bd4a8dca362448694c2df3c4f1f35d3e27605b57c10294ffca76029936ab695a  research/ghcn-rs/src/bin/ghcn-storm-rain/model.rs
+00dc62e52383839812c25d51f528c09c6c430fe9cb9d2cc741aead4164c3aa09  research/ghcn-rs/Cargo.toml
+aa69bfcaafd2690c9d070f20c4648fd6faf23dca1cfee078632c13a8910af9bf  research/ghcn-rs/Cargo.lock
+856f5a469469b569b44602424ded58e6f7dfd4d1ff3e25a45f3b0e800cd6bfad  research/ghcn-rs/intensity/validation/report.sql
+a2288f925a242e291d863b2994687b7c9a228ef5b030f5c687673be41a95e830  docs/work-packages/20261229-rate-validation/package.md
+5ad2420f2d8e51614745c608ab543617a2d82394fa46c90fb1081c8f265967d6  docs/work-packages/20261229-rate-validation/artifacts/inventory.csv
+2fab6b4b38663d8c7798abb85e4631716ce0efb11cd6d5bf10f8c3b7e3448b9a  docs/work-packages/20261229-rate-validation/artifacts/forecast.sha256
+7726bc18d0574da6c21e0a445119462e26431097ae396255704175226b5bcc20  docs/work-packages/20261229-rate-validation/artifacts/sources.sha256
+55c5f343e656abd4aad22c1de3169b3949b7b34ca5d45c71191d4e9975e258d4  docs/work-packages/20261229-rate-validation/artifacts/stage.sha256
+eca9c25039bf411e9823615d26ea40f9b0da24a5da349373a968ecb9e7131cbd  docs/work-packages/20261229-rate-validation/artifacts/roster.txt

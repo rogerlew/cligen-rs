@@ -1,0 +1,34 @@
+{
+  "scope": "Counts describe support, not predictive accuracy. Use Q0 fields.json for variable units and channel bits.",
+  "keys": {
+    "evidence.parquet": ["release_id", "network", "station", "month", "parameter"],
+    "channels.parquet": ["network", "station", "month", "bit_value"],
+    "wind_sectors.parquet": ["network", "station", "month", "sector_id"]
+  },
+  "counts": {
+    "sample_n": "Number of samples used by estimate. See denominator. Wet frequency uses all complete days.",
+    "baseline_n": "Number of samples in the direct baseline, which can cover different dates. Null for fields without an archive baseline.",
+    "contributing_years": "Distinct years contributing eligible dates for the current quantity.",
+    "eligible_days": "Complete local days in the sample. Peak rows only use complete calendar months. For transitions count current days following the indicated antecedent.",
+    "raw_days": "Eligible days with 24 raw readings for this channel. Wind refers to speed.",
+    "unchanged_days": "Eligible days with all 24 hours unmarked in the assembled channel.",
+    "wet_days": "Positive reconstructed days within the eligible sample.",
+    "raw_hours": "Retained source readings, including values later adjusted or replaced. Wind refers to speed.",
+    "unmarked_hours": "Hours in neither fill nor outside. Wind refers to the vector.",
+    "reviewed_hours": "Channel-specific review bit. May overlap the other categories.",
+    "longest_fill_hours": "Longest consecutive internal fill within an eligible local year-month, broken by omitted dates and outside hours.",
+    "local_readings_in_span": "Any raw reading for the channel within station limits. For wind, any speed reading.",
+    "companion_hours": "Assembled estimate derived from a companion measurement, including flagged derivation outside a sensor span.",
+    "agency": "SNOTEL agency counts classify raw hourly readings. Wind uses speed. See bearing_grades separately.",
+    "control_grades": "SNOTEL daily temperature extremum or rain control on eligible dates. Slot zero includes rejected controls. rejected_days is the rejected subset.",
+    "bearing_grades": "SNOTEL direction on eligible wind hours, including bearings without simultaneous speed.",
+    "adjusted_hours": "Porter reductions or supplements where a direct report was present.",
+    "uniform_residual_days": "Porter days with a uniform split of the additional amount.",
+    "daylight": "SNOTEL native ERA5 envelope. GHCN approximate midpoint above flat horizon using mean solar time and seasonal declination.",
+    "unmarked_wet_peaks": "Wet months where the earliest maximum hour was unmarked. No timing credit for dry months.",
+    "i7_months": "Eligible contributing months for the station and month in the I7 fit. Quantiles in mm/h describe the I7 ensemble. A station factor may exist without a monthly fit."
+  },
+  "grade_array_order": ["absent or rejected", "agency estimate", "corrected", "verified"],
+  "solar_routes_order": ["observed", "S2", "F4", "F0", "L3", "L5"],
+  "coverage": "channels and wind_sectors retain all in-span hours, including clipped days. Evidence uses only the contributing dates. Null means unavailable or inapplicable."
+}

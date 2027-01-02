@@ -1,0 +1,8 @@
+{
+  "id":"regional-threshold-v1",
+  "parent":"regional-events-v1",
+  "question":"Is the joint estimate missing wet spells mainly because of its decision threshold? Can lowering the threshold alone recover as many wet hours and complete spells as rank with no more false wet hours or false spells?",
+  "inputs":"Same pinned estimates, events, wet rule and scored hours. Vary only the diagnostic wet decision for the joint model. Estimated amounts and probabilities remain unchanged.",
+  "grid":"Report all thresholds 0.1, 0.2, 0.3, 0.4, 0.5 (primary), 0.6, 0.7, 0.8, 0.9. Equality counts as wet. Use identical event censoring.",
+  "decision":"Report each operating point against 2128 hits, at most 702 missed complete events, 1421 false wet hours and 403 false complete events. Include 50 site rows at each point. Exploratory only. No tuning or replacement of the 0.5 control on scored data. Any learned decision must be fit on separate training data."
+}

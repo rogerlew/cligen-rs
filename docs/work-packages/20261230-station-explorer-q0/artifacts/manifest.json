@@ -1,0 +1,66 @@
+{
+  "assets": {
+    "annual.parquet": {
+      "bytes": 94648,
+      "sha256": "88de9459b5a45ed0e6d180063e4fe05de9f736a2aade1761961d17b545b9d830"
+    },
+    "catalog.json": {
+      "bytes": 398934,
+      "sha256": "af8a1561980b6ba4759ee51f4f34360e77c45b12e4f71eaeda7c94ad9d6d222e"
+    },
+    "fields.json": {
+      "bytes": 3681,
+      "sha256": "389f089124414400b6467bbf9979b86fac719f68c35cde19a8bcc8f36498c7db"
+    },
+    "monthly.parquet": {
+      "bytes": 1550452,
+      "sha256": "de41c7a51a495ad4fcdc42534fc9e4083218e5799db94b13ac1472119aa48d4d"
+    },
+    "observed_monthly.parquet": {
+      "bytes": 586431,
+      "sha256": "8f83c161c043fdb204e6a9eccd1426ad089e1274a58e1588d39f508998cfa7b2"
+    },
+    "support.parquet": {
+      "bytes": 1135394,
+      "sha256": "e2aa8d734fdfc491a20d5ed9a6313304ebaad628be5599dbdae12545c5026d6a"
+    }
+  },
+  "builder_sha256": "de5a82d883a6b5dd4a926da78770f1695e8ef85f211ab873d1526524f8d4a535",
+  "builder_version": "0.1.0",
+  "calendar": "fixed-offset-start-v1",
+  "duckdb": "v2.0.1",
+  "format": "station-explorer-q0-v1",
+  "grade_policy": null,
+  "release": "ghcn-v2-snotel-v3",
+  "scope": "retrospective research only",
+  "sources": [
+    {
+      "complete_days": 1660521,
+      "dates": 1660896,
+      "file_sha256": "5d4444e106f68839a051d58340101434f85aed1d5b7556dd0a5ef23a9f4d7df5",
+      "hours_total": 39857321,
+      "leap_days": 1136,
+      "monthly_profiles": 2424,
+      "network": "GHCN",
+      "roster_sha256": "30660a87b1e399f81f55c7ded5adca6857d96b109ee203769edb7766a50eed8b",
+      "schema_id": "station-climate-v2",
+      "sources_sha256": "adee5730cf91f67a1293e852aab6f38f8e43efbffd240d07000d8cbb51f5d677",
+      "stations": 202,
+      "support_months": 54650
+    },
+    {
+      "complete_days": 4662393,
+      "dates": 4662470,
+      "file_sha256": "db20db30a027467925917f07551ec6cc2eca732ed52a17e559d33550e768ee4c",
+      "hours_total": 111898266,
+      "leap_days": 3268,
+      "monthly_profiles": 7824,
+      "network": "SNOTEL",
+      "roster_sha256": "7522c227931600f842db8d42acf8ceae19c3883a6a41951c54c5715382dcfdce",
+      "schema_id": "snotel-climate-v3",
+      "sources_sha256": "a159e0bb34621ddc96c5cc24f9e66554f3b53bbbef9649ea77101dfb3dad8938",
+      "stations": 652,
+      "support_months": 153219
+    }
+  ]
+}

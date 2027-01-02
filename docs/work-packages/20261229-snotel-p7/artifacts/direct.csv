@@ -1,0 +1,16 @@
+class,model,days,hourly_mae_mm,bias_mm
+both_dry,P5,87,0.0,0.0
+both_dry,P6,87,0.0,0.0
+both_dry,P7,87,0.0,0.0
+both_wet,P5,108,0.40045,0.050467
+both_wet,P6,108,0.40045,0.050467
+both_wet,P7,108,0.40045,0.050467
+daily_only,P5,68,0.15875,0.15875
+daily_only,P6,68,0.15875,0.15875
+daily_only,P7,68,0.15875,0.15875
+hidden,P5,87,0.052693,-0.002495
+hidden,P6,87,0.053283,-0.002744
+hidden,P7,87,0.052831,-0.002596
+hourly_only,P5,9,0.105833,-0.105833
+hourly_only,P6,9,0.105833,-0.105833
+hourly_only,P7,9,0.105833,-0.105833

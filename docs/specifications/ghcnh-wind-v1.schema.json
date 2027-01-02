@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GHCNh daily wind comparison receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "request_sha256", "method", "status"],
+  "properties": {
+    "version": {"const": 1},
+    "request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
+    "method": {"enum": ["MICE", "PHIGI"]},
+    "status": {"enum": ["ok", "isolation_unavailable", "identity_mismatch",
+      "entrypoint_unavailable", "input_invalid", "run_failed", "output_invalid", "scoring_failed"]},
+    "days": {"type": "integer"},
+    "sites": {"type": "integer"},
+    "wind_ms": {"$ref": "#/$defs/metrics"},
+    "wind_deg": {"$ref": "#/$defs/metrics"},
+    "direction_days": {"type": "integer"},
+    "elapsed_ms": {"type": "integer", "minimum": 1, "maximum": 5130000}
+  },
+  "if": {"properties": {"status": {"const": "ok"}}},
+  "then": {
+    "oneOf": [
+      {"properties": {"sites": {"const": 169}, "days": {"const": 7641}, "direction_days": {"const": 7598}}},
+      {"properties": {"sites": {"const": 11}, "days": {"const": 546}, "direction_days": {"const": 542}}},
+      {"properties": {"sites": {"const": 37}, "days": {"const": 1814}, "direction_days": {"const": 1798}}},
+      {"properties": {"sites": {"const": 39}, "days": {"const": 1966}, "direction_days": {"const": 1957}}},
+      {"properties": {"sites": {"const": 42}, "days": {"const": 1830}, "direction_days": {"const": 1825}}},
+      {"properties": {"sites": {"const": 40}, "days": {"const": 1485}, "direction_days": {"const": 1476}}}
+    ],
+    "required": ["days", "sites", "wind_ms", "wind_deg", "direction_days", "elapsed_ms"]
+  },
+  "else": {"maxProperties": 4},
+  "$defs": {
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bias", "mae", "rmse"],
+      "properties": {
+        "bias": {"type": "number"},
+        "mae": {"type": "number", "minimum": 0},
+        "rmse": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

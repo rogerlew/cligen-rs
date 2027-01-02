@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/cligen"]
+members = ["crates/cligen", "crates/cligen-hourly-parquet"]
 
 [workspace.package]
 edition = "2021"

@@ -1,0 +1,20 @@
+{
+  "run": "65d8984b-0b2c-4db5-8cd2-04e428d57602",
+  "method": "PHIGI",
+  "base": "2c065eef693932173b0d6f8141c860359d075d19",
+  "revision": "a82362114d495c7d41c1ff1f18c5853e905b9970",
+  "access": "system",
+  "inputs": "efd561c975c6d67a942fda5ae37e6ac83971f5b92f7cddbebe9311957a13d19c",
+  "keys": "a50d574829fb8e104d3240052371ea2ff5ee514a5c8af5e1b013e1a915edd40b",
+  "native": "636294851ac6e66366cb4215fa00a2ad3e34d9879881191b6e7828378174364b",
+  "truth": "70e899f5c0ce93c161edda4d53f78362c1780c6218eae73884731ffe829fe5a2",
+  "masked": "5cb0b823f2ce2cfd83203a6623d161cf32390269b00af49a44b6ab2dc6db87fc",
+  "invocation": "3fb5ef26c48ec06affda31b37b5c3f671fb5996354dd51d551db520f115b4b48",
+  "runtime": "996c2cbad428dbadc86e233b7a1e9fada6f612d36d03519f8559d698b25fe11a",
+  "scorer": "fdb40100afda4eb25bacf1acfe6e9536e0b76addc128b9a1d5404a3bdbc3e757",
+  "gate": "3fd8511785c2b30d7bf04d05d1131de0a124b70a861fa0f05b25677a05179989",
+  "wheel": "d3711075823d1cec3e889aa8335f68d92c2b8af4c183c3cc9af88031d75eac84",
+  "seed": 20261230,
+  "workers": 8,
+  "timeout_s": 300
+}

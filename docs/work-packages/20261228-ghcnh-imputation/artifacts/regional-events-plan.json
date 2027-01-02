@@ -1,0 +1,11 @@
+{
+  "id":"regional-events-v1",
+  "parent":"regional-rank-v1",
+  "prediction_manifest_sha256":"5253a415bef58dccccffa7e962ad86dccafbf6c69f5bf07f17d6a9a29671c808",
+  "scope":"Diagnostics only. All ten fixed methods on the same 57553 hidden development precipitation hours. No model or threshold changes.",
+  "sequences":"Consecutive scored hours within a station only. Never join across visible hours, natural gaps, or sites. A run touching either sequence boundary is censored.",
+  "occurrence":"Observed positive mm, predicted probability >=0.5. Count complete observed wet runs with no predicted wet hour as missed. Reverse for false events. Any overlap counts, even with a censored counterpart.",
+  "timing":"Signed and absolute onset and duration errors only on one-to-one overlaps where both wet runs are complete and neither overlaps any other wet run, including censored runs. Report paired counts. Do not rank methods on changing denominators.",
+  "amount":"Nearest-rank p95 and p99 of observed and predicted amounts on the same observed-wet hours. Rolling 1, 6 and 24 hour maximum totals only on uninterrupted scored windows. Use the unthresholded estimated amount for all volume diagnostics.",
+  "aggregation":"Pool counts and values across sites after extracting runs and windows per site. Include all station rows. An empty metric means undefined. No promotion."
+}

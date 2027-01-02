@@ -1,0 +1,3 @@
+kind,blocks,hours,dates,any_control,complete_control,conflict,extra,c5_blocks,stations,stations_used,highest_rate
+full,39715,953160,39715,1474,1474,0,8307,0,1470,64,86.4
+partial,203380,1491839,276364,7428,6906,1012,35118,202533,1496,64,340.6

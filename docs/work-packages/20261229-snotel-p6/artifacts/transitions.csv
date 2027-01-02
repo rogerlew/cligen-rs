@@ -1,0 +1,16 @@
+observed,p5_class,p6_class,days,total_absolute_error_change_mm
+dry,dry,dry,23715,594.864207
+dry,dry,light,3408,1045.243624
+dry,dry,wet,1,2.633176
+dry,light,dry,14,-1.112532
+dry,light,light,7348,1127.899821
+dry,light,wet,171,155.632067
+dry,wet,light,234,-117.479879
+dry,wet,wet,2006,-330.607971
+wet,dry,dry,2697,-131.863183
+wet,dry,light,1203,-401.883376
+wet,light,dry,5,0.382057
+wet,light,light,5230,-673.200617
+wet,light,wet,283,-110.905034
+wet,wet,light,398,65.704409
+wet,wet,wet,15330,-667.727205

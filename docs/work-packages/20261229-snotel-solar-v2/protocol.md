@@ -1,0 +1,8 @@
+# Rebuild the S8 solar database with interval starts
+
+Start at `879a8eec` on `feat/ghcn`. Rebuild the same 534-site 1996–2021 development panel using the [validated methods and clock](../20261229-snotel-solar-validation/package.md). Reuse the Rust solar kernel. Leave the development database, frozen replay and independent tests untouched. No new holdout scoring.
+
+- Check the S8, AWDB and ERA5 receipts. Derive the local interval start from `period − 87648`. Intersect with half-open S8 support *after* conversion. The station screen uses the older end interpretation, so translate its solar spans and missing hours forward by one before checking per-station counts. Test a leap day, both ends of the time axis, both UTC offsets and the change of local day.
+- Preflight found 3,009,692 accepted readings in 36 records covering 3,565,256 hours. Verify 3,009,676 matching physical readings and grades, 16 additions at the first air hour and 19 exclusions at the stop boundary. Require the same 498 modeled windows, 68,481,583 modeled hours and 72,046,839 total hours. Never fill outside channel support at a measured site. No month or year completeness assumptions.
+- Apply L3 to the 555,564 interior gaps, L5 to modeled windows and retain reported hours as method 6. Check the no-neighbor fallback. Recompute fault flags, peer corrections and local energy from the new hourly input. Check each complete day against the sum of 24 hours, counts and flags. Keep suspicious readings with their warnings.
+- Verify a second build against filled Parquet digests, database signatures and aggregate reports. Publish the new file only on successful checks. Confirm the original file hash is unchanged.

@@ -28,9 +28,21 @@ machinery without an ADR.
 
 | Spec | Surface | Status |
 |---|---|---|
+| [SPEC-QUANTIZED-PARQUET](SPEC-QUANTIZED-PARQUET.md) | Portable hourly weather, daily projections, field encodings and standalone Rust decoder | Private v1 verified through [QP4](../work-packages/20261231-quantized-parquet-qp4/package.md) |
+| [SPEC-DAILY-CODEC](SPEC-DAILY-CODEC.md) | Historical daily weather, timed storms, source identity and standalone Rust decoder for WEPP-Forest | deferred after DC0-S |
+| [SPEC-GHCNH-IMPUTATION](SPEC-GHCNH-IMPUTATION.md) | Hourly reconstruction, [solar development](SPEC-GHCNH-IMPUTATION.md#solar-development-experiment), [validation](SPEC-GHCNH-IMPUTATION.md#solar-validation) and [comparison](SPEC-GHCNH-IMPUTATION.md#daily-solar-comparison), [solar forcing](SPEC-GHCNH-IMPUTATION.md#solar-forcing-experiment), daily projection and [daily](ghcnh-comparison-v1.schema.json), [daily temperature and dew point](ghcnh-thermo-v1.schema.json), [daily wind](ghcnh-wind-v1.schema.json) and [hourly rain](ghcnh-precip-comparison-v1.schema.json) receipts | proposed research interface |
+| [SPEC-GHCNH-NATIONAL](SPEC-GHCNH-NATIONAL.md) | Rust station screening and holdout | research only |
+| [SPEC-GHCNH-STATION-ARCHIVE](SPEC-GHCNH-STATION-ARCHIVE.md) | Observed station parameters, humidity extrema and masks | research only |
+| [SPEC-SNOTEL](SPEC-SNOTEL.md) | NRCS SNTL archive and screening, P0–P10 precipitation, S0–S8 temperature, joint humidity, N0–N7 wind, L0–L5 solar, P8, S7–S8, R5–R6, N2/N4 and L3/L5 validation | research only |
+| [SPEC-STATION-EXPLORER](SPEC-STATION-EXPLORER.md) | Combined GHCN and SNOTEL map, station profiles, monthly evidence, comparisons and static releases | Q0–Q2 and E0–E1 implemented |
+| [SPEC-CLIGEN-BUILD](SPEC-CLIGEN-BUILD.md) | Offline GHCN and SNOTEL builds, dependency tracking, verified reuse, publication and cleanup | B1–B6 implemented for frozen national inputs and controlled mutation fixtures |
+| [SPEC-STATION-CLIMATE](SPEC-STATION-CLIMATE.md) | Native DuckDB with hourly, daily and monthly station climate | research v2 and expanded GHCN v3 and v4 |
+| [SPEC-GHCN-WEATHER-SUPPLEMENT](SPEC-GHCN-WEATHER-SUPPLEMENT.md) | GHCN hourly and daily temperature, humidity, radiation and wind | research v1 |
+| [SPEC-GHCNH-PRISM](SPEC-GHCNH-PRISM.md) | Spokane hourly pilot with daily PRISM predictors | research only |
 | [SPEC-EXECUTABLE-METADATA](SPEC-EXECUTABLE-METADATA.md) | Capability query and executable sidecars | active (probe v4, sidecars v1–2) |
 | [SPEC-PAR](SPEC-PAR.md) | Station parameter (`.par`) format + typed par model | active |
 | [SPEC-STATION-DOCUMENT](SPEC-STATION-DOCUMENT.md) | Modern fixed-monthly station JSON + shared typed model ([JSON Schema](station-document.schema.json)) | active (rev 1; A4a) |
+| [SPEC-STATION-ALPHA](SPEC-STATION-ALPHA.md) | Direct depth-conditioned half-hour fractions for native station parameters | proposed |
 | [SPEC-US-2027-EVIDENCE](SPEC-US-2027-EVIDENCE.md) | B1 and B2 station and source audit | research only |
 | [SPEC-US-2027-B3](SPEC-US-2027-B3.md) | B3 reconciliation, provisional flags and immutable identities | research only |
 | [SPEC-US-2027-AGREEMENT](SPEC-US-2027-AGREEMENT.md) | Fixed B3.1 station and monthly agreement grades for the 2027 series | B4 research contract |

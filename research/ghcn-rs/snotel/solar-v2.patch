@@ -1,0 +1,37 @@
+--- original/solar-input.sql
++++ revised/solar-input.sql
+@@ -13 +13 @@
+- SELECT station AS id,period-87649 AS t,element,value,
++ SELECT station AS id,period-87648 AS t,element,value,
+@@ -21 +21 @@
+-SELECT if(count(*)=3009695 AND count(DISTINCT sid)=36 AND count(DISTINCT(sid,t))=count(*)
++SELECT if(count(*)=3009692 AND count(DISTINCT sid)=36 AND count(DISTINCT(sid,t))=count(*)
+@@ -26 +26,2 @@
+-WITH span AS (SELECT id,sid,greatest(first_h,first_t) AS a,least(end_h,stop_t) AS b
++-- The original screen used end stamps. Translate its solar spans and gaps to the new axis.
++WITH span AS (SELECT id,sid,greatest(first_h+1,first_t) AS a,least(end_h+1,stop_t) AS b
+@@ -28,2 +29,2 @@
+- loss AS (SELECT sid,sum(least(start_h+hours,b)-greatest(start_h,a)) AS n
+- FROM span JOIN audit.gaps USING(id) WHERE field='solar' AND start_h<b AND start_h+hours>a GROUP BY 1),
++ loss AS (SELECT sid,sum(least(start_h+1+hours,b)-greatest(start_h+1,a)) AS n
++ FROM span JOIN audit.gaps USING(id) WHERE field='solar' AND start_h+1<b AND start_h+1+hours>a GROUP BY 1),
+@@ -36,2 +37,2 @@
+-SELECT if(count(*)=534 AND sum(stop_t-first_t)=73567533 AND sum(r_stop-r_first)=3565259
+- AND sum(coalesce(r_stop-r_first,stop_t-first_t))=72046842,'pass',error('solar calendar')) AS axis FROM panel;
++SELECT if(count(*)=534 AND sum(stop_t-first_t)=73567533 AND sum(r_stop-r_first)=3565256
++ AND sum(coalesce(r_stop-r_first,stop_t-first_t))=72046839,'pass',error('solar calendar')) AS axis FROM panel;
+--- original/solar-db.sql
++++ revised/solar-db.sql
+@@ -4 +4 @@
+-CREATE TABLE metadata AS SELECT 'SNOTEL-solar-development-v1' AS archive,'S8' AS calendar,
++CREATE TABLE metadata AS SELECT 'SNOTEL-solar-development-v2' AS archive,'S8' AS calendar,
+@@ -8 +8,2 @@
+-ALTER TABLE metadata ADD COLUMN solar_clock VARCHAR DEFAULT 'AWDB periodRef END, provisional, test +1h before integration';
++ALTER TABLE metadata ADD COLUMN solar_clock VARCHAR DEFAULT 'AWDB timestamp interpreted as local interval start';
++ALTER TABLE metadata ADD COLUMN awdb_epoch_hours INTEGER DEFAULT 87648;
+@@ -20 +21 @@
+- SELECT if(count(*)=534 AND sum(n)=72046842 AND countif(wrong>0 OR n<>end_h-start_h
++ SELECT if(count(*)=534 AND sum(n)=72046839 AND countif(wrong>0 OR n<>end_h-start_h
+@@ -32 +33 @@
+-SELECT if(count(*)=72046842 AND countif(q>0)=3009695 AND countif(q=0 AND kind='measured')=555564
++SELECT if(count(*)=72046839 AND countif(q>0)=3009692 AND countif(q=0 AND kind='measured')=555564

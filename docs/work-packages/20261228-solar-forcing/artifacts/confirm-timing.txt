@@ -1,0 +1,2 @@
+18 stations 10 workers 0.149216 s
+18 stations 1 workers 0.242146 s

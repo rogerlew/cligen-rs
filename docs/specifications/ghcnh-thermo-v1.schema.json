@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GHCNh daily thermal comparison receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "request_sha256", "method", "status"],
+  "properties": {
+    "version": {"const": 1},
+    "request_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
+    "method": {"enum": ["MICE", "PHIGI"]},
+    "status": {"enum": ["ok", "isolation_unavailable", "identity_mismatch",
+      "entrypoint_unavailable", "input_invalid", "run_failed", "output_invalid", "scoring_failed"]},
+    "days": {"const": 615},
+    "sites": {"const": 18},
+    "tmin_c": {"$ref": "#/$defs/metrics"},
+    "tmax_c": {"$ref": "#/$defs/metrics"},
+    "td_c": {"$ref": "#/$defs/metrics"},
+    "elapsed_ms": {"type": "integer", "minimum": 1, "maximum": 630000}
+  },
+  "if": {"properties": {"status": {"const": "ok"}}},
+  "then": {"required": ["days", "sites", "tmin_c", "tmax_c", "td_c", "elapsed_ms"]},
+  "else": {"maxProperties": 4},
+  "$defs": {
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bias", "mae", "rmse"],
+      "properties": {
+        "bias": {"type": "number"},
+        "mae": {"type": "number", "minimum": 0},
+        "rmse": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "strict_b0": false,
+  "controls_match": true,
+  "candidate_sha256": "e9eeaf9628dc54613cfe29e55f4ad2d8e724fcdb38183f7911adb7a64c44f487",
+  "reference_sha256": "db20db30a027467925917f07551ec6cc2eca732ed52a17e559d33550e768ee4c",
+  "snapshot_id": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+  "tables_sha256": "c4534c3fb3b9e44c798f5a7bb6c2469155167794f1f955ed1840b06982c153b0",
+  "station_signatures": {
+    "file": "snotel.csv",
+    "sha256": "b5cfc50ebb9c92c281d721a9acb84fe719e90e57f3678292e2ddc04a5e089da0",
+    "count": 652
+  },
+  "differingStations": [],
+  "controls": [
+    {
+      "porter_days": 4018,
+      "controls": 4016,
+      "prior_conflicts": 997,
+      "unresolved": 0,
+      "exact_porter": true,
+      "dsb": 139,
+      "fullhart": 513,
+      "clipped": 1,
+      "first_local": "2000-10-01 01:00:00"
+    }
+  ],
+  "comparison": [
+    {
+      "table": "alternate_rh",
+      "rows": 574667,
+      "exact": true
+    },
+    {
+      "table": "annual",
+      "rows": 12876,
+      "exact": true
+    },
+    {
+      "table": "calendar",
+      "rows": 652,
+      "exact": true
+    },
+    {
+      "table": "controls",
+      "rows": 4662394,
+      "exact": true
+    },
+    {
+      "table": "daily",
+      "rows": 4662470,
+      "exact": false
+    },
+    {
+      "table": "daily_controls",
+      "rows": 4662470,
+      "exact": false
+    },
+    {
+      "table": "diagnostics",
+      "rows": 20,
+      "exact": true
+    },
+    {
+      "table": "element_support",
+      "rows": 7172,
+      "exact": true
+    },
+    {
+      "table": "flags",
+      "rows": 6,
+      "exact": true
+    },
+    {
+      "table": "grades",
+      "rows": 4,
+      "exact": true
+    },
+    {
+      "table": "hourly",
+      "rows": 111898266,
+      "exact": true
+    },
+    {
+      "table": "humidity_zero_runs",
+      "rows": 155243,
+      "exact": true
+    },
+    {
+      "table": "i7_factors",
+      "rows": 139,
+      "exact": true
+    },
+    {
+      "table": "i7_monthly",
+      "rows": 785,
+      "exact": true
+    },
+    {
+      "table": "identity",
+      "rows": 1,
+      "exact": true
+    },
+    {
+      "table": "methods",
+      "rows": 26,
+      "exact": true
+    },
+    {
+      "table": "monthly",
+      "rows": 7824,
+      "exact": false
+    },
+    {
+      "table": "monthly_change",
+      "rows": 7824,
+      "exact": false
+    },
+    {
+      "table": "observed_monthly",
+      "rows": 7824,
+      "exact": false
+    },
+    {
+      "table": "porter_daily",
+      "rows": 4018,
+      "exact": true
+    },
+    {
+      "table": "predictors",
+      "rows": 2402,
+      "exact": true
+    },
+    {
+      "table": "reviewed",
+      "rows": 787112,
+      "exact": true
+    },
+    {
+      "table": "sources",
+      "rows": 8581,
+      "exact": true
+    },
+    {
+      "table": "stations",
+      "rows": 652,
+      "exact": true
+    },
+    {
+      "table": "support",
+      "rows": 153219,
+      "exact": true
+    },
+    {
+      "table": "wind_review",
+      "rows": 445689,
+      "exact": true
+    },
+    {
+      "table": "wind_sectors",
+      "rows": 133008,
+      "exact": false
+    }
+  ]
+}

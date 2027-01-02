@@ -1,0 +1,31 @@
+element,duration,gaps,missing_hours
+dew_point_temperature,1h,27247,27247
+dew_point_temperature,2-23h,18935,101624
+dew_point_temperature,1d to <7d,484,27319
+dew_point_temperature,7d to <30d,37,12115
+dew_point_temperature,30d+,13,18053
+precipitation,1h,3623,3623
+precipitation,2-23h,7670,58648
+precipitation,1d to <7d,3080,192815
+precipitation,7d to <30d,500,144417
+precipitation,30d+,53,298289
+relative_humidity,1h,27208,27208
+relative_humidity,2-23h,18867,101363
+relative_humidity,1d to <7d,480,27224
+relative_humidity,7d to <30d,37,12115
+relative_humidity,30d+,13,18053
+temperature,1h,26575,26575
+temperature,2-23h,16986,94196
+temperature,1d to <7d,441,23825
+temperature,7d to <30d,32,10309
+temperature,30d+,13,26073
+wind_direction,1h,141342,141342
+wind_direction,2-23h,122545,522581
+wind_direction,1d to <7d,908,40680
+wind_direction,7d to <30d,36,11191
+wind_direction,30d+,14,27148
+wind_speed,1h,30639,30639
+wind_speed,2-23h,17939,96588
+wind_speed,1d to <7d,426,23081
+wind_speed,7d to <30d,34,10972
+wind_speed,30d+,13,26072

@@ -1,0 +1,71 @@
+--- a/src/temperature.rs
++++ b/src/temperature.rs
+@@ -16,2 +16,2 @@
+-fn rank(id: &str, n: usize) -> usize {
+-    let bytes = Sha256::digest(format!("sntl-temp-v1/{id}/{n}"));
++fn rank(id: &str, n: usize, version: u8) -> usize {
++    let bytes = Sha256::digest(format!("sntl-temp-v{version}/{id}/{n}"));
+@@ -27 +27,7 @@
+-fn gaps(id: &str, lo: usize, x: &[Option<f64>], reserved: Option<bool>) -> Vec<Range<usize>> {
++fn gaps(
++    id: &str,
++    lo: usize,
++    x: &[Option<f64>],
++    reserved: Option<bool>,
++    version: u8,
++) -> Vec<Range<usize>> {
+@@ -46 +52 @@
+-            .map(|d| (rank(id, d), d - lo))
++            .map(|d| (rank(id, d, version), d - lo))
+@@ -49 +55 @@
+-        let width = [72, 168, 720][rank(id, y as usize) % 3];
++        let width = [72, 168, 720][rank(id, y as usize, version) % 3];
+@@ -118 +124,19 @@
+-    for r in gaps(&site.id, lo, &x, reserved) {
++    if validation && sid < 652 {
++        let mut a = vec![];
++        let mut b = vec![];
++        for r in gaps(&site.id, lo, &x, reserved, 1) {
++            a.push((lo + r.start) as i32);
++            b.push((lo + r.end) as i32);
++            x[r.clone()].fill(None);
++            qc[r].fill(0);
++        }
++        save(
++            format!("prior/targets/{sid}.parquet"),
++            df!("sid"=>vec![sid;a.len()],"a"=>a,"b"=>b)?,
++        )?;
++        save(
++            format!("prior/masked/{sid}.parquet"),
++            df!("t"=>(lo as i32..stop as i32).collect::<Vec<_>>(),"temp"=>x.clone(),"qc"=>qc.clone())?,
++        )?;
++    }
++    for r in gaps(&site.id, lo, &x, reserved, 2) {
+@@ -176 +200 @@
+-    ensure!(text.lines().count() == if validation { 652 } else { 534 });
++    ensure!(text.lines().count() == if validation { 693 } else { 534 });
+@@ -278 +302 @@
+-    ensure!(keys.len() == 479 && extra.len() == 75 && extra.is_subset(&keys));
++    ensure!(keys.len() == 27 && extra.len() == 27 && extra.is_subset(&keys));
+@@ -321,2 +345,5 @@
+-        let a = gaps("station", first, &x, None);
+-        assert_eq!(a, gaps("station", first, &vec![Some(10.); x.len()], None));
++        let a = gaps("station", first, &x, None, 2);
++        assert_eq!(
++            a,
++            gaps("station", first, &vec![Some(10.); x.len()], None, 2)
++        );
+--- a/src/temperature_model.rs
++++ b/src/temperature_model.rs
+@@ -59 +59 @@
+-            && meta["stations"] == if validation { 622 } else { 508 }
++            && meta["stations"] == if validation { 655 } else { 508 }
+@@ -493 +493 @@
+-    ensure!(!(validation && fill) && r.height() == if validation { 652 } else { 534 });
++    ensure!(!(validation && fill) && r.height() == if validation { 693 } else { 534 });
+@@ -506 +506 @@
+-    ensure!(keys.len() == if validation { 479 } else { 404 });
++    ensure!(keys.len() == if validation { 506 } else { 404 });
+@@ -517 +517 @@
+-        ensure!(sites.iter().filter(|s| s.reserved).count() == 118);
++        ensure!(sites.iter().filter(|s| s.reserved).count() == 159);

@@ -1,0 +1,16 @@
+[package]
+name = "station-alpha-a1"
+default-run = "station-alpha-a1"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+cligen = { path = "../../../../crates/cligen" }
+arrow-array = "=59.1.0"
+parquet = { version = "=59.1.0", default-features = false, features = ["arrow", "zstd", "snap"] }
+chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
+rayon = "1.12"
+flate2 = "1.0"

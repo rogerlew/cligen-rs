@@ -1,0 +1,10 @@
+1fe07c1780784074b9cf08bea8188861bfa380b2219b5866d46da9ee525714ba  docs/work-packages/20261228-solar-forcing/package.md
+b5a0e3f5786ff0e977620b59bcf4764d39d59d3175f9a2b75b55e693881faa46  research/ghcn-rs/src/bin/ghcn-solar-forcing.rs
+74d4c035817ac641c662fb0234515b3339418b8945aba6c5ad3604cd8ee733b5  research/ghcn-rs/solar-forcing/score.sql
+7baa29770fb555acbf987e5c94dbdd5f95519166009d96e013ee5f39fb9384f7  research/ghcn-rs/solar-forcing/score.sh
+a416cf518f36e89c5f87b3c6cbbeb6e5abb5d6d5d06da732e805b9bcdf9f4f8b  research/ghcn-rs/solar-forcing/archive.sql
+1f3d178ef0e7e7064fe14d93fa2bf4acf847f9d23b05cd1fb5e6234f2504b5bc  research/ghcn-rs/solar-forcing/partition.sql
+77fe68a6c5bfe8db55d8ee64b940cf627ac47d89d67614a45a949796835bfefc  research/ghcn-rs/solar-forcing/predict.sh
+b8f0d97f771b3ee64ab2c7723ea364ee84b291f55e032acb9a77cf009801d40c  docs/work-packages/20261228-solar-forcing/artifacts/inputs.sha256
+7e0fa5c43c17890d65ac9459e2b33635e18cafc6239844e706316ffda2c8f731  docs/work-packages/20261228-solar-forcing/artifacts/dev.sha256
+102176b2112d3d73999d8b626f034aef8dba62e3cd260a69ebb8c531490d76e9  docs/work-packages/20261228-solar-forcing/artifacts/dev-summary.csv

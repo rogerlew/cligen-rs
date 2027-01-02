@@ -1,0 +1,7 @@
+{
+ "parent":"ERA5 Spokane retrospective control on national development masks",
+ "hypothesis":"Do spatially weighted residuals lower MAE relative to month-hour corrected ERA5 alone?",
+ "claim":"One development station on the same UTC hours as the ERA5 control. No independent validation.",
+ "donors":"Eight nearest development temperature stations, same graph, inverse squared distance. Subtract each station's mean visible departure from its own ERA5 cell by UTC month and hour within 2019–2021. Require at least two valid overlaps in that bin. Fall back to station-corrected ERA5 when no donor is available.",
+ "feature_sha256":"a0c79d890b9bb89f027b60407b67d2ab546632310df369e739e94b366c62ee96"
+}

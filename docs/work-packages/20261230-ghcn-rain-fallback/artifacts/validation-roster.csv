@@ -1,0 +1,4 @@
+cohort,fit,stations,tested,hours,days
+daily,false,25,0,8555,0
+daily,true,631,600,8201635,331125
+hourly,true,421,420,5775565,235706

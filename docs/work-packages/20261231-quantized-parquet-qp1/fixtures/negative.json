@@ -1,0 +1,16 @@
+[
+  ["partial", "mask", 0, 0, "mask"],
+  ["partial", "mask", 3, 1, "mask"],
+  ["partial", "byte", 0, 1, "padding"],
+  ["partial", "byte", 166, 1, "padding"],
+  ["partial", "byte", 119, 1, "speed code"],
+  ["leap", "mask", 1, 0, "positive support"],
+  ["leap", "byte", 85, 254, "peak code"],
+  ["leap", "total", 1, -1, "reference"],
+  ["leap", "stat", 1, -4, "reference"],
+  ["zero-and-near-tie", "exact", 0, 1, "override tag"],
+  ["zero-and-near-tie", "truncate", 0, 1, "override length"],
+  ["zero-and-near-tie", "byte", 72, 1, "padding"],
+  ["zero-and-near-tie", "total", 0, 2, "total"],
+  ["source-conflict-and-traces", "infinity", 0, 1, "hourly value"]
+]

@@ -1,0 +1,241 @@
+{
+  "driver": "90b8422948dcb7576ae1f7f0ced432c344d342dafd45d6680bef288f67f92f14",
+  "networks": {
+    "ghcn": {
+      "kit": {
+        "bytes": 242399580,
+        "files": 130,
+        "sha256": "95ea5bf2bb9ed2b329a28914442ea13b5f0c2c7806dc6982efaa21eb85d6216e"
+      },
+      "snapshot_id": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+      "stages": [
+        {
+          "stage": "screen",
+          "key": "f241547ebe404273b95bd7d39d2b267d3b38449fb27e59feeca798c9e4044fe9",
+          "output": {
+            "bytes": 2184208863,
+            "files": 18265,
+            "sha256": "44486a194c8039f9e712a49d0f5e4cfe4158ed4c16ff9f2a14fd3673d5f37e9e"
+          }
+        },
+        {
+          "stage": "intake",
+          "key": "73650d6f88bc4122bf0dc5d982c0a1ae078c0c191088d59ff2e71c9f3b329180",
+          "output": {
+            "bytes": 36277541,
+            "files": 4,
+            "sha256": "e84ea49fa2722488bcf1d53cf142707ebc70e692bd7f6c526782d306916069f4"
+          }
+        },
+        {
+          "stage": "population",
+          "key": "7c773a09a005d8e784705d1107f59eaac64e1279ef2174b3df4f346774f78893",
+          "output": {
+            "bytes": 1512906081,
+            "files": 8,
+            "sha256": "62f5230546b7a24c55fbdfee7b8b8ec41f7075e3243fbde1e70e4806693d7fd6"
+          }
+        },
+        {
+          "stage": "stage",
+          "key": "67883e8add7014f360af4ef61abc3abfa4c8b6b2db0a7f0d3f06d058945aa91b",
+          "output": {
+            "bytes": 2715277278,
+            "files": 2155,
+            "sha256": "a5caf704f93782926e71e1764e2c13ef667378bc19b4ad38a7f76bf4413d0a58"
+          }
+        },
+        {
+          "stage": "vectors",
+          "key": "174db7652d4da08a8583f68c5c3388ead1c23d60191801f2ef1bf6796e791071",
+          "output": {
+            "bytes": 646485384,
+            "files": 937,
+            "sha256": "4c2536fdb4d3545fbdca8e65c978a152c2f14f20df862cbd017da56b40a9a523"
+          }
+        },
+        {
+          "stage": "solar",
+          "key": "7ae61e13fed86f44b590041cd74da639b40f33797cf3337166ea9fd778942ef8",
+          "output": {
+            "bytes": 1176223688,
+            "files": 1077,
+            "sha256": "4629e37153d08b90476cf308aaa8e6b5a1748765ed09bc777e68d01c87684f05"
+          }
+        },
+        {
+          "stage": "wind",
+          "key": "c6c9f1054d251dd1765ff89825edde7731374fd0a7f6ef912f943ef6614121e8",
+          "output": {
+            "bytes": 1478023987,
+            "files": 1077,
+            "sha256": "4f9545b36cba52d6ac197e9109874a27a65d2b283f2bc35e1deb420fc4dd5106"
+          }
+        },
+        {
+          "stage": "thermal",
+          "key": "4ff74b888913f132ae540291408382d62cc2260ba937e50c9dce5812c01ad783",
+          "output": {
+            "bytes": 1536531538,
+            "files": 1077,
+            "sha256": "58784af7baf1eac3ea15786447e178df0b29c78fdb48afed9e5ebd4c6cded7f3"
+          }
+        },
+        {
+          "stage": "controls",
+          "key": "bdc4b75a2bae293a244f7bfe718737076a77ef81c047d11d18bed654579c364b",
+          "output": {
+            "bytes": 93034458,
+            "files": 12,
+            "sha256": "500de2e4efdbb5b5b1eba7d2327f45e272496976d589375db95139c3489998d1"
+          }
+        },
+        {
+          "stage": "extract",
+          "key": "c1f128e843af18c9dbda96f4d618a336d62a34836753516f3629d188bf2feabb",
+          "output": {
+            "bytes": 624321488,
+            "files": 1077,
+            "sha256": "07c344e3064ed0e06202755e5b12d4814a87159c3be911b098d24724180cf351"
+          }
+        },
+        {
+          "stage": "ingest",
+          "key": "6211813442f8226e99dc8b2daed22ee041465cee44aaac66b967caee2012b6ac",
+          "output": {
+            "bytes": 641627008,
+            "files": 1080,
+            "sha256": "10a6c8bd63c1048afc0ea9bda71e537d44f87d29481793417ac56929b790e4a0"
+          }
+        },
+        {
+          "stage": "model",
+          "key": "6b291f262f63e161f0c641c1220f70fe0541fa3ba2f00e09f758f2515e441446",
+          "output": {
+            "bytes": 728045562,
+            "files": 2156,
+            "sha256": "491bba3afdb29695cf34449ca3532899d1f4500c21470b316a5e8c264a5c405d"
+          }
+        },
+        {
+          "stage": "publish",
+          "key": "60daa8e125311322e0755025bd49afa6e2f7b76f140a92581754687bb994214d",
+          "output": {
+            "bytes": 5069193860,
+            "files": 2,
+            "sha256": "fea9737c25a6941c7b2a61f0a2a9eef2d370660daf4761f91fa44f058f64a3e8"
+          }
+        },
+        {
+          "stage": "i7",
+          "key": "9d6cb8d4ce3367a1e430e58d869e029a8e5ea0d9b5d329055c2a24e47e206b83",
+          "output": {
+            "bytes": 13053988,
+            "files": 8,
+            "sha256": "30e85228ac7dd15da4b9badf31206aa060f1acf4b5d83a1e58ec75d74e6c7487"
+          }
+        },
+        {
+          "stage": "archive",
+          "key": "68f443b0f804a1f39feb8b77f10b2d4cd77eb70cdda106a2d696b4b64564dd63",
+          "output": {
+            "bytes": 5574283394,
+            "files": 2,
+            "sha256": "f711197d6aaa897a5df1af5bb051c45f2399bebeeff917272973d33f46e36c1c"
+          }
+        }
+      ]
+    },
+    "snotel": {
+      "kit": {
+        "bytes": 248025215,
+        "files": 50,
+        "sha256": "53224ddd1e4a5345632cf4be8c48e43b2123832da8ffda6d24a35f4d726af812"
+      },
+      "snapshot_id": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+      "stages": [
+        {
+          "stage": "screen",
+          "key": "9bd3f489291b0e48146554f06d685bdcdac1fe5593710f4e1d576bf501ae7bd7",
+          "output": {
+            "bytes": 351795624,
+            "files": 8,
+            "sha256": "9baa77006382011c47768735079ae6a89b37bbd8d3f7269effc5832049981575"
+          }
+        },
+        {
+          "stage": "project",
+          "key": "befaf16eecdbcc3d12630c14b4402d1bcfc9261a2359724bb95133c9eac4455a",
+          "output": {
+            "bytes": 989648300,
+            "files": 2608,
+            "sha256": "5d7c51febc6eedac7806793318b94855d67161faff84fde49d92aa48a2c0213b"
+          }
+        },
+        {
+          "stage": "temperature",
+          "key": "1421c0dda18fac421b95d84e4df12f613b15aa3a839026a4804c7eacd9daaf32",
+          "output": {
+            "bytes": 768932558,
+            "files": 1956,
+            "sha256": "5c7a76d435cfa42483b555214a35ab2f6c60fa35960227a6adf62bbf97fa594c"
+          }
+        },
+        {
+          "stage": "panel",
+          "key": "cca95b053e2071590c1d41f65d9778fb431f658d21fcc419ebd6f301894ed6f4",
+          "output": {
+            "bytes": 1272417555,
+            "files": 946,
+            "sha256": "57fcb715c23722ce5105f78296922aff17070668d0ee22ed481a8b190e9a1791"
+          }
+        },
+        {
+          "stage": "precipitation",
+          "key": "ce900e746073b97fd0bec1c69c7b41f0bbfd7cc4b2d97b12283a59d6d554f756",
+          "output": {
+            "bytes": 420671815,
+            "files": 652,
+            "sha256": "4f7dd9cde687a7210454f1e63bc2a7f5f130c88eab74995d4e3f2f7173371d52"
+          }
+        },
+        {
+          "stage": "solar",
+          "key": "e2b0df26ee6c234096ae54f1de714dfdc94b171ef81e314da6cadc358755e0aa",
+          "output": {
+            "bytes": 633412040,
+            "files": 652,
+            "sha256": "d6b197061d1ae60977a86b652138ff1d7a394d94ee4cc825ba3caeee4ef8ed8b"
+          }
+        },
+        {
+          "stage": "wind",
+          "key": "261e9324478caff66cb405c8363c2f6740e94925d36601fe7a747ebc49cafa64",
+          "output": {
+            "bytes": 1753584351,
+            "files": 652,
+            "sha256": "0e0511f6f75b66519810553b1396cc989d811a853ec94586f8f54c77dac77af5"
+          }
+        },
+        {
+          "stage": "humidity",
+          "key": "7ea6b3170914e30cd4700e17308b02daf778d381e35fa70aae3813558f97c89a",
+          "output": {
+            "bytes": 3718691215,
+            "files": 652,
+            "sha256": "6231575c7a0bf8fc817891696d88206b1fc0f948771c8caad4996dd4f7a9b410"
+          }
+        },
+        {
+          "stage": "archive",
+          "key": "e4077a2e049ad86c6c2b94063aea0d1deb5f1bc575fddbf4774c050b3e809bde",
+          "output": {
+            "bytes": 8008796222,
+            "files": 9,
+            "sha256": "bcdc24762f8c3683e05ecc4c0409945ee522b93f016dbeb999df5427a9ca1ca0"
+          }
+        }
+      ]
+    }
+  }
+}

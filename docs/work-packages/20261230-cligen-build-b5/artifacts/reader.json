@@ -1,0 +1,28 @@
+[
+  {
+    "network": "GHCN",
+    "stations": 1077,
+    "factors": 1077,
+    "i7": "19",
+    "hours": 213529709,
+    "monthly": 12924,
+    "unique_months": 12924,
+    "rows_read": 213529709,
+    "rain_hours": 213529709,
+    "temp_hours": 213529709,
+    "result": "pass"
+  },
+  {
+    "network": "SNOTEL",
+    "stations": 652,
+    "factors": 652,
+    "i7": "139",
+    "hours": 111898266,
+    "monthly": 7824,
+    "unique_months": 7824,
+    "rows_read": 111898266,
+    "rain_hours": 111898266,
+    "temp_hours": 111898266,
+    "result": "pass"
+  }
+]

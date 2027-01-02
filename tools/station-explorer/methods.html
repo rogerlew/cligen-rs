@@ -1,0 +1,641 @@
+<main class="wrap notebook" id="main" tabindex="-1">
+  <div class="eyebrow">US climate &nbsp; / &nbsp; Methods</div>
+  <h1>How we reconstruct station weather</h1>
+  <p class="lead">
+    A missing hour between two temperature readings, a missing week of
+    precipitation and a station that has never measured sunlight pose different
+    problems. We choose a method for each variable according to the evidence
+    available at that station and time.
+  </p>
+  <div class="study-links" id="contents" aria-label="Methods sections">
+    <a href="#approach">Approach</a><a href="#models">Model directory</a
+    ><a href="#ghcn">GHCN</a><a href="#snotel">SNOTEL</a
+    ><a href="#peaks">Peak rates</a><a href="#statistics">Statistics</a
+    ><a href="#validation">Validation</a><a href="#sources">Sources</a>
+  </div>
+  <article id="approach">
+    <h2>From station reports to a continuous record</h2>
+    <ol>
+      <li>
+        <strong>Find usable records.</strong> We screened the historical station
+        files for length, coverage and long outages. The expanded GHCN archive
+        includes 421 stations selected from hourly records and 656 additional
+        sites selected with daily support. A daily report can constrain the
+        amount without identifying which hours were wet. Optional sensors can
+        have much shorter records.
+      </li>
+      <li>
+        <strong>Set the station clock.</strong> We restrict this collection to
+        1996–2025 and the station’s usable overlap of precipitation and
+        temperature. GHCN uses the joint span of station reports. SNOTEL uses
+        the screened weather interval clipped to accepted air temperature
+        support. We align interval totals to their start and use a fixed local
+        offset from UTC throughout the year. We keep partial first and last days
+        without inventing hours.
+      </li>
+      <li>
+        <strong>Keep the original reports.</strong> We preserve source values
+        and quality information separately. A gap inside a sensor record can
+        draw on nearby observations in time. Outside that record, including at a
+        site with no such sensor, we identify supplemental estimates separately.
+        Neither case extends the station’s dates.
+      </li>
+      <li>
+        <strong>Estimate the missing weather.</strong> ERA5 is a historical
+        reconstruction of atmospheric conditions on a regular grid. It supplies
+        hourly context. PRISM supplies daily estimates on a finer grid where
+        available. We align PRISM days ending at noon UTC before comparing them
+        with local dates. Station reports help us correct how those grids
+        represent a particular site.
+      </li>
+      <li>
+        <strong>Summarize and compare.</strong> We calculate climate statistics
+        from the assembled hours and, where possible, separately from days with
+        complete source reports. We keep sample counts, review flags and
+        evidence from earlier tests. See the
+        <a href="guide.htm#observed">worked comparison</a>.
+      </li>
+    </ol>
+    <p>
+      A <strong>residual</strong> is a station reading minus its predicted
+      value. A nearby station, or <strong>donor</strong>, can tell us whether
+      the grid is too warm, too wet or too windy during an outage. An
+      <strong>anchor</strong> is an available local reading near a gap. A
+      <strong>bridge</strong> connects the two ends of a gap. A
+      <strong>taper</strong> gradually reduces an adjustment as the estimate
+      moves away from its supporting observations.
+    </p>
+    <p>
+      Codes such as T14 name tested methods. Higher numbers do not indicate
+      better quality. A slash between model names lists alternatives available
+      at a station. The actual choice can vary by hour. A fallback supplies an
+      estimate when the preferred method lacks the inputs it needs.
+    </p>
+    <h3 id="models">Find a model by measure</h3>
+    <div
+      class="scroll"
+      role="region"
+      aria-label="Station model directory"
+      tabindex="0"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col">GHCN</th>
+            <th scope="col">SNOTEL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Precipitation</th>
+            <td><a href="#ghcn-rain">C5, F4 and D5</a></td>
+            <td><a href="#snotel-rain">P8, P7</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Temperature</th>
+            <td><a href="#ghcn-air">T14, T13</a></td>
+            <td><a href="#snotel-air">S8</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Humidity and dew point</th>
+            <td><a href="#ghcn-moisture">H13</a></td>
+            <td><a href="#snotel-moisture">R5, R6</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Wind</th>
+            <td><a href="#ghcn-wind">W5G, sparse, spatial</a></td>
+            <td><a href="#snotel-wind">N2, N4, N7</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Solar radiation</th>
+            <td><a href="#ghcn-solar">S2, F4, F0</a></td>
+            <td><a href="#snotel-solar">L3, L5</a></td>
+          </tr>
+          <tr>
+            <th scope="row">30-minute peak</th>
+            <td><a href="#peaks">Fullhart, I7</a></td>
+            <td><a href="#peaks">Fullhart, I7</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article id="ghcn">
+    <a href="#contents">Back to methods</a>
+    <h2>GHCN hourly · 1,077 stations</h2>
+    <p>
+      We use screened US records from NOAA’s Global Historical Climatology
+      Network hourly archive (GHCNh). For air temperature, dew point and
+      precipitation we can draw on up to eight other eligible stations 1–300 km
+      away. Only available donor observations contribute. The archive preserves
+      the original reports when additional checks replace a suspect value.
+    </p>
+    <h3 id="ghcn-rain">Precipitation · C5, F4 and D5</h3>
+    <p>
+      Before filling gaps, we checked the original series against reporting
+      times, aviation reports and accumulations. We recovered 3,756,933 missing
+      hours and revised 289 reported amounts. The Record view preserves the
+      original column alongside the assembled values. It also identifies reports
+      excluded because of outages, incomplete messages or review.
+    </p>
+    <p>
+      For gaps up to 12 hours, <strong>C5</strong> uses the surrounding
+      observations and local time of day to calibrate estimated rainfall. For
+      longer gaps, <strong>F4</strong> combines ERA5 with available gauges.
+      These estimates also supply a fallback when no reliable daily total is
+      available.
+    </p>
+    <p>
+      At 1,035 stations we could align at least one daily source with the
+      station clock. <strong>D5</strong> uses compatible daily totals to
+      distribute the remaining depth among missing hours. We retain accepted
+      hourly reports when a daily total conflicts. The other 42 stations use C5
+      and F4 alone. A local daily total does not establish the timing or
+      intensity of a burst. The <a href="#peaks">peak-rate adjustment</a>
+      is a separate calculation.
+    </p>
+    <h3 id="ghcn-air">Daily high and low temperatures · T14 and T13</h3>
+    <p>
+      Both methods connect an isolated missing hour by averaging the
+      observations immediately before and after it. For longer gaps, we start
+      with local differences from ERA5 by month and hour. We account for the
+      seasonal and daily cycle and evidence from other stations.
+    </p>
+    <p>
+      <strong>T14</strong> serves 1,012 stations with PRISM coverage. We weight
+      neighboring temperature departures by distance and terrain similarity,
+      including elevation and the surrounding land surface. We let the
+      temperature gradient with elevation vary. We taper the correction from
+      observations at the gap boundaries over six hours. Daily PRISM highs and
+      lows, corrected for typical station differences, pull missing values
+      partway toward a plausible daily range.
+    </p>
+    <p>
+      When a whole local day is missing, we also estimate its high and low
+      together using hourly weather and both overlapping PRISM days. We rescale
+      the hourly curve toward this range at half strength. This preserves some
+      of the original hourly variation.
+    </p>
+    <p>
+      <strong>T13</strong> serves 65 sites without PRISM coverage. It uses
+      chained imputation, a procedure that repeatedly updates estimates using
+      related weather variables. For each missing value, predictive mean
+      matching finds observations with similar predictions and draws from those
+      observations. We combine repeated estimates. T14 uses this matching
+      approach for its separate whole-day extremes.
+    </p>
+    <h3 id="ghcn-moisture">Relative humidity and dew point · H13</h3>
+    <p>
+      Air temperature, dew point and relative humidity describe related physical
+      conditions. When two reliable readings determine the third, we derive the
+      missing quantity and record that it came from a companion variable. We use
+      a saturation relationship over liquid water, including below freezing. A
+      reported zero humidity cannot be inverted to a finite dew point. We flag
+      zeros and inconsistent readings.
+    </p>
+    <p>
+      With PRISM, <strong>H13</strong> uses the <strong>H9</strong> method. It
+      keeps the air estimate fixed, combines local and neighboring departures in
+      dew point and in the difference between air and dew point, and applies a
+      partial correction toward the station-adjusted PRISM daily mean dew point.
+    </p>
+    <p>
+      Without PRISM, H9 has full weight within three hours of a moisture anchor
+      in a bounded gap. By seven hours the estimate comes entirely from
+      <strong>H6</strong>, a chained model using temperature, ERA5, neighboring
+      moisture and time of day and year. We blend dew points and then calculate
+      consistent humidity. H6 serves gaps without both anchors where applicable.
+      Beyond the local moisture record we constrain ERA5 dew point to the air
+      temperature and derive humidity.
+    </p>
+    <h3 id="ghcn-wind">Wind speed and direction · W5G, sparse and spatial</h3>
+    <p>
+      We check whether speed and direction came from the same report. A speed
+      alone is useful even if it cannot establish a vector. We start with ERA5
+      wind at 10 m and use nearby stations’ departures in speed and horizontal
+      wind components. For short gaps we give more weight to interpolation
+      between local reports.
+    </p>
+    <p>
+      <strong>W5G</strong> uses sufficient paired history to match the
+      distribution of estimated speeds to the station’s observed distribution.
+      It guards against creating unsupported calm hours. The
+      <strong>sparse</strong> case has fewer than 720 pairs. The
+      <strong>spatial</strong> estimate supplies wind beyond the paired record
+      or where no pairs exist. We keep available measured speeds. ERA5 supplies
+      an unresolved direction for moving air. Calm has no bearing.
+    </p>
+    <h3 id="ghcn-solar">Solar radiation · observed, S2, F4 and F0</h3>
+    <p>
+      We matched NOAA US Climate Reference Network (USCRN) Hourly02 reports by
+      station identity, location and time. Of the 1,077 stations, 125 had usable
+      radiation measurements. We shifted interval-ending energy to the hour it
+      describes and screened flags and implausible daily totals.
+    </p>
+    <p>
+      <strong>S2</strong> corrects ERA5 using station departures at the same
+      hour in the same season and gives nearby observed hours more influence at
+      the edges of a gap. Recurring exposure or shading effects can appear in
+      this history. We do not calculate a terrain shadow.
+    </p>
+    <p>
+      Where local history is absent or outside its span,
+      <strong>F4</strong> transfers corrections learned from other USCRN
+      stations in 2015–2017. It groups similar light and cloud conditions and
+      favors nearer sites. We exclude the target, its ERA5 cell and stations
+      within 25 km. <strong>F0</strong> supplies ERA5 directly when calibration
+      is unsupported, including darkness.
+    </p>
+  </article>
+
+  <article id="snotel">
+    <a href="#contents">Back to methods</a>
+    <h2>SNOTEL · 652 stations</h2>
+    <p>
+      We use reports from the Natural Resources Conservation Service’s Air and
+      Water Database (AWDB). We keep the agency’s verified, corrected and
+      estimated grades. A station’s daily precipitation total, cumulative gauge
+      reading and direct hourly amount are different observations. A review flag
+      can identify an unusual value that remains in the record.
+    </p>
+    <h3 id="snotel-rain">Precipitation · P8 and P7</h3>
+    <p>
+      We first check the daily amount. When it is usable, the assembled hours
+      must add up to that amount. A consistent rise between two verified or
+      corrected cumulative gauge readings can constrain the amount between those
+      times. We never difference across the October gauge reset or treat a
+      falling gauge as negative precipitation. A gauge difference supplies
+      timing evidence without becoming a direct hourly reading.
+    </p>
+    <p>
+      <strong>P8</strong> distributes each PRISM daily amount among its hours in
+      proportion to ERA5 precipitation. A dry grid profile gives equal weights.
+      We regroup those hours by local date and scale to the station’s daily or
+      multi-day total where available. During an outage without a daily total,
+      the aligned grid estimates help divide the precipitation among days.
+    </p>
+    <p>
+      <strong>P7</strong> covers Alaska, incomplete grid boundaries and outages
+      where P8 cannot allocate a positive total. It combines nearby stations and
+      ERA5. For a missing day with reporting peers, the initial estimate gives
+      75% weight to the peer mean and 25% to the grid. We reduce the amount when
+      few peers report precipitation. Without peers the grid supplies the
+      initial estimate. Available gauge totals still constrain the result.
+    </p>
+    <p>
+      A <strong>rejected pulse</strong> is an isolated jump that the surrounding
+      evidence contradicts. At station 719:OR:SNTL an estimated 254 mm jump
+      reversed an hour later between equal verified readings. We preserved the
+      reports, rejected that daily control and used the verified increase across
+      the two days.
+    </p>
+    <h3 id="porter">Why Porter Canyon is different</h3>
+    <p>
+      <a
+        href="index.html?release=ghcn-v4-snotel-v3&amp;network=SNOTEL&amp;station=2170%3ANV%3ASNTL&amp;field=daily_precip_mm&amp;month=7"
+        >Porter Canyon</a
+      >
+      is the only SNOTEL site here with direct hourly precipitation amounts. The
+      earlier archive disagreed with the primary daily total on 997 days. We
+      treat its hourly labels as interval starts and use the primary daily
+      precipitation series (<strong>PRCP::1</strong>) to set the total. The
+      secondary series (<strong>PRCP::2</strong>) and both grades remain in the
+      archive’s <code>porter_daily</code> table.
+    </p>
+    <p>
+      When the hourly sum is too high, we scale it down proportionally. When it
+      is low, we distribute the remaining amount using gauge and weather
+      evidence. Uniform residual days are days when the remaining amount was
+      spread evenly across eligible intervals. Adjusted hours count as
+      estimates. The observed comparison keeps the original hourly reports.
+      Agreement with the daily total does not establish the true hourly timing.
+    </p>
+    <h3 id="snotel-air">Daily high and low temperatures · S8</h3>
+    <p>
+      We preserve accepted station temperatures. For isolated gaps we
+      interpolate between neighboring hours. Otherwise we correct ERA5 by the
+      station’s typical departure for the month and hour, add evidence from
+      nearby stations with similar elevations and use the readings on either
+      side of a gap. Where available, PRISM helps constrain the daily range.
+    </p>
+    <p>
+      The underlying <strong>S7</strong> procedure uses ordered, verified or
+      corrected daily highs and lows. A recording thermometer can capture
+      extremes between hourly samples. We learn that difference from complete
+      days before adjusting a missing day. For a partial day we constrain only
+      missing hours when the visible reports agree with the daily bounds. Large
+      disagreements trigger a return to the corrected grid estimate with a
+      limited peer adjustment.
+    </p>
+    <p>
+      <strong>S8</strong> also considers pairs that contain an agency estimate.
+      They must agree with the corrected grid, neighboring station estimates and
+      the available daily weather profile. For a wholly missing day we move the
+      curve 85% toward the adjusted range. We reject unsafe changes and retain
+      S7 when checks fail. The published daily extremes always come from the
+      assembled hourly curve.
+    </p>
+    <p>
+      The validation results compare S8 with <strong>S4</strong>, an earlier
+      model that used station extremes with the hourly weather estimate. S8
+      improved the daily highs and lows. S4 had slightly lower average hourly
+      error when we pooled the verified hours across all test groups.
+    </p>
+    <h3 id="snotel-moisture">Relative humidity and dew point · R5 and R6</h3>
+    <p>
+      We retain instantaneous and interval-average humidity separately and use
+      the available companion measurement to derive missing moisture quantities.
+      The weather background combines ERA5 air and dew point, the assembled
+      station temperature and a daily PRISM dew-point adjustment where
+      supported. We avoid converting zero relative humidity into a dew point.
+      Long runs of reported zeros remain flagged.
+    </p>
+    <p>
+      <strong>R5</strong> corrects for the station’s usual humidity difference
+      by month and hour, adds simultaneous departures from nearby stations and
+      tapers the influence of local readings over 12 hours.
+      <strong>R6</strong> uses the grid and neighboring stations without relying
+      on the target’s humidity history. It supplies missing humidity beyond
+      local support and when the air temperature is flagged. This last check is
+      the guard in “guarded R5.” Evidence for direct dew-point reconstruction at
+      Porter Canyon does not establish accuracy across the network.
+    </p>
+    <h3 id="snotel-wind">Wind speed and direction · N2, N4 and N7</h3>
+    <p>
+      We keep reported speeds and bearings independently.
+      <strong>N2</strong> fits a relationship between local wind and ERA5 wind,
+      then uses departures at the two edges of a gap to adjust the hours between
+      them. For direction-only gaps we interpolate around the compass so a
+      change from 350° to 10° passes through north.
+    </p>
+    <p>
+      <strong>N4</strong> uses regional departures from ERA5 when local speed
+      history is absent. <strong>N7</strong> blends N2 and N4 for a narrowly
+      tested startup case. It requires an internal gap in both channels,
+      observations on both sides and exactly zero or six usable vectors before
+      the first anchor. Only one hour used N7 in this release. Strong winds can
+      be underestimated. Long runs of calm and exceptionally high speeds receive
+      additional checks.
+    </p>
+    <h3 id="snotel-solar">Solar radiation · L3 and L5</h3>
+    <p>
+      SRADV and SWINV are agency codes for hourly solar radiation series. We
+      interpret their labels as interval starts. We convert average incoming
+      power in watts per square meter to energy over each hour and sum the hours
+      for a daily total. Only 98 stations supplied usable radiation reports.
+    </p>
+    <p>
+      <strong>L3</strong> uses the site’s same-hour history on comparable dates
+      and simultaneous departures at other sites. <strong>L5</strong> supplies
+      weather without local radiation history. It uses regional corrections
+      grouped by available sunlight and sky clarity, plus nearby station
+      departures. It falls back to ERA5 when regional information is missing.
+      The station networks and sensor series can differ substantially from the
+      grid. Review flagged high readings and the sensor-specific tests
+      separately.
+    </p>
+  </article>
+  <article id="peaks">
+    <a href="#contents">Back to methods</a>
+    <h2>Estimating 30-minute intensity from hourly totals</h2>
+    <p>
+      For each complete calendar month, we take the greatest depth in a fixed
+      clock hour. We average those maxima across years for each month of the
+      year. If ten complete Julys contribute, the July one-hour peak averages
+      ten values. A dry July contributes zero. For a wet month we use the first
+      tied maximum to count whether its hour was unfilled. We then multiply the
+      one-hour average by a factor to estimate a 30-minute rate in mm/h.
+    </p>
+    <p>
+      <strong>Fullhart.</strong> For 1,058 GHCN and 513 SNOTEL stations, we use
+      the published factor for 60-minute data in the station’s
+      <a href="guide.htm#classes">climate class</a>. The correction applies to a
+      monthly statistic. It cannot recover the half-hour peak or time of a
+      particular storm.
+    </p>
+    <p>
+      <strong>I7.</strong> For 19 GHCN and 139 SNOTEL stations without an
+      applicable published factor, we estimate a separate multiplier at each
+      station. We start with complete months where storms have enough
+      surrounding observations to identify their boundaries. We use six dry
+      hours to separate events and temperatures above 3 °C at both ends of each
+      wet hour as a conservative screen for rain. Dry months can qualify. A cold
+      or incomplete storm can exclude a month.
+    </p>
+    <p>
+      For each storm we find similar events in a library of 31,818 USCRN storms
+      with five-minute observations. We use the 64 nearest matches to generate
+      256 possible sequences of short bursts that preserve each hourly total. We
+      slide a 30-minute window in five-minute steps. A window can include rain
+      from two clock hours.
+    </p>
+    <p>
+      Within each simulation we average monthly maxima by calendar month. We
+      take the median across simulations, then divide the weighted sum of these
+      estimates by the corresponding sum of hourly maxima. The weights count the
+      eligible months. This gives one station multiplier, which we use for all
+      twelve months, including cold seasons.
+    </p>
+    <p>
+      <strong>I7 fit months</strong> counts the year-months used for this
+      calendar month’s diagnostic. The ensemble is the set of simulations. Its
+      p05, median and p95 are the 5th, 50th and 95th percentiles. The displayed
+      peak uses the station-wide multiplier and the full set of complete months.
+      It can fall outside these percentiles or exist when the monthly diagnostic
+      is missing. See
+      <a
+        href="index.html?release=ghcn-v4-snotel-v3&amp;network=SNOTEL&amp;station=1010%3AOR%3ASNTL&amp;field=mx30_mm_h&amp;month=8"
+        >August at Crazyman Flat</a
+      >.
+    </p>
+    <p>
+      None of the 139 SNOTEL stations using I7 has direct hourly precipitation
+      reports in this collection. The simulation spread omits uncertainty about
+      reconstructed timing, precipitation phase and regional transfer. The model
+      tended to underestimate peaks in tests on other US states. Applying the
+      factor to winter precipitation requires particular caution.
+    </p>
+  </article>
+  <article id="statistics">
+    <a href="#contents">Back to methods</a>
+    <h2>How the hourly values become monthly statistics</h2>
+    <p>
+      The station summary requires all 365 or 366 local days of a year. We
+      average the monthly and annual totals and numbers of wet days across those
+      years. For temperature we average the daily high and low over contributing
+      days, including February 29.
+    </p>
+    <p>
+      The evidence matrix uses each measure’s full eligible sample. Most daily
+      statistics require 24 hours for the variable. Wind sectors include partial
+      days. The <a href="guide.htm#measures">guide to the measures</a> explains
+      the units and the meaning of each row.
+    </p>
+    <ul>
+      <li>
+        <strong>Precipitation.</strong> Sum the hourly depths for each day.
+        Include zero in the overall daily mean. Use only positive days for the
+        wet-day mean, spread and skew. Divide the number of wet days by all
+        complete days for wet-day frequency. For each transition, divide the
+        number of wet second days by all eligible pairs with the specified
+        first-day condition.
+      </li>
+      <li>
+        <strong>Air and moisture.</strong> Take the highest and lowest sampled
+        temperature and relative humidity each day. Compute the monthly mean and
+        spread of each daily extreme independently. Average dew point over the
+        day, then over days. Daily instruments can record extremes between
+        hourly readings.
+      </li>
+      <li>
+        <strong>Solar and wind.</strong> Sum hourly sunlight energy to obtain a
+        daily total and compute the mean and spread across days. Average hourly
+        wind speeds for each day and average those daily means. Count direction
+        frequencies separately using all in-span hours, with calm in its own
+        category.
+      </li>
+      <li>
+        <strong>Spread and skew.</strong> Population standard deviation is the
+        square root of the mean squared departure from the sample mean. Skew is
+        the mean cubed departure divided by the standard deviation cubed. A zero
+        denominator leaves the statistic undefined.
+      </li>
+    </ul>
+    <p>
+      Observed baselines have independent sample counts. A wet-day comparison,
+      for example, can include different dates when the assembled record changed
+      an amount or filled a gap. The observed 30-minute comparison starts with
+      complete months of direct hourly reports and still applies a correction
+      factor.
+    </p>
+  </article>
+  <article id="validation">
+    <a href="#contents">Back to methods</a>
+    <h2>What the validation results tell us</h2>
+    <p>
+      See the <a href="benchmarks.html">holdout comparisons by measure</a>
+      for GHCN and SNOTEL, including the WEPPCLIFF-Python tests and
+      <a href="benchmarks.html#performance">batch timings</a>.
+    </p>
+    <p>
+      We evaluated grading rules for all 21 monthly parameters. None of the 24
+      tests measures monthly error by proposed grade. For example, a daily rain
+      total can support the monthly amount while leaving the largest hour
+      uncertain. We show sample counts, source shares and applicable tests
+      separately so you can judge their relevance to your use.
+    </p>
+    <p>
+      During development we hid known readings, reconstructed them and compared
+      the predictions with the withheld reports. A cohort is a group of stations
+      or cases tested together. A fold is a group set aside for one round of
+      testing. We reserved stations or dates for independent checks so that
+      choices made during development could be tested on other data.
+    </p>
+    <p>
+      The linked studies cover different questions. An internal gap leaves some
+      local history visible. A no-history test hides the target’s record for
+      that variable. A simultaneous outage hides other measurements too. A
+      positive RH test excludes zero readings. A startup test limits the prior
+      history. Results apply to the stated conditions. PRISM and ERA5 can
+      incorporate station observations, and a station’s own daily total may
+      remain available during an hourly test.
+    </p>
+    <p>
+      <strong>Mean absolute error (MAE)</strong> is the average size of the
+      difference between prediction and observation, ignoring its sign. If two
+      predictions miss by −1 °C and +3 °C, the MAE is 2 °C. A pooled result
+      weights each case equally. A station-average result calculates each
+      station’s error first and then gives stations equal weight.
+    </p>
+    <ul>
+      <li>
+        <strong>No modeled gaps in this sample.</strong> The contributing inputs
+        did not require a tested fill. An observed comparison may still be
+        unavailable.
+      </li>
+      <li>
+        <strong>Method evidence linked.</strong> An independent test covers a
+        method used for this variable. Open the result to see who and what was
+        tested.
+      </li>
+      <li>
+        <strong>Partial method evidence.</strong> A test covers one component,
+        but another step or condition lacks a matching test. For example,
+        testing daily amount does not test the timing of an hourly burst.
+      </li>
+      <li>
+        <strong>No applicable validation.</strong> We found no independent
+        result covering the method and quantity in this sample. Development
+        trials alone do not qualify.
+      </li>
+    </ul>
+    <p>
+      A test of daily highs cannot establish the error of their monthly standard
+      deviation. Likewise, an error averaged across a region cannot establish
+      the error of a particular station in July. The research archives use the
+      available records again after testing. They include previously withheld
+      observations and are unsuitable for rerunning a blind test.
+    </p>
+  </article>
+  <article id="sources">
+    <a href="#contents">Back to methods</a>
+    <h2>Sources and archive identifiers</h2>
+    <ul>
+      <li>
+        <strong>GHCN v4</strong> identifies our
+        <code>station-climate-v4</code> archive. We retain NOAA station IDs as
+        printed, including leading zeros. NOAA also supplies the
+        <a href="https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/"
+          >USCRN hourly radiation records</a
+        >.
+      </li>
+      <li>
+        <strong>SNOTEL v3</strong> identifies <code>snotel-climate-v3</code>,
+        including the Porter Canyon adjustment. In the AWDB identifier
+        <code>2170:NV:SNTL</code>, 2170 is the station number, NV is Nevada and
+        SNTL identifies the network.
+      </li>
+      <li>
+        Copernicus <strong>ERA5</strong> hourly weather came through
+        <a href="https://open-meteo.com/en/docs/historical-weather-api"
+          >Open-Meteo</a
+        >. The
+        <a href="https://prism.oregonstate.edu/explorer/"
+          >PRISM Climate Group at Oregon State University</a
+        >
+        supplied daily gridded weather estimates. Grid cells describe areas and
+        can miss local effects.
+      </li>
+      <li>
+        We use the
+        <a href="https://doi.org/10.1038/sdata.2018.214"
+          >Beck and colleagues climate classification</a
+        >
+        and the
+        <a
+          href="https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/2549.pdf"
+          >Fullhart, Nearing and Weltz peak-rate coefficients</a
+        >. The project developed the I7 extension separately.
+      </li>
+      <li>
+        State outlines come from
+        <a href="US-Atlas-LICENSE.txt">US Atlas by Mike Bostock</a>. @RELIEF@
+        Alaska and Hawaii appear at separate scales.
+      </li>
+    </ul>
+    <p>
+      <strong>Provenance</strong> records where the data came from. A schema
+      identifies the structure of the database. The release
+      <code>ghcn-v4-snotel-v3</code> pairs the two archive versions. SHA-256
+      fingerprints identify the exact database and station profile contents. A
+      validation identifier and repository path point to the aggregate test
+      result used in the station view.
+    </p>
+    <p>
+      <a href="guide.htm">Read the guide</a> ·
+      <a href="index.html">Explore stations</a>
+    </p>
+  </article>
+</main>

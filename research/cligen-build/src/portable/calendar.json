@@ -1,0 +1,17 @@
+{
+  "ghcn_reports": 105408,
+  "unique_stamps": 105408,
+  "temperatures": 105354,
+  "ghcn_mask": "7423ed1fa7532cd59a1e39a0be0d93be2eb3d95967e6c747e4e3300c2fc50515",
+  "prcp_months": 12,
+  "prcp_flags": "8cd082dc6863578ea25771a8f9e89c3e24948a972e12b008a633f61e4299d9da",
+  "awdb_slots": 8783,
+  "hours_in_year": 8784,
+  "leap_hours": 24,
+  "ghcn_hours": 8784,
+  "ghcn_temp_hours": 8781,
+  "awdb_temperatures": 8783,
+  "awdb_mask": "2365efc2d147247d842507b3eac23abf885158d44d23d7e4a6287ef0f92c925d",
+  "awdb_first_utc": "2024-01-01 08:00:00",
+  "awdb_last_utc": "2025-01-01 07:00:00"
+}

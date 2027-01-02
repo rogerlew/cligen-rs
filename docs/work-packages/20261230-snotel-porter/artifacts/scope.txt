@@ -1,0 +1,14 @@
+other_stations
+pass
+porter_nonrain
+pass
+parameters
+pass
+climate
+pass
+observed
+pass
+i7
+pass
+standalone
+pass

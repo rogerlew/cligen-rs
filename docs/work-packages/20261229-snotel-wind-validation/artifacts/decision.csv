@@ -1,0 +1,9 @@
+fold,model,delta_speed,delta_vector,pass
+joint,n2,-1.1119954,-1.6010253,true
+joint,n4,-0.2099797,-0.2541303,true
+new_sensor,n2,-0.1816711,-0.207223,true
+new_sensor,n4,-0.2481678,-0.3141902,true
+station,n2,-1.105887,-1.5568821,true
+station,n4,-0.2160122,-0.2441918,true
+time,n2,-1.0404396,-1.4730958,true
+time,n4,-0.2289627,-0.2616986,true

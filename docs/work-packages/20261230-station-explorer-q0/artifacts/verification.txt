@@ -1,0 +1,23 @@
+endpoints
+pass
+Rejected archive version
+Rejected mask dictionary
+Rejected duplicate station
+Rejected duplicate or missing monthly key
+Rejected hourly calendar
+Rejected missing or incompatible source relation
+Byte-identical replay
+monthly
+pass
+observed_monthly
+pass
+annual
+pass
+support
+pass
+catalog_check
+pass
+integer_counts
+pass
+daily_peaks
+pass

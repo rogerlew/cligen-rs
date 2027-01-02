@@ -1,0 +1,11 @@
+{
+  "identity": "regional-v1",
+  "purpose": "Test the Spokane approach on all 50 development sites using the same UTC period. No independent confirmation.",
+  "window": "[2019-01-01T08Z,2022-01-01T08Z)",
+  "clock": "UTC hour index [341888,368192), 26304 slots per site including 2020-02-29. End-stamped ERA5 precipitation shifts to the preceding hour. No daily observed completeness claim.",
+  "targets": "Frozen fifty.csv. No extrapolation. 57553 hidden precipitation, 57719 hidden temperature.",
+  "controls": "Raw ERA5, station-corrected ERA5, full-record inverse distance rainfall with ERA5 fallback",
+  "donors": "Up to eight nearest masked development gauges within 150 km and over 1 km away. Expand with development temperature stations whose otherwise rejected precipitation channel has >=95% accepted coverage in the window. Apply the original station-wide masks. Never use synthetic donor values.",
+  "experiments": "Test expanded network, terrain weighting, and visible-only volume calibration separately. Weight by 1/d^2. Terrain multiplier exp(-positive ridge height / 500 m), sampled at 1/4, 1/2 and 3/4 compared with higher endpoint from the 2024 mosaic. Missing terrain receives distance weight. Calibrate volume using visible station and simultaneous predictions only. No wet threshold tuning.",
+  "scoring": "Pooled and equal-station errors. Classify precipitation >0 as wet, model probability >=0.5. Track pooled and per-site volume, wet hits/misses, false positives and upper tail. Evaluate each change against the preceding control on identical masks. No model promotion. Report separately excluding Spokane."
+}

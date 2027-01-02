@@ -1,0 +1,5 @@
+yr,split,temperature,precipitation,overlap,rescreened,paired,added,lost,daily_matches,daily_pass,additional_daily
+1980,false,1517,257,202,202,202,0,0,827,599,423
+1980,true,2105,810,401,401,401,199,0,1077,942,541
+1996,false,1840,310,272,272,272,70,0,1088,799,551
+1996,true,2284,810,421,421,421,219,0,1244,1076,656

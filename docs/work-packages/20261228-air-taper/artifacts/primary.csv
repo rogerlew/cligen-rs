@@ -1,0 +1,5 @@
+zone,model,sites,pairs,delta,lower95,upper95,wins,ties,losses
+adjoining,guarded,47,1860,0.01345,-0.018589,0.047532,23,0,24
+adjoining,plain,47,1860,-0.010389,-0.039848,0.018017,23,0,24
+air_switch,guarded,44,305,-0.084029,-0.213054,0.046014,26,2,16
+air_switch,plain,44,305,-0.134098,-0.271151,0.006575,30,0,14

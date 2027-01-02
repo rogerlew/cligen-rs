@@ -1,0 +1,3 @@
+model,sites,retro_crps,i4_crps,matched_crps,gain_over_i4_pct,gain_over_matched_pct
+local,118,0.57447105,0.57843787,0.57855881,0.685781,0.706542
+pressure,118,0.57926207,0.57917167,0.57952787,-0.015608,0.045864

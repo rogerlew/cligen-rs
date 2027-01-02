@@ -1,0 +1,14 @@
+physical
+pass
+calendar
+pass
+observations
+pass
+daily_check
+pass
+totals
+pass
+peaks
+pass
+sectors
+pass

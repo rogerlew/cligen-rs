@@ -1,0 +1,15 @@
+--- a/src/temperature_model.rs
++++ b/src/temperature_model.rs
+@@ -418,0 +419,12 @@
++        // Export S8's no-native-control path only at the selected moisture sites.
++        if Path::new(&format!("active/{sid}")).exists() {
++            let dir = format!("temperature/sid={sid}");
++            fs::create_dir(&dir)?;
++            let times = r.clone().map(|i| (s.lo + i) as i32).collect::<Vec<_>>();
++            let flag = r.clone().map(|i| (bounded[i] - s.base[i]).abs() > 15.).collect::<Vec<_>>();
++            let method = r.clone().map(|i| i32::from(s.x[i].is_nan())).collect::<Vec<_>>();
++            save(
++                format!("{dir}/data_0.parquet"),
++                df!("t"=>times, "temp"=>outage[r.clone()].to_vec(), "method"=>method, "review"=>flag)?,
++            )?;
++        }

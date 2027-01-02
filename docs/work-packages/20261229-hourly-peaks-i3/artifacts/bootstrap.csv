@@ -1,0 +1,13 @@
+days,weight,model,control,replicates,low_pct,high_pct
+7,site,single,uniform,2000,63.176199,67.999539
+7,site,multi,uniform,2000,77.146101,78.961112
+7,site,multi,single,2000,33.176731,38.849709
+7,pooled,single,uniform,2000,62.675318,67.935917
+7,pooled,multi,uniform,2000,76.878353,78.776574
+7,pooled,multi,single,2000,32.723279,38.936867
+14,site,single,uniform,2000,62.833072,68.170722
+14,site,multi,uniform,2000,77.131559,78.987455
+14,site,multi,single,2000,33.083881,39.179551
+14,pooled,single,uniform,2000,62.307546,68.108470
+14,pooled,multi,uniform,2000,76.783038,78.805241
+14,pooled,multi,single,2000,32.632337,39.202634

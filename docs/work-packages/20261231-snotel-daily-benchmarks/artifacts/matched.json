@@ -1,0 +1,93 @@
+{
+  "mae": [
+    {
+      "panel": "temperature",
+      "cohort": 0,
+      "field": "tmin_c",
+      "sites": 156,
+      "days": 21324,
+      "first_date": "1996-05-09",
+      "last_date": "2021-12-28",
+      "mae": 0.9802930556469912,
+      "MICE": 3.536024614935693,
+      "PHIGI": 3.3672481710748383
+    },
+    {
+      "panel": "temperature",
+      "cohort": 0,
+      "field": "tmax_c",
+      "sites": 156,
+      "days": 21324,
+      "first_date": "1996-05-09",
+      "last_date": "2021-12-28",
+      "mae": 0.8300083128084553,
+      "MICE": 4.07133850226141,
+      "PHIGI": 4.4423789574605355
+    },
+    {
+      "panel": "wind",
+      "cohort": 0,
+      "field": "wind_ms",
+      "sites": 77,
+      "days": 11410,
+      "first_date": "2000-08-10",
+      "last_date": "2021-12-30",
+      "mae": 0.3324774329777827,
+      "MICE": 0.5612097163891325,
+      "PHIGI": 0.4712507290680708
+    },
+    {
+      "panel": "solar",
+      "cohort": 0,
+      "field": "solar_mj",
+      "sites": 24,
+      "days": 3232,
+      "first_date": "2002-11-27",
+      "last_date": "2021-12-12",
+      "mae": 2.087903406799346,
+      "MICE": 7.514436530940624
+    }
+  ],
+  "times": [
+    {
+      "panel": "solar",
+      "cohort": 0,
+      "method": "MICE",
+      "sites": 24,
+      "id": "4ec08c94-d0ca-47c3-a8b8-4d5f39da279c",
+      "ms": 57864
+    },
+    {
+      "panel": "temperature",
+      "cohort": 0,
+      "method": "MICE",
+      "sites": 156,
+      "id": "50a7e8b8-b2a7-402a-8d70-58fde5a5b13c",
+      "ms": 352070
+    },
+    {
+      "panel": "temperature",
+      "cohort": 0,
+      "method": "PHIGI",
+      "sites": 156,
+      "id": "79f77c37-1db0-4d06-89ac-111539ade0a4",
+      "ms": 482882
+    },
+    {
+      "panel": "wind",
+      "cohort": 0,
+      "method": "MICE",
+      "sites": 77,
+      "id": "e1bddc9b-a949-4f1b-b8a4-16ec1634de02",
+      "ms": 162263
+    },
+    {
+      "panel": "wind",
+      "cohort": 0,
+      "method": "PHIGI",
+      "sites": 77,
+      "id": "126209f7-1497-47e8-8a47-8f391c9e5b75",
+      "ms": 161843
+    }
+  ]
+}

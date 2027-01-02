@@ -1,0 +1,7 @@
+reserved_site,hourly_era,strict_site,stations,panel_hours,panel_days
+false,false,true,8,975759,40656
+false,true,false,418,73765140,3073540
+false,true,true,108,16538310,689076
+true,false,true,1,106839,4451
+true,true,false,89,16242911,676786
+true,true,true,28,4269308,177885

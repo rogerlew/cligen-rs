@@ -1,0 +1,12 @@
+8dd968de807dc60b9a460d9001b21040fcac076b3230d688ab4348820843f1ce  research/ghcn-rs/src/bin/ghcn-h10-air.rs
+29b71a575c0c4ed79a5ac03827f450cd3ed0906c0cf099658cf5dff4ebbe7208  research/ghcn-rs/src/bin/ghcn-h10-policy.rs
+2e94d342d4b227e0165324798e2cc1eff6cc60bae033a0283a92b9813661f896  research/ghcn-rs/src/bin/temperature/chained.rs
+9705f471603e6d6632d9bc91c402b9fa3f88c1a15576d6d3d6a968db5b3559de  research/ghcn-rs/src/bin/temperature/model.rs
+59ae4e6b04860d8a9f0d7e2f919693f9c08a67332a5dccb488f10bfd581194d4  research/ghcn-rs/src/bin/temperature/score.rs
+b4b26848eea4e506abafda82c4c1975ca0ee12c587906eec9b282cd7dcee2997  research/ghcn-rs/src/bin/temperature/validate_predict.rs
+9fc58d7768f5074a6a5588708f4257936f827d1ffe739115f3dec43f913e2dff  research/ghcn-rs/src/bin/temperature/validate_score.rs
+7b1c0f9839e6c027829c90eb76bf9ee7a4dfb88f90491abdd004955fdc8b4030  research/ghcn-rs/src/bin/temperature/validation.rs
+147b61d22c7621ac7231a0d7deffe1d191338b777702ceb949df439f8bc48954  research/ghcn-rs/src/bin/humidity/model.rs
+7369e05818de45df110ecbf943c0523c3eea75ac562fe3fd9f7ed2ab5c34d641  research/ghcn-rs/src/bin/humidity/physics.rs
+a6e584597a0422ae034bf67aa37e3383f041ade207772c8377876615daec6e02  research/ghcn-rs/src/bin/humidity/policy.rs
+c201e62745f1c9f77d7aba64bf00c92cca48ab6e08bc4e6e9c73975334d70e74  research/ghcn-rs/src/bin/humidity/score.rs

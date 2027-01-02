@@ -1,0 +1,101 @@
+# U.S. hourly station research
+
+Use [NOAA GHCN-Hourly](https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly) for observed forcing. The study window is 1980–2025. Each element at each station has its own first and last accepted hour. Only internal gaps can be filled. The separate 1996–2025 window applies to future station normals and parameter files.
+
+## National screening and holdout replay
+
+Use the [Rust and Polars workflow](../ghcn-rs/README.md) for current processing. The same executable runs one station, the nine-site pilot or the complete archive. See [national results](../../docs/work-packages/20261226-ghcn/package.md#national-processing) for coverage, runtime and verification. The earlier acquisition and regional experiment commands below document the source cache and reference fixtures.
+
+## Historical download and pilot tooling
+
+Run from the cligen-rs repository root on macOS or Linux. Python 3.12 is the tested runtime. All bulk data and derived databases belong under the ignored work-package raw directory.
+
+```sh
+raw=docs/work-packages/20261226-ghcn/raw
+h="$raw/hourly"
+uv venv --python 3.12 "$raw/venv"
+. "$raw/venv/bin/activate"
+uv pip install -r research/ghcn/requirements.txt
+python -m pytest -q research/ghcn
+# Only on a fresh download
+python -m research.ghcn.hourly_source
+python -m research.ghcn.hourly_cache
+# Also works offline with a retained manifest, station list and Parquet files
+python -m research.ghcn.hourly_views
+```
+
+The source command pages through the NOAA object store by year and US station prefix. Keep `manifest.csv` and `ghcnh-station-list.txt` with the native files in `parquet/YYYY/`. The catalog maps all 5,543 IDs with at least one file to the station list. The 2026-12-26 inventory has 166,575 objects totaling 85,149,768,186 bytes. Its SHA-256 is `272ed20f3dc151f8e11b4abc9ebb7b0f02082fa1472852355bd08678758b4588`. The station list hash is `ff451fafc8f251560029e9ed31ebf0f4d12a2ddd492516c0b166c3744cad182a`. NOAA can replace objects. A different manifest describes a different snapshot. Use a new `--root` for it. Recovering the exact snapshot requires matching source files.
+
+Repeat the cache command after an interruption. It locks the directory, verifies downloaded sizes, ETags and Parquet footers, and rechecks existing files. It stops below 12 GiB free. Inspect any failed object before moving it outside the cache and retrying. Preserve the original manifest. `status.json` records the most recent progress. Require `state=complete` and the final `receipts.csv` with SHA-256 and report counts before treating the collection as complete. A stale running status alone does not establish that a worker is alive.
+
+Open `ghcnh-us.duckdb` read-only. The `reports` view reads the original NOAA columns with a filename. Keep this cache exclusive to the manifest. Rebuild the views after moving the cache. Coverage is based on filenames and expected byte counts. Restrict queries by filename for a small scan.
+
+```sql
+SELECT * FROM coverage ORDER BY year;
+SELECT station, name, state, lat, lon FROM stations WHERE station='USW00004136';
+SELECT station, date, temperature, precipitation, precipitation_quality_code
+FROM reports WHERE filename LIKE '%/GHCNh_USW00004136_2020.parquet'
+ORDER BY date LIMIT 24;
+```
+
+## Earlier regional screen
+
+```sh
+python -m research.ghcn.hourly_panels --regional
+python -m research.ghcn.hourly_holdout --regional
+```
+
+The regional run covers the nine IDs in `hourly_db.PILOTS` across the full window. Keep these regional databases as the reference for the Rust parity check.
+
+- `region/panels.duckdb` stores quality summaries, internal outages, eligible arrays, and the joint temperature and precipitation view `targets`. Arrays begin at `first_hour`. An absent series has no support. The nominal UTC study axis has 403,248 hours, including 12 leap days. An end-stamped report at 2026-01-01 00 UTC would close the final hour, but it lies outside the source files. Leave that boundary clipped.
+- [NOAA documentation](https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh_DOCUMENTATION.pdf), sections V–IX, governs report codes. `hours.py` implements a conservative subset. For airport running totals take the final report within the hour and require minute 45 or later. Reject a failed final report. Shift top-of-hour totals from sources 345 and 382 back one hour. Reject multi-hour accumulations and unsupported conventions. Use the nearest clock hour for instantaneous reports. Raw observations and flags remain available. Some apparent gaps reflect these rules. Source flags alone cannot certify outliers.
+- Provisional per-element thresholds are 87,660 accepted hours, 90% coverage, maximum gap 2,160 hours and at most 5% of hours in gaps of at least 720 hours. Joint targets also require 87,660 overlapping hours. These screens are for sensitivity analysis. They can exclude a useful modern segment when a station has an early outage.
+- `masked.duckdb` holds station-wide blocks and masked inputs with fixed seeds. The development and reserved answer files stay separate. Regional records are development only. National roles are provisional station splits. Before confirmation, remove colocated aliases, freeze spatial and chronological exclusions, and audit assimilation and station exposure. Never hand answer files or the original target panel to the estimator.
+
+## Historical hourly experiment
+
+For any new WEPPCLIFF-Python comparison use the
+[fresh-agent dispatch](../../docs/work-packages/20261228-ghcnh-imputation/benchmark-dispatch.md).
+Do not run the historical combined pilot scripts or inspect comparator code.
+Existing daily scores are historical system comparisons with different
+predictor access. They cannot establish independent national performance.
+
+The pilot uses 2018–2022 reports for nine Northwest stations to bound the 2019–2021 Spokane 17 SSW evaluation. Use UTC−8 year-round for this station. Temperature samples represent the clock hour and rainfall represents the following hour. All target fields disappear together in synthetic outages. Donor channels need at least 80% coverage over the pilot. The estimator fits a temperature residual and separate rainfall occurrence and positive amount models to unmasked hours. It preserves measured temperature and rain. [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api) supplies ECMWF ERA5, nearest cell without elevation scaling. Preserve the response and URL files in `raw/era5`. Wind, radiation and dew point are ERA5 forcing, with dew point bounded at air temperature.
+
+`hourly.parquet` contains UTC and fixed local hour starts. The original [v2 contract](../../docs/specifications/SPEC-OBSERVED-PARQUET.md) stores one row per day. The pilot aggregates complete years to `site.prn.parquet`, then invokes cligen-rs to write `spokane.cli.parquet`. All daily masks are false because the complete weather vector is never fully observed. New Meadows provides an existing storm parameter file for this interoperability check only. CLIGEN generates its own storm shape. The hourly file preserves the actual reconstructed sequence.
+
+## Optional daily archive
+
+```sh
+python -m research.ghcn.archive --fetch
+python -m research.ghcn.fixture
+```
+
+The daily importer streams NOAA's `ghcnd_all.tar.gz` and uses the companion `ghcnd-stations.txt` to resolve locations. It checks both against `snapshot.json` and reads the version inside the archive. The extracted files are unnecessary. For a different NOAA release choose an empty root and pass `--root DIR --pin DIR/snapshot.json --new-snapshot --fetch`. Keep the new pin with its files.
+
+`us-1980-2025.duckdb` preserves fixed-width monthly lines across elements. The daily view converts screened PRCP, TMIN and TMAX from tenths to mm and °C. Keep trace zeros, reject missing and failed QC, exclude presumed or unreported precipitation codes P and I, and reject both sides of reversed extrema. `par_window` limits dates to 1996–2025. No station parameter files are generated. The daily fixture and preliminary daily disaggregation experiment are separate from the hourly study.
+
+## Optional daily PRISM predictors for the hourly pilot
+
+The earlier PRISM experiment reused the Spokane masked fixture.
+The fetch step uses the [WEPPpy PRISM transport](https://github.com/rogerlew/wepppy/tree/d90a2f86e300ff338c035e2aa8805fabe2f6c014/wepppy/climates/prism)
+at a pinned revision. Only acquisition requires pyproj.
+
+```sh
+uv pip install pyproj==3.8.0
+WEPPPY="$HOME/src/wepppy" sh research/ghcn/prism_fetch.sh
+```
+
+Keep the [PRISM Climate Group, Oregon State University](https://prism.oregonstate.edu/data/)
+CSV and receipt under `raw/prism/r302c899/`. Fetch reuses a verified job.
+Inspect and move an incomplete job aside before retrying. A fresh export
+can have a different timestamp or revised data. Compare the digest in
+`site.json` to the recorded snapshot before claiming exact replication.
+
+[Daily PRISM](../../docs/specifications/SPEC-GHCNH-PRISM.md) supplies
+precipitation, Tmin and Tmax as predictors. The hourly timing still comes
+from hourly inputs. The grid day ends at 12 UTC. The model never forces
+measured hours to match grid totals. Use the original model for 1980 or
+outside coverage. PRISM uses station observations, so a masked station may
+still influence the grid. Keep this comparison separate from independent
+validation.

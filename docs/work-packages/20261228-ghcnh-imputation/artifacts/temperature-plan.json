@@ -1,0 +1,19 @@
+{
+ "id":"temperature-extremes-v1","base":"190e4f9",
+ "question":"Which reconstruction preserves local daily extrema and range without sacrificing hourly accuracy or freezing behavior?",
+ "window":"Original development temperature masks. UTC hour starts [341888,368192), 2019-01-01 08Z to 2022-01-01 08Z exclusive. No extrapolation. Score all 57719 accepted hidden hours and exclude 7892 natural gaps. Use verified fixed local standard offsets. A scored day needs 24 distinct reference values and at least one accepted hidden temperature. Count as hidden extremum only if all instances of the tied extreme are hidden. Daily targets are hourly sampled extremes.",
+ "configurations":{
+ "T0":"Linear across visible endpoints. For a missing edge use station climatology.",
+ "T1":"Masked mean by month and UTC hour, fallback station mean.",
+ "T2":"Up to eight same-hour masked development neighbors at 1-300 km. Transfer month-hour anomalies with inverse-square distance, fallback T1. Refit in window.",
+ "T3":"ERA5 plus station mean visible departure by UTC month-hour as in regional experiment.",
+ "T4":"T3 plus inverse-distance-squared average of neighboring deviations from their own corrected ERA5. Fall back to T3.",
+ "T5":"T4 with terrain similarity and dynamic vertical gradient of donor residuals shrunk toward zero. Compare east/north grade, 1-km topographic position and station elevation. Fit contemporaneously, allowing inversions.",
+ "T6":"T5 plus six-hour taper of visible endpoint errors.",
+ "T7":"Epistat five-donor predictive mean matching, 16 chains, three sweeps. Joint target and neighbor residuals conditional on T3, ERA5 temperature and daily/annual harmonics. Average completed temperatures. No PRISM.",
+ "T8":"T6 plus a half-strength adjustment of missing hourly values toward site-corrected PRISM minima and maxima within matching complete noon UTC grid days. Use only fully visible days to learn mean corrections. Retain T6 at partial grid days.",
+ "T9":"Daily joint Tmin and Tmax PMM on complete local days, 16 chains, three sweeps. Use T6, raw ERA5 and both overlapping PRISM days as covariates plus seasonal harmonics. Sort each paired draw, expand to contain visible observations, then average. No synthetic hourly output."
+ },
+ "design":"T0-T7 at 50 stations, all ten on 41 PRISM stations. All arms use the same site-days within a cohort. Record frozen case hashes before fitting. No rain inputs, unmasked donors, reserved cases or tuning. PRISM can include target observations.",
+ "score":"Signed bias, MAE, RMSE, equal-station errors, 1/6/24/168/720 hour masks, partial and full days, hidden extrema, diurnal range, daily freeze and freeze-thaw, hour of extreme and hourly freezing crossings where available. Prefer lower equal-site mean of daily Tmin/Tmax MAEs and inspect tails and hourly tradeoffs. Measure end-to-end ten-worker and one-worker times with identical outputs. Development only."
+}

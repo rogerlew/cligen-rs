@@ -1,0 +1,85 @@
+{
+  "network_disabled": true,
+  "historical_inputs_denied": true,
+  "original_sample_denied_on_second": true,
+  "first": {
+    "b0_source_id": "0171464e7176c1d856c337c49e578efa3d8e65b69255d7198d30da731d49c959",
+    "bytes": 48704551,
+    "calendar": {
+      "awdb_first_utc": "2024-01-01 08:00:00",
+      "awdb_last_utc": "2025-01-01 07:00:00",
+      "awdb_mask": "2365efc2d147247d842507b3eac23abf885158d44d23d7e4a6287ef0f92c925d",
+      "awdb_slots": 8783,
+      "awdb_temperatures": 8783,
+      "ghcn_hours": 8784,
+      "ghcn_mask": "7423ed1fa7532cd59a1e39a0be0d93be2eb3d95967e6c747e4e3300c2fc50515",
+      "ghcn_reports": 105408,
+      "ghcn_temp_hours": 8781,
+      "hours_in_year": 8784,
+      "leap_hours": 24,
+      "prcp_flags": "8cd082dc6863578ea25771a8f9e89c3e24948a972e12b008a633f61e4299d9da",
+      "prcp_months": 12,
+      "temperatures": 105354,
+      "unique_stamps": 105408
+    },
+    "daily": null,
+    "elapsed_ms": 255,
+    "files": 9,
+    "groups": 6,
+    "parent": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+    "receipts": {
+      "no_response": null,
+      "pairs": {
+        "ghcn.era": 1,
+        "snotel.precip": 1,
+        "snotel.primary": 1
+      },
+      "partial": 0,
+      "responses": 1
+    },
+    "schema": "cligen-snapshot-v1",
+    "scope": "relocation-sample",
+    "snapshot_id": "ba23a0d31050be9b2983aca7d6d16bc729cd02b3235e2838a0b846ca35195778"
+  },
+  "second": {
+    "b0_source_id": "0171464e7176c1d856c337c49e578efa3d8e65b69255d7198d30da731d49c959",
+    "bytes": 48704551,
+    "calendar": {
+      "awdb_first_utc": "2024-01-01 08:00:00",
+      "awdb_last_utc": "2025-01-01 07:00:00",
+      "awdb_mask": "2365efc2d147247d842507b3eac23abf885158d44d23d7e4a6287ef0f92c925d",
+      "awdb_slots": 8783,
+      "awdb_temperatures": 8783,
+      "ghcn_hours": 8784,
+      "ghcn_mask": "7423ed1fa7532cd59a1e39a0be0d93be2eb3d95967e6c747e4e3300c2fc50515",
+      "ghcn_reports": 105408,
+      "ghcn_temp_hours": 8781,
+      "hours_in_year": 8784,
+      "leap_hours": 24,
+      "prcp_flags": "8cd082dc6863578ea25771a8f9e89c3e24948a972e12b008a633f61e4299d9da",
+      "prcp_months": 12,
+      "temperatures": 105354,
+      "unique_stamps": 105408
+    },
+    "daily": null,
+    "elapsed_ms": 240,
+    "files": 9,
+    "groups": 6,
+    "parent": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+    "receipts": {
+      "no_response": null,
+      "pairs": {
+        "ghcn.era": 1,
+        "snotel.precip": 1,
+        "snotel.primary": 1
+      },
+      "partial": 0,
+      "responses": 1
+    },
+    "schema": "cligen-snapshot-v1",
+    "scope": "relocation-sample",
+    "snapshot_id": "ba23a0d31050be9b2983aca7d6d16bc729cd02b3235e2838a0b846ca35195778"
+  },
+  "missing": "Error: restore 1 file(s)\ndata/ghcn.era/grid/438_98.json expected 843e97cbfa9c055cd6a738e7cc1763013d4f0c469a3bf444d2a5ad3e2d0a10ec: missing or linked file data/ghcn.era/grid/438_98.json\n",
+  "restored": true
+}

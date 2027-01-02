@@ -1,0 +1,3 @@
+kind,days,sites,reported_days,flagged_days,mean_mj,max_mj
+measured,148532,36,92059,1838,7.86166,129.44794
+modeled,2853376,498,0,0,15.96588,34.542

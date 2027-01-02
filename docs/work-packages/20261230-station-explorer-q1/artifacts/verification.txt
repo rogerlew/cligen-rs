@@ -1,0 +1,21 @@
+endpoints
+pass
+coverage_check
+pass
+identities
+pass
+spans
+pass
+full_days
+pass
+sectors
+pass
+snotel
+pass
+peaks
+pass
+transitions
+pass
+missing
+pass
+Byte-identical replay

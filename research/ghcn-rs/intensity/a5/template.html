@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainfall concentration · CLIGEN-RS field studies</title>
+<style>
+:root{--ink:#142f3d;--soft:#4d6470;--teal:#006f67;--rust:#b0441f;--paper:#faf9f5;--line:#d3dbd7;--ice:#e8f2ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.56 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,nav,footer{max-width:1140px;margin:auto;padding-inline:4%}
+nav, .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{padding-block:22px;font-size:14px}nav div{display:flex;gap:20px;flex-wrap:wrap}
+a{color:var(--teal);text-underline-offset:4px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,.big,.num{font:normal clamp(40px,5.7vw,79px)/1.03 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+header{padding-block:48px 38px}
+h2{font-size:clamp(32px,4vw,48px);margin-bottom:24px;max-width:840px}
+h3{font-size:19px;line-height:1.35;margin-bottom:8px}
+p{max-width:770px;margin:14px 0}
+.lead{font:normal clamp(21px,2.3vw,28px)/1.38 Georgia,serif;max-width:870px;margin-block:24px}
+.eyebrow,.tag{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.eyebrow{margin-bottom:17px}
+section,header,footer{border-top:1px solid var(--line)}
+section{padding-block:46px}
+figure,.box{padding:clamp(14px,2.6vw,30px);border:1px solid var(--line);background:white;margin-block:22px;border-radius:6px;break-inside:avoid}
+figcaption,small,.note,footer{display:block;color:var(--soft);font-size:14px;line-height:1.5}
+figcaption{margin-top:14px}
+.grid,.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stats{grid-template-columns:repeat(3,1fr);margin-top:32px;gap:22px}
+.stat{border-top:2px solid var(--teal);padding-top:12px}
+.num small{letter-spacing:normal;font:500 16px system-ui}.num{font-size:clamp(32px,4vw,52px);display:block;margin-bottom:9px}
+.mx{color:var(--rust)}.alt{color:var(--teal)}
+svg{display:block;max-width:100%;width:100%;overflow:visible}
+text{font-family:system-ui,sans-serif;fill:var(--soft)}
+button,input,select{background:white;color:var(--ink);border:1px solid #93aaa8;border-radius:4px;padding:9px 12px;font:inherit;font-size:15px;max-width:100%}
+button{font-weight:600;background:var(--teal);border-color:var(--teal);cursor:pointer;color:white}
+button:hover{background:#06554f}
+label{font-size:14px;font-weight:600}
+label select{margin-left:6px}
+.controls{margin-block:20px}
+.legend{display:flex;gap:20px;font-size:14px;font-weight:650;flex-wrap:wrap}
+.legend b:before{content:'●';margin-right:6px}
+.grid figure{margin:0;min-width:0}
+.callout{border-left:4px solid var(--teal);background:var(--ice);padding:16px 20px;margin:20px 0}
+.scroll{overflow:auto;margin-block:20px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:right}
+th{background:#edf0ec}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:var(--ice)}
+details{margin:22px 0}
+summary{font-weight:650;cursor:pointer;color:var(--teal)}
+footer{padding-block:25px 60px}
+@media(max-width:730px){.grid,.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;gap:14px}.num{min-width:109px;white-space:nowrap}.num small{font-size:13px}nav div{gap:14px}header,section{padding-block:30px}body{font-size:16px}.controls{justify-content:flex-start}th,td{padding:9px 7px}}
+@media print{nav,.controls,button{display:none}body{background:white;font-size:11pt}section{padding:16px 0}.scroll{overflow:visible}td,th{padding:4px}table{font-size:9pt}h2,h3{break-after:avoid}figure{padding:10px}.grid{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}}
+</style>
+<body>
+<nav aria-label="Report sections"><strong>CLIGEN-RS <span class="alt">/</span> Rainfall studies</strong>
+<div><a href="#days">Gauges</a><a href="#draws">Simulate</a><a href="#method">Methods</a><a href="#validation">Validation</a><a href="#sites">Stations</a></div></nav>
+<header>
+<div class="eyebrow">A5 &nbsp; / &nbsp; U.S. Climate Reference Network &nbsp; / &nbsp; 2023–2025</div>
+<h1>How much rain falls in<br>the wettest half hour?</h1>
+<p class="lead">Given the same daily rainfall, a model that learns how concentration changes with depth cut peak-rate error by <strong class="alt">29%</strong> compared with CLIGEN’s MX.5P method.</p>
+<p>We tested predictions against five-minute measurements on 30,504 warm wet days. On days with at least 50 mm of rain, the error fell by 43%. MX.5P still gave better estimates of the 99th percentile on those heavy days.</p>
+<div class="stats">
+<div class="stat"><span class="num">138</span><small>U.S. gauges with matched predictions, out of 143 screened</small></div>
+<div class="stat"><span class="num alt">2.42 <small style="display:inline">mm/h</small></span><small>Mean absolute error of the predicted median, down from 3.40 mm/h</small></div>
+<div class="stat"><span class="num">137 <small style="display:inline">of 138</small></span><small>Gauges with smaller median prediction errors over all matched days</small></div>
+</div>
+</header>
+<main>
+<section id="days">
+<div class="eyebrow">01 &nbsp; / &nbsp; The measurement</div>
+<h2>Four days with about 25 mm of rain</h2>
+<p>At Goodwell, Oklahoma, 18.9 mm fell in half an hour. At Quinault, Washington, the wettest half hour held just 3.3 mm. The two gauges collected nearly identical daily totals.</p>
+<p>We slide a six-bin window across each local day to find the largest 30-minute depth, <b>H</b>. Its share of the daily total <b>P</b> is <b>α = H / P</b>. Expressed as an hourly rate, that half hour gives <b>I₃₀ = 2H = 2Pα</b>. Goodwell’s 18.9 mm therefore corresponds to 37.8 mm/h.</p>
+<div class="grid" id="observations"></div>
+<p class="note">Measured rain in five-minute bins, 00–24 local standard time. The shaded interval marks the wettest 30 minutes. Each panel shows the held-out day closest to 25 mm at a gauge selected before scoring. Dates and seasons differ. These examples illustrate variability within a daily total.</p>
+</section>
+<section id="draws">
+<div class="eyebrow">02 &nbsp; / &nbsp; Stochastic events</div>
+<h2>Give four climates the same rain</h2>
+<p>Choose a month and daily depth. Each dot represents the peak 30-minute rate of one simulated wet day. The two models get the same 100 random percentile ranks at every gauge. This lets you see how a change in climate or depth affects the range of possible peaks.</p>
+<div class="row controls">
+<label>Depth <select id="depth" aria-label="Daily rainfall"></select></label>
+<label>Month <select id="month"><option value="1">January</option><option value="4">April</option><option value="7" selected>July</option><option value="10">October</option></select></label>
+<button id="redraw">Resample 100 days</button></div>
+<div class="row" style="margin-bottom:14px"><div class="legend"><b class="mx">MX.5P</b><b class="alt">Depth model · A4</b></div><small id="status" aria-live="polite"></small></div>
+<div class="grid" id="scenarios"></div>
+<p class="note">Vertical ticks show distribution medians. The horizontal scale spans zero to twice the daily depth, the largest physically possible half-hour rate. Each scenario uses 512 percentile values from the fitted distributions. Large depths can be very rare at a given location. These simulations condition on the chosen day and say nothing about how frequently it occurs.</p>
+<figure><div class="row"><h3>Median peak rate as depth increases</h3><label>Gauge <select id="climate"></select></label></div>
+<div id="response"></div>
+<figcaption id="curveNote"></figcaption></figure>
+<p>This experiment samples peak rates. A complete synthetic storm would also require a duration, peak time and rainfall profile. The measured timelines above are the only within-day sequences shown here.</p>
+</section>
+<section id="method">
+<div class="eyebrow">03 &nbsp; / &nbsp; How CLIGEN uses MX.5P</div>
+<h2>How a monthly extreme reaches an ordinary wet day</h2>
+<p>The station parameter <b>MX.5P</b> (also written MX 0.5 P) contains 12 rates. For each January, take the largest rolling half-hour depth and divide by half an hour. Average those January rates across years. Repeat for the other months. Each complete month contributes one maximum, regardless of how many smaller storms it contained.</p>
+<div class="box">
+<h3>From the station record to a random draw</h3>
+<p><b>1. Convert and smooth.</b> CLIGEN reads inches per hour and multiplies by 0.5 hours to recover depths. The routine <code>r5monb</code> averages the previous, current and next month, wrapping across December and January.</p>
+<p><b>2. Estimate a typical fraction.</b> Using wet-after-wet and wet-after-dry probabilities, the generator estimates the number of wet days N in the month. It scales the smoothed maximum by 1 / ln(N + 0.5), then divides by mean wet-day depth. The resulting ratio <i>wi</i> controls the shape of the distribution.</p>
+<p><b>3. Sample concentration.</b> The routine <code>alphb</code> uses <i>wi</i> to draw a random fraction. Daily depth already enters here. For rain below 25.4 mm the upper limit is 1. At and above that depth it declines as 1 − exp(−125 / P), with P in millimeters.</p>
+<p><b>4. Build a storm.</b> During generation, separate fraction draws influence duration and peak intensity. The peak expression −2P ln(1 − α) has a storm-type ceiling. Our test stops earlier, at the sampled half-hour fraction, and compares 2Pα to the measured rolling rate. It does not score a final generated storm profile.</p>
+</div>
+<details><summary>Exact baseline and sampling choices</summary>
+<p>For a month of length L, N = L × Pr(wet | dry) / [1 − Pr(wet | wet) + Pr(wet | dry)]. The code substitutes 0.0006944 for N if the dry-to-wet probability is zero. If the log multiplier falls outside (0, 1], the routine uses the smoothed maximum without that factor. For liquid rain the lower bound is 0.02083. The sampler uses the shape (1 − 0.02083) / (wi − 0.02083) and rescales the accepted variate to the allowable interval.</p>
+<p>We used the Rust port’s monthly conversion and <code>dstg</code> rejection sampler, retaining its quality checks. We reset its stream for each station-month and reused 4,096 accepted variates across depths in that month. Thus the benchmark estimates the conditional distribution with a fixed random stream. It does not reproduce the draw order of an entire weather run. Both approaches received actual five-minute gauge histories. MX.5P had no hourly-to-half-hour correction factor in this test.</p><p>In a follow-up check we excluded the 1,363 days where the monthly shape input <i>wi</i> exceeded one. The measured advantage was similar on the remaining 29,141 days, with median prediction errors of 2.39 mm/h for A4 and 3.39 mm/h for MX.5P.</p></details>
+<h3>Why move away from the mean of maxima?</h3>
+<p>At Austin Camp Mabry, overlapping reports put 169.3 mm into a single hour in the original reconstruction. Correcting that hour to 64.8 mm lowered the November estimate from 30.13 to 23.30 mm/h. A separate sensitivity test omitted November 2001 entirely from the original 25 Novembers. That lowered MX.5P by 38.2%. That single year affected the parameter used for every simulated November, and smoothing spread the influence into adjacent months.</p>
+<figure><h3>Austin, Texas · November MX.5P</h3><div id="leverage"></div><figcaption>Reconstructed GHCN hourly series and the same half-hour adjustment throughout. Omitting November 2001 measures sensitivity. It gives no reason on its own to reject the storm as a measurement error. The forward test below uses separate USCRN gauges.</figcaption></figure>
+<p>That sensitivity led us to ask a different question. Among days with similar rainfall at this station and season, how much usually falls in the wettest half hour, and how far can an individual day depart from that median? We kept extreme events in the sample to learn the upper tail.</p>
+</section>
+<section>
+<div class="eyebrow">04 &nbsp; / &nbsp; Model development · 2019–2022</div>
+<h2>Why the fraction has to change with depth</h2>
+<p><b>From storms to local days.</b> In the initial survey of 31,818 storms, the median half-hour share dropped from 56% at 1–5 mm to 17% at 50 mm and above. But 739 of the 966 largest storms crossed midnight. CLIGEN works with daily rainfall, so we switched to local-day windows. The pattern persisted. Of 87 gauges with adequate samples in both groups, 84 had a smaller median fraction at 10–25 mm than at 1–5 mm.</p>
+<p><b>From a single median to a curve.</b> We withheld one year at a time across 118 gauges, scoring 32,143 matched days. Grouping days by depth and borrowing information for sparse local samples reduced I₃₀ error from 3.81 to 2.78 mm/h. Removing the strongest remaining year moved the predicted median by 1.03 mm/h on average for MX.5P and 0.35 for this local approach. That test also changes the wet-day statistics.</p>
+<p><b>From bins to a regional fit.</b> We smoothed across nearby depths and three calendar months. We gave local measurements priority and used the nearest 16 gauges, backed by the wider network. Error fell to 2.59 mm/h. But holding the fraction constant past the last well-supported depth made the rate grow linearly on the deepest days.</p>
+<p><b>From a fixed tail to a fitted rate.</b> We tested power, Hill, saturation and spline curves. The regional median worked well at ordinary depths. Above 100 mm, the saturation curve cut error from 20.69 to 14.90 mm/h across 92 days. We blended the two estimates smoothly from 45 to 100 mm. This became the A3 median.</p>
+<div class="callout"><b>The deep-rain relationship</b>
+<p style="font:21px/1.6 Georgia,serif">α(P) = b + (1 − b) [1 + (P / P<sub>c</sub>)<sup>β</sup>]<sup>−1/β</sup></p>
+<p>The fraction cannot fall below b = 1/48, the share for perfectly uniform rain. P<sub>c</sub> sets the depth scale and β controls curvature. Both are fitted by station and season. As rainfall grows, the rate above the daily average P/24 approaches a limit. The total rate can still increase.</p></div>
+<p><b>From a median to stochastic peaks.</b> The fraction varied less on deep days, even as rates spanned tens of mm/h. A4 learned separate distributions for misses below and above the median, preserving the chance that the whole day’s rain falls within half an hour. On days over 100 mm, the nine-quantile loss fell from 4.61 to 3.60 mm/h. We froze this two-sided model, called <b>Both</b> in the data, before testing later years.</p>
+<details><summary>Fitting and distribution details</summary>
+<p>The fit uses 19 depth points from 0.1 to 100 mm. Observations within a factor of two receive triangular weights in log depth. Nonlocal gauges contribute the weight of 20 observations. Within that contribution the nearest 16 gauges borrow 40 observations’ worth of support from the rest of the network where available. We fit the saturation function to interior medians in log excess fraction, weighting each depth point equally. The transition between regional and saturation estimates is linear in log depth.</p>
+<p>The A4 spread fit uses 7,560 out-of-year development predictions at 12.5 mm and above. For observed fraction a and median m, lower errors use (m − a)/(m − b). Upper errors use (a − m)(1 − b)/[(1 − a)(m − b)], with a = 1 counted separately. We estimate weighted quantiles at depths of 25, 45, 65, 100 and 150 mm, interpolate in log depth, and hold the transformed distribution fixed beyond 150 mm. The new spread enters gradually between 25 and 65 mm. At smaller depths we retain the regional distribution.</p></details>
+</section>
+<section id="validation">
+<div class="eyebrow">05 &nbsp; / &nbsp; Forward validation · 2023–2025</div>
+<h2>Where the improvement holds up</h2>
+<p>We extended the station histories back to 2006 where available, fitted both methods through December 28, 2022 and evaluated later days at their measured depths. We never used the validation peaks to fit either model. The reduction in median error persisted when we required at least ten complete observations of each calendar month used in the MX.5P calculation.</p>
+<figure><h3>Peak-rate error by daily rainfall</h3>
+<div class="legend"><b class="mx">MX.5P</b><b class="alt">Depth model · A4</b></div>
+<div id="errors"></div><figcaption>Mean absolute error of the predicted median I₃₀, in mm/h. Lower is better. Groups are disjoint. The highest-depth group contains 86 days across 40 gauges.</figcaption></figure>
+<h3>Matched comparisons</h3>
+<div class="scroll" id="scores"></div>
+<p class="note">Error and loss are in mm/h. Reductions compare mean absolute errors. The nine-quantile loss evaluates the distribution from the 1st through 99th percentile. Lower is better for both scores. Cohorts overlap. The long-record criterion applies separately to each station-month and its two neighbors.</p>
+<h3>Where MX.5P still has an advantage</h3>
+<p>On the 670 days with at least 50 mm, MX.5P had a lower loss at the 99th percentile, <b>0.591 versus 0.713 mm/h</b>. The depth model did better at the 90th percentile and on average across the nine percentiles. There are too few very deep days here to establish the frequency of rare extremes.</p>
+<div class="scroll" id="tails"></div>
+<p>The depth model’s nominal middle 80% interval covered 87.0% of measured peaks overall, compared with 43.3% for MX.5P. Many light days put all rain in a single half hour. Inclusive intervals can overcover at that upper boundary. On days of at least 50 mm the figures were 84.0% and 40.7% respectively.</p>
+<h3>Does the difference matter for erosion?</h3>
+<p>To isolate intensity, we multiplied each day’s measured rainfall energy by each model’s <i>mean</i> predicted I₃₀. Relative to the measured product, the network total was 33.7% high for MX.5P and 4.6% low for the depth model. These are daily diagnostics with energy held fixed. They do not measure soil loss or validate event-based erosivity.</p>
+<div class="callout"><b>The pooled result hides year-to-year swings.</b> Above 100 mm the depth model’s total was just 0.6% high, yet its annual biases were −23.2%, +34.6% and −12.5% across 22, 38 and 26 days. Treat the apparent agreement cautiously.</div>
+<details><summary>Did the more complex spread fit earn its place?</summary>
+<p>All three alternatives share the same median. A3 Blend retains its original spread. Taper shrinks positive deviations above 65 mm by 65/P while preserving the endpoint. A4 Both learns deviations on both sides. In the forward test Taper had slightly lower loss overall and at ≥25 mm. Both had lower loss at ≥50 and over 100 mm. The larger gain is the move away from a monthly maximum as the central predictor.</p>
+<div class="scroll" id="alternatives"></div></details>
+</section>
+<section id="sites">
+<div class="eyebrow">06 &nbsp; / &nbsp; Station results</div>
+<h2>One gauge favored MX.5P on median error</h2>
+<p>Yuma 27 ENE, Arizona, had 63 matched days. MX.5P’s mean absolute error was 2.50 mm/h against 2.76 for the depth model. The depth model had lower nine-quantile loss at all 138 gauges. On days above 100 mm it had smaller median errors at 36 of 40 gauges with observations.</p>
+<figure><h3>Each point represents a gauge</h3>
+<div id="scatter"></div><figcaption>Station mean absolute error in mm/h. Points below the diagonal favor the depth model. Each gauge counts once here. Giving gauges equal weight yields average errors of 3.17 mm/h for MX.5P and 2.26 mm/h for the depth model.</figcaption></figure>
+<details id="directory"><summary>Explore all 143 gauges, including exclusions</summary>
+<div class="row controls"><input id="search" type="search" aria-label="Find station" placeholder="Gauge, state or ID"><label>Order <select id="order"><option value="state">State</option><option value="gain">Largest error reduction</option><option value="loss">Smallest error reduction</option><option value="n">Most matched days</option></select></label></div>
+<small id="count"></small><div class="scroll" id="list"></div></details>
+</section>
+<section id="scope">
+<div class="eyebrow">07 &nbsp; / &nbsp; Study boundaries</div>
+<h2>What the comparison establishes</h2>
+<p>These results support using daily depth to predict the distribution of half-hour concentration when local and regional five-minute history is available. The next test is transfer to hourly station histories, followed by a check of the storms actually generated. This study leaves CLIGEN’s production behavior and station parameters unchanged.</p>
+<h3>Calendar and eligibility</h3>
+<p>We used five-minute USCRN measurements from January 1, 2006 through December 30, 2025, where available. We assigned intervals to fixed local standard days using the start of each bin. All 288 rainfall bins had to be present. Warm wet days required measurable precipitation and temperatures above 3 °C throughout each wet clock hour. Missing data stayed missing. The screen limits snow risk and can exclude cold rain.</p>
+<p>MX.5P uses all precipitation phases for training. Maxima require complete calendar months. Wet-day amounts use complete days and transition probabilities use consecutive complete days. The depth model uses warm wet days, including those from incomplete months. Both use the same training cutoff. December 29–31, 2022 and January 1–2, 2023 separate the samples.</p>
+<p>Of 143 gauges, 141 supplied 30,927 eligible days. Three lacked complete training days. They account for 314 unmatched days. Two other gauges lacked valid monthly MX inputs on 109 dates. This left 30,504 paired days at 138 stations. Of those, 22 gauges were outside the earlier model development set. All sites could supply historical training data. This tests future dates at gauged locations. It does not establish performance at ungauged sites. Earlier hourly-peak studies used overlapping records for other questions.</p>
+<details><summary>Scoring definitions and reproducibility</summary>
+<p>We weight each matched station-day equally unless specified. Median error is mean |observed I₃₀ − predicted median I₃₀|. Quantile loss at level p is max(p × e, (p − 1) × e), with e equal to the observed rate minus the predicted quantile. We average losses at 1, 5, 10, 25, 50, 75, 90, 95 and 99%. Coverage includes observations equal to either limit. Energy sums Brown–Foster contributions d × 0.29 × [1 − 0.72 exp(−0.05 × 12d)] over measured five-minute depths d in mm. Bias is the percentage difference of energy-weighted sums.</p>
+<p>The illustration uses common random ranks drawn with replacement, independent of scoring. The graph medians use the midpoint of the two central ranks. A4 uses a grid of 512 probability midpoints. MX uses a corresponding subsample of the 4,096 accepted draws. Approximate plot values are rounded for display. Table entries come from full predictions. Storm clustering, unequal local sample sizes and the short test window limit inference.</p></details>
+</section>
+</main>
+<footer><b>CLIGEN-RS · A5</b> &nbsp; Research report &nbsp; / &nbsp; 30 December 2026
+<p>Observations from <a href="https://www.ncei.noaa.gov/pub/data/uscrn/products/subhourly01/">NOAA NCEI · USCRN five-minute archive</a>. Local project references include the <a href="../20261230-ghcn-storm-audit/package.md">storm audit</a>, <a href="../20261230-ghcn-rain-rebuild/package.md">ingestion fixes</a>, <a href="../20261230-station-alpha/package.md">A0 event survey</a>, <a href="../20261230-station-alpha-a1/results.md">A1 local medians</a>, <a href="../20261230-station-alpha-a2/results.md">A2 regional fit</a>, <a href="../20261230-station-alpha-a3/results.md">A3 depth functions</a>, <a href="../20261230-station-alpha-a4/results.md">A4 spread</a> and <a href="package.md">A5 protocol</a>.</p>
+<p>Generator references include <a href="../../../crates/cligen/src/daily.rs">r5monb and alphb</a> and <a href="../../../crates/cligen/src/storm.rs">storm construction</a>. Numerical evidence includes <a href="artifacts/metrics.csv">panel scores</a>, <a href="artifacts/stations.csv">station results</a> and <a href="artifacts/wins.csv">paired comparisons</a>. Charts and data are embedded. Local source links require the checkout.</p></footer>
+<script>
+'use strict'
+const {stations,metrics,wins,samples,examples}=/*EVIDENCE*/
+const $=id=>document.getElementById(id)
+const fmt=(v,k=2)=>v==null?'—':v.toFixed(k), int=v=>v.toLocaleString('en-US')
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const rust='#b0441f',teal='#006f67',ink='#142f3d',gray='#d6deda'
+const climates=[['US03047','Monahans, TX','Desert Southwest'],['US03055','Goodwell, OK','Southern High Plains'],['US63831','Newton, MS','Humid Southeast'],['US04237','Quinault, WA','Pacific maritime']]
+const depths=[5,10,25,50,75,100,125,150]
+const svg=(w,h,label,content)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${content}</svg>`
+const line=(x,y,a,b,color=gray,width=1)=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${color}" stroke-width="${width}"/>`
+const text=(x,y,t,anchor="middle",size=13,color=ink)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${color};font-size:${size}px">${esc(t)}</text>`
+const dot=(x,y,r,color,title='',opacity=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity="${opacity}">${title?'<title>'+esc(title)+'</title>':''}</circle>`
+const table=(id,cols,rows)=>{$(id).innerHTML='<table><thead><tr>'+cols.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const metric=(panel,model='Both')=>metrics.find(s=>s.panel===panel&&s.model===model)
+const pair=p=>[metric(p,'MX'),metric(p)]
+const legend=(name,regime)=>`<div class="tag">${regime}</div><h3>${name}</h3>`
+$('observations').innerHTML=climates.map(([id,name,regime])=>{
+ const {dt,rain,depth,peak}=examples.find(r=>r.station===id)
+ const k=rain.findIndex((v,i)=>i<=282&&rain.slice(i,i+6).reduce((a,b)=>a+b)===peak)
+ const x=i=>31+359*i/288, y=v=>123-v*0.13
+ let s=`<rect x="${x(k)-1}" y="12" width="${x(6)-29}" height="111" fill="#f2ce9d"/>`
+ for(const v of [0,400,800])s+=line(31,y(v),390,y(v))+text(23,y(v)+4,v/100,'end')
+ for(const h of [0,6,12,18,24])s+=text(x(h*12),144,h)
+ rain.forEach((v,i)=>{if(v)s+=line(x(i+.5),y(v),x(i+.5),123,i>=k&&i<k+6?rust:ink,1.55)})
+ return `<figure>${legend(name,regime)}<small>${dt} &nbsp; · &nbsp; ${fmt(depth/100,1)} mm total</small>${svg(408,151,name+' rain in mm per five minutes',s)}<b>${fmt(peak/50,1)} mm/h</b> &nbsp; · &nbsp; ${Math.round(100*peak/depth)}% in half an hour</figure>`
+}).join('')
+const opt=(v,t)=>`<option value="${v}">${t}</option>`
+$('depth').innerHTML=depths.map(v=>opt(v,v+' mm')).join('')
+$('depth').value='25'
+$('climate').innerHTML=climates.map(([id,name])=>opt(id,name)).join('')
+let run=1
+function ranks(n){
+ let seed=81313+n
+ return Array.from({length:100},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>>>23})
+}
+const median=(a,d)=>(a[255]+a[256])*d/1e6
+function draw(){
+ const d=+$('depth').value,m=$('month').value,idx=ranks(run)
+ $('status').textContent=`Sample ${run} · ${d} mm · ${$('month').selectedOptions[0].text}`
+ $('scenarios').innerHTML=climates.map(([id,name,regime])=>{
+  const grid=samples[[id,m,d].join('|')]
+  const x=v=>14+378*v/(2*d)
+  let s=''
+  for(let i=0;i<=4;i++)s+=line(x(i*d/2),27,x(i*d/2),158)+text(x(i*d/2),178,i*d/2)
+  for(const [model,label,color,y] of [['mx','MX.5P',rust,53],['both','Depth model',teal,131]]){
+    const q=grid[model],mid=median(q,d)
+    s+=text(10,y-32,label,'start',14,color)+text(397,y-32,'Median '+fmt(mid,1)+' mm/h','end',14,color)
+    idx.forEach((j,i)=>{
+      const v=q[j]*d/5e5
+      s+=dot(x(v),y+(i%10-4.5)*4.5,2.45,color,fmt(v,1)+' mm/h',.67)
+    })
+    s+=line(x(mid),y-25,x(mid),y+25,ink,1.8)
+  }
+  return `<figure>${legend(name,regime)}${svg(408,188,name+' simulated 30-minute rates in mm/h',s)}<small>Peak rate (mm/h) · 100 draws per model</small></figure>`
+ }).join('')
+ response()
+}
+function response(){
+ const id=$('climate').value,m=$('month').value,d=+$('depth').value
+ const values=depths.map(v=>['mx','both'].map(kind=>median(samples[[id,m,v].join('|')][kind],v)))
+ const top=Math.max(20,Math.ceil(Math.max(...values.flat())/20)*20)
+ const w=Math.max(255,$('response').clientWidth), x=v=>38+(w-60)*v/150,y=v=>215-170*v/top
+ let s=text(2,22,'I₃₀ (mm/h)','start')
+ for(let j=0;j<=4;j++)s+=line(38,y(top*j/4),w-22,y(top*j/4))+text(30,y(top*j/4)+4,top*j/4,'end')
+ for(let j=0;j<=150;j+=w<500?50:25)s+=text(x(j),236,j)
+ s+=text(w/2,261,'Daily depth (mm)')+line(x(d),33,x(d),215,'#94a9b3',1.7)
+ ;[rust,teal].forEach((color,k)=>{
+   depths.forEach((v,j)=>{
+    const value=values[j][k]
+    if(j)s+=line(x(depths[j-1]),y(values[j-1][k]),x(v),y(value),color,2.4)
+    s+=dot(x(v),y(value),v===d?5:3.2,color,fmt(value,2)+' mm/h')
+   })
+ })
+ $('response').innerHTML=svg(w,270,'Median rate against daily depth',s)
+ const [a,b]=values[depths.indexOf(d)]
+ $('curveNote').innerHTML=`At ${d} mm in ${$('month').selectedOptions[0].text}, <b class="mx">MX.5P gives ${fmt(a,1)} mm/h</b> and the <b class="alt">depth model gives ${fmt(b,1)} mm/h</b>. Lines connect eight fitted scenarios. The vertical axis adapts to the gauge and month.`
+}
+$('redraw').onclick=()=>{run++;draw()}
+$('month').onchange=$('depth').onchange=draw
+$('climate').onchange=response
+draw()
+function charts(){
+ let w=$('leverage').clientWidth
+ let s=''
+ ;[['Original reconstruction',30.126,rust],['Corrected reconstruction',23.30,teal],['Omit Nov 2001 from original',18.618,ink]].forEach(([label,v,color],i)=>{
+  const y=i*57+21,x=8+(w-19)*v/32
+  s+=text(1,y,label,'start',w<340?12:14)+text(w-1,y,fmt(v,2)+' mm/h','end',w<340?12:14,color)+line(8,y+16,w-8,y+16)+line(8,y+16,x,y+16,color,2)+dot(x,y+16,5,color)
+ })
+ $('leverage').innerHTML=svg(w,165,'Effect of correcting or removing a November outlier',s)
+ w=$('errors').clientWidth
+ const labels=['<1','1 to <5','5 to <10','10 to <25','25 to <50','50 to 100','>100']
+ let x=v=>85+(w-104)*v/32
+ s=text(0,23,'Day (mm)','start',12)+text(w-5,23,'Error (mm/h)','end',12)
+ for(let i=0;i<=30;i+=w<540?10:5)s+=line(x(i),34,x(i),312)+text(x(i),333,i)
+ labels.forEach((label,i)=>{
+  const [a,b]=pair('b'+(i+1)),y=53+40*i
+  s+=text(0,y+4,label,'start',13)+line(x(a.mae),y-3,x(b.mae),y+3,'#94a9b3',2)
+  for(const [r,color,h] of [[a,rust,-3],[b,teal,3]])s+=dot(x(r.mae),y+h,4.7,color,fmt(r.mae,3)+' mm/h · '+int(r.n)+' days')
+  s+=text(x(b.mae)+ (x(b.mae)>123?-10:10),y+14,fmt(b.mae),x(b.mae)>123?'end':'start',12,teal)
+  s+=text(x(a.mae)+(i===6?-10:9),y-9,fmt(a.mae),i===6?'end':'start',12,rust)
+ })
+ $('errors').innerHTML=svg(w,344,'Median error increases with depth for both models. The gap widens on heavy days.',s)
+ w=$('scatter').clientWidth
+ const right=w-18,h=Math.max(230,Math.min(390,w-76)), y=v=>h+40-h*v/7
+ x=v=>43+(right-43)*v/7
+ s=text(2,19,'Depth model (mm/h)','start')
+ for(let i=0;i<=7;i++){
+  s+=line(x(i),y(0),x(i),y(7))+text(x(i),y(0)+21,i)+line(x(0),y(i),right,y(i))+text(31,y(i)+4,i,'end')
+ }
+ s+=line(x(0),y(0),right,y(7),'#657d88',1.5)+text(w/2,y(0)+47,'MX.5P (mm/h)')
+ for(const r of stations.filter(r=>r.matched)){
+  s+=dot(x(r.mx),y(r.both_mae),4,r.mx>r.both_mae?teal:rust,r.gauge+', '+r.state+' · MX '+fmt(r.mx)+' · A4 '+fmt(r.both_mae),.76)
+  if(r.mx<r.both_mae)s+=text(x(r.mx)-5,y(r.both_mae)-12,'Yuma','end',13,rust)
+ }
+ $('scatter').innerHTML=svg(w,h+97,'Station errors. One gauge above the equal-error line.',s)
+}
+charts()
+window.addEventListener('resize',()=>{charts();response()})
+const cohorts={all:'All matched',ge25mm:'≥25 mm',ge50mm:'≥50 mm',over100:'>100 mm',long:'10+ per month',long50:'10+ and ≥50 mm',outside:'Outside development',year2023:'2023',year2024:'2024',year2025:'2025'}
+const mxLabel='<span class="mx">MX.5P</span>',a4Label='<span class="alt">A4</span>'
+table('scores',['Sample','Gauges','Days',mxLabel+' error',a4Label+' error','Reduction',mxLabel+' loss',a4Label+' loss'],
+ Object.entries(cohorts).map(([p,label])=>{
+ const [a,b]=pair(p)
+ return [label,a.sites,int(a.n),fmt(a.mae),fmt(b.mae),fmt(100*(1-b.mae/a.mae),1)+'%',fmt(a.loss9,3),fmt(b.loss9,3)]
+}))
+const thresholds=['all','ge25mm','ge50mm','over100']
+table('tails',['Sample',mxLabel+' P90 loss',a4Label+' P90 loss',mxLabel+' P99 loss',a4Label+' P99 loss'],thresholds.map(p=>{
+ const [a,b]=pair(p)
+ return [cohorts[p],...[a.loss90,b.loss90,a.loss99,b.loss99].map(v=>fmt(v,3))]
+}))
+table('alternatives',['Nine-quantile loss (mm/h)','A3 Blend','Taper','A4 Both'],thresholds.map(p=>[cohorts[p],...['Blend','Taper','Both'].map(k=>fmt(metric(p,k).loss9,4))]))
+function lookup(){
+ const q=$('search').value.toLowerCase().trim()
+ const rows=stations.filter(r=>(r.station+' '+r.gauge+' '+r.state).toLowerCase().includes(q))
+ const gain=r=>r.mx-r.both_mae
+ rows.sort((a,b)=>{
+ switch($('order').value){
+ case 'n':return b.matched-a.matched
+ case 'gain':case 'loss':return (!a.matched)-(!b.matched)||(gain(b)-gain(a))*($('order').value==='gain'?1:-1)
+ default:return (a.state+a.gauge).localeCompare(b.state+b.gauge)
+ }
+ })
+ $('count').textContent=rows.length+' gauges · error and nine-quantile loss in mm/h · dashes indicate no comparison'
+ table('list',['Gauge','Station ID','Eligible','Matched',mxLabel+' error',a4Label+' error',mxLabel+' loss',a4Label+' loss'],
+ rows.map(r=>[esc(r.gauge+', '+r.state),esc(r.station),r.eligible,r.matched,fmt(r.mx),fmt(r.both_mae),fmt(r.mx_loss,3),fmt(r.both_loss,3)]))
+}
+$('search').oninput=$('order').onchange=lookup
+lookup()
+</script>
+</body>
+</html>

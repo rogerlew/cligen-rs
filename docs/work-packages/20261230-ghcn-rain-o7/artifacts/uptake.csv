@@ -1,0 +1,5 @@
+panel,cohort,stations,original,additional,windows_used,conflicts,missing_hours,extra_hours
+primary,USC,315,10,66,31401,3589,5712390,456958
+primary,USW,35,16,1,690,88,682922,9992
+supplement,USC,14,1,4,1251,310,13381,3057
+supplement,USW,4,3,0,0,0,3116,0

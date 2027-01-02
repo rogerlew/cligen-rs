@@ -1,0 +1,199 @@
+{
+  "candidate": {
+    "path": "objects/1f8aa686a3e98c3aeba2864420f28eb6b51c6a6e51e41d207d5a6a3b54933d3c/data/rain/output/build.duckdb",
+    "schema": "station-climate-v4",
+    "sha256": "1fe9e492a8f7c692d6ca6e6d4de9905806d64d1e4d1d9977a1200190572dad00",
+    "status": "requires B0 comparison"
+  },
+  "command": "build",
+  "elapsed_ms": 1099963,
+  "errors": [],
+  "kit": {
+    "bytes": 242399483,
+    "files": 130,
+    "sha256": "7afb3e6912ec626adcc32b2556ce07de77445304a8a1ef7424c041ea493fc2aa"
+  },
+  "networks": [
+    "ghcn"
+  ],
+  "releases": {},
+  "resources": {
+    "admissible": true,
+    "available_bytes": 61205815296,
+    "polars_workers": 1,
+    "rayon_workers": 8,
+    "required_bytes": 60129542144,
+    "reserve_bytes": 10737418240,
+    "screen_workers": "available CPUs"
+  },
+  "schema_version": 1,
+  "snapshot_id": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+  "stages": [
+    {
+      "elapsed_ms": 163466,
+      "key": "1d34067a6dc14c15601865b73f0b933ee9814251eebacd38129d976632d991a5",
+      "output": {
+        "bytes": 2184208863,
+        "files": 18265,
+        "sha256": "44486a194c8039f9e712a49d0f5e4cfe4158ed4c16ff9f2a14fd3673d5f37e9e"
+      },
+      "stage": "screen",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 8244,
+      "key": "ee27533c827a6ca0e085c32a3bab0eb9d0843690febfd400d470c30c0cb44afc",
+      "output": {
+        "bytes": 36277541,
+        "files": 4,
+        "sha256": "e84ea49fa2722488bcf1d53cf142707ebc70e692bd7f6c526782d306916069f4"
+      },
+      "stage": "intake",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 13719,
+      "key": "d7e73e9114ac91ff25e9a30326460c4167746cbf9d8e65eb032efbc9ff33a176",
+      "output": {
+        "bytes": 1515527521,
+        "files": 8,
+        "sha256": "eb5ea8c6d2517c04f9b2acea0c2ad2150d968e1d3c6094f49f7b98460bc39866"
+      },
+      "stage": "population",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 52068,
+      "key": "8d110d8169bfd66239951d8e16bcb200fd706e689d509f0ac62665858fb555c9",
+      "output": {
+        "bytes": 2715277278,
+        "files": 2155,
+        "sha256": "a5caf704f93782926e71e1764e2c13ef667378bc19b4ad38a7f76bf4413d0a58"
+      },
+      "stage": "stage",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 53870,
+      "key": "dd2f9d0100684109a1cf56a39638cbe70881e6182954eac6e5288e73f4633c24",
+      "output": {
+        "bytes": 646703253,
+        "files": 937,
+        "sha256": "c7289ac51ced432c6041f5f3a2af9150c74dfa4615c9f0146b005d95013f3d8e"
+      },
+      "stage": "vectors",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 4888,
+      "key": "d679e1f1d713dcfd5d073bacec2378639f33507d9d59f785ebcb092832a89c76",
+      "output": {
+        "bytes": 1176223688,
+        "files": 1077,
+        "sha256": "4629e37153d08b90476cf308aaa8e6b5a1748765ed09bc777e68d01c87684f05"
+      },
+      "stage": "solar",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 44420,
+      "key": "806e6c2855e4df82a67d2c37eadf3fcc7899c1d149ea9f3d17788f3468b901da",
+      "output": {
+        "bytes": 1478023987,
+        "files": 1077,
+        "sha256": "4f9545b36cba52d6ac197e9109874a27a65d2b283f2bc35e1deb420fc4dd5106"
+      },
+      "stage": "wind",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 287906,
+      "key": "3468e542c7c7a95a1639c336a6f1b57d91bb062939f1c13204041f60d21bf16c",
+      "output": {
+        "bytes": 1536531538,
+        "files": 1077,
+        "sha256": "58784af7baf1eac3ea15786447e178df0b29c78fdb48afed9e5ebd4c6cded7f3"
+      },
+      "stage": "thermal",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 9373,
+      "key": "4d71f98b141dce108802510c4f6dcd10e171d5ee48772c9ca388316a1c84bd06",
+      "output": {
+        "bytes": 93034458,
+        "files": 12,
+        "sha256": "500de2e4efdbb5b5b1eba7d2327f45e272496976d589375db95139c3489998d1"
+      },
+      "stage": "controls",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 27719,
+      "key": "fb97efa3de49ec0af0bff00ff8c21633cd39b5a435f301566a5c65e8540eced0",
+      "output": {
+        "bytes": 624321488,
+        "files": 1077,
+        "sha256": "07c344e3064ed0e06202755e5b12d4814a87159c3be911b098d24724180cf351"
+      },
+      "stage": "extract",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 10550,
+      "key": "ee111e7a96a9641134c81f1b0232b5e11e1c3577f1bfec93e48dd702298f55d9",
+      "output": {
+        "bytes": 641627008,
+        "files": 1080,
+        "sha256": "10a6c8bd63c1048afc0ea9bda71e537d44f87d29481793417ac56929b790e4a0"
+      },
+      "stage": "ingest",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 33628,
+      "key": "37e29705c1fc6af4fc1ef3606b0b7ea2ae155fb45eeea5dac2b8a2f7cf03a558",
+      "output": {
+        "bytes": 728045562,
+        "files": 2156,
+        "sha256": "491bba3afdb29695cf34449ca3532899d1f4500c21470b316a5e8c264a5c405d"
+      },
+      "stage": "model",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 171167,
+      "key": "f6786f0b5c7939831d55a53249f45049c12d01969afa585830cf5efd0cd6c6a9",
+      "output": {
+        "bytes": 5069193860,
+        "files": 2,
+        "sha256": "79d19844f605f3170b4aeec381a5097fbe4a3093db7cc96a48e9e306fea65e92"
+      },
+      "stage": "publish",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 6425,
+      "key": "58a572b72123dd7b5d8538cdcd2359acf1a452ad569a98e00e58cf2fa11c05cb",
+      "output": {
+        "bytes": 13053988,
+        "files": 8,
+        "sha256": "30e85228ac7dd15da4b9badf31206aa060f1acf4b5d83a1e58ec75d74e6c7487"
+      },
+      "stage": "i7",
+      "state": "built"
+    },
+    {
+      "elapsed_ms": 134992,
+      "key": "1f8aa686a3e98c3aeba2864420f28eb6b51c6a6e51e41d207d5a6a3b54933d3c",
+      "output": {
+        "bytes": 5572710530,
+        "files": 2,
+        "sha256": "a260cd4837093ed10722a1c2f5b7306fac8f76aafa1841e923753069a6afef7c"
+      },
+      "stage": "archive",
+      "state": "built"
+    }
+  ],
+  "status": "ok"
+}

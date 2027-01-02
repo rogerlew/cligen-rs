@@ -1,0 +1,28 @@
+{
+  "assets": {
+    "channels.parquet": {
+      "bytes": 323203,
+      "sha256": "8bdb231a0aa320d27aa722e45d0d429faeb6acce68c7e1089763c27b001ce277"
+    },
+    "dictionary.json": {
+      "bytes": 3215,
+      "sha256": "cf0f60b095c37fe7558c66280e83c1d11b299df5da95584fd7e9026acf2d8cad"
+    },
+    "evidence.parquet": {
+      "bytes": 4081821,
+      "sha256": "686e6b5c75e8f81a8639fca7c9994e0eccd298d1e70c35342901662ab80ece0b"
+    },
+    "wind_sectors.parquet": {
+      "bytes": 4894007,
+      "sha256": "9eaff0efb030693ee1324152654684c210b19ab09dad1b9286c1dd74c3b22b6c"
+    }
+  },
+  "format": "station-explorer-q1-v1",
+  "grade_policy": null,
+  "parameters": 21,
+  "profiles": 10248,
+  "q0_manifest_sha256": "a37037d1c3b26c916de62b8c5fac34c38d03f171408a13b35110583af627736d",
+  "records": 215208,
+  "release": "ghcn-v2-snotel-v3",
+  "scope": "retrospective research only"
+}

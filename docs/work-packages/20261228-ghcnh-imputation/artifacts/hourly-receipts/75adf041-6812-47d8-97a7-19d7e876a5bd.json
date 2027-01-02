@@ -1,0 +1,14 @@
+{
+  "elapsed_ms": 63850,
+  "hours": 48261,
+  "method": "MICE",
+  "precip_mm": {
+    "bias": -0.021889795658511933,
+    "mae": 0.11867090552878325,
+    "rmse": 0.9754761951536229
+  },
+  "request_sha256": "42c5fb8715fc9c797ea83394f9f5f2e80d7cbaa5d5352c8c6a7ee7fe1d4af078",
+  "sites": 41,
+  "status": "ok",
+  "version": 1
+}

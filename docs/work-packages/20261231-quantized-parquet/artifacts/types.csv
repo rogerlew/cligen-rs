@@ -1,0 +1,4 @@
+layout,name,type,type_length,converted_type
+binary,temp_c,BYTE_ARRAY,,
+fixed,temp_c,FIXED_LEN_BYTE_ARRAY,24,
+list,item,INT32,,UINT_8

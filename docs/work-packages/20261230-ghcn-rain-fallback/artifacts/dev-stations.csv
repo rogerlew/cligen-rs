@@ -1,0 +1,9 @@
+cohort,model,baseline,stations,lower_depth,lower_wet_days,lower_peak,median_change_mm,median_change_days,median_change_peak
+daily,F4,F0,607,433,568,429,-3.113,-2.222,-0.617
+daily,F4,F1,607,513,537,498,-6.925,-1.2,-1.795
+daily,F6,F0,607,428,582,442,-1.796,-2.364,-0.588
+daily,F6,F1,607,516,550,510,-6.275,-1.333,-1.63
+hourly,F4,F0,421,280,394,305,-2.311,-2.2,-0.822
+hourly,F4,F1,421,345,370,352,-5.079,-1.071,-1.711
+hourly,F6,F0,421,266,403,312,-0.763,-2.267,-0.731
+hourly,F6,F1,421,344,382,356,-4.09,-1.167,-1.56

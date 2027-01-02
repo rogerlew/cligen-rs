@@ -1,0 +1,6 @@
+{
+  "parent": "annual-rain-v1",
+  "display": "Report 202 sites and a separate matched 50-site 2019-01-01 08:00 to 2022-01-01 08:00 UTC interval. Compare full development donors to full plus annual donors. Score only hidden accepted hours. Keep the same U.S. target and hour in all arms.",
+  "method": "Train per target on its own visible hours with simultaneous donor estimates. Use five wet-vote groups (zero, below 0.25, below 0.5, below 0.75, rest) crossed with six amount groups split at 0.1, 0.5, 2, 5 and 10 mm. Estimate conditional mean amount and wet fraction, shrinking both to the uncalibrated estimate with 48 pseudo-hours per bin. Keep the fallback unchanged when no gauge is available. Do not threshold expected amounts. No tuning or independent confirmation.",
+  "report": "Pooled signed volume, MAE, RMSE, Brier, wet counts and precision/recall. Equal-site MAE and absolute station volume error. Nearest-rank empirical p99 of all scored hours, including zeros. For the 50-site run additionally report raw ERA5 and annual gauges with raw ERA5 fallback."
+}

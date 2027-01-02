@@ -1,0 +1,6 @@
+{
+  "identity":"prior",
+  "purpose":"Check how fitting only before evaluation affects the same annual rain models.",
+  "fit":"Use only visible target observations strictly before 2019-01-01 00:00 UTC for climatology, volume ratio and conditional calibration. Freeze all settings. No target value in the three evaluation years or later enters a fit.",
+  "evaluate":"Same 50-site roster and original 57553 answer keys from 2019-01-01 08:00 UTC through 2022-01-01 08:00 UTC exclusive. Retrospective gauge eligibility, target selection, missingness, contemporaneous donor observations and ERA5 still available. This is a development sensitivity comparison."
+}

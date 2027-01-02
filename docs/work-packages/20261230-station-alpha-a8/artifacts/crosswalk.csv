@@ -1,0 +1,160 @@
+station,cohort,state,gauge,ghcn,latitude,longitude,mx30_method
+US03047,replication,TX,Monahans 6 ENE,USW00003047,31.6219,-102.8072,Fullhart
+US03048,replication,NM,Socorro 20 N,USW00003048,34.3558,-106.8858,Fullhart
+US03054,replication,TX,Muleshoe 19 S,USW00003054,33.9558,-102.7739,Fullhart
+US03055,replication,OK,Goodwell 2 E,USW00003055,36.5992,-101.595,Fullhart
+US03060,replication,CO,Montrose 11 ENE,USW00003060,38.5439,-107.6928,Fullhart
+US03061,replication,CO,Cortez 8 SE,USW00003061,37.2553,-108.5036,Fullhart
+US03062,replication,NM,Los Alamos 13 W,USW00003062,35.8583,-106.5214,Fullhart
+US03063,replication,CO,La Junta 17 WSW,USW00003063,37.8639,-103.8225,Fullhart
+US03067,replication,KS,Oakley 19 SSW,USW00003067,38.87,-100.9628,Fullhart
+US03072,replication,TX,Bronte 11 NNE,USW00003072,32.0408,-100.2494,Fullhart
+US03074,replication,NM,Las Cruces 20 N,USW00003074,32.6136,-106.7414,Fullhart
+US03728,replication,SC,McClellanville 7 NE,USW00003728,33.1533,-79.3636,Fullhart
+US03733,primary,WV,Elkins 21 ENE,USW00003733,39.0131,-79.4742,Fullhart
+US03739,primary,VA,Cape Charles 5 ENE,USW00003739,37.2908,-75.9269,Fullhart
+US03758,replication,NC,Durham 11 W,USW00003758,35.9706,-79.0931,Fullhart
+US03759,primary,VA,Charlottesville 2 SSE,USW00003759,37.9975,-78.4656,Fullhart
+US03761,replication,PA,Avondale 2 N,USW00003761,39.8592,-75.7861,Fullhart
+US04125,primary,OR,John Day 35 WNW,USW00004125,44.5561,-119.6458,Fullhart
+US04126,replication,ID,Arco 17 SW,USW00004126,43.4622,-113.5561,Fullhart
+US04127,replication,ID,Murphy 10 W,USW00004127,43.2044,-116.7506,Fullhart
+US04128,primary,OR,Riley 10 WSW,USW00004128,43.4711,-119.6917,Fullhart
+US04130,primary,MT,St. Mary 1 SSW,USW00004130,48.7411,-113.4331,Fullhart
+US04131,replication,WY,Moose 1 NNE,USW00004131,43.6614,-110.7119,Fullhart
+US04136,replication,WA,Spokane 17 SSW,USW00004136,47.4175,-117.5264,Fullhart
+US04137,primary,MT,Dillon 18 WSW,USW00004137,45.1581,-113.0058,Fullhart
+US04138,replication,UT,Brigham City 28 WNW,USW00004138,41.6164,-112.5436,Fullhart
+US04139,replication,NV,Denio 52 WSW,USW00004139,41.8483,-119.6358,Fullhart
+US04140,primary,MT,Lewistown 42 WSW,USW00004140,46.8847,-110.2894,Fullhart
+US04141,primary,OR,Coos Bay 8 SW,USW00004141,43.2717,-124.3186,Fullhart
+US04222,replication,CA,Redding 12 WNW,USW00004222,40.6508,-122.6067,Fullhart
+US04223,replication,WA,Darrington 21 NNE,USW00004223,48.5406,-121.4461,Fullhart
+US04236,primary,OR,Corvallis 10 SSW,USW00004236,44.4186,-123.3258,Fullhart
+US04237,replication,WA,Quinault 4 NE,USW00004237,47.5139,-123.812,Fullhart
+US04990,replication,SD,Sioux Falls 14 NNE,USW00004990,43.7347,-96.6222,Fullhart
+US04994,replication,MN,Goodridge 12 NNW,USW00004994,48.3056,-95.8744,Fullhart
+US12987,replication,TX,Edinburg 17 NNE,USW00012987,26.5258,-98.0633,Fullhart
+US13301,replication,MO,Chillicothe 22 ENE,USW00013301,39.8667,-93.1469,Fullhart
+US21514,replication,HI,Mauna Loa 5 NNE,USW00021514,19.5353,-155.5761,Fullhart
+US21515,replication,HI,Hilo 5 S,USW00021515,19.645,-155.0828,Fullhart
+US22016,replication,TX,Panther Junction 2 N,USW00022016,29.3483,-103.2092,Fullhart
+US23583,replication,AK,Aleknagik 1 NNE,,,,
+US23801,alabama,AL,Troy 2 W,USW00023801,31.79,-86.0003,Fullhart
+US23802,alabama,AL,Thomasville 2 S,USW00023802,31.8814,-87.7367,Fullhart
+US23803,replication,MS,Holly Springs 4 N,USW00023803,34.8222,-89.4347,Fullhart
+US23904,replication,AR,Batesville 8 WNW,USW00023904,35.82,-91.7811,Fullhart
+US23906,replication,TX,Port Aransas 32 NNE,USW00023906,28.3044,-96.8231,Fullhart
+US23907,replication,TX,Austin 33 NW,USW00023907,30.6222,-98.0847,Fullhart
+US23908,replication,MO,Joplin 24 N,USW00023908,37.4278,-94.5828,Fullhart
+US23909,replication,MO,Salem 10 W,USW00023909,37.6344,-91.7225,Fullhart
+US25379,replication,AK,Sitka 1 NE,USW00025379,57.0575,-135.3267,Fullhart
+US25380,replication,AK,Gustavus 2 NE,USW00025380,58.4292,-135.69,Fullhart
+US25381,replication,AK,Metlakatla 6 S,USW00025381,55.0456,-131.5878,Fullhart
+US25382,replication,AK,Yakutat 3 SSE,,,,
+US25522,replication,AK,King Salmon 42 SE,USW00025522,58.2078,-155.9225,Fullhart
+US25630,replication,AK,Sand Point 1 ENE,USW00025630,55.3472,-160.4661,Fullhart
+US25711,replication,AK,St. Paul 4 NE,USW00025711,57.1575,-170.2119,Fullhart
+US26494,replication,AK,Fairbanks 11 NE,USW00026494,64.9736,-147.51,Fullhart
+US26562,replication,AK,Port Alsworth 1 SW,USW00026562,60.195,-154.3197,Fullhart
+US26563,replication,AK,Kenai 29 ENE,USW00026563,60.7236,-150.4483,Fullhart
+US26564,replication,AK,Ivotuk 1 NNE,,,,
+US26565,replication,AK,Deadhorse 3 S,,,,
+US26566,primary,AK,Huslia 27 E,,,,
+US26567,primary,AK,Galena 44 SW,,,,
+US26655,replication,AK,Red Dog Mine 3 SSW,USW00026655,68.0278,-162.9211,Fullhart
+US26656,replication,AK,Bethel 87 WNW,,,,
+US27516,replication,AK,Utqiaġvik formerly Barrow 4 ENE,,,,
+US53131,primary,AZ,Tucson 11 W,USW00053131,32.2394,-111.1697,Fullhart
+US53132,primary,AZ,Elgin 5 S,USW00053132,31.5908,-110.5086,Fullhart
+US53136,replication,NV,Mercury 3 SSW,USW00053136,36.6239,-116.0225,Fullhart
+US53138,replication,NV,Baker 5 W,USW00053138,39.0117,-114.2089,Fullhart
+US53139,replication,CA,Stovepipe Wells 1 SW,USW00053139,36.6019,-117.145,Fullhart
+US53149,replication,UT,Torrey 7 E,USW00053149,38.3028,-111.2936,Fullhart
+US53150,replication,CA,Yosemite Village 12 W,USW00053150,37.7592,-119.8208,Fullhart
+US53151,replication,CA,Fallbrook 5 NE,USW00053151,33.4392,-117.1903,Fullhart
+US53152,replication,CA,Santa Barbara 11 W,USW00053152,34.4142,-119.8797,Fullhart
+US53154,primary,AZ,Yuma 27 ENE,USW00053154,32.835,-114.1883,Fullhart
+US53155,primary,AZ,Williams 35 NNW,USW00053155,35.7553,-112.3375,Fullhart
+US53182,replication,OK,Goodwell 2 SE,USW00053182,36.5683,-101.6097,Fullhart
+US53877,replication,NC,Asheville 8 SSW,USW00053877,35.4944,-82.6142,Fullhart
+US53878,replication,NC,Asheville 13 S,USW00053878,35.4186,-82.5567,Fullhart
+US53926,replication,OK,Stillwater 2 W,USW00053926,36.1181,-97.0914,Fullhart
+US53927,replication,OK,Stillwater 5 WNW,USW00053927,36.1347,-97.1083,Fullhart
+US53960,replication,LA,Lafayette 13 SE,USW00053960,30.0917,-91.8731,Fullhart
+US53961,replication,LA,Monroe 26 N,USW00053961,32.8833,-92.1164,Fullhart
+US53968,replication,TX,Palestine 6 WNW,USW00053968,31.7797,-95.7233,Fullhart
+US53974,replication,KS,Manhattan 6 SSW,USW00053974,39.1028,-96.6097,Fullhart
+US54794,replication,NH,Durham 2 N,USW00054794,43.1717,-70.9278,Fullhart
+US54795,replication,NH,Durham 2 SSW,USW00054795,43.1092,-70.9483,Fullhart
+US54796,replication,RI,Kingston 1 NW,USW00054796,41.4911,-71.5414,Fullhart
+US54797,replication,RI,Kingston 1 W,USW00054797,41.4783,-71.5417,Fullhart
+US54808,replication,IL,Champaign 9 SW,USW00054808,40.0528,-88.3728,Fullhart
+US54810,replication,MI,Chatham 1 SE,USW00054810,46.3344,-86.92,Fullhart
+US54811,replication,IL,Shabbona 5 NNE,USW00054811,41.8431,-88.8514,Fullhart
+US54854,replication,MI,Gaylord 9 SSW,USW00054854,44.9081,-84.7203,Fullhart
+US54856,replication,OH,Wooster 3 SSE,,,,
+US54902,primary,IA,Des Moines 17 E,USW00054902,41.5561,-93.2856,Fullhart
+US54903,replication,WI,Necedah 5 WNW,USW00054903,44.0603,-90.1736,Fullhart
+US54932,replication,MN,Sandstone 6 W,USW00054932,46.1136,-92.9936,Fullhart
+US54933,replication,SD,Aberdeen 35 WNW,USW00054933,45.7114,-99.1297,Fullhart
+US54937,replication,ND,Jamestown 38 WSW,USW00054937,46.7703,-99.4778,Fullhart
+US56401,replication,AK,Glennallen 64 N,,,,
+US63826,replication,SC,Blackville 3 W,USW00063826,33.355,-81.3278,Fullhart
+US63828,replication,GA,Newton 8 W,USW00063828,31.3128,-84.4706,Fullhart
+US63829,replication,GA,Newton 11 SW,USW00063829,31.1922,-84.4464,Fullhart
+US63831,replication,MS,Newton 5 ENE,USW00063831,32.3378,-89.0703,Fullhart
+US63838,replication,KY,Versailles 3 NNW,USW00063838,38.0944,-84.7464,Fullhart
+US63849,replication,KY,Bowling Green 21 NNE,USW00063849,37.2503,-86.2325,Fullhart
+US63850,replication,GA,Watkinsville 5 SSE,USW00063850,33.7836,-83.3897,Fullhart
+US63855,replication,TN,Crossville 7 NW,USW00063855,36.0139,-85.1344,Fullhart
+US63856,replication,GA,Brunswick 23 S,USW00063856,30.8078,-81.4597,Fullhart
+US63857,replication,AL,Gadsden 19 N,USW00063857,34.285,-85.9622,Fullhart
+US63858,replication,AL,Selma 13 WNW,USW00063858,32.4567,-87.2422,Fullhart
+US63862,alabama,AL,Valley Head 1 SSW,USW00063862,34.5653,-85.6172,Fullhart
+US63867,alabama,AL,Cullman 3 ENE,USW00063867,34.1953,-86.7964,Fullhart
+US63868,alabama,AL,Courtland 2 WSW,USW00063868,34.6603,-87.3461,Fullhart
+US63869,replication,AL,Fairhope 3 NE,USW00063869,30.5486,-87.8758,Fullhart
+US63891,alabama,AL,Clanton 2 NE,USW00063891,32.8517,-86.6114,Fullhart
+US63892,alabama,AL,Gainesville 2 NE,USW00063892,32.8369,-88.1375,Fullhart
+US63893,alabama,AL,Greensboro 2 WNW,USW00063893,32.7169,-87.6225,Fullhart
+US63894,alabama,AL,Muscle Shoals 2 N,USW00063894,34.7728,-87.64,Fullhart
+US63895,alabama,AL,Russellville 4 SSE,USW00063895,34.4536,-87.7103,Fullhart
+US63896,alabama,AL,Scottsboro 2 NE,USW00063896,34.6942,-85.9997,Fullhart
+US63897,alabama,AL,Selma 6 SSE,USW00063897,32.335,-86.9786,Fullhart
+US63898,replication,IN,Bedford 5 WNW,USW00063898,38.8883,-86.5708,Fullhart
+US63899,alabama,AL,Brewton 3 NNE,USW00063899,31.145,-87.0517,Fullhart
+US64756,replication,NY,Millbrook 3 W,USW00064756,41.7858,-73.7422,Fullhart
+US64758,replication,NY,Ithaca 13 E,USW00064758,42.44,-76.2461,Fullhart
+US73801,alabama,AL,Northport 2 S,USW00073801,33.2125,-87.5914,Fullhart
+US73802,alabama,AL,Highland Home 2 S,USW00073802,31.9156,-86.3114,Fullhart
+US73803,alabama,AL,Talladega 10 NNE,USW00073803,33.5722,-86.0572,Fullhart
+US92821,primary,FL,Titusville 7 E,USW00092821,28.6158,-80.6928,Fullhart
+US92826,primary,FL,Everglades City 5 NE,USW00092826,25.8997,-81.3183,Fullhart
+US92827,primary,FL,Sebring 23 SSE,USW00092827,27.1525,-81.3689,Fullhart
+US93243,replication,CA,Merced 23 WSW,USW00093243,37.2381,-120.8825,Fullhart
+US93245,replication,CA,Bodega 6 WSW,USW00093245,38.3208,-123.0747,Fullhart
+US94059,primary,MT,Wolf Point 34 NE,USW00094059,48.4886,-105.2097,Fullhart
+US94060,primary,MT,Wolf Point 29 ENE,USW00094060,48.3083,-105.1017,Fullhart
+US94074,replication,CO,Nunn 7 NNE,USW00094074,40.8067,-104.7553,Fullhart
+US94075,replication,CO,Boulder 14 W,USW00094075,40.0353,-105.5408,Fullhart
+US94077,replication,NE,Harrison 20 SSE,USW00094077,42.4247,-103.7364,Fullhart
+US94078,replication,WY,Lander 11 SSE,USW00094078,42.6753,-108.6686,Fullhart
+US94079,replication,NE,Whitman 5 ENE,USW00094079,42.0681,-101.445,Fullhart
+US94080,replication,ND,Medora 7 E,USW00094080,46.8947,-103.3769,Fullhart
+US94081,replication,SD,Buffalo 13 ESE,USW00094081,45.5161,-103.3017,Fullhart
+US94082,replication,CO,Dinosaur 2 E,USW00094082,40.2447,-108.9678,Fullhart
+US94084,replication,ND,Northgate 5 ESE,USW00094084,48.9675,-102.1703,Fullhart
+US94085,replication,SD,Pierre 24 S,USW00094085,44.0194,-100.3531,Fullhart
+US94088,replication,WY,Sundance 8 NNW,USW00094088,44.5169,-104.4364,Fullhart
+US94644,primary,ME,Old Town 2 W,USW00094644,44.9281,-68.7006,Fullhart
+US94645,primary,ME,Limestone 4 NNW,USW00094645,46.96,-67.8833,Fullhart
+US94785,primary,MA,Blue Hill 0 W,,,,
+US94995,replication,NE,Lincoln 8 ENE,USW00094995,40.8483,-96.565,Fullhart
+US94996,replication,NE,Lincoln 11 SW,USW00094996,40.6953,-96.8542,Fullhart
+US96404,replication,AK,Tok 70 SE,,,,
+US96405,replication,AK,Cordova 14 ESE,,,,
+US96406,replication,AK,Ruby 44 ESE,,,,
+US96407,replication,AK,Selawik 28 E,,,,
+US96408,replication,AK,Denali 27 N,,,,
+US96409,replication,AK,Toolik Lake 5 ENE,,,,

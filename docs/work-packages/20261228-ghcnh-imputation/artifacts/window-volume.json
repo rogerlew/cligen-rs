@@ -1,0 +1,7 @@
+{
+  "stage":"annual-rain-v2",
+  "motivation":"The annual gauge control improved wet detection but understated total volume. The conditional mean reduced RMSE but suppressed large amounts and hurt recall.",
+  "hypothesis":"A single station volume ratio can reduce absolute rain bias and retain the wet decisions of the annual donor model.",
+  "protocol":"Sum visible target and simultaneous annual-network estimates only where at least one donor is available. Add a common prior of 8766 times the target's visible climatological hourly mean to both sums. Multiply donor estimates by their ratio. Leave the wet probability and fallback unchanged. Use only the 2019-2021 overlaps for fitting the paired 50-site arm. Development follow-up on the same masks.",
+  "decision":"Report bias, MAE, RMSE, p99 error, precision and recall against both earlier donor arms without tuning."
+}

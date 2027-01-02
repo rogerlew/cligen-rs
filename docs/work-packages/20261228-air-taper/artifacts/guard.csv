@@ -1,0 +1,5 @@
+zone,affected,pairs,sites,hard_mae,plain_mae,guarded_mae
+adjoining,false,1605,46,0.769712,0.757449,0.757449
+adjoining,true,255,41,0.826811,0.824646,0.88532
+air_switch,false,247,42,1.004716,0.840314,0.840314
+air_switch,true,58,28,1.006684,0.722766,0.950609

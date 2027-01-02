@@ -1,0 +1,461 @@
+{
+  "provenance": {
+    "source_sha256": "db20db30a027467925917f07551ec6cc2eca732ed52a17e559d33550e768ee4c",
+    "output_sha256": "60b76a964a14ea24f988241663b56086c8d732e84867162fc79f090d66a6c2c7",
+    "recipe_sha256": "31229e4611d9349867902dda0d58c45e89418a4351a3f19273aa9f25ecebc200"
+  },
+  "candidate_sha256": "e9eeaf9628dc54613cfe29e55f4ad2d8e724fcdb38183f7911adb7a64c44f487",
+  "reference_sha256": "db20db30a027467925917f07551ec6cc2eca732ed52a17e559d33550e768ee4c",
+  "comparison_sha256": "dae2939b7a34fedaa9fb0e26fab9c72d485feaff2742bbdf8fc56d54b670a7b5",
+  "strict_b0": false,
+  "exact_reaggregation": true,
+  "summaries": [
+    {
+      "table": "daily",
+      "rows": 4662470,
+      "serial_mismatches": 0,
+      "historical_mismatches": 377,
+      "structural_mismatches": 0,
+      "fields": {
+        "dew_c": {
+          "values": 220,
+          "maximum_absolute_difference": 7.105427357601002e-15,
+          "example": {
+            "station": "1072:AK:SNTL",
+            "local_date": "2009-01-21",
+            "previous": -23.43560420997807,
+            "rebuilt": -23.435604209978077
+          }
+        },
+        "precip_mm": {
+          "values": 45,
+          "maximum_absolute_difference": 1.4210854715202004e-14,
+          "example": {
+            "station": "1115:UT:SNTL",
+            "local_date": "2020-01-01",
+            "previous": 25.39999999999999,
+            "rebuilt": 25.400000000000006
+          }
+        },
+        "solar_mj_m2": {
+          "values": 98,
+          "maximum_absolute_difference": 7.105427357601002e-15,
+          "example": {
+            "station": "1251:CO:SNTL",
+            "local_date": "2016-07-30",
+            "previous": 22.185194730824158,
+            "rebuilt": 22.185194730824165
+          }
+        },
+        "wind_ms": {
+          "values": 223,
+          "maximum_absolute_difference": 3.552713678800501e-15,
+          "example": {
+            "station": "973:AK:SNTL",
+            "local_date": "2004-10-18",
+            "previous": 12.577337404768675,
+            "rebuilt": 12.577337404768672
+          }
+        }
+      }
+    },
+    {
+      "table": "daily_controls",
+      "rows": 4662470,
+      "serial_mismatches": 0,
+      "historical_mismatches": 377,
+      "structural_mismatches": 0,
+      "fields": {
+        "dew_c": {
+          "values": 220,
+          "maximum_absolute_difference": 7.105427357601002e-15,
+          "example": {
+            "station": "1072:AK:SNTL",
+            "local_date": "2009-01-21",
+            "previous": -23.43560420997807,
+            "rebuilt": -23.435604209978077
+          }
+        },
+        "precip_mm": {
+          "values": 45,
+          "maximum_absolute_difference": 1.4210854715202004e-14,
+          "example": {
+            "station": "1115:UT:SNTL",
+            "local_date": "2020-01-01",
+            "previous": 25.39999999999999,
+            "rebuilt": 25.400000000000006
+          }
+        },
+        "solar_mj_m2": {
+          "values": 98,
+          "maximum_absolute_difference": 7.105427357601002e-15,
+          "example": {
+            "station": "1251:CO:SNTL",
+            "local_date": "2016-07-30",
+            "previous": 22.185194730824158,
+            "rebuilt": 22.185194730824165
+          }
+        },
+        "wind_ms": {
+          "values": 223,
+          "maximum_absolute_difference": 3.552713678800501e-15,
+          "example": {
+            "station": "973:AK:SNTL",
+            "local_date": "2004-10-18",
+            "previous": 12.577337404768675,
+            "rebuilt": 12.577337404768672
+          }
+        }
+      }
+    },
+    {
+      "table": "monthly",
+      "rows": 7824,
+      "serial_mismatches": 0,
+      "historical_mismatches": 2907,
+      "structural_mismatches": 0,
+      "fields": {
+        "mx1_mm_h": {
+          "values": 1,
+          "maximum_absolute_difference": 8.881784197001252e-16,
+          "example": {
+            "station": "800:OR:SNTL",
+            "month": 11,
+            "previous": 3.868939397530126,
+            "rebuilt": 3.8689393975301267
+          }
+        },
+        "mx30_mm_h": {
+          "values": 1,
+          "maximum_absolute_difference": 8.881784197001252e-16,
+          "example": {
+            "station": "800:OR:SNTL",
+            "month": 11,
+            "previous": 6.259943945203744,
+            "rebuilt": 6.259943945203745
+          }
+        },
+        "tmin_c": {
+          "values": 2435,
+          "maximum_absolute_difference": 3.552713678800501e-14,
+          "example": {
+            "station": "1096:AK:SNTL",
+            "month": 12,
+            "previous": -20.265794729152557,
+            "rebuilt": -20.265794729152592
+          }
+        },
+        "tmax_c": {
+          "values": 2364,
+          "maximum_absolute_difference": 4.263256414560601e-14,
+          "example": {
+            "station": "476:NV:SNTL",
+            "month": 7,
+            "previous": 26.180624206092254,
+            "rebuilt": 26.180624206092297
+          }
+        },
+        "tmin_sd_c": {
+          "values": 2207,
+          "maximum_absolute_difference": 8.881784197001252e-15,
+          "example": {
+            "station": "944:WY:SNTL",
+            "month": 1,
+            "previous": 5.303868284320312,
+            "rebuilt": 5.303868284320303
+          }
+        },
+        "tmax_sd_c": {
+          "values": 2192,
+          "maximum_absolute_difference": 1.1546319456101628e-14,
+          "example": {
+            "station": "985:WA:SNTL",
+            "month": 6,
+            "previous": 5.467246971106449,
+            "rebuilt": 5.46724697110646
+          }
+        },
+        "dew_c": {
+          "values": 2488,
+          "maximum_absolute_difference": 3.552713678800501e-14,
+          "example": {
+            "station": "368:UT:SNTL",
+            "month": 3,
+            "previous": -13.32271650190432,
+            "rebuilt": -13.322716501904356
+          }
+        },
+        "rhmin_pct": {
+          "values": 2445,
+          "maximum_absolute_difference": 1.6342482922482304e-13,
+          "example": {
+            "station": "800:OR:SNTL",
+            "month": 12,
+            "previous": 60.4480535631155,
+            "rebuilt": 60.448053563115664
+          }
+        },
+        "rhmax_pct": {
+          "values": 2357,
+          "maximum_absolute_difference": 1.9895196601282805e-13,
+          "example": {
+            "station": "320:ID:SNTL",
+            "month": 8,
+            "previous": 69.26573414136853,
+            "rebuilt": 69.26573414136872
+          }
+        },
+        "rhmin_sd_pct": {
+          "values": 2237,
+          "maximum_absolute_difference": 4.618527782440651e-14,
+          "example": {
+            "station": "428:CA:SNTL",
+            "month": 2,
+            "previous": 20.47491427692772,
+            "rebuilt": 20.474914276927766
+          }
+        },
+        "rhmax_sd_pct": {
+          "values": 2345,
+          "maximum_absolute_difference": 3.730349362740526e-14,
+          "example": {
+            "station": "566:UT:SNTL",
+            "month": 5,
+            "previous": 15.583559592912577,
+            "rebuilt": 15.583559592912614
+          }
+        },
+        "solar_mj_m2": {
+          "values": 2480,
+          "maximum_absolute_difference": 5.3290705182007514e-14,
+          "example": {
+            "station": "339:UT:SNTL",
+            "month": 6,
+            "previous": 26.599588052096944,
+            "rebuilt": 26.59958805209689
+          }
+        },
+        "solar_sd_mj_m2": {
+          "values": 2258,
+          "maximum_absolute_difference": 1.0658141036401503e-14,
+          "example": {
+            "station": "910:WA:SNTL",
+            "month": 3,
+            "previous": 18.327004571198184,
+            "rebuilt": 18.327004571198195
+          }
+        },
+        "wind_ms": {
+          "values": 2484,
+          "maximum_absolute_difference": 1.2434497875801753e-14,
+          "example": {
+            "station": "742:UT:SNTL",
+            "month": 12,
+            "previous": 4.845209397768955,
+            "rebuilt": 4.845209397768943
+          }
+        },
+        "daily_precip_mm": {
+          "values": 2605,
+          "maximum_absolute_difference": 5.684341886080802e-14,
+          "example": {
+            "station": "748:WA:SNTL",
+            "month": 11,
+            "previous": 18.91820087163752,
+            "rebuilt": 18.918200871637577
+          }
+        },
+        "wet_mm": {
+          "values": 2613,
+          "maximum_absolute_difference": 7.815970093361102e-14,
+          "example": {
+            "station": "748:WA:SNTL",
+            "month": 11,
+            "previous": 27.351615718030153,
+            "rebuilt": 27.35161571803023
+          }
+        },
+        "wet_sd_mm": {
+          "values": 1714,
+          "maximum_absolute_difference": 1.4210854715202004e-14,
+          "example": {
+            "station": "541:CA:SNTL",
+            "month": 12,
+            "previous": 19.89380274322517,
+            "rebuilt": 19.893802743225184
+          }
+        },
+        "wet_skew": {
+          "values": 2384,
+          "maximum_absolute_difference": 1.509903313490213e-14,
+          "example": {
+            "station": "734:WA:SNTL",
+            "month": 3,
+            "previous": 7.133750128788165,
+            "rebuilt": 7.13375012878815
+          }
+        }
+      }
+    },
+    {
+      "table": "monthly_change",
+      "rows": 7824,
+      "serial_mismatches": 0,
+      "historical_mismatches": 2415,
+      "structural_mismatches": 0,
+      "fields": {
+        "tmin_c": {
+          "values": 1814,
+          "maximum_absolute_difference": 2.4868995751603507e-14,
+          "example": {
+            "station": "1096:AK:SNTL",
+            "month": 12,
+            "previous": -0.09977531167682585,
+            "rebuilt": -0.09977531167685072
+          }
+        },
+        "tmax_c": {
+          "values": 1692,
+          "maximum_absolute_difference": 2.1316282072803006e-14,
+          "example": {
+            "station": "756:OR:SNTL",
+            "month": 7,
+            "previous": 0.12868625648420817,
+            "rebuilt": 0.12868625648418686
+          }
+        },
+        "rhmin_points": {
+          "values": 193,
+          "maximum_absolute_difference": 8.526512829121202e-14,
+          "example": {
+            "station": "344:OR:SNTL",
+            "month": 1,
+            "previous": -3.0473232816762135,
+            "rebuilt": -3.0473232816762987
+          }
+        },
+        "rhmax_points": {
+          "values": 170,
+          "maximum_absolute_difference": 1.4210854715202004e-13,
+          "example": {
+            "station": "974:WA:SNTL",
+            "month": 1,
+            "previous": 2.674565987651235,
+            "rebuilt": 2.674565987651377
+          }
+        }
+      }
+    },
+    {
+      "table": "observed_monthly",
+      "rows": 7824,
+      "serial_mismatches": 0,
+      "historical_mismatches": 2845,
+      "structural_mismatches": 0,
+      "fields": {
+        "tmin_c": {
+          "values": 2376,
+          "maximum_absolute_difference": 3.197442310920451e-14,
+          "example": {
+            "station": "958:AK:SNTL",
+            "month": 12,
+            "previous": -23.50727304591658,
+            "rebuilt": -23.507273045916612
+          }
+        },
+        "tmax_c": {
+          "values": 2325,
+          "maximum_absolute_difference": 3.197442310920451e-14,
+          "example": {
+            "station": "476:NV:SNTL",
+            "month": 7,
+            "previous": 26.15512649800265,
+            "rebuilt": 26.155126498002684
+          }
+        },
+        "tmin_sd_c": {
+          "values": 2185,
+          "maximum_absolute_difference": 9.769962616701378e-15,
+          "example": {
+            "station": "643:UT:SNTL",
+            "month": 2,
+            "previous": 5.310110771990489,
+            "rebuilt": 5.310110771990479
+          }
+        },
+        "tmax_sd_c": {
+          "values": 2198,
+          "maximum_absolute_difference": 1.0658141036401503e-14,
+          "example": {
+            "station": "1096:AK:SNTL",
+            "month": 1,
+            "previous": 9.68438371568221,
+            "rebuilt": 9.6843837156822
+          }
+        },
+        "rhmin_sd_pct": {
+          "values": 65,
+          "maximum_absolute_difference": 2.4868995751603507e-14,
+          "example": {
+            "station": "637:ID:SNTL",
+            "month": 11,
+            "previous": 31.100962063412776,
+            "rebuilt": 31.1009620634128
+          }
+        },
+        "rhmax_sd_pct": {
+          "values": 68,
+          "maximum_absolute_difference": 4.973799150320701e-14,
+          "example": {
+            "station": "637:ID:SNTL",
+            "month": 8,
+            "previous": 33.051359501626074,
+            "rebuilt": 33.05135950162612
+          }
+        }
+      }
+    },
+    {
+      "table": "wind_sectors",
+      "rows": 133008,
+      "serial_mismatches": 0,
+      "historical_mismatches": 119465,
+      "structural_mismatches": 0,
+      "fields": {
+        "mean_ms": {
+          "values": 104143,
+          "maximum_absolute_difference": 1.2656542480726785e-13,
+          "example": {
+            "station": "963:AK:SNTL",
+            "month": 3,
+            "sector_id": 4,
+            "previous": 3.555534976576174,
+            "rebuilt": 3.5555349765760473
+          }
+        },
+        "sd_ms": {
+          "values": 94251,
+          "maximum_absolute_difference": 2.4868995751603507e-14,
+          "example": {
+            "station": "911:WA:SNTL",
+            "month": 2,
+            "sector_id": 0,
+            "previous": 17.088450576897237,
+            "rebuilt": 17.088450576897262
+          }
+        },
+        "skew": {
+          "values": 111253,
+          "maximum_absolute_difference": 1.1723955140041653e-13,
+          "example": {
+            "station": "955:AK:SNTL",
+            "month": 12,
+            "sector_id": 1,
+            "previous": 30.030187526451588,
+            "rebuilt": 30.030187526451705
+          }
+        }
+      }
+    }
+  ]
+}

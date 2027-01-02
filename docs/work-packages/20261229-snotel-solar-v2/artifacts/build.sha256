@@ -1,0 +1,11 @@
+c2dd33492e32c4b9d7a7d7843f024a8bae9660ac2ee084e5e4e05d83afbf9658  research/ghcn-rs/snotel/solar-db.sql
+928dfd71e8c58ebfef5351e76aeb6e556a877e0a68ed3ff0614b793984e0bfc5  research/ghcn-rs/snotel/solar-signature.sql
+03d5edbd7f11d23797aa61c42d72b462239642c26f03a116b364d07f8594ac18  research/ghcn-rs/snotel/solar-v2-check.sql
+50e94ff56fc74599718b516583439e3c99adc858407cee00c29d64936fb35102  research/ghcn-rs/snotel/solar-v2-compare.sql
+2a2c6b7dfd8d194689c0101758a38dd2cd8c021212caf1fa2593d59cf6626e1f  research/ghcn-rs/snotel/solar-v2.patch
+f6b4f53f1f7a847aea5b0a14592b1bacd9fa90737bb897d070551affb5694d10  research/ghcn-rs/snotel/solar-v2.sh
+dd3c54c201ef55628b8b24be9077d9ed3f4de078dc6c978942f77cece661750a  docs/work-packages/20261229-snotel-solar/artifacts/freeze.sha256
+01ca37c1d7a51694c8df5acac36fac98354d28e511f5102c14ce4d29036bce6a  docs/work-packages/20261229-snotel-solar/artifacts/policy.txt
+2a76352d16aeaa6c7864c5f0787594515bfc031f14ba042e2011a7b30d3f5eb2  docs/work-packages/20261229-snotel-solar/artifacts/database.csv
+d5bfa97ef76f0906b0938798cde82546a7762ba4254fa708f3222c6dd2542757  docs/work-packages/20261229-snotel-solar-validation/artifacts/clock.csv
+e3be5a36550ef55d037a78826a67d20c81627cc68aed3594512d9962a8fc1167  docs/work-packages/20261229-snotel-solar-validation/artifacts/decision.csv

@@ -1,0 +1,11 @@
+{
+  "transform":"ghcnh_utc_hour_v1", "hours":403248, "development_sites":1356,
+  "columns":["series","span","accepted","visible","artificially_hidden"],
+  "total":[4986, 1271715936, 1232893975, 1179905222, 52988753],
+  "dew_point_temperature":[1009, 271265885, 263398387, 252085101, 11313286],
+  "precipitation":[202, 38820389, 37497294, 35765427, 1731867],
+  "relative_humidity":[1101, 283151904, 275383298, 263577995, 11805303],
+  "temperature":[1234, 311525205, 302939761, 289965749, 12974012],
+  "wind_direction":[248, 64842784, 60262751, 57692566, 2570185],
+  "wind_speed":[1192, 302109769, 293412484, 280818384, 12594100]
+}

@@ -1,0 +1,3 @@
+Chromium 149.0.7827.55
+desktop PASS · six-row paging, filters, direct links, search Enter, map, overlap, state restoration, US 2027 seasonal tabs and lines, unknown identities, local file, profiles, matrix, monthly controls, I7 missing baseline and Q2 evidence
+mobile PASS · six-row paging, filters, direct links, search Enter, map, overlap, state restoration, US 2027 seasonal tabs and lines, unknown identities, local file, profiles, matrix, monthly controls, I7 missing baseline and Q2 evidence

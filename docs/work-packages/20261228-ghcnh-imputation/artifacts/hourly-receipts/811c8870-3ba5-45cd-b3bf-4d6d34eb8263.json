@@ -1,0 +1,14 @@
+{
+  "elapsed_ms": 44194,
+  "hours": 48261,
+  "method": "PHIGI",
+  "precip_mm": {
+    "bias": -0.018741393464702296,
+    "mae": 0.12217586311929021,
+    "rmse": 0.8620473741314038
+  },
+  "request_sha256": "a2ddc1633cfc51f67ddd3400823a499496c4e20b69c04e0ceecdc245a65e75e7",
+  "sites": 41,
+  "status": "ok",
+  "version": 1
+}

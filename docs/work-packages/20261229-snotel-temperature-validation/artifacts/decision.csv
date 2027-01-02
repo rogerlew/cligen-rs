@@ -1,0 +1,7 @@
+fold,grade,daily_delta,hourly_delta,daily_pass,hourly_pass
+joint,2,-0.0188711,0.0006388,true,true
+joint,3,0.0399475,0.0303525,false,true
+station,2,-0.0463033,-0.0176351,true,true
+station,3,-0.0262237,0.0066322,true,true
+time,2,-0.0194015,0.0067732,true,true
+time,3,0.0228861,0.0195061,false,true

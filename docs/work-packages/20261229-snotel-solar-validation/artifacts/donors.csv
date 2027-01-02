@@ -1,0 +1,5 @@
+sensor,eligible,sites,tied_grid,beat_grid,l5_mae,era_mae,l5_rmse,era_rmse
+SRADV,false,3,3,0,173.238,173.238,240.403,240.403
+SRADV,true,36,0,28,93.108,114.513,142.434,167.337
+SWINV,false,28,28,0,164.169,164.169,229.162,229.162
+SWINV,true,32,0,29,116.005,137.968,158.298,189.175

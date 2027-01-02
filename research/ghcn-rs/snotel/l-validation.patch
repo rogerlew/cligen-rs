@@ -1,0 +1,120 @@
+--- a/examples/solar.rs
++++ b/examples/solar.rs
+@@ -16 +16,2 @@
+-const END: usize = 368184;
++const TRAIN: usize = 368184;
++const END: usize = 403248;
+@@ -102 +103,9 @@
+-    let gaps = blocks(string(r, "id", sid)?, lo, visible, 1996..2022);
++    let reserved = r
++        .column("reserved_site")?
++        .bool()?
++        .get(sid)
++        .context("reserve flag")?;
++    for (i, x) in visible.iter_mut().enumerate() {
++        *x &= (reserved && lo + i + 1 < jan(2019)) || lo + i >= TRAIN;
++    }
++    let gaps = blocks(string(r, "id", sid)?, lo, visible, 1996..2026);
+@@ -125,4 +134,26 @@
+-    for year in 1996..=2021 {
+-        let bytes = fs::read(format!("era/shortwave_radiation_year_{year}/{key}"))?;
+-        ensure!(bytes.len() == 4 * (jan(year + 1) - jan(year)));
+-        data.extend(bytes);
++    let fresh = fs::read_to_string("era/extra")?
++        .lines()
++        .any(|s| s.replace(' ', "_") == key);
++    if fresh {
++        for year in 1996..=2021 {
++            let bytes = fs::read(format!("era/shortwave_radiation_year_{year}/{key}"))?;
++            ensure!(bytes.len() == 4 * (jan(year + 1) - jan(year)));
++            data.extend(bytes);
++        }
++    } else {
++        let path = format!("history/{key}.parquet");
++        let m: Value = serde_json::from_slice(&fs::read(format!("history/{key}.json"))?)?;
++        ensure!(
++            m["cell"] == key
++                && m["sha256"] == digest(&path)?
++                && m["hours"] == TRAIN - FIRST + 10
++                && m["clock"] == "UTC interval end"
++                && m["units"] == "W/m2"
++        );
++        for x in read(&path)?
++            .column("shortwave_radiation")?
++            .f32()?
++            .cont_slice()?
++        {
++            data.extend(x.to_le_bytes());
++        }
+@@ -130,3 +161,14 @@
+-    let tail = fs::read(format!("era/shortwave_radiation_chunk_904/{key}"))?;
+-    ensure!(tail.len() == 504 * 4);
+-    data.extend_from_slice(&tail[216 * 4..226 * 4]);
++    for part in 904..=974 {
++        let x = fs::read(format!("era/shortwave_radiation_chunk_{part}/{key}"))?;
++        ensure!(x.len() == 504 * 4);
++        let first = if part != 904 {
++            0
++        } else if fresh {
++            216
++        } else {
++            ensure!(data.ends_with(&x[216 * 4..226 * 4]), "ERA seam {key}");
++            226
++        };
++        let last = if part == 974 { 10 } else { 504 };
++        data.extend_from_slice(&x[first * 4..last * 4]);
++    }
+@@ -263 +305 @@
+-        for (i, &x) in obs.iter().enumerate() {
++        for (i, &x) in obs.iter().take(TRAIN.saturating_sub(g.lo)).enumerate() {
+@@ -332,0 +375,3 @@
++        Self::from_donors(g, sites.iter())
++    }
++    fn from_donors(g: &Grid, sites: impl Iterator<Item = &'a Site>) -> Self {
+@@ -393 +438 @@
+-fn predict(site: &Site, sites: &[Site]) -> Result<()> {
++fn predict(site: &Site, sites: &[Site], roster: &DataFrame) -> Result<()> {
+@@ -395,0 +441,8 @@
++    let blank = Grid::load(roster, g.sid)?;
++    let stripped = Region::from_donors(&blank, sites.iter().filter(|s| s.g.sid != g.sid));
++    ensure!(
++        region
++            .peers
++            .iter()
++            .all(|(s, _)| s.g.sid != g.sid && s.g.cell != g.cell)
++    );
+@@ -400,0 +454,4 @@
++        ensure!(
++            (a, b, n) == stripped.estimate(&blank, i),
++            "target dependence in regional forecast"
++        );
+@@ -486 +543,3 @@
+-        ensure!(cells.lines().count() == 404);
++        ensure!(
++            cells.lines().count() == 100 && fs::read_to_string("era/extra")?.lines().count() == 19
++        );
+@@ -492 +551 @@
+-    let r = read("stations.parquet")?;
++    let r = read("panel.parquet")?;
+@@ -500 +559 @@
+-    ensure!(r.height() == 534 && ids.len() == 36);
++    ensure!(r.height() == 693 && ids.len() == 111);
+@@ -506,0 +566 @@
++    ensure!(mode == "predict");
+@@ -515 +575,9 @@
+-            sites.par_iter().try_for_each(|s| predict(s, &sites))
++            let donor = r.column("donor")?.bool()?;
++            let (donors, targets): (Vec<_>, Vec<_>) = sites
++                .into_iter()
++                .partition(|s| donor.get(s.g.sid) == Some(true));
++            ensure!(donors.len() == 36);
++            donors
++                .par_iter()
++                .chain(targets.par_iter())
++                .try_for_each(|s| predict(s, &donors, &r))
+@@ -542 +610,4 @@
+-        assert_eq!(jan(2022), END);
++        assert_eq!(jan(2022), TRAIN);
++        assert_eq!(jan(2026), END);
++        assert_eq!(jan(2025) - jan(2024), 8784);
++        assert_eq!(offset(END, 9), (TRAIN - FIRST) + 288 + 69 * 504 + 10);

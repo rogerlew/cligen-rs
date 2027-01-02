@@ -1,0 +1,23 @@
+[package]
+name = "station-records"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+base64="0.22"
+flate2={version="1",default-features=false,features=["zlib-rs"]}
+chrono = {version = "0.4",default-features=false,features=["std"]}
+polars-core = { version = "=0.55.2", default-features=false }
+polars-io = { version = "=0.55.2", default-features=false, features=["parquet"] }
+rayon = "1"
+sha2 = "0.10"
+serde = {version="1",features=["derive"]}
+serde_json = "=1.0.151"
+
+[profile.release]
+codegen-units=16
+opt-level=3

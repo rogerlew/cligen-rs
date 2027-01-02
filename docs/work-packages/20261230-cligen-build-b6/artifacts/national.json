@@ -1,0 +1,103 @@
+{
+  "snapshot_id": "206ad6d78c66bffd78b6b197d873facf77967e081f6158b1b8e93eade67c7dc7",
+  "mapping_and_receipts_sha256": "e4e5ea03ceb25fb7d08ea1d59883cd8e432f07ee3e9a92736030d3aa23d09b52",
+  "publication_unchanged": true,
+  "operations": {
+    "before": {
+      "elapsed_ms": 159728,
+      "states_before_restore": {
+        "reuse": 24
+      },
+      "max_rss_bytes": 117669888,
+      "hashed_bytes": null,
+      "restored": []
+    },
+    "loss": {
+      "elapsed_ms": 82876,
+      "states_before_restore": {
+        "reuse": 8,
+        "retired": 1
+      },
+      "max_rss_bytes": 832503808,
+      "hashed_bytes": 18799386935,
+      "restored": [
+        {
+          "key": "e2b0df26ee6c234096ae54f1de714dfdc94b171ef81e314da6cadc358755e0aa",
+          "output": {
+            "bytes": 633412040,
+            "files": 652,
+            "sha256": "d6b197061d1ae60977a86b652138ff1d7a394d94ee4cc825ba3caeee4ef8ed8b"
+          },
+          "stage": "solar"
+        }
+      ]
+    },
+    "preview": {
+      "elapsed_ms": 113613,
+      "states_before_restore": {
+        "reuse": 24
+      },
+      "max_rss_bytes": 117456896,
+      "hashed_bytes": 42569970002,
+      "restored": []
+    },
+    "apply": {
+      "elapsed_ms": 123450,
+      "states_before_restore": {
+        "reuse": 24
+      },
+      "max_rss_bytes": 115277824,
+      "hashed_bytes": 42569992755,
+      "restored": []
+    },
+    "noop": {
+      "elapsed_ms": 89797,
+      "states_before_restore": {
+        "retired": 22,
+        "reuse": 2
+      },
+      "max_rss_bytes": 117604352,
+      "hashed_bytes": 14205605820,
+      "restored": []
+    },
+    "restore": {
+      "elapsed_ms": 75728,
+      "states_before_restore": {
+        "retired": 14,
+        "reuse": 1
+      },
+      "max_rss_bytes": 7072907264,
+      "hashed_bytes": 5889253739,
+      "restored": [
+        {
+          "key": "73650d6f88bc4122bf0dc5d982c0a1ae078c0c191088d59ff2e71c9f3b329180",
+          "output": {
+            "bytes": 36277541,
+            "files": 4,
+            "sha256": "e84ea49fa2722488bcf1d53cf142707ebc70e692bd7f6c526782d306916069f4"
+          },
+          "stage": "intake"
+        }
+      ]
+    },
+    "verify": {
+      "elapsed_ms": 84520,
+      "states_before_restore": {
+        "retired": 21,
+        "reuse": 3
+      },
+      "max_rss_bytes": 115458048,
+      "hashed_bytes": 14241882782,
+      "restored": []
+    }
+  },
+  "cleanup": {
+    "plan_id": "1599729894509730cbe6a2e358b093454905df8f35ca35513fba695f41ac1673",
+    "logical_bytes": 28364364182,
+    "removed_bytes": 28364364182,
+    "removed_files": 37061,
+    "volume_free_delta": 681082880,
+    "store_kib_before": 41058968,
+    "store_kib_after": 13264960
+  }
+}
