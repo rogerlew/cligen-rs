@@ -1,6 +1,6 @@
 # SPEC-QUALITY-REPORT — Machine-Readable Climate Quality Report
 
-Status: active (rev 11 adds continuous v2, rev 10 adds K10 envelopes, rev 9 adds envelope 3 for mapped weather, rev 8 — A5a advances only `metrics_version = 3`, adding
+Status: active (rev 12 adds hourly input, rev 11 adds continuous v2, rev 10 adds K10 envelopes, rev 9 adds envelope 3 for mapped weather, rev 8 — A5a advances only `metrics_version = 3`, adding
 complete-period monthly/annual dispersion and dependence, R1mm
 precipitation structure, corrected event-descriptor semantics, and explicit
 winter air-temperature proxies; the report envelope remains version 2. Rev 7 — A1 adds independent `quality_report_schema_version =
@@ -29,6 +29,12 @@ estimator pins)
 Surface: the `<output>.quality.json` sidecar emitted with every
 generated `.cli`, the `cligen quality <file.cli> --par <file.par>`
 standalone subcommand, and the metric definitions both share.
+
+## Hourly air for [observed_hourly_parquet_v1](SPEC-OBSERVED-HOURLY-PARQUET.md)
+
+[Envelope 7](quality-report-s7-m3.schema.json) carries text provenance 6
+with the same observed passthrough, text metrics 3 and process counters
+as A3. The mask governs observational eligibility separately.
 
 ## [Continuous climate v2](SPEC-STOCHASTIC-PARQUET.md)
 

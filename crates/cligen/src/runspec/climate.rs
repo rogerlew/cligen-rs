@@ -1,4 +1,4 @@
-//! Observed climate v2. Keep generator and mapped precision separate until
+//! Observed climate v2 and v3. Keep generator and mapped precision separate until
 //! the single text projection. See SPEC-OBSERVED-PARQUET.
 use super::*;
 use crate::modes::DailyRow;
@@ -102,6 +102,8 @@ pub struct EffectiveRunspecV2 {
     pub qc_filter: QcPolicyV1,
     pub observed: Selection,
     pub output: EffectiveOutputV1,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hourly: Option<HourlySelection>,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -144,6 +146,8 @@ pub struct DiagnosticsV2 {
     pub typed_wet_days: usize,
     pub text_wet_days: usize,
     pub climate_header_sha256: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hourly_air_sha256: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -157,6 +161,13 @@ pub struct ArtifactV2 {
     pub content_sha256: Option<String>,
 }
 impl ArtifactV2 {
+    pub(crate) fn mapped_parquet(hourly: bool) -> Self {
+        let mut artifact = Self::new(None);
+        if hourly {
+            artifact.output_schema.version = "3".into();
+        }
+        artifact
+    }
     pub(crate) fn new(text: Option<&str>) -> Self {
         let (output_schema, media_type) = if text.is_some() {
             (SchemaIdentityV1::cli_text(), MediaTypeV1::CliText)
@@ -297,6 +308,11 @@ impl PreparedRun {
             qc_filter: controls.qc_filter.expect("mapped profile has QC"),
             observed: series.selection.clone(),
             output: controls.output.clone(),
+            hourly: self.hourly.as_ref().map(|h| HourlySelection {
+                mapping: h.mapping.clone(),
+                input_sha256: h.input_sha256.clone(),
+                seed_set: HourlySelection::SEED_SET.into(),
+            }),
         }
     }
 
@@ -305,6 +321,12 @@ impl PreparedRun {
     /// # Errors
     /// Rejects other profiles, generation failures and unprintable projections.
     pub fn generate_climate_v2(&self) -> Result<GeneratedClimateV2, RunspecError> {
+        if self.hourly.is_some() {
+            return Err(invalid(
+                "generation_profile",
+                "hourly weather requires climate v3",
+            ));
+        }
         self.generate_projection().map(|(climate, _)| climate)
     }
 
@@ -340,7 +362,8 @@ impl PreparedRun {
                 )
             })
             .collect::<Result<Vec<_>, _>>()?;
-        let (legacy_cli, table) = text_projection(&generated)?;
+        let (legacy_cli, table) =
+            text_projection(generated.render_with(crate::output::write_observed_row))?;
         let observed_days = rows.iter().filter(|r| r.source_observed).count();
         let diagnostics = DiagnosticsV2 {
             station_id: header.station_id.clone(),
@@ -352,9 +375,12 @@ impl PreparedRun {
             typed_wet_days: rows.iter().filter(|r| r.fields.precip_mm > 0.).count(),
             text_wet_days: table.rows.iter().filter(|r| r.is_wet()).count(),
             climate_header_sha256: sha256_hex(&json_bytes(&header)?),
+            hourly_air_sha256: self.hourly.as_ref().map(|h| hourly_digest(&h.air)),
         };
         let provenance = ArtifactProvenanceV2 {
-            provenance_schema_version: if self.generation_profile.burns_k10() {
+            provenance_schema_version: if self.hourly.is_some() {
+                6
+            } else if self.generation_profile.burns_k10() {
                 4
             } else {
                 2
@@ -385,9 +411,8 @@ impl PreparedRun {
 }
 
 pub(super) fn text_projection(
-    generated: &GeneratedRun,
+    legacy_cli: String,
 ) -> Result<(String, quality::intake::CliTable), RunspecError> {
-    let legacy_cli = generated.render_cli();
     // Monthly F5.1 fields can overflow independently of the daily table.
     if legacy_cli
         .lines()
@@ -400,4 +425,49 @@ pub(super) fn text_projection(
     let table = quality::intake::parse_cli_table(&legacy_cli)
         .map_err(|e| RunspecError::Quality(QualityError::Cli(e)))?;
     Ok((legacy_cli, table))
+}
+
+/// Source and interpretation of the one hourly file in provenance 6.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct HourlySelection {
+    #[serde(flatten)]
+    pub mapping: hourly::Mapping,
+    pub input_sha256: String,
+    pub seed_set: String,
+}
+
+impl HourlySelection {
+    pub(crate) const SEED_SET: &'static str = "cligen_5_32_3_block_data";
+}
+
+pub(crate) fn hourly_digest(air: &[[f64; 24]]) -> String {
+    use sha2::{Digest, Sha256};
+    let mut hash = Sha256::new();
+    for value in air.as_flattened() {
+        hash.update(value.to_le_bytes());
+    }
+    format!("{:x}", hash.finalize())
+}
+
+/// Daily projection with parallel local-standard hourly temperatures.
+pub struct GeneratedClimateV3 {
+    pub daily: GeneratedClimateV2,
+    pub hourly_air_c: Vec<[f64; 24]>,
+}
+impl PreparedRun {
+    /// Generate daily climate and 24 Celsius values per day without publication.
+    ///
+    /// # Errors
+    /// Rejects profiles without hourly air and unprintable daily projections.
+    pub fn generate_climate_v3(&self) -> Result<GeneratedClimateV3, RunspecError> {
+        let h = self
+            .hourly
+            .as_ref()
+            .ok_or_else(|| invalid("generation_profile", "v3 requires hourly air"))?;
+        Ok(GeneratedClimateV3 {
+            daily: self.generate_projection()?.0,
+            hourly_air_c: h.air.clone(),
+        })
+    }
 }

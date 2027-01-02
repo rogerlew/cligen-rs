@@ -80,6 +80,21 @@ and [package acceptance tests](specifications/SPEC-STATION-EXPLORER.md#work-pack
 2. **E4** verifies the static build, downloads, version history and methods
    against both archives. Keep public hosting separate.
 
+## Observed daily and hourly Parquet
+
+**Queued for separate operator decisions · H5 and H6.**
+Review the [standalone temperature handoff](work-packages/20261225-observed-hourly-delivery/package.md)
+before broadening forcing. Keep any follow-up in the same worktree on
+`feat/observed-hourly-parquet` under the [living plan](exec-plans/20261225-observed-hourly.md).
+
+| Stage | Next deliverable | Required evidence |
+|---|---|---|
+| H5 · Later precipitation study | Assess event timing separately from daily amounts. | Conservation, dry-donor conflicts, duration, peaks and phase overlap against observations. |
+| H6 · Later variable studies | Evaluate humidity, radiation and wind individually. | Variable-specific physical constraints and evidence before adding each role. |
+
+Leave wepppy
+and WEPP Forest implementation, calibration and adoption to separate decisions.
+
 ## 2027 US station database and stochastic forcing
 
 **Prioritize WEPP-Forest Harder–Pomeroy sensitivity studies with the

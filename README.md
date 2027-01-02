@@ -91,6 +91,10 @@ Parquet series, retain supplied weather and generate storm fields. The
 [CLI guide](docs/cli-guide.md#run-a-mapped-observed-series) includes a
 runnable example. Legacy PRN and production defaults remain available.
 
+Development builds also support [hourly air](docs/cli-guide.md#add-hourly-air-to-observed-weather)
+with `observed_hourly_parquet_v1`. A second prepared file supplies timing
+and shape. Climate Parquet v3 stores 24 bounded temperatures per day.
+
 ## Stochastic PRISM mode
 
 For installation, runspec, station-cache, PRISM, output, and provenance

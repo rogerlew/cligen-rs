@@ -17,6 +17,9 @@
     },
     {
       "$ref": "quality-report-s6-m3.schema.json"
+    },
+    {
+      "$ref": "quality-report-s7-m3.schema.json"
     }
   ]
 }

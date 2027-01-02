@@ -53,7 +53,8 @@ the `.cli`, provenance JSON, and—by default—a quality-report JSON companion.
 
 ## Generate continuous climate with relative humidity
 
-Use a development build with [capabilities v3](specifications/capabilities-v3.schema.json).
+Use a development build with [capabilities v3](specifications/capabilities-v3.schema.json)
+or [v4](specifications/capabilities-v4.schema.json).
 From the repository root, run the New Meadows example in a fresh directory.
 
 ```sh
@@ -116,6 +117,23 @@ The profile leaves legacy PRN selection, v1 files, stochastic PRISM and
 the default generator unchanged. Downstream integration remains deferred.
 See [publication recovery](specifications/SPEC-OBSERVED-PARQUET.md#publication-and-recovery)
 before retrying after a crash.
+
+## Add hourly air to observed weather
+
+Use a development build that returns [probe 4](specifications/capabilities-v4.schema.json)
+from `cligen capabilities --json`. Start with [inp.yaml](work-packages/20261225-observed-hourly-contract/artifacts/inp.yaml).
+Select `observed_hourly_parquet_v1` and keep the daily bindings. Under
+`observed.hourly`, name a second prepared file, its source, UTC interval
+start column, temperature column and unit, fixed offset in minutes east
+of UTC, and `bounded_smooth_v1`. Match all 24 slots of every local date,
+including masked dates. Resolve daylight saving and product day boundaries
+upstream. The [offline walkthrough](work-packages/20261225-observed-hourly-delivery/package.md)
+runs both commands and checks the complete result in a fresh directory.
+
+Keep the original inputs for regeneration. A [v3 reader](specifications/SPEC-OBSERVED-HOURLY-PARQUET.md)
+can recover all forcing from `site.cli.parquet` alone. The text file
+remains daily. This profile uses the original nine-stream burn and
+leaves storm timing to the existing generator and consumer.
 
 ## Find and cache station parameter files
 

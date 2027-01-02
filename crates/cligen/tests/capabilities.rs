@@ -18,10 +18,10 @@ fn published_probe_remains_pinned_to_its_release() {
 #[test]
 fn probe_is_deterministic_and_matches_the_development_contract() {
     let schema: serde_json::Value = serde_json::from_str(include_str!(
-        "../../../docs/specifications/capabilities-v3.schema.json"
+        "../../../docs/specifications/capabilities-v4.schema.json"
     ))
     .unwrap();
-    let expected = include_bytes!("../schemas/capabilities-v3.json");
+    let expected = include_bytes!("../schemas/capabilities-v4.json");
     for _ in 0..2 {
         let output = Command::new(env!("CARGO_BIN_EXE_cligen"))
             .args(["capabilities", "--json"])
@@ -32,7 +32,7 @@ fn probe_is_deterministic_and_matches_the_development_contract() {
         assert_eq!(output.stdout, expected);
         let parsed: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
         assert_eq!(parsed, schema["const"]);
-        assert_eq!(parsed["capabilities_version"], 3);
+        assert_eq!(parsed["capabilities_version"], 4);
     }
 }
 

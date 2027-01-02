@@ -197,6 +197,23 @@ pub(crate) fn write_legacy_cli_header(out: &mut String, h: &LegacyCliHeader) {
 /// `2i3,1x,i5,1x,f5.1,1x,f5.2,1x,f4.2,1x,f6.2,2(1x,f5.1),1x,f4.0,
 /// 1x,f4.1,2x,f4.0,1x,f5.1`.
 pub fn write_daily_row(out: &mut String, r: &DailyRow) {
+    write_row(out, r, |out, solar| append_f(out, solar, 4, 0));
+}
+
+/// Observed Parquet profiles only. F4.0 spends one column on the decimal
+/// point. I4 fits the same rounded radiation in langleys/day for 1000–9999.
+pub(crate) fn write_observed_row(out: &mut String, r: &DailyRow) {
+    write_row(out, r, |out, solar| {
+        let whole = solar.round_ties_even();
+        if (1000.0..=9999.0).contains(&whole) {
+            append_i(out, whole as i64, 4);
+        } else {
+            append_f(out, solar, 4, 0);
+        }
+    });
+}
+
+fn write_row(out: &mut String, r: &DailyRow, solar_field: impl FnOnce(&mut String, f32)) {
     append_i(out, r.jd as i64, 3);
     append_i(out, r.mo as i64, 3);
     out.push(' ');
@@ -214,7 +231,7 @@ pub fn write_daily_row(out: &mut String, r: &DailyRow) {
     out.push(' ');
     append_f(out, r.tmng, 5, 1);
     out.push(' ');
-    append_f(out, r.radg, 4, 0);
+    solar_field(out, r.radg);
     out.push(' ');
     append_f(out, r.wv, 4, 1);
     out.push_str("  ");

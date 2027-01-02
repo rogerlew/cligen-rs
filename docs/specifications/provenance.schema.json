@@ -17,6 +17,9 @@
     },
     {
       "$ref": "provenance-v5.schema.json"
+    },
+    {
+      "$ref": "provenance-v6.schema.json"
     }
   ]
 }

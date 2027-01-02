@@ -19,6 +19,9 @@ pub enum GenerationProfile {
     /// Explicit mapped daily weather with the source storm engine.
     #[serde(rename = "observed_parquet_v1")]
     ObservedParquetV1,
+    /// Daily observed forcing with a separate hourly air donor.
+    #[serde(rename = "observed_hourly_parquet_v1")]
+    ObservedHourlyParquetV1,
     /// WEPPpy 5.323-k10.1 burn on continuous and observed PRN runs.
     #[serde(rename = "wepppy_k10_v1")]
     WepppyK10V1,
@@ -37,7 +40,9 @@ impl GenerationProfile {
     pub(crate) fn is_mapped(self) -> bool {
         matches!(
             self,
-            Self::ObservedParquetV1 | Self::ObservedParquetWepppyK10V1
+            Self::ObservedHourlyParquetV1
+                | Self::ObservedParquetV1
+                | Self::ObservedParquetWepppyK10V1
         )
     }
 
@@ -48,7 +53,7 @@ impl GenerationProfile {
         )
     }
 
-    pub(crate) fn requires_v2(self) -> bool {
+    pub(crate) fn requires_climate_parquet(self) -> bool {
         self.is_mapped() || self.is_stochastic_parquet()
     }
 
@@ -79,6 +84,7 @@ impl GenerationProfile {
         match self {
             Self::Faithful5323 => "faithful_5_32_3",
             Self::FastBatchV0 => "fast_batch_v0",
+            Self::ObservedHourlyParquetV1 => "observed_hourly_parquet_v1",
             Self::ObservedParquetV1 => "observed_parquet_v1",
             Self::WepppyK10V1 => "wepppy_k10_v1",
             Self::StochasticParquetV1 => "stochastic_parquet_v1",
@@ -93,6 +99,7 @@ impl GenerationProfile {
         match self {
             Self::Faithful5323 => "faithful-5.32.3",
             Self::FastBatchV0 => "fast-batch-v0",
+            Self::ObservedHourlyParquetV1 => "observed-hourly-parquet-v1",
             Self::ObservedParquetV1 => "observed-parquet-v1",
             Self::WepppyK10V1 => "wepppy-k10-v1",
             Self::StochasticParquetV1 => "stochastic-parquet-v1",
